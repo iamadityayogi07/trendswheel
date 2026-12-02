@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#450a0a" />
+      <stop offset="50%" stop-color="#1f2937" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+    <linearGradient id="titleGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="190" cy="140" r="170" fill="#ef4444" opacity="0.12" />
+  <circle cx="1040" cy="490" r="200" fill="#f87171" opacity="0.1" />
+  <rect x="110" y="64" width="230" height="34" rx="17" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="225" y="86" fill="#fee2e2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">WHATSAPP CRYPTO 2026</text>
+  <text x="110" y="160" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+    <tspan x="110" dy="0">WhatsApp Backup Crypto</tspan>
+    <tspan x="110" dy="54" fill="url(#titleGlow)">64-Digit Keys &amp; Passkeys</tspan>
+  </text>
+  <text x="110" y="272" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400">
+    <tspan x="110" dy="0">Close the Google Drive and iCloud backup loophole with client-side 256-bit</tspan>
+    <tspan x="110" dy="30">encryption keys and replace SMS OTP registration with FIDO2 passkeys.</tspan>
+  </text>
+  <g transform="translate(110, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#f87171" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">1</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">64-Digit Hex Key</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Zero Cloud Custody</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; 256-bit client-side entropy</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Creates .crypt15 archive</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; No WhatsApp HSM key escrow</text>
+  </g>
+  <g transform="translate(460, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#ef4444" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#ef4444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">2</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Passkey Login</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Kill SMS OTP Risk</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; WebAuthn biometric binding</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Defeats SIM swap &amp; SS7</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Pairs with 6-digit 2FA PIN</text>
+  </g>
+  <g transform="translate(810, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#10b981" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">&#x2713;</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Recovery Audit</text>
+    <text x="80" y="62" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Zero Lockout Risk</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Store hex key in Bitwarden</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Test backup restore path</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Monitor Linked Devices</text>
+  </g>
+  <text x="110" y="596" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">TRENDSWHEEL LAB ARCHITECTURE • FIELD VERIFIED</text>
+</svg>

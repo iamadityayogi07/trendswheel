@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { type Post, readingMinutes, stripHtml } from '@/lib/content';
-import { formatDate } from '@/lib/format';
+import { formatDate, sameDay } from '@/lib/format';
 import { imageSet } from '@/lib/images';
 import { categoryUrl, postUrl } from '@/lib/url';
 
@@ -82,10 +82,18 @@ export default function PostCard({
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2 text-xs text-muted">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
           <span className="font-medium text-ink-2">{post.author.name}</span>
           <span aria-hidden="true">•</span>
           <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          {!sameDay(post.publishedAt, post.updatedAt) && (
+            <>
+              <span aria-hidden="true">•</span>
+              <span className="font-semibold text-emerald-700">
+                Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+              </span>
+            </>
+          )}
           <span aria-hidden="true">•</span>
           <span>{readingMinutes(post.html)} min read</span>
         </div>

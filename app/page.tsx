@@ -83,7 +83,7 @@ export default function HomePage() {
               href={archiveUrl()}
               className="inline-flex items-center gap-1.5 font-bold text-sm text-brand-strong hover:underline"
             >
-              <span>View all 248 guides in archive</span>
+              <span>View all {allPosts.length} guides in archive</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -117,7 +117,7 @@ export default function HomePage() {
         <NewsletterCard />
 
         {/* Authority & Trust Standards */}
-        <TrustSection />
+        <TrustSection totalCount={allPosts.length} />
 
         {/* Editorial About Section */}
         <AboutSection site={site} />

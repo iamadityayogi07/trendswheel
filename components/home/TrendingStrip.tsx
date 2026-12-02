@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { type Post, readingMinutes } from '@/lib/content';
-import { formatDate } from '@/lib/format';
+import { formatDate, sameDay } from '@/lib/format';
 import { imageSet } from '@/lib/images';
 import { categoryUrl, postUrl } from '@/lib/url';
 
@@ -88,8 +88,15 @@ export default function TrendingStrip({ posts }: { posts: Post[] }) {
                   </h3>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2.5 text-[11px] text-muted">
-                  <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5 text-[11px] text-muted">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                    {!sameDay(post.publishedAt, post.updatedAt) && (
+                      <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/70">
+                        Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                      </span>
+                    )}
+                  </div>
                   <Link
                     href={href}
                     className="inline-flex items-center gap-1 font-bold text-brand-strong hover:underline"

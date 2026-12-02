@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useId, useMemo, useState } from 'react';
 import AdUnit from '@/components/ads/AdUnit';
-import { formatDate } from '@/lib/format';
+import { formatDate, sameDay } from '@/lib/format';
 import { categoryUrl } from '@/lib/url';
 
 export type ArchivePostItem = {
@@ -264,7 +264,7 @@ export default function ArchiveClient({ posts, categories }: Props) {
                           <span className="font-display text-sm sm:text-[15px] font-bold text-ink group-hover:text-brand-strong transition leading-snug">
                             {p.title}
                           </span>
-                          <div className="flex items-center gap-3 text-xs text-muted shrink-0">
+                          <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted shrink-0">
                             <span className="inline-flex items-center gap-1">
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -272,6 +272,11 @@ export default function ArchiveClient({ posts, categories }: Props) {
                               </svg>
                               <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>
                             </span>
+                            {!sameDay(p.publishedAt, p.updatedAt) && (
+                              <span className="inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/70">
+                                Updated <time dateTime={p.updatedAt} className="ml-1">{formatDate(p.updatedAt)}</time>
+                              </span>
+                            )}
                             <span className="hidden sm:inline-flex items-center gap-1">
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10" />
@@ -319,7 +324,7 @@ export default function ArchiveClient({ posts, categories }: Props) {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs text-muted shrink-0 pl-7 sm:pl-0">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted shrink-0 pl-7 sm:pl-0">
                     <span className="inline-flex items-center gap-1">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -327,6 +332,11 @@ export default function ArchiveClient({ posts, categories }: Props) {
                       </svg>
                       <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>
                     </span>
+                    {!sameDay(p.publishedAt, p.updatedAt) && (
+                      <span className="inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/70">
+                        Updated <time dateTime={p.updatedAt} className="ml-1">{formatDate(p.updatedAt)}</time>
+                      </span>
+                    )}
                     <span className="inline-flex items-center gap-1">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />

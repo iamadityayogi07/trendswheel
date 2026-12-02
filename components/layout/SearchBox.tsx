@@ -16,7 +16,7 @@ const categoryBadgeClass: Record<string, string> = {
  * Autocomplete search box with keyboard shortcut (Cmd+K / Ctrl+K),
  * fast static index caching, and editorial result badges.
  */
-export default function SearchBox({ className = '' }: { className?: string }) {
+export default function SearchBox({ className = '', totalPosts }: { className?: string; totalPosts?: number }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -86,7 +86,7 @@ export default function SearchBox({ className = '' }: { className?: string }) {
           id={id}
           type="search"
           value={q}
-          placeholder="Search 248 verified guides..."
+          placeholder={`Search ${totalPosts ? `${totalPosts} ` : ''}verified guides...`}
           autoComplete="off"
           onFocus={() => {
             load();

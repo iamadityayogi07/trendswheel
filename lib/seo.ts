@@ -14,6 +14,7 @@ import {
 } from '@/config/site';
 import type { Author, Category, FaqItem, Post } from '@/lib/content';
 import { stripHtml, wordCount } from '@/lib/content';
+import { sameDay } from '@/lib/format';
 import { absoluteUrl, authorUrl, categoryUrl, postUrl } from '@/lib/url';
 
 const abs = (p: string | null | undefined, fallback = DEFAULT_OG_IMAGE) => absoluteUrl(p || fallback);
@@ -49,7 +50,12 @@ export function buildMetadata(m: PageMeta): Metadata {
       type: m.type ?? 'website',
       images: [{ url: image }],
       ...(m.type === 'article'
-        ? { publishedTime: m.published, modifiedTime: m.modified, section: m.section, authors: m.authorName ? [m.authorName] : undefined }
+        ? {
+            publishedTime: m.published,
+            ...(m.modified ? { modifiedTime: m.modified } : {}),
+            section: m.section,
+            authors: m.authorName ? [m.authorName] : undefined,
+          }
         : {}),
     },
     twitter: { card: 'summary_large_image', title: m.title, description: m.description, images: [image], site: '@trendswheel' },
@@ -59,8 +65,9 @@ export function buildMetadata(m: PageMeta): Metadata {
 export const homeMetadata = (title: string) =>
   buildMetadata({ title, description: HOME_DESCRIPTION, keywords: HOME_KEYWORDS, path: '/', image: LOGO_PATH });
 
-export const postMetadata = (post: Post) =>
-  buildMetadata({
+export const postMetadata = (post: Post) => {
+  const isUpdated = !sameDay(post.publishedAt, post.updatedAt);
+  return buildMetadata({
     title: `${post.metaTitle}${TITLE_SUFFIX}`,
     description: post.metaDescription,
     keywords: post.metaKeywords,
@@ -68,10 +75,11 @@ export const postMetadata = (post: Post) =>
     image: post.featuredImage,
     type: 'article',
     published: post.publishedAt,
-    modified: post.updatedAt,
+    modified: isUpdated ? post.updatedAt : undefined,
     section: post.category.name,
     authorName: post.author.name,
   });
+};
 
 export const categoryMetadata = (c: Category) =>
   buildMetadata({
@@ -145,6 +153,8 @@ export function breadcrumbSchema(crumbs: { name: string; path: string }[], id: s
 
 export function postSchemas(post: Post, author: Author | undefined) {
   const url = absoluteUrl(postUrl(post.category.slug, post.slug));
+  const isUpdated = !sameDay(post.publishedAt, post.updatedAt);
+  const authorSameAs = AUTHOR_SAME_AS[post.author.slug] ?? [];
   const article = {
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
@@ -158,12 +168,12 @@ export function postSchemas(post: Post, author: Author | undefined) {
     wordCount: wordCount(post.html),
     image: { '@type': 'ImageObject', url: abs(post.featuredImage), width: 1200, height: 630 },
     datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
+    ...(isUpdated ? { dateModified: post.updatedAt } : {}),
     author: {
       '@type': 'Person',
       name: post.author.name,
       url: absoluteUrl(authorUrl(post.author.slug)),
-      sameAs: AUTHOR_SAME_AS[post.author.slug] ?? [],
+      ...(authorSameAs.length ? { sameAs: authorSameAs } : {}),
       image: { '@type': 'ImageObject', url: abs(author?.avatar, LOGO_PATH), width: 200, height: 200 },
     },
     publisher: publisher(),
@@ -190,7 +200,16 @@ export function categorySchemas(c: Category, posts: Post[]) {
     name: c.metaTitle,
     description: c.metaDescription,
     url,
-    mainEntity: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: absoluteUrl(postUrl(p.category.slug, p.slug)) })),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement: posts.slice(0, 30).map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absoluteUrl(postUrl(p.category.slug, p.slug)),
+        name: p.title,
+      })),
+    },
     publisher: publisher(),
   };
   const crumbs = breadcrumbSchema(
@@ -240,7 +259,7 @@ export function authorSchemas(a: Author, posts: Post[]) {
   ];
 }
 
-export function simplePageSchema(type: 'AboutPage' | 'ContactPage' | 'WebPage', name: string, description: string, path: string) {
+export function simplePageSchema(type: 'AboutPage' | 'ContactPage' | 'WebPage' | 'CollectionPage', name: string, description: string, path: string) {
   return {
     '@context': 'https://schema.org',
     '@type': type,

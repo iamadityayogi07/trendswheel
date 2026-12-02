@@ -156,6 +156,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <path d="M16 2v4M8 2v4M3 10h18" />
                   </svg>
+                  <span>Published</span>
                   <time dateTime={post.publishedAt} className="font-medium text-ink">
                     {formatDate(post.publishedAt)}
                   </time>
@@ -163,7 +164,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
                 {updated && (
                   <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200/70">
-                    <span>Updated {formatDate(post.updatedAt)}</span>
+                    <span>Updated</span>
+                    <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
                   </span>
                 )}
               </div>

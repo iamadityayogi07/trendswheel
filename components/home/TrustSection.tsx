@@ -54,7 +54,7 @@ const trustPillars = [
   },
 ];
 
-export default function TrustSection() {
+export default function TrustSection({ totalCount }: { totalCount: number }) {
   return (
     <section className="my-16 border-t border-line/70 pt-12" aria-labelledby="trust-heading">
       {/* Editorial Authority Manifesto Header */}
@@ -79,7 +79,7 @@ export default function TrustSection() {
         {/* Live Integrity Stats Row */}
         <div className="flex items-center gap-4 sm:gap-6 shrink-0 bg-surface-2/80 border border-line/80 px-5 py-3 rounded-2xl">
           <div className="text-center">
-            <span className="block font-display text-xl font-bold text-ink">248</span>
+            <span className="block font-display text-xl font-bold text-ink">{totalCount}</span>
             <span className="text-[11px] font-medium text-muted">Lab Guides</span>
           </div>
           <span className="h-8 w-px bg-line" aria-hidden="true" />

@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 
 type NavLink = { label: string; href: string };
 type Cat = { name: string; slug: string };
-type Props = { categories: Cat[]; links: NavLink[] };
+type Props = { categories: Cat[]; links: NavLink[]; totalPosts: number };
 
 const baseTab = 'relative inline-flex h-11 items-center px-3.5 font-display text-[15.5px] font-bold tracking-tight no-underline transition-colors';
 const idleTab = 'text-ink-2 hover:text-brand-strong';
@@ -22,7 +22,7 @@ function useNav(categories: Cat[]) {
 }
 
 /** Desktop nav with direct category access and editorial dropdown. */
-export function DesktopNav({ categories, links }: Props) {
+export function DesktopNav({ categories, links, totalPosts }: Props) {
   const { pathname, first, cls, aria, isActive } = useNav(categories);
 
   return (
@@ -90,7 +90,7 @@ export function DesktopNav({ categories, links }: Props) {
               href="/archive"
               className="flex min-h-9 items-center rounded-lg px-3 text-xs font-bold uppercase tracking-wider text-brand-strong hover:bg-brand-soft transition"
             >
-              All 248 Guides →
+              All {totalPosts} Guides →
             </Link>
           </li>
         </ul>
@@ -100,7 +100,7 @@ export function DesktopNav({ categories, links }: Props) {
 }
 
 /** Mobile menu: accessible drawer, closes after navigation. */
-export function MobileMenu({ categories, links }: Props) {
+export function MobileMenu({ categories, links, totalPosts }: Props) {
   const { pathname, first, aria, isActive } = useNav(categories);
   const menu = useRef<HTMLDetailsElement>(null);
 
@@ -180,7 +180,7 @@ export function MobileMenu({ categories, links }: Props) {
             href="/archive"
             className="flex items-center justify-center rounded-xl bg-brand py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs"
           >
-            Explore 248 Guides →
+            Explore {totalPosts} Guides →
           </Link>
         </div>
       </nav>

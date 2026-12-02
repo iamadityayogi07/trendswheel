@@ -25,7 +25,7 @@ export const homeFaq: FaqItem[] = [
   {
     title: 'Is TrendsWheel content completely free to access?',
     description:
-      'Yes. All 248+ lab guides and technical deep dives are 100% open-access with no subscription paywalls or mandatory account creation. Our independent lab operations are supported by clearly labeled, non-intrusive advertising that complies strictly with zero-CLS performance standards and remains completely isolated from our editorial recommendations.',
+      'Yes. All lab guides and technical deep dives published on TrendsWheel are 100% open-access with no subscription paywalls or mandatory account creation. Our independent lab operations are supported by clearly labeled, non-intrusive advertising that complies strictly with zero-CLS performance standards and remains completely isolated from our editorial recommendations.',
   },
   {
     title: 'How do I report an outdated step or request a guide?',

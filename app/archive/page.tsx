@@ -11,12 +11,14 @@ import { archiveUrl, categoryUrl, postUrl } from '@/lib/url';
 
 const path = archiveUrl();
 
-export const metadata: Metadata = buildMetadata({
-  title: 'All Articles & Technical Guides Archive | TrendsWheel',
-  description:
-    'Complete master index of all 248 verified guides, tutorials, and technical analyses on TrendsWheel, categorized across How-To, Apps, Tech, and Social.',
-  path,
-});
+export function generateMetadata(): Metadata {
+  const total = getAllPosts().length;
+  return buildMetadata({
+    title: 'All Articles & Technical Guides Archive | TrendsWheel',
+    description: `Complete master index of all ${total} verified guides, tutorials, and technical analyses on TrendsWheel, categorized across How-To, Apps, Tech, and Social.`,
+    path,
+  });
+}
 
 export default function ArchivePage() {
   const allPosts = getAllPosts();
@@ -47,9 +49,9 @@ export default function ArchivePage() {
     <>
       <JsonLd
         data={simplePageSchema(
-          'WebPage',
+          'CollectionPage',
           'All Articles Archive - TrendsWheel',
-          'Complete master index of all 248 verified guides, tutorials, and technical analyses on TrendsWheel.',
+          `Complete master index of all ${posts.length} verified guides, tutorials, and technical analyses on TrendsWheel.`,
           path
         )}
       />

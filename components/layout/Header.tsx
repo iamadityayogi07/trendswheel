@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { primaryLinks } from '@/config/nav';
-import { getCategories } from '@/lib/content';
+import { getAllPosts, getCategories } from '@/lib/content';
 import { archiveUrl } from '@/lib/url';
 import { DesktopNav, MobileMenu } from './HeaderNav';
 import Logo from './Logo';
@@ -8,6 +8,7 @@ import SearchBox from './SearchBox';
 
 export default function Header() {
   const categories = getCategories().map((c) => ({ name: c.name, slug: c.slug }));
+  const totalPosts = getAllPosts().length;
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-white/95 backdrop-blur-md transition-shadow">
@@ -32,7 +33,7 @@ export default function Header() {
               href={archiveUrl()}
               className="text-ink-2 no-underline hover:text-brand-strong transition inline-flex items-center gap-1.5"
             >
-              <span className="font-bold text-ink">248</span>
+              <span className="font-bold text-ink">{totalPosts}</span>
               <span>Guides in Library</span>
             </Link>
             <span className="text-line" aria-hidden="true">
@@ -69,8 +70,8 @@ export default function Header() {
         <Logo priority />
 
         <div className="flex items-center gap-4 sm:gap-5 h-full">
-          <DesktopNav categories={categories} links={primaryLinks} />
-          <SearchBox className="hidden w-60 sm:block xl:w-72" />
+          <DesktopNav categories={categories} links={primaryLinks} totalPosts={totalPosts} />
+          <SearchBox className="hidden w-60 sm:block xl:w-72" totalPosts={totalPosts} />
           <Link
             href={archiveUrl()}
             className="hidden items-center gap-1.5 rounded-xl bg-brand px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-brand-strong xl:inline-flex"
@@ -78,13 +79,13 @@ export default function Header() {
             <span>Library Index</span>
             <span aria-hidden="true">→</span>
           </Link>
-          <MobileMenu categories={categories} links={primaryLinks} />
+          <MobileMenu categories={categories} links={primaryLinks} totalPosts={totalPosts} />
         </div>
       </div>
 
       {/* Mobile Search Input */}
       <div className="container-page pb-3 sm:hidden">
-        <SearchBox className="w-full" />
+        <SearchBox className="w-full" totalPosts={totalPosts} />
       </div>
 
       {/* Radiant Gradient Accent Line */}

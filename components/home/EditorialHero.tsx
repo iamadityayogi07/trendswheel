@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { type Post, readingMinutes, stripHtml } from '@/lib/content';
-import { formatDate } from '@/lib/format';
+import { formatDate, sameDay } from '@/lib/format';
 import { imageSet } from '@/lib/images';
 import { categoryUrl, postUrl } from '@/lib/url';
 
@@ -80,6 +80,14 @@ export default function EditorialHero({ featured, sideStories }: Props) {
                 </span>
                 <span aria-hidden="true">•</span>
                 <time dateTime={featured.publishedAt}>{formatDate(featured.publishedAt)}</time>
+                {!sameDay(featured.publishedAt, featured.updatedAt) && (
+                  <>
+                    <span aria-hidden="true">•</span>
+                    <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200/70">
+                      Updated <time dateTime={featured.updatedAt}>{formatDate(featured.updatedAt)}</time>
+                    </span>
+                  </>
+                )}
                 <span aria-hidden="true">•</span>
                 <span className="inline-flex items-center gap-1 text-brand-strong font-semibold">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

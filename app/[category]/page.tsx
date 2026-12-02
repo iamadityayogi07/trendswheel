@@ -48,6 +48,7 @@ function toSummary(p: Post): CategoryPostSummary {
     title: p.title,
     description: stripHtml(p.description || p.excerpt),
     publishedAt: p.publishedAt,
+    updatedAt: p.updatedAt,
     readMinutes: readingMinutes(p.html),
     impressions: p.impressions,
     tags: p.tags,

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Fragment, useMemo, useState } from 'react';
 import AdUnit from '@/components/ads/AdUnit';
-import { formatDate } from '@/lib/format';
+import { formatDate, sameDay } from '@/lib/format';
 import { categoryUrl } from '@/lib/url';
 import CategoryNewsletter from './CategoryNewsletter';
 
@@ -13,6 +13,7 @@ export type CategoryPostSummary = {
   title: string;
   description: string;
   publishedAt: string;
+  updatedAt: string;
   readMinutes: number;
   impressions: number;
   tags: string[];
@@ -165,7 +166,7 @@ export default function CategoryFeedClient({
     } else if (sortBy === 'alpha') {
       sorted.sort((a, b) => a.title.localeCompare(b.title));
     } else {
-      sorted.sort((a, b) => b.id - a.id);
+      sorted.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.id - a.id);
     }
     return sorted;
   }, [posts, rules, selectedTopic, sortBy]);
@@ -355,7 +356,7 @@ export default function CategoryFeedClient({
                     )}
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted">
+                  <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted">
                     <span className="inline-flex items-center gap-1.5">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -363,6 +364,12 @@ export default function CategoryFeedClient({
                       </svg>
                       <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                     </span>
+                    {!sameDay(post.publishedAt, post.updatedAt) && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200/70">
+                        <span>Updated</span>
+                        <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                      </span>
+                    )}
                     <span className="inline-flex items-center gap-1.5">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
