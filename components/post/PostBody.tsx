@@ -1,17 +1,44 @@
 import AdUnit from '@/components/ads/AdUnit';
-import { FIRST_AD_AFTER_PARAGRAPHS, MAX_IN_ARTICLE_ADS, PARAGRAPHS_BETWEEN_ADS, WORDS_PER_AD } from '@/config/ads';
-import { wordCount } from '@/lib/content';
+import {
+  END_AD_BUFFER_CHARS,
+  FIRST_AD_MIN_CHARS,
+  MAX_IN_ARTICLE_ADS,
+  MIN_CHARS_BETWEEN_ADS,
+  WORDS_PER_AD,
+} from '@/config/ads';
+import { stripHtml, wordCount } from '@/lib/content';
 import { processPostHtml, type TocItem } from '@/lib/post-html';
 
-/** Which paragraph ends get an in-article ad: scaled to length, spaced out, never near the very end. */
+/** Pick evenly spaced block-end offsets across the article body using actual plain-text character distance. */
 function pickPositions(words: number) {
-  return (ends: number[]): number[] => {
-    const wanted = Math.min(MAX_IN_ARTICLE_ADS, Math.floor(words / WORDS_PER_AD));
+  return (blockEnds: number[], html: string): number[] => {
+    const wanted = Math.min(MAX_IN_ARTICLE_ADS, Math.max(1, Math.floor(words / WORDS_PER_AD)));
+    if (!blockEnds.length || wanted <= 0) return [];
+
+    // Compute cumulative plain-text length up to each block boundary
+    const textAt: number[] = [];
+    let totalChars = 0;
+    let prevOffset = 0;
+    for (const end of blockEnds) {
+      totalChars += stripHtml(html.slice(prevOffset, end)).length;
+      textAt.push(totalChars);
+      prevOffset = end;
+    }
+    totalChars += stripHtml(html.slice(prevOffset)).length;
+
+    const maxAllowedText = totalChars - END_AD_BUFFER_CHARS;
+    if (maxAllowedText <= FIRST_AD_MIN_CHARS) return [];
+
+    const step = Math.max(MIN_CHARS_BETWEEN_ADS, Math.floor((maxAllowedText - FIRST_AD_MIN_CHARS) / wanted));
     const picks: number[] = [];
-    let i = FIRST_AD_AFTER_PARAGRAPHS - 1;
-    while (picks.length < wanted && i <= ends.length - 3) {
-      picks.push(i);
-      i += PARAGRAPHS_BETWEEN_ADS;
+    let nextTarget = FIRST_AD_MIN_CHARS;
+
+    for (let i = 0; i < blockEnds.length && picks.length < wanted; i++) {
+      const t = textAt[i];
+      if (t >= nextTarget && t <= maxAllowedText) {
+        picks.push(blockEnds[i]);
+        nextTarget = t + step;
+      }
     }
     return picks;
   };

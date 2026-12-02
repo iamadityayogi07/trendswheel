@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="titleGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="190" cy="140" r="170" fill="#06b6d4" opacity="0.12" />
+  <circle cx="1040" cy="490" r="200" fill="#38bdf8" opacity="0.1" />
+  <rect x="110" y="64" width="230" height="34" rx="17" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="1.5" />
+  <text x="225" y="86" fill="#cffafe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">ENERGY STORAGE 2026</text>
+  <text x="110" y="160" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+    <tspan x="110" dy="0">LiFePO4 vs NMC &amp; MPPT</tspan>
+    <tspan x="110" dy="54" fill="url(#titleGlow)">Chemistry &amp; Solar Physics</tspan>
+  </text>
+  <text x="110" y="272" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400">
+    <tspan x="110" dy="0">Why LiFePO4 olivine bonds push thermal runaway past 270C for 3,500+ cycles,</tspan>
+    <tspan x="110" dy="30">and how MPPT buck-boost trackers harvest maximum solar watts into LFP packs.</tspan>
+  </text>
+  <g transform="translate(110, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#38bdf8" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">1</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">NMC Lithium-Ion</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">High Density, 800 Cycles</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; ~220-260 Wh/kg pack density</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Oxygen release ~210C runaway</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Steep 3.0V-4.2V voltage map</text>
+  </g>
+  <g transform="translate(460, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#06b6d4" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#06b6d4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">2</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">LiFePO4 (LFP)</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Olivine, 3500+ Cycles</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Strong P-O covalent bonds</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; No self-oxygen ~270C+ limit</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Flat 3.2V-3.35V needs shunt</text>
+  </g>
+  <g transform="translate(810, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#10b981" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">&#x2713;</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">MPPT Solar Charge</text>
+    <text x="80" y="62" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">98% DC-DC Power Point</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Tracks Voc/Vmp via P&amp;O loop</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Outperforms PWM by 20-30%</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Cold panels spike Voc risk</text>
+  </g>
+  <text x="110" y="596" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">TRENDSWHEEL LAB ARCHITECTURE • FIELD VERIFIED</text>
+</svg>

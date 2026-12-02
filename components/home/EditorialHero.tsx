@@ -211,8 +211,13 @@ export default function EditorialHero({ featured, sideStories }: Props) {
                       <Link href={categoryUrl(post.category.slug)} className={chipClass}>
                         {post.category.name}
                       </Link>
-                      <span className="text-[10px] text-muted">
-                        {formatDate(post.publishedAt)}
+                      <span className="flex items-center gap-1.5 text-[10px] text-muted">
+                        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                        {!sameDay(post.publishedAt, post.updatedAt) && (
+                          <span className="rounded bg-emerald-50 px-1 py-0.5 text-[9px] font-bold text-emerald-700 border border-emerald-200/70">
+                            Updated
+                          </span>
+                        )}
                       </span>
                     </div>
                   </div>

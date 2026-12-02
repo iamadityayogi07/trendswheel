@@ -92,9 +92,10 @@ async function enhanceImages(html: string): Promise<string> {
 }
 
 const CONTAINERS = new Set(['div', 'ul', 'ol', 'table', 'blockquote', 'figure', 'section', 'details', 'pre', 'aside', 'dl', 'form']);
+const AD_BREAK_BLOCKS = new Set(['ul', 'ol', 'blockquote', 'figure', 'div', 'pre']);
 
-/** Offsets just after each top-level </p> whose next top-level element is not a heading. */
-function topLevelParagraphEnds(html: string): number[] {
+/** Offsets just after each top-level content block (</p>, </ul>, </ol>, </figure>, </blockquote>, </div>, </pre>). */
+function topLevelBlockEnds(html: string): number[] {
   const ends: number[] = [];
   let depth = 0;
   const re = /<(\/?)([a-z][a-z0-9]*)\b[^>]*?(\/?)>/gi;
@@ -103,10 +104,14 @@ function topLevelParagraphEnds(html: string): number[] {
     const [full, closing, rawName, selfClose] = m;
     const name = rawName.toLowerCase();
     if (selfClose || /^(img|br|hr|input|meta|link)$/.test(name)) continue;
-    if (CONTAINERS.has(name)) depth += closing ? -1 : 1;
-    else if (name === 'p' && closing && depth <= 0) {
-      const after = html.slice(m.index + full.length, m.index + full.length + 80);
-      if (!/^\s*<h[1-6]\b/i.test(after)) ends.push(m.index + full.length);
+    if (CONTAINERS.has(name)) {
+      depth += closing ? -1 : 1;
+      if (closing && depth <= 0 && AD_BREAK_BLOCKS.has(name)) {
+        depth = 0;
+        ends.push(m.index + full.length);
+      }
+    } else if (name === 'p' && closing && depth <= 0) {
+      ends.push(m.index + full.length);
     }
   }
   return ends;
@@ -116,19 +121,22 @@ export type BodySegments = { segments: string[]; toc: TocItem[] };
 
 /**
  * Returns the processed body split into `adCount + 1` segments; ads render between them.
- * `placeAds(paragraphEnds)` picks which paragraph ends get an ad.
+ * `pickAdPositions(blockEnds, html)` chooses cut offsets in `html`.
  */
 export async function processPostHtml(
   rawHtml: string,
-  pickAdPositions: (paragraphEnds: number[]) => number[],
+  pickAdPositions: (blockEnds: number[], html: string) => number[],
 ): Promise<BodySegments> {
   const withIds = addHeadingIds(rawHtml);
   const html = wrapTables(await enhanceImages(withIds.html));
-  const ends = topLevelParagraphEnds(html);
-  const cuts = pickAdPositions(ends).map((i) => ends[i]).sort((a, b) => a - b);
+  const ends = topLevelBlockEnds(html);
+  const cuts = pickAdPositions(ends, html)
+    .filter((offset) => offset > 0 && offset < html.length)
+    .sort((a, b) => a - b);
   const segments: string[] = [];
   let last = 0;
   for (const c of cuts) {
+    if (c <= last) continue;
     segments.push(html.slice(last, c));
     last = c;
   }

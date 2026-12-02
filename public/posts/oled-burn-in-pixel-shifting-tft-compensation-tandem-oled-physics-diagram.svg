@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <linearGradient id="diagBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="460" rx="18" fill="url(#diagBg)" />
+  <text x="55" y="56" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">Single-Stack vs. Two-Stack Tandem OLED Aging Pipeline</text>
+  <text x="55" y="88" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15">How a Charge Generation Layer (CGL) doubles photon yield per mA to protect emitters</text>
+  <line x1="55" y1="108" x2="1145" y2="108" stroke="#1e293b" stroke-width="1.5" />
+  <g transform="translate(55, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#2dd4bf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 01</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">1. TFT Current Drive</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">LTPO backplane sets pixel</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">current across subpixels</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#2dd4bf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">50% Lower Current/Layer</text>
+  </g>
+  <g transform="translate(335, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#2dd4bf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 02</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">2. Stack 1 Emission</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">First RGB organic stack</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">recombines carriers -&gt; light</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#2dd4bf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">~500 Nits From Layer 1</text>
+  </g>
+  <g transform="translate(615, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#2dd4bf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 03</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">3. CGL Junction</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Charge Generation Layer</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">splits new e-/hole pairs</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#2dd4bf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Series Optical Doubling</text>
+  </g>
+  <g transform="translate(895, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#065f46" />
+    <text x="58" y="32" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 04</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">4. Stack 2 + DDIC</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Second RGB stack adds light;</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">DDIC logs Vth wear profile</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1,600+ Nits Fullscreen</text>
+  </g>
+  <line x1="307" y1="242" x2="329" y2="242" stroke="#0d9488" stroke-width="3" />
+  <polygon points="331,242 321,236 321,248" fill="#0d9488" />
+  <line x1="587" y1="242" x2="609" y2="242" stroke="#0d9488" stroke-width="3" />
+  <polygon points="611,242 601,236 601,248" fill="#0d9488" />
+  <line x1="867" y1="242" x2="889" y2="242" stroke="#0d9488" stroke-width="3" />
+  <polygon points="891,242 881,236 881,248" fill="#0d9488" />
+  <rect x="55" y="376" width="1090" height="54" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="408" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">KEY ARCHITECTURE INSIGHT: OLED aging scales super-linearly with current; halving current in Tandem OLED cuts burn-in.</text>
+</svg>

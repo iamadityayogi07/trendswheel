@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#500724" />
+      <stop offset="50%" stop-color="#3b0764" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="titleGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="190" cy="140" r="170" fill="#ec4899" opacity="0.12" />
+  <circle cx="1040" cy="490" r="200" fill="#f472b6" opacity="0.1" />
+  <rect x="110" y="64" width="230" height="34" rx="17" fill="#ec4899" fill-opacity="0.2" stroke="#ec4899" stroke-width="1.5" />
+  <text x="225" y="86" fill="#fce7f3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">TWITCH CREATOR OPSEC</text>
+  <text x="110" y="160" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+    <tspan x="110" dy="0">Twitch Extensions, Bots</tspan>
+    <tspan x="110" dy="54" fill="url(#titleGlow)">&amp; Moderator Hijack Defense</tspan>
+  </text>
+  <text x="110" y="272" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400">
+    <tspan x="110" dy="0">Auditing over-privileged panel extensions, third-party alert dashboards,</tspan>
+    <tspan x="110" dy="30">channel editor roles, and OBS overlay URLs before an attacker pivots live.</tspan>
+  </text>
+  <g transform="translate(110, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#f472b6" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#f472b6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">1</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Extension Risks</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Broadcaster &amp; Viewer</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Panels inject external iframes</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Viewer ID sharing leaks UID</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Dead extensions change hands</text>
+  </g>
+  <g transform="translate(460, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#ec4899" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#ec4899" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">2</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Bot &amp; Mod Pivots</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">OAuth &amp; Editor Traps</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Editors change stream titles</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Bot tokens carry chat/ban scope</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Alert dashboards leak secrets</text>
+  </g>
+  <g transform="translate(810, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#10b981" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">&#x2713;</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Zero-Trust Lock</text>
+    <text x="80" y="62" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Channel Hardening</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Prune /settings/connections</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Enforce TOTP/2FA on all mods</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Rotate OBS overlay &amp; stream key</text>
+  </g>
+  <text x="110" y="596" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">TRENDSWHEEL LAB ARCHITECTURE • FIELD VERIFIED</text>
+</svg>

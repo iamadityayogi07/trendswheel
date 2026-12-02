@@ -52,10 +52,11 @@ const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
     { id: 'social', label: 'Social Media How-To', pattern: /\b(whatsapp|instagram|facebook|twitter|tiktok|youtube|snapchat|discord|telegram)\b/i },
   ],
   apps: [
-    { id: 'ai', label: 'AI & Productivity', pattern: /\b(ai|llm|gpt|gemini|claude|copilot|productivity|notes|automation)\b/i },
-    { id: 'foss', label: 'FOSS & Open Source', pattern: /\b(foss|open[- ]source|f-droid|github|linux|libre)\b/i },
-    { id: 'privacy', label: 'Privacy & Security Apps', pattern: /\b(privacy|vpn|encrypted|password|2fa|authenticator|signal|proton|tracker)\b/i },
-    { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard)\b/i },
+    { id: 'ai', label: 'AI & Productivity', pattern: /\b(ai|llm|gpt|gemini|claude|copilot|productivity|notes|automation|whisper|ocr)\b/i },
+    { id: 'foss', label: 'FOSS & Open Source', pattern: /\b(foss|open[- ]source|f-droid|github|linux|libre|7-zip|qbittorrent|excalidraw|inkscap)\b/i },
+    { id: 'privacy', label: 'Privacy & Security Apps', pattern: /\b(privacy|vpn|encrypted|password|passkey|2fa|authenticator|signal|proton|tracker|exif|shred|firewall)\b/i },
+    { id: 'desktop', label: 'Desktop & Cross-Platform', pattern: /\b(windows|mac|macos|linux|desktop|pc|nas|docker|self[- ]hosted|ventoy|jellyfin|hwinfo|powertoys)\b/i },
+    { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker)\b/i },
   ],
   tech: [
     { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|chip|silicon|ram|battery|display|oled|usb)\b/i },

@@ -196,8 +196,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           {/* In-Article Segmented Body with Auto-Injected Ads */}
           <PostBody segments={segments} />
 
+          {/* Pre-FAQ In-Article Monetization Slot (only when FAQ block exists) */}
+          {post.faq.length > 0 && <AdUnit kind="inArticle" className="my-8" />}
+
           {/* Frequently Asked Questions */}
-          <div className="mt-10">
+          <div className="mt-8">
             <Faq items={post.faq} heading="Frequently Asked Questions (FAQs)" />
           </div>
 
@@ -263,6 +266,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               </div>
             </dl>
           </section>
+
+          {/* Upper-Fold Sidebar Display Ad #1 */}
+          <AdUnit kind="display" className="!my-0" />
 
           {/* Popular in this Category */}
           {popular.length > 0 && (
@@ -407,11 +413,17 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </section>
       )}
 
+      {/* Mid-Recirculation In-Feed Ad */}
+      <AdUnit kind="inFeed" className="my-10" />
+
       {/* Full-Width Recommended Reading: Related Categories & Recommended Guides (3 posts each) */}
       <RelatedCategories
         currentCategoryName={post.category.name}
         relatedCategories={relatedCategories}
       />
+
+      {/* Pre-Newsletter Display Ad */}
+      <AdUnit kind="display" className="my-10" />
 
       {/* Full-Width Bottom Dispatch Newsletter */}
       <div className="mt-12">

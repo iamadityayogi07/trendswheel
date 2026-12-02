@@ -61,10 +61,11 @@ home = open(os.path.join(out_dir, "index.html"), encoding="utf-8").read()
 arch = open(os.path.join(out_dir, "archive.html"), encoding="utf-8").read()
 howto = open(os.path.join(out_dir, "how-to.html"), encoding="utf-8").read()
 
+total_str = str(len(posts))
 print("Checked posts:", len(posts))
 print("Posts with dateModified:", json_mod, "| og:modified_time:", og_mod)
 print("JSON-LD errors:", json_ld_err, "| Date rule errors:", date_err, "| Meta errors:", meta_err)
-print("Home has 328:", "328" in home, "| Home has stale 248:", "248 guides" in home or "248+ Verified" in home)
-print("Archive has 328:", "328" in arch, "| Category ItemList:", '"@type":"ItemList"' in howto)
+print(f"Home has {total_str}:", total_str in home, "| Home has stale 248:", "248 guides" in home or "248+ Verified" in home)
+print(f"Archive has {total_str}:", total_str in arch, "| Category ItemList:", '"@type":"ItemList"' in howto)
 assert json_ld_err == 0 and date_err == 0 and meta_err == 0
 print("ALL RICH RESULTS & DATE CHECKS PASSED!")

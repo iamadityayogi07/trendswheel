@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <linearGradient id="diagBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="460" rx="18" fill="url(#diagBg)" />
+  <text x="55" y="56" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">USB-C PD 3.1 EPR 240W Negotiation &amp; Safety Pipeline</text>
+  <text x="55" y="88" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15">How Source, eMarker IC, and Sink verify 50V cable rating before enabling 48V / 5A</text>
+  <line x1="55" y1="108" x2="1145" y2="108" stroke="#1e293b" stroke-width="1.5" />
+  <g transform="translate(55, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 01</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">CC Attach Detect</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Rp/Rd resistor divider sets</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">5V VBUS &amp; powers VCONN</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Safe 5V Default Rail</text>
+  </g>
+  <g transform="translate(335, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 02</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">eMarker SOP' Query</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Source sends BMC packet at</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">300 kbps to cable IC</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Reads 50V / 5A VDO Flag</text>
+  </g>
+  <g transform="translate(615, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 03</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">EPR Enter &amp; AVS</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Source advertises 28/36/48V</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">plus 100mV AVS window</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Keep-Alive Every 250ms</text>
+  </g>
+  <g transform="translate(895, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#065f46" />
+    <text x="58" y="32" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 04</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">48V Power Ramp</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">GaN buck-boost ramps VBUS</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">while snubbers guard pins</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">240W Sustained (5A Max)</text>
+  </g>
+  <line x1="307" y1="242" x2="329" y2="242" stroke="#0284c7" stroke-width="3" />
+  <polygon points="331,242 321,236 321,248" fill="#0284c7" />
+  <line x1="587" y1="242" x2="609" y2="242" stroke="#0284c7" stroke-width="3" />
+  <polygon points="611,242 601,236 601,248" fill="#0284c7" />
+  <line x1="867" y1="242" x2="889" y2="242" stroke="#0284c7" stroke-width="3" />
+  <polygon points="891,242 881,236 881,248" fill="#0284c7" />
+  <rect x="55" y="376" width="1090" height="54" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="408" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">KEY ARCHITECTURE INSIGHT: Without an EPR-certified eMarker reply to SOP', the charger hard-caps output at 60W or 100W.</text>
+</svg>

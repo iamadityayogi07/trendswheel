@@ -48,7 +48,7 @@ export default function AdUnit({
           push();
         }
       },
-      { rootMargin: '300px 0px' },
+      { rootMargin: '600px 0px' },
     );
     io.observe(el);
     return () => io.disconnect();

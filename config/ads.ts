@@ -18,12 +18,13 @@ export const adMinHeight: Record<AdKind, number> = {
   display: 280,
   inArticle: 250,
   inFeed: 250,
-  leaderboard: 110,
+  leaderboard: 100,
 };
 
-/** Roughly one in-article ad per this many words, never above the cap. */
-export const WORDS_PER_AD = 350;
-export const MAX_IN_ARTICLE_ADS = 3;
-/** Paragraphs that must precede the first in-article ad / separate two ads. */
-export const FIRST_AD_AFTER_PARAGRAPHS = 3;
-export const PARAGRAPHS_BETWEEN_ADS = 5;
+/** Roughly one in-article ad per ~250 words, capped to keep strong UX alongside high viewability. */
+export const WORDS_PER_AD = 250;
+export const MAX_IN_ARTICLE_ADS = 6;
+/** Minimum plain-text character thresholds (chars) so ads never bunch up or appear before intro text. */
+export const FIRST_AD_MIN_CHARS = 750;
+export const MIN_CHARS_BETWEEN_ADS = 1200;
+export const END_AD_BUFFER_CHARS = 650;
