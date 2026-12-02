@@ -133,7 +133,7 @@ export default function ArchivePage() {
           </main>
 
           {/* Right Sidebar */}
-          <aside aria-label="Archive navigation and resources" className="space-y-6">
+          <aside aria-label="Archive navigation and resources" className="space-y-6 lg:self-stretch">
             {/* Quick Navigation Card */}
             <section className="rounded-2xl border border-line/80 bg-white p-5 shadow-2xs">
               <div className="flex items-center gap-2 border-b border-line/60 pb-3">
