@@ -126,14 +126,14 @@ export default function ArchivePage() {
         </header>
 
         {/* 2-Column Responsive Layout: Left Feed + Right Sticky Sidebar */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
           {/* Main Feed Column */}
           <main className="min-w-0">
             <ArchiveClient posts={posts} categories={categories} />
           </main>
 
           {/* Right Sidebar */}
-          <aside aria-label="Archive navigation and resources" className="space-y-6 lg:self-stretch">
+          <aside aria-label="Archive navigation and resources" className="min-w-0 space-y-6 lg:self-stretch">
             {/* Quick Navigation Card */}
             <section className="rounded-2xl border border-line/80 bg-white p-5 shadow-2xs">
               <div className="flex items-center gap-2 border-b border-line/60 pb-3">
@@ -208,7 +208,9 @@ export default function ArchivePage() {
             <CategoryNewsletter variant="sidebar" categoryName="TrendsWheel" />
 
             {/* High-RPM Sticky Display Ad */}
-            <AdUnit kind="display" className="!my-0 sticky top-28 z-10" />
+            <div className="sticky top-28 z-10">
+              <AdUnit kind="display" className="!my-0" />
+            </div>
           </aside>
         </div>
       </div>

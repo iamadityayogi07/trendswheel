@@ -65,9 +65,6 @@ export default function HomePage() {
         {/* Trending Highlights Strip */}
         <TrendingStrip posts={trending} />
 
-        {/* AdSense Placement #2: High-CTR Native In-Feed Unit */}
-        <AdUnit kind="inFeed" className="my-8" />
-
         {/* Latest In-Depth Guides Section */}
         <section className="mt-8" aria-labelledby="latest-heading">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line/80 pb-4">

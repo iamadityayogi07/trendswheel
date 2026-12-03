@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#450a0a" />
+      <stop offset="50%" stop-color="#1f2937" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+    <linearGradient id="titleGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="190" cy="140" r="170" fill="#ef4444" opacity="0.12" />
+  <circle cx="1040" cy="490" r="200" fill="#f87171" opacity="0.1" />
+  <rect x="110" y="64" width="230" height="34" rx="17" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="225" y="86" fill="#fee2e2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">INSTAGRAM AUDIT</text>
+  <text x="110" y="160" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+    <tspan x="110" dy="0">Instagram Trial Reels,</tspan>
+    <tspan x="110" dy="54" fill="url(#titleGlow)">Notes &amp; Map Leak Audit</tspan>
+  </text>
+  <text x="110" y="272" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400">
+    <tspan x="110" dy="0">Why Trial Reels, Notes on Reels, Close Friends, and Friend Map bypass</tspan>
+    <tspan x="110" dy="30">naive expectations of a Private Account and leak posts or locations.</tspan>
+  </text>
+  <g transform="translate(110, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#f87171" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">1</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Trial Reels Trap</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Non-Follower Reach</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Shown first to non-followers</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Followers still see via shares</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Auto-promote flips to all</text>
+  </g>
+  <g transform="translate(460, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#ef4444" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#ef4444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">2</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Notes &amp; Map Leaks</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Silent Broadcasts</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Friend Map pings last active</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Notes on Reels go to mutuals</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Add Yours templates expose all</text>
+  </g>
+  <g transform="translate(810, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#10b981" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">&#x2713;</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Audience Lockdown</text>
+    <text x="80" y="62" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Per-Feature Locks</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Set Friend Map to Nobody</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Disable Notes on posts/Reels</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Prune Close Friends monthly</text>
+  </g>
+  <text x="110" y="596" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">TRENDSWHEEL LAB ARCHITECTURE • FIELD VERIFIED</text>
+</svg>

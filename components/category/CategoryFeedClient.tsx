@@ -183,7 +183,7 @@ export default function CategoryFeedClient({
   return (
     <div className="mt-8 grid gap-7 lg:grid-cols-[240px_minmax(0,1fr)_300px] xl:grid-cols-[260px_minmax(0,1fr)_310px]">
       {/* LEFT SIDEBAR: Topic Filters + Mini Newsletter + Follow */}
-      <aside aria-label="Category filters and updates" className="space-y-6">
+      <aside aria-label="Category filters and updates" className="min-w-0 space-y-6 order-2 lg:order-1 lg:self-stretch">
         {/* Subtopic Filter Card */}
         <section className="rounded-2xl border border-line/80 bg-white p-4 shadow-2xs">
           <div className="flex items-center gap-2 border-b border-line/60 pb-3">
@@ -285,7 +285,7 @@ export default function CategoryFeedClient({
       </aside>
 
       {/* CENTER COLUMN: Horizontal Feed + Mid-Stream Ad + Load More */}
-      <div className="min-w-0">
+      <div className="min-w-0 order-1 lg:order-2">
         {/* Feed Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/80 pb-3">
           <h2 className="font-display text-lg sm:text-xl font-bold text-ink relative after:absolute after:-bottom-[13px] after:left-0 after:w-20 after:h-[2.5px] after:bg-brand">
@@ -382,8 +382,8 @@ export default function CategoryFeedClient({
                 </div>
               </article>
 
-              {/* Strategic In-Feed Ads: after 3rd article, then every 8 articles as user loads more */}
-              {(idx === 2 || (idx > 2 && (idx - 2) % 8 === 0)) && (
+              {/* Strategic In-Feed Ads: after 3rd article, then every 10 articles as user loads more */}
+              {(idx === 2 || (idx > 2 && (idx - 2) % 10 === 0)) && (
                 <AdUnit key={`feed-ad-${idx}`} kind="inFeed" className="!my-4" />
               )}
             </Fragment>
@@ -404,8 +404,8 @@ export default function CategoryFeedClient({
         )}
       </div>
 
-      {/* RIGHT SIDEBAR: Popular + Display Ad + Explore Categories + Latest + Sticky Ad */}
-      <aside aria-label="Popular and related guides" className="space-y-6 h-full">
+      {/* RIGHT SIDEBAR: Popular + Explore Categories + Latest + Sticky Ad */}
+      <aside aria-label="Popular and related guides" className="min-w-0 space-y-6 order-3 lg:order-3 lg:self-stretch">
         {/* Popular Guides Card */}
         {popular.length > 0 && (
           <section className="rounded-2xl border border-line/80 bg-white p-5 shadow-2xs">
@@ -436,7 +436,7 @@ export default function CategoryFeedClient({
                       loading="lazy"
                       className="w-16 h-11 shrink-0 rounded-lg object-cover bg-surface-2"
                     />
-                    <span className="font-display text-sm font-bold leading-snug text-ink group-hover:text-brand-strong transition">
+                    <span className="min-w-0 flex-1 font-display text-sm font-bold leading-snug text-ink group-hover:text-brand-strong transition">
                       {p.title}
                     </span>
                   </Link>
@@ -445,9 +445,6 @@ export default function CategoryFeedClient({
             </ul>
           </section>
         )}
-
-        {/* Sidebar AdSense Display Unit */}
-        <AdUnit kind="display" className="!my-0" />
 
         {/* Explore Categories Card (2x2 grid) */}
         <section className="rounded-2xl border border-line/80 bg-white p-5 shadow-2xs">
@@ -518,7 +515,7 @@ export default function CategoryFeedClient({
                       loading="lazy"
                       className="w-16 h-11 shrink-0 rounded-lg object-cover bg-surface-2"
                     />
-                    <span className="font-display text-sm font-bold leading-snug text-ink group-hover:text-brand-strong transition">
+                    <span className="min-w-0 flex-1 font-display text-sm font-bold leading-snug text-ink group-hover:text-brand-strong transition">
                       {p.title}
                     </span>
                   </Link>
