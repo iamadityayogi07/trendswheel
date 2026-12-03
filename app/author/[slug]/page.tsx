@@ -60,7 +60,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
       </section>
 
       {popular.length > 0 && (
-        <aside aria-label="Sidebar" className="lg:mt-10">
+        <aside aria-label="Sidebar" className="min-w-0 space-y-6 lg:mt-10 lg:self-stretch">
           <section aria-labelledby="popular" className="rounded-2xl border border-line bg-white p-5 shadow-sm">
             <h2 id="popular" className="font-display flex items-center gap-2.5 text-xl font-bold">
               <span className="h-6 w-1.5 rounded-full bg-brand" aria-hidden="true" />
@@ -74,9 +74,8 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
               ))}
             </ul>
           </section>
-          <AdUnit kind="display" className="!mb-0" />
-          <div className="sticky top-24">
-            <AdUnit kind="display" className="!mt-0" />
+          <div className="sticky top-28 z-10">
+            <AdUnit kind="display" className="!my-0" />
           </div>
         </aside>
       )}

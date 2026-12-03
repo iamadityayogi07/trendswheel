@@ -7,9 +7,9 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
     <nav aria-label="Breadcrumb" className="text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((c, i) => (
-          <li key={c.name} className="flex min-w-0 items-center gap-2">
+          <li key={c.name} className="flex min-w-0 max-w-full items-center gap-2">
             {c.href ? (
-              <Link href={c.href} className="inline-flex min-h-8 items-center no-underline hover:text-brand-strong hover:underline">
+              <Link href={c.href} className="inline-flex min-h-8 shrink-0 items-center no-underline hover:text-brand-strong hover:underline">
                 {c.name}
               </Link>
             ) : (

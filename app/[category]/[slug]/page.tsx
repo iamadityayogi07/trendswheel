@@ -196,11 +196,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           {/* In-Article Segmented Body with Auto-Injected Ads */}
           <PostBody segments={segments} />
 
-          {/* Pre-FAQ In-Article Monetization Slot (only when FAQ block exists) */}
-          {post.faq.length > 0 && <AdUnit kind="inArticle" className="my-8" />}
-
           {/* Frequently Asked Questions */}
-          <div className="mt-8">
+          <div className="mt-10">
             <Faq items={post.faq} heading="Frequently Asked Questions (FAQs)" />
           </div>
 
@@ -231,8 +228,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <AdUnit kind="display" className="my-8" />
         </article>
 
-        {/* Right Sidebar: Quick Facts, Popular, Ads, Explore, Sticky Ad */}
-        <aside className="space-y-6 h-full" aria-label="Article Sidebar">
+        {/* Right Sidebar: Quick Facts, Popular, Explore Categories, Get New Guides, Sticky Ad */}
+        <aside className="min-w-0 space-y-6 h-full" aria-label="Article Sidebar">
           {/* Guide Quick Facts / Lab Bench Card */}
           <section className="rounded-2xl border border-line/80 bg-white p-5 shadow-2xs">
             <div className="flex items-center gap-2 border-b border-line/60 pb-3">
@@ -266,9 +263,6 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               </div>
             </dl>
           </section>
-
-          {/* Upper-Fold Sidebar Display Ad #1 */}
-          <AdUnit kind="display" className="!my-0" />
 
           {/* Popular in this Category */}
           {popular.length > 0 && (
@@ -312,9 +306,6 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               </ul>
             </section>
           )}
-
-          {/* Sidebar Display Ad #1 */}
-          <AdUnit kind="display" className="!my-0" />
 
           {/* Explore Categories (2x2 Grid) */}
           <section className="rounded-2xl border border-line/80 bg-white p-5 shadow-2xs">
@@ -412,9 +403,6 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           </div>
         </section>
       )}
-
-      {/* Mid-Recirculation In-Feed Ad */}
-      <AdUnit kind="inFeed" className="my-10" />
 
       {/* Full-Width Recommended Reading: Related Categories & Recommended Guides (3 posts each) */}
       <RelatedCategories
