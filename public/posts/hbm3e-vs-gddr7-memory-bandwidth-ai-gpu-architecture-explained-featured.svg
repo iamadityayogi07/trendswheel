@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="50%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="titleGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="190" cy="140" r="170" fill="#0284c7" opacity="0.12" />
+  <circle cx="1040" cy="490" r="200" fill="#7dd3fc" opacity="0.1" />
+  <rect x="110" y="64" width="230" height="34" rx="17" fill="#0284c7" fill-opacity="0.2" stroke="#0284c7" stroke-width="1.5" />
+  <text x="225" y="86" fill="#e0f2fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">GPU MEMORY 2026</text>
+  <text x="110" y="160" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+    <tspan x="110" dy="0">HBM3E vs GDDR7 Architecture</tspan>
+    <tspan x="110" dy="54" fill="url(#titleGlow)">CoWoS 1024-Bit vs PAM3 32 Gbps</tspan>
+  </text>
+  <text x="110" y="272" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400">
+    <tspan x="110" dy="0">Why AI accelerators stack 12-Hi DRAM dies on silicon interposers while</tspan>
+    <tspan x="110" dy="30">gaming GPUs push 3-level PAM3 across PCB traces for cost-per-GB scaling.</tspan>
+  </text>
+  <g transform="translate(110, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#7dd3fc" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">1</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">HBM3E 12-Hi Stack</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">1024-Bit Wide Bus</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; 9.6 Gbps/pin x 1024 = 1.2 TB/s</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; CoWoS interposer + TSVs</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; ~3.5 pJ/bit energy efficiency</text>
+  </g>
+  <g transform="translate(460, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#334155" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#0284c7" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#0284c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">2</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">GDDR7 Discrete</text>
+    <text x="80" y="62" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">PAM3 32 Gbps/Pin</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; 32-bit bus per 266-FBGA chip</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; 1.5 bits/cycle PAM3 modulation</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; Standard PCB, zero interposer</text>
+  </g>
+  <g transform="translate(810, 365)">
+    <rect width="280" height="190" rx="16" fill="#1e293b" fill-opacity="0.82" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="44" cy="46" r="22" fill="#10b981" fill-opacity="0.2" />
+    <text x="44" y="53" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" text-anchor="middle">&#x2713;</text>
+    <text x="80" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Workload Split</text>
+    <text x="80" y="62" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">KV Cache vs Cost/GB</text>
+    <text x="22" y="104" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; HBM3E: 36GB/stack AI density</text>
+    <text x="22" y="132" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; GDDR7: 16/24Gb dies, 512-bit max</text>
+    <text x="22" y="160" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">&#x2022; 4-6x lower $/GB on GDDR7</text>
+  </g>
+  <text x="110" y="596" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">TRENDSWHEEL LAB ARCHITECTURE • FIELD VERIFIED</text>
+</svg>

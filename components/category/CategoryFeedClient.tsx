@@ -60,10 +60,10 @@ const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
     { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker|dictionary|kiwix|calorie|nutrition|rss)\b/i },
   ],
   tech: [
-    { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|chip|silicon|ram|battery|display|oled|usb)\b/i },
-    { id: 'security', label: 'Security & Forensics', pattern: /\b(security|forensic|privacy|encryption|zero[- ]day|malware|telemetry|opsec)\b/i },
-    { id: 'network', label: 'Networking & 6G', pattern: /\b(5g|6g|wifi|bluetooth|dns|quic|http|webrtc|router|satellite)\b/i },
-    { id: 'os', label: 'OS & Architecture', pattern: /\b(android|linux|kernel|aosp|windows|filesystem|sandbox|virtualization)\b/i },
+    { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|tpu|chip|silicon|ram|hbm|gddr|camm|battery|sodium|display|oled|pentile|e-ink|dsc|usb|gaafet|finfet|lithography|euv|powervia|fingerprint)\b/i },
+    { id: 'security', label: 'Security & Forensics', pattern: /\b(security|forensic|privacy|encryption|zero[- ]day|malware|telemetry|opsec|confidential|tdx|sev-snp|sandbox|strongbox|tee|rust|memory-safe|passkey|attestation|rpki)\b/i },
+    { id: 'network', label: 'Networking & 6G', pattern: /\b(5g|6g|wifi|wi-fi|bluetooth|dns|quic|http|webrtc|router|satellite|mptcp|wireguard|vpn|bgp|tailscale|gnss|gps|qpack|hpack|ebpf|xdp)\b/i },
+    { id: 'os', label: 'OS & Architecture', pattern: /\b(android|linux|kernel|aosp|windows|filesystem|apfs|ntfs|btrfs|ext4|sandbox|virtualization|wasm|webassembly|wasi|sqlite|zstd|compression|crdt|local-first)\b/i },
   ],
   social: [
     { id: 'privacy', label: 'Privacy & OPSEC', pattern: /\b(privacy|exif|metadata|geofenc|opsec|opt[- ]out|scraping|tracking|leak)\b/i },
