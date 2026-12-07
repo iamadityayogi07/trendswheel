@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <linearGradient id="diagBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="460" rx="18" fill="url(#diagBg)" />
+  <text x="55" y="56" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">Zero-Telemetry Calorie, Barcode &amp; Local JSON Backup Pipeline</text>
+  <text x="55" y="88" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15">Replacing cloud-monetized diet apps with offline food databases and user-owned storage</text>
+  <line x1="55" y1="108" x2="1145" y2="108" stroke="#1e293b" stroke-width="1.5" />
+  <g transform="translate(55, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 01</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">1. Scan Locally</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Read EAN/UPC via offline</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">ZXing without ad SDKs</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Zero Camera Upload</text>
+  </g>
+  <g transform="translate(335, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 02</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">2. Query Open Data</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Fetch macros from OpenFood-</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Facts or personal USDA key</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">No User Profiling</text>
+  </g>
+  <g transform="translate(615, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 03</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">3. Store in SQLite</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Write meals, macros &amp; weight</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">to local encrypted disk</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">100% Offline Ready</text>
+  </g>
+  <g transform="translate(895, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#065f46" />
+    <text x="58" y="32" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 04</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">4. Sync JSON Backup</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Export JSON snapshots via</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Syncthing or Nextcloud</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Full Portability</text>
+  </g>
+  <line x1="307" y1="242" x2="329" y2="242" stroke="#0ea5e9" stroke-width="3" />
+  <polygon points="331,242 321,236 321,248" fill="#0ea5e9" />
+  <line x1="587" y1="242" x2="609" y2="242" stroke="#0ea5e9" stroke-width="3" />
+  <polygon points="611,242 601,236 601,248" fill="#0ea5e9" />
+  <line x1="867" y1="242" x2="889" y2="242" stroke="#0ea5e9" stroke-width="3" />
+  <polygon points="891,242 881,236 881,248" fill="#0ea5e9" />
+  <rect x="55" y="376" width="1090" height="54" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="408" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">KEY ARCHITECTURE INSIGHT: Keep logs in local SQLite/JSON; limit lookups to OpenFoodFacts or personal USDA keys.</text>
+</svg>

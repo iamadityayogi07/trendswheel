@@ -225,6 +225,22 @@ def save_batch(posts, valid_new_routes=None):
         if words < 1550:
             raise ValueError(f"Post {p['id']} ({slug}) has only {words} words (need >= 1550)")
 
+        # 4b. Check 100-word keyword-rich lead description & first paragraph when >= 532
+        if p["id"] >= 532:
+            desc_words = len(strip_tags(p["description"]).split())
+            if desc_words < 80 or desc_words > 140:
+                raise ValueError(f"Post {p['id']} ({slug}) description has {desc_words} words (target ~100 words, 80-140)")
+            m_first_p = re.search(r"<p[^>]*>([\s\S]*?)</p>", p["html"])
+            first_p_words = len(strip_tags(m_first_p.group(1)).split()) if m_first_p else 0
+            if first_p_words < 80 or first_p_words > 145:
+                raise ValueError(f"Post {p['id']} ({slug}) first <p> has {first_p_words} words (target ~100 words, 80-145)")
+            if "<aside" in p["html"].lower():
+                raise ValueError(f"Post {p['id']} ({slug}) contains <aside> tag inside html (use <div class=\"callout\"> instead)")
+            if '"' in p["title"]:
+                raise ValueError(f"Post {p['id']} ({slug}) title contains double quote character")
+            if '"' in p["metaDescription"]:
+                raise ValueError(f"Post {p['id']} ({slug}) metaDescription contains double quote character")
+
         # 5. Check identical dates (published only)
         assert p["publishedAt"] == p["updatedAt"], f"Dates differ on new post {p['id']}"
 

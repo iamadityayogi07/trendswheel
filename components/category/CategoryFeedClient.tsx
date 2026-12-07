@@ -45,18 +45,19 @@ type SubtopicRule = {
 
 const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
   'how-to': [
-    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery)\b/i },
-    { id: 'windows', label: 'Windows & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop)\b/i },
-    { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop)\b/i },
-    { id: 'web', label: 'Internet & Web', pattern: /\b(wifi|router|dns|vpn|webrtc|browser|chrome|firefox|gmail|email|network)\b/i },
+    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space)\b/i },
+    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|printer|bsod|dism|sfc|bitlocker|macos|apfs|disk utility|realtek|pdf)\b/i },
+    { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop|lightning)\b/i },
+    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|webrtc|browser|chrome|firefox|gmail|email|network|nat|cgnat|mtu|isp)\b/i },
+    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|aadhaar|pan|ckyc|2fa|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery)\b/i },
     { id: 'social', label: 'Social Media How-To', pattern: /\b(whatsapp|instagram|facebook|twitter|tiktok|youtube|snapchat|discord|telegram)\b/i },
   ],
   apps: [
-    { id: 'ai', label: 'AI & Productivity', pattern: /\b(ai|llm|gpt|gemini|claude|copilot|productivity|notes|automation|whisper|ocr)\b/i },
-    { id: 'foss', label: 'FOSS & Open Source', pattern: /\b(foss|open[- ]source|f-droid|github|linux|libre|7-zip|qbittorrent|excalidraw|inkscap)\b/i },
-    { id: 'privacy', label: 'Privacy & Security Apps', pattern: /\b(privacy|vpn|encrypted|password|passkey|2fa|authenticator|signal|proton|tracker|exif|shred|firewall)\b/i },
-    { id: 'desktop', label: 'Desktop & Cross-Platform', pattern: /\b(windows|mac|macos|linux|desktop|pc|nas|docker|self[- ]hosted|ventoy|jellyfin|hwinfo|powertoys)\b/i },
-    { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker)\b/i },
+    { id: 'ai', label: 'AI & Productivity', pattern: /\b(ai|llm|gpt|gemini|claude|copilot|productivity|notes|automation|whisper|ocr|zotero|handwriting|anki|flashcard|tts|voice|upscal|calendar|office)\b/i },
+    { id: 'foss', label: 'FOSS & Open Source', pattern: /\b(foss|open[- ]source|f-droid|github|linux|libre|7-zip|qbittorrent|excalidraw|inkscap|kdenlive|shotcut|freecad|blender|git|thunderbird|betterbird)\b/i },
+    { id: 'privacy', label: 'Privacy & Security Apps', pattern: /\b(privacy|vpn|encrypted|password|passkey|2fa|authenticator|signal|proton|tracker|exif|shred|firewall|browser|librewolf|mullvad|malware|health)\b/i },
+    { id: 'desktop', label: 'Desktop & Self-Hosted', pattern: /\b(windows|mac|macos|linux|desktop|pc|nas|docker|self[- ]hosted|ventoy|jellyfin|hwinfo|powertoys|nextcloud|uptime|sql|ssh|vm|virtual|invoice|video|audio|daw)\b/i },
+    { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker|dictionary|kiwix|calorie|nutrition|rss)\b/i },
   ],
   tech: [
     { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|chip|silicon|ram|battery|display|oled|usb)\b/i },
@@ -122,7 +123,7 @@ export default function CategoryFeedClient({
   const [sortBy, setSortBy] = useState<'latest' | 'popular' | 'alpha'>('latest');
   const [shown, setShown] = useState<number>(INITIAL_COUNT);
 
-  const rules = subtopicRulesByCategory[category.slug] || [];
+  const rules = useMemo(() => subtopicRulesByCategory[category.slug] || [], [category.slug]);
 
   // Compute topic counts cleanly
   const topicBuckets = useMemo(() => {
