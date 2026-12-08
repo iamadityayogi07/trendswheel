@@ -11,7 +11,7 @@ export default function Header() {
   const totalPosts = getAllPosts().length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/95 backdrop-blur-md transition-shadow">
+    <header className="sticky top-0 z-[1000] isolate border-b border-line/80 bg-white/95 backdrop-blur-md transition-shadow">
       {/* Top Editorial Utility Bar */}
       <div className="border-b border-line/60 bg-surface-2/80 px-4 py-2 text-xs text-muted">
         <div className="container-page flex items-center justify-between gap-4">
@@ -33,8 +33,7 @@ export default function Header() {
               href={archiveUrl()}
               className="text-ink-2 no-underline hover:text-brand-strong transition inline-flex items-center gap-1.5"
             >
-              <span className="font-bold text-ink">{totalPosts}</span>
-              <span>Guides in Library</span>
+              <span>All Guides</span>
             </Link>
             <span className="text-line" aria-hidden="true">
               •

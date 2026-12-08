@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Category, Post } from '@/lib/content';
-import { categoryUrl, postUrl } from '@/lib/url';
+import { categoryUrl } from '@/lib/url';
 import PostCard from '@/components/post/PostCard';
 
 type Props = {
@@ -16,7 +16,7 @@ const categoryDescriptions: Record<string, string> = {
   'social': 'Platform privacy audits, tracking defense, forensic metadata, and zero-trust security.',
 };
 
-export default function CategoryHubSection({ category, posts, totalCount }: Props) {
+export default function CategoryHubSection({ category, posts }: Props) {
   if (!posts || posts.length === 0) return null;
 
   const href = categoryUrl(category.slug);
@@ -29,9 +29,6 @@ export default function CategoryHubSection({ category, posts, totalCount }: Prop
         <div>
           <div className="flex items-center gap-2.5">
             <span className={chipClass}>{category.name}</span>
-            <span className="text-xs font-semibold text-muted">
-              {totalCount} Verified Guides
-            </span>
           </div>
           <h2 id={`cat-heading-${category.slug}`} className="font-display mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {category.name} Hub

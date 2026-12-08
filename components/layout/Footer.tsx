@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getAllPosts, getCategories, getSite } from '@/lib/content';
+import { getCategories, getSite } from '@/lib/content';
 import { archiveUrl, categoryUrl, homeUrl, staticPageUrl } from '@/lib/url';
 import FooterNewsletter from './FooterNewsletter';
 
@@ -9,7 +9,6 @@ const socialCardStyle =
 export default function Footer() {
   const site = getSite();
   const categories = getCategories();
-  const totalPosts = getAllPosts().length;
 
   const socialLinks = {
     linkedin: site.social?.linkedin || 'https://www.linkedin.com/company/trendswheel/',
@@ -47,7 +46,7 @@ export default function Footer() {
                 <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500 text-white text-[9px] font-bold">
                   ✓
                 </span>
-                <span>{totalPosts}+ Verified Guides</span>
+                <span>Lab-Verified Guides</span>
               </span>
               <span className="text-muted/60" aria-hidden="true">|</span>
               <span>1.2M+ Monthly Reads</span>

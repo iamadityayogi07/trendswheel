@@ -57,7 +57,7 @@ export default function RelatedCategories({
 
       {/* Category Groups: 3 Posts Each */}
       <div className="mt-8 space-y-12">
-        {relatedCategories.map(({ category, posts, totalCount }) => {
+        {relatedCategories.map(({ category, posts }) => {
           const href = categoryUrl(category.slug);
           const desc = categoryDescriptions[category.slug] || category.metaDescription;
 
@@ -68,9 +68,6 @@ export default function RelatedCategories({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className={`chip chip-${category.slug}`}>
                     {category.name}
-                  </span>
-                  <span className="text-xs font-semibold text-muted">
-                    {totalCount} Verified Guides
                   </span>
                   <span className="hidden md:inline text-xs text-ink-2/80">
                     — {desc}
