@@ -11,7 +11,14 @@ declare global {
 
 const KEY = 'cookiesAccepted';
 
-/** Same behaviour as the old site: a small notice; Accept grants analytics/ad storage via Consent Mode. */
+const GRANTED = {
+  ad_storage: 'granted',
+  ad_user_data: 'granted',
+  ad_personalization: 'granted',
+  analytics_storage: 'granted',
+} as const;
+
+/** Consent banner granting full Consent Mode v2 signals on Accept. */
 export default function ConsentBanner() {
   const [show, setShow] = useState(false);
 
@@ -24,7 +31,7 @@ export default function ConsentBanner() {
       } catch {
         /* storage blocked */
       }
-      if (accepted) window.gtag?.('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted' });
+      if (accepted) window.gtag?.('consent', 'update', GRANTED);
       else setShow(true);
     }, 0);
     return () => clearTimeout(t);
@@ -32,7 +39,7 @@ export default function ConsentBanner() {
 
   if (!show) return null;
   const accept = () => {
-    window.gtag?.('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted' });
+    window.gtag?.('consent', 'update', GRANTED);
     try {
       localStorage.setItem(KEY, 'true');
     } catch {
@@ -41,16 +48,16 @@ export default function ConsentBanner() {
     setShow(false);
   };
   return (
-    <div role="region" aria-label="Cookie notice" className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-surface p-3 shadow-[0_-4px_20px_rgb(0_0_0/12%)]">
-      <div className="container-page flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-        <p className="text-sm text-ink-2">
+    <div role="region" aria-label="Cookie notice" className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-surface/95 backdrop-blur-xs py-2 px-3 shadow-[0_-4px_20px_rgb(0_0_0/10%)]">
+      <div className="container-page flex items-center justify-between gap-3">
+        <p className="text-xs sm:text-sm text-ink-2 leading-snug">
           We use cookies to improve your experience. By using our site, you agree to our{' '}
           <Link href="/privacy-policy" className="font-semibold text-brand-strong underline">
             Privacy Policy
           </Link>
           .
         </p>
-        <button type="button" onClick={accept} className="btn shrink-0">
+        <button type="button" onClick={accept} className="btn !min-h-9 !px-4 text-xs shrink-0">
           Accept
         </button>
       </div>

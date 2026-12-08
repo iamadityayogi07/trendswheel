@@ -24,7 +24,7 @@ export const adMinHeight: Record<AdKind, number> = {
 /** Balanced in-article density: ~1 ad per 350 words, capped at 4 for high fill rate & clean UX. */
 export const WORDS_PER_AD = 350;
 export const MAX_IN_ARTICLE_ADS = 4;
-/** Minimum plain-text character thresholds (chars) so ads never bunch up or appear before intro text. */
-export const FIRST_AD_MIN_CHARS = 850;
-export const MIN_CHARS_BETWEEN_ADS = 1600;
-export const END_AD_BUFFER_CHARS = 700;
+/** Minimum plain-text character thresholds (chars) so ads place early for mobile viewability without bunching. */
+export const FIRST_AD_MIN_CHARS = 480;
+export const MIN_CHARS_BETWEEN_ADS = 1200;
+export const END_AD_BUFFER_CHARS = 600;

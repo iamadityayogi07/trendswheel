@@ -11,7 +11,7 @@ declare global {
 
 /**
  * One AdSense unit with guaranteed min-height (0 CLS) and clear editorial labeling.
- * The unit is pushed once when it approaches viewport (300px rootMargin) for optimal viewability and speed.
+ * Above-the-fold leaderboards push immediately; in-content units trigger at 200px rootMargin for higher viewability.
  */
 export default function AdUnit({
   kind = 'display',
@@ -37,7 +37,7 @@ export default function AdUnit({
         /* ad blockers / script not loaded */
       }
     };
-    if (!('IntersectionObserver' in window)) {
+    if (kind === 'leaderboard' || !('IntersectionObserver' in window)) {
       push();
       return;
     }
@@ -48,11 +48,11 @@ export default function AdUnit({
           push();
         }
       },
-      { rootMargin: '600px 0px' },
+      { rootMargin: '200px 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [slot]);
+  }, [kind, slot]);
 
   if (!slot) return null;
 
@@ -64,7 +64,7 @@ export default function AdUnit({
       ref={box}
       style={{ minHeight: adMinHeight[kind] }}
     >
-      <div className="flex items-center justify-center overflow-hidden">
+      <div className="flex w-full items-center justify-center overflow-hidden">
         {kind === 'inArticle' && (
           <ins {...common} style={{ display: 'block', textAlign: 'center', width: '100%' }} data-ad-layout="in-article" data-ad-format="fluid" />
         )}
