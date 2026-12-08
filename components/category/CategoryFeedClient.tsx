@@ -45,19 +45,19 @@ type SubtopicRule = {
 
 const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
   'how-to': [
-    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space)\b/i },
-    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|printer|bsod|dism|sfc|bitlocker|macos|apfs|disk utility|realtek|pdf)\b/i },
+    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space|chromecast|doze|fcm)\b/i },
+    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|usb-c|printer|bsod|dism|sfc|bitlocker|macos|apfs|disk utility|realtek|pdf|grub|dual-boot|ubuntu|linux|mbr|gpt|secure boot|tpm|taskbar|bluetooth|cleartype|dpi|thermal paste|cooling)\b/i },
     { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop|lightning)\b/i },
-    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|webrtc|browser|chrome|firefox|gmail|email|network|nat|cgnat|mtu|isp)\b/i },
-    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|aadhaar|pan|ckyc|2fa|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery)\b/i },
+    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|wireguard|vlan|webrtc|browser|chrome|firefox|gmail|email|network|nat|cgnat|mtu|isp|packet loss|mtr|pingplotter|dhcp|ssh)\b/i },
+    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|aadhaar|pan|ckyc|2fa|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery|backup|3-2-1|mnp|cibil|digital arrest|rbi)\b/i },
     { id: 'social', label: 'Social Media How-To', pattern: /\b(whatsapp|instagram|facebook|twitter|tiktok|youtube|snapchat|discord|telegram)\b/i },
   ],
   apps: [
-    { id: 'ai', label: 'AI & Productivity', pattern: /\b(ai|llm|gpt|gemini|claude|copilot|productivity|notes|automation|whisper|ocr|zotero|handwriting|anki|flashcard|tts|voice|upscal|calendar|office)\b/i },
-    { id: 'foss', label: 'FOSS & Open Source', pattern: /\b(foss|open[- ]source|f-droid|github|linux|libre|7-zip|qbittorrent|excalidraw|inkscap|kdenlive|shotcut|freecad|blender|git|thunderbird|betterbird)\b/i },
-    { id: 'privacy', label: 'Privacy & Security Apps', pattern: /\b(privacy|vpn|encrypted|password|passkey|2fa|authenticator|signal|proton|tracker|exif|shred|firewall|browser|librewolf|mullvad|malware|health)\b/i },
-    { id: 'desktop', label: 'Desktop & Self-Hosted', pattern: /\b(windows|mac|macos|linux|desktop|pc|nas|docker|self[- ]hosted|ventoy|jellyfin|hwinfo|powertoys|nextcloud|uptime|sql|ssh|vm|virtual|invoice|video|audio|daw)\b/i },
-    { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker|dictionary|kiwix|calorie|nutrition|rss)\b/i },
+    { id: 'ai', label: 'AI & Productivity', pattern: /\b(ai|llm|gpt|gemini|claude|copilot|ollama|continue|cline|productivity|notes|automation|whisper|ocr|zotero|handwriting|anki|flashcard|tts|voice|upscal|calendar|office|mind map|freeplane|pomodoro|kanban|vikunja|cal\.com)\b/i },
+    { id: 'foss', label: 'FOSS & Open Source', pattern: /\b(foss|open[- ]source|f-droid|github|linux|libre|7-zip|qbittorrent|excalidraw|inkscap|gimp|krita|kdenlive|shotcut|freecad|blender|git|thunderbird|betterbird|meld|winmerge|lnav|devtoys|anytype|appflowy|fossify|calibre|sigil|picard|beets)\b/i },
+    { id: 'privacy', label: 'Privacy & Security Apps', pattern: /\b(privacy|vpn|encrypt|encryption|encrypted|cryptomator|veracrypt|picocrypt|password|passkey|2fa|authenticator|signal|proton|tracker|exif|shred|firewall|browser|librewolf|mullvad|malware|health|nmap|zenmap)\b/i },
+    { id: 'desktop', label: 'Desktop & Self-Hosted', pattern: /\b(windows|mac|macos|linux|desktop|pc|nas|docker|podman|orbstack|colima|rancher|self[- ]hosted|homelab|homepage|homarr|heimdall|ventoy|jellyfin|hwinfo|powertoys|nextcloud|uptime|sql|ssh|vm|virtual|invoice|video|audio|daw|rustdesk|autoruns|crystaldisk|everything|kanata|karabiner|deskflow|kvm|rectangle)\b/i },
+    { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker|dictionary|kiwix|calorie|nutrition|rss|fossify|unitto|numworks|qr|barcode|futo|stopwatch|dialer|sms)\b/i },
   ],
   tech: [
     { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|tpu|chip|silicon|ram|hbm|gddr|camm|battery|sodium|display|oled|pentile|e-ink|dsc|usb|gaafet|finfet|lithography|euv|powervia|fingerprint)\b/i },
