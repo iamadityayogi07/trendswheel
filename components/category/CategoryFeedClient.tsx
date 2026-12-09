@@ -45,11 +45,11 @@ type SubtopicRule = {
 
 const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
   'how-to': [
-    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space|chromecast|doze|fcm)\b/i },
-    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|usb-c|printer|bsod|dism|sfc|bitlocker|macos|apfs|disk utility|realtek|pdf|grub|dual-boot|ubuntu|linux|mbr|gpt|secure boot|tpm|taskbar|bluetooth|cleartype|dpi|thermal paste|cooling)\b/i },
-    { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop|lightning)\b/i },
-    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|wireguard|vlan|webrtc|browser|chrome|firefox|gmail|email|network|nat|cgnat|mtu|isp|packet loss|mtr|pingplotter|dhcp|ssh)\b/i },
-    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|aadhaar|pan|ckyc|2fa|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery|backup|3-2-1|mnp|cibil|digital arrest|rbi)\b/i },
+    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space|chromecast|doze|fcm|mtp|gyroscope|proximity|dualsense|xbox|controller)\b/i },
+    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|usb-c|printer|bsod|dism|sfc|bitlocker|macos|macbook|apfs|disk utility|realtek|pdf|grub|dual-boot|ubuntu|linux|mbr|gpt|secure boot|tpm|taskbar|bluetooth|cleartype|dpi|thermal paste|cooling|wsl2|vhdx|defender|partition|resizable bar|hags|ntfs|ext4|exfat|ddrescue|ram)\b/i },
+    { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop|lightning|hotspot|truedepth|face id)\b/i },
+    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|wireguard|vlan|webrtc|browser|chrome|edge|firefox|gmail|email|network|nat|cgnat|mtu|isp|packet loss|mtr|pingplotter|dhcp|ssh|smb|smb3|nas|ethernet|cat6|spf|dkim|dmarc|ipv6|iperf3|caddy|cloudflare tunnel|reverse proxy)\b/i },
+    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|gpay|aadhaar|pan|ckyc|2fa|authenticator|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery|backup|3-2-1|mnp|cibil|digital arrest|rbi|exif|screen share|email header)\b/i },
     { id: 'social', label: 'Social Media How-To', pattern: /\b(whatsapp|instagram|facebook|twitter|tiktok|youtube|snapchat|discord|telegram)\b/i },
   ],
   apps: [
@@ -60,10 +60,10 @@ const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
     { id: 'mobile', label: 'Mobile Utilities', pattern: /\b(android|ios|launcher|browser|file manager|camera|keyboard|recorder|weather|tasker|dictionary|kiwix|calorie|nutrition|rss|fossify|unitto|numworks|qr|barcode|futo|stopwatch|dialer|sms)\b/i },
   ],
   tech: [
-    { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|tpu|chip|silicon|ram|hbm|gddr|camm|battery|sodium|display|oled|pentile|e-ink|dsc|usb|gaafet|finfet|lithography|euv|powervia|fingerprint)\b/i },
-    { id: 'security', label: 'Security & Forensics', pattern: /\b(security|forensic|privacy|encryption|zero[- ]day|malware|telemetry|opsec|confidential|tdx|sev-snp|sandbox|strongbox|tee|rust|memory-safe|passkey|attestation|rpki)\b/i },
-    { id: 'network', label: 'Networking & 6G', pattern: /\b(5g|6g|wifi|wi-fi|bluetooth|dns|quic|http|webrtc|router|satellite|mptcp|wireguard|vpn|bgp|tailscale|gnss|gps|qpack|hpack|ebpf|xdp)\b/i },
-    { id: 'os', label: 'OS & Architecture', pattern: /\b(android|linux|kernel|aosp|windows|filesystem|apfs|ntfs|btrfs|ext4|sandbox|virtualization|wasm|webassembly|wasi|sqlite|zstd|compression|crdt|local-first)\b/i },
+    { id: 'hardware', label: 'Hardware & Silicon', pattern: /\b(ssd|nvme|cpu|gpu|npu|tpu|chip|silicon|ram|hbm|gddr|camm|battery|sodium|display|oled|pentile|e-ink|dsc|usb|gaafet|finfet|lithography|euv|powervia|fingerprint|kv[- ]cache|flashattention|moe|unified memory|strix halo|branch prediction|tage|erasure coding|reed-solomon|global shutter|rolling shutter|cmos|bms|coulomb|hdmi|frl|mmwave|60ghz|radar|ptm7950|liquid metal|thermal interface)\b/i },
+    { id: 'security', label: 'Security & Forensics', pattern: /\b(security|forensic|privacy|encryption|zero[- ]day|malware|telemetry|opsec|confidential|tdx|sev-snp|sandbox|strongbox|tee|rust|memory-safe|passkey|attestation|rpki|argon2|bcrypt|scrypt|pbkdf2|double ratchet|pqxdh|forward secrecy|differential privacy|dcap|vcek|mls|treekem|rfc9420|dnssec|acme|ct logs)\b/i },
+    { id: 'network', label: 'Networking & 6G', pattern: /\b(5g|6g|wifi|wi-fi|bluetooth|dns|quic|http|webrtc|router|satellite|mptcp|wireguard|vpn|bgp|tailscale|gnss|gps|qpack|hpack|ebpf|xdp|anycast|maglev|dtls|srtp|moq|ll-?hls|roce|rdma|bbr|ecn|ocsp)\b/i },
+    { id: 'os', label: 'OS & Architecture', pattern: /\b(android|linux|kernel|aosp|windows|filesystem|apfs|ntfs|btrfs|ext4|sandbox|virtualization|wasm|webassembly|wasi|sqlite|zstd|compression|crdt|local-first|io_uring|epoll|zgc|shenandoah|llvm|jit|v8|cranelift|cgroups|overlayfs|lsm|rocksdb|btree|raft|paxos|parquet|arrow|merkle|vector database|hnsw|diskann|vllm)\b/i },
   ],
   social: [
     { id: 'privacy', label: 'Privacy & OPSEC', pattern: /\b(privacy|exif|metadata|geofenc|opsec|opt[- ]out|scraping|tracking|leak)\b/i },

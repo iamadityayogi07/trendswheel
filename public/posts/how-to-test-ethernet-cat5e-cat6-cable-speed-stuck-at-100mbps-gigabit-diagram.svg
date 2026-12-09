@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <linearGradient id="diagBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="460" rx="18" fill="url(#diagBg)" />
+  <text x="55" y="56" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">Ethernet 100 Mbps to 1000 Mbps Gigabit Recovery Workflow</text>
+  <text x="55" y="88" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15">Isolating 2-pair vs 4-pair physical faults, keystone punch-downs, and NIC link downshifts</text>
+  <line x1="55" y1="108" x2="1145" y2="108" stroke="#1e293b" stroke-width="1.5" />
+  <g transform="translate(55, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 01</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">1. Verify Link Rate</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Check Get-NetAdapter or LED</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">amber vs green 1000BASE-T</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Confirm 100 vs 1000 Mbps</text>
+  </g>
+  <g transform="translate(335, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 02</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">2. Swap Segments</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Test direct patch cord at</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">router vs in-wall keystone</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Isolate Wall vs Patch</text>
+  </g>
+  <g transform="translate(615, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#1e293b" />
+    <text x="58" y="32" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 03</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">3. Inspect 8 Pins</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Check blue (4-5) and brown</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">(7-8) pairs for T568B match</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">All 4 Pairs Continuous</text>
+  </g>
+  <g transform="translate(895, 140)">
+    <rect width="248" height="205" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+    <rect x="16" y="16" width="84" height="24" rx="12" fill="#065f46" />
+    <text x="58" y="32" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" text-anchor="middle">STAGE 04</text>
+    <text x="16" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">4. NIC &amp; Stability</text>
+    <line x1="16" y1="84" x2="232" y2="84" stroke="#334155" stroke-width="1" />
+    <text x="16" y="108" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Disable EEE / Green Ethernet</text>
+    <text x="16" y="132" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">and verify with iperf3 LAN</text>
+    <rect x="16" y="156" width="216" height="32" rx="8" fill="#1e293b" />
+    <text x="124" y="177" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">940+ Mbps Sustained</text>
+  </g>
+  <line x1="307" y1="242" x2="329" y2="242" stroke="#10b981" stroke-width="3" />
+  <polygon points="331,242 321,236 321,248" fill="#10b981" />
+  <line x1="587" y1="242" x2="609" y2="242" stroke="#10b981" stroke-width="3" />
+  <polygon points="611,242 601,236 601,248" fill="#10b981" />
+  <line x1="867" y1="242" x2="889" y2="242" stroke="#10b981" stroke-width="3" />
+  <polygon points="891,242 881,236 881,248" fill="#10b981" />
+  <rect x="55" y="376" width="1090" height="54" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="408" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">KEY ARCHITECTURE INSIGHT: A 94 Mbps ceiling almost always means pins 4, 5, 7, or 8 failed between your NIC and switch.</text>
+</svg>
