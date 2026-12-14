@@ -45,11 +45,11 @@ type SubtopicRule = {
 
 const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
   'how-to': [
-    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space|chromecast|doze|fcm|mtp|gyroscope|proximity|dualsense|xbox|controller)\b/i },
-    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|usb-c|printer|bsod|dism|sfc|bitlocker|macos|macbook|apfs|disk utility|realtek|pdf|grub|dual-boot|ubuntu|linux|mbr|gpt|secure boot|tpm|taskbar|bluetooth|cleartype|dpi|thermal paste|cooling|wsl2|vhdx|defender|partition|resizable bar|hags|ntfs|ext4|exfat|ddrescue|ram)\b/i },
-    { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop|lightning|hotspot|truedepth|face id)\b/i },
-    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|wireguard|vlan|webrtc|browser|chrome|edge|firefox|gmail|email|network|nat|cgnat|mtu|isp|packet loss|mtr|pingplotter|dhcp|ssh|smb|smb3|nas|ethernet|cat6|spf|dkim|dmarc|ipv6|iperf3|caddy|cloudflare tunnel|reverse proxy)\b/i },
-    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|gpay|aadhaar|pan|ckyc|2fa|authenticator|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery|backup|3-2-1|mnp|cibil|digital arrest|rbi|exif|screen share|email header)\b/i },
+    { id: 'android', label: 'Android How-To', pattern: /\b(android|pixel|samsung|galaxy|apk|adb|bootloader|fastboot|play store|gboard|battery|rcs|flash sms|private space|chromecast|doze|fcm|mtp|gyroscope|proximity|dualsense|xbox|controller|hotspot|dun|sd card|microsd)\b/i },
+    { id: 'windows', label: 'Windows, Mac & PC', pattern: /\b(windows|pc|laptop|ssd|nvme|bios|driver|powershell|desktop|usb|usb-c|printer|bsod|dism|sfc|bitlocker|macos|macbook|apfs|disk utility|realtek|pdf|grub|dual-boot|ubuntu|linux|mbr|gpt|secure boot|tpm|taskbar|bluetooth|cleartype|dpi|thermal paste|cooling|wsl2|vhdx|defender|partition|resizable bar|hags|ntfs|ext4|exfat|ddrescue|ram|0xa00f4244|sandbox|hyper-v|rtc|winsxs|hiberfil|timemachine|pipewire|ventoy|testdisk|photorec|undervolt|ups|apcupsd)\b/i },
+    { id: 'iphone', label: 'iPhone & iOS', pattern: /\b(iphone|ios|ipad|apple|safari|icloud|airdrop|lightning|hotspot|truedepth|face id|airpods|carplay)\b/i },
+    { id: 'web', label: 'Internet & Network', pattern: /\b(wifi|wi-fi|router|dns|vpn|wireguard|vlan|webrtc|browser|chrome|edge|firefox|gmail|email|network|nat|cgnat|mtu|isp|packet loss|mtr|pingplotter|dhcp|ssh|smb|smb3|nas|ethernet|cat6|spf|dkim|dmarc|ipv6|iperf3|caddy|cloudflare tunnel|reverse proxy|smart tv|adguard|discord|zoom|google meet|fiber|ont)\b/i },
+    { id: 'security', label: 'UPI, Accounts & Privacy', pattern: /\b(upi|gpay|aadhaar|pan|ckyc|2fa|authenticator|passkey|fraud|phishing|scam|sim swap|cybercrime|lockdown|biometric|account|recovery|backup|3-2-1|mnp|cibil|digital arrest|rbi|exif|screen share|email header|autopay|chakshu|sanchar saathi|bitwarden|keepassxc|encrypt|esign|digital signature|obsidian|syncthing)\b/i },
     { id: 'social', label: 'Social Media How-To', pattern: /\b(whatsapp|instagram|facebook|twitter|tiktok|youtube|snapchat|discord|telegram)\b/i },
   ],
   apps: [
@@ -66,9 +66,9 @@ const subtopicRulesByCategory: Record<string, SubtopicRule[]> = {
     { id: 'os', label: 'OS & Architecture', pattern: /\b(android|linux|kernel|aosp|windows|filesystem|apfs|ntfs|btrfs|ext4|sandbox|virtualization|wasm|webassembly|wasi|sqlite|zstd|compression|crdt|local-first|io_uring|epoll|zgc|shenandoah|llvm|jit|v8|cranelift|cgroups|overlayfs|lsm|rocksdb|btree|raft|paxos|parquet|arrow|merkle|vector database|hnsw|diskann|vllm)\b/i },
   ],
   social: [
-    { id: 'privacy', label: 'Privacy & OPSEC', pattern: /\b(privacy|exif|metadata|geofenc|opsec|opt[- ]out|scraping|tracking|leak)\b/i },
-    { id: 'security', label: 'Account & Stream Security', pattern: /\b(security|2fa|phishing|swatting|sniping|ip leak|whisper|hack)\b/i },
-    { id: 'algorithms', label: 'Algorithms & Feeds', pattern: /\b(algorithm|personalization|feed|recommendation|embedding|grok|ai)\b/i },
+    { id: 'privacy', label: 'Privacy & OPSEC', pattern: /\b(privacy|exif|metadata|geofenc|opsec|opt[- ]out|scraping|tracking|leak|document sharing|signal desktop|status privacy|profile lock|link-in-bio|utm|transcripts|dubbing|podcasts|rss|jam|friend activity|bookmarks|bluesky|firehose|slack|google chat|compliance|reddit|pullpush|chatgpt|gemini|claude|dating app|triangulation|data broker|truecaller|justdial|data-export|views)\b/i },
+    { id: 'security', label: 'Account & Stream Security', pattern: /\b(security|2fa|phishing|swatting|sniping|ip leak|whisper|hack|companion mode|linked devices|qr-jacking|modded apk|rcs|collab|remix|selfie recovery|handle squatting|impersonation|twitch|oauth|fake recruiter|steam|api scam|discord|verification bot|roblox|xbox|playstation|telegram gift|stars|job task|prepaid fraud|deepfake|voice cloning)\b/i },
+    { id: 'algorithms', label: 'Algorithms & Feeds', pattern: /\b(algorithm|personalization|feed|recommendation|embedding|grok|ai|custom feeds|starter packs|ad preferences|inferred interests)\b/i },
   ],
 };
 
