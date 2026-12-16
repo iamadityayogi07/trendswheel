@@ -1,0 +1,162 @@
+=== tech/numa-explained-multi-socket-memory-latency-scheduling
+desc+: A worked example with a two socket server shows the whole process.
+exc+: A worked example on a two socket server ties the steps together.
+lead+: A worked two socket example further down shows the whole process from inspection to verification on a realistic machine.
+## A Worked Example: Two Socket Database Host
+A team moves a database from a single socket machine to a server with two processors and twice the cores, and throughput rises far less than expected. The first step is to look. The hardware listing shows two nodes, each with half the memory. The per process counters reveal that the database holds most of its buffer pool on node zero, because a single startup thread initialised it, while worker threads run on both nodes. Half the workers therefore read remote memory for almost everything. In a test environment the team restarts the service with memory interleaved across nodes, then runs the same workload three times. Throughput improves and the latency spread narrows. They also try two separate instances, one bound to each node, which performs slightly better but complicates operations. They choose interleaving, document the change and watch it for a week before calling the job finished.
+| Step | Finding or action |
+| Inspect | Two nodes, equal memory |
+| Measure | Buffer pool mostly on node 0 |
+| Test | Interleave, repeat runs |
+| Decide | Keep the simplest winner |
+## Coherence and False Sharing
+Processors keep caches consistent across sockets. If two threads on different nodes repeatedly write variables that sit on the same cache line, the line bounces between them and performance collapses, even though the variables are unrelated. This is false sharing, and it hurts more across sockets than within one. Developers fix it by padding or aligning hot counters and by giving each thread its own data, then combining results at the end. Profilers that report cache line contention help find it. No placement setting can fully compensate for this kind of design issue.
+## Firmware Settings
+Server firmware often offers options that change how many nodes the system exposes, such as splitting a socket into sub clusters or interleaving memory across sockets in hardware. More nodes give software finer control but require it to use that information. Hardware interleaving hides the layout, producing steady average latency at the cost of local performance. Record the chosen setting, because two identical servers configured differently will behave differently in ways that are hard to spot later.
+## Guidance for Cloud Users
+In the cloud you usually do not control sockets directly. Choose an instance size that fits within one node where the provider documents the topology, or use placement and pinning features if offered. Benchmark the actual instance type you will run, since generations differ. A larger machine is not automatically faster for a program that cannot use more than one node well, and two smaller instances may cost the same while delivering more consistent latency.
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+desc+: A worked before and after example shows one index replacing a slow full scan.
+exc+: A worked before and after example shows a single index replacing a slow full table scan.
+lead+: A worked example further down takes one slow query from a full table scan to a quick indexed lookup.
+## A Worked Before and After
+A support tool lists a customer's twenty most recent paid orders. On a table with several million rows it takes over a second. The plan shows a sequential scan followed by a sort: the database reads every row, keeps the matching ones and sorts them to find the newest. An index on customer identifier alone helps, since it finds that customer's rows, but the database still filters by status and sorts. A composite index on customer identifier, status and created date changes the picture. The database descends to the first matching entry, reads the newest twenty in order and stops. The plan shows an index scan with no separate sort, and the time drops to a few milliseconds. The cost is extra storage and a little work on each insert, which is a good bargain for a query that runs on every support call.
+| Stage | Access path | Effect |
+| No index | Sequential scan and sort | Slow |
+| Single column | Index then filter and sort | Better |
+| Composite | Ordered index scan | Fast |
+## Sorting and Pagination
+Indexes can return rows already ordered, which is why matching the order clause matters. Large offsets are slow because the database still walks past all skipped entries. Keyset pagination, which asks for rows after the last seen value, uses the index to jump directly to the next page and stays quick however deep the user goes. It also avoids duplicates when new rows arrive between pages.
+## Joins
+When joining tables, an index on the join column of the inner side lets each outer row find its matches quickly. Missing indexes on foreign keys are a frequent reason a join is slow. Check the plan for nested loops that scan an entire table repeatedly, which is a strong signal. For very large joins the database may prefer hashing, which needs no index, so read the plan rather than guessing.
+## Text and Case Insensitive Search
+A search for names ignoring case defeats a normal index if it lowercases the column in the query. Create an index on the lowercased expression, or use a case insensitive column type where available. For searching within words, a full text or trigram index suits better than a B-tree, which only understands order from the start of the value.
+## Reviewing Indexes Over Time
+Applications change. An index added for a feature that was removed still costs writes. Query the database statistics for indexes with no recent scans, confirm across a whole month including reports and then drop them with a note. Keep index definitions in migration files so that every environment stays identical and reviewers can ask why each one exists.
+=== tech/database-transaction-isolation-levels-explained-anomalies
+desc+: A worked seat booking example shows the race and three correct fixes.
+exc+: A worked seat booking example shows the race and three different ways to fix it correctly.
+lead+: A seat booking example further down shows the race condition and three correct ways to close it.
+## A Worked Example: The Last Seat
+Two customers try to book the final seat at the same moment. Each request checks whether the seat is free, finds that it is and inserts a booking. Without protection both succeed and the hall is oversold. There are three good fixes. First, add a unique constraint on show and seat, so the second insert fails and the application reports the seat is taken. This is the simplest and most reliable because the database enforces the rule whatever code calls it. Second, lock the seat row with a locking read before checking, so the second request waits and then sees it is taken. Third, run both under serializable isolation and retry the aborted one, which then finds the seat booked. Whichever you choose, test it by running two sessions side by side and pausing between check and insert.
+| Fix | Strength | Note |
+| Unique constraint | Very reliable | Needs a clear rule |
+| Locking read | Flexible | Watch for deadlocks |
+| Serializable | Covers complex rules | Requires retries |
+## Counting and Aggregates
+Rules based on totals are harder. A limit of five bookings per customer cannot be protected by a single unique constraint. Lock the customer row before counting, or keep a counter in that row and update it with a condition. Serializable isolation also works, since it notices that another transaction added a row that would change your count. Summing many rows under read committed and then inserting is the classic mistake that passes tests with one user and fails in production.
+## Errors to Handle
+Databases report serialization failures, deadlocks and lock timeouts with distinct codes. Catch those, wait briefly with jitter and retry the whole transaction a few times. Do not retry constraint violations, since they signal a real business conflict that the user should see. Log each retry, and alert if they rise sharply, because that usually means a hot row or an overly long transaction has appeared.
+## Replicas and Stale Reads
+Reading from a replica may show slightly old data regardless of isolation level, since replication takes time. Do not check availability on a replica and then write to the primary. Send reads that guard a decision to the same transaction as the write. Use replicas for reports and pages where a few seconds of delay does no harm, and tell users when a list might be out of date.
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+desc+: A worked payment example shows each failure and the correct response.
+exc+: A worked payment example shows each failure point and the correct response to it.
+lead+: A worked payment example further down walks through every point where a reply can be lost.
+## A Worked Example: A Payment That Times Out
+A shopper taps pay. The app creates one key for this purchase and sends the request. The server inserts the key as in progress, calls the payment provider with that same key, records success and replies. Suppose the reply is lost on a weak mobile network. The app retries with the same key. The server finds it marked successful and returns the stored receipt without charging again. Now suppose the server crashed after the provider charged but before recording success. On retry the key is still marked in progress. A recovery step asks the provider for the status of that key, learns it succeeded, records it and returns the receipt. In neither case is the shopper charged twice. The design works only because the key identifies the purchase rather than the attempt and every layer passes it on.
+| Failure point | What retry sees | Response |
+| Request lost | No record | Process normally |
+| Reply lost | Success stored | Replay receipt |
+| Crash mid work | In progress | Check provider |
+| Different body | Hash mismatch | Reject |
+## Where to Keep Keys
+A table with the key, caller identity, request hash, status, response and creation time is enough. Scope keys per account so one caller cannot read another's results by guessing. Index the creation time for cleanup. A fast store can hold them if its durability matches your needs, but remember that losing keys means losing protection during the retry window.
+## User Interface Duplicates
+Double clicking a button also creates duplicates. Disable it while working, but do not rely on that alone, since refreshes and flaky networks bypass it. Generate the key when the form loads or the intent forms, keep it through retries and create a new one only when the user deliberately starts a new purchase.
+## Explaining to Teammates
+Ask of every operation: what happens if this runs twice? If the answer is bad, add a key, a unique constraint or a natural check. Reviewing endpoints against that single question finds most problems before release, and it is quick enough to include in every code review.
+=== tech/numa-explained-multi-socket-memory-latency-scheduling
+## Reading the Distance Table
+The hardware listing ends with a matrix of distances between nodes. The values are relative, not nanoseconds: ten marks local access and a value such as twenty one suggests roughly double the cost, although the real ratio depends on the processor and on how busy the links are. On machines with four or more sockets some pairs may be two hops apart, shown by larger numbers. When you split work across several nodes, pair nodes that are close. A quick glance at this table before pinning avoids accidentally choosing the two farthest nodes for processes that share data heavily. Save a copy of the output with your system documentation, because it changes if firmware settings or memory population change.
+## Memory Population
+Performance also depends on how memory modules are installed. Each processor has several channels, and filling them evenly gives full bandwidth. A server with all modules on one socket has a second node with no local memory, so every access from those cores is remote. Unbalanced channels within a socket lower bandwidth in ways that software tuning cannot repair. When ordering or upgrading, follow the vendor's population guide and verify afterwards that each node reports the expected amount.
+## When Parallel Code Scales Poorly
+If adding threads stops helping after half the cores are busy, check whether the extra threads live on another node and read shared data remotely. Splitting data so each thread group works mostly on its own portion, known as partitioning, usually scales far better than sharing one structure. Initialise each partition from the threads that will use it, so first touch places it correctly. Test with the thread count set to one node, then two, and compare the speedup. That experiment reveals more than any amount of theory, and it shows whether redesign is worth the effort.
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+## Statistics and the Planner
+The planner does not look at your data when choosing a path; it consults statistics about value distribution gathered periodically. If a table grows quickly or changes shape, those statistics lag and the planner may pick a poor path, such as using an index for a value that now matches most rows. Running the database's analyse command refreshes them. Some systems let you collect finer statistics for skewed columns or for combinations of columns that are related, such as city and postcode. When a plan's estimate differs from the actual row count by a factor of ten or more, look here first before adding another index or forcing a hint.
+## Write Heavy Tables
+On tables that receive constant inserts, such as event logs, every extra index slows ingestion and increases the data the system must flush. Keep only what queries truly need, and consider partitioning by time so old data can be dropped as whole partitions instead of deleted row by row. Indexes on each partition stay small. Keys that increase steadily append to one side of the tree, which is efficient, while random identifiers scatter inserts across pages and cause more reads and splits. If you choose identifiers, prefer time ordered ones where possible.
+## Getting Safe Practice
+Keep a staging copy with realistic volume, because a query that is instant with a thousand rows can behave entirely differently with ten million. Record timings before and after each change, note the plan and review them together. Small, evidence based steps build a database that stays fast as it grows, without a tangle of forgotten indexes.
+=== tech/database-transaction-isolation-levels-explained-anomalies
+desc+: Plain examples.
+exc+: Plain examples.
+lead+: Each is explained simply.
+## Setting the Level in Code
+Most drivers and frameworks allow the level to be set for one transaction rather than for the whole database. In SQL it looks like this.
+```
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+-- reads and writes
+COMMIT;
+```
+Scope the stronger level to the operations that need it, so that ordinary page loads keep their speed. Check how your framework handles nested transactions and connection pools, since a level set on a pooled connection may persist to the next user of it if not reset. Write a small test that reads the current level inside the transaction and confirms it is what you intended. Silent defaults are the source of many surprises, especially when a project moves from one database product to another and assumptions that held before quietly stop being true.
+## Monitoring Contention
+Track how often transactions abort, how long they wait for locks and which statements hold locks longest. A sudden rise usually follows a release that lengthened a transaction, for example by adding a call to an external service inside it. Move such calls outside, or record the intent first and perform the call afterwards. Database views showing blocking sessions let you find the culprit in seconds. Keep a dashboard with these few figures and review it after each deployment, because contention problems appear under real traffic long before they appear in tests.
+## A Mental Model
+Think of each transaction as working from a notebook photocopy of the data. Isolation levels describe how often the copy is refreshed and what happens when two people try to change the original. Choosing well means asking which facts your decision depends on, and whether another person could change them before you finish. If the answer is yes, protect those facts with a constraint, a lock or a stricter level, and test it deliberately with two sessions.
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+## Choosing Identifiers
+A key must be unique across clients and attempts. Random universally unique identifiers work well and need no coordination. Do not build a key from the amount and account alone, because two legitimate identical purchases would then look like one. If a natural business identifier exists, such as an order number that is created once, it can serve as the key and avoids an extra value. Whatever you choose, document it in the API reference and show an example, so integrators do not generate a fresh value inside their retry loop, which defeats the whole mechanism without any visible error until a duplicate appears.
+## Cleaning Up and Privacy
+Stored responses can contain personal data, so apply the same access controls and retention limits you use elsewhere. Delete expired keys with a scheduled job and measure table size over time. Avoid storing full card details or secrets in the saved response. If a user asks for deletion of their data, include these records in the process. A small, well bounded table is easy to manage, while an ever growing one becomes a hidden risk and a slow query waiting to happen.
+## Designing Events for Consumers
+Include a unique event identifier, the time it happened and the entity it concerns in every message. Consumers can then drop repeats, ignore events older than the state they already hold and reprocess safely after a failure. Prefer messages that describe the resulting state over instructions that add or subtract, since applying the latest state twice is harmless while applying an increment twice is not. This one choice at design time removes a whole category of duplicate bugs.
+=== tech/numa-explained-multi-socket-memory-latency-scheduling
+## Documenting the Outcome
+Whatever you decide, write a short record: the machine, the topology output, the workload, the settings tried, the measurements and the choice. Hardware is replaced, software is upgraded and a binding that helped last year may hurt next year. With the record, a colleague can repeat the test on the new system in an afternoon instead of copying old command line options blindly. Include the command that undoes the change, so rolling back under pressure is quick. Review these notes whenever the server, the processor firmware or the database version changes, and delete settings that no longer show a benefit.
+## A Short Summary
+Know the layout, keep threads and their data together where it matters, measure with your own workload and prefer the simplest setting that wins. Most machines need nothing more than that.
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+## Questions to Ask Before Adding an Index
+Which exact query will it serve, and how often does it run? How many rows does the condition usually match? Could an existing index be extended instead of adding another? What write rate does the table see? How large will the new index be, and does the database cache have room for it? Who will check in a month that it is still used? Six answers take a few minutes and keep the schema lean. If nobody can name the query, the index probably should not exist, however sensible it looked in the moment.
+## A Short Summary
+Sorted keys give fast search and ranges, column order decides which queries benefit, plans tell you the truth and every index has a price. Design from real queries, measure with real volume and remove what no longer earns its place.
+=== tech/database-transaction-isolation-levels-explained-anomalies
+## Questions for a Design Review
+For each important write path, ask which rule must never be broken, where it is checked and what stops two requests from checking it at the same moment. Ask what happens when the database aborts the transaction and whether the caller retries safely. Ask how long locks are held and whether any network call happens inside the transaction. Ask which isolation level the framework really uses. Five questions on a whiteboard catch most concurrency faults before code is written, and they cost far less than untangling oversold stock or mismatched balances after the fact, when customers are already affected and logs are all you have.
+## A Short Summary
+Know your default level, protect critical rules with constraints or locks, keep transactions short, expect aborts and test the race with two sessions.
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+## Fault Injection in Practice
+Build a small test helper that drops the response after the server has committed, delays requests so duplicates overlap and kills the worker between the database write and the queue acknowledgement. Run these against a staging system and assert that the account balance, order count and sent messages are exactly what one intent would produce. Automate the scenario so it runs after every change to the payment path. A few minutes of setup gives lasting confidence that the guarantees written in the design document are actually true in the running code, and it shows new team members what failure looks like before they meet it in production.
+## Communicating With Users
+When an outcome is unknown, say so honestly. Show that the payment is being confirmed and update the screen once the status is known, rather than inviting the user to try again. A clear message reduces repeat taps, support calls and worry. Provide a reference number they can quote, and make the status page read the stored outcome by key. Good wording is part of a safe design.
+## A Short Summary
+Assume replies are lost, give each intent one key, store it with the result, make consumers tolerant of repeats and test the failures on purpose.
+=== tech/numa-explained-multi-socket-memory-latency-scheduling
+## A Note on Mixed Workloads
+Servers rarely run one thing. A database may share the host with a web tier, backup jobs and monitoring agents, and each competes for cores, memory and interconnect bandwidth. If you bind the database tightly, the others may crowd the remaining node and slow down in turn. Look at the whole machine before and after a change, including the background jobs that run at night. Sometimes the right fix is to move a noisy job to another host or another time rather than to adjust placement at all, which is simpler to explain and to undo.
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+## Common Questions From Teams
+Developers often ask why a query was fast in testing and slow in production. The usual answer is scale and distribution: a tiny test table makes scanning cheap, so the planner behaves differently, and real data has skew that test data lacks. Others ask whether to index every column used in a filter. Do not. A few well ordered composite indexes that match real queries beat many single column ones, which the database can combine only at some cost. When in doubt, measure one change on realistic data before adding the next, and write down the result.
+=== tech/database-transaction-isolation-levels-explained-anomalies
+## Frameworks and Hidden Transactions
+Object mapping libraries often wrap a request in a transaction, or commit after each statement, without it being obvious in the code. Either can surprise you: one holds locks across slow rendering, the other leaves a check and an update in separate transactions so no isolation level can protect them. Turn on statement logging in development and read what is actually sent for one important action. If the begin and commit are not where you expected them, set the boundary explicitly in the service layer and add a comment explaining which rule it protects, so a later refactor does not split it apart by accident.
+## Batch Jobs
+Large jobs that update millions of rows should work in chunks with a commit after each, so they do not hold locks for hours. Make each chunk safe to run again after a failure.
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+## Where Idempotency Is Not Enough
+Repeating safely does not make a sequence of different operations atomic. If an order needs stock reserved, payment taken and a confirmation sent, each step can be idempotent and the whole can still stop halfway. Record the progress of the workflow, resume from the last completed step and define how to undo earlier steps when a later one cannot succeed, such as releasing reserved stock after a declined payment. Tools that manage long running workflows help, but the thinking is the same with a status column and a scheduled job: know where each order stopped, and have a plan for every stopping point.
+## Ordering
+Retries can arrive late, after a newer change. Compare versions or timestamps issued by the server and ignore anything older than the stored state.
+=== tech/numa-explained-multi-socket-memory-latency-scheduling
+Revisit the question after each hardware refresh, since a new processor generation can change the number of nodes, the distance between them and whether any manual placement is still worth keeping.
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+## Learning From One Plan
+Pick the slowest common query in your own application this week, run its plan, change one thing and run it again. Write down the rows read and the time for both. One real example teaches more about indexing than a long list of rules, and it gives you a result you can show the rest of the team.
+=== tech/database-transaction-isolation-levels-explained-anomalies
+## Practising at Home
+Open two database sessions on a test copy and act out a lost update by hand: read in both, write in both and inspect the result. Then repeat with a locking read and with serializable isolation. Ten minutes of this makes the definitions concrete, and you will recognise the same pattern the next time it appears in real code during a review.
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+## A Checklist Before Release
+Does every create endpoint accept a key? Is the key stored in the same transaction as the change? Are mismatched payloads rejected? Do consumers record processed identifiers? Are retries capped with backoff? Is there a test that sends the same request twice at once? Six yes answers mean a lost reply becomes a minor event and not a customer complaint. Keep the list in the pull request template so it is asked every time.
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+Share that result in review, including the plan before and after, so the reasoning travels with the change and the next person can challenge or reuse it.
+=== tech/database-transaction-isolation-levels-explained-anomalies
+Keep the script of those steps in the repository as a short teaching note for the next colleague who joins.
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+## Start Small
+You do not need to retrofit every endpoint at once. Begin with the one operation where a duplicate would cost money or trust, usually payments or orders. Add the key, the unique constraint and the replay path, then test with deliberate duplicates. Once the pattern exists in your codebase, applying it to the next endpoint takes far less effort, and reviewers will start asking for it naturally whenever a new write operation appears. Record which endpoints are protected, so the gaps stay visible.

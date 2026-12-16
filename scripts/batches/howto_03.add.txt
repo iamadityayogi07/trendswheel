@@ -1,0 +1,112 @@
+=== how-to/how-to-fix-brightness-slider-missing-windows-11
+desc+: Both built in laptop panels and external desktop screens are covered with separate steps.
+exc+: Each step is reversible, and you will know after every one whether the control has come back or the fault lies elsewhere.
+lead+: No registry editing is needed.
+## Remote Desktop, Recording and Virtual Screens
+Sometimes Windows thinks the active screen is not your physical panel. During a remote desktop session, the brightness control belongs to the remote computer's virtual display and usually vanishes. Screen recording drivers, wireless display software and virtual monitor tools can also add a fake display that becomes primary. Disconnect the session, quit those programs, and check **Settings > System > Display** to see which screen is marked as the main one. If a phantom display appears, remove the software that created it and restart. Then select your real panel and look for the slider again. This explains many cases where brightness worked yesterday and disappeared after installing a meeting or casting tool.
+## Read What the System Reports
+You can ask Windows whether it sees a controllable panel. Open PowerShell and run:
+```
+Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorBrightness
+```
+If it returns a current level, the driver supports brightness control and the fault is in the interface or a setting. An error that the class is not supported means Windows has no brightness capable panel, which fits external monitors, desktops and missing drivers. Run it before and after installing the driver to confirm whether your change helped.
+| Result | Meaning |
+| Shows CurrentBrightness | Control available |
+| Not supported | External screen or driver missing |
+| Changes after reinstall | Driver was the cause |
+## Set a Level From the Command Line
+On a supported laptop panel you can set brightness directly, which confirms the hardware path works:
+```
+Invoke-CimMethod -InputObject (Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorBrightnessMethods) -MethodName WmiSetBrightness -Arguments @{Timeout=1;Brightness=60}
+```
+If the screen changes, the slider is the only thing broken, so focus on quick settings and Explorer. Restart Windows Explorer from Task Manager, or sign out and back in. If nothing changes, return to the driver and monitor steps.
+## Laptops After a Clean Install
+A fresh Windows install often boots with generic drivers. Before chasing individual faults, install the maker's chipset, graphics, system interface and hotkey packages in that order, restarting between them. Vendor utilities sometimes replace the system slider with their own app, so check the start menu for a control centre. Keep the installers in a folder for next time.
+
+=== how-to/how-to-fix-windows-11-wont-wake-from-sleep-black-screen
+desc+: Desktop and laptop behaviour are compared, so you can follow the path that matches your machine.
+exc+: Each section states what a result means, so you know which change to try next instead of guessing.
+lead+: Work from recovery to diagnosis.
+## Overnight Failures and Timers
+If the PC sleeps for a few minutes without trouble but fails after hours, something else happens later, such as a scheduled maintenance wake, an automatic transition to hibernation, or a network update. Check **Power Options > Advanced settings > Sleep** for hibernate after and allow wake timers, and set wake timers to disabled as a test. Look at Task Scheduler for tasks with wake the computer ticked. Also check whether a backup program runs at night. A wake followed by a second sleep on low battery can produce a hung state that looks like resume failure in the morning.
+| Pattern | Setting to test |
+| Fails only overnight | Disable wake timers |
+| Fails after long sleep | Disable hibernate after |
+| Fails on battery | Lower device power saving |
+| Fails when docked | Test without the dock |
+## Network and Remote Wake
+Wake on LAN and network adapters that stay active can cause the machine to wake unexpectedly, run hot in a bag, or fail to settle. In Device Manager, open the adapter and turn off allow this device to wake the computer, plus wake on magic packet in the advanced tab, unless you need remote access. Update the adapter driver. If you rely on remote wake, enable only magic packet wake to prevent ordinary network chatter from waking the system.
+## Laptops With a Lid Sensor
+Some laptops wake and sleep again when the lid magnet or sensor misbehaves, especially near other magnetic devices or cases. Test with the case removed. In power options, set closing the lid to do nothing and sleep manually, to see whether the lid path is involved. If closing and opening quickly works but longer closure fails, update firmware and report it to the maker.
+## If a Clean Install Is Being Considered
+A repair install or reset rarely fixes a firmware resume fault, so first confirm the problem persists with a clean boot and a fresh account. If it does, contact the maker with your sleep study file. Saving that effort avoids wiping a system only to see the same black screen again the next night.
+
+=== how-to/how-to-fix-iphone-alarm-not-going-off-or-silent
+desc+: It works for recent iOS releases and includes a simple bedtime routine you can repeat.
+exc+: Menu paths are given for current iOS versions, and each check takes only a minute or two.
+lead+: No data is changed by these checks.
+## A Five Minute Bedtime Routine
+A short routine prevents most missed alarms. Open the Clock app and confirm the correct alarm is on. Check the ringtone volume slider. Glance at the lock screen or a Sleep widget for the next alarm time. Disconnect earbuds and speakers. Plug in the charger and place the phone face up, a little out of reach. After a week this takes seconds and becomes automatic. On nights before something important, add the second backup alarm and test one quickly if you changed any setting recently or updated the phone.
+| Before sleep check | Why |
+| Alarm enabled | One time alarms turn off |
+| Volume raised | Controls loudness |
+| Audio disconnected | Avoids silent earbuds |
+| Phone charging | Dead phones cannot ring |
+## Children, Shared Phones and Profiles
+If a child or partner uses the phone at night, they can silence or delete alarms. Check the alarm list after sharing. Screen Time settings can also limit apps, though the Clock app normally stays available. If an alarm was stopped half asleep, the lock screen may show it as done even though you never got up, so consider a stop button that needs more effort, such as placing the phone across the room.
+## Alarms and Calls
+An incoming call or an active voice call can change how an alarm sounds, lowering it so the conversation continues. If you speak late at night, end calls before sleeping. Voice messages playing through the speaker can also delay audio. These are rare, yet worth knowing when an alarm sounded quietly on exactly one night.
+## When to Record the Fault
+If the alarm fails more than once despite correct settings, note the date, time, iOS version, connected devices and whether the phone was charging. Then report it to Apple through the feedback channel or a support visit. A clear record distinguishes a genuine software fault from a one off mistake, and helps support reproduce it instead of asking you to reset everything again.
+
+=== how-to/how-to-fix-iphone-stuck-on-apple-logo-boot-loop
+desc+: Both Mac and Windows computer steps are included, with warnings before anything that erases data.
+exc+: Button sequences for current and older models are given, and every erasing step is clearly marked before you take it.
+lead+: Do not erase anything yet.
+## Before You Connect: Check the Backup Situation
+Spend two minutes finding out what would be lost. On another Apple device, sign in and view iCloud backups under your name and storage. On your computer, open Finder or the Apple Devices app and look at the backup date. Check whether photos sync to iCloud Photos, which keeps them separately from device backups. Messages, notes and passwords may sync too. Writing down what is safe and what is not makes the decision about Restore much easier and calmer.
+| Data | May be safe if |
+| Photos | iCloud Photos was on |
+| Messages | Messages in iCloud was on |
+| App data | Recent backup exists |
+| Passwords | iCloud Keychain was on |
+## If the Computer Does Not See the Phone
+Try another cable and a direct port. On Windows, reinstall the Apple Devices app or iTunes and check Device Manager for an Apple mobile device entry. Disable VPN and security software briefly. Confirm the phone is actually in recovery mode with the cable icon, not stuck at the logo. If no computer detects it after several cables and ports, the lightning or USB-C connector, or the board, may be damaged.
+## Battery Replacement and Third Party Parts
+Older phones with worn batteries can restart under load during startup. If battery health was already low or the phone shut off unexpectedly before the loop, a battery replacement may help. Third party or badly fitted parts can also trigger loops, so tell the repairer what has been replaced. Ask for diagnostics before paying for a board repair, and compare the price with the phone's value.
+## Activation After Restore
+A restored phone asks for the Apple account that was signed in, which protects it from thieves. Keep your password and access to your trusted number. If you bought a used phone that shows someone else's lock, contact the seller, since support requires proof of purchase. Never pay for tools that claim to bypass the lock, which is illegal in many places and often a scam.
+=== how-to/how-to-fix-brightness-slider-missing-windows-11
+## Related Display Problems
+If an external screen is not listed at all, start with [[how-to:how-to-fix-second-monitor-not-detected|fixing an undetected second monitor]]. If text looks soft after a driver change, the [[how-to:how-to-fix-monitor-blurry-text|scaling and ClearType guide]] helps. If the screen stays black after installing a driver, use the [[how-to:how-to-fix-windows-11-black-screen|black screen recovery steps]] to get back in through Safe Mode. Handle those faults first, because brightness control depends on a display that is detected and working normally. Afterwards, return here and check the slider with only your usual screen connected.
+=== how-to/how-to-fix-windows-11-wont-wake-from-sleep-black-screen
+## Check for Windows and Driver Updates Together
+Resume faults are often fixed quietly in cumulative updates and vendor packages that arrive weeks apart. Before spending hours on diagnosis, open Windows Update and install pending items, then visit the maker's support page and compare the dates of chipset, graphics, storage and network drivers with what you have. Update in small groups so that a new problem can be traced to its cause. Create a restore point first. After updating, test sleep in the same conditions that failed before, such as overnight with the lid closed, and note whether the result changed. If an update introduced the fault, the update history shows the date, and uninstalling the most recent quality update is a safe, reversible experiment. Report the outcome through the Feedback Hub with your sleep study attached so that the fix reaches others with the same hardware.
+## A Note on Desktops
+Desktop users can test with a bare configuration: one screen, keyboard and mouse, with extra drives, capture cards and USB hubs unplugged. If resume becomes reliable, add the items back one by one across several days. Also reset firmware settings to defaults and remove memory overclocking during the test, since unstable memory can pass normal use and fail at the low voltage transition of sleep. A desktop that resumes reliably at defaults has given you a clear answer about where the problem sits.
+=== how-to/how-to-fix-iphone-alarm-not-going-off-or-silent
+## Related iPhone Fixes
+Other iPhone problems can share causes. If your battery empties overnight and the phone dies before the alarm, work through [[how-to:how-to-fix-iphone-battery-draining-overnight|overnight battery drain]]. If it refuses to charge fully, check [[how-to:how-to-fix-iphone-charging-on-hold|charging on hold warnings]]. If the screen reacts to phantom touches and dismisses alarms by itself, the [[how-to:how-to-fix-iphone-ghost-touch|ghost touch fixes]] are relevant. And if storage is nearly full, which can disrupt apps, see [[how-to:how-to-fix-iphone-storage-system-data|clearing bloated system data]].
+## Clocks on Other Devices
+A HomePod, tablet or computer can act as a second alarm. Set it once and leave it on a different power source. If you rely on a voice assistant alarm, confirm aloud what time it was set for, since a misheard hour is easy to miss. A plain clock with batteries needs no updates, no settings and no network, which is why many people keep one by the bed for the mornings that matter most.
+=== how-to/how-to-fix-iphone-stuck-on-apple-logo-boot-loop
+## Related iPhone Guides
+Once the phone starts, review what may have contributed. The [[how-to:how-to-fix-iphone-storage-system-data|system data and storage guide]] helps free space before the next update, [[how-to:how-to-fix-icloud-photos-stuck-syncing|fixing stuck iCloud Photos]] protects pictures, and [[how-to:how-to-fix-iphone-charging-on-hold|charging on hold warnings]] can reveal heat or port problems. If the display acts strangely after the recovery, check [[how-to:how-to-fix-iphone-ghost-touch|ghost touch fixes]] before assuming further software damage.
+## A Calm Order to Follow
+Force restart, charge, then update through a computer. Stop and check backups before any restore. If Update and Restore both fail on two computers, stop trying and book a repair. Write down the error codes and the steps already tried, so the technician does not repeat them and can move straight to hardware checks. Staying methodical protects both the data and the device.
+## Keeping a Spare Backup Habit
+After recovery, turn on automatic iCloud backup and also make an occasional encrypted backup on your computer, which keeps health data and saved passwords. Check the date of the last backup once a month. Ten seconds of checking makes the next loop, drop or lost phone far less painful, because the decision to restore no longer means gambling with photographs, chats and documents that exist nowhere else.
+=== how-to/how-to-fix-brightness-slider-missing-windows-11
+Finally, if several people use the laptop, explain that brightness saving features and vendor apps can change the level between sessions, so nobody assumes the fix has failed. Keep the maker's support link bookmarked, because a later driver release may restore features that a generic package leaves out, and recheck the slider after every large Windows release. A two minute check after updating is much easier than repeating the whole diagnosis months later.
+=== how-to/how-to-fix-windows-11-wont-wake-from-sleep-black-screen
+## When to Stop and Ask for Help
+If the computer also crashes while awake, shuts off under load, or shows memory related stop codes, sleep is probably only where a hardware weakness shows first. Run the maker's diagnostics and a memory test before changing more settings. For a laptop under warranty, send the sleep study report, the event times and your driver versions to support. A precise description, such as fails after six hours with the lid closed on battery, is far more useful than saying it will not wake.
+=== how-to/how-to-fix-iphone-alarm-not-going-off-or-silent
+## Understanding Snooze Behaviour
+Snooze repeats the alarm after a short interval, and recent versions may let you change its length. Tapping the wrong button half asleep stops it entirely. If that is your habit, turn snooze off so only one deliberate action ends the alarm, or set two alarms a few minutes apart with different sounds. The second sound is harder to ignore because your brain has not learned it yet. Label each alarm, so you know at a glance which one is meant for work, school or medicine, and delete old alarms you no longer use so that the list stays short and clear. A tidy list makes mistakes obvious before you fall asleep. Review it once a week, ideally before the working week starts.
+=== how-to/how-to-fix-iphone-stuck-on-apple-logo-boot-loop
+## Managed and Work iPhones
+A company managed phone may behave differently after a restore, because it re enrols with the organisation and downloads profiles and apps again. Tell your IT team before erasing it, since they may hold backups of work data or need to release the device. Note any certificate or VPN setup you will need afterwards. Do not remove management profiles to work around a problem. If the loop started right after a profile or an app was pushed to the phone, say so, because the administrator may be able to withdraw it for other users before they meet the same fault.
+Also note the time the loop began and what changed that day, such as an update, a new app or a drop. That short history is often the fastest route to the real cause for any technician you speak with.
+=== how-to/how-to-fix-iphone-stuck-on-apple-logo-boot-loop
+Keep the receipt and proof of purchase with your records as well. Service centres and the activation system may ask for it, and it is much easier to find today than during a hurried repair visit when the phone will not switch on at all.

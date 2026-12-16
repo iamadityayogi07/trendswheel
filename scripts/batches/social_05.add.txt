@@ -1,0 +1,100 @@
+=== social/tiktok-account-banned-appeal-community-guidelines-guide
+exc+: It applies to personal and business accounts.
+lead+: The sections below follow that order.
+## Personal, Creator and Business Accounts
+The account type changes what you can use and what you stand to lose. Business accounts have narrower music options and may run ads, so check the advertising side separately, since an ad account can be restricted while the profile still works. Creator accounts may have monetisation programmes with their own eligibility rules, and a strike can affect eligibility even after the video is gone. Save payout statements and campaign agreements. If an agency manages your profile, confirm who receives the notices and who may submit appeals, so a deadline is not missed because each side thought the other had handled it.
+| Account type | Extra thing to check |
+| Personal | Age settings and linked phone |
+| Creator | Monetisation eligibility and payouts |
+| Business | Music licensing and ad account |
+| Team managed | Who reads notices |
+## Clean Up Before the Next Upload
+Spend half an hour reviewing your last thirty videos. Delete or hide any that sit close to a rule, especially stunts that someone could copy, medical or financial promises, and clips using footage you did not make. Check pinned comments and bio links for anything that sends viewers to risky sites. Turn on comment filters for offensive words. Then publish one clearly safe video and watch for notices before returning to your usual schedule. This reset shows you have acted and lowers the chance that an old upload triggers the next strike.
+## Words to Use With Followers
+If you must explain an absence on another platform, keep it short and calm: my account is under review and I have appealed, so I will post here meanwhile. Avoid claiming you were targeted unless you know it. Do not ask followers to mass report other accounts or flood support, which can break rules. Thank them for waiting and give them one reliable place to find you. Followers who want to stay will follow that single link.
+
+=== social/instagram-messages-not-sending-dm-failed-fix-guide
+desc+: Works on Android and iPhone.
+exc+: No extra software is required.
+lead+: Work through the checks in order.
+## Android and iPhone Settings That Interfere
+On Android, battery managers on several brands stop background work and delay sending. Set the app to unrestricted battery use, allow background data, and lock it in the recent apps list if your phone offers that. Check that the storage permission is granted for attachments. On iPhone, turn on Background App Refresh, make sure Cellular Data is allowed for the app, and check Focus modes that hide notifications, which can make replies look missing. Low Data Mode on either cellular or Wi-Fi can also slow sending on a weak link.
+| Setting | Why it matters |
+| Battery restriction | Stops sending when screen is off |
+| Background data | Blocks delivery while minimised |
+| Photo permission | Attachments fail to load |
+| Focus mode | Hides replies and alerts |
+## Web Version Differences
+The website can help you test and keep working while the app is broken. Some features, such as certain disappearing or encrypted chats, behave differently or are unavailable in a browser. Use a normal window with extensions turned off, because blockers can break chat loading. Sign out when using a shared computer and never save your password there. If the web works and the app fails, you know your account is fine.
+## When a Shop or Brand Cannot Be Reached
+If you need to reach a business and messages fail, use the contact button on their profile, their website, or email. Some brands restrict messages to certain countries or hours, or route them through an automated assistant that only responds to specific words. Start with a simple question and avoid attachments on the first message. If money is involved, confirm the account is genuine by checking the verified badge and the link from the official site, since impersonators copy shop profiles and ask for payment.
+## Stopping Repeat Problems
+Keep the app updated automatically, restart your phone now and then, and keep storage above a few gigabytes. Avoid sending identical messages to many people. Review connected tools quarterly and remove those unused. If you run a team inbox, agree who replies so two people do not send duplicates, which looks like automation. These habits prevent most delivery failures before they start.
+
+=== social/facebook-marketplace-access-restricted-fix-appeal-guide
+desc+: Practical checks come first.
+exc+: Each step is explained plainly.
+lead+: Follow the steps in that order.
+## Location and Language Settings
+Marketplace shows items around a chosen place and can behave oddly when location is wrong. Open the location filter inside Marketplace and set your city and radius. Allow location access for the app if you want automatic results. If you recently moved, update the profile city once. Do not use a VPN to appear in another country, since mismatched signals can lead to extra checks and hidden listings. Language settings do not normally remove access, but switching them can help you read a notice you could not understand.
+| Symptom | Setting to check |
+| No items nearby | Location and radius |
+| Wrong currency | Country setting |
+| Cannot message sellers | Messaging permissions |
+| Listing not visible to others | Restriction or filter |
+## When Your Listing Gets No Views
+Low views are not a restriction. Use clear photos in daylight, a descriptive title, a fair price, and the right category. Say the condition honestly, include size or model, and answer quickly. Listings that look like spam, such as many copies or keyword stuffing, are shown less. Refreshing a listing by deleting and reposting repeatedly can hurt. Give a good listing a few days before changing it, and compare with similar items in your area to see whether your price is realistic.
+## Messaging and Buyer Problems
+If you can browse but cannot contact sellers, check whether your account is limited from messaging or whether the seller closed the conversation. Messages from strangers may sit in a separate requests folder, so look there for replies. Do not send links or phone numbers in the first message. If a seller asks for an advance to hold an item, be cautious and prefer to pay after seeing the goods in person. A genuine seller will usually accept a meeting in a public place during daylight hours.
+## Protect the Account While You Wait
+While a review is open, avoid creating new listings, joining many groups at once, or posting links repeatedly. Turn on two factor authentication and check where you are logged in. Remove apps that post to your profile. A calm, ordinary pattern of use supports the case that the account belongs to a real person who intends to follow the rules, and it prevents new problems from piling on while the first is unresolved.
+
+=== social/whatsapp-media-not-downloading-photos-videos-fix
+desc+: No data loss steps are needed.
+exc+: Every fix is quick to try.
+lead+: The checks below move from simplest to safest.
+## Files Stuck in One Chat Only
+If only one conversation fails, the cause may be that sender's file or a setting for that chat. Open the chat information screen and check whether media visibility or auto save is turned off for it. Scroll up to see whether older files load. Ask the sender to forward the item again, preferably as a document if you need the original quality. A file that was damaged during upload will fail for everyone who receives it, which a resend fixes immediately.
+## Videos That Download but Will Not Play
+A downloaded video that will not open is a different problem. The format may not be supported by the gallery app, or the file may be incomplete. Try playing it from inside the chat, then with a free player from the official store. Check available storage, since a partial save can produce a broken file. If many videos fail to play, restart the phone and update the system. Avoid unknown converter apps that ask for wide permissions.
+| Result | Meaning | Action |
+| Plays in chat only | Gallery issue | Try another player |
+| Fails everywhere | Damaged file | Ask for resend |
+| Plays without sound | Audio track or volume | Check media volume |
+## Data Saving Without Missing Files
+You can save data without breaking downloads. Keep auto download on Wi-Fi only for videos and documents, allow photos on mobile data if you wish, and tap to fetch the rest. Review usage under the storage and data screen to see which chats consume the most. Mute noisy groups and leave ones you no longer read. These settings avoid surprise bills while still letting you open what matters.
+## Protect Privacy When Saving
+Saved media goes into your gallery, where cloud backup services may upload it automatically. Check that sensitive documents, identity cards, or private photos are not syncing to shared albums. If you lend your phone, use the chat lock for private conversations. Delete copies you no longer need, including those in the downloads folder, so one lost phone does not expose years of shared files.
+=== social/tiktok-account-banned-appeal-community-guidelines-guide
+desc+: Both creators and casual users are covered.
+exc+: No paid help is needed.
+Parents and teams can read the [[social:tiktok-data-harvesting-fingerprinting|data collection and fingerprinting guide]] to understand what the app records, and the [[social:remove-leaked-intimate|intimate image removal guide]] if a ban appeal involves footage of someone who never agreed to be posted.
+=== social/instagram-messages-not-sending-dm-failed-fix-guide
+desc+: Each fix is safe to try.
+exc+: It is quick to follow.
+## After It Starts Working Again
+Once messages go through, do not immediately resend everything that failed. Send one, confirm delivery, and continue at a normal pace. Check the chat for duplicates that may have queued while you were offline and delete extras if the other person has not seen them. Note what fixed the problem, such as turning off a VPN or clearing the cache, so the next time takes a minute. If the fault returns within a few days, look for a pattern by time of day, network, or a particular chat, and include that pattern in your bug report. A clear pattern is far easier to diagnose than a vague complaint that messages sometimes fail.
+=== social/facebook-marketplace-access-restricted-fix-appeal-guide
+desc+: It covers buyers and sellers.
+exc+: Buyers benefit too.
+## A Short Record of Your Sales
+Keep a simple list of what you sold, to whom, for how much, and how you were paid. Add screenshots of the listing and the chat. This helps if a buyer disputes the item, if you need to show a bank that a payment was legitimate, or if a review asks what you normally sell. It also shows you quickly when a listing type keeps being rejected, so you can stop posting it. A few lines per sale is enough, stored outside the app. Pair it with our [[social:detecting-fake-social|fake account checks]] to vet unfamiliar buyers before agreeing to meet, and prefer buyers whose profile has history and real activity rather than a blank page created last week.
+=== social/whatsapp-media-not-downloading-photos-videos-fix
+desc+: Each step is safe for chats.
+exc+: Chats stay safe.
+lead+: You can usually finish them in minutes.
+## Business Users and Catalogues
+Shops that receive order photos need downloads to be reliable. Keep a dedicated phone with ample storage, auto download images on Wi-Fi, and back up daily. Save order evidence to a folder or a sheet so it does not depend on one chat. If product images in your catalogue fail to upload, reduce file size and check the same connection and permission points. Tell customers to resend as a document when fine detail matters, such as a receipt or serial number. Set a weekly reminder to review storage and archive old orders, which stops a full phone from silently blocking new images during a busy period.
+## Signs That the Problem Is on the Other Side
+If your contact says their media also fails to send, or other people receive the same file without trouble, compare notes. A sender with a weak connection may see a message as sent while the file never finished uploading. Ask them to delete it and send again on a stronger network. If only forwarded files fail, the original may already have expired on their phone. In that case the person who first had the file needs to share it again, since no setting on your side can recreate data that no longer exists anywhere accessible.
+=== social/instagram-messages-not-sending-dm-failed-fix-guide
+If you manage more than one profile on the same phone, check which one is active before testing, because a restriction on one does not always apply to the others. Switch accounts, send the same short test message, and compare the results. A difference between profiles points firmly to an account limit, while identical failures point to the phone, the app or the connection. Keep that comparison in your report, since it saves support from asking.
+=== social/facebook-marketplace-access-restricted-fix-appeal-guide
+desc+: Scam warnings are included.
+exc+: Scam warnings are included too.
+## Waiting Without Making It Worse
+While a review is pending, resist testing the limit every hour. Check the support inbox once a day. Do not ask friends to list items for you on your behalf, since their accounts could then be restricted as well. If you need to sell urgently, use another service and be open with buyers about why. When a reply arrives, read it fully before acting. If access returns, begin with one or two ordinary listings and watch for any new message. If it does not, note the answer, keep your records, and move your selling to a channel you can rely on rather than repeating the same request. A calm, documented approach also helps if the rules or the options change later.
+=== social/whatsapp-media-not-downloading-photos-videos-fix
+exc+: Nothing risky is involved.
+## After the Fix
+Once files download again, tidy up. Open the storage manager and remove large duplicates, then check that your backup ran recently and includes the videos you care about. Tell the sender you have the file so they do not send it repeatedly. If the problem came from a setting, write it down, because an update or a new phone can reset it. Test again after a day with a new photo and a short voice note to confirm both types work. If failures return, the pattern of when and where they happen is the most useful clue you can give support. Keep the note with your phone records. For a related check on media you forward onward, read the [[social:whatsapp-view-once-screenshot|view once and screenshot guide]] so you know what protections do and do not exist.

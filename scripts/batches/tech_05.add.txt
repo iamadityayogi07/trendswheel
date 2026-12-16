@@ -1,0 +1,152 @@
+=== tech/websockets-vs-server-sent-events-vs-long-polling-explained
+desc+: A worked progress bar example and a deployment checklist are included.
+exc+: A worked progress bar example and a deployment checklist help you ship it safely.
+lead+: A worked example further down shows how little code a one way progress feed really needs.
+## A Worked Example: A Long Running Export
+A user asks for a large report that takes two minutes to build. Polling every second would send a hundred and twenty requests, most of which say still working. A WebSocket would work but brings connection handling for a message that only flows one way. Server-Sent Events fit well. The browser starts the job with an ordinary request and receives a job identifier, then opens a stream for that job. The server writes a progress event at each stage, then a final event containing the download address and closes the stream. If the laptop sleeps, the browser reconnects and sends the last identifier it saw, and the server replies with the current state, so the bar jumps to the right place. If the server restarts, the job status is read from the database rather than from memory, which keeps the feature correct across deployments.
+| Requirement | Met by |
+| Push progress | SSE events |
+| Survive sleep | Automatic reconnect |
+| Correct after restart | Status in database |
+| Start the job | Normal POST request |
+## Deployment Checklist
+Turn off proxy buffering for the stream path. Set read timeouts longer than your heartbeat interval. Confirm the load balancer supports long lived connections and does not pin too many to one server. Limit the number of streams per user. Raise file descriptor limits on the host and measure memory per connection. Plan how a deployment drains connections, because closing everything at once triggers a reconnect storm. A short random delay in the client spreads it out. Finally, add a metric for open connections and messages per second, so capacity problems are visible before users notice them.
+## Security Checks
+Validate the origin on every upgrade or stream request, authenticate before sending anything and authorise each subscription, not only the connection. A user allowed to connect must not be able to listen to another account's channel by changing an identifier. Limit message size and rate from clients, reject unexpected formats and close connections that misbehave. Never trust data received over a persistent connection more than you would trust a normal request body, and log rejections so abuse is noticed early.
+## Fallback Strategy
+Some corporate proxies break streaming or upgrades. Libraries that try WebSocket then fall back to polling hide the difference, at the price of extra code and complexity. If your audience includes such networks, decide early and test from one. Otherwise, a clear message asking the user to retry may be enough. Whatever you choose, make the core feature work without live updates, for example by offering a refresh button, so a blocked channel never leaves the user stuck with no way forward.
+
+=== tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+desc+: A worked diagnosis of a broken name field shows how to find the guilty layer.
+exc+: A worked diagnosis of a broken name field shows how to locate the faulty layer quickly.
+lead+: A worked diagnosis further down shows how to find which layer corrupted a name in a real application.
+## A Worked Diagnosis
+A customer's name in Devanagari appears as question marks in the admin screen. Work from the source outward. First, inspect what the browser sends: the request body shows correct UTF-8 bytes, so the form is fine. Next, log the string in the server code before saving: still correct. Then query the database directly and view the raw bytes in hexadecimal: the stored value is already question marks. The damage happened between application and database. Checking the connection settings shows the client was using a Latin character set, so the driver converted unsupported characters to question marks on the way in. The fix is to set the connection and table to utf8mb4, then re enter the affected names from the customer or a backup, because the originals cannot be rebuilt. Had the hex shown valid UTF-8 and only the screen been wrong, the problem would have been the page header instead.
+| Check | Finding | Conclusion |
+| Browser request | Correct bytes | Form fine |
+| Server log | Correct text | Code fine |
+| Stored hex | Question marks | Connection fault |
+| Page header | UTF-8 declared | Display fine |
+## Recognising the Patterns
+Two strange characters in place of one accented letter suggest UTF-8 read as a single byte encoding. A repeated replacement symbol suggests bytes that are not valid UTF-8 being decoded as such. Boxes usually mean the font lacks the glyph, although the data is fine, so try a different font before changing anything in the data. Question marks suggest a conversion that could not represent the character and discarded it, which is the only case here that destroys information.
+## Operating System and Terminal
+A correct file can still look wrong in a terminal that uses another code page. On Windows, choose a modern terminal and set UTF-8 where needed, and specify the encoding when scripts read or write files, since defaults differ between systems and language versions. Continuous integration servers may have a plain locale that behaves differently from your laptop, so set the locale explicitly. A test that writes and reads a multilingual string catches this before release, and it is far cheaper than cleaning a corrupted export after customers receive it.
+## Migrating Old Data
+Before converting an old database, take a full backup and restore it to a test copy. Check a sample of rows for text that was stored as the wrong bytes in a column labelled differently, a common historical mistake that converting naively will double encode. Convert the sample, compare by eye and by byte, then plan the real run with a maintenance window. Keep the backup until users have confirmed the data is right.
+
+=== tech/power-over-ethernet-poe-802-3af-at-bt-wattage-explained
+desc+: A worked camera and access point budget shows how to size the switch.
+exc+: A worked camera and access point budget shows how to choose a switch with enough headroom.
+lead+: A worked budget for a small office further down shows how to choose a switch with enough spare capacity.
+## A Worked Budget
+A small office plans four cameras, two access points and three desk phones. Each camera draws up to twelve watts with infrared on. Each access point needs up to twenty two watts. Each phone uses about six watts. The totals are forty eight, forty four and eighteen, giving one hundred and ten watts. Adding twenty percent margin gives about one hundred and thirty two. A switch with a budget of one hundred and twenty watts would power most of it, then refuse the last device or drop one at night. A switch with a one hundred and eighty watt budget leaves room for another access point. The two access points also need ports that support the higher standard, so check that the switch offers at least two PoE+ ports and not only the lower level on every port.
+| Device | Count | Watts each | Total |
+| Camera | 4 | 12 | 48 |
+| Access point | 2 | 22 | 44 |
+| Phone | 3 | 6 | 18 |
+| With margin | | | About 132 |
+## Reading Specification Sheets
+Look for the total budget, the maximum per port and which standard each port supports. Device sheets list a typical and a maximum draw; plan with the maximum. Some devices run in a reduced mode when given less power, disabling a radio or a heater, which can look like a fault. Note whether the switch prioritises ports when the budget runs out and set the most important devices highest.
+## Cabling Practice
+Plan routes away from power cables and heat, keep bends gentle, do not crush cable with staples and label both ends. Test each run with a cable tester before closing walls. Terminate to one wiring standard consistently. Good cabling prevents faults that appear as random reboots months later and are far harder to trace after plaster and paint. Keep a simple diagram showing which port powers which device, so a restart or replacement does not require guessing.
+## When to Call a Professional
+Outdoor runs between buildings, installations near lightning risk, fire rated spaces and large bundles may be governed by electrical codes. Hire a qualified installer for these, since mistakes can create fire or shock hazards and may affect insurance.
+
+=== tech/mtu-path-mtu-discovery-fragmentation-vpn-black-hole-explained
+desc+: A worked VPN case shows how to find the right size and confirm the fix.
+exc+: A worked VPN case shows how to find the right size and confirm that the fix really works.
+lead+: A worked VPN case further down shows how to find the right value and prove the fix.
+## A Worked Case: Remote Desktop Freezes on VPN
+A worker's remote desktop connects, shows a black window and freezes, although chat and small web requests work through the same VPN. Ping with small sizes succeeds. With do not fragment set, a payload of fourteen hundred fails while thirteen hundred succeeds. Narrowing finds that thirteen hundred and sixty two is the largest that gets replies, so the path MTU is that plus twenty eight, or thirteen hundred and ninety. The VPN interface was set to fourteen hundred and twenty. Lowering it to thirteen hundred and ninety, or a little below for safety, makes the desktop work at once. A firewall along the way was discarding the size reports, so discovery could never correct itself. The team records the value, asks the network owner to permit the needed ICMP messages and keeps the lower setting until that is confirmed.
+| Payload | Result | Meaning |
+| 1400 | No reply | Too big |
+| 1362 | Reply | Largest that fits |
+| 1300 | Reply | Fits |
+| MTU | 1362 plus 28 | 1390 |
+## Testing Safely
+Change one device first, keep a note of the old value and check the features that failed as well as general browsing. Restart the tunnel after changing the setting. If the problem affects many users, fix it at the gateway by clamping the segment size, which protects every client without touching each machine. Monitor for complaints for a few days and remove the workaround if the underlying filter is corrected.
+## IPv6 Considerations
+The minimum MTU that IPv6 links must support is larger than in IPv4, and because routers do not fragment, the packet too big message is essential. Firewalls that block it break IPv6 connections in the same silent way. Allow it explicitly. When a site works over IPv4 but stalls over IPv6, suspect this before blaming the application, and test with the address family forced in your tools to confirm.
+## Explaining It to Others
+Think of a parcel that will not fit through one narrow door on the route. If the doorman sends a note back with the size, the sender packs smaller parcels and everything arrives. If the note is thrown away, the sender keeps trying the same large parcel and nothing gets through, while small letters pass without trouble. That picture explains most cases and helps non specialists understand why the fix is a number.
+=== tech/websockets-vs-server-sent-events-vs-long-polling-explained
+desc+: Plain advice.
+exc+: Honest trade offs are stated.
+lead+: Start simple.
+## Message Design
+Whichever channel you use, design the messages before the transport. Give each one a type, an identifier, a timestamp and a small payload. Version the format so that old clients ignore fields they do not know instead of crashing. Prefer sending the current state of a thing over a change instruction when possible, since a client that missed one update is then repaired by the next. Keep messages small and compress only if measurements show a benefit, because compression costs memory for every open connection. Document which events exist in the same place as your API reference, with an example of each, so front end and back end developers share one source of truth and do not guess.
+## Testing Under Real Conditions
+Laptop testing on fast Wi-Fi hides most problems. Throttle the network in developer tools, switch between Wi-Fi and mobile data on a phone, lock the screen for ten minutes and unlock it, and restart the server while a page is open. Watch what the user sees in each case. A good result shows a small notice that the connection is being restored and then correct data without a manual refresh. A bad result shows a frozen number that looks current, which is worse than an error. Show the time of the last update wherever stale data could mislead someone into acting on it.
+## Cost Planning
+Ten thousand idle connections consume memory even when nothing is sent. Estimate per connection memory on your stack, multiply by peak users and add headroom. Managed services charge by connection time or messages, so read the pricing and model a busy day. Sometimes a polite poll every thirty seconds is cheaper and perfectly adequate, and choosing it is good engineering rather than a failure of ambition.
+=== tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+lead+: Then fix it.
+## Encodings You May Still Meet
+Older systems exported files in regional single byte encodings, and some banking or government feeds still do. UTF-16 appears in certain Windows tools and programming language internals, using two or four bytes per code point, and often starts with a byte order mark. When you receive a file of unknown origin, do not guess silently. Inspect the first bytes, try decoding with the likely candidates on a copy and confirm with someone who can read the language that the result makes sense. Convert once to UTF-8 at the point of entry and record the source encoding beside the import job, so the next delivery is handled the same way and nobody repeats the detective work.
+## Names, Addresses and Respect
+People notice when their name is mangled, stripped of accents or rejected as invalid. Accept the letters people use, avoid rules that demand only English characters and allow spaces, hyphens and apostrophes. Test forms with names from the languages your users speak. Where an outside system only accepts plain ASCII, keep the original stored and create a simplified copy for that system, rather than overwriting the truth. This is a matter of courtesy as much as technology, and it prevents mismatches between your records and official documents.
+## A Short Checklist for New Projects
+Set the editor default to UTF-8 without a byte order mark. Declare it in every response. Create databases with a full UTF-8 character set and collation. Pass the encoding when opening files. Normalise names before comparing. Add a multilingual test case to the automated suite. Review email templates and export tools, which are common places for the setting to be forgotten. These steps take an hour at the start and save days of cleanup after real data has been damaged.
+=== tech/power-over-ethernet-poe-802-3af-at-bt-wattage-explained
+desc+: Safety notes are included.
+## Restarting and Managing Devices Remotely
+A practical advantage of PoE is that a frozen camera or access point can be power cycled from the switch page without a ladder. Managed switches let you turn a single port off and on, sometimes on a schedule. Some can ping a device and restart its port automatically if it stops answering. Use this carefully: an automatic restart loop can hide a failing cable or a device that is overheating, so log each restart and investigate repeats. Keep the management page on a separate network segment with a strong password, because control of the switch means control of every camera it powers.
+## Comparing With Wall Adapters
+A device with its own adapter needs a socket nearby and a separate battery backup, and each adapter is another thing that can fail. PoE centralises supply, which simplifies backup but makes the switch a single point of failure. For a small setup with one device, an injector is cheaper and easy to replace. For five or more, a switch usually wins on tidiness and monitoring. Consider what happens if the switch dies, and whether a spare injector for the most important device would be a sensible, inexpensive insurance.
+## Before You Buy
+Write the device list with maximum watts, the standard each requires, cable lengths and where the switch will sit. Check ventilation at that spot, since switches that power many devices run warm and some have noisy fans. Read the return policy. A few minutes of planning prevents the common mistake of buying a compact switch that powers only half of what you intended to connect, and it makes expanding later a calm decision rather than an emergency.
+=== tech/mtu-path-mtu-discovery-fragmentation-vpn-black-hole-explained
+## Headers Add Up
+It helps to see where the bytes go. An ordinary IPv4 header takes twenty bytes and a TCP header another twenty before options, so a 1500 byte packet carries about 1460 bytes of data. A tunnel adds an outer IP header, often a UDP header and the tunnel protocol's own header and authentication tag. Together these can use sixty to eighty bytes, more with IPv6 as the outer layer. Stack two tunnels, such as a VPN over a PPPoE line or over another VPN, and the usable size shrinks again. When a setup combines several layers, calculate from the smallest underlying link and subtract each wrapper, then confirm with a ping test rather than trusting the arithmetic alone.
+## Where to Change the Setting
+On a home router, the internet connection page often offers an MTU field, mostly relevant for PPPoE providers. On a VPN, the client configuration or interface settings hold the value, and some services choose it automatically. On a computer you can set the interface MTU for testing, but a change there affects only that machine. Prefer the narrowest scope that fixes the fault: the tunnel before the whole network. Write down the previous value first. If the provider documents a recommended number for your connection type, start there and verify, since providers sometimes change their access technology and the old guidance becomes wrong.
+## When to Ask the Network Owner
+If the fault appears only on a company or carrier path, you may not be able to fix it yourself. Send the administrator your test results: the sizes that worked and failed, the destination, the time and whether the VPN was on. Clear evidence gets a filter corrected far faster than a report that the internet is slow.
+=== tech/websockets-vs-server-sent-events-vs-long-polling-explained
+## Accessibility of Live Updates
+Content that changes by itself can confuse screen reader users or anyone reading slowly. Announce important changes through a polite live region rather than moving focus, and avoid reshuffling a list while someone is interacting with it. Offer a pause control for fast feeds such as tickers. Batch bursts of updates so the interface changes once rather than flickering dozens of times a second. These choices cost little and make a live page usable by far more people, while also reducing the rendering work on older phones, which is a welcome side effect.
+## Observability
+Log connection opens, closes and the reason for each close, without recording message contents that may be private. Graph connections, reconnect rate and delivery delay. A rise in reconnects often points to a proxy timeout or a failing server long before anyone files a bug report, and the close codes tell you which side ended the session.
+## Summary
+Match the tool to the direction of data, assume the link will break, number your events and keep a plain page refresh working underneath it all.
+=== tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+## Fonts Are a Separate Question
+Correct bytes can still display as empty boxes when no installed font has a shape for the character. That is common with less widely used scripts and newer emoji on older devices. Choose web fonts that cover the languages you serve, or list fallbacks that do, and test on an inexpensive Android phone as well as a new laptop. Subsetting a font to reduce size is fine, but confirm that the subset includes every character your content uses, since a missing glyph in a customer's name looks like a data fault and sends people hunting in the wrong place.
+## Encoding in URLs and Email
+Web addresses carry only a limited set of characters, so other text is percent encoded as its UTF-8 bytes. Decode it once, not twice. International domain names use a special encoding, and email subjects and names need their own declared character set. Use your platform's libraries for these rather than building strings by hand, and include a non English subject line in your email tests.
+## Summary
+Decide on UTF-8, declare it at every boundary, store it in a full width character set and test with real multilingual text before users do it for you.
+=== tech/power-over-ethernet-poe-802-3af-at-bt-wattage-explained
+## Common Myths
+More watts on the switch port will not force extra power into a small device; the device draws what it needs within its negotiated class. A higher category cable does not increase the power standard, although thicker conductors reduce loss. PoE does not slow down data on a healthy link. And a port labelled PoE on a cheap box is not automatically standard: check for the IEEE numbers in the specification, since the label alone tells you little about voltage or safety.
+## Recording Your Installation
+Keep a one page note with the switch model, its budget, each port and device, the cable length and the date installed. Photograph the labels. When a camera dies two years later, this note tells you which standard and wattage the replacement needs and which port to power cycle. It also shows at a glance how much budget remains before adding anything new, which prevents an accidental overload that would otherwise appear as an unrelated device dropping out at random times.
+## Summary
+Match standards, add up the watts with margin, use solid copper cable within the length limit and treat passive PoE with caution.
+=== tech/mtu-path-mtu-discovery-fragmentation-vpn-black-hole-explained
+## Recognising It in Logs
+Applications report the problem in unhelpful ways: a timeout during a secure handshake, an upload that stops at the same percentage, a database query that hangs only when results are large. The common thread is size. If a request with a tiny response succeeds and the same service fails when the answer grows, think about packet size before blaming the software. A packet capture usually shows the large segment being retransmitted again and again with no acknowledgement, which is a clear signature once you have seen it. Note the size of the segment that repeats, because it points to the limit you need to find. Compare the capture with one taken from a working network and the difference in sizes is often obvious at a glance, which saves guesswork and gives you something concrete to show a provider or colleague.
+## Changing Values Back
+After a new router or provider, revisit any manual MTU settings. A value lowered to work around an old line may now waste capacity, and a forgotten setting can confuse the next person who troubleshoots. Keep the note with the date and reason so it can be removed with confidence.
+## Summary
+Small works and large fails means check the size, test with do not fragment, clamp or lower where the tunnel is and let the necessary ICMP through.
+=== tech/websockets-vs-server-sent-events-vs-long-polling-explained
+## A Short Decision Walkthrough
+Ask three questions in order. Does the browser need to send frequent messages back, such as typing indicators or cursor positions? If yes, a WebSocket is the natural choice. If the browser only occasionally sends something, an ordinary request for that plus a one way stream for updates is usually simpler. Do updates arrive less than once a minute, and is a short delay acceptable? Then polling may be entirely sufficient and needs no new infrastructure. Does your network environment break long lived connections? Then plan a fallback from the start. Writing these answers down takes five minutes and often removes a whole component from the design, along with its monitoring, scaling and on call burden. Revisit the choice when the feature grows, since moving from a stream to a two way channel later is easier if your message format was designed independently of the transport.
+=== tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+## Comparing and Searching Text
+Two strings that look alike may not match. Besides combining marks, there are non breaking spaces, zero width characters copied from web pages and different dash and quote styles. A search for a name can fail because of an invisible character pasted into a form. Trim and normalise input, strip characters that have no purpose in the field and show users what will be saved. For search, consider a collation that ignores case and accents where your users expect that, and keep the original text untouched for display. When debugging a mismatch, print the code points of both values side by side. The difference becomes obvious at once, where staring at the rendered text reveals nothing at all.
+=== tech/power-over-ethernet-poe-802-3af-at-bt-wattage-explained
+## Troubleshooting by Substitution
+When one device misbehaves, swap one thing at a time. Move it to a port that works for another device. Then move the working device to the suspect port. Then try a short patch lead in place of the long run. Then use a known good injector. Each swap points to the device, the port, the cable or the power source. Write down each result, because after three swaps memory is unreliable. This simple method finds most PoE faults without any special instrument, and it avoids replacing expensive equipment that was never the problem. If the long run fails every test while the short lead works, have the cable tested or replaced.
+=== tech/mtu-path-mtu-discovery-fragmentation-vpn-black-hole-explained
+## A Note on Home Internet Plans
+Some fibre and broadband connections use PPPoE, which is why their routers often show 1492 rather than 1500. That is normal and no cause for concern when everything works. Raising it to 1500 will not make the connection faster and may break it. If your provider or router manual gives a figure, keep it. Look further only when you see the specific pattern of small requests succeeding and large ones stalling, particularly after switching provider, adding a VPN or installing a new mesh system. Restart the router after a change and test the same failing page again, so you know whether the change mattered or the problem lies somewhere else entirely.
+=== tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+Keep the test string in your repository, so every new export, import or template can be checked against the same characters.
+=== tech/power-over-ethernet-poe-802-3af-at-bt-wattage-explained
+## Planning for Growth
+Networks rarely stay the size they started. Leave a few spare ports and watts when you choose the switch, and run an extra cable to likely camera or access point spots while walls are open, since pulling cable later costs far more than the cable itself. Label the spares. When you add a device, update the budget sheet first and confirm the total still sits comfortably below the limit. If it does not, decide whether to add a second switch, use an injector for one heavy device or retire something unused. Making that choice on paper is much easier than discovering it when a device refuses to start on the day you install it.
+=== tech/mtu-path-mtu-discovery-fragmentation-vpn-black-hole-explained
+## Keeping Perspective
+Most connections never need any MTU tuning, because discovery works and the defaults are sound. Reach for these settings when you have the matching symptom and a test that confirms it, not as a general speed tweak copied from a forum. Numbers that helped someone else's line may hurt yours. Measure, change one value, test the exact thing that failed and record what you did. If nothing improves, put the old value back and look elsewhere, for example at name resolution, certificates or the server itself. A disciplined approach protects you from stacking guesses that make the next fault harder to read.

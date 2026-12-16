@@ -1,0 +1,282 @@
+=== apps/best-free-open-source-resume-builder-apps-reactive-resume-openresume
+title: Best Free Open Source Resume Builders: Reactive Resume, OpenResume and More
+mt: Best Free Open Source Resume Builder Apps With No Paywall
+md: Build a resume without paywalls or data harvesting. Compare Reactive Resume, OpenResume, RenderCV and LibreOffice, with ATS tips and private PDF export.
+kw: free open source resume builder, reactive resume, openresume, rendercv yaml resume, ats friendly resume, resume builder no paywall, private cv maker
+tags: Resume; Reactive Resume; OpenResume; Career; Open Source; PDF
+alt: Four-stage resume building workflow from content gathering to template choice, ATS check and private export
+badge: RESUME BUILDERS
+t1: Free Resume Builders
+t2: Without the Paywall
+s1: Write once, export clean PDFs, keep your data private and avoid the surprise
+s2: fee at the download button.
+card: Web Apps|Browser Based|Reactive Resume|OpenResume parser|Self-host option
+card: Code Style|Text Files|RenderCV YAML|Version control|LaTeX quality
+card: Offline|Office Suite|LibreOffice Writer|Simple templates|Full control
+dt: Private Resume Workflow
+dsub: Collect facts, pick a tool, check how machines read it and keep the source
+step: 1. Gather|Roles, results, skills|and dates in one file|Facts Ready
+step: 2. Build|Choose a tool that fits|how you like to work|Draft Made
+step: 3. Check|Test text extraction and|tailor to the job ad|Readable
+step: 4. Export|PDF plus the editable|source saved safely|Kept Forever
+take: Keep the editable source, because a PDF alone is painful to update next year.
+desc: Find a free, open source resume builder that does not hide the download behind a subscription or collect your career history for advertising. This guide compares Reactive Resume, OpenResume, RenderCV, and LibreOffice templates, explains self hosting and local processing, shows how to make a document that applicant tracking systems can read, lists what to include and remove, and gives a repeatable tailoring method so each application gets a focused, private, and professional PDF.
+exc: Many resume sites let you type everything and then ask for payment to export it. Open source tools avoid that trap and keep control with you. This article compares browser based builders, a text file approach for people comfortable with code, and a plain office suite option, with honest strengths and limits for each. It also covers privacy, formatting that survives automated screening, what to leave out, and how to keep a master file that you can tailor in minutes for every new opening.
+---
+If you want a **free open source resume builder** without surprise paywalls, start with **Reactive Resume** for a polished web editor with self hosting, **OpenResume** for a quick browser based builder that also shows how a parser reads your file, **RenderCV** if you like writing text files, or **LibreOffice Writer** for full offline control. Whichever you choose, keep the content simple, test that text can be selected in the PDF, and save the editable source. The sections below compare them and explain how to make the result readable.
+## Why Avoid Closed Builders
+Commercial builders often advertise free creation and charge at export, or add a watermark, or keep your document only on their servers. A resume contains your address, phone, employers, and education, which is valuable data. Open source projects let you inspect the code, run it yourself, or work entirely on your own computer, so you decide where the information lives.
+| Tool | Best for | Runs where |
+| Reactive Resume | Visual editing, several templates | Web or self-hosted |
+| OpenResume | Fast single column resume | In the browser |
+| RenderCV | Text based, version control | Local command line |
+| LibreOffice | Offline, any layout | Desktop |
+## Reactive Resume
+Reactive Resume offers a live preview, multiple templates, section reordering, and export to PDF. You can use a hosted instance or run your own with containers, which keeps personal data on your server. It suits people who want design flexibility. Keep the design restrained, because heavy graphics and two column layouts can confuse automated readers. Export after each change and open the file to check spacing.
+## OpenResume
+OpenResume focuses on a clean, single column format and processes your information in the browser. It also includes a parser view that shows which fields a basic system might extract from a PDF, which is useful for spotting a missing job title or a garbled date. Because it stores data locally, clearing the browser can remove your work, so download the file and keep a copy.
+## RenderCV
+RenderCV builds a resume from a YAML text file, producing a typeset PDF. Content and design are separate, so you can keep versions in Git and create variants for different roles. It needs a little comfort with a terminal. Developers and academics often like it because the source stays readable for years and diffs show exactly what changed between applications.
+## LibreOffice Writer
+A word processor remains a strong choice. Use built in heading styles, a single column, and a standard font. Export with **File > Export As > PDF**. Templates exist, but avoid ones that place text in floating boxes or headers, since some systems skip that content. It works offline and everyone can open the source.
+!fig Gather facts, choose a tool, check readability and export with the source saved.
+## Make It Readable by Machines
+Many employers use software to store and search applications. Use standard headings such as Experience, Education, and Skills. Write dates consistently. Avoid text inside images, icons standing in for labels, and tables that split sentences. After exporting, select all the text in a PDF viewer and paste it into a plain editor. If the order is scrambled, fix the layout.
+## Write Strong Entries
+Lead with results, not duties. A line such as reduced report preparation time by automating the weekly export is clearer than responsible for reports. Use numbers only when true. Put the most relevant role first and keep older ones short. A single page is often enough early in a career, and two pages are fine with substantial experience.
+## Tailor Without Starting Over
+Keep a master document with every achievement and copy from it for each application. Match the wording of the advert where it honestly applies, since screening often looks for those terms. Name files clearly, such as firstname-lastname-role-year.pdf, and record which version went where so interview answers match.
+## Privacy Choices
+Do not include date of birth, full home address, marital status, identity numbers, or a photo unless local custom or the employer truly requires it. A city and contact email are usually enough. Use a professional address and consider an alias service for job boards, covered in our guide to [[apps:best-ephemeral-burner-email|email alias tools]].
+## Portfolio and Links
+Add a link to work samples that will stay online. Test each link. A simple site or a repository is fine. Remove anything you would not want a recruiter to see. If you protect a file with a password, mention how to open it, though most recruiters prefer unprotected files.
+## Cover Letters
+Some builders include letter templates. A short letter that names the role, two relevant achievements, and why the company interests you is more useful than a long history. Save it alongside the matching resume version.
+## Self Hosting Notes
+Running your own instance needs a small server or home machine, container software, and backups. Put it behind authentication and HTTPS. For a single user, a local container used only when editing is simple. Read the project documentation for current setup steps, since configuration changes between releases.
+## Backups and Longevity
+Store the editable source and exported PDFs in two places. Export the data file that some tools provide. If a project stops, your content should still open elsewhere. A plain text copy of all entries takes minutes and protects years of work. Review it every few months while memories are fresh, not the night before an application.
+## Common Mistakes
+Typos, inconsistent tense, tiny fonts, decorative bars that claim a percentage for skills, and lists of every technology ever touched all weaken a resume. Ask someone to read it for thirty seconds and tell you what role you want. If they cannot, sharpen the summary.
+## Which Should You Choose
+For most people, OpenResume or Reactive Resume gives a good result quickly. Choose RenderCV for reproducible text based work, and LibreOffice when you need unusual layouts or full offline use. You can always move content later if you keep a plain master file.
+???
+Are these resume builders really free? :: The tools listed are open source. Hosted instances may have their own terms, but you can run or use them without paying for export.
+Which builder is most ATS friendly? :: Any single column layout with standard headings and selectable text works well.
+Is my data sent to a server? :: OpenResume and local tools keep data on your device; hosted instances store it on their servers.
+Do I need LaTeX for RenderCV? :: Follow its current documentation, since the rendering engine it uses handles typesetting.
+Should I add a photo? :: Only if local norms or the employer expect it.
+How long should a resume be? :: Usually one page early in a career and up to two with more experience.
+
+=== apps/best-self-hosted-recipe-manager-apps-mealie-tandoor
+title: Best Self-Hosted Recipe Manager Apps: Mealie, Tandoor and Simple Options
+mt: Best Self-Hosted Recipe Manager Apps: Mealie and Tandoor
+md: Save recipes without ads or lost bookmarks. Compare Mealie, Tandoor and lighter options for importing, meal planning, shopping lists and family sharing.
+kw: self hosted recipe manager, mealie vs tandoor, recipe import from url, meal planning app open source, shopping list recipes, docker recipe app, family cookbook software
+tags: Recipes; Mealie; Tandoor; Self-Hosting; Meal Planning; Docker
+alt: Four-stage self-hosted recipe workflow from importing pages to cleaning entries, planning meals and building shopping lists
+badge: RECIPE MANAGERS
+t1: Your Own Cookbook
+t2: Without the Ads
+s1: Import recipes from the web, scale them, plan the week and share one list
+s2: across the family.
+card: Mealie|Friendly Start|URL import|Meal planner|Shopping lists
+card: Tandoor|Power Features|Flexible search|Unit handling|Cookbooks
+card: Light|Minimal Options|Text files|Phone notes|Easy backup
+dt: Home Cookbook Workflow
+dsub: Capture recipes, tidy them, plan meals and turn plans into shopping
+step: 1. Import|Paste a link or type a|family recipe|Saved
+step: 2. Tidy|Fix units, servings and|ingredients|Accurate
+step: 3. Plan|Drag recipes onto days|of the week|Menu Set
+step: 4. Shop|Generate a shared list|and tick items off|Basket Ready
+take: A recipe you can scale and find in seconds beats a hundred forgotten bookmarks.
+desc: Organise your recipes without advertising pages, pop ups, or disappearing bookmarks by running a self hosted recipe manager. This guide compares Mealie and Tandoor, plus simpler alternatives, covering import from web links, ingredient and unit editing, meal planning, shared shopping lists, phone access, installation with containers, backups, security for remote use, and how to clean up imported entries so your family cookbook stays accurate, searchable, and private for years, even if the original websites vanish.
+exc: Saved links break, recipe sites bury instructions under long stories, and screenshots become impossible to search. A self hosted manager solves this by keeping clean copies on your own server. This article explains what Mealie and Tandoor do well, what you need to install them, how importing works and when it fails, how to plan meals and generate lists, and why backups matter, so that you choose a tool your household will actually keep using.
+---
+For a **self hosted recipe manager**, choose **Mealie** if you want a friendly interface with easy link import and meal planning, or **Tandoor Recipes** if you want deeper control over ingredients, units, and organisation. Both run well in containers on a small home server or mini PC. If you only need a handful of recipes, a shared notes folder may be enough. The guide below covers importing, planning, shopping lists, access from phones, and keeping your data safe.
+## Why Run Your Own
+Recipes scattered across bookmarks, chat messages, and photos are hard to find when you need them. A dedicated app stores ingredients and steps in a structured way, lets you search by what is in your fridge, and works without ads. Hosting it yourself means your family data stays with you.
+| Feature | Mealie | Tandoor |
+| Import from link | Yes | Yes |
+| Meal planner | Yes | Yes |
+| Shopping list | Yes | Yes |
+| Learning curve | Gentle | Steeper, more options |
+| Best for | Families | Enthusiasts |
+## Mealie
+Mealie presents recipes with large, readable cards, a simple editor, categories and tags, and a weekly planner. You paste a web address and it extracts title, ingredients, steps, and often the image. Households can share lists. It is a good default for people who want it to work with little setup.
+## Tandoor Recipes
+Tandoor emphasises structured data. You can manage foods, units, and conversions, build books of recipes, and tune search. That power helps if you cook often, scale quantities, or track what you have. New users may need a short time to learn the model, and it rewards careful entry.
+## Lighter Alternatives
+A folder of text or Markdown files synced between devices is durable and simple. Note apps can tag recipes. These lack automatic scaling and lists, but they never break. Our overview of [[apps:best-markdown-knowledge-base|Markdown knowledge base apps]] shows tools that work offline.
+## What You Need to Host
+A small always on computer, such as a mini PC or an older laptop, is enough for a household. Install container software and follow the project's official compose example, setting a strong admin password, timezone, and a data volume. Put the data folder on storage you back up. Update periodically and read release notes before major upgrades.
+!fig Import, tidy, plan and shop from one private cookbook.
+## Importing Recipes
+Most recipe sites include structured data that the importer reads. When a page fails, copy the ingredients and steps manually, or use the paste option if offered. Check quantities afterwards, because importers sometimes merge units or lose fractions. Fix them immediately, while the original page is still open.
+## Ingredients and Scaling
+Enter quantities in consistent units so scaling works. A note such as to taste should remain text. When you double a recipe, check cooking times and pan sizes, which do not scale linearly. Write your own adjustments in the notes, such as less sugar, so the next cook benefits.
+## Meal Planning
+Add recipes to days, then generate a shopping list. Start with a few dinners rather than a perfect week. Keep a short rotation of reliable meals and add one new dish at a time. Planning reduces waste and last minute takeaways.
+## Shopping Lists on Phones
+Both tools work in a mobile browser and many users add a home screen shortcut. Offline support varies, so if the shop has poor signal, open the list before leaving or export it. Shared lists let one person shop while another adds items.
+## Remote Access Safely
+Do not expose the app directly to the internet without protection. A private mesh VPN is the simplest safe option. Our [[apps:best-open-source-mesh-vpn|mesh VPN guide]] explains how to reach home services securely. If you must use a public address, use HTTPS, strong passwords, and updates.
+## Backups
+Back up the database and uploaded images together. Test a restore on another machine at least once. Export recipes to a portable format when the tool allows, since it protects you if you change software. Schedule it so you do not rely on memory; see [[apps:best-automated-backup-sync|automated backup tools]].
+## Family Sharing
+Create separate accounts so edits are traceable, and agree a simple rule for tags, such as quick, vegetarian, or festival. Children can add favourite dishes with help. A cookbook used by everyone becomes a record of the household, including grandparents' recipes typed once and kept safe.
+## Cleaning Imported Entries
+Spend a minute on each new recipe: trim the story, correct units, add servings, tag it, and add a photo. Rename titles to something searchable. Remove duplicates periodically. A tidy collection of fifty is far more useful than five hundred untouched imports.
+## Copyright and Sharing
+Ingredient lists are facts, but descriptive text and photos belong to their authors. Keep imports for personal use, credit the source, and link back when sharing with friends. Publish only recipes and pictures you made or have permission to use.
+## Choosing
+Pick Mealie for quick success, Tandoor for detailed control, or files for minimalism. Try one with ten recipes before moving everything. If the household uses it on a busy evening without complaint, you have the right tool.
+???
+Is Mealie or Tandoor easier? :: Mealie is generally easier to start with, while Tandoor offers more detailed control.
+Can they import from any website? :: Many sites work, but some need manual copying.
+Do I need a powerful server? :: No. A small mini PC or spare computer is usually enough.
+Can my family use it on phones? :: Yes, through a mobile browser and shortcuts.
+How do I back up recipes? :: Back up the database and images, and export recipes periodically.
+Is it safe to access from outside? :: Use a VPN or properly secured HTTPS, not an open port with weak passwords.
+
+=== apps/best-private-journal-diary-apps-encrypted-offline
+title: Best Private Journal and Diary Apps With Encryption and Offline Use
+mt: Best Private Journal Apps With Encryption and Offline Use
+md: Keep a diary only you can read. Compare encrypted, offline journal options, what end-to-end protection really means, backups, export and safe habits.
+kw: private journal app, encrypted diary app, offline journaling, open source journal android, export diary data, journal app lock, mood tracking privacy
+tags: Journaling; Privacy; Encryption; Offline Apps; Mental Health; Notes
+alt: Four-stage private journaling workflow from choosing storage to locking the app, writing and backing up safely
+badge: PRIVATE JOURNAL
+t1: Private Diary Apps
+t2: That Stay Yours
+s1: Choose where entries live, lock them properly, keep a portable export and
+s2: build a writing habit that lasts.
+card: Storage|Local or Synced|Offline first|Encrypted sync|Your own cloud
+card: Lock|Real Protection|App passcode|Full encryption|Recovery key
+card: Portable|No Lock-in|Plain export|Regular backups|Readable years
+dt: Private Journaling Setup
+dsub: Decide the privacy level, secure the app, write simply and keep exports
+step: 1. Choose|Offline only or end to|end encrypted sync|Model Picked
+step: 2. Lock|Passcode, device lock and|recovery key stored|Protected
+step: 3. Write|Short entries and optional|tags or mood|Habit Forming
+step: 4. Export|Scheduled backups in an|open format|Kept Safe
+take: A lock screen on an unencrypted file is not privacy, so check how data is stored.
+desc: Keep a private journal that does not turn your most personal thoughts into advertising data or an account you can lose. This guide compares offline diary apps, encrypted note tools, and plain text methods, explains the difference between an app lock and real encryption, shows how to manage recovery keys, export entries in open formats, back them up safely, handle shared devices, protect mood data, and build a simple writing habit that lasts beyond the first week.
+exc: A journal is only useful if you feel safe writing in it. Some popular diary apps store entries on company servers in readable form, or offer a passcode that only hides the screen. This article explains what to check before trusting one, lists offline and encrypted options including plain text files, covers backup and recovery, and gives prompts and habits so the diary becomes something you actually return to, rather than another abandoned icon.
+---
+For a **private journal app**, choose an option that works **offline** or uses true end to end encryption, lets you **export** your entries, and does not require an account to write. An app lock alone protects only the screen, not the file. Good choices include dedicated open source diary apps, encrypted note tools such as Standard Notes, or plain Markdown files in an encrypted vault. The sections below explain the trade offs, backup and recovery, and habits that help you keep writing.
+## What Privacy Means Here
+Ask three questions. Where are entries stored? Who can read them there? Can you take them with you? A journal synced without end to end encryption can be read by the provider or anyone who breaks into the account. A local database is private from the internet but exposed to someone holding an unlocked phone.
+| Approach | Strength | Trade-off |
+| Offline diary app | No account needed | Backups are your job |
+| Encrypted note app | Sync with privacy | Lost password may lose data |
+| Markdown files in vault | Portable, durable | Manual setup |
+| Paper notebook | No hacking | No search or backup |
+## Offline Diary Apps
+Several open source Android diary apps store entries only on the device and offer a passcode. They are quick and simple. Check the project is maintained, review the permissions, and look for an export function before writing months of entries. Install from a trusted source such as F-Droid or the official store.
+## Encrypted Note Tools
+Standard Notes encrypts content before it leaves your device and works across platforms. A tag or folder can act as your journal. Some advanced editing features are part of paid plans, so check what the free tier includes. Save the password in a manager, because the provider cannot recover encrypted content.
+## Plain Text in an Encrypted Vault
+Write one file per day in Markdown and keep the folder inside an encrypted container or an app such as Cryptomator. The files open in any editor forever. See our roundup of [[apps:best-free-open-source-file-folder-encryption|folder encryption tools]] for options, and set up sync only after confirming the vault works.
+!fig Choose storage, lock it, write simply and export regularly.
+## App Lock Versus Encryption
+A lock screen stops a casual glance. Encryption scrambles the stored data so it is unreadable without the key. Read the app's documentation to learn which you have. A phone with full disk encryption and a strong screen lock already helps, but backups may be copied to cloud services in readable form.
+## Recovery Keys
+With end to end encryption, a lost password can mean lost entries. Store the password and any recovery code in a password manager and a sealed paper copy. Test signing in on a second device while you still have the first. Do this before you depend on the journal.
+## Backups and Export
+Export monthly in plain text, Markdown, or JSON. Encrypt the export before placing it in cloud storage. Keep a second copy on a drive. Verify that you can open it. An export you never tested may be empty or corrupted when you need it.
+## Cloud Backup Pitfalls
+Phone backups may include app data. Review which apps are included and whether backups are encrypted. If you do not want your journal in a general backup, exclude it and use your own encrypted export instead.
+## Mood Tracking and Sensitive Data
+Mood logs reveal health information. Prefer apps that keep it local. Avoid journals that share analytics with third parties. You can add a mood word at the top of each entry and search it later without any special feature.
+## Shared Devices
+On a family computer, use a separate user account and lock the screen. Do not leave the app open. If someone monitors your device, a journal app cannot protect you; consider paper stored safely, and seek support if you feel unsafe.
+## Building the Habit
+Start with three lines: what happened, how you feel, one thing for tomorrow. Attach it to a routine such as tea at night. Missing a day is fine. Use prompts on blank days, such as what surprised me or what I would tell a friend. Short and regular beats long and rare.
+## Voice and Photo Entries
+Voice notes and images capture moments, but they are harder to search and larger to back up. Transcribe important ones, and check that attachments are included in export. Photos of others deserve care if you share or sync.
+## Reading Back
+Reread monthly to notice patterns in sleep, stress, or triumphs. Do it kindly. If entries show persistent hopelessness, talk to a doctor, counsellor, or a crisis line. A journal supports reflection; it does not replace help.
+## Moving Between Apps
+Export before switching. Test import on a few entries. Keep the old app until counts match. Plain text makes moves painless, which is a good reason to favour it for long projects.
+## A Safe Starter Setup
+Pick an offline app or an encrypted note tool, set a strong lock, write three entries, export them, and restore that export on another device. Ten minutes of testing builds the trust needed to write honestly for years.
+???
+What makes a journal app private? :: Local or end-to-end encrypted storage, no unnecessary accounts or tracking, and the ability to export.
+Is an app passcode enough? :: It hides the screen but may not encrypt the stored file.
+Can I recover entries if I forget my password? :: With end-to-end encryption often not, so save recovery details.
+Are plain text journals a good idea? :: Yes, they are portable and durable, especially inside an encrypted vault.
+How often should I back up? :: Monthly at least, or automatically if the app supports it.
+Can I track mood privately? :: Yes, keep it local or add a mood word to each entry.
+
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+title: Best Workout Tracker Apps for Android That Work Offline and Respect Privacy
+mt: Best Offline Workout Tracker Apps for Android and Privacy
+md: Log lifts and runs without subscriptions or data sharing. Compare offline workout trackers, what to record, progression planning, export and safety.
+kw: offline workout tracker android, open source gym log, strength training log app, progressive overload tracker, private fitness app, export workout data, running tracker without account
+tags: Fitness; Workout Tracker; Android; Open Source; Strength Training; Privacy
+alt: Four-stage training log workflow from planning a routine to logging sets, reviewing progress and backing up data
+badge: WORKOUT TRACKERS
+t1: Track Workouts Offline
+t2: Without Subscriptions
+s1: Plan, log and review your training privately, then progress steadily with
+s2: clear numbers instead of guesswork.
+card: Strength|Sets and Reps|Fast logging|Rest timer|Personal records
+card: Cardio|Distance and Time|GPS optional|No account|Export routes
+card: Own Data|Keep It|CSV or JSON|Local storage|Easy backup
+dt: Training Log Workflow
+dsub: Plan simply, record honestly, review trends and keep your data portable
+step: 1. Plan|Choose a few exercises and|target ranges|Routine Set
+step: 2. Log|Record weight, reps and|effort as you train|History Built
+step: 3. Review|Compare weeks and adjust|load slowly|Progress Seen
+step: 4. Back Up|Export the log and keep|a copy elsewhere|Data Safe
+take: The best tracker is the one you open between sets without breaking your rhythm.
+desc: Track strength training and cardio on Android without accounts, subscriptions, or sharing your body data with advertisers. This guide explains what offline workout trackers offer, how to choose between simple lifting logs and GPS activity recorders, what to record for progressive overload, how to review plateaus, avoid unsafe increases, control location and health permissions, export your history, and keep it backed up, so your training record stays useful and private for years.
+exc: Many fitness apps turn logging into a social feed or a paid plan. If you simply want to remember what you lifted last week, an offline tracker does it faster and privately. This article covers features that matter in the gym, options for running and cycling, how to use numbers to progress safely, permissions to limit, and how to export everything, so you can change apps later without losing months of effort.
+---
+The best **offline workout tracker for Android** logs sets quickly, shows your last session for each exercise, works without an account, and lets you **export** your data. For strength training, look at open source gym logs available on F-Droid such as openTracks style recorders for cardio and lifting loggers for weights; for running and cycling, **OpenTracks** records GPS activities privately. Choose whichever you can use between sets, then review weekly and raise load gradually.
+## Decide What You Train
+Strength and cardio need different tools. A lifting log stores exercises, sets, repetitions, and weight. A GPS recorder stores distance, pace, and route. Some apps try both and do neither well. Pick one for your main activity and, if needed, a second.
+| Need | Feature to look for |
+| Weight training | Previous session shown, rest timer |
+| Running or cycling | Accurate GPS, offline maps optional |
+| Calisthenics | Custom exercises and timers |
+| Rehab | Notes and pain rating |
+## Strength Logging Essentials
+While training, you want to see last week's numbers without searching. Look for quick entry buttons, plate calculators, rest timers, and custom exercises. Supersets help if you pair movements. Avoid apps that require you to scroll through adverts between sets.
+## Cardio With OpenTracks
+OpenTracks is an open source activity recorder that works without accounts and keeps data on the phone. You can export tracks in common formats. Grant location only while recording. Battery use rises with GPS, so test a short route before a long one.
+## Choosing From F-Droid and Stores
+F-Droid lists several open source gym loggers. Check last update date, permissions, export options, and whether the app supports your units. See the [[apps:best-open-source-android-apps-f-droid|open source Android app guide]] for how to install safely.
+!fig Plan, log, review and export your training history.
+## Build a Simple Routine
+Start with a few compound movements and two or three accessories, two to four days a week. Save it as a template. A routine you can repeat for eight weeks teaches more than a new plan every Monday.
+## Record the Right Numbers
+Weight and repetitions are the core. Add an effort rating or reps in reserve to judge how hard a set felt. Note sleep or soreness briefly if relevant. Avoid tracking so much that logging becomes a chore.
+## Progressive Overload
+Increase one variable at a time: a little more weight, one more repetition, or an extra set. If performance falls for several sessions, reduce load or rest. Numbers reveal trends that memory hides, but the body decides the pace.
+## Review Weekly
+Look at volume per muscle group and the best sets. Plateaus may signal poor sleep, low food, or too much fatigue. A planned easier week often restores progress. Use charts if the app provides them, or export to a spreadsheet.
+## Safety First
+No app can watch your form. Learn technique with a qualified coach if possible. Stop on sharp pain, dizziness, or chest discomfort and seek medical help. Warm up, and increase loads slowly, especially after illness or time off.
+## Privacy and Permissions
+Deny contacts, camera, and location unless needed. Check whether the app sends analytics. A local only tracker cannot leak what it never uploads. If you use health platform sync, review which apps can read it.
+## Export and Backup
+Export to CSV or JSON monthly and store it off the phone. When changing devices, restore and compare totals. This protects against a lost phone, a discontinued app, or a mistake while cleaning storage.
+## Smartwatch Use
+Some trackers connect to watches or heart rate sensors. Check compatibility before buying. Heart rate during lifting is less informative than effort, so do not let a sensor drive every choice.
+## Nutrition and Recovery
+Logging lifts is only part. Sleep and protein support adaptation. If you want food tracking, see [[apps:best-open-source-diet-macro|private diet and macro trackers]] and keep it simple enough to sustain.
+## Using a Plate and Timer
+A plate calculator saves arithmetic when bars are loaded. Rest timers keep sessions efficient; two or three minutes suits heavy sets, shorter for small muscles. Our [[apps:best-android-stopwatch-pomodoro|interval timer apps]] cover circuits.
+## Avoid Comparison Traps
+Social leaderboards can push unsafe jumps. Compare with your previous self. A plain log with steady small gains is a fine result and more sustainable than chasing strangers.
+## A First Week Plan
+Day one, install, set units, and create a routine. Log the first workout even if imperfect. After three sessions, adjust exercises that do not fit. Export once to see the format. Then keep going without tinkering.
+???
+Which offline workout app should I choose? :: Choose one that logs sets fast, shows history, works without an account and exports data.
+Can OpenTracks record runs privately? :: Yes, it records GPS activities locally and exports common formats.
+Do I need an account to track workouts? :: No. Many apps work entirely on the phone.
+How fast should I increase weight? :: Slowly, one variable at a time, while keeping good form.
+How do I back up my log? :: Export to CSV or JSON and keep copies off the phone.
+Is tracking necessary for progress? :: Not strictly, but it makes trends and plateaus visible.

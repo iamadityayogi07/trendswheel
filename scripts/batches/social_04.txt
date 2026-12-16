@@ -1,0 +1,295 @@
+=== social/recover-hacked-snapchat-account-locked-guide
+title: Snapchat Account Hacked or Locked: How to Recover It and Secure It
+mt: Snapchat Account Hacked or Locked? Recover and Secure It
+md: Snapchat hacked or locked? Reset by email or phone, contact support, remove third party apps, protect My Eyes Only and turn on two factor authentication.
+kw: snapchat account hacked recovery, snapchat locked temporarily, snapchat support hacked account, snapchat third party apps ban, snapchat two factor authentication, snapchat password reset, recover snapchat
+tags: Snapchat; Account Recovery; Account Lock; Two Factor Authentication; Scams; Privacy
+alt: Four-stage Snapchat recovery flow covering password reset, support request, app cleanup and two factor protection
+badge: SNAPCHAT RECOVERY
+t1: Snapchat Hacked or
+t2: Locked? Get It Back
+s1: Reset the password, contact support if details changed, remove risky apps
+s2: and add a second factor before using it again.
+card: Regain|Reset or Request|Email or SMS reset|Official support|Use old device
+card: Clean|Remove Risks|Uninstall mod apps|Check sessions|New password
+card: Protect|Stop Repeats|Two factor on|Recovery code saved|Privacy tightened
+dt: Snapchat Account Recovery Pipeline
+dsub: Recover the login, remove what caused the lock and protect the account
+step: 1. Reset|Try email or phone reset|from your usual phone|Login Attempt
+step: 2. Support|Send username and proof|when details changed|Case Opened
+step: 3. Clean|Remove unofficial apps|and unknown sessions|Cause Removed
+step: 4. Protect|Two factor, recovery code|and privacy settings|Account Secured
+take: Unofficial Snapchat apps and shared login codes are the two biggest avoidable risks.
+desc: Recover a Snapchat account that was hacked, or one that shows a temporary or permanent lock. This guide explains how to reset your password by email or phone, what to send support when the intruder changed your details, how to unlock a temporarily locked account, why unofficial Snapchat apps and plugins cause bans, how to check active sessions, turn on two factor authentication, save your recovery code, protect Memories and My Eyes Only, warn friends about scam messages, and avoid sellers who promise instant recovery for money.
+exc: Losing access to Snapchat means losing streaks, saved Memories, and contact with friends, and someone else may be messaging them as you. Begin with the password reset on a phone you have used before. If the email or number was changed, use the official support form. Then remove modified apps, secure your email, and enable two factor authentication with a saved recovery code. This article also explains temporary versus permanent locks, what not to do while waiting, and how to stop scammers who target younger users.
+---
+If your **Snapchat account is hacked or locked**, try the password reset from a phone you have used before, using your email address or number. If the intruder changed both, send a request through Snapchat's official support site with your username, the original email or phone, and the date you lost access. A temporary lock usually clears by waiting and removing unofficial apps. After you return, change the password, enable two factor authentication, save the recovery code, and warn friends not to trust odd messages.
+## Hacked, Temporarily Locked or Permanently Locked
+The message on screen decides your next move. A hacked account usually shows changed details or activity you did not do. A temporary lock stops login for a while, often after unusual activity or unofficial software. A permanent lock follows a serious or repeated violation and is much harder to reverse.
+| What you see | Meaning | Next step |
+| Wrong password, reset email unknown | Likely takeover | Support request |
+| Temporarily locked | Safety limit | Wait and remove third party apps |
+| Permanently locked | Rules violation | Official appeal |
+| Login from new device alert | Someone tried | Change password now |
+## Secure Your Email and Number First
+Password reset messages go to your inbox or phone, so protect them. Change the email password, sign out other sessions, and check for forwarding rules. If your number stopped receiving messages, contact the carrier about a possible SIM swap. Doing this first means a reset link cannot be intercepted by the same person who took the account.
+## Reset the Password
+On the login screen choose forgot password and select email or phone. Follow the link or code, and pick a password that is long and used nowhere else. Use the official app downloaded from the Play Store or App Store, on a network you normally use. Turn off VPNs during recovery. If the reset goes to an address you do not recognise, stop and contact support instead of trying repeatedly.
+!fig Reset or request support, remove risky apps, then add two factor protection.
+## Contact Snapchat Support
+From the official help site, choose the hacked or compromised account option. Provide the username, the email and number you used at sign up, the approximate creation date, the last time you had access, and the device you used. Give a contact email that the intruder does not control. Screenshots from friends showing strange messages help. Submit once and reply within the same thread; duplicate tickets slow handling.
+## Unlock a Temporary Lock
+Wait the full period, often at least a day, before trying again. Remove any modified client, screenshot plugin, streak saver, or follower tool. These break the service terms and are a common reason for locks and for stolen passwords. If an unlock page is offered after signing in on the accounts site, follow it. Repeated attempts during the lock can extend it, so leave it alone and check your email.
+## Remove the Cause
+Once inside, change the password again from a clean phone. Review **Settings > Session management** and log out unfamiliar devices. Check connected apps and remove those you do not need. Verify the email and phone, and delete numbers you no longer own. If you used the same password elsewhere, change it on those sites too, and consider a password manager.
+## Turn On Two Factor Authentication
+Open **Settings > Two-factor authentication**. An authenticator app is stronger than text messages. Save the recovery code somewhere offline, since it gets you back in if the phone is lost. See our list of [[apps:best-open-source-2fa-authenticator-apps|open source authenticator apps]] for options with encrypted backup. Do not share the code with anyone, including a friend who asks.
+## Tighten Privacy After Recovery
+Set who can contact you and view your story to friends only. Turn on Ghost Mode if you do not want your location on the map, and remove friends you do not know. Review My AI, location, and ad settings. Our guide to [[social:snapchat-ghost-mode-location-map-privacy|Ghost Mode and map privacy]] explains who can see where you are and how to change it.
+## Protect Memories and Private Folders
+Memories may hold years of photos. Check that nothing was shared or deleted, and export copies you care about to your phone or cloud storage. If you use My Eyes Only, set a new passcode; note that a forgotten passcode may make those items unrecoverable by design. Our article on [[social:snapchat-my-ai-location-memories-cloud-privacy|Memories and My AI privacy]] covers what is stored.
+## Warn Friends
+Intruders often send money requests, fake giveaways, or links that steal more accounts. Message close friends through another app and ask them not to click links or send codes. Anyone who paid should contact their bank immediately. In India, call 1930 for financial cyber fraud. Ask friends to report the account as hacked from inside Snapchat.
+## Threats and Sextortion
+If the attacker found private images or threatens to share them, do not pay. Save evidence and follow our guide on [[social:remove-leaked-intimate|removing intimate images shared without consent]]. Tell a trusted adult if you are under eighteen, and contact police. You are not in trouble for being targeted.
+## Parents Helping a Teen
+Sit beside them rather than taking over. Explain that no one, including staff, needs their password or code. Set up two factor authentication together and store the recovery code in a safe place. Family Center can show who a teen chats with without showing message content, and may help spot strangers. Keep the conversation open so they come to you early.
+## Recovery Scams
+Accounts offering to recover or unlock Snapchat for a fee ask for your username, password, or a payment. They cannot override official decisions and often steal the account again. Ignore messages that claim to be Snapchat staff. Official contact happens through the help site and the email you supplied, never through a chat asking for your login.
+## If the Account Is Gone
+If support cannot verify you, create a new account with a fresh password and protections already on. Tell friends your new username through another channel and ask them to remove the old one. Add the backup code to your password manager immediately so the next incident is easier. Keep streaks in perspective: safety matters more than any number.
+## Keep It From Happening Again
+Never install modified apps. Do not log in through links in chats or on game and quiz sites. Use a unique password, keep the phone updated, and lock the screen. Check session management each month. Treat urgent messages from friends as unverified until you hear their voice.
+## A Recovery Checklist
+1. Secure email and phone number.
+2. Reset the password from a known device.
+3. Contact support if details changed.
+4. Remove unofficial apps and sessions.
+5. Enable two factor authentication and save the recovery code.
+6. Warn friends and report scams.
+Work down the list in order and tick each item as you go. Keeping it written stops you skipping the dull steps that usually matter most, such as removing old numbers and checking sessions a week later. Share the list with a friend who had the same problem, because these attacks tend to move through friendship groups in waves.
+## Why Attackers Want Snapchat Accounts
+A stolen account comes with trust. Friends open its messages without suspicion, so it is useful for sending phishing links, asking for gift cards, or selling fake items. Short, disappearing messages also leave less to check later. Some attackers sell accounts with long streaks or rare usernames. Knowing the motive helps you predict the damage: assume messages were sent in your name and check with friends even if you see nothing in your own chat list. It also explains why the same person may try again, using details learned the first time, so change security answers and any password that resembles the old one.
+???
+Can I recover Snapchat without my email or phone? :: Sometimes, through the official support form with details that show ownership. It is not guaranteed.
+How long is a temporary lock? :: It varies, often a day or longer. Avoid repeated attempts and remove unofficial apps.
+Are modified Snapchat apps safe? :: No. They can steal passwords and cause permanent locks.
+Should I use SMS or an authenticator for 2FA? :: An authenticator app is generally safer than SMS.
+Can I get back lost Memories? :: Only if they remain in the account or you saved copies. Export important ones after recovery.
+Will Snapchat ask for my password by chat? :: No. Treat such messages as scams.
+
+=== social/youtube-monetization-rejected-reused-content-appeal-guide
+title: YouTube Monetisation Rejected for Reused or Repetitive Content: How to Fix It
+mt: YouTube Monetisation Rejected for Reused Content: Fix It
+md: Rejected for reused or repetitious content? Understand the policy, audit your videos, add real commentary, remove weak uploads and appeal or reapply wisely.
+kw: youtube monetization rejected reused content, youtube repetitious content fix, youtube partner program appeal, inauthentic content youtube, reapply youtube monetization, transformative content youtube, faceless channel monetization
+tags: YouTube; Monetisation; Partner Program; Reused Content; Creators; Appeal
+alt: Four-stage YouTube monetisation recovery flow covering channel audit, content changes, appeal and reapplication
+badge: MONETISATION FIX
+t1: Rejected for Reused
+t2: Content? Fix It
+s1: Audit what reviewers see, add original value, remove weak uploads and then
+s2: appeal or reapply with evidence.
+card: Understand|What Reviewers See|Whole channel judged|Original value wanted|Templates flagged
+card: Improve|Add Real Work|Your own commentary|Varied structure|Licensed material
+card: Resubmit|Appeal or Wait|Appeal if wrong|Reapply after wait|Document changes
+dt: Monetisation Recovery Pipeline
+dsub: Read the reason, audit the catalogue, add original value and resubmit
+step: 1. Read|Note the policy named and|the deadline offered|Reason Clear
+step: 2. Audit|Sort videos by how much|is truly yours|Weak Uploads Found
+step: 3. Improve|Commentary, editing and|new original videos|Value Added
+step: 4. Resubmit|Appeal or reapply with|a clearer channel|Second Review
+take: Reviewers judge the channel as a whole, so fix patterns rather than single videos.
+desc: Fix a YouTube Partner Program rejection for reused, repetitious, or mass produced content. This guide explains what reviewers look for, how the whole channel is judged, how to audit uploads by originality, what counts as meaningful transformation through commentary and editing, how to handle compilations, AI voice videos, and templates, what to remove or keep, when to appeal versus reapply, how to document your creative process, and how to avoid course sellers who promise approval through tricks that can lead to termination.
+exc: A rejection for reused content does not always mean you stole anything. It often means reviewers could not see enough of your own contribution across the channel. The fix is to audit honestly, strengthen or remove thin videos, publish work that clearly shows your voice and judgement, and then use the appeal or reapplication route. This article covers compilations, narration over stock clips, template videos, licensed footage, and what evidence of your process can help, without promising any outcome, since YouTube makes the final decision.
+---
+If YouTube rejected monetisation for **reused or repetitious content**, the reviewers judged that your channel does not add enough original value or looks mass produced. Read the exact reason, audit every public video, remove or unlist the thin ones, and add clear original commentary, research, editing, or demonstrations. Publish several new videos that show your own work. Then appeal if you believe the decision was wrong, or reapply after the waiting period shown. No trick guarantees approval, but a channel with visible creative effort has a much stronger case.
+## What the Policy Is Trying to Do
+Advertisers pay to appear next to content that someone actually made. Reused content means material taken from elsewhere with little meaningful change. Repetitious or mass produced content means many near identical videos from a template, with only small differences. Both are judged on the channel overall, including titles, thumbnails, descriptions, and the most viewed and newest uploads.
+| Format | Risk | What adds value |
+| Clip compilations | High | Analysis, ranking criteria, narration |
+| Text to speech over stock | High | Own research, real footage, clear viewpoint |
+| Template slideshows | High | Unique examples per video |
+| Reaction videos | Medium | Substantial commentary and pauses |
+| Tutorials you record | Low | Already original, improve clarity |
+## Read the Decision Carefully
+Open the monetisation section in YouTube Studio and note the policy named, the date, and whether an appeal is offered and until when. Screenshot it. Email messages may include a short explanation or examples. Do not delete the whole channel in frustration. You need it intact to understand what a reviewer saw and to show improvement.
+## Audit Your Catalogue
+Make a spreadsheet with video title, views, how much footage is yours, whether you speak or appear, what you researched, and whether the structure repeats. Sort by views, since popular videos influence reviews. Mark each as keep, improve, unlist, or delete. Be strict: if a viewer could not tell your version from the source, it is weak. Unlisting is safer than deleting if you may later re-edit.
+!fig Read the reason, audit uploads, add original value, then appeal or reapply.
+## What Meaningful Transformation Looks Like
+Good additions change what a viewer learns. Explain why a clip matters, compare examples, test claims yourself, add diagrams you drew, show your screen while doing a task, or interview someone with permission. Cosmetic changes such as borders, speed changes, mirroring, background music, or a different voice filter do not count and can look like attempts to evade detection.
+## Licensed and Stock Material
+Having a licence lets you use footage, but it does not by itself make a video original. Stock clips work best as illustration behind your own analysis. Keep receipts and licence terms. Do not claim public domain material as your own work; add something. For music and clips that trigger claims, see our guide on [[social:youtube-shorts-creator-content-id|Content ID and copyright defence]].
+## AI Assisted Videos
+Tools for scripts, voices, or images are not banned merely for being used, but mass producing near identical videos with them is a poor fit for monetisation. Review every script for accuracy, add your own judgement and footage, and disclose realistic synthetic content where the upload form asks. A viewer should feel a person made decisions.
+## Shorts Considerations
+Short clips reposted from other platforms, especially with watermarks, are a common reason for rejection. Make Shorts from your own long videos or film them directly. Use captions you wrote and vary the openings. See our guide to [[social:youtube-transcripts-ai-voice-dubbing|transcripts and AI dubbing]] if you plan translated versions.
+## Appeal or Reapply
+Appeal when you believe the reviewer misunderstood a channel that already shows original work. Explain briefly what you make and how, and point to specific videos and timestamps. Some channels are invited to submit a short video showing the production process; follow the exact instructions. Reapply instead when the criticism was fair: make changes, publish new work for several weeks, and use the option once the waiting period ends.
+## Evidence That Helps
+Keep project files, raw footage, scripts with drafts, voice recordings, and screen captures of your editing timeline. These show the effort behind a video. A short behind the scenes clip is powerful. Put a channel description that explains your format and why it exists. Name sources in descriptions, which shows care rather than weakness.
+## Rebuild the Upload Plan
+Choose a narrower topic where you know something. Publish fewer videos with more work each. Vary formats: a test, a comparison, an explanation, a question and answer. Give every video its own thesis in the first thirty seconds. Retention improves when viewers hear a reason to stay, which helps the channel regardless of monetisation.
+## Protect the Account Meanwhile
+Creators awaiting a decision are targeted by scam emails claiming urgent review. Open Studio directly instead of following links, and use two factor authentication. Read our guide to [[social:youtube-handle-squatting-impersonation-phishing|impersonation and phishing against channels]] so a fake partnership email does not cost you the channel while you are fixing it.
+## Avoid Shortcuts
+Sellers offer guaranteed approval, bought watch hours, or bulk video packs. Artificial engagement breaks policy and risks removal of the channel. Buying a monetised channel is also risky. The only durable route is genuine content and an honest application.
+## A Thirty Day Plan
+1. Week one: read the decision and audit every upload.
+2. Week two: unlist weak videos and rewrite descriptions.
+3. Weeks two to four: publish four to six original videos.
+4. End of month: review analytics and appeal or reapply.
+Adjust the pace to your capacity; quality matters more than the calendar.
+## Example of a Stronger Video
+Suppose your channel posted a silent compilation of street food clips. A stronger version films or licenses a few clips, then explains how one dish is made, why prices differ between areas, what hygiene signs to check, and which claim in a popular clip is wrong, with your narration and a simple chart. The footage becomes evidence for your points. Do this across several uploads and the channel reads as a creator with a subject, not a feed of other people's moments.
+???
+Why was my channel rejected for reused content? :: Reviewers found too little original contribution or too much repetition across the channel.
+Does adding music or a voiceover fix it? :: Only if the addition gives real value. Cosmetic changes do not count.
+Should I delete old videos? :: Unlist or remove weak ones after an honest audit. Keep videos that show your own work.
+Can I appeal? :: Often an appeal option appears with a deadline. Use it if the decision misread your work.
+Can AI voiced videos be monetised? :: They can be if they offer original value. Mass produced templates are a poor fit.
+How long before reapplying? :: Use the waiting period shown in Studio and publish improved videos in the meantime.
+
+=== social/reddit-account-suspended-appeal-guide-ban-evasion
+title: Reddit Account Suspended or Banned From a Subreddit: How to Appeal Properly
+mt: Reddit Account Suspended or Subreddit Ban: How to Appeal
+md: Reddit suspended you or a subreddit banned you? Know the difference, appeal the right way, avoid ban evasion, check for hacking and export your data first.
+kw: reddit account suspended appeal, reddit subreddit ban appeal modmail, reddit ban evasion, reddit permanently suspended, reddit account locked security, reddit rules violation, reddit data request
+tags: Reddit; Suspension; Appeal; Moderation; Account Security; Community Rules
+alt: Four-stage Reddit ban handling flow covering identifying the ban type, appeal route, account security and data export
+badge: REDDIT APPEAL
+t1: Reddit Suspended or
+t2: Banned? Appeal It
+s1: Work out who banned you, use the matching appeal route, fix the behaviour
+s2: and never try to evade a ban.
+card: Identify|Who Banned You|Sitewide suspension|Subreddit ban|Security lock
+card: Appeal|Right Channel|Official appeal form|Polite modmail|One clear message
+card: Protect|Stay Compliant|No new alt to evade|Secure your login|Export your data
+dt: Reddit Ban Handling Pipeline
+dsub: Separate site and community actions, appeal politely and keep the account safe
+step: 1. Identify|Read the inbox message and|profile banner|Ban Type Known
+step: 2. Appeal|Form for site actions,|modmail for subreddits|Request Sent
+step: 3. Secure|Change password if the|posts were not yours|Login Safe
+step: 4. Adjust|Follow rules and wait for|the decision|No Evasion
+take: Posting from another account into a community that banned you can suspend both.
+desc: Appeal a Reddit suspension or subreddit ban without making things worse. This guide explains the difference between a sitewide suspension, a community ban, a shadow style filter, and a security lock, where to send each appeal, how to write a short respectful message, what ban evasion means and why it escalates penalties, how to recover a locked or hacked account, what happens to your posts, how to request your data, and how to choose communities and habits that keep your next account activity within the rules.
+exc: Reddit actions come from two different places, moderators of a single community or the site administrators, and each has its own appeal path. Sending the wrong message to the wrong people wastes time. This article helps you identify which applies, appeal once with facts and ownership, check whether a hacker caused the posts, avoid alternate accounts that count as evasion, and keep a copy of your history. It also covers timelines, what moderators typically want to hear, and when to accept a decision and move on.
+---
+If your **Reddit account is suspended** or you are **banned from a subreddit**, first work out who acted. A subreddit ban comes from that community's moderators and is appealed politely through modmail. A sitewide suspension comes from Reddit administrators and uses the official appeal page. A security lock needs a password reset. Do not post in the banned community from another account, since that is ban evasion. Send one honest, short message, secure the login if activity was not yours, and wait.
+## Identify the Action
+Check your inbox and the banner on your profile. The wording usually names the community or says your account has been suspended. If posts vanish only in one place, it may be an automated filter rather than a ban.
+| Sign | Who acted | Appeal route |
+| Message from a subreddit | Moderators | Modmail for that community |
+| Account suspended banner | Reddit administrators | Official appeal page |
+| Forced password reset | Security system | Reset and secure email |
+| Posts invisible to others | Filter or site action | Check logged out, then ask |
+## Appeal a Subreddit Ban
+Open the ban message and reply to it, or send modmail to the community. Say which rule you think was broken, acknowledge it if true, explain what you will do differently, and ask politely if the ban can be lifted. Moderators are volunteers, so avoid insults, demands, or threats to complain. If they decline, accept it. Repeated messages can get you muted from modmail and reported for harassment.
+## Appeal a Sitewide Suspension
+Use Reddit's official appeals page while signed in to the suspended account. State your username, the date, and why you believe the action is mistaken or what happened. Keep it factual and brief. Note the appeal limit if one is shown, and do not submit duplicates. The reply arrives in your inbox or email, so make sure the email is current and accessible.
+!fig Identify the action, appeal through the right channel, secure the login and adjust.
+## Temporary and Permanent Actions
+A temporary suspension ends on its own; wait it out and read the rule named. A permanent one removes your ability to participate unless overturned. Moderators can also set temporary bans with an end date. Note the dates. Using another account to get around either form turns a short penalty into a long one.
+## Understand Ban Evasion
+Posting or commenting in a community that banned you from an alternate account, even an old one, is evasion. Reddit detects related accounts through signals, and both can be suspended. Creating a new account while permanently suspended to continue can also be treated as evasion. If you have multiple accounts for privacy, remember that a ban on one applies to you as a person.
+## If You Were Hacked
+Spam or strange posts you did not make point to a compromised account. Change your password from a clean device, enable two factor authentication, sign out sessions, and revoke authorised apps under privacy settings. Secure your email too. Then say in the appeal when you noticed the activity. Our guide on [[social:reddit-custom-feeds-user-flair-telemetry-two-factor|Reddit two factor backup codes]] shows the setup.
+## Filters and Shadow Style Restrictions
+New accounts and low karma accounts are often filtered automatically in many communities. Open your profile in a private window to see whether posts appear when logged out. Read each community's posting requirements. Our article on [[social:reddit-shadowban-detection-anti-fingerprinting|detecting shadowbans]] explains how to test without breaking rules. Ask moderators to approve a specific post politely.
+## Request Your Data
+You can request a copy of your data through privacy settings or the data request page, even as your account is restricted in many cases. Saved posts, comments, and messages can matter to you. Keep the file private, since it may include personal information. Delete content yourself only if you want to; deleting does not reverse a penalty.
+## Privacy While You Wait
+Review what your history reveals. Old comments can expose your city, job, or habits. Our [[social:reddit-anonymity-data-wiping-shreddit|history cleanup guide]] explains careful removal. Do not mass edit in a way that looks like spam. Be cautious of messages offering unban help for a fee; they are scams that target frustrated users.
+## Write a Message That Works
+An example for moderators: I posted a link to my own site, which breaks rule three on self promotion. I understand why it was removed. I will take part in discussions without promoting. Please consider lifting the ban. For administrators: My account was suspended on the fifth. I did not post the messages listed; my password was reused elsewhere. I have changed it and added two factor authentication.
+## Common Rule Traps
+Self promotion, vote requests, brigading, harassment, sharing personal information, and reposting spam cause most actions. Communities differ, so read the sidebar and pinned posts before contributing. When unsure, message moderators first. Participate in discussions before sharing your own work, and disclose affiliations.
+## Keep a Healthy Account
+Use a unique password and two factor authentication. Separate personal and work accounts only for legitimate reasons. Avoid automated posting tools unless they follow Reddit's developer rules. Do not ask friends to upvote. Block users instead of arguing. A calm habit of reading rules first prevents almost all penalties.
+## When to Let Go
+Some communities will not reverse a ban, and that is their right. Find another space with rules that suit you. If a sitewide appeal is denied and you believe legal issues are involved, consider professional advice and local complaint routes where they exist. Spending weeks arguing rarely changes the result, while time spent elsewhere does.
+## If Moderators Reply With Questions
+A reply is a good sign. Answer each question directly and briefly. If they ask you to read a rule and confirm, do so in your own words. If they set conditions, such as no links for a month, follow them and note the date. Do not argue over earlier decisions once a way back has been offered, and thank them when the ban is lifted.
+???
+How do I appeal a Reddit suspension? :: Sign in to the affected account and use the official appeals page with a short factual explanation.
+How do I appeal a subreddit ban? :: Reply to the ban message or send modmail to that community, politely.
+Is making a new account allowed? :: Using another account to get around a ban is evasion and can suspend your accounts.
+Why are my posts invisible? :: Automated filters or karma requirements may apply. Check logged out and ask moderators.
+Can I download my data while suspended? :: Data requests are often possible through privacy settings or the request page.
+My account posted spam I did not write. What now? :: Change the password, enable two factor authentication and explain the compromise in your appeal.
+
+=== social/telegram-login-code-not-received-fix-recovery
+title: Telegram Login Code Not Received: Where It Goes and How to Sign In
+mt: Telegram Login Code Not Received? Where to Look and Fixes
+md: Telegram code not arriving? It usually goes to your logged in app first. Check other devices, SMS options, number format, timers, passwords and scams.
+kw: telegram code not received, telegram login code not coming, telegram verification sms, telegram two step password forgot, telegram code sent to app, telegram too many attempts, telegram account access
+tags: Telegram; Login Code; Verification; Two Step Verification; Troubleshooting; Account Access
+alt: Four-stage Telegram sign in troubleshooting flow covering active devices, SMS delivery, timers and password recovery
+badge: TELEGRAM SIGN IN
+t1: Telegram Code Not
+t2: Arriving? Check Here
+s1: The code often lands in an app where you are already signed in, not in your
+s2: text messages. Look there first.
+card: Look First|Other Devices|Desktop and tablet|Service chat|Check archive
+card: Then SMS|Delivery Checks|Correct country code|Signal and filters|Wait for timer
+card: Password|Second Step|Use your password|Recovery email|Avoid reset rush
+dt: Telegram Login Troubleshooting Pipeline
+dsub: Find the in-app code, fix SMS delivery, respect limits and handle the password
+step: 1. Check Apps|Open any signed-in device|and the Telegram chat|Code Found
+step: 2. Check SMS|Number format, signal and|blocked senders|Delivery Fixed
+step: 3. Wait|Stop repeated requests and|let limits expire|Limit Cleared
+step: 4. Sign In|Enter code then two step|password if set|Access Restored
+take: A login code you did not request is a warning; never forward it to anyone.
+desc: Fix a Telegram login code that does not arrive when signing in on a new phone or computer. This guide explains why the code usually appears inside an already signed in Telegram app, how to find it in the service chat, how to request SMS or a call where offered, check number format and filters, respect waiting limits, handle a forgotten two step verification password with a recovery email, review active sessions, deal with a lost number, and recognise scams that ask you to forward codes or scan a QR.
+exc: Many people wait for a text that never comes because Telegram sent the code to another device first. Open the app on any phone, tablet, or computer where you are still signed in and look for the official service messages. If you have no other session, check SMS delivery and follow the timers. This article covers country code mistakes, spam filters, carrier delays, the second password, lost numbers, what session review reveals, and how to stop someone from stealing your account with a forwarded code.
+---
+If your **Telegram login code is not received**, first open Telegram on any device where you are already signed in, because the code is usually sent there as a message from the official Telegram service account. If you have no active session, confirm the number and country code, wait for the option to send by SMS or call, check spam filters and signal, and do not request codes repeatedly. If two step verification is on, you will also need that password. Never forward any code to another person.
+## Where the Code Usually Goes
+Telegram prefers delivery inside its own app to your existing sessions. Look on Telegram Desktop, the web version, an old phone, or a tablet. The message comes from a verified service chat and may sit in the archive if you archived it before. Search for the word code. If you use multiple accounts in one app, switch between them.
+| Situation | Where to look | Next step |
+| Signed in on a laptop | Desktop service chat | Type the code on the new phone |
+| Signed in nowhere | Text messages | Use SMS or call option |
+| Long wait timer | Nowhere yet | Stop retrying |
+| Password prompt | After the code | Enter two step password |
+## Request SMS or a Call
+Where the screen offers to send the code another way after a short wait, choose it. Availability varies by country, account, and app version. Some accounts may be offered email verification or other options; follow only what the official app shows. Keep the phone line active and able to receive messages from unfamiliar senders.
+## Check the Number and Delivery
+Pick the correct country so the code prefix is right. Do not repeat the country code in the number. Check that the SIM with that number is in the phone or can receive texts. Unblock messages from unknown senders, check spam folders, restart the phone, and toggle airplane mode. Do not disturb and message filtering apps can hide texts.
+!fig Check signed in apps first, then SMS delivery, waiting limits and the second password.
+## Respect Waiting Limits
+Too many requests trigger a flood wait that can last hours or more. The app may show a timer or an error. Do not reinstall, switch devices, or use many numbers to get around it. Wait, then try once. Repeated attempts extend the delay and can look like abuse.
+## Two Step Verification Password
+If you set a second password, the code alone will not sign you in. Use the password hint. If you forgot it, choose the recovery option and check the recovery email, including spam. Without a recovery email, the app may offer an account reset that erases cloud chats after a waiting period. Read the warning fully before choosing it, because it cannot be undone.
+## Lost or Changed Number
+If you still have an active session, change your number in **Settings** before losing access to the old SIM. If you have lost both the number and all sessions, ask your carrier to restore the number; that is the most reliable route. Once the number is back, request a code normally. Keep a recovery email set to reduce future risk.
+## Use a Computer as a Backup
+Signing in on a computer you control gives a second place to receive codes. Lock the computer with a password and use disk encryption. Telegram also lets you sign in by scanning a QR from a device already signed in. Only scan QR codes displayed on a screen that you control yourself, never one sent by someone else.
+## Review Active Sessions
+After you get in, open **Settings > Devices** and terminate unknown sessions. Check the location and app name of each. If you find strangers, change the password, set a recovery email, and check your messages for scam invitations sent in your name. Our guide on [[social:how-to-secure-telegram-account-against-hackers|securing Telegram against hackers]] goes further.
+## Recognise Code Theft
+Attackers message as support, a friend, or a contest organiser and ask for the code you received. Some send a fake login page or a QR that links their device. A code arriving when you did not ask means someone entered your number. Do not share it. Enable a two step password immediately so a code alone is useless to them.
+## Bots and Third Party Apps
+Never type your code or password into a bot or website that promises stars, premium, or channel unlocks. Unofficial clients can see everything you send. Stay with official apps from the store or Telegram's site. Read about [[social:telegram-bot-token-scams-malicious-authorization|bot token and login scams]] to see common designs.
+## Privacy Settings to Set After Login
+Hide your number from strangers, limit who can add you to groups and channels, and set secret chats for sensitive conversations. Our [[social:telegram-secret-chats-vs-cloud-chats-mtproto|secret chat and cloud chat comparison]] explains what is end to end encrypted and what is not, which surprises many users.
+## When Nothing Works
+Contact Telegram support through the official help page or in app support if you can reach it. Give the number in international format, device, app version, and the exact error. Be patient; support is limited and cannot override verification for someone who cannot show control of the number.
+## A Short Checklist
+1. Look in every signed in app.
+2. Check number and country code.
+3. Wait for SMS or call option.
+4. Clear blocks and spam filters.
+5. Respect timers.
+6. Enter the two step password, then review sessions.
+## Family and Shared Devices
+If a family member shares a computer, log out your session when you finish, or use a separate operating system profile. Children sometimes hand codes to game strangers, so explain that a code is like a house key. Set them up with a two step password and a recovery email that a parent can help retrieve.
+## Business and Channel Owners
+Channel admins should keep at least one extra trusted admin, so a locked account does not freeze publishing. Record which number owns each channel. Add a second signed in device that stays at home. Transfer ownership only after verifying the person by voice, since scammers ask for ownership during fake partnership talks.
+???
+Where does Telegram send the login code? :: Often to your already signed in Telegram apps from the official service chat, before any SMS.
+Why is there no SMS? :: You may still have an active session, or the number, carrier or filters are blocking delivery.
+How long do I wait after too many attempts? :: Follow the timer shown. Repeating requests makes it longer.
+I forgot the two step password. What now? :: Use the recovery email. Without one, a reset may delete cloud data after a waiting period.
+Should I send the code to support? :: No. Telegram support never asks for your login code.
+How do I see other logins? :: Open the devices list in settings and end unknown sessions.

@@ -1,0 +1,317 @@
+=== tech/dhcp-dora-process-ip-address-lease-renewal-explained
+title: DHCP Explained: The DORA Process, Lease Times and 169.254 Addresses
+mt: DHCP Explained: DORA Process, Leases and 169.254 Fixes
+md: Learn how DHCP assigns IP addresses through Discover, Offer, Request and Acknowledge, how lease renewal works, and why devices show a 169.254 address.
+kw: dhcp dora process, ip address lease, 169.254 address fix, dhcp reservation, dhcp relay agent, ip conflict, rogue dhcp server, lease renewal t1 t2
+tags: DHCP; Networking; IP Address; Routers; Troubleshooting; Protocols
+alt: Four-stage DHCP exchange from a client discovering servers to receiving an offer, requesting it and confirming the lease
+badge: NETWORKING
+t1: DHCP and the DORA
+t2: Address Handshake
+s1: How a device gets an address, gateway and DNS server within a second of
+s2: joining a network.
+card: Ask|Discover|Broadcast|No address yet|Client ID
+card: Give|Offer and ACK|Address|Subnet and router|Lease time
+card: Keep|Renewal|Half way renew|Rebind later|Expiry
+dt: The DHCP Exchange
+dsub: Discover, offer, request and acknowledge, then renew before expiry
+step: 1. Discover|Client broadcasts that|it needs settings|Call Out
+step: 2. Offer|Server proposes an|address and options|Proposal
+step: 3. Request|Client asks for the|chosen offer|Selection
+step: 4. ACK|Server confirms and|starts the lease|Connected
+take: A 169.254 address means no server answered, so check the path before the app.
+desc: The Dynamic Host Configuration Protocol quietly gives your phone and laptop an IP address, subnet mask, gateway, and DNS servers the moment they join a network. This guide explains the Discover, Offer, Request, and Acknowledge exchange, lease timers and renewal, reservations and static addresses, the 169.254 fallback, address conflicts, relay agents across subnets, rogue server risks, useful commands for Windows, Linux, and macOS, and a calm troubleshooting order for when a device connects to Wi-Fi but receives no usable address.
+exc: Most people never notice DHCP until it fails and the Wi-Fi icon shows connected with no internet. Understanding four small messages makes that failure easy to diagnose. This article follows a device from joining a network to renewing its lease, explains what the common settings mean, shows the commands that reveal them and lists the usual causes of trouble, from exhausted address pools to a forgotten second router handing out the wrong gateway to half the house.
+---
+**DHCP** gives devices their network settings automatically using four messages known as **DORA**: **Discover** (the client broadcasts for a server), **Offer** (a server proposes an address), **Request** (the client accepts it) and **Acknowledge** (the server confirms). The settings are leased for a set time and renewed at about half way. If no server answers, many systems assign themselves a **169.254** address that works only locally. The sections below explain each step and the fixes.
+## What DHCP Hands Out
+Besides an address, the reply usually includes a subnet mask, default gateway, DNS servers, lease duration and sometimes a domain name, time server or boot information. Each of these can break connectivity if wrong.
+| Option | Purpose |
+| Address and mask | Your identity on the subnet |
+| Gateway | Route to other networks |
+| DNS | Turn names into addresses |
+| Lease time | How long settings remain |
+## The Four Messages
+A new device has no address, so Discover is a broadcast from 0.0.0.0. Every server on the segment may answer with an Offer. The client broadcasts its Request naming the chosen server, so others know they were declined. The chosen server sends the ACK and records the lease. It may send a NAK if the request is no longer valid.
+## Ports Used
+Servers listen on UDP port 67 and clients on port 68. Firewalls between them must allow these.
+## Lease Renewal
+At roughly fifty percent of the lease the client quietly asks the original server to renew. If there is no reply, at about eighty seven percent it broadcasts to any server. At expiry it must stop using the address and start again. Short leases suit busy public networks; long ones suit stable homes.
+!fig Discover, offer, request and acknowledge, then renew the lease.
+## The 169.254 Address
+This link local range appears when a client hears nothing. It lets two devices on a cable talk, but has no gateway. It signals a problem with the server, cable, Wi-Fi association or filtering, not with your browser.
+## Reservations and Static Addresses
+A **reservation** tells the server to always give a certain device the same address based on its identifier. It is easier to manage than typing a static address on the device. If you do set static addresses, keep them outside the dynamic pool to avoid conflicts.
+## Address Conflicts
+Two devices with the same address cause intermittent drops. Many systems check by probing before use and report a conflict. Find the duplicate through the router's client list or the ARP table and move one.
+## Across Subnets
+Broadcasts do not cross routers. A **relay agent** on the router forwards requests to a central server, adding the subnet so the server picks the right pool.
+## Rogue Servers
+A second router left in router mode, or a malicious device, can hand out a wrong gateway or DNS and redirect traffic. Switch extra routers to access point mode. Managed switches can enable DHCP snooping to allow offers only from trusted ports.
+## Commands to Inspect
+```
+ipconfig /all
+ipconfig /release
+ipconfig /renew
+ip addr show
+nmcli device show
+ipconfig getpacket en0
+```
+The first three are Windows, the next two Linux and the last macOS.
+## Troubleshooting Order
+Confirm Wi-Fi is associated or the cable link light is on. Release and renew. Restart the device, then the router. Check whether other devices work. Look at the pool size and the client list for exhaustion. Try a static address temporarily to separate address problems from routing ones.
+## Exhausted Pools
+Guest networks with many visitors and long leases can run out. Shorten the lease or widen the range. Old devices listed as active may hold addresses you no longer need.
+## Private Addresses and MAC Randomisation
+Phones often use a randomised hardware address per network. Reservations may then break when the address changes. Set the phone to use a consistent address for your home network if you rely on reservations.
+## IPv6 Is Different
+IPv6 commonly uses router advertisements and self configuration, sometimes with DHCPv6 for extra options. See the comparison in [[tech:ipv6-slaac-vs-dhcpv6|SLAAC and DHCPv6]].
+## Capturing the Exchange
+A packet capture filtered on the DHCP ports shows which message is missing. No Offer points to the server or path; Offer without ACK points to a refused request.
+```
+sudo tcpdump -ni any 'udp port 67 or udp port 68'
+```
+## Security Habits
+Keep the router firmware current, change its admin password and review the connected list now and then. Unknown devices deserve a look; our [[how-to:how-to-find-who-is-stealing-home-wifi|Wi-Fi intruder audit]] explains how.
+## A Short Summary
+Four messages, one lease, renewal at half time. When things break, find which message is missing.
+## Related Guides
+See [[tech:cgnat-carrier-grade-nat|carrier grade NAT]], [[tech:how-dns-works-change-dns|how DNS works]] and [[tech:thread-border-router-ipv6-mle|mesh networking addresses]] for more on how devices find each other.
+???
+What does DORA stand for? :: Discover, Offer, Request and Acknowledge.
+Why do I get a 169.254 address? :: The device heard no DHCP server.
+What is a DHCP reservation? :: A rule that gives one device the same address each time.
+How often is a lease renewed? :: Usually at about half the lease duration.
+Can two routers cause problems? :: Yes, both may hand out conflicting settings.
+Which ports does DHCP use? :: UDP 67 for servers and 68 for clients.
+
+=== tech/arp-spoofing-explained-man-in-the-middle-lan-defense
+title: ARP Spoofing Explained: How Local Network Man-in-the-Middle Attacks Work
+mt: ARP Spoofing Explained: Local Network MITM and Defences
+md: Understand ARP and why it can be spoofed on local networks, how to notice it, and how HTTPS, VPNs and switch features such as Dynamic ARP Inspection help.
+kw: arp spoofing explained, arp poisoning detection, man in the middle lan, dynamic arp inspection, arp -a command, public wifi security, gateway mac changed
+tags: ARP; Network Security; MITM; Wi-Fi; Switching; Defence
+alt: Four-stage local network flow from resolving an address to a forged reply, traffic interception and defensive checks
+badge: NETWORK SECURITY
+t1: ARP Spoofing:
+t2: Risk on Your LAN
+s1: A protocol built on trust lets a neighbour claim to be the router, so layer
+s2: your defences.
+card: Basics|Who Has This IP|ARP request|MAC reply|Cached entry
+card: Risk|Forged Replies|Claim gateway|Relay traffic|Read or alter
+card: Defend|Layer Up|HTTPS and VPN|Switch checks|Watch changes
+dt: Attack and Defence Flow
+dsub: See how trust is abused and where checks and encryption stop the damage
+step: 1. Resolve|Device asks which MAC|owns the gateway IP|Normal ARP
+step: 2. Forge|Attacker answers with|their own address|Cache Poisoned
+step: 3. Intercept|Traffic passes through|the attacker|Exposure
+step: 4. Defend|Encryption and switch|checks block harm|Contained
+take: Encryption end to end matters most, because local trust cannot be assumed.
+desc: The Address Resolution Protocol matches IP addresses to hardware addresses on a local network, and it was designed with no way to verify who is answering. This guide explains how ARP works, how spoofing or poisoning lets another device sit between you and the router, what an attacker can and cannot see through modern encryption, warning signs to check, commands to inspect your ARP table, defences such as HTTPS, VPNs, client isolation, and Dynamic ARP Inspection, and what to do on public Wi-Fi.
+exc: Sharing a network with strangers means sharing a trust system from a friendlier era. ARP spoofing exploits it, yet it is much less dangerous today when traffic is encrypted. This article explains the mechanism clearly for defenders, shows how to spot suspicious changes on your own network, lists the router and switch features that help and describes practical habits for cafes and hotels, so you can judge the risk realistically without panic or false comfort.
+---
+**ARP spoofing** happens when a device on the same local network sends false **ARP replies**, telling others that its hardware address belongs to the router or another host. Traffic then flows through it, a **man in the middle** position. Encrypted protocols such as HTTPS still protect content, but metadata and unencrypted traffic are exposed. Defences are layered: use encryption and a VPN on untrusted networks, enable client isolation, and on managed switches use **Dynamic ARP Inspection**. Only test on networks you own or are authorised to assess.
+## Why ARP Exists
+Local network hardware delivers frames by MAC address, while software works with IP addresses. Before sending, a device asks who has this IP, and the owner replies with its MAC. The answer is cached for a while.
+## The Weakness
+There is no signature or password. Devices may even accept unsolicited replies and overwrite cache entries. Any host on the segment can claim any address.
+| Protection | What it covers |
+| HTTPS | Content between you and the site |
+| VPN | All traffic to the VPN server |
+| Client isolation | Device to device reach |
+| Dynamic ARP Inspection | Forged replies on switches |
+## What an Attacker Gains
+By claiming to be the gateway to you and you to the gateway, the attacker relays traffic. They can see which servers you contact, block connections, attempt to downgrade or redirect unencrypted requests and alter plain traffic. Properly validated TLS stops them reading or changing encrypted content, although certificate warnings may appear if they try to impersonate a site. Never click past such warnings on a shared network.
+## Where It Matters
+Open or shared networks, offices with flat layouts and homes with an untrusted device are the common settings. Networks that isolate clients from one another make the attack much harder.
+!fig Resolve, forge, intercept and defend with encryption and checks.
+## Inspecting Your Table
+```
+arp -a
+ip neigh show
+```
+Note the gateway's MAC address at home while things are healthy. If it changes unexpectedly, or two addresses share one MAC, investigate. Legitimate reasons include a replaced router or a mesh node, so check before assuming an attack.
+## Warning Signs
+Certificate errors on many sites, slow or unstable connections, unexpected login pages and duplicate address notices can indicate trouble, although most have innocent causes.
+## Detection Tools
+Intrusion detection systems and ARP monitoring tools alert when bindings change. On managed networks, switch logs from inspection features show blocked replies. Home users mostly rely on the router's device list.
+## Switch Level Defences
+**DHCP snooping** records which address each port received, and **Dynamic ARP Inspection** drops replies that do not match. Port security limits which devices may connect. These require managed equipment and careful setup to avoid blocking legitimate static hosts.
+## Segmentation
+Put guests and smart devices on separate networks so a compromised gadget cannot poison your laptop. See [[how-to:how-to-secure-home-wifi-router-guest-iot-vlan|home network segmentation]].
+## Static Entries
+You can add a permanent ARP entry for the gateway, but it is awkward to maintain and breaks when hardware changes. Treat it as a niche measure.
+## Public Wi-Fi Habits
+Use HTTPS only mode, keep a trusted VPN on, avoid installing certificates or profiles offered by a portal, forget the network after use and prefer mobile data for banking if unsure.
+## What a VPN Does Not Fix
+A VPN protects traffic to its server, but your device can still be attacked by other means, and the VPN provider sees what you would otherwise expose to the local network.
+## If You Suspect It
+Disconnect, switch to mobile data, change passwords from a trusted connection if you entered any on an unencrypted page and tell the network owner. At home, find unknown devices, change the Wi-Fi password and update the router.
+## Legal Note
+Intercepting others' traffic without permission is illegal in most places. Learn in an isolated lab with devices you own.
+## IPv6 Equivalent
+IPv6 uses Neighbor Discovery, which faces similar risks and has protections such as router advertisement guard.
+## Related Guides
+Read [[tech:dhcp-dora-process-ip-address-lease|how DHCP assigns addresses]], [[tech:wpa3-sae-vs-wpa2-psk|WPA3 versus WPA2]], [[tech:wireguard-noise-protocol|WireGuard]], [[tech:dns-over-https-doh-vs-dot|encrypted DNS]] and [[tech:why-traditional-vpns|zero trust access]].
+???
+Can HTTPS stop ARP spoofing? :: It does not stop the redirect, but it protects the content.
+How do I see my ARP table? :: Run arp -a or ip neigh show.
+Is ARP spoofing possible on mobile data? :: Not in the same way, since you do not share a local segment with strangers.
+What is Dynamic ARP Inspection? :: A switch feature that drops forged ARP replies.
+Should I worry at home? :: Mainly if untrusted devices share your network.
+Is testing it legal? :: Only on networks you own or are authorised to assess.
+
+=== tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+title: mDNS and Bonjour Explained: How Devices Find Printers Without Setup
+mt: mDNS and Bonjour Explained: Local Discovery Without DNS
+md: Learn how multicast DNS and service discovery let devices find printers and speakers, why discovery fails across networks, and how to secure and debug it.
+kw: mdns explained, bonjour service discovery, zeroconf printer not found, .local hostname, avahi linux, multicast dns across vlan, dns-sd
+tags: mDNS; Bonjour; Networking; Discovery; Smart Home; Troubleshooting
+alt: Four-stage local discovery flow from a multicast question to an answer, service listing and connecting to the device
+badge: LOCAL DISCOVERY
+t1: mDNS and Bonjour:
+t2: Find Devices Fast
+s1: Why your phone sees the printer without configuration, and why it sometimes
+s2: does not.
+card: Name|Dot Local|No central server|Multicast ask|Owner replies
+card: Services|What Is Offered|DNS-SD records|Printers|Speakers
+card: Limits|Stays Local|One subnet|Client isolation|Reflectors
+dt: Local Discovery Flow
+dsub: Ask the local group, receive answers, list services and connect directly
+step: 1. Ask|Multicast question for|a name or service type|Query Sent
+step: 2. Answer|Owner replies with its|address and port|Record Back
+step: 3. List|Apps show available|printers or speakers|Choice
+step: 4. Connect|Client talks directly|to the device|In Use
+take: Discovery does not cross routers or isolated guest networks by default.
+desc: Printers, speakers, and smart televisions often appear on your phone without typing any address, thanks to multicast DNS and service discovery. This guide explains how local name resolution works without a server, what the dot local suffix means, how services advertise themselves, the difference between Bonjour, Avahi, and Windows discovery, why devices vanish on guest or split networks, how reflectors bridge subnets, privacy and security concerns, commands to browse services, and a practical checklist for a printer that refuses to be found.
+exc: Discovery feels like magic until the printer disappears from the list although it is powered on and connected. The cause is usually simple once you know how the announcements travel. This article explains the messages in plain language, the network settings that block them, how to test from a computer and what to change safely, so you can restore discovery without opening your whole network to every device that asks for attention.
+---
+**mDNS** (multicast DNS) lets devices resolve names like `printer.local` without a central server: a query is sent to a local multicast address and the owner of the name answers. With **DNS-SD** service discovery, devices also advertise what they offer, which is how phones list printers and speakers. Apple calls its implementation **Bonjour**, and Linux commonly uses **Avahi**. Because the traffic stays on one subnet, guest networks, isolation and VLANs often hide devices.
+## The Problem It Solves
+Ordinary DNS needs a server that knows every name. In a home or small office nobody wants to maintain one. Multicast lets devices announce themselves and answer questions about their own names.
+## How a Lookup Works
+A device sends a question for `name.local` to the multicast group 224.0.0.251 on UDP port 5353. The device that owns the name replies, often also to the group, so others can cache it. IPv6 uses the group ff02::fb.
+| Term | Meaning |
+| .local | Name resolved by multicast |
+| Service type | Such as _ipp._tcp for printing |
+| SRV record | Host and port |
+| TXT record | Extra details |
+## Service Discovery
+A printer advertises a service type with an instance name. A client asks which instances of that type exist, receives names, then resolves each to a host, port and attributes. This is why the list shows friendly names such as Office Printer.
+## Announcing and Probing
+A joining device first probes to make sure its name is unused, then announces. When leaving politely, it sends a goodbye record. Cached entries expire, so a device that lost power may linger briefly in lists.
+!fig Ask the group, receive an answer, list services and connect.
+## Platforms
+Apple devices use Bonjour. Many Linux systems run Avahi. Windows has built in multicast discovery and also other protocols. Android supports service discovery through system APIs. Smart home standards such as Matter also rely on it.
+## Why Devices Disappear
+Guest networks with client isolation block device to device traffic. Separate VLANs or subnets do not forward multicast. Some access points filter multicast to save airtime. Different Wi-Fi bands bridged incorrectly, VPNs and firewalls can also block port 5353.
+## Reflectors and Proxies
+A router or small server can repeat announcements between chosen subnets, letting a trusted laptop see a printer on an isolated IoT network. Enable it only between segments that need it, and pair it with firewall rules.
+## Browsing Services
+```
+dns-sd -B _ipp._tcp
+avahi-browse -at
+ping printer.local
+```
+The first works on macOS and Windows with the right tools, the second on Linux. If ping by name fails but the IP address works, discovery is the issue rather than the device.
+## A Checklist for a Missing Printer
+Confirm it has an address, is on the same network and not on guest. Print its network report. Restart printer and router. Disable VPN briefly. Add it by IP address as a test. Update firmware. Reserve its address in DHCP so configurations stay stable.
+## Security Considerations
+Announcements reveal device names, models and services to anyone on the segment. A name containing your full name or address leaks information. Disable services you do not use. On public networks, turn off sharing and discovery.
+## Privacy on Phones
+Operating systems may ask permission for an app to find local devices. Grant it only when the app needs it, such as for casting or printing, and review the list sometimes.
+## Multicast and Wi-Fi Performance
+Multicast frames are often sent at low data rates, so large numbers of chatty devices can waste airtime. Segmentation and modern access point settings can help.
+## Common Misunderstandings
+mDNS is not the same as your router's DNS, and `.local` should not be used for internal domains in ordinary DNS, because it conflicts with multicast resolution.
+## When to Use Static Settings
+For servers you rely on, a DHCP reservation and a real DNS entry are more dependable than discovery. Discovery is convenient for casual devices.
+## Related Guides
+See [[tech:dhcp-dora-process-ip-address-lease|DHCP addressing]], [[tech:matter-thread-smart-home-protocol|Matter and Thread]], [[tech:thread-border-router-ipv6-mle|Thread border routers]], [[tech:ipv6-slaac-vs-dhcpv6|IPv6 addressing]] and [[tech:how-dns-works-change-dns|how DNS works]].
+???
+What does .local mean? :: A name resolved through multicast DNS on the local network.
+Which port does mDNS use? :: UDP 5353.
+Why can't my phone see the printer on guest Wi-Fi? :: Guest networks usually isolate clients.
+Is Bonjour the same as mDNS? :: Bonjour is Apple's implementation of mDNS and service discovery.
+Can discovery cross VLANs? :: Only with a reflector or proxy.
+Is it a security risk? :: It exposes device names and services to the local segment.
+
+=== tech/virtual-memory-paging-tlb-page-faults-explained
+title: Virtual Memory Explained: Paging, TLB Misses, Page Faults and Swap
+mt: Virtual Memory Explained: Paging, TLB, Page Faults and Swap
+md: Understand virtual memory, page tables, the TLB, minor and major page faults, swapping and thrashing, and how to read memory use on Linux and Windows.
+kw: virtual memory explained, page fault types, tlb miss, huge pages, swap thrashing, resident set size, page table walk, memory usage linux windows
+tags: Virtual Memory; Operating Systems; Performance; Linux; Windows; CPU
+alt: Four-stage memory access flow from a virtual address through the TLB and page table to physical memory or disk
+badge: OS INTERNALS
+t1: Virtual Memory and
+t2: What a Page Fault Is
+s1: How every program gets its own address space, and what happens when the data
+s2: is not in RAM.
+card: Map|Address Space|Pages|Page tables|Isolation
+card: Speed|Translation Cache|TLB hit|TLB miss|Huge pages
+card: Faults|Not Present|Minor fault|Major fault|Swap in
+dt: Memory Access Path
+dsub: Translate the address, check the cache, walk the table and fetch if needed
+step: 1. Address|Program uses a virtual|address|Request
+step: 2. TLB|Recent translation|answers instantly|Fast Path
+step: 3. Walk|Page table finds the|physical frame|Mapped
+step: 4. Fault|Load from file or swap|when not present|Data Ready
+take: Free memory is not the goal; steady memory without heavy swapping is.
+desc: Virtual memory gives each program the illusion of a large private address space while the operating system and processor juggle the real RAM behind it. This guide explains pages and frames, page tables, the translation lookaside buffer, minor and major page faults, demand paging, copy on write, swapping and thrashing, huge pages, what resident and committed memory really mean, how to read memory statistics on Linux and Windows, and sensible steps when a computer slows to a crawl under memory pressure.
+exc: Task manager numbers confuse many people, who see little free memory and assume something is wrong. Understanding virtual memory shows why caches are useful and when swapping actually hurts. This article explains translation and faults in plain language, shows commands to measure them, describes why some workloads benefit from larger pages and offers practical steps for a slow machine, from finding the hungry process to deciding whether more RAM would genuinely help.
+---
+**Virtual memory** maps the addresses a program uses to physical RAM through **page tables**, in fixed size **pages** (commonly 4 KB). A small cache called the **TLB** remembers recent translations. If a page is not currently mapped, the processor raises a **page fault** and the kernel provides it: cheaply for a **minor fault**, slowly from disk for a **major fault**. Heavy swapping is what makes computers crawl. The sections below explain each part and how to measure it.
+## Why Virtual Memory
+It isolates programs from each other, lets them use contiguous addresses even when physical memory is scattered, allows more total allocation than installed RAM and lets files be mapped directly into memory.
+## Pages and Frames
+Memory is divided into pages of virtual space and frames of physical space. A page table records which frame holds each page and what access is allowed: read, write or execute.
+| Concept | Meaning |
+| Page | Block of virtual address space |
+| Frame | Block of physical RAM |
+| TLB | Cache of translations |
+| Swap | Disk area for evicted pages |
+## Translating an Address
+The processor splits the address into a page number and offset. It checks the TLB; on a hit it has the frame at once. On a miss it walks the multi level page table, which costs several memory reads, then stores the result.
+## Demand Paging
+Programs do not load everything at start. Pages arrive when first touched. This speeds launch and saves memory, at the cost of faults during early use.
+## Kinds of Faults
+A **minor fault** happens when the data is already in memory but not yet mapped, or a fresh zero page is needed. A **major fault** requires reading from disk or swap. An invalid access, such as writing to read only memory, ends the program with a segmentation fault or access violation.
+!fig Translate, check the TLB, walk the table and fetch on a fault.
+## Copy on Write
+When a process forks, parent and child share pages marked read only. Only when one writes is a copy made. This makes creating processes cheap.
+## The Page Cache
+Operating systems use spare RAM to cache file data. That memory is reclaimed when programs need it, so a low free figure is often healthy. Look at available memory instead.
+## Swapping and Thrashing
+When demand exceeds RAM, the kernel moves less used pages to swap. Occasional swapping is fine. **Thrashing** happens when the active set does not fit and the system spends its time moving pages, making everything stall. Compressed memory can delay this; see [[tech:ram-compression-zram-swapfile|zram and swap files]].
+## Huge Pages
+Larger pages cover more memory per TLB entry, which helps databases and virtual machines. They can waste memory or cause latency spikes when allocation is difficult, so measure before enabling.
+## Memory Numbers Decoded
+**Virtual size** includes reserved space that may never be used. **Resident set** is what is currently in RAM. **Shared** memory is counted for several processes. Committed memory on Windows is what the system has promised to back.
+## Measuring on Linux
+```
+free -h
+vmstat 1
+cat /proc/meminfo
+ps -o pid,rss,vsz,maj_flt,cmd --sort=-rss | head
+```
+Watch swap in and out columns in vmstat. Sustained nonzero values with slowness indicate pressure.
+## Measuring on Windows
+Task Manager shows in use, available and committed. Resource Monitor shows hard faults per second. A few are normal; a steady high rate with a busy disk suggests shortage.
+## The Out of Memory Killer
+When Linux cannot satisfy demand, it may terminate a process to survive. Logs record which and why. Set limits for services so one leak does not take down the machine.
+## Fixing a Slow Machine
+Close heavy tabs and programs, find a leaking process, check startup items and confirm swap exists on a fast drive. If memory pressure is constant in normal work, adding RAM helps far more than any tweak.
+## Security Aspects
+Page permissions support protections such as non executable data and address space layout randomisation. Flaws in translation and speculation have led to serious attacks, patched through operating system and firmware updates.
+## Containers and Limits
+Container memory limits apply to the group, not the host, so a container may be killed while the machine has free memory. See [[tech:linux-cgroups-v2-namespaces|Linux control groups]].
+## Related Guides
+Read [[tech:amd-3d-v-cache-l3-latency|CPU caches]], [[tech:android-16kb-memory-page-size|larger page sizes on Android]], [[tech:unified-memory-architecture|unified memory]] and [[tech:garbage-collection-zgc|garbage collection]].
+???
+What is a page fault? :: An interruption when a program accesses a page not currently mapped.
+Are page faults bad? :: Minor ones are normal; frequent major ones slow the system.
+What is a TLB? :: A small cache of recent address translations.
+Why is free memory so low? :: Unused RAM is used as cache and reclaimed when needed.
+Should I disable swap? :: Usually not, because it gives the system room to cope.
+Do huge pages always help? :: No, measure your workload first.

@@ -1,0 +1,175 @@
+=== apps/best-free-phone-as-webcam-apps-android-iphone-usb-wifi
+desc+: A short troubleshooting section is included.
+exc+: A short troubleshooting section is included too.
+lead+: Ten minutes is usually enough to set it up.
+## Comparing Picture Quality Fairly
+Test two methods in the same spot with the same lamp. Record a short clip from each inside your meeting app, not the phone camera app, because meeting software compresses video and may crop it. Watch the clips on the screen your colleagues would use. Look at sharpness around the eyes, how skin looks under your light, whether movement smears and whether the sound stays in step. Often the difference between methods is smaller than the difference between good and poor lighting, so improve the room first and then choose the connection that stays stable for an hour.
+| Check | Look for |
+| Sharpness | Clear eyes and hair |
+| Colour | Natural skin |
+| Motion | No heavy smearing |
+| Sync | Voice matches lips |
+| Stability | No drops in an hour |
+## Using the Rear Camera Safely
+The rear camera is normally sharper, but you cannot see yourself on the phone screen while it faces away. Use the preview in your meeting app to frame yourself. Make sure the lens is clean and not covered by the mount. Some phones have several rear lenses, so avoid the ultra wide one unless you want more of the room, since it distorts faces near the edges. If an app lets you lock focus and exposure, do so after framing, which stops the picture from pulsing when you move your hands.
+## Work and Classroom Use
+If your employer or school manages the computer, installing desktop helpers may be blocked or against policy. Ask before installing, and prefer built in features. Do not use a personal phone for confidential work if policy forbids it, and remember that notifications can appear on screen or interrupt audio. Turn on do not disturb before joining. For teaching, a second phone on a tripod pointing at paper can act as a document camera, which is useful for showing handwriting or a small experiment without extra equipment.
+## When Something Fails Mid Call
+Keep a fallback ready: the laptop camera, or joining audio only from the phone itself. If the video freezes, switch camera in the meeting menu, then reconnect the cable after the call rather than during it. Tell participants briefly and carry on. A calm fallback matters more than a perfect picture. Afterwards, note what happened, such as heat, a low battery or a sleeping computer, and fix that one cause before the next session.
+## A Note on Old Phones
+A phone that no longer receives security updates should not be used for accounts, but it can serve as a camera over a cable with wireless radios switched off. Remove personal data first with a factory reset, install only what you need and keep it dedicated to this job. That reduces risk and keeps the old device useful instead of becoming waste.
+=== apps/best-free-tablet-as-second-monitor-apps-spacedesk-deskreen
+desc+: Placement and comfort tips are included.
+exc+: Placement and comfort tips are covered as well.
+lead+: Setup usually takes less than twenty minutes.
+## Matching the Method to the Task
+For a chat window or music controls, almost any wireless tool works, since a short delay hardly matters. For reading long documents, sharp text matters more than speed, so increase resolution and accept fewer frames. For video editing timelines or code, a cable connection keeps the pointer responsive. Drawing with a stylus needs very low delay and pressure support, which many free tools do not provide, so test strokes before promising a commission. Gaming on a mirrored screen is rarely satisfying over Wi-Fi.
+| Task | What matters |
+| Chat and music | Convenience |
+| Reading | Sharp text |
+| Coding | Low delay |
+| Drawing | Pressure and latency |
+## Keeping Wireless Links Stable
+Connect the computer by ethernet if possible and keep the tablet on five gigahertz Wi-Fi close to the router. Turn off battery saving on the tablet so the viewer is not paused in the background. Disable VPN on either device if it hides them from each other. If the connection drops at regular intervals, look for automatic channel changes on the router or for power management on the computer network adapter. A dedicated hotspot from the computer can help in crowded offices, although it may use the adapter that provides internet.
+## Privacy With Shared Spaces
+In a cafe or shared office the tablet may face other people. Angle it away, use a privacy filter and close private windows on it. Do not leave the server running after you leave. If a tool shows a pairing code, accept only codes you initiated. When lending the tablet, remove the viewer app or clear its saved hosts so the next person cannot connect to your computer.
+## Cost and Value
+The method costs nothing beyond time, which makes it an ideal trial. After two weeks ask whether you actually moved work to the second screen or only admired it. If you use it daily, a used external monitor may improve comfort and reliability. If you use it mostly while travelling, keep the tablet setup and write down the steps, so reconnecting in a hotel takes a minute. Note the working resolution and connection method in the same place.
+## Cleaning Up Display Problems
+After experimenting you may find windows opening off screen. Press the keyboard shortcut for moving windows between displays or reset the display layout in settings. Remove any virtual monitor driver you no longer use, since it can leave a phantom screen that swallows windows. Restart and confirm that only real displays appear. Keeping the system tidy avoids confusing problems months later when you have forgotten what you installed.
+=== apps/best-free-e-signature-apps-docuseal-documenso-self-hosted
+desc+: A safe first test is described.
+exc+: A safe first test run is described.
+lead+: Choose by the importance of the document.
+## Questions to Ask Before Relying on It
+Ask who the signer is and how you know. Ask what the document commits each side to and whether a court or office in your area accepts this method. Ask where the file is stored, who can delete it and what happens if the service closes. Ask whether the signer can download their own copy. Ask how long you must retain it. If any answer is uncertain for an important matter, pause and get advice. A platform supplies a process and a record, but it cannot fix a badly worded agreement or a signer who did not understand it.
+| Question | Why it matters |
+| Who signed | Disputes about identity |
+| What record exists | Proof of the process |
+| Where stored | Access and privacy |
+| How long kept | Legal and tax needs |
+## Handling Personal Data
+Signed forms often contain addresses, identity numbers or health details. Collect only what the form needs, restrict access to people who must see it and set a retention date. When self hosting, encrypt the server disk, protect administrator accounts with strong passwords and two factor authentication and review logs. Inform signers what you keep and why. Delete templates that include real data used for testing, since test records are easy to forget and are still personal information.
+## Email Delivery Matters
+If signing requests land in spam, people will not sign. Use a proper sending service or a correctly configured domain, send a plain message that names you and the document, and tell the signer to expect it. Offer a way to check authenticity, such as a phone call. Avoid sending attachments with macros. Keep messages short so the recipient can see what is being asked without clicking anything suspicious.
+## Migrating or Leaving a Service
+Before committing, check that you can export signed documents and audit records in bulk. Try it once. If a service raises prices or changes terms, you can then move without losing history. Store exports outside the platform as well, organised by year and counterparty. This single habit protects you more than any feature, because signed agreements often need to be produced long after the tool that collected them has changed or disappeared entirely from your list of subscriptions.
+=== apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
+desc+: Sharing tips are included.
+exc+: Sharing tips are included as well.
+lead+: Start with eight bars.
+## Practical Layout Choices
+Good engraving is about the player, not the screen. Keep bar numbers visible, group rehearsal marks at phrase starts and leave room for fingerings or breath marks. Avoid squeezing ten bars onto a line when four or five read clearly. For choir, keep voices on separate staves when parts cross. For band parts, check that a rest of many bars is shown as a single multi measure rest with a number. Print on the paper size your group uses and hold the page at music stand distance before handing it out.
+| Ensemble | Layout tip |
+| Choir | Clear syllable spacing |
+| Band | Multi measure rests |
+| Piano | Avoid crowded voicings |
+| Students | Larger staff size |
+## Entering Music From a Recording
+Transcribing by ear takes patience. Slow the recording without changing pitch in an audio editor, work one phrase at a time and write the melody first, then the bass, then inner parts. Mark uncertain notes and return to them later. Compare playback with the recording and accept that your version may simplify. Transcription for personal learning differs from publishing it, so keep private studies private unless you have permission.
+## Sharing and Collaborating
+Send MusicXML to collaborators using other programs and PDF to players. Ask for feedback on specific bars, such as whether a fingering is comfortable. Keep one master file and note who changed what. When several people edit, agree that only one holds the master at a time, or use version control with LilyPond so changes can be merged and reviewed. A short change note at the top of the score helps everyone rehearse the same version.
+## Learning Path
+Spend the first session on note entry, the second on lyrics and chords, the third on parts and printing. Copy a short public domain piece exactly as practice, because reproducing a known page teaches layout faster than composing. After that, write your own eight bars and hear them played back. Keep the files, since comparing early and later scores shows how much faster and cleaner your work has become, which is motivating when progress feels slow.
+=== apps/best-free-phone-as-webcam-apps-android-iphone-usb-wifi
+desc+: Privacy advice and simple lighting tips help you look clear without spending money.
+exc+: Privacy advice and lighting tips help you look clear without spending money.
+## A Desk Setup You Can Reuse
+Keep the pieces together in one small box: the data cable, the phone clip or tripod and a cleaning cloth. Put a piece of tape on the desk to mark where the tripod stands, so framing is the same each day. Set the phone to do not disturb, lock its orientation and disable automatic sleep only for the duration of the call. When you finish, unplug, put the phone on a cool surface and restore your normal settings. Writing these steps on a card means another person in the household can use the setup without asking.
+| Item | Why keep it |
+| Data cable | Charging cables may not work |
+| Clip or tripod | Steady framing |
+| Cloth | Clear lens |
+| Note card | Repeatable settings |
+## Related Guides
+If you record videos with a script, the [[apps:best-free-teleprompter-apps-creators|teleprompter guide]] helps you keep eye contact. For calls without accounts, see [[apps:best-free-open-source-video-conferencing|open source meeting apps]]. For turning a tablet into extra screen space while your phone is the camera, read [[apps:best-free-tablet-as-second-monitor|the second monitor guide]], and for audio cleanup see [[apps:best-offline-audio-podcast-daw|audio editors]].
+## Deciding If It Was Worth It
+After a week of calls, ask one colleague whether you look and sound better. If nobody notices, the laptop camera was enough and you have lost nothing. If they do, keep the mount in place. Either way, write down the working method, since the next device update may change menus and you will want a record of what used to work and which cable you used.
+=== apps/best-free-tablet-as-second-monitor-apps-spacedesk-deskreen
+desc+: Security habits are explained too, so only devices you trust can see your screen.
+exc+: Security habits are explained too, so only devices you trust can see your desktop.
+lead+: Note the steps so you can repeat them later without searching.
+## A Worked Example: Writing With Two Screens
+Suppose you write reports on a laptop. Place the tablet to the left at the same height and set it to extend. Put reference documents and chat on the tablet, and keep the draft on the laptop screen where the text is larger. Set tablet scaling so a full page width fits without zooming. When you take a break, lock both screens. At the end of the day, stop the server so nothing listens on the network. After a week, notice whether you switch windows less often. That is the real benefit, more than the novelty of a second display.
+## Comparing Two Free Tools
+Try each for a quarter of an hour on the same network. Note setup steps, whether the display truly extends, how sharp small text looks, how the pointer feels and whether the connection survives the tablet sleeping. Check what the free version limits and whether either asks for permissions unrelated to showing a screen. Keep the simpler one that meets your task. Uninstall the other completely, including its driver, so the two do not interfere with each other or leave extra displays behind.
+| Test | Note |
+| Setup | Number of steps |
+| Extend | True second desktop or not |
+| Text | Readable at normal size |
+| Sleep | Reconnects by itself |
+## Related Guides
+To make use of the extra room, see [[apps:best-split-screen-window-tiling-managers|window tiling tools]]. If you present, the [[apps:best-free-screen-annotation-whiteboard|screen annotation apps]] let you mark up slides. To control a computer from far away rather than extend it, [[apps:best-self-hosted-remote-support|remote support tools]] are the right category, and [[apps:best-free-phone-as-webcam|phone webcam apps]] pair nicely with a desk setup.
+## When To Stop Using It
+If lag makes you wait for the pointer, or you keep fixing the connection, the tool is costing more than it gives. Switch to a single large screen or a used monitor. There is no prize for keeping a clever setup that slows you down. Keep the notes in case a later update improves the software and you want to try again.
+=== apps/best-free-e-signature-apps-docuseal-documenso-self-hosted
+desc+: A short checklist helps you choose the right level of assurance for each document.
+exc+: A short checklist helps you choose the right level of assurance for every document.
+lead+: Keep a copy of everything you sign or send, together with its record.
+## Three Common Situations
+A landlord collecting a rent agreement, a club collecting consent forms and a freelancer sending a quote have different needs. The freelancer may only need a simple acceptance with a record of who clicked and when. The club should collect only necessary details and keep them for a defined period, especially when children are involved. The landlord should check whether local rules require stamping, registration or a particular signature type, because a clicked button may not be enough. Naming the situation first prevents using a heavy platform for a trivial task or a light tool for a serious one.
+| Situation | Sensible approach |
+| Quote acceptance | Simple signing link |
+| Consent form | Minimal data, clear retention |
+| Rent or property | Check legal formalities |
+| Official filing | Certificate signature |
+## Testing Your Signing Process
+Send a test request to your own second address and walk through it on a phone with mobile data. Check that the fields are clear, dates fill correctly and the final PDF contains every signature and the audit record. Download it and open it in another viewer. Try resending to a wrong address to see how to cancel. Ten minutes of testing catches missing fields and confusing wording before a client sees them, and it shows you what the signer will experience, which is often different from what the sender sees.
+## Related Guides
+To scan paper documents before signing, see [[apps:best-pdf-reader-and-scanner|PDF scanning apps]]. To protect signed files on disk, [[apps:best-open-source-file-folder-encryption|folder encryption tools]] help. To keep identity numbers out of shared images, read [[apps:best-metadata-exif-scrubber|the metadata scrubber guide]], and to combine several pages before signing use the [[apps:best-free-pdf-merge-split|PDF toolkit guide]].
+## Keeping It Simple
+The best signing process is the one your signers complete without calling you. Use plain names for documents, a short message, one reminder and a clear deadline. If someone cannot use a screen, offer paper and scan it back into the same folder so the record stays complete.
+=== apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
+desc+: Export, backup and copyright basics are explained in plain language for beginners.
+exc+: Export, backup and copyright basics are explained in plain language for new composers.
+lead+: A simple melody is the best first project, because you can check it by singing along and you will notice mistakes at once.
+## A Worked Example: A Choir Handout
+Suppose a small choir needs a two part arrangement of a public domain folk song. Create a score with soprano and alto staves, set key and time, and enter the melody first. Add the second line, keeping intervals comfortable and checking that voices do not cross. Type lyrics under each part, add breath marks and dynamics, then play it back slowly. Print one copy and sing it through at home before the rehearsal. Fix what felt awkward, export a PDF for the group and keep the editable file. The whole job can be done in an evening, and the next song goes faster.
+## Accessibility of Scores
+Some players need larger notes, others a different colour of paper or high contrast. Increase staff size, reduce clutter and avoid tiny text. Offer a separate large print part when requested. For blind musicians, ask whether they use braille music or audio, since a picture of a page helps neither. Simple courtesy like numbering bars clearly and marking repeats boldly helps every player, not only those with a particular need.
+## Related Guides
+To record a rehearsal and check intonation, use [[apps:best-android-voice-memo-speech-notes|voice recorder apps]]. To practise while reading a score on a tablet, a second screen setup such as the [[apps:best-free-tablet-as-second-monitor|tablet monitor guide]] can help. To keep files safe, see [[apps:best-automated-backup-sync|backup tools]], and [[apps:best-offline-music-player-apps-android-flac|offline music players]] are handy for reference listening.
+## Keeping Momentum
+Set a small weekly goal, such as one short piece engraved neatly. Share one with a friend who reads music and ask for a single suggestion. Over a few months you will have a small library of your own parts, correctly spaced and easy to read, which is more useful than a single ambitious symphony that never gets finished.
+=== apps/best-free-phone-as-webcam-apps-android-iphone-usb-wifi
+## Recording Yourself With the Same Setup
+The same arrangement works for simple video recording, not only meetings. Record in your computer software or with the phone camera app, whichever keeps better quality. Keep clips short, speak a little slower than usual and leave a second of silence at each end for easy cutting. Check storage before you start, since high resolution video fills space quickly. Copy files to the computer afterwards and delete the originals on the phone once you have confirmed they play. A tidy folder named by date stops you losing the good take among many test recordings.
+=== apps/best-free-tablet-as-second-monitor-apps-spacedesk-deskreen
+## Using a Phone as a Third Screen
+A phone can hold a timer, a chat window or a music player with the same tools, although the small display limits what is readable. Increase scaling and choose one glanceable item. Mount it below the main screen so your eyes move only slightly. Because phones sleep aggressively, turn off battery optimisation for the viewer app while you use it and restore it afterwards. If three screens feel distracting, remove one. More area only helps if each window has a clear job, and many people find that one extra screen is enough.
+## A Short Checklist for Next Time
+Charger connected, same Wi-Fi or cable, server running, viewer open, display set to extend, scaling checked. Six items take under two minutes and remove almost every common failure. Keep the list beside the tablet.
+=== apps/best-free-e-signature-apps-docuseal-documenso-self-hosted
+## Signing on a Phone
+Many signers will open your request on a small screen. Keep documents short where possible, place signature fields near the text they relate to and avoid requiring the signer to pinch and zoom through many pages to find the next box. Tell them in the message how many places need attention. Ask them to use their own device rather than a shared one, and to sign out afterwards. If they are on poor mobile data, a smaller file loads faster, so compress scans before uploading and check that they stay readable at full size.
+## Handling Mistakes After Signing
+If you find an error once everyone has signed, do not edit the file. Write a short amendment that states what changes, refer to the original by name and date, and have all parties sign the amendment. Store both together. For serious errors, cancel and issue a new agreement, and note clearly which version replaces which. Silently altering a signed document destroys trust and, with a digital signature, the change will be visible to anyone who checks. Honest correction is quicker and safer than any clever fix.
+## Reminders and Expiry
+Set a sensible expiry on requests and send one polite reminder. Old open requests clutter the system and can be signed long after terms have changed. Cancel those you no longer need. For renewals, set a calendar note a month before the end date, so you have time to send a fresh document rather than rushing it.
+=== apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
+desc+: It is practical.
+## Fixing Common Notation Mistakes
+Beginners often write rhythms that do not add up to the bar length, which software may fill with rests you did not intend. Check each bar has the correct number of beats. Beam notes to show the beat clearly, not across it. Spell accidentals to match the key, writing a sharp where the line is rising and a flat where it falls, unless the harmony suggests otherwise. Place dynamics under the staff for instruments and above for voices. Add tempo at the start and wherever it changes. Slurs show phrasing, while ties join the same pitch, and confusing them is one of the most common errors a player will notice immediately.
+| Mistake | Fix |
+| Beats do not add up | Check time signature |
+| Hard to read beams | Group by beat |
+| Slur used as tie | Use tie for same pitch |
+| Missing tempo | Add at the start |
+## Working on a Tablet or Phone
+Touch entry is convenient for sketches. Use a stylus if your app supports handwriting recognition, but proofread carefully because recognition guesses. Save often and export to the computer for final layout. Screen size makes page design hard, so treat the phone as a notebook and the desktop as the print shop. If an app requires an account to export your own work, think twice before entering much music into it.
+## Teaching With Notation
+Teachers can prepare exercises with missing notes for students to fill, or print the same melody in two keys to show transposition. Keep files for reuse and label them by level. A clean exercise sheet made in minutes often serves a lesson better than a photocopy of a crowded book page.
+=== apps/best-free-phone-as-webcam-apps-android-iphone-usb-wifi
+## Questions to Ask Before Installing Any Webcam App
+Who publishes it, and is there a real website with contact details? What does the free tier limit? Does video stay on your local network, or pass through a server? Which permissions does it request, and do they match its job? Can you uninstall the desktop helper cleanly? If any answer is unclear, choose another option or use the built in feature. A camera in your home deserves more caution than a game or a wallpaper app, and a few minutes of reading protects you from a tool that collects more than it needs.
+=== apps/best-free-tablet-as-second-monitor-apps-spacedesk-deskreen
+## Setting Expectations for Latency
+Wireless display always adds some delay, because each frame is captured, compressed, sent and decoded. You feel it most when moving the pointer quickly. Reducing resolution shortens encoding time, a cable removes network jitter and a newer tablet decodes faster. Test by dragging a window back and forth and by typing in a text box on the second screen. If letters appear with a visible pause, keep that screen for reading rather than typing. Knowing this limit in advance stops you from blaming the software for something that is built into the approach, and helps you choose what to place on each display.
+=== apps/best-free-e-signature-apps-docuseal-documenso-self-hosted
+## Training the People Who Send Documents
+If several people send requests, agree a few rules: use the approved template, check the recipient address twice, never paste passwords into messages and tell the signer what to expect. Review sent requests monthly and cancel stale ones. Give each sender their own account so the record shows who sent what, and remove access when someone leaves. A shared login defeats the audit trail and makes a mistake impossible to trace. Short written rules on one page are enough, and they make new helpers useful on their first day.
+=== apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
+## Printing and Binding for Rehearsal
+Print single sided for music on stands, since players cannot flip quickly, or arrange pages so a turn falls at a rest. Number pages and add the piece title to each sheet so a dropped pile can be sorted. Use heavier paper if the music will be reused, and keep a spare set for late arrivals. Store parts in labelled folders by instrument. After the concert, collect them, note any corrections players marked in pencil and apply those to the master file while the reasons are still remembered. Your next performance then starts from a cleaner score.
+## Using MIDI Keyboards
+If you own a MIDI keyboard, many notation editors accept it for note entry. Play pitches while choosing durations with the number keys, which is often faster than typing letters. Real time recording can capture a performance, but the result usually needs rhythm cleanup, so step entry is more reliable for clean scores. Test the connection and sound output before a long session, and keep the computer's audio delay settings low so playback feels immediate while you work.

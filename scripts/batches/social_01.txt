@@ -1,0 +1,276 @@
+=== social/recover-hacked-instagram-account-email-phone-changed-video-selfie
+title: How to Recover a Hacked Instagram Account When the Email and Phone Were Changed
+mt: Recover a Hacked Instagram Account With Changed Email and Phone
+md: Hacker changed your Instagram email and number? Use the security email revert link, the hacked account flow and video selfie checks, then lock the account.
+kw: recover hacked instagram account, instagram email changed by hacker, instagram video selfie verification, instagram.com/hacked, revert instagram email change, instagram account stolen, secure instagram after hack
+tags: Instagram; Account Recovery; Hacked Account; Video Selfie; Phishing; Account Security
+alt: Four-stage hacked Instagram recovery flow from revert email to identity verification, password reset and account lockdown
+badge: INSTAGRAM RECOVERY
+t1: Recover a Hacked
+t2: Instagram Account
+s1: Revert the email change, verify your identity and remove the intruder, then
+s2: lock the account so it cannot be taken again.
+card: Act Fast|First Hour Matters|Find security emails|Use revert link|Secure your inbox
+card: Verify Identity|Official Flows Only|instagram.com/hacked|Video selfie check|Use a known device
+card: Lock Down|Stop Re-entry|New unique password|Turn on 2FA|Remove linked apps
+dt: Hacked Instagram Recovery Pipeline
+dsub: Secure the inbox, undo the change, prove identity, then close every door the attacker used
+step: 1. Secure Email|Change mail password and|end unknown sessions|Inbox Safe
+step: 2. Undo Change|Open the revert link in|the security message|Contact Restored
+step: 3. Verify|Hacked flow with code or|video selfie check|Access Returned
+step: 4. Lockdown|2FA, sessions, apps and|Accounts Center review|Intruder Out
+take: Secure your email first, or the attacker can simply take the account back.
+desc: Recover a hacked Instagram account even after the attacker changed the email address, phone number, and password. This guide shows how to use the security message revert link, the official hacked account flow, login codes on a trusted device, and video selfie identity checks. You will also learn how to secure the linked email inbox first, remove unknown Accounts Center profiles and connected apps, enable two factor authentication with backup codes, warn followers about scam messages, and avoid fake recovery agents who demand payment and steal even more information.
+exc: If someone took over your Instagram and swapped the email and phone number, you still have recovery routes. Start with the security email Instagram sends when contact details change, because its revert link is the fastest fix. If that has expired, use the official hacked account page from a phone you have used before and complete identity verification. Then secure your email, reset the password, turn on two factor authentication, and check linked accounts. Never pay a stranger who promises to recover it, since those offers are almost always a second scam.
+---
+If your **Instagram account was hacked** and the attacker changed the email and phone number, do not create a new account yet and do not pay anyone offering recovery. First search your inbox for the security message about the change and use its revert link. If that fails, open the official hacked account flow from a device you have used before, request a login code or support, and complete identity verification, which may include a video selfie. Then secure your email, reset the password, enable two factor authentication, and remove anything the intruder linked.
+## Recognise What Kind of Takeover Happened
+Attackers usually get in through a phishing page, a reused password leaked from another site, a malicious third party app, or a friend whose own account was already taken and who asked for a code. The path matters because it tells you what else is exposed. If you typed your password into a fake copyright or verification badge form, assume the same password is at risk elsewhere. If you approved a login you did not start, your email may also be compromised.
+| What you see | What it usually means | First move |
+| Email saying your address was changed | Attacker is inside now | Use the revert link |
+| Password no longer works | Password reset by attacker | Hacked account flow |
+| Followers receive investment messages | Account used for scams | Warn contacts elsewhere |
+| Login alerts from unfamiliar places | Attempted or successful access | Check sessions, change password |
+| Account says it was disabled | Intruder broke the rules | Appeal the decision |
+## Step 1: Secure Your Email Before Anything Else
+Instagram recovery messages arrive by email, so a compromised inbox lets the attacker undo your work. From a clean device, change the email password to a long unique one, sign out of all sessions, and turn on two step verification. In Gmail, open the security check, review recent devices, and inspect **Settings > Filters and Blocked Addresses** and **Forwarding** for rules that hide or forward Instagram messages. Attackers often create a filter that archives security alerts so you never see them.
+## Step 2: Use the Revert Link in the Security Email
+When contact details change, Instagram sends a notice to the old address. Search for messages from the official security sender, including Spam and Trash. The message includes an option to secure your account or revert the change. Open it on your usual phone and follow the prompts. Check the sender domain carefully first, because criminals also send fake security notices. You can confirm a genuine message inside the app under the list of recent emails from Instagram once you regain access, and our guide to [[how-to:how-to-verify-email-headers-spf-dkim|checking email headers]] shows how to inspect a suspicious one.
+!fig Secure the inbox, undo the change, verify identity, then lock down the account.
+## Step 3: Run the Official Hacked Account Flow
+If the link is gone or expired, type `instagram.com/hacked` into the browser yourself, or open the app login screen and choose the option for a forgotten password. Pick the answer that says your account was hacked. Follow these habits to improve your chances:
+1. Use a phone, app installation, and Wi-Fi network you have logged in from before, since familiar signals help the system trust you.
+2. Enter the username, then ask for a login code or support rather than repeatedly guessing passwords.
+3. Give an email address you control that was never linked to a hacked account.
+4. If asked for a **video selfie**, take it in good light and follow the head movement instructions. It is compared with photos of you on the account.
+5. Submit once, then wait. Sending many duplicate requests can slow the review.
+Accounts without photos of a real person may be asked for other proof, such as the original sign up email or device details. Keep screenshots of every message and reference.
+## Step 4: Recover Through Facebook or Accounts Center
+If your Instagram was linked to Facebook in Meta Accounts Center, you may be able to log in with that Facebook profile or reset the password from there. Open Accounts Center, review the profiles listed, and remove any you do not recognise. Attackers sometimes attach their own Facebook or Instagram profile so they keep a back door even after you reset the password. Removing that link matters as much as the new password.
+## Step 5: Lock the Account Properly
+Once you are back in, work through this list in order:
+- Set a new password that is unique and stored in a password manager.
+- Open **Accounts Center > Password and security > Where you are logged in** and end every session you do not recognise.
+- Turn on two factor authentication with an authenticator app rather than only SMS, and save the backup codes offline.
+- Check that the email and phone are yours, and delete extras.
+- Revoke third party apps and websites with access.
+- Review posts, stories, direct messages, and any ads run from the account.
+Our step by step guide to [[social:instagram-two-factor-authentication-backup-codes|Instagram two factor authentication and backup codes]] explains each option, and the list of [[apps:best-open-source-2fa-authenticator-apps|open source authenticator apps]] helps you choose where to keep codes.
+## Step 6: Warn Followers and Limit the Damage
+Scammers use stolen accounts to promote fake investments, sell goods that never arrive, or ask friends for money and codes. Post a story once you regain access, and meanwhile tell close contacts through a call or another app. Ask them not to click links sent from your account and to report the profile as hacked. If anyone paid money, they should contact their bank immediately. In India, financial fraud can be reported on the 1930 helpline and at the national cybercrime portal. Save message screenshots before deleting anything, because they are evidence.
+## Avoid Recovery Scams
+Within hours of posting about a hack, many people receive offers from supposed ethical hackers or insiders. They ask for an upfront fee, your old passwords, a selfie with identity documents, or a code sent to your phone. No outsider can restore an account through a private channel. Genuine support never asks for your password in a chat and never requests payment to return your own profile.
+> Never share a six digit login code with anyone, including a friend who says they sent it to you by mistake. That single code is how most takeovers happen.
+## If the Account Was Disabled or Deleted
+Sometimes the intruder posts prohibited content and the account is suspended. Follow the in app appeal option and state clearly that the account was compromised, including the approximate date. If the attacker scheduled deletion, logging in during the grace period can cancel it. Keep records of the original username, sign up email, and approximate creation date, which help support identify you. Outcomes vary and reviews can take days or longer, so avoid creating several replacement accounts during an appeal.
+## Business and Creator Accounts
+Creators should add at least two trusted administrators through the business tools, keep a list of connected payment methods, and remove cards after a breach. Check ad accounts for campaigns you did not create and dispute charges with the card issuer. Brand deals and collaborators should be told not to act on recent messages. A written recovery sheet with usernames, backup codes, and ownership proof turns a crisis into a routine task.
+## Prevent the Next Takeover
+Most repeat hacks happen because the original hole stayed open. Update your phone, remove unknown apps, and never log in through a link in a direct message. Be suspicious of urgent copyright warnings, badge offers, and vote for me contests. Review login activity monthly. If you manage several profiles, give each a different password. These habits, together with app based two factor authentication, stop the large majority of account takeovers before they start, and they take only a few minutes to set up after recovery.
+???
+Can I recover Instagram if the hacker changed both email and phone? :: Often yes. Use the revert link in the security email, or the official hacked account flow and identity verification from a device you have used before.
+What is the Instagram video selfie check? :: It is a short recording of your face used to confirm you are the person shown on the account. It is offered in some recovery cases.
+How long does Instagram recovery take? :: It varies from minutes to several days or more. Submit one complete request and watch the email address you supplied.
+Should I pay a recovery service? :: No. Paid recovery offers in comments and messages are usually scams that steal more data or money.
+How did the hacker get my password? :: Common routes are phishing pages, reused passwords, malicious apps, and shared login codes. Fix the cause or it can happen again.
+Will turning on 2FA stop future hacks? :: It blocks most password based attacks, especially with an authenticator app, but you must still avoid sharing codes and entering them on fake pages.
+
+=== social/recover-hacked-facebook-account-unknown-email-added-checkpoint
+title: How to Recover a Hacked Facebook Account With an Unknown Email or Login Loop
+mt: Recover a Hacked Facebook Account: Unknown Email and Lockouts
+md: Facebook hacked with a strange email added or stuck at a checkpoint? Use the official compromised account flow, remove intruder access and protect your pages.
+kw: recover hacked facebook account, facebook.com/hacked, facebook unknown email added, facebook checkpoint locked, hacked facebook page admin, facebook two factor authentication, facebook ad account hacked
+tags: Facebook; Account Recovery; Hacked Account; Pages; Ad Fraud; Account Security
+alt: Four-stage Facebook account recovery flow from official compromised account page to session cleanup, page ownership and protection
+badge: FACEBOOK RECOVERY
+t1: Recover a Hacked
+t2: Facebook Account
+s1: Start at the official compromised account page, prove who you are, evict the
+s2: intruder and secure pages and payment methods.
+card: Start Official|Compromised Flow|facebook.com/hacked|Use known device|Keep alert emails
+card: Evict Intruder|Sessions & Contacts|Remove unknown email|End all sessions|Revoke apps
+card: Protect Money|Pages & Ads|Check admin roles|Review ad charges|Remove saved cards
+dt: Facebook Account Recovery Pipeline
+dsub: Official reporting, identity checks, access cleanup and protection of pages and payments
+step: 1. Report|Open the compromised|account page yourself|Case Started
+step: 2. Verify|Code, known device or|identity document|Ownership Shown
+step: 3. Clean Up|Remove unknown contacts,|sessions and apps|Access Closed
+step: 4. Protect|Pages, ads, payments and|two factor security|Assets Secured
+take: Clean out sessions, contacts, apps and admin roles, not only the password.
+desc: Recover a hacked Facebook account when an unfamiliar email or phone number has been added, the password no longer works, or login keeps looping at a security checkpoint. This guide walks through the official compromised account page, device and identity verification, removing intruder sessions, emails, and connected apps, and reclaiming Pages, groups, and ad accounts. You will learn how to check unauthorised ad charges, contact your bank, warn friends about money requests, turn on two factor authentication, and avoid recovery scammers who target people posting about their lost profiles.
+exc: A hijacked Facebook profile can expose your messages, business Pages, saved payment cards, and friends. Begin at the official compromised account page from a phone or computer you normally use, and keep any security emails because they contain links to undo changes. After regaining access, remove unknown emails, phones, devices, and apps, then verify Page roles and ad spending. If money was charged, contact your card issuer quickly. This guide gives the order of actions, explains checkpoints and identity uploads, and lists habits that stop the same attacker returning.
+---
+If your **Facebook account is hacked**, with an unknown email added, a changed password, or an endless security checkpoint, start at the official compromised account page by typing `facebook.com/hacked` yourself, using a phone or computer you normally sign in from. Keep any security emails, because they often contain a link to reverse the change. Once back in, remove the intruder's contacts, sessions, and apps, check Page roles and ad charges, and enable two factor authentication. Never pay anyone who offers to recover the profile privately.
+## How Facebook Takeovers Usually Happen
+The common causes are reused passwords, phishing pages that imitate a login or a Page violation warning, browser extensions that steal session cookies, and fake job or collaboration files that install malware on a Windows computer. Cookie theft is important to understand: the attacker does not need your password or code, because they copy your already signed in session. If that is what happened, changing the password alone is not enough. You must end sessions and clean the computer.
+| Symptom | Likely cause | Priority |
+| Password reset emails you did not request | Someone probing your account | Check sessions |
+| New email or number on profile | Active takeover | Use revert link |
+| Ads running you did not create | Cookie or malware theft | Contact bank, clean PC |
+| Friends asked for money | Messenger being used | Warn them by phone |
+| Checkpoint repeats forever | Risk system blocking login | Use trusted device |
+## Step 1: Clean the Device You Will Use
+Recovering from an infected computer hands the new password straight back to the attacker. Update the operating system and browser, remove extensions you do not recognise, and run a full antivirus scan. If you opened a suspicious archive or program shortly before the hack, use a different phone for recovery and treat that computer as compromised until it is checked. Also change the password of the linked email account first, sign out other sessions there, and look for forwarding rules.
+## Step 2: Use the Official Compromised Account Flow
+Visit the compromised page, or on the login screen choose the forgotten password option and search by email, phone, username, or name. If the listed contact methods belong to the attacker, choose the option that says you no longer have access to them. You may be asked to confirm from a recognised device, receive a code, or upload identity proof that matches the profile name. Submit clear photos without glare, and use only the official upload page.
+!fig Report through the official page, verify ownership, remove the intruder, then protect assets.
+## Step 3: Undo Changes From Security Emails
+Facebook usually emails the old address when the password or contact details change. Find these messages in your inbox, spam, and bin. They often include a link stating that you did not make the change. Confirm the sender domain before clicking. If you are unsure, sign in through the app and compare with the recent emails list in security settings. Acting on the alert quickly gives the best chance, since some links expire.
+## Step 4: Evict the Attacker Completely
+After access returns, open **Settings and privacy > Accounts Center > Password and security** and work through every item:
+- Change the password to a unique one.
+- Review where you are logged in and log out unfamiliar devices.
+- Remove email addresses and phone numbers that are not yours.
+- Check linked Instagram profiles and remove strangers.
+- Open apps and websites settings and revoke anything unknown.
+- Turn on two factor authentication with an authenticator app and store recovery codes.
+The guide to [[social:social-media-2fa-lockdown|hardware keys and authenticator apps for social accounts]] compares the choices, and our article on [[social:remove-third-party-apps-google-facebook|removing third party app logins]] covers the permission cleanup in detail.
+## Step 5: Reclaim Pages, Groups and Ad Accounts
+Attackers value business assets more than personal posts. Check your Page access list and remove unknown people with full control. In the business settings, review partners, system users, and payment methods. If you have lost all admin access to a Page, gather proof of ownership such as past invoices for ads, business registration, and website ownership, then contact business support through official help pages. Another trusted administrator can restore your role faster than support, which is why every Page should have at least two.
+## Step 6: Deal With Unauthorised Charges
+Open the billing section of each ad account and export transactions. Call your bank or card issuer, report the charges as unauthorised, and block the card. Note dates and amounts. In India, call 1930 for financial cyber fraud and file a report on the national cybercrime portal. Keep screenshots of the ads and the payment activity, because disputes go better with evidence. Then delete saved cards from the account until it has been stable for a few weeks.
+> Attackers often add themselves quietly and wait. Recheck sessions, admins, and payment methods one week after recovery.
+## Warn Friends and Report Impersonation
+If money requests or strange links were sent from your profile, post a short notice once you are back and message close contacts by phone. If the attacker cloned your profile rather than breaking in, ask several friends to report the copy as impersonating you, and report it yourself from the fake profile menu. Lock down your friends list visibility, since cloners rely on it to find targets. Our [[social:facebook-profile-lock-audience-selector|profile lock and audience settings guide]] helps reduce what strangers can copy.
+## When You Are Stuck in a Checkpoint Loop
+A repeating checkpoint usually means the system does not trust the session. Stop retrying for a day, then try from the device and network you used before the incident, with location services and cookies allowed. Do not use a VPN during recovery. Update the app, and avoid switching between many devices. If identity upload is offered, use it once with a clear document. Creating a new account with the same name during review can complicate matters.
+## Keep It From Happening Again
+Use a password manager so no two sites share a password. Be skeptical of messages claiming your Page will be removed within hours, since urgency is the attacker's main tool. Do not install software sent by unknown business contacts. Separate your advertising work into its own browser profile with few extensions. Enable login alerts, and keep backup codes printed somewhere safe. Finally, review this checklist every few months: contacts, sessions, apps, admins, and cards. Ten minutes of review is far cheaper than losing years of photos and a business audience.
+## Gather Evidence While You Recover
+Start a simple timeline the moment you notice the problem. Record when the first alert arrived, which addresses and numbers were added, the names of unknown administrators, and every amount charged. Save screenshots with visible dates and keep the original emails instead of forwarding them, since forwarding strips technical headers. Banks, police, and platform support all ask similar questions, and a prepared timeline answers them once. It also helps you spot the original entry point, such as a file opened or a link clicked the same day.
+???
+What is the official Facebook page for hacked accounts? :: Type facebook.com/hacked into your browser yourself and follow the steps from a device you have used before.
+The hacker removed my email. Can I still recover? :: Often yes, using the revert link in the security email or choosing the no longer have access option and verifying identity.
+Why do ads run from my hacked account? :: Attackers steal sessions or passwords to spend your saved payment method. Block the card and report the charges.
+Is changing the password enough? :: No. End all sessions, remove unknown contacts and apps, check admin roles, and scan your computer.
+How do I get my business Page back? :: Ask another admin to restore you, or contact official business support with proof of ownership.
+Can friends report a cloned profile? :: Yes. Reports for impersonation from you and your friends help get copies removed.
+
+=== social/instagram-account-disabled-suspended-appeal-guide-community-standards
+title: Instagram Account Suspended or Disabled: How to Appeal and What to Expect
+mt: Instagram Account Suspended or Disabled: How to Appeal It
+md: Instagram account disabled? Read the reason, submit one clear appeal, prove identity, download your data and avoid fake unban services that charge money.
+kw: instagram account disabled appeal, instagram suspended account, how to appeal instagram ban, instagram community standards violation, instagram account status, instagram unban scam, instagram disabled by mistake
+tags: Instagram; Account Disabled; Appeal; Community Standards; Account Status; Creators
+alt: Four-stage Instagram suspension appeal flow from reading the notice to evidence gathering, single appeal and follow up
+badge: INSTAGRAM APPEAL
+t1: Instagram Disabled?
+t2: How to Appeal It
+s1: Read the exact notice, gather proof, appeal once through official screens and
+s2: protect your content while you wait.
+card: Read Notice|Know the Reason|Policy named|Deadline shown|Screenshot it
+card: Build Appeal|Short and Factual|What happened|Proof of identity|No duplicates
+card: While Waiting|Protect Yourself|Download data|Ignore unban sellers|Plan a backup
+dt: Instagram Suspension Appeal Pipeline
+dsub: Understand the decision, collect evidence, appeal once and plan around the outcome
+step: 1. Read|Note the policy, date and|appeal deadline shown|Reason Known
+step: 2. Collect|Proof of identity and|context for the content|Evidence Ready
+step: 3. Appeal|Submit once through the|in-app option|Review Queued
+step: 4. Follow Up|Watch email, check status|and respect decision|Clear Outcome
+take: One clear, honest appeal beats many angry ones and keeps your case readable.
+desc: Appeal an Instagram account that has been suspended or disabled for an alleged Community Standards violation, suspicious activity, age requirement, or impersonation report. This guide explains how to read the notice and deadline, use the official in app appeal and identity verification, write a short factual statement, download your data where offered, check Account Status, and understand possible outcomes. You will also learn which behaviours commonly trigger automated enforcement, how to protect business pages, why unban services are usually scams, and how to prepare a backup audience channel.
+exc: A disabled notice on Instagram can feel final, but many accounts can ask for review within a stated window. The key is to understand which policy was cited, verify identity honestly, and send a single factual appeal through the official screen instead of repeatedly creating new accounts. While you wait, preserve screenshots, request your data if the option appears, and alert collaborators. This guide covers common triggers, what to write, how long review may take, realistic outcomes, and how to avoid paid services that promise a guaranteed reinstatement.
+---
+An **Instagram account suspended or disabled** screen normally states a reason and offers a way to request review, often within a limited number of days. Read it carefully, screenshot it, and then appeal once through the official button, completing any identity check honestly. Write two or three factual sentences explaining why the decision is wrong or what context was missed. While you wait, do not create replacement accounts, pay an unban service, or send repeated duplicate appeals. This guide explains causes, writing the appeal, evidence, data access, and what to do if it is refused.
+## Why Accounts Get Disabled
+Enforcement comes from a mix of automated systems and human review, so mistakes happen. Frequent reasons include repeated guideline strikes, content reported as spam or nudity, impersonation complaints, intellectual property reports, age below the minimum, automated behaviour such as bulk following, and activity after a hijack. The notice tells you which category applies, though sometimes only in general terms.
+| Notice wording | Typical trigger | What helps the appeal |
+| Community Standards | Flagged post or story | Context for the content |
+| Suspicious activity | Automation or hack | Proof of ownership, secure email |
+| Impersonation | Report of copying someone | Identity showing you are the person |
+| Age | System thinks you are underage | Valid identity document |
+| Intellectual property | Rights holder report | Licence or permission evidence |
+## Read the Notice and Act Before the Deadline
+Open the login screen with your username and password. If a review option appears, note the date by which you must use it. Take screenshots of every screen, including reference numbers. Check the email address on the account, including spam, for the official message describing the action. Missing the window may remove the option entirely, so treat it as urgent but do not rush the writing. Fifteen careful minutes is better than an emotional one line reply.
+## Write an Effective Appeal
+Keep it plain and specific. A useful structure is: who you are, what you understand was flagged, why you believe it complies or was an error, and what you have done to prevent a recurrence. For example, if the account was accessed by someone else, say when you noticed it and that you have since secured the email and changed the password. Avoid insults, threats of lawsuits, and copied text from forums, which reviewers see constantly. Do not claim things that are untrue, because inconsistencies with account data undermine the request.
+!fig Read the reason, collect proof, submit one appeal, and follow the outcome.
+## Identity and Selfie Verification
+You may be asked to upload a government document, or record a short video selfie showing your face from different angles. Use the official in app flow only. Good lighting, a plain background, and matching name details help. For a business or brand page, have registration documents or a website that lists the handle. If you manage a pet or product account, explain that in the statement and provide ownership evidence such as packaging or a domain.
+## Check Account Status While You Still Have Access
+If only some content was removed, open **Settings > Account Status** to see removed posts, warnings, and features limited. Appeal individual decisions there before strikes accumulate. Removing borderline old posts and third party automation tools reduces future risk. Our guide to [[social:instagram-shadowban-mechanics-algorithm|reach restrictions and recovery]] explains how limits differ from a full disable.
+## Download Your Data and Protect Your Audience
+When a download option is offered, request it, because it may include posts, messages, and connections. If you cannot, save what you can from your phone gallery and any scheduling tool. Creators should tell brands and clients through email, and post a notice on another network. Never give your followers a link from an unknown site that claims to restore the account. Keeping a newsletter or website means one platform decision never erases your audience.
+> Creating a new account to evade an active ban can lead to it being removed as well, and may harm your appeal.
+## Timelines and Outcomes
+Review can be quick or take weeks. Possible results are full restoration, restoration with some content removed, or a confirmed decision. A confirmed decision may include a further independent review route in some regions, such as the Oversight Board for certain cases or out of court dispute bodies under local law. Read the final message carefully to see whether another step is offered. If none is, accept that and move to backups rather than paying someone to try again.
+## Beware of Unban Services
+Sellers advertise guaranteed recovery through internal contacts. They commonly ask for payment in cryptocurrency or gift cards, your password, or identity documents. Sharing those gives them another account to abuse. No third party can override platform review reliably. If you already paid, contact your bank and report the profile. Genuine help, such as a lawyer for a serious business dispute, will explain the process and fees transparently and never ask for your password.
+## Reduce Future Risk
+Read the guidelines for your niche, especially for health, finance, and adult adjacent topics. Avoid follow and unfollow bots, comment pods, and bought engagement. Use music and clips you have rights to. Turn on two factor authentication so a hijack cannot post violating content in your name; see [[social:instagram-two-factor-authentication-backup-codes|the two factor and backup code guide]]. If you run a team, give each person their own role through business tools instead of sharing one password, and remove access when someone leaves.
+## A Sample Appeal You Can Adapt
+Use your own facts, never invented ones. For example: My account username is example. It was disabled on the date shown for a post I believe was an educational first aid demonstration, not graphic content. I have reviewed the guidelines and removed similar older posts from my drafts. I am the owner and can verify my identity if needed. Please review the post again with this context. That version is calm, short, and checkable. A reviewer can compare it with the content quickly, which is exactly what you want.
+## If the Account Belongs to a Business
+Collect proof of the brand, such as the company website linking to the profile, registration documents, invoices for promotions, and the names of team members with access. Ask whether a connected business portfolio shows the restriction and request review there too. Stop scheduled posts through external tools while the case is open, so no automated publishing appears as further activity. Inform customers through your site, explain how they can still order, and avoid promising a restoration date you cannot control.
+???
+How long do I have to appeal a disabled Instagram account? :: The notice usually states a deadline. Act well before it, because the review option can disappear afterward.
+Can I recover my photos from a disabled account? :: Sometimes a data download is offered. Otherwise rely on your phone gallery and backups, so request the download early if shown.
+Should I submit several appeals? :: No. Send one clear appeal and wait. Duplicates do not speed review and can confuse the case.
+Why was my account disabled without warning? :: Serious or automated detections can act immediately. The notice gives a category you can address in the appeal.
+Do paid unban services work? :: They are mostly scams. Use only the official appeal and verification screens.
+Can I open a new account while banned? :: Evading enforcement may break the rules and get the new account removed. Wait for the outcome first.
+
+=== social/instagram-action-blocked-try-again-later-follow-like-limit-fix
+title: How to Fix Instagram Action Blocked and Try Again Later Errors
+mt: Fix Instagram Action Blocked and Try Again Later Errors
+md: Seeing Action Blocked or Try Again Later on Instagram? Stop automation, wait out the limit, secure the account and report mistakes without making it worse.
+kw: instagram action blocked fix, instagram try again later error, instagram follow limit, instagram like limit, instagram comment blocked, instagram temporarily restricted, remove instagram bots automation
+tags: Instagram; Action Blocked; Rate Limits; Automation; Troubleshooting; Creators
+alt: Four-stage Instagram action block recovery flow covering pause, cleanup of automation, security check and gradual return
+badge: ACTION BLOCKED FIX
+t1: Fix Instagram Action
+t2: Blocked and Limits
+s1: Pause, remove automation, secure the login and return gradually so temporary
+s2: limits lift and do not come back.
+card: Pause Activity|Let It Expire|Stop likes and follows|Do not retry rapidly|Note the message
+card: Find Cause|Bots and Bursts|Revoke growth apps|Check sessions|Change password
+card: Return Gently|Normal Pace|Spread actions out|Vary real replies|Avoid copy paste
+dt: Instagram Action Block Recovery Pipeline
+dsub: Stop triggering actions, find the cause, clean access and resume at a human pace
+step: 1. Stop|Pause the blocked action|for at least a day|Limit Cools
+step: 2. Audit|Remove bots and unknown|logged in sessions|Cause Removed
+step: 3. Secure|New password and two|factor protection|Account Safe
+step: 4. Resume|Slow, varied, genuine|interaction|Block Avoided
+take: Retrying a blocked action repeatedly is the fastest way to extend the block.
+desc: Fix Instagram Action Blocked, Try Again Later, and temporarily restricted errors that stop you from liking, following, commenting, messaging, or posting. This guide explains why limits appear, including rapid bursts, automation tools, repeated copy and paste comments, new account caution, shared or suspicious networks, and unauthorised logins. You will learn how long to pause, how to revoke growth apps, check sessions, tell Instagram when a block is mistaken, check Account Status, resume safely without triggering new limits, and protect creator or business accounts that rely on daily engagement.
+exc: An Action Blocked message is usually a temporary rate or safety limit, not a permanent ban. The wrong response is to keep tapping, reinstalling, or switching accounts, which can lengthen it. Stop the blocked activity, remove any third party growth or scheduling tool that automates engagement, secure your login, and wait. Use the report option if the block looks wrong. This article lists common triggers, a realistic waiting plan, checks for hijacked access, and habits that keep engagement natural, along with signs that the account needs a formal review.
+---
+An **Instagram Action Blocked** or **Try Again Later** message means the app has temporarily limited a specific activity, such as following, liking, commenting, or sending messages. The fix is to stop that activity, remove automation and unfamiliar logins, secure the password, and wait before trying again slowly. If you believe it is a mistake, use the option to tell Instagram or check Account Status. Do not keep retrying, reinstalling repeatedly, or using bot tools, since these usually extend the limit and can lead to stronger enforcement.
+## What Triggers a Block
+Instagram does not publish a complete list of numbers, and thresholds depend on account age, history, and behaviour. Treat any exact figure you read online as a guess. The patterns that commonly lead to limits are clear, though.
+| Trigger | Example | Safer habit |
+| Sudden bursts | Following many profiles in minutes | Spread activity across the day |
+| Repetition | Same comment on many posts | Write specific replies |
+| Automation | Growth bot logging in for you | Revoke it and change password |
+| New account | Heavy activity in the first week | Build up slowly |
+| Unusual login | Access from a new region | Secure the account |
+| Reports | Users marking messages as spam | Message only those expecting it |
+## Step 1: Stop and Wait
+Note exactly which action is blocked. Stop doing it entirely, and reduce related activity too. Many temporary limits clear within hours or a couple of days, although repeated triggers can stretch to longer periods. Set a reminder instead of testing every few minutes, because each attempt counts as further activity. You can normally still browse, view stories, and prepare drafts while waiting.
+## Step 2: Remove Automation and Third Party Apps
+Tools that promise followers, auto likes, unfollow lists, or scheduled engagement often need your password and act on your behalf from distant servers. That is one of the clearest signals of abuse. Uninstall them, then in Instagram open **Settings > Website permissions** or apps and websites and remove access. Change your password so any stored copy stops working. Legitimate schedulers that use the official publishing interface are different from bots that imitate you, so choose only reputable ones and limit their permissions.
+!fig Stop the action, audit access, secure the login, and resume at a normal pace.
+## Step 3: Check for a Hijacked Session
+If you did not follow or message anyone but the app claims you did, someone else may be using the account. Open Accounts Center, review where you are logged in, and remove unfamiliar devices. Check your direct message requests and sent folder for spam you did not write, and confirm the email and phone on file. Then turn on two factor authentication with an authenticator app using the [[social:instagram-two-factor-authentication-backup-codes|backup code guide]]. A compromised profile will keep receiving blocks until access is removed.
+## Step 4: Report a Mistaken Block
+When the dialog offers a button to tell Instagram or to report a problem, use it once with a short explanation. You can also shake the phone in many versions to report an issue, or use **Settings > Help**. Include what you were doing, the time, and whether you were hacked. Account Status shows violations and restrictions, so look there for a decision you can appeal. Do not send many identical reports.
+## Network and App Checks
+Sometimes an error message looks like a block but is a network or app fault. Update the app, log out and back in once, and switch between mobile data and Wi-Fi to compare. Shared connections such as public hotspots or some VPNs carry other users' behaviour, which can cause extra caution. Turn the VPN off while testing. Clearing the app cache on Android is safe, but do not reinstall repeatedly. If every action fails on all accounts, the service may be having an outage, so check a status tracker before assuming the problem is yours.
+## Resume Safely
+When the limit lifts, return gradually over several days. Interact with content you actually read. Keep direct messages to people who already follow or contacted you. Avoid mass tagging and repeated hashtag blocks in comments. For launches, prepare captions in advance and reply to comments over the day instead of all at once. A steady human rhythm is what the systems expect.
+> If a block keeps returning after you have stopped all automation and secured the account, lower your activity for a full week before testing again.
+## Creator and Business Considerations
+Teams often trigger limits because several people act on one account at once. Assign one person to engagement at a time, use official business tools for inbox management, and avoid scripts. When running giveaways, be careful with rules that ask followers to tag many friends, which creates spam patterns. If reach appears reduced rather than actions blocked, read about [[social:instagram-shadowban-mechanics-algorithm|reach limits and recovery]]. For phishing that offers to remove blocks, remember that no paid service can lift them; see the warnings about [[social:youtube-handle-squatting-impersonation-phishing|impersonation and comment scams]].
+## When to Escalate
+Seek further help if the block lasts for weeks with no notice, if Account Status shows a violation you dispute, or if you cannot post anything at all. Gather screenshots and dates, check for an appeal option, and use the official help centre. Keep your content backed up and maintain another channel to reach your audience. Most blocks are temporary and end without any special action, so patience and a clean, secure account remain the most effective remedies.
+## Keep a Simple Activity Log
+If blocks recur and you cannot see why, write down for a week roughly how many follows, comments, and messages you send, which tools are connected, and when warnings appear. Patterns often emerge, such as limits after a giveaway or whenever a particular app syncs. Changing one variable at a time shows the cause. Share the log with teammates so everyone follows the same pace. It is also useful evidence if you need to explain normal behaviour in a support report.
+## Messaging Limits in Particular
+Direct messages receive extra attention because spam often travels that way. New accounts and accounts messaging people who do not follow them are limited first. Avoid sending the same link to many recipients, personalise the opening line, and wait for a reply before sending more. If a recipient ignores or reports you, stop contacting them. Businesses should invite customers to message first through a story sticker or a post, which creates a conversation the platform sees as wanted rather than unsolicited.
+???
+How long does Instagram Action Blocked last? :: Many clear within hours to a few days. Repeated triggers can make limits last longer, so stop the activity and wait.
+Will deleting and reinstalling the app remove the block? :: No. The limit is tied to the account and behaviour, not the installation.
+Can a hacker cause action blocks? :: Yes. Unknown sessions or bots can act in your name. Review logins, change the password, and enable two factor authentication.
+Are there official follow and like limits? :: Instagram does not publish complete numbers, and they vary. Behave at a natural pace rather than chasing a figure.
+Do growth apps cause blocks? :: Often. Automation that logs in for you is a common trigger and puts your password at risk.
+Should I appeal a temporary block? :: Use the report option once if you believe it is wrong, then wait. Check Account Status for formal violations.

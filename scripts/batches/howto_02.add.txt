@@ -1,0 +1,124 @@
+=== how-to/how-to-fix-windows-print-spooler-keeps-stopping
+exc+: No paid repair tool is needed.
+lead+: The steps below are ordered from least to most invasive.
+## Use a Clean Boot to Find Software Conflicts
+When drivers look fine but the service still stops, another program may be hooking into printing. Press `Win + R`, run `msconfig`, open the Services tab, tick **Hide all Microsoft services**, then disable the rest. Turn off startup apps in Task Manager and restart. Keep the spooler itself enabled. If it now stays running, turn services back on in halves until it fails again, which narrows the culprit in a few restarts. Label printing suites, older scanner packages, PDF creators, and endpoint security agents are typical causes. Update or uninstall the one you find, then restore your normal startup settings so other features keep working.
+## Check Permissions on the Spool Folder
+The service needs to write temporary files. If someone changed permissions or a cleanup tool moved the folder, jobs fail immediately. Open the properties of `C:\Windows\System32\spool\PRINTERS`, and confirm that **SYSTEM** and **Administrators** have full control. You can also check that the registry value for the default spool directory points to that location. Avoid granting access to everyone as a shortcut, since that weakens security. A full system drive also stops spooling, so keep a few gigabytes free before blaming drivers.
+| Check | Healthy result |
+| Free disk space | Several gigabytes |
+| Folder permissions | SYSTEM full control |
+| Service startup | Automatic |
+| Dependencies | RPC running |
+## Automate the Queue Reset
+If one stubborn printer jams the queue now and then, a small script saves typing. Save the three commands from earlier into a file named `reset-spooler.cmd`, then right click and run as administrator when needed. Add a line with `pause` at the end so you can read any error. Do not schedule it to run constantly, which would delete legitimate jobs and hide a recurring driver fault you should fix.
+## Scanners and Multifunction Devices
+Multifunction printers often install a scanner driver, a fax driver, and a utility alongside the print driver. Removing only the print driver can leave a component that still loads. Use the maker's full uninstaller, then restart, and install the smallest package that provides printing and scanning. The Windows Scan app works with many devices without extra software, which reduces what can crash the service in future.
+## Verify After the Fix
+Print a test page from the printer properties, then print from the two applications you use most, since rendering differs between them. Leave the PC running through a restart and print again the next day. Check Event Viewer for new spooler errors. If everything stays quiet for a week, you can delete any backed up files and record the driver version that worked, so a future update that misbehaves is easy to roll back.
+
+=== how-to/how-to-fix-windows-hello-pin-not-available-something-went-wrong
+desc+: Home and managed PCs are both covered.
+exc+: Both Microsoft and local accounts are covered.
+lead+: Work through the steps in order, without skipping the password check.
+## When You Cannot Sign In at All
+If the password also fails and no other option appears, reset the Microsoft account password from a phone or another computer, then connect the locked PC to a network from the sign in screen using the network icon in the corner. Sign in with the new password. For a local account with no reset option, use the security questions if offered. Do not run password removal tools on an encrypted drive, because they can leave data unreadable. If you have an administrator account on the same PC, it can reset another local user's password under user settings.
+## Look at the Logs
+Event Viewer records why Windows Hello failed. Open **Applications and Services Logs > Microsoft > Windows > User Device Registration** and also **HelloForBusiness** where present. Errors there mention missing keys, TPM failures, or policy blocks. The hex code is worth searching in official documentation. A repeating key not found error after a firmware update supports rebuilding the key store, while policy errors on a work PC should go to the help desk rather than being worked around.
+| Log clue | Meaning |
+| Key not found | Recreate the PIN |
+| TPM not ready | Check firmware and tpm.msc |
+| Policy blocked | Contact administrator |
+| Network error | Check connection and clock |
+## Services That Support Sign In
+A few services help Hello work. In `services.msc`, check that **Credential Manager**, **Windows Biometric Service**, and the key isolation service are running or set to manual as default, not disabled. Privacy or speed tweaks sometimes disable them. Restart after changing them, then try adding the PIN again. Avoid disabling core services with registry scripts in the future, since sign in features depend on several of them quietly.
+## Security Software and Encryption
+Third party encryption or login tools can replace the Windows sign in screen or block access to the key folder. Update them or temporarily remove them with the maker's tool, then recreate the PIN. If your disk uses third party encryption, follow the vendor's steps before clearing the TPM. Note that removing a credential provider may change which sign in icons appear, so keep your password handy while testing.
+## Keeping Access Reliable
+After the fix, review your sign in options page. Set up at least two ways to get in, such as a PIN and a password, or a security key. Update account recovery details and verify them once a year. Store the BitLocker key outside the computer. Test the password occasionally, because people who only use a PIN often discover they have forgotten the password on the worst day.
+
+=== how-to/how-to-fix-windows-11-activation-error-after-hardware-change
+desc+: Only official routes are used.
+exc+: Official routes only are used.
+lead+: Keep your receipt and licence details nearby while you work.
+## Check the Clock, Network and Proxy
+Activation talks to online services, so basics matter. Set date, time, and time zone to automatic. Disable VPN and proxy, and test without a filtering DNS. On a managed or captive network, activation servers may be blocked, so try a home connection or a phone hotspot. If you see a connection error rather than a licence error, the problem is reaching the server, and repeating the troubleshooter later often succeeds. Running `slmgr /ato` after fixing the network forces a new attempt.
+| Error type | Look at |
+| Licence not found | Account and troubleshooter |
+| Edition mismatch | Installed version |
+| Connection failed | Clock, proxy, VPN |
+| Key blocked | Source of the key |
+## Buying a New Key Safely
+If your licence genuinely cannot move, buy from Microsoft or a reputable retailer and keep the invoice. A price far below normal is a warning sign. Volume keys sold to the public, or keys from broken up refurbished stock, can be deactivated without notice. Choose the edition you need, since Home covers most personal users and Pro adds features such as remote desktop hosting and group policy. Upgrade through the activation page rather than reinstalling.
+## Refurbished and Second Hand PCs
+A used computer may arrive unactivated or with an unknown key. Ask the seller for proof of a genuine licence. Refurbishers in official programmes supply a licence label or documentation. If the status shows volume activation from a former employer, it will eventually expire when it cannot reach the company server, so plan to install a proper licence. Do not rely on the claim that it was activated yesterday.
+## After Reactivation
+Confirm the status says active with a digital licence linked to your account. Restart once and check again. Record the device name and the date. Before your next upgrade, repeat the preparation: sign in, confirm the link, note the edition, save the encryption key. If you replace the board again soon, support may ask about the history, and your notes answer it quickly.
+
+=== how-to/how-to-fix-second-monitor-not-detected-windows-11
+desc+: Laptop, desktop and dock setups are covered.
+exc+: Laptop and desktop users are both covered.
+lead+: Test one change at a time so you learn which part failed.
+## Read What Windows Knows
+Open Device Manager and expand **Monitors** and **Display adapters**. A generic PnP monitor entry appearing when you plug in shows the computer sees something. Right click the view menu and show hidden devices to remove stale monitor entries, then scan for hardware changes. You can also run `dxdiag`, open the Display tabs, and see which screens and drivers are listed. If nothing changes when you plug in, the signal is not arriving, so focus on cable, port and power.
+| What Device Manager shows | Interpretation |
+| New monitor appears | Link works, fix settings |
+| Unknown device | Driver or cable handshake |
+| Nothing changes | No signal reaching the PC |
+| Adapter with warning | Repair the graphics driver |
+## Variable Refresh, HDR and Colour
+High dynamic range and variable refresh use more bandwidth and can trigger black screens on marginal cables. Turn both off while troubleshooting. Once the picture is stable, enable them one at a time. Some monitors need a specific input setting for full features, listed as a mode such as version 2.0 or 1.4 in the on screen menu. Older inputs may need a lower mode to connect at all.
+## Power Saving on the Monitor
+Many screens include deep sleep or auto source switching. Deep sleep can make the monitor vanish from Windows when idle. Turn it off in the monitor menu, and set the input manually rather than auto. If you use two computers on one screen, a manual selection avoids the monitor jumping away while the other machine boots.
+## Laptops With Hybrid Graphics
+On some laptops the external port is wired to the discrete chip, so disabling it removes the screen. Make sure both graphics drivers are installed and enabled. A power saver mode from the vendor utility can switch off the discrete chip. Set it to balanced or performance when docked and check whether the screen returns.
+## Keep a Working Setup
+When it works, note the cable type, port, refresh rate and driver version. Avoid yanking cables; unplug gently and lift the plug rather than the wire. After major updates, confirm the second screen still appears before you rely on it for a presentation. Carry a short spare cable if you present often, since a swap takes seconds and saves the meeting.
+=== how-to/how-to-fix-windows-print-spooler-keeps-stopping
+desc+: Each command is explained, and the steps suit both home and small office computers with USB or network printers.
+exc+: Home and office setups are covered.
+lead+: Most cases take under half an hour.
+## Related Guides
+Damaged system files can affect more than printing. If other services are failing too, follow the DISM and SFC walkthrough in our [[how-to:how-to-fix-windows-11-bsod-critical|critical process BSOD guide]]. If the PC is slow while the queue retries, check the [[how-to:how-to-fix-windows-11-100-percent|high disk usage fixes]], because a looping service can keep the drive busy. For Windows components that will not update, see [[how-to:how-to-fix-windows-update-stuck|Windows Update stuck on error 0x8007]], since printer fixes often arrive as cumulative updates that must install successfully.
+## A Note for Small Offices
+In a shared office, decide who owns printer changes. Keep one folder with the approved driver installer for each model, so nobody downloads a random package when a PC fails. Record printer IP addresses and the driver version on a sheet. When one computer works and another does not, compare those two items first. Adding a printer through the maker's full bundle on one machine and a basic driver on another is a common source of confusing differences.
+=== how-to/how-to-fix-windows-hello-pin-not-available-something-went-wrong
+mt: Fix Windows Hello PIN Not Available Error on Windows 11
+desc+: It covers Microsoft and local accounts.
+exc+: Back up your recovery key first.
+## Related Guides
+If Windows also fails to start cleanly, use our [[how-to:how-to-fix-windows-11-automatic-repair|automatic repair loop guide]] before changing sign in settings. When the desktop appears but stays black after login, the [[how-to:how-to-fix-windows-11-black-screen|black screen with cursor fix]] helps you reach Settings. If firmware changes led to an activation warning as well, follow [[how-to:how-to-fix-windows-11-activation-error|reactivating after hardware changes]]. And if you use a password manager for the account password, our roundup of [[apps:best-open-source-passwordless-passkey|passkey and password managers]] shows options that keep it available on your phone when the PC cannot sign in.
+## Final Checks
+Sign out and sign in with the new PIN twice, restart, and test again. Confirm biometrics if you use them. Open the sign in options page and check nothing is greyed out. If an error returns after the next update, note the build number from `winver` and search the release notes for known sign in issues before repeating the reset. A documented pattern is far easier to report than a vague memory of a PIN that sometimes fails.
+=== how-to/how-to-fix-windows-11-activation-error-after-hardware-change
+desc+: Home users and small businesses can follow it.
+exc+: Warnings about fake activators are included.
+## Related Guides
+A board replacement can cause other surprises. If the PC will not boot afterwards, see the [[how-to:how-to-fix-windows-11-automatic-repair|boot repair steps]]. If the sign in PIN stops working, follow the [[how-to:how-to-fix-windows-hello-pin|Windows Hello PIN repair guide]], because the security chip on the new board holds no old keys. If you moved the system to a new drive at the same time, our [[how-to:how-to-clone-nvme-ssd|NVMe cloning guide]] explains how to keep the installation intact, and the [[how-to:how-to-verify-usb-bootable-iso|bootable USB verification steps]] help if you need installation media.
+=== how-to/how-to-fix-second-monitor-not-detected-windows-11
+mt: Fix a Second Monitor Not Detected on Windows 11
+desc+: It suits work from home desks and classroom setups.
+exc+: Docks and adapters are covered too.
+## Presenting and Meeting Rooms
+Projectors and meeting room screens add another layer. Arrive early, connect before opening your slides, and press `Win + P` to choose duplicate or extend. If the room uses a wireless display, check that both devices share the network and that the firewall allows it. Carry your own short cable and an adapter that you have tested. When the picture is cut off at the edges, adjust the overscan setting in the projector or graphics control panel. Set the laptop to stay awake during the meeting so the screen does not blank mid talk.
+=== how-to/how-to-fix-windows-hello-pin-not-available-something-went-wrong
+lead+: No files are removed.
+It is also worth telling others who share the computer what you are doing, because rebuilding the key store removes their PINs as well. Ask each person to confirm their account password beforehand, then let them add a new PIN after you finish. On a family PC this avoids an evening of confusion. Keep the renamed folder for a week in case a tool or a support technician asks for it, then delete it once sign in has behaved normally through several restarts and at least one Windows update.
+=== how-to/how-to-fix-windows-11-activation-error-after-hardware-change
+exc+: Licence types are explained too.
+## If You Sell or Give Away the Old Parts
+A replaced motherboard may still carry an entitlement. Before passing it on, sign out of your account on it, remove saved keys, and wipe any attached storage. Tell the buyer honestly whether the licence goes with it. For an OEM board the next owner may find Windows activates on it, while your new build needs its own licence. Remove the old device from your account device list after you finish, so the troubleshooter does not show an outdated name next time. Label spare parts with the date and the machine they came from, which helps months later when you cannot remember which board held which edition.
+## Dual Boot and Virtual Machines
+Activation on a dual boot PC applies per Windows installation, and a virtual machine counts as separate hardware that needs its own licence. Cloning a virtual machine or changing its virtual hardware can also trigger reactivation. Plan licences for test machines before building them, and keep a list of which virtual machine uses which key so you do not reuse one by mistake and lose activation on your main computer.
+=== how-to/how-to-fix-second-monitor-not-detected-windows-11
+mt: How to Fix a Second Monitor Not Detected on Windows 11
+exc+: Each check takes only a minute.
+## Keep Window Positions Sensible
+Once both screens work, Windows can forget window positions when a monitor disconnects. In **Settings > System > Display > Multiple displays**, turn on the options to remember window locations and to minimise windows when a monitor is unplugged. Set the main display to the screen you face most, and align the two boxes so the mouse moves naturally between them. Use `Win + Shift + Left Arrow` or Right Arrow to throw a window to the other screen, and use snap layouts to tile two documents side by side. These small settings save repeated dragging after every dock or sleep. If you use different wallpapers or taskbar settings per screen, configure them under personalisation so each monitor is easy to recognise.
+For laptops that stay docked, check once a month for driver and dock updates, and retest after large Windows releases. A quick check before an important meeting prevents surprises, and a note of the working settings lets you restore them in a couple of minutes if an update resets your preferences.
+=== how-to/how-to-fix-windows-hello-pin-not-available-something-went-wrong
+lead+: Your files stay where they are.
+=== how-to/how-to-fix-windows-11-activation-error-after-hardware-change
+Once the matter is settled, update your inventory note so the next upgrade starts from accurate facts rather than memory, and keep that note somewhere you can read it from another device.
+=== how-to/how-to-fix-second-monitor-not-detected-windows-11
+If the desktop itself misbehaves while you test, for example the screen stays black after login, the [[how-to:how-to-fix-windows-11-black-screen|black screen recovery guide]] explains how to reach Safe Mode and remove a faulty display driver before trying the external screen again.

@@ -1,0 +1,326 @@
+=== how-to/how-to-fix-windows-11-search-not-working-rebuild-index
+title: How to Fix Windows 11 Search Not Working: Blank Results, Stuck Box and Indexing
+mt: Fix Windows 11 Search Not Working, Blank or Stuck Results
+md: Windows 11 search blank or not finding files? Restart search, run the troubleshooter, rebuild the index, repair system files and check privacy settings.
+kw: windows 11 search not working, windows search blank, rebuild search index windows 11, searchhost.exe crash, windows search service stopped, start menu search not typing, indexing options windows
+tags: Windows 11; Search; Indexing; SearchHost; Troubleshooting; Start Menu
+alt: Four-stage Windows 11 search repair flow from restarting processes to rebuilding the index and repairing system files
+badge: SEARCH REPAIR
+t1: Windows 11 Search
+t2: Not Working? Fix It
+s1: Restart search, check the service, rebuild the index and repair Windows
+s2: files before considering anything drastic.
+card: Restart|Quick Wins|End SearchHost|Restart Explorer|Reboot once
+card: Rebuild|Fix the Index|Check service|Rebuild database|Add folders
+card: Repair|System Files|DISM restore|SFC scan|New profile test
+dt: Windows Search Repair Pipeline
+dsub: Move from the quickest reset to deeper index and system repairs
+step: 1. Restart|End search processes and|restart the service|Box Responds
+step: 2. Settings|Check permissions and|indexed locations|Scope Correct
+step: 3. Rebuild|Delete and rebuild the|search database|Results Return
+step: 4. Repair|DISM, SFC and a test|user account|Root Fixed
+take: Rebuilding the index takes time, so leave the PC plugged in and idle while it runs.
+desc: Fix Windows 11 search when the Start menu box will not type, results stay blank, apps and files are missing, or indexing never finishes. This guide restarts the search processes and service, runs the built in troubleshooter, checks indexing scope and permissions, rebuilds a corrupted search database, repairs system files with DISM and SFC, tests with a fresh user account, and explains Outlook and network drive cases, so you can restore fast local search without reinstalling Windows or installing unknown cleanup tools.
+exc: If Windows 11 search shows a blank panel or cannot find a file you know exists, the cause is usually a stuck process, a stopped service, or a damaged index. This guide goes from the fastest fix to the deeper ones, with exact menu paths and commands. You will also learn which folders are indexed, why new files may not appear immediately, how to search without the index, and when a user profile is the real problem rather than Windows itself.
+---
+If **Windows 11 search is not working**, restart the search process from Task Manager, confirm the **Windows Search** service is running, then run the search troubleshooter. If results are missing or the box stays blank, **rebuild the index** from Indexing Options, and repair system files with `DISM` and `sfc /scannow`. Test a new local user account if only your profile is affected. Most cases are solved without reinstalling anything, and the steps below go from quickest to most thorough, with the reason for each.
+## Identify the Symptom
+Different faults respond to different fixes, so note what you see.
+| Symptom | Likely cause | Start with |
+| Cannot type in search | Stuck process or input service | Restart processes |
+| Blank white panel | Web content or cache fault | Restart and repair |
+| Apps missing | Index or profile | Rebuild index |
+| Files missing | Location not indexed | Indexing options |
+| Indexing never ends | Huge folders or corruption | Exclude and rebuild |
+## Restart the Search Processes
+Open Task Manager with `Ctrl + Shift + Esc`, go to **Details**, and end `SearchHost.exe`. Windows restarts it automatically when you open search again. Also restart **Windows Explorer** from the Processes tab. If typing is the problem, check `ctfmon.exe`, the input service; run it from **Win + R** if it is not running. Then reboot once, using Restart instead of Shut down so the session is fully reloaded.
+## Check the Windows Search Service
+Press `Win + R`, type `services.msc`, and find **Windows Search**. Its startup type should be **Automatic (Delayed Start)** and the status **Running**. If it is stopped, start it. If it fails to start, note the error code and check the System log in Event Viewer. Cleanup utilities often disable this service to save resources, which breaks search results in the Start menu and File Explorer.
+```
+sc query wsearch
+sc config wsearch start= delayed-auto
+sc start wsearch
+```
+Run these in an administrator terminal. The space after `start=` is required.
+## Run the Troubleshooter
+On current builds, open **Settings > System > Troubleshoot > Other troubleshooters** and look for search and indexing, or run `msdt.exe -id SearchDiagnostic` where the legacy tool still exists. Choose the problems you see and apply the suggested fixes. Availability varies by version, so skip this step if the option is absent.
+## Check Search Permissions and Scope
+Open **Settings > Privacy and security > Searching Windows**. Choose **Classic** to index libraries and desktop, or **Enhanced** to include the whole PC, which uses more resources at first. Review excluded folders. Under **Search permissions**, confirm safe search and cloud content settings match what you want. If files live outside indexed folders, add them or use a scoped search.
+!fig Restart search, verify the service and scope, rebuild the index, then repair Windows.
+## Rebuild the Search Index
+Open **Control Panel > Indexing Options > Advanced > Rebuild**. Confirm and wait. The process can take from minutes to hours depending on file count. Keep the laptop plugged in and do not shut down midway. Results will be incomplete while it runs. The status line at the top of Indexing Options shows progress and the number of items indexed.
+## Reset the Database Manually
+If the rebuild button fails, stop the service, rename the data folder, and start again. Run these as administrator:
+```
+net stop wsearch
+ren "%ProgramData%\Microsoft\Search\Data\Applications\Windows" Windows.old
+net start wsearch
+```
+Windows creates a fresh database. Delete the old folder later once search works. If access is denied, confirm the service is fully stopped and try again.
+## Repair System Files
+Corrupted components can break the search interface. In an administrator terminal run:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+Restart afterwards. If SFC reports files it could not repair, run DISM again with a working internet connection. Our guide to [[how-to:how-to-fix-windows-11-bsod-critical|DISM and SFC repair]] explains how to read the results.
+## Re-register Search Components
+If the panel stays blank, re-register the built in app packages for your user. Run PowerShell as administrator:
+```
+Get-AppxPackage Microsoft.Windows.Search | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
+```
+Errors about a package in use usually clear after closing apps and restarting. Do not run random scripts from forums that remove all packages.
+## Test a New User Account
+Create a local account under **Settings > Accounts > Other users** and sign in. If search works there, your profile has damaged settings. You can migrate files to the new account, or reset the search settings in the old one. This test separates a system wide fault from a per user one and saves hours of repair.
+## Updates and Recent Changes
+Search problems sometimes start after an update. Check **Windows Update > Update history**, and search for a newer cumulative update that fixes it before removing anything. If it began right after installing a customisation tool that replaces the Start menu, uninstall it and test again. A recent antivirus change can also block the indexer.
+## File Explorer Search Tips
+You can search without waiting for the index. Type in the Explorer box and use filters such as `name:report`, `kind:document`, or `date:this week`. For unindexed drives Windows scans directly, which is slower but complete. For very fast filename search, see [[apps:best-open-source-local-file-search|open source local search apps]] that read the file system index of NTFS volumes.
+## Outlook and Network Folders
+Outlook mail search depends on the same service. In Indexing Options, confirm Outlook is included, then rebuild. Network shares are indexed only if added and supported. Cloud files set to online only may show names but not content until downloaded. Right click a folder and choose keep on this device if you need full text search.
+## Performance While Indexing
+The indexer uses disk and CPU in the background. If a slow drive struggles, exclude folders with many small files such as build outputs and virtual machine images. If your disk sits at 100 percent for long periods, see our [[how-to:how-to-fix-windows-11-100-percent|high disk usage guide]] to separate indexing from other causes.
+## Start Menu Still Not Opening
+If neither search nor Start responds, the shell itself may be failing. Our guide to [[how-to:how-to-fix-windows-11-taskbar-start-menu|taskbar and Start menu not opening]] covers Explorer and ShellExperienceHost repair. Handle that first, because search depends on the shell.
+## Last Resort Options
+An in place repair install keeps files and apps while replacing Windows components. Download the current Windows 11 ISO from Microsoft, mount it, run setup, and choose to keep everything. Back up important data first. This is slow but fixes persistent corruption that DISM cannot.
+## Prevent It Returning
+Keep Windows updated, avoid registry cleaners that delete search entries, do not disable the search service to gain speed, and leave the PC on occasionally so indexing can catch up. A quick check of Indexing Options after large file moves confirms results will be complete.
+???
+Why is Windows 11 search blank? :: A stuck SearchHost process, a damaged index or a corrupted component usually causes it.
+How long does rebuilding the index take? :: From a few minutes to several hours, depending on how many files you have.
+Is it safe to delete the search database? :: Yes. Windows recreates it, though results are incomplete until indexing finishes.
+Why are my new files missing from search? :: The folder may be excluded or the indexer may not have processed them yet.
+Should I disable the Windows Search service? :: Disabling it breaks fast search and Outlook indexing, so keep it running.
+Will these commands delete my files? :: No. They repair search and system components and do not remove personal files.
+
+=== how-to/how-to-fix-windows-11-automatic-repair-loop-startup-repair
+title: How to Fix the Windows 11 Automatic Repair Loop When Startup Repair Fails
+mt: Fix Windows 11 Automatic Repair Loop: Startup Repair Failed
+md: Stuck in Preparing Automatic Repair? Use the recovery environment to fix boot files, roll back updates, check the disk and keep your data safe first.
+kw: windows 11 automatic repair loop, startup repair couldnt repair your pc, preparing automatic repair stuck, bootrec bcdboot windows 11, safe mode from recovery, srttrail.txt, windows boot failure fix
+tags: Windows 11; Boot Repair; Recovery Environment; Startup Repair; BCD; Data Safety
+alt: Four-stage Windows 11 boot repair flow from data backup to rollback, disk check and boot file rebuild
+badge: BOOT REPAIR
+t1: Windows 11 Stuck in
+t2: Automatic Repair?
+s1: Protect your files, undo recent changes, check the disk and rebuild boot
+s2: files from the recovery environment.
+card: Protect|Data First|Copy files off|Note recovery key|Disconnect USB
+card: Undo|Roll Back|Uninstall updates|System Restore|Safe Mode test
+card: Rebuild|Boot Files|Check the disk|SFC offline|bcdboot
+dt: Automatic Repair Loop Recovery Pipeline
+dsub: Secure data, reverse recent changes, verify the disk and then rebuild boot
+step: 1. Protect|BitLocker key and file|backup from recovery|Data Safe
+step: 2. Undo|Uninstall updates or|restore a point|Change Reversed
+step: 3. Verify|chkdsk and offline SFC|on the Windows drive|Disk Checked
+step: 4. Rebuild|Recreate boot files with|bcdboot on EFI|Boot Restored
+take: Find your BitLocker recovery key before repairing, or an encrypted drive stays locked.
+desc: Break out of the Windows 11 automatic repair loop where the PC shows Preparing Automatic Repair, then reports that Startup Repair could not repair your computer. This guide opens the recovery environment, protects files and BitLocker keys, reads the SrtTrail log, boots Safe Mode, uninstalls faulty updates, uses System Restore, checks the disk, repairs system files offline, rebuilds boot files with bcdboot, and explains when the drive is failing and a clean install is the only sensible choice.
+exc: A Windows 11 PC that keeps restarting into Automatic Repair is frustrating, but the recovery environment gives you real tools. Back up first, then work from the least destructive options toward rebuilding boot files. This article gives exact commands, explains how to find the right drive letter, and shows how to recognise a failing disk or bad memory, which no repair command can fix. It also covers what to do when the recovery screen itself will not load.
+---
+If your **Windows 11 PC is stuck in an Automatic Repair loop**, open the recovery environment, save your files and your BitLocker recovery key, then try **Startup Settings > Safe Mode**, **Uninstall Updates**, or **System Restore**. If those fail, open Command Prompt, run `chkdsk` and an offline `sfc`, and rebuild the boot files with `bcdboot`. A clicking or disappearing drive points to hardware failure, so copy data first and replace the disk rather than repeating repairs.
+## Get Into the Recovery Environment
+If the loop shows **Advanced options**, choose it. Otherwise force recovery: power on, and when the logo appears hold the power button until it shuts off. Do this twice, and on the third start Windows should show recovery. If nothing appears, boot from a Windows 11 installation USB made on another PC, choose your language, then select **Repair your computer** instead of installing.
+| Option | What it does | Risk to files |
+| Startup Repair | Automated boot checks | Low |
+| Startup Settings | Safe Mode and others | Low |
+| Uninstall Updates | Removes recent update | Low |
+| System Restore | Reverts system settings | Low, apps may change |
+| Command Prompt | Manual repair | Depends on commands |
+| Reset this PC | Reinstalls Windows | Can erase data |
+## Protect Your Data First
+If the drive is encrypted you will be asked for a **BitLocker recovery key**. Find it at your Microsoft account page under devices, in a printed copy, or through your work administrator. In Command Prompt you can copy files to a USB drive using `notepad`, then **File > Open**, which gives a file browser to copy and paste from. Do this before anything that writes to the disk.
+## Read the Repair Log
+Startup Repair writes a log at `C:\Windows\System32\LogFiles\Srt\SrtTrail.txt`, although the Windows drive may be a different letter in recovery. Open it with notepad and look near the end for a root cause line, such as a corrupt critical file or a bad driver. That clue guides which step to try next rather than guessing.
+## Disconnect New Hardware
+Remove external drives, memory cards, docks, and recently added cards. A faulty device can stall the boot. In firmware settings, check that the Windows drive is listed and first in the boot order. If the drive is missing from the firmware list, the problem is hardware or cabling, not Windows.
+## Try Safe Mode
+Choose **Troubleshoot > Advanced options > Startup Settings > Restart**, then press the number for Safe Mode with Networking. If Windows loads, uninstall recent drivers, security software, or tools installed just before the failure. Run Windows Update and then restart normally. Our note on the [[how-to:how-to-fix-windows-11-black-screen|black screen with cursor]] helps if Safe Mode shows only a cursor.
+!fig Save data, reverse changes, check the disk, then rebuild the boot files.
+## Uninstall Updates and Restore
+In Advanced options choose **Uninstall Updates**, then remove the latest quality or feature update if the loop began after patching. If you have restore points, choose **System Restore** and pick a date before the problem. Restore does not delete documents but may remove apps and drivers installed afterwards.
+## Find the Right Drive Letter
+Open **Command Prompt** and type `diskpart`, then `list volume`. Identify the Windows volume by size and the presence of the Windows folder, often not C in recovery. Note the small FAT32 volume, which is the EFI partition. Type `exit`. Using the wrong letter is the most common mistake, so confirm with `dir D:\Windows`.
+## Check the Disk and System Files
+Replace `D:` with your Windows letter:
+```
+chkdsk D: /f
+sfc /scannow /offbootdir=D:\ /offwindir=D:\Windows
+```
+`chkdsk` repairs file system errors and may take a while. Do not power off. If it reports many bad sectors, stop repeating repairs and copy your data immediately.
+## Rebuild the Boot Files
+Assign a letter to the EFI partition and rebuild. In diskpart use `select volume N` for the FAT32 volume, then `assign letter=S`. Then run:
+```
+bcdboot D:\Windows /s S: /f UEFI
+```
+This copies fresh boot files. Older guides suggest `bootrec /fixboot`, which often returns access denied on UEFI systems; `bcdboot` is the more reliable route. For dual boot systems, see our [[how-to:how-to-fix-grub-rescue|GRUB and bootloader recovery guide]].
+## Check Memory and Storage Health
+Run the Windows memory diagnostic from another working state, or a bootable memory tester, if crashes seem random. For the disk, a vendor diagnostic or a SMART report from a Linux live USB shows reallocated sectors and failures. Hardware faults cannot be repaired by commands.
+## Reset or Clean Install
+If nothing works, **Reset this PC** with keep my files removes apps but retains documents in many cases. Still back up first. A clean install from USB gives the most certain result. Delete partitions only when you are sure your data is copied, and verify which disk you are selecting.
+## If Recovery Will Not Load
+A missing or damaged recovery partition leaves only the USB route. Create the installer with Microsoft's Media Creation Tool on another computer. Our guide to [[how-to:how-to-verify-usb-bootable-iso|verifying a bootable USB]] shows how to confirm the image is intact before you rely on it.
+## Prevent Another Loop
+Keep restore points on, install updates when the battery is charged, avoid forced power offs, and keep a recovery USB and your encryption key somewhere safe. Regular backups turn a boot failure into an hour of work rather than a loss.
+???
+How do I force Windows 11 into recovery mode? :: Interrupt the boot twice by holding the power button at the logo; the third start usually opens recovery.
+Will Startup Repair delete my files? :: No, but always back up first because other options can.
+Why does bootrec /fixboot say access denied? :: It often happens on UEFI systems. Use bcdboot on the EFI partition instead.
+Where is my BitLocker key? :: Check your Microsoft account, a saved file or printout, or your IT administrator.
+Can a bad drive cause the loop? :: Yes. Missing drives or many bad sectors point to hardware failure.
+Is Reset this PC safe for documents? :: The keep my files option retains documents but removes apps. Back up anyway.
+
+=== how-to/how-to-fix-dpc-watchdog-violation-bsod-windows-11
+title: How to Fix the DPC Watchdog Violation Blue Screen in Windows 11
+mt: Fix DPC Watchdog Violation Blue Screen on Windows 11
+md: DPC_WATCHDOG_VIOLATION crashes? Update storage and chipset drivers, check SSD firmware, read minidumps, remove overclocks and test hardware safely.
+kw: dpc watchdog violation windows 11, bsod 0x133, dpc watchdog violation fix, storahci stornvme driver, ssd firmware update bsod, windbg analyze minidump, windows 11 blue screen driver
+tags: Windows 11; BSOD; DPC Watchdog; Drivers; SSD Firmware; Diagnostics
+alt: Four-stage DPC watchdog repair flow covering dump analysis, driver updates, firmware and hardware checks
+badge: BSOD 0X133
+t1: Fix DPC Watchdog
+t2: Violation Crashes
+s1: Read the crash dump, update storage and chipset drivers, check firmware and
+s2: rule out faulty hardware.
+card: Evidence|Read the Dump|Find the driver|Note stop code|Check Event Log
+card: Update|Drivers & Firmware|Chipset and storage|SSD firmware|Remove old tools
+card: Test|Rule Out Hardware|No overclock|Memory test|Clean boot
+dt: DPC Watchdog Troubleshooting Pipeline
+dsub: Collect evidence, fix storage and driver issues and test the remaining hardware
+step: 1. Collect|Minidumps, events and|recent changes|Clues Gathered
+step: 2. Drivers|Update chipset, storage,|GPU and network|Code Fixed
+step: 3. Firmware|SSD and motherboard|updates from vendor|Stalls Removed
+step: 4. Test|Memory, disk and clean|boot without extras|Hardware Proven
+take: The crash means a driver held the processor too long, so find which driver.
+desc: Fix the DPC_WATCHDOG_VIOLATION blue screen, stop code 0x133, in Windows 11. This guide explains what deferred procedure calls are in plain terms, how to find the responsible driver in minidumps, update chipset, storage, graphics, and network drivers, check SSD firmware, switch problem storage drivers, remove overclocking and monitoring tools, repair system files, run memory and disk tests, and boot clean, so you can stop repeated crashes during gaming, copying files, or waking from sleep.
+exc: DPC Watchdog Violation means a piece of code at a high priority ran for too long and Windows stopped to protect itself. Storage and network drivers, old SSD firmware, and overclocks are frequent causes. This article shows how to gather clues from the crash dump and Event Viewer, update the right components in order, test hardware, and use clean boot to isolate software. It also warns against driver updater apps that make things worse.
+---
+A **DPC_WATCHDOG_VIOLATION** crash, stop code `0x133`, means a driver or interrupt handler kept the processor busy longer than Windows allows. Start by noting what you were doing, open the minidump to find the named driver, then update **chipset, storage, graphics, and network drivers** from the PC or motherboard maker, update **SSD firmware**, remove overclocks, and run memory and disk tests. If Windows will not stay up, use Safe Mode and remove the most recently changed driver.
+## What the Error Means
+Hardware asks the processor for attention through interrupts. Drivers finish the slower part of that work in deferred procedure calls. If one of these runs too long, a watchdog timer fires and Windows stops with this code. The fault is usually a driver waiting on unresponsive hardware, such as a drive or network card, rather than a random Windows bug.
+| Clue | Likely area |
+| Crash while copying files | Storage driver or SSD firmware |
+| Crash on wake from sleep | Power management or chipset |
+| Crash during downloads | Network driver |
+| Crash in games | GPU driver or overclock |
+| Crash after new hardware | That device or its driver |
+## Gather Evidence
+Open **Event Viewer > Windows Logs > System** and look for critical events around the crash time, including disk, `stornvme`, `storahci`, or display errors. Minidumps are stored in `C:\Windows\Minidump`. Note recent installs and updates. Good notes prevent you from changing many things at once and losing track of what worked.
+## Make Sure Dumps Are Created
+If the folder is empty, open **System Properties > Advanced > Startup and Recovery** and set **Write debugging information** to small or automatic memory dump. Keep a page file enabled on the system drive. Reproduce the crash and check again. Without dumps you are guessing.
+## Read the Dump
+Install **WinDbg** from the Microsoft Store, open the dump as administrator, and run:
+```
+!analyze -v
+```
+Look at the module name and stack. A third party `.sys` file is a strong lead. If only `ntoskrnl.exe` appears, the dump may not identify the cause; collect another and compare. Simple viewer tools give a quick hint but can blame the wrong module.
+!fig Collect dumps, update drivers, update firmware, then test hardware.
+## Update Chipset and Storage Drivers
+Download drivers from the laptop or motherboard support page, matching your exact model. Install chipset first, then storage or RAID drivers, then network and graphics. Windows Update offers some but may lag. Avoid driver updater programs, which often install wrong versions. Our roundup of [[apps:best-free-driver-cleaner|driver cleanup and export tools]] explains safer methods.
+## Check SSD Firmware
+Some solid state drives have firmware faults that cause stalls and this crash. Use the maker's utility to check for an update, after backing up. Do not interrupt a firmware update or run it on a low battery. Also confirm the drive health reading. A drive that reports failing health should be replaced.
+## Try the Standard Storage Driver
+If the crash points to a vendor storage driver, open **Device Manager**, expand **IDE ATA/ATAPI controllers** or storage controllers, choose the controller, and update to the standard Microsoft driver from the list on your computer. Do not change controller mode in firmware, such as AHCI to RAID, without preparing Windows, since it can stop booting.
+## Remove Overclocks and Tuning Tools
+Return CPU, memory, and GPU to stock settings, including XMP profiles for testing. Uninstall fan control, RGB, undervolting, and monitoring utilities, which load low level drivers. Test for several days. If stability returns, add one item back at a time.
+## Repair Windows Files
+In an administrator terminal:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+Restart afterwards. This fixes damaged system components but does not replace third party drivers.
+## Test Memory and Disk
+Run **mdsched.exe** for a basic memory test, or a bootable MemTest for several passes. Run `chkdsk C: /scan`. Errors in memory can produce many different stop codes, so a crash that changes name each time deserves a hardware check.
+## Clean Boot
+Run `msconfig`, hide Microsoft services, disable the rest, and disable startup apps. If crashes stop, enable half at a time to find the program. Security suites and VPN clients with network drivers are frequent suspects. Uninstall them properly using the vendor removal tool.
+## Roll Back a Recent Driver
+In Device Manager, open the device properties, choose the **Driver** tab, and select **Roll Back Driver** if it is available. If the crash began after a graphics update, a clean install of an earlier version can help, as described in our guide on [[how-to:how-to-fix-windows-11-kernel-security|kernel level crash diagnosis]].
+## Update BIOS Carefully
+A firmware update can fix compatibility and power bugs. Read the release notes and follow the maker's instructions. Do not flash during storms or on battery alone. Reapply settings afterwards and confirm the boot mode did not change.
+## When to Suspect Hardware
+If crashes continue after clean install and current drivers, hardware is likely: failing drive, unstable memory, overheating, or a faulty card. Remove extra cards, test one memory stick at a time, and check temperatures. Laptop owners under warranty should contact the maker with dumps and notes.
+## A Short Order of Work
+1. Save dumps and note events.
+2. Stock settings, no tuning tools.
+3. Chipset, storage, network, GPU drivers.
+4. SSD firmware and BIOS.
+5. DISM, SFC, memory test.
+6. Clean boot, then clean install if needed.
+???
+What causes DPC watchdog violation? :: A driver or device holding the processor too long, often storage, network or graphics related.
+Is it a hardware or software fault? :: It can be either. Update drivers and firmware first, then test memory and disk.
+Can an SSD cause it? :: Yes. Outdated firmware or a failing drive can stall the system.
+Should I use a driver updater app? :: No. Download drivers from the device maker.
+Where are minidumps saved? :: In C:\Windows\Minidump when small dumps are enabled.
+Will a clean install fix it? :: It removes bad software but not faulty hardware.
+
+=== how-to/how-to-fix-video-tdr-failure-nvlddmkm-display-driver-crash
+title: How to Fix Video TDR Failure and Display Driver Crashes in Windows 11
+mt: Fix Video TDR Failure and Display Driver Crashes Windows 11
+md: VIDEO_TDR_FAILURE or nvlddmkm crashes? Clean install GPU drivers, remove overclocks, check temperatures and power, and confirm a failing graphics card.
+kw: video tdr failure windows 11, nvlddmkm sys bsod, atikmpag display driver stopped responding, ddu clean driver install, gpu overheating crash, timeout detection recovery, graphics card failing
+tags: Windows 11; GPU; TDR; Display Driver; Graphics; Stability
+alt: Four-stage video driver crash fix flow from clean driver removal to thermal, power and hardware testing
+badge: GPU CRASH FIX
+t1: Fix Video TDR Failure
+t2: and GPU Driver Crashes
+s1: Clean install the driver, run stock clocks, check heat and power, then
+s2: decide whether the card itself is failing.
+card: Clean|Driver Reset|Safe Mode removal|Vendor installer|Disable auto swap
+card: Cool & Power|Physical Checks|Watch temps|Seat the card|Adequate PSU
+card: Prove|Hardware Test|Stock clocks|Stress test|Swap to verify
+dt: Display Driver Crash Repair Pipeline
+dsub: Rebuild the driver, remove instability and then test the graphics hardware
+step: 1. Remove|DDU in Safe Mode for a|clean slate|Old Driver Gone
+step: 2. Install|Current or stable vendor|release only|Driver Fresh
+step: 3. Stabilise|Stock clocks, clean fans|and solid power|Heat Controlled
+step: 4. Verify|Stress test and try the|card elsewhere|Cause Confirmed
+take: Artifacts or crashes on two clean driver versions point toward hardware.
+desc: Fix VIDEO_TDR_FAILURE blue screens, nvlddmkm or atikmpag crashes, black screens during games, and the display driver stopped responding message on Windows 11. This guide explains timeout detection, removes drivers cleanly in Safe Mode, installs a stable vendor release, disables overclocks, checks temperatures, power supply and cabling, tests browser hardware acceleration, reads Event Viewer, avoids risky registry tweaks, and shows how to tell a driver bug from a failing graphics card before you pay for replacement.
+exc: A TDR crash happens when the graphics processor stops answering and Windows resets it. It can come from a bad driver, unstable clock speeds, heat, weak power, or a dying card. Work through a clean driver install, stock settings, and physical checks in order. This article covers desktops and laptops, both major vendors, how to interpret common file names, safe stress testing, and why raising the timeout delay only hides the problem rather than solving it.
+---
+A **VIDEO_TDR_FAILURE** means the graphics card stopped responding and Windows could not reset it. Remove the graphics driver in **Safe Mode** with a clean uninstaller, install the current or last known stable driver from the maker, return all clocks to default, check temperatures and power, and test again. If crashes persist across two driver versions and another game or PC shows artifacts, the card or power supply is the likely fault.
+## What TDR Does
+Timeout Detection and Recovery watches the GPU. If a task takes too long, Windows resets the driver, which shows as a short black screen and a notification. When the reset fails, you get the blue screen, often naming `nvlddmkm.sys` for NVIDIA, `atikmpag.sys` or `amdkmdag.sys` for AMD, or `igdkmd64.sys` for Intel.
+| Symptom | Suspect | Check first |
+| Crash only in one game | Game or setting | Update, lower settings |
+| Black screen, then recovery | Driver or clock | Clean install |
+| Crash under load | Heat or power | Temperatures, PSU |
+| Coloured blocks or lines | Card memory | Test in another PC |
+| Laptop on battery | Power management | Plug in, update |
+## Check the Event Log
+Open **Event Viewer > Windows Logs > System** and filter for Display events with ID 4101, which records driver resets, and for critical Kernel Power events. Note the time and what was running. Patterns such as crashes at idle or only during video playback narrow the search.
+## Remove the Driver Cleanly
+Download the current driver installer first, then use **Display Driver Uninstaller** from its official source. Boot into Safe Mode, run it, choose to clean and restart, and disconnect the internet so Windows does not add a driver immediately. Then install the vendor package and reconnect.
+## Choose the Right Driver
+Get drivers from NVIDIA, AMD, or Intel, or from the laptop maker for hybrid graphics laptops. If the newest version causes crashes, install a previous release that was stable. For NVIDIA choose the Studio branch for productivity if you prefer fewer changes. Avoid modified drivers.
+!fig Remove the old driver, install a stable one, fix heat and power, then verify.
+## Remove Overclocks and Undervolts
+Reset GPU core and memory clocks in your tuning tool, or uninstall it. Disable factory boost profiles if the card has a gaming mode switch. Unstable memory clocks often cause artifacts and timeouts that look like driver bugs. Also disable processor and memory overclocks while testing.
+## Check Temperatures
+Monitor GPU core and hotspot temperatures during a game. Sustained very high readings cause throttling or crashes. Clean dust from fans and heatsinks, improve case airflow, and replace thermal pads only if you are confident. Laptops benefit from a stand and clean vents. A card that hits its limit within minutes has a cooling problem.
+## Check Power and Seating
+Make sure the power supply meets the card's requirement and use separate cables for high power cards instead of one daisy chained lead. Reseat the card and its power plugs with the system unplugged. A failing supply can crash under load while idle use looks fine.
+## Displays, Cables and Refresh
+Try another cable and port. Set the monitor to its standard refresh rate and disable HDR temporarily. Mismatched variable refresh settings can cause black screens. See our guide to [[how-to:how-to-fix-hdmi-no-signal|HDMI no signal problems]] if the display stays dark after a crash.
+## Browser and Overlay Software
+Turn off hardware acceleration in your browser and chat apps to test whether crashes happen during video. Disable game overlays, recording tools, and RGB utilities. Add them back one at a time. A crash that only appears with an overlay running points at that software.
+## Update Windows and Firmware
+Install cumulative updates, chipset drivers, and the motherboard BIOS. Some platforms improve PCI Express stability through firmware. In firmware, you can try setting the graphics slot to a lower PCIe generation as a test; if it fixes crashes, a riser cable or slot issue is likely.
+## Stress Test Carefully
+Run a graphics benchmark for twenty minutes and watch temperatures and artifacts. Also run a memory test for system RAM. Stop immediately if temperatures climb beyond the maker's limits. Note whether the crash repeats at the same scene, which suggests a specific driver path.
+## About Registry Timeout Tweaks
+Guides suggest increasing `TdrDelay` in the registry. That only gives a stuck GPU more time and can freeze the whole system longer. Developers use it for compute workloads, not as a fix for gaming crashes. Solve the cause instead.
+## Test in Another Computer
+The most decisive check is a second system with a good power supply. If the card crashes there too, it is faulty. If it behaves, look at your original board, supply, or software. Laptop users cannot swap cards, so test on external display and update firmware, then contact support.
+## Warranty and Repair
+Collect photos of artifacts, Event Viewer entries, and driver versions tried. A clear record speeds a claim. Do not bake the card or open it under warranty. Back up data before any clean install, and see our [[how-to:how-to-fix-windows-11-black-screen|black screen recovery]] steps if Windows stops showing the desktop.
+???
+What is Video TDR Failure? :: Windows could not recover a graphics processor that stopped responding.
+Is nvlddmkm.sys a virus? :: No. It is NVIDIA's display driver file and appears when that driver crashes.
+Does DDU delete my games? :: No. It removes graphics driver files and settings.
+Can a weak power supply cause it? :: Yes, especially crashes that only happen under heavy load.
+Should I raise TdrDelay? :: Not for normal use. It hides the symptom and may freeze the system longer.
+How do I know the card is dead? :: Artifacts and crashes across clean drivers and in another PC strongly suggest hardware failure.

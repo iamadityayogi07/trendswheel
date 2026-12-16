@@ -1,0 +1,149 @@
+=== tech/oauth-2-authorization-code-flow-pkce-explained
+## A Worked Walkthrough With a Calendar App
+Imagine a scheduling app that wants to read your calendar. You tap connect. The app creates its verifier and state, then opens your system browser at the provider's authorization page with the challenge. You are already signed in there, so you only see a consent screen listing read access to calendar events. You approve. The browser returns to the app's registered address with a code and the same state. The app checks the state matches, sends the code and verifier to the token endpoint and receives an access token valid for an hour and a refresh token. It reads your events. An hour later it uses the refresh token to get a new access token, and receives a new refresh token in the same reply. A month later you remove the app from your account security page, and the next refresh fails. At no point did the app see your password.
+| Moment | What travels |
+| Connect | Challenge, scope, state |
+| Approval | One time code |
+| Exchange | Code and verifier |
+| API call | Access token |
+| Renewal | Refresh token |
+## Scopes and Least Privilege
+Ask only for what the feature needs, and ask at the moment it is needed rather than all at once. Read access is far less risky than write access. A provider may let users grant some scopes and refuse others, so the app should handle partial consent gracefully and explain what will not work. Developers who request broad scopes face extra review at many providers and frighten users away. Narrow scopes also limit damage if a token leaks, because a stolen read only token cannot delete or send anything.
+## Consent Phishing
+Attackers sometimes skip password theft and instead register a malicious app with a trustworthy sounding name, then persuade a victim to approve it. Because the consent happens on the real provider page, everything looks genuine. The defence is to read the publisher name, distrust unexpected consent requests sent by message or email and ask an administrator to restrict which apps staff may approve. Review connected apps regularly and revoke anything unfamiliar. Changing your password does not always remove an app's access, so revocation is the step that matters.
+## Server Side Checklist
+Require exact redirect matching, enforce PKCE for every client, expire codes within a minute or so, reject reused codes and revoke tokens issued from them, rotate refresh tokens, sign ID tokens with keys you can rotate and log consent events. Offer users a page to see and revoke grants. These checks are not optional extras; each closes a route that has been used against real services. Run them as automated tests so a later change cannot silently remove one.
+
+=== tech/jwt-vs-server-side-sessions-web-authentication-explained
+## A Worked Example: A Stolen Laptop
+Consider a user who reports that their laptop was stolen while signed in. With sessions, support opens the account, lists active sessions, ends them all and the thief's next request fails. With pure tokens and a twelve hour lifetime, there is no list to end. The team can rotate the signing key, which logs out every customer, or wait. With short access tokens plus stored refresh tokens, support revokes the refresh token and the thief loses access within minutes. This single scenario is often enough to decide the design. Ask it of your own system before launch: how long can a stolen credential be used, and what can you do about it at three in the morning.
+| Design | Stolen credential stops |
+| Session | Immediately on revoke |
+| Long token | At expiry |
+| Short token plus refresh | Within the access lifetime |
+| Token plus deny list | When the list is checked |
+## Claims That Deserve Care
+A role or permission baked into a token stays there until it expires. If an administrator demotes a user, the old token still says administrator. Keep sensitive permissions in the server and check them on each important action, or use very short lifetimes for privileged tokens. Treat the token as a claim about who signed in, not as the final word on what they may do today. This habit prevents a whole class of surprises during staff changes and incident response.
+## Protecting the Session Itself
+Regenerate the session identifier after login to prevent fixation, expire idle sessions, set an absolute maximum lifetime and bind sensitive actions to a recent re authentication. Show users where they are signed in and let them end other sessions. Store identifiers hashed in the database so a leak of the table does not hand out working cookies. These steps cost little and are available in mature frameworks, which is a good reason not to write session handling from scratch.
+## Migrating Between Designs
+Moving from tokens to sessions, or the other way, can be done gradually. Accept both for a short period, issue the new form on the next login and remove the old path once traffic fades. Announce the change to client developers, log which form each request used and keep the rollback ready. A sudden switch that logs everyone out at peak time creates support load and may hide genuine errors among the noise. Plan the cut over for a quiet period and watch failure rates closely.
+
+=== tech/cors-explained-preflight-requests-access-control-allow-origin
+## Configuration Examples
+Most frameworks ship a CORS middleware. Configure it with an explicit list rather than a blanket allow. In a reverse proxy, the idea looks like this.
+```
+map $http_origin $cors_origin {
+  default "";
+  "https://app.example.com" $http_origin;
+}
+add_header Access-Control-Allow-Origin $cors_origin always;
+add_header Vary Origin always;
+```
+The word always matters in this kind of setup, because it keeps the headers on error responses. Handle OPTIONS with a quick empty reply that includes the allowed methods and headers. Keep the policy in one layer only, since the application and the proxy both adding the header produces a duplicate value that browsers reject.
+| Symptom in console | Usual cause |
+| No Allow-Origin header | Server not configured |
+| Multiple values | Two layers adding it |
+| Preflight status 401 | Auth applied to OPTIONS |
+| Credentials with wildcard | Exact origin needed |
+| Header not allowed | Missing in Allow-Headers |
+## Development Without Weakening Production
+During development the front end and API often run on different ports. Use the development server's proxy feature, or add the local origin to a separate development list loaded only in that environment. Never leave localhost or a wildcard in the production list by accident. Keep the lists in configuration files that are reviewed like code, and add a test that sends a disallowed origin and expects no permission header. That test protects you from a hurried fix that reopens access.
+## Opaque Responses and no-cors
+Some tutorials suggest setting the fetch mode to no-cors to silence the error. That does not grant access; it returns an opaque response whose body and status your script cannot read. It is useful for fire and forget requests such as some analytics pings, not for reading data. If you need the response, the server must allow your origin. Browser flags or extensions that disable CORS only fix your own machine and leave every visitor broken, while weakening your protection when you browse elsewhere.
+## Images, Fonts and Canvas
+Cross origin rules also affect resources beyond fetch. Web fonts from another host need an allow header. Drawing a cross origin image onto a canvas taints it unless the image was loaded with the crossorigin attribute and the server permits it, after which pixel data becomes readable. Content delivery networks usually support this with a simple setting. If a font fails to load only in the browser, check these headers before blaming the file.
+
+=== tech/ntp-network-time-protocol-clock-sync-stratum-explained
+## A Worked Example of the Calculation
+Suppose the client sends at time 100.000 seconds by its own clock. The server receives at 100.060 by the server clock and replies at 100.061. The client receives at 100.021. The server appears ahead. Using the formulas, the offset is the average of 0.060 and 0.040, which is 0.050 seconds, and the delay is 0.021 minus 0.001, or 0.020 seconds. The client therefore concludes it is fifty milliseconds behind, assuming each direction took about ten milliseconds. If the path were lopsided, say eighteen milliseconds out and two back, the estimate would be off by eight milliseconds and nothing in the four numbers would reveal it. That is the practical accuracy limit on a busy, asymmetric network.
+| Timestamp | Recorded by |
+| t1 request sent | Client |
+| t2 request arrived | Server |
+| t3 reply sent | Server |
+| t4 reply arrived | Client |
+## Setting Up a Local Time Server
+On a small network, one machine can sync from public sources and serve the rest. With chrony, add a few pool lines and allow your local subnet, then point other devices or your router's time setting at it. Keep the server running continuously and give it a fixed address. Do not expose it to the internet. If the internet link fails, the local server keeps clients consistent with each other, which matters for logs, even while all of them slowly drift from true time. Check its status occasionally, since a silent failure spreads to every client.
+## Time Zones Are Separate
+NTP delivers universal time. The time zone and daylight saving rules are applied by the operating system using its own database, which needs updates when governments change rules. A meeting shown an hour wrong after a rule change usually means an outdated zone database, not a sync problem. Store timestamps in universal time in databases and convert only for display. This avoids ambiguous or skipped hours and makes comparisons across regions straightforward.
+## Signs Your Clock Is the Problem
+Look for certificate errors on many unrelated sites at once, one time codes that are always rejected, files dated in the future and logs that appear out of order. Check the clock before reinstalling anything. A ten second look often solves what would otherwise take an afternoon of guessing at network or browser settings. If it is wrong again after every restart, investigate the hardware battery or a startup service that is disabled.
+=== tech/oauth-2-authorization-code-flow-pkce-explained
+desc+: A worked calendar example, a short comparison table and a testing checklist make every step concrete for readers.
+exc+: A worked calendar example, a comparison table and a server side checklist make each step concrete for developers and careful users alike.
+lead+: A worked example and a server checklist further down turn the theory into steps you can test against your own application.
+## Choosing a Library Instead of Writing Your Own
+The flow looks short on a diagram, but the edge cases are where mistakes hide. Use a maintained library for your platform that handles verifier generation, state, token storage and refresh. Read its documentation for defaults, since some leave validation of the identity token to you. Keep it updated and watch its security advisories. If you must integrate with a provider by hand, start from the provider's discovery document, which lists the correct endpoints and signing keys, rather than copying addresses from an old tutorial. Store configuration separately from code, never commit client secrets to a repository and rotate any secret that has been exposed. Test against the provider's sandbox where one exists, including the unhappy paths such as a user who declines consent or a refresh token that has been revoked.
+## Handling Logout and Revocation
+Logging out of your app should remove its tokens from the device and, where the provider offers a revocation endpoint, revoke the refresh token. Logging out of the provider is a separate action that your app usually cannot force. Explain the difference to users of shared computers. On the server, delete stored grants when an account is closed so that no background job keeps reading data.
+=== tech/jwt-vs-server-side-sessions-web-authentication-explained
+desc+: A stolen laptop scenario and a short comparison table show how each design behaves when something goes wrong.
+exc+: A stolen laptop scenario and a comparison table show how each design behaves when something goes wrong and support must act quickly.
+lead+: The stolen laptop example further down shows how differently the two designs behave when you need to end access quickly.
+## Performance Claims Examined
+The usual argument for tokens is that they avoid a database lookup on every request. In practice a key lookup in an in memory store takes a fraction of a millisecond, while most request handlers query the database anyway to load the user's data or permissions. Signature verification also costs processor time, and large tokens add bytes to every request. Measure your own system before redesigning authentication for speed. The case for tokens is stronger when verifying services sit in different regions or belong to different teams and cannot share a store. Even then a short lifetime and a plan for revocation are required, so budget for that work from the start rather than after an incident.
+## Common Bugs Seen in Real Code
+Decoding a token without verifying the signature, accepting any algorithm named in the header, skipping the audience check so a token for one service works on another, comparing expiry in the wrong units and logging full tokens to error trackers all appear repeatedly. Sessions have their own: predictable identifiers, no rotation at login and cookies without protective attributes. Review authentication code with a checklist and write tests that send deliberately broken credentials. A passing test that rejects a forged token is worth more than a paragraph of assurance in a design document.
+## When to Ask for Help
+If your system handles money, health data or many users, have someone experienced in security review the design. An hour of review before launch is far cheaper than rebuilding login after a breach, and it often simplifies the design.
+=== tech/cors-explained-preflight-requests-access-control-allow-origin
+desc+: A symptom table and safe configuration examples help you apply the correct fix the first time.
+exc+: A symptom table and safe configuration examples help you apply the correct fix the first time without opening your API to everyone.
+lead+: A symptom table and configuration sample below let you match the console message to the exact header that is missing or wrong on your server.
+## A Worked Debugging Session
+Suppose a front end at app.example.com sends a PUT with an authorisation header to api.example.com and the console says the preflight failed. Open the network tab and find the OPTIONS entry. Its status is 401. The API requires a token on every request, including OPTIONS, but browsers never attach credentials to a preflight. The fix is to let OPTIONS pass before the authentication middleware and answer with the permission headers. Retry: the preflight now returns 204, yet the PUT still fails with a missing header on the response. The handler added the header only in the success path and the request hit a validation error. Moving the header logic into a global layer fixes both. The final request succeeds, and the whole diagnosis took reading two entries rather than guessing at settings.
+## Questions Before Allowing an Origin
+Who controls that domain, and will they still control it next year? Does it need to read responses or only to send data? Does it need cookies? Could a subdomain takeover let someone else use it? Expired or unused hosting on a subdomain that you still trust is a known route for abuse, so remove allow list entries when a project ends. Treat each entry as granting that site the ability to act with your users' sessions, because with credentials enabled it can.
+## Summary of Safe Defaults
+Name exact origins, include Vary Origin, permit only the methods and headers you use, enable credentials only when required, answer preflights without authentication and keep the rule in one place. Those six habits prevent nearly every problem described above.
+=== tech/ntp-network-time-protocol-clock-sync-stratum-explained
+desc+: A worked timestamp calculation and command examples make it easy to confirm your own systems are synchronised.
+exc+: A worked timestamp calculation and command examples make it easy to confirm whether your own systems are correctly synchronised right now.
+lead+: The worked calculation and commands below let you confirm on your own machine whether it is synchronised and how far it has drifted.
+## Time in Distributed Systems
+Even with good synchronisation, two machines will differ by some milliseconds, so software should not assume that timestamps from different hosts give an exact order of events. Databases that need ordering use logical clocks, sequence numbers or consensus instead. Some large systems measure the uncertainty of their clocks and wait it out before committing, which trades a little latency for correctness. For ordinary applications the lesson is simpler: use one authoritative source for ordering, such as the database, and treat client supplied times as hints. A phone with a wrong clock can otherwise create records that appear in the future and break sorting, expiry checks or billing.
+## Containers and Scheduled Jobs
+Containers share the host kernel clock, so synchronise the host and do not try to set time inside a container. Scheduled jobs expressed in local time can run twice or not at all when daylight saving changes. Schedule in universal time where possible, make jobs safe to run twice and log the time zone used. If a nightly job misbehaves twice a year, this is usually why.
+## A Short Maintenance Routine
+Once a quarter, check that each server still has reachable sources and a small offset, that the configured pool or provider still exists and that alerts fire when you stop the time service on a test machine. Review firewall rules so outbound port 123 remains open. This takes minutes and prevents the strange failures that appear long after someone changed a network policy and forgot that clocks depend on it.
+=== tech/oauth-2-authorization-code-flow-pkce-explained
+## What Users Can Do Today
+You do not need to be a developer to benefit from understanding the flow. Open the security settings of your main accounts and look for connected or third party apps. For each one, ask whether you still use it, what it can read or change and when you approved it. Remove anything unfamiliar or forgotten. Before approving a new app, confirm that the address bar shows the real provider, not a lookalike, and read the permission list rather than tapping through. If an app asks you to type your provider password inside its own screen, close it. A trustworthy integration always sends you to the provider. Repeat this review every few months and after any suspicious email, and turn on two step verification or a passkey for the provider account, since that account can grant access to many others.
+## Why the Details Matter
+Each safeguard answers a specific attack seen in practice: stolen codes, forged responses, loose redirects, leaked tokens and fake consent requests. Remove one safeguard and that attack returns. This is why copying a working snippet without understanding it is risky, and why reviewing the flow once against this list is worth an afternoon for any team that stores other people's data.
+=== tech/jwt-vs-server-side-sessions-web-authentication-explained
+## A Decision Checklist
+Answer these in order. Is there a single application server or a few sharing a database? Choose sessions. Do you need to end access immediately, for staff, finance or health data? Keep server state. Do separate services owned by different teams need to verify identity without calling a central store? Short signed tokens help. Are clients third parties using an identity provider? Follow the standards and use their tokens as intended. Do you have people who will rotate keys, monitor failures and patch libraries? If not, prefer the option with fewer moving parts. Write the answers in the design notes, so a future developer understands why the choice was made and when it should be revisited. Requirements change, and a choice that was right for a small site may need a second look when new services appear.
+## A Note on Mobile Apps
+Native apps often hold tokens in secure platform storage and send them in headers. That is reasonable, provided tokens are short lived, refresh tokens are rotated and the server can revoke a device. Offer a device list so users can remove a lost phone themselves.
+=== tech/cors-explained-preflight-requests-access-control-allow-origin
+## Caching the Preflight
+Every preflight adds a round trip before the real request, which is noticeable on mobile networks. Setting a maximum age lets the browser remember the answer for that combination of method, headers and address. Browsers cap the value, so a very large number is not honoured in full. During development keep it low, or changes to your policy may seem to have no effect until the cached answer expires. In production, a few minutes to a few hours is sensible. You can also reduce preflights by using simple requests where the design allows, although readability and correctness matter more than saving one exchange.
+## Third Party Services
+When calling an API you do not control, only its owner can grant your origin. If they do not allow browser access, call it from your own server and pass the result to the page. That also keeps API keys out of public code, which is often the real reason providers block direct browser calls. Never put a secret key in front end code to work around a restriction, because anyone can read it. Add your own rate limit and input checks to the relay, so it does not become an open proxy that others can abuse at your expense.
+## Keeping a Record
+Note which origins are allowed and why, with the date and owner. Review the list when services are retired.
+=== tech/ntp-network-time-protocol-clock-sync-stratum-explained
+## Home Devices and Routers
+Many routers, cameras and smart devices set their own clocks through NTP at startup. If your router blocks outbound time traffic or points to a server that no longer exists, devices may record footage with wrong dates or fail to connect securely. Open the router's time settings, confirm the server name and zone, and check the log timestamps after a restart. For security cameras, correct time matters if recordings are ever needed as evidence. Devices that cannot keep time through a power cut rely entirely on reaching a server, so make sure the network comes up before they start recording, and test once after a deliberate power cycle.
+## Common Myths
+A faster internet plan does not improve time accuracy much, since delay symmetry matters more than bandwidth. Pointing every device at the most distant famous server is not better than using a nearby pool. Running two time programs at once does not make the clock more accurate; they usually fight and make it worse. And manually setting the clock every week only hides a fault that a working sync service would correct on its own. Fix the service and leave the clock alone.
+=== tech/jwt-vs-server-side-sessions-web-authentication-explained
+## What to Log and Watch
+Record successful and failed sign ins, session creation and revocation, refresh token reuse and validation failures, with time and account but never the secret values. Alert on a sudden rise in failures or on one refresh token used from two distant places. These signals reveal stolen credentials early and show whether a new release broke login. Keep the logs only as long as needed and restrict who can read them, since they describe where and when people use your service. A small dashboard that someone actually looks at is worth more than a large archive nobody opens.
+## Summary
+Prefer the simplest design that meets your revocation needs, protect the cookie, validate strictly and rehearse the stolen device case before it happens.
+=== tech/cors-explained-preflight-requests-access-control-allow-origin
+## Testing Your Policy Automatically
+Write three small tests. An allowed origin should receive its own name in the header. A disallowed origin should receive no permission header at all. A preflight for a permitted method should succeed without authentication. Run them in your build so a future refactor cannot quietly open or close access. Include one test for an error response, such as a missing record, to confirm the headers are still present. These four checks take minutes to write and catch nearly every regression that would otherwise be discovered by a user staring at a red console message late at night. Add the expected origin list as test data, so changes to the policy must be made deliberately and are visible in review.
+## Summary
+The browser enforces, the server grants, and authentication remains a separate job that CORS never replaces.
+=== tech/ntp-network-time-protocol-clock-sync-stratum-explained
+## Checking a Phone
+Phones normally take time from the mobile network or internet. Leave automatic date and time enabled, and check the time zone setting if the clock looks an hour out after travelling. If an app rejects codes or certificates on one phone only, toggle automatic time off and on, restart and compare with another device. Manual time settings are a frequent hidden cause, sometimes left behind after someone changed the date to bypass a game timer and forgot to restore it.
+## Summary
+Use several sources, let the daemon adjust gently, verify synchronisation rather than assuming it, and treat a wrong clock as the first suspect when certificates and login codes fail together.
+=== tech/cors-explained-preflight-requests-access-control-allow-origin
+When a new teammate meets this error, walk them through one failing request in developer tools. Seeing the actual headers explains the rule faster than any description, and the habit of reading them will serve them on many other web problems.
+=== tech/ntp-network-time-protocol-clock-sync-stratum-explained
+Write the chosen time servers into your configuration notes, so that whoever rebuilds a machine next year points it at the same trusted sources instead of guessing from an old forum post.

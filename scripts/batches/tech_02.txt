@@ -1,0 +1,336 @@
+=== tech/oauth-2-authorization-code-flow-pkce-explained
+title: OAuth 2.0 Authorization Code Flow With PKCE Explained Step by Step
+mt: OAuth 2.0 With PKCE Explained: The Secure Login Flow
+md: See how OAuth 2.0 authorization code flow with PKCE works, what each token does, why redirect URIs and state matter and which mistakes cause account takeover.
+kw: oauth 2.0 explained, pkce code verifier, authorization code flow, refresh token rotation, redirect uri validation, openid connect id token, state parameter csrf
+tags: OAuth; Authentication; Security; API; PKCE; OpenID Connect
+alt: Four-stage OAuth flow from creating a verifier to user consent, code exchange and calling the API
+badge: AUTH PROTOCOLS
+t1: OAuth 2.0 and PKCE
+t2: Without the Jargon
+s1: How an app gets limited access to your account without ever seeing your
+s2: password.
+card: Actors|Four Roles|You and client|Auth server|Resource API
+card: Protect|PKCE Proof|Secret verifier|Hashed challenge|Code is useless
+card: Tokens|What You Get|Access token|Refresh token|ID token
+dt: Authorization Code Flow With PKCE
+dsub: Create a proof, ask for consent, swap the code and call the API
+step: 1. Prepare|Make a random verifier|and its hash|Proof Ready
+step: 2. Consent|User signs in and|approves scopes|Code Issued
+step: 3. Exchange|Send code plus verifier|for tokens|Verified
+step: 4. Access|Call the API with the|short lived token|Data Flows
+take: PKCE ties the code to the app that asked, so an intercepted code cannot be used.
+desc: OAuth 2.0 lets an application act on your behalf without ever receiving your password, and PKCE is the extension that makes its main flow safe for phones, browsers, and desktop programs. This guide walks through the roles, the redirect to the authorization server, the code verifier and challenge, scopes and consent, exchanging the code for tokens, refresh token rotation, the state parameter, redirect URI checks, how OpenID Connect adds identity, and the implementation mistakes that lead to account takeover.
+exc: The familiar sign in with another account button hides a careful sequence of messages. Each step exists to stop a particular attack, and skipping one quietly removes the protection. This article follows the whole exchange with example requests, explains why public clients cannot keep secrets, shows what tokens should and should not be used for, and lists the checks that developers and security minded users should make before trusting a connected application with their accounts.
+---
+In the **OAuth 2.0 authorization code flow with PKCE**, your app creates a random secret called the **code verifier**, sends its hash, the **code challenge**, to the authorization server, and sends the user there to sign in and consent. The server redirects back with a one time code. The app exchanges that code together with the original verifier for tokens. A thief who intercepts the code cannot use it without the verifier. The sections below explain each message and the checks that keep it safe.
+## The Problem OAuth Solves
+Before delegated access, an app that wanted your data asked for your password and could do anything with it. OAuth gives the app a token with limited permissions and a limited life, which you can revoke without changing your password.
+## The Four Roles
+The **resource owner** is you. The **client** is the application asking for access. The **authorization server** signs you in and issues tokens. The **resource server** is the API that accepts those tokens. Sometimes one company runs both of the last two.
+| Term | Meaning |
+| Scope | What the app may do |
+| Code | Short lived one time value |
+| Access token | Used to call the API |
+| Refresh token | Obtains new access tokens |
+| ID token | Identity, via OpenID Connect |
+## Step One: Verifier and Challenge
+The app generates a high entropy random string and hashes it with SHA-256, encoding the result for URLs.
+```
+verifier  = base64url(random(32))
+challenge = base64url(sha256(verifier))
+```
+The verifier stays on the device. Only the challenge travels in the first request.
+## Step Two: The Authorization Request
+The app opens the server in a real browser, not an embedded view that could read passwords.
+```
+GET /authorize?response_type=code
+  &client_id=app123
+  &redirect_uri=https://app.example/callback
+  &scope=calendar.read
+  &state=r4nd0m
+  &code_challenge=abc...
+  &code_challenge_method=S256
+```
+You sign in on the provider's own page and see what is requested.
+## Step Three: The Redirect Back
+The server returns to the registered redirect address with `code` and `state`. The app must compare `state` with the value it created, which stops forged responses being injected into your session.
+## Step Four: Exchanging the Code
+The app sends the code and the verifier to the token endpoint. The server hashes the verifier and compares it with the earlier challenge. Only a match produces tokens. The code is single use and expires quickly.
+!fig Prepare a proof, get consent, exchange the code and call the API.
+## Why Public Clients Need PKCE
+A mobile or single page app cannot hide a client secret, because anyone can inspect it. PKCE replaces a fixed secret with a fresh one for each sign in. Current guidance recommends it for all clients, including confidential server apps.
+## Access and Refresh Tokens
+Access tokens should be short lived, so a leak has limited value. Refresh tokens are powerful and must be stored securely. **Rotation** issues a new refresh token at each use and revokes the family if an old one reappears, which signals theft.
+## OpenID Connect and Identity
+OAuth grants access, not identity. OpenID Connect adds an **ID token** that states who signed in. Validate its signature, issuer, audience and expiry. Never treat an access token as proof of login.
+## Redirect URI Rules
+Register exact addresses and reject anything else. Wildcards and open redirects let attackers send codes to their own page. On mobile, prefer verified app links over custom schemes that other apps can claim.
+## Storing Tokens Safely
+On phones use the platform keystore. In browsers, keeping tokens in local storage exposes them to script injection; a backend that holds tokens and sets a secure cookie is safer for many web apps.
+## Older Flows to Avoid
+The implicit flow returned tokens in the address bar, and the password grant handed credentials to the app. Both are discouraged in favour of the code flow.
+## Reading a Consent Screen
+Check the app name and publisher, and whether the permissions fit its purpose. A flashlight that wants to read your mail is a warning. Review connected apps periodically and remove those you do not use.
+## Debugging Common Errors
+Mismatched redirect address, expired code, wrong verifier and clock differences cause most failures. Log error codes, never tokens. Use the provider's documentation for exact parameter names.
+## Testing Your Implementation
+Try reusing a code, changing the state, altering the redirect and sending a wrong verifier. Each must fail. Test logout and revocation too.
+## Device Flow for TVs
+Devices without a keyboard show a short code and ask you to approve it on a phone. Only enter codes you generated yourself; attackers send victims codes to approve.
+## Related Guides
+See [[tech:passkeys-webauthn-fido2|passkeys]] for the sign in step itself, [[tech:end-to-end-encryption-signal|end to end encryption]], [[tech:acme-protocol-ct-logs|certificate automation]] that keeps the connection trustworthy, [[tech:why-traditional-vpns|zero trust access]] and [[tech:argon2id-vs-bcrypt|password hashing]] on the server side.
+???
+What does PKCE protect against? :: Stolen authorization codes being exchanged by another app.
+Is OAuth the same as login? :: No, identity comes from OpenID Connect on top.
+What is the state parameter for? :: It ties the response to your request and prevents forgery.
+How long should access tokens live? :: Short, often minutes to an hour depending on risk.
+Where should refresh tokens be kept? :: In secure platform storage or on a backend.
+Is the implicit flow still recommended? :: No, use the authorization code flow with PKCE.
+
+=== tech/jwt-vs-server-side-sessions-web-authentication-explained
+title: JWT vs Server Sessions: Which Web Login Method Should You Use
+mt: JWT vs Server Sessions: Choosing Web Authentication Safely
+md: Compare JWTs with server side sessions. Learn signing, revocation, cookie flags, token storage risks, expiry design and when each approach is the right fit.
+kw: jwt vs sessions, json web token explained, session cookie httponly, revoke jwt, token storage localstorage risk, refresh token design, web authentication security
+tags: JWT; Sessions; Authentication; Security; Cookies; Web Development
+alt: Four-stage comparison flow from signing in to storing credentials, verifying each request and revoking access
+badge: WEB AUTH
+t1: JWT vs Sessions:
+t2: Pick With Care
+s1: Self contained tokens and stored sessions solve different problems, and the
+s2: difference shows up at logout.
+card: Sessions|Stored State|Random ID|Server lookup|Easy revoke
+card: JWT|Self Contained|Signed claims|No lookup|Hard revoke
+card: Cookies|Deliver Safely|HttpOnly|Secure|SameSite
+dt: Request Authentication Flow
+dsub: Sign in, receive a credential, verify each request and end access cleanly
+step: 1. Sign In|Check password or|passkey securely|Identity Proven
+step: 2. Issue|Session ID or signed|token in a cookie|Credential Set
+step: 3. Verify|Look up the ID or|check the signature|Request Allowed
+step: 4. Revoke|Delete the session or|wait for token expiry|Access Ends
+take: If you must end access instantly, keep server side state somewhere.
+desc: Choosing between JSON Web Tokens and server side sessions affects how you log users out, scale across servers, and recover from a stolen credential. This guide explains how each works, what a signature does and does not protect, why a token cannot easily be revoked, safe cookie attributes, the risks of local storage, cross site request forgery, short access tokens with rotating refresh tokens, key rotation, common validation bugs, and a clear recommendation for ordinary websites, APIs, and services that talk to each other.
+exc: Many applications adopt tokens because they sound modern and later discover they cannot log anyone out. Sessions are older and simpler and often the better answer. This article compares the two honestly, explains the cookie settings that matter, shows the validation mistakes that have broken real systems, and offers a decision guide based on who your users are, how many services must verify requests and how quickly you need access to end after an incident.
+---
+For most websites, **server side sessions** are the simpler and safer choice: the browser holds a random ID in a secure cookie and the server looks it up, so logout is instant. A **JWT** is a signed bundle of claims that services can verify without a lookup, which helps when many services must check requests, but it stays valid until expiry unless you add a blocklist. Use short lifetimes, secure cookies and strict validation whichever you choose. The sections below compare the trade offs.
+## How Sessions Work
+After login the server creates a record and sends a long random identifier in a cookie. Each request sends the cookie and the server loads the record to learn who you are. The identifier means nothing by itself.
+## How JWTs Work
+A token has a header, a payload and a signature. The payload holds claims such as subject, issuer, audience and expiry. It is encoded, not encrypted, so anyone holding it can read it. The signature only proves it was not changed.
+```
+header.payload.signature
+```
+| Property | Session | JWT |
+| Server storage | Needed | Not needed to verify |
+| Instant logout | Easy | Hard |
+| Size in requests | Small | Larger |
+| Readable by client | No | Yes |
+| Across services | Shared store | Public key check |
+## Revocation Is the Crux
+If a token is stolen, you cannot unsign it. You can keep expiry short, maintain a deny list, or change the signing key, which logs everyone out. A deny list brings back the server lookup the token was meant to avoid.
+## Cookie Attributes
+`HttpOnly` keeps scripts from reading the cookie, `Secure` sends it only over HTTPS, and `SameSite` limits cross site sending. Set a sensible path and lifetime. These apply to both designs.
+```
+Set-Cookie: sid=...; HttpOnly; Secure; SameSite=Lax; Path=/
+```
+## Local Storage Risk
+Keeping tokens where scripts can read them means a single injected script can steal them. Cookies with HttpOnly resist that theft, though injected code can still make requests while the page is open, so fix injection too.
+## Cross Site Request Forgery
+Cookies are sent automatically, so protect state changing requests with SameSite, anti forgery tokens and checks of the origin header. Tokens in authorisation headers avoid this but bring the storage problem.
+!fig Sign in, issue a credential, verify each request and revoke when needed.
+## Validating Tokens Correctly
+Fix the allowed algorithm on the server, never trust the header's choice, reject unsigned tokens, check issuer, audience and expiry, and allow only small clock skew. Use a maintained library rather than writing your own.
+## Key Management
+Asymmetric keys let services verify with a public key while only the issuer can sign. Rotate keys on a schedule with a key identifier, and keep old keys until tokens signed with them expire.
+## Access Plus Refresh
+A common pattern is a short access token and a longer refresh token stored server side and rotated. This limits damage and allows revocation at the refresh step, at the cost of more moving parts.
+## Scaling Sessions
+Sessions scale well with a shared fast store. A lookup by key is cheap. Many teams never need to avoid it.
+## Where JWTs Fit
+Service to service calls, short lived download links and identity assertions between systems are good uses. Keep them short and narrow in scope.
+## What Not to Put Inside
+No passwords, secrets or sensitive personal details. Keep payloads small, since they travel with every request.
+## Logout and Password Change
+Delete the session record on logout, and end all sessions after a password change. With tokens, revoke refresh tokens and accept that access tokens linger until expiry.
+## Choosing in Practice
+A single web app: sessions. Several services with one identity provider: short tokens verified by each, with central revocation for refresh. Do not choose by fashion.
+## Test Your Defences
+Try an expired token, a changed payload, a wrong audience and a reused refresh token. Each should fail loudly and be logged.
+## Related Guides
+Read about [[tech:passkeys-webauthn-fido2|passkey sign in]], [[tech:argon2id-vs-bcrypt|password hashing]], [[tech:passkey-synced-vs-device-bound|synced versus device bound passkeys]], [[tech:browser-site-isolation-v8-sandbox|browser isolation]] and [[tech:oauth-2-authorization-code-flow-pkce|OAuth with PKCE]].
+???
+Are JWTs encrypted? :: Usually not, they are signed and readable by the holder.
+Can I log out a JWT immediately? :: Not without server state such as a deny list.
+Where should I store a token in a browser? :: An HttpOnly secure cookie is usually safer than local storage.
+Do sessions scale? :: Yes, with a shared fast store.
+What is the alg none problem? :: Accepting unsigned tokens, which libraries and code must reject.
+Which should a small site choose? :: Server side sessions.
+
+=== tech/cors-explained-preflight-requests-access-control-allow-origin
+title: CORS Explained: Fix Blocked Requests, Preflights and Origin Errors
+mt: CORS Explained: Preflight Requests and Origin Errors Fixed
+md: Understand why browsers block cross origin requests, how preflight works, which headers to send, how credentials change the rules and how to fix CORS errors.
+kw: cors error fix, access-control-allow-origin, preflight options request, same origin policy, cors with credentials, blocked by cors policy, cors headers server
+tags: CORS; Web Security; HTTP; Browsers; API; Debugging
+alt: Four-stage cross origin flow from browser request to preflight check, server permission headers and response access
+badge: WEB SECURITY
+t1: CORS Errors:
+t2: Why They Happen
+s1: The browser protects users by default, and your server decides which other
+s2: origins may read responses.
+card: Origin|Three Parts|Scheme|Host|Port
+card: Preflight|Ask First|OPTIONS request|Allowed methods|Allowed headers
+card: Grant|Server Headers|Allow-Origin|Allow-Credentials|Vary Origin
+dt: Cross Origin Request Check
+dsub: Compare origins, ask permission when needed and read headers before exposing data
+step: 1. Compare|Browser checks page and|target origins|Cross Origin
+step: 2. Preflight|OPTIONS asks if method|and headers are OK|Permission
+step: 3. Answer|Server lists what it|will allow|Policy Set
+step: 4. Expose|Browser hands the body|to scripts if allowed|Data Read
+take: CORS is enforced by the browser, so fix the server headers, not the page code.
+desc: The dreaded blocked by CORS policy message appears when a web page asks another origin for data and the server does not say that the page is allowed to read it. This guide explains the same origin policy, what counts as an origin, simple versus preflighted requests, the headers that grant access, credentials and cookies, wildcard limits, the Vary header, configuration for common servers and frameworks, how to debug with developer tools, and why CORS is not a substitute for authentication.
+exc: Developers often try random fixes until the error vanishes, sometimes by allowing everyone, which can expose private data. Understanding what the browser is asking makes the correct fix short and safe. This article shows the request and response headers involved, explains preflight and credential rules, gives examples of safe allow lists and lists frequent mistakes such as sending headers only on success, so you can diagnose a failing request in minutes instead of guessing.
+---
+A **CORS error** means the browser blocked a script from reading a response from a different **origin** because the server did not grant permission. An origin is the scheme, host and port together. For requests with custom headers or methods such as PUT, the browser first sends an **OPTIONS preflight**. The server must answer with `Access-Control-Allow-Origin` and related headers. Fix it on the server, list allowed origins explicitly and never treat CORS as authentication.
+## The Same Origin Policy
+Without it, any site you visit could read your mail or bank pages using your logged in cookies. The policy stops scripts from reading responses of other origins. CORS is the controlled way to relax it.
+## What Counts as the Same Origin
+`https://app.example.com` and `https://api.example.com` differ by host. `http` and `https` differ by scheme. Port 3000 and 8080 differ too. This is why local development often triggers errors.
+| Page | Target | Same origin |
+| https://a.com | https://a.com/x | Yes |
+| https://a.com | http://a.com | No |
+| https://a.com | https://b.a.com | No |
+| http://localhost:3000 | http://localhost:8080 | No |
+## Simple Requests
+GET, HEAD and some POST requests with standard content types go straight to the server. The browser then checks the response headers before letting the script read it. The request may still have changed something on the server.
+## Preflight Requests
+For other requests, the browser sends:
+```
+OPTIONS /items HTTP/1.1
+Origin: https://app.example.com
+Access-Control-Request-Method: PUT
+Access-Control-Request-Headers: authorization, content-type
+```
+The server replies with allowed origin, methods and headers. Only then is the real request sent.
+## The Headers That Grant Access
+```
+Access-Control-Allow-Origin: https://app.example.com
+Access-Control-Allow-Methods: GET, PUT, DELETE
+Access-Control-Allow-Headers: authorization, content-type
+Access-Control-Max-Age: 600
+```
+`Max-Age` caches the preflight so repeated requests skip it.
+!fig Compare origins, preflight if needed, answer with policy and expose the response.
+## Credentials
+To send cookies across origins, the client must request credentials and the server must send `Access-Control-Allow-Credentials: true` with an exact origin. The wildcard is not allowed with credentials. Cookies also need suitable SameSite settings.
+## Allow Lists Done Safely
+Check the request origin against a fixed list and echo it only when it matches, adding `Vary: Origin` so caches keep separate copies. Do not reflect any origin, and avoid loose pattern matching that accepts lookalike domains.
+## Errors That Also Need Headers
+If your application returns 401 or 500 without CORS headers, the browser reports a CORS failure and hides the real status. Add the headers in a layer that covers error responses too.
+## Debugging Steps
+Open the network tab, find the failed request and its preflight, read request and response headers, and check the status of OPTIONS. Reproduce with curl to see headers, remembering curl itself ignores CORS.
+```
+curl -i -X OPTIONS https://api.example.com/items -H "Origin: https://app.example.com" -H "Access-Control-Request-Method: PUT"
+```
+## Common Server Mistakes
+Proxies or firewalls rejecting OPTIONS, duplicate Allow-Origin headers from two layers, redirects on preflight and authentication required for the preflight itself. Preflights carry no credentials.
+## A Proxy Alternative
+Serving the API under the same origin through a reverse proxy removes the problem entirely and simplifies cookies. Development servers offer proxy settings for the same reason.
+## What CORS Does Not Do
+It does not stop non browser clients, scripts or attackers from calling your API. Authenticate and authorise every request on the server regardless.
+## Private Network Access
+Browsers are adding restrictions on public pages reaching local devices. If a page talks to a router or printer, expect extra permission steps and check current browser notes.
+## Related Guides
+Cache rules interact with `Vary`; see [[tech:http-caching-headers-cache-control-etag|HTTP caching]]. Also read [[tech:http3-quic-protocol-explained|HTTP/3]], [[tech:browser-site-isolation-v8-sandbox|site isolation]], [[tech:jwt-vs-server-side-sessions|sessions and tokens]] and [[tech:rate-limiting-algorithms-token-bucket|rate limiting]] for protecting the API.
+???
+Why does the request work in curl but not in the browser? :: CORS is enforced only by browsers.
+Can I use a wildcard with cookies? :: No, you must name the exact origin.
+What is a preflight? :: An OPTIONS request asking permission before the real one.
+Is CORS a security feature for my API? :: It protects users' browsers, not your server from other clients.
+Why do errors show as CORS failures? :: The error response lacked CORS headers.
+How do I avoid CORS entirely? :: Serve the API from the same origin via a proxy.
+
+=== tech/ntp-network-time-protocol-clock-sync-stratum-explained
+title: NTP Explained: How Computers Keep Accurate Time and Fix Clock Drift
+mt: NTP Explained: Clock Sync, Stratum Levels and Time Drift
+md: Learn how NTP synchronises clocks, what stratum means, how delay is measured, why wrong time breaks TLS and logins and how to check sync on your systems.
+kw: ntp explained, network time protocol, stratum levels, clock drift fix, chrony status, w32tm resync, time sync tls error, nts network time security
+tags: NTP; Time Sync; Networking; Linux; Windows; Reliability
+alt: Four-stage time synchronisation flow from asking a server to measuring delay, computing offset and adjusting the clock
+badge: TIME SYNC
+t1: NTP: How Devices
+t2: Agree on the Time
+s1: Why a clock a few minutes wrong breaks logins and certificates, and how to
+s2: keep it right.
+card: Sources|Stratum Tree|Reference clocks|Stratum 1|Downstream servers
+card: Measure|Four Timestamps|Delay estimate|Offset estimate|Filtering
+card: Adjust|Gently Correct|Slew small error|Step big error|Drift file
+dt: Clock Synchronisation Flow
+dsub: Ask servers, measure round trip, compute the offset and correct the clock
+step: 1. Ask|Client records send time|and queries server|Request Out
+step: 2. Stamp|Server records arrival|and reply times|Two Stamps
+step: 3. Compute|Estimate delay and|offset from four times|Error Known
+step: 4. Correct|Slew or step the local|clock toward truth|In Sync
+take: Use several time sources so one wrong server cannot mislead the whole fleet.
+desc: Accurate time quietly underpins logins, certificates, log analysis, databases, and scheduled jobs, and the Network Time Protocol keeps millions of clocks in agreement. This guide explains stratum levels, reference clocks, how round trip delay and offset are estimated from four timestamps, clock drift and discipline, stepping versus slewing, leap seconds, choosing time servers, authenticated time with NTS, checking synchronisation on Linux, Windows, and macOS, firewall needs, virtual machine pitfalls, and troubleshooting the errors that appear when a clock is simply wrong.
+exc: A laptop with a dead battery or a virtual machine that was paused can wake up minutes or years out of step, and suddenly websites report invalid certificates. This article explains how time synchronisation works, why the protocol can cope with network delay, what accuracy to expect at home and in a data centre, and the commands that show whether your system is really synced, along with fixes for the most frequent causes of drift.
+---
+**NTP**, the Network Time Protocol, keeps clocks accurate by exchanging timestamps with time servers. From four timestamps the client estimates the network delay and its own **offset**, then corrects the clock gently. Servers are arranged in **strata**: stratum 1 servers connect to atomic or satellite clocks, and each level below syncs from the one above. Use several sources, keep UDP port 123 allowed, and check synchronisation with your system's tools. A wrong clock can break TLS, logins and logs.
+## Why Time Matters
+Certificates have validity dates, so a wrong clock makes good sites look expired or not yet valid. Authentication codes expire within seconds. Log events from several servers cannot be ordered if clocks disagree. Scheduled jobs run at the wrong moment.
+## Stratum Levels
+Stratum 0 is a reference device such as a GPS receiver or atomic clock. Stratum 1 servers attach directly to it. Stratum 2 syncs from stratum 1, and so on. A higher number is further from the source, not necessarily worse in practice.
+| Stratum | Role |
+| 0 | Reference clock |
+| 1 | Server attached to reference |
+| 2 | Syncs from stratum 1 |
+| 3 and below | Further downstream |
+## Measuring Delay and Offset
+The client records when it sent the request, the server records arrival and reply, and the client records receipt. Assuming the path is symmetric:
+```
+offset = ((t2 - t1) + (t3 - t4)) / 2
+delay  = (t4 - t1) - (t3 - t2)
+```
+Asymmetric routes introduce error that the protocol cannot detect, which is why nearby servers help.
+## Filtering and Selection
+The client queries several servers repeatedly, discards outliers that disagree with the majority and prefers samples with low delay. Three or four sources allow it to spot one that lies.
+## Slewing and Stepping
+Small errors are removed by slightly speeding up or slowing the clock, so time never jumps backwards. Large errors are stepped, which can confuse software that assumes time only moves forward. Many systems step only at startup.
+!fig Query, stamp, compute the offset and correct the clock.
+## Drift
+Crystal oscillators run slightly fast or slow, varying with temperature. The time daemon learns this drift and compensates, storing it for the next start.
+## Checking Synchronisation
+```
+chronyc tracking
+chronyc sources -v
+timedatectl status
+w32tm /query /status
+sntp pool.ntp.org
+```
+Look for a reachable source, a small offset and a synced flag.
+## Fixing a Wrong Clock on Windows
+Open Settings, time and language, and sync now. In an administrator prompt, `w32tm /resync` forces it. If it fails, check the Windows Time service and firewall.
+## Virtual Machines
+Paused or migrated virtual machines can jump. Run a time daemon inside the guest and avoid mixing host tools and guest sync that fight each other.
+## Choosing Servers
+Use your operating system default, your provider's servers or a public pool. In organisations, run a few local servers that sync outward and point clients at them.
+## Security
+Plain NTP is unauthenticated, so an attacker on the path could shift time. **NTS**, Network Time Security, adds authentication where servers support it. Restrict who can query your server to avoid it being abused for amplification.
+## Leap Seconds
+Occasional adjustments keep civil time aligned with the Earth. Some services smear the change over hours. Do not mix smeared and unsmeared sources.
+## When Higher Accuracy Is Needed
+Trading, telecom and some industrial systems use PTP with hardware timestamping, which reaches far finer precision than NTP on ordinary networks.
+## Common Faults
+Blocked UDP 123, wrong time zone mistaken for a wrong clock, a flat CMOS battery on old hardware and multiple services competing. Check the zone first: the displayed local time may be off while the underlying time is correct.
+## Monitoring
+Alert when offset grows beyond a limit or no source is reachable. A small check on each server catches problems before users do.
+## Related Guides
+See [[tech:dns-over-https-doh-vs-dot|encrypted DNS]], [[tech:acme-protocol-ct-logs|short lived certificates]] that depend on correct time, [[tech:raft-paxos-consensus-quorum|consensus systems]], [[tech:gnss-dual-frequency-l1-l5|satellite positioning]] as a time source and [[tech:anycast-bgp-vs-geo-dns|anycast routing]].
+???
+What port does NTP use? :: UDP port 123.
+How accurate is NTP? :: Often milliseconds on the internet and better on a local network.
+Why do websites show certificate errors? :: A wrong system clock is a common cause.
+Is NTP secure? :: Basic NTP is unauthenticated; NTS adds protection.
+What is stratum? :: The distance from the reference clock.
+Why does my clock reset after power off? :: The motherboard battery may be weak on a desktop.

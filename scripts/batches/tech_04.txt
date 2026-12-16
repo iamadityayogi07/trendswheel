@@ -1,0 +1,320 @@
+=== tech/numa-explained-multi-socket-memory-latency-scheduling
+title: NUMA Explained: Why Memory Location Matters on Multi Core Servers
+mt: NUMA Explained: Memory Locality on Multi Socket Servers
+md: Learn what NUMA is, why remote memory is slower, how operating systems place threads and pages, and how to inspect and tune NUMA with numactl on Linux.
+kw: numa explained, non uniform memory access, numactl tutorial, cpu pinning, memory locality, multi socket server, chiplet latency, lscpu numa nodes
+tags: NUMA; CPU; Servers; Performance; Linux; Memory
+alt: Four-stage NUMA flow from discovering topology to placing threads and memory together and measuring the difference
+badge: CPU ARCHITECTURE
+t1: NUMA: Why Memory
+t2: Distance Matters
+s1: Each processor has nearby and faraway memory, and placement decides how much
+s2: speed you get.
+card: Nodes|Local Memory|Cores plus RAM|Fast path|Own controller
+card: Remote|Across Links|Extra hops|Added latency|Shared bandwidth
+card: Tune|Place Wisely|Pin threads|Bind memory|Measure first
+dt: NUMA Tuning Workflow
+dsub: Discover the layout, watch access patterns, place work and verify gains
+step: 1. Discover|List nodes, cores and|memory per node|Map Known
+step: 2. Observe|Count remote accesses|and hot threads|Problem Seen
+step: 3. Place|Keep threads near the|data they use|Local Access
+step: 4. Verify|Benchmark before and|after the change|Proven Gain
+take: Do not pin anything until measurements show remote access is hurting.
+desc: Modern servers and many workstations do not offer one uniform pool of memory: each processor or chiplet group reaches its own RAM faster than memory attached elsewhere. This guide explains non uniform memory access, nodes and interconnects, first touch allocation, how the scheduler balances threads, why databases and virtual machines can suffer from poor placement, the commands to inspect topology on Linux, when numactl binding and pinning help, common mistakes, and a measured approach to tuning without making performance worse.
+exc: A program can run noticeably slower simply because its data lives on the wrong side of the machine. That surprises people who upgrade to a bigger server and see little gain. This article explains how memory locality works, shows how to read the layout of a system, describes what operating systems already do for you and lays out a careful process for testing placement changes, so you spend effort only where the evidence says it will pay off.
+---
+**NUMA** (non uniform memory access) means memory is divided into **nodes**, each attached to particular processor cores. A core reaches its local node faster than a remote one, which must cross an interconnect. Operating systems try to keep threads near their data, but heavy workloads such as databases and virtual machines can still suffer. Inspect the layout with `lscpu` or `numactl --hardware`, measure remote access, and only then consider binding threads and memory to the same node.
+## Why Machines Are Built This Way
+One memory controller shared by dozens of cores becomes a bottleneck. Giving each processor or chiplet group its own controllers adds bandwidth that scales with cores. The price is that not every address is equally close.
+## Nodes and Distance
+A two socket server usually exposes at least two nodes. Some chiplet processors expose more than one node per socket depending on firmware settings. The system reports a relative distance table, where ten means local and higher values mean farther.
+| Access | Relative cost |
+| Same node | Lowest |
+| Other socket | Higher latency |
+| Many hops | Highest |
+| Cross node writes | Extra coherence traffic |
+## First Touch Allocation
+On Linux, a page is typically placed on the node of the thread that first writes it, not the thread that requested the allocation. A program that initialises all data in one thread may put everything on one node, forcing other threads to read remotely.
+## What the Scheduler Does
+Automatic balancing observes access patterns and may migrate pages or threads. It helps general workloads, but migration itself costs time, and some latency sensitive services disable it after testing.
+## Inspecting a System
+```
+lscpu | grep -i numa
+numactl --hardware
+numastat
+numastat -p <pid>
+```
+Look at memory per node, free space on each and counters for local versus remote allocations.
+## Binding With numactl
+```
+numactl --cpunodebind=0 --membind=0 ./server
+numactl --interleave=all ./benchmark
+```
+Binding keeps a process on one node. Interleaving spreads pages evenly, which can help workloads that all threads share, at the cost of average latency.
+!fig Discover the layout, observe access, place work and verify.
+## Databases
+Large database buffer pools can be split across nodes. Vendors publish guidance, and a common recommendation is interleaving for a single big shared cache or running separate instances per node. Follow the current documentation for your product.
+## Virtual Machines
+A virtual machine larger than one node may be given virtual NUMA nodes so the guest can make good choices. Small machines fit best inside one node. Overcommit and random pinning can cause poor placement.
+## Containers
+Limit a container to certain cores and matching memory nodes with control groups. Check that cores and memory are chosen together.
+## Networking and Storage
+Network cards and drives attach to one node. Processing their traffic on the near node avoids cross socket traffic. High throughput systems pin interrupt handlers accordingly.
+## Out of Memory on One Node
+A node can fill while others have space. With strict binding, this leads to swapping or failures despite free RAM elsewhere. Prefer preferred policies when in doubt.
+## Measuring Properly
+Run realistic workloads repeatedly, record throughput and latency percentiles, change one setting and compare. Synthetic latency tools reveal topology but not application behaviour.
+## Common Mistakes
+Pinning every thread to one node, ignoring memory when pinning CPUs, tuning a laptop that has one node and trusting advice written for another processor generation.
+## Desktop Systems
+Most consumer desktops present a single node, although chiplet designs have their own cache locality effects. Game and creative users rarely need manual tuning.
+## A Careful Order
+Check that there is more than one node, look for evidence of remote access, try interleaving or binding in a test, then deploy the smallest change that helps.
+## When to Stop
+If gains are within measurement noise, revert. Simpler settings are easier to maintain.
+## Related Guides
+See [[tech:virtual-memory-paging-tlb|virtual memory]], [[tech:cxl-compute-express-link-memory-pooling|CXL memory pooling]], [[tech:amd-3d-v-cache-l3-latency|large L3 caches]], [[tech:linux-eevdf-vs-cfs-scheduler|the Linux scheduler]] and [[tech:linux-cgroups-v2-namespaces|control groups]].
+???
+What does NUMA stand for? :: Non uniform memory access.
+How do I see NUMA nodes? :: Use lscpu or numactl --hardware on Linux.
+Is remote memory much slower? :: It adds latency and uses shared link bandwidth; the amount depends on hardware.
+Should desktop users worry? :: Usually not.
+What is first touch? :: A page is placed near the thread that first writes it.
+Does pinning always help? :: No, measure before and after.
+
+=== tech/database-b-tree-index-explained-query-planner-composite-keys
+title: How Database Indexes Work: B-Trees, Composite Keys and Query Plans
+mt: Database Indexes Explained: B-Trees and Composite Keys
+md: Understand how B-tree indexes speed queries, how column order works in composite indexes, what covering indexes do and how to read EXPLAIN output safely.
+kw: database index explained, b-tree index, composite index column order, covering index, explain analyze, index selectivity, why query not using index
+tags: Databases; SQL; Indexes; Performance; B-Tree; PostgreSQL
+alt: Four-stage indexed lookup flow from a query to the planner, tree traversal and fetching rows
+badge: DATABASES
+t1: Database Indexes:
+t2: Faster Queries
+s1: How a balanced tree finds rows quickly, and why column order decides whether
+s2: it is used.
+card: Tree|Balanced|Root to leaf|Ordered keys|Range scans
+card: Design|Column Order|Equality first|Then range|Match queries
+card: Verify|Read Plans|EXPLAIN|Rows estimate|Index only
+dt: Indexed Query Path
+dsub: The planner estimates, walks the tree, finds keys and fetches rows
+step: 1. Plan|Planner estimates cost|of each access path|Choice Made
+step: 2. Descend|Follow tree nodes from|root to leaf|Key Found
+step: 3. Scan|Read matching entries|in key order|Range Read
+step: 4. Fetch|Get full rows unless|the index covers|Result
+take: An index is a trade: faster reads for slower writes and more storage.
+desc: An index lets a database jump to the rows you need instead of reading the whole table, and most slow queries come down to a missing or badly designed one. This guide explains B-tree structure, range scans, composite index column order and the leftmost prefix rule, covering indexes, selectivity, why functions on columns defeat indexes, the cost on writes, how to read EXPLAIN plans, finding unused indexes, and a practical method for adding one safely on a busy production database.
+exc: Adding an index at random can make a system slower and larger without fixing the problem. Understanding how the tree is ordered tells you which queries it can serve. This article walks through lookup and range behaviour, shows the column order mistakes that cause full scans, explains plan output in plain words and provides a checklist for designing, testing and monitoring indexes so that you improve the queries that matter and avoid piling up unused ones.
+---
+A **B-tree index** keeps keys sorted in a balanced tree, so the database can find a value in a few page reads and scan ranges in order. In a **composite index**, the order of columns matters: put equality conditions first and the range condition after, and queries must use the leftmost columns. A **covering index** contains every column a query needs. Check with **EXPLAIN**, and remember each index slows writes and uses space.
+## Without an Index
+The database reads every row and tests it, a sequential scan. That is fine for small tables and for queries returning most rows, but wasteful when you need a handful out of millions.
+## How the Tree Works
+Internal nodes hold separator keys that guide the search; leaf nodes hold keys with pointers to rows, linked to neighbours for range scans. Even very large tables usually need only a few levels.
+| Query shape | Index helps |
+| Equality on indexed column | Yes |
+| Range on indexed column | Yes |
+| Leading wildcard text search | No |
+| Function applied to column | Not usually |
+## Composite Indexes
+Given an index on country, city and created date, queries filtering by country alone, or country and city, can use it. A query filtering only by city generally cannot use it efficiently. Equality columns should come before range columns, because after a range the remaining order is no longer useful for narrowing.
+```
+CREATE INDEX idx_orders ON orders (customer_id, status, created_at);
+SELECT * FROM orders
+WHERE customer_id = 42 AND status = 'paid'
+ORDER BY created_at DESC LIMIT 20;
+```
+This query is served directly, including the ordering.
+## Covering Indexes
+If the index contains all selected columns, the database may answer from it alone. Some systems let you include extra columns without making them part of the key.
+## Selectivity
+An index on a column with two values rarely helps, because half the table matches. The planner may choose a scan. A partial index on the rare value can be excellent.
+## Why Indexes Get Ignored
+Wrapping a column in a function, comparing different types, implicit conversions, leading wildcards and stale statistics all prevent use. Rewrite the condition or create an expression index.
+!fig Plan, descend the tree, scan matching keys and fetch rows.
+## Reading EXPLAIN
+```
+EXPLAIN ANALYZE SELECT ...
+```
+Compare estimated and actual rows. Large differences suggest outdated statistics. Look for sequential scans on big tables, expensive sorts and nested loops over many rows. Note that ANALYZE runs the query, so take care with writes.
+## The Cost of Indexes
+Every insert, update of indexed columns and delete must maintain them. They consume disk and memory cache. Audit and drop duplicates and unused ones after checking over a full business cycle.
+## Primary and Unique Keys
+These are usually indexed automatically. Foreign key columns often are not, which causes slow deletes and joins. Check them.
+## Other Index Types
+Hash, inverted, spatial and columnar indexes serve other patterns such as full text search or geography. Choose by query shape.
+## Creating Indexes Safely
+On a live system, a plain creation may lock writes. Many databases offer concurrent or online creation. Test on a copy, schedule quietly and monitor.
+## Finding Candidates
+Use the slow query log to find the statements that use the most total time, not merely the slowest single run. Fix those first.
+## Maintenance
+Heavy updates can leave bloated indexes. Rebuild when measurements show a need, and keep statistics current with automatic maintenance.
+## A Practical Method
+Collect real queries, propose one index, measure with realistic data volume, deploy and watch. Remove if the benefit does not appear.
+## Related Guides
+Read [[tech:lsm-trees-rocksdb-compaction|LSM trees]] for a write optimised alternative, [[tech:bloom-filters-explained|Bloom filters]], [[tech:sqlite-wal-mode-mvcc|SQLite concurrency]], [[tech:columnar-storage-apache-parquet|columnar storage]] and [[tech:vector-databases-hnsw-pq-diskann|vector indexes]].
+???
+What is a B-tree? :: A balanced tree that keeps keys sorted for fast search and ranges.
+Why is my index not used? :: Functions, type mismatches, low selectivity or stale statistics are common causes.
+Does column order matter? :: Yes, the leftmost columns determine what the index can serve.
+Can too many indexes hurt? :: Yes, they slow writes and take space.
+What is a covering index? :: One that holds all columns a query needs.
+How do I check a query? :: Use EXPLAIN or EXPLAIN ANALYZE.
+
+=== tech/database-transaction-isolation-levels-explained-anomalies
+title: Transaction Isolation Levels Explained: Dirty Reads to Serializable
+mt: Transaction Isolation Levels: Dirty Reads to Serializable
+md: Understand dirty reads, non repeatable reads, phantoms, lost updates and write skew, and how read committed, repeatable read and serializable handle them.
+kw: transaction isolation levels, read committed vs repeatable read, serializable isolation, dirty read phantom read, write skew, mvcc explained, lost update problem
+tags: Databases; Transactions; ACID; Concurrency; SQL; PostgreSQL
+alt: Four-stage concurrency flow from starting two transactions to reading, writing and detecting a conflict
+badge: DATABASES
+t1: Isolation Levels:
+t2: What Can Go Wrong
+s1: Concurrent transactions can see each other in surprising ways unless you
+s2: choose the right guarantee.
+card: Anomalies|Surprises|Dirty read|Phantom|Write skew
+card: Levels|Guarantees|Read committed|Repeatable read|Serializable
+card: Practice|Stay Safe|Short transactions|Locking reads|Retry on conflict
+dt: Concurrent Transaction Flow
+dsub: Start, read, write and commit while the database guards against conflicts
+step: 1. Begin|Pick the isolation level|for the work|Rules Set
+step: 2. Read|See a snapshot or the|latest committed rows|Data View
+step: 3. Write|Lock rows or record|what was read|Change Made
+step: 4. Commit|Succeed or abort and|retry the transaction|Consistent
+take: Defaults differ between databases, so never assume what your level guarantees.
+desc: When many users change data at once, the isolation level decides which surprising effects a transaction may see. This guide explains atomic transactions, dirty reads, non repeatable reads, phantom rows, lost updates, and write skew with concrete examples, then describes read uncommitted, read committed, repeatable read, snapshot, and serializable behaviour, multiversion concurrency control, locking clauses such as select for update, retry loops, deadlocks, how defaults differ between databases, and how to choose without sacrificing correctness or throughput.
+exc: A booking system that sells one seat twice usually has no bug in its queries, only in its assumptions about concurrency. This article shows how two innocent transactions can together break a rule, explains what each isolation level prevents in plain language and provides patterns such as locking reads and conditional updates that keep important invariants intact while the database stays fast, along with advice for testing these races before users find them.
+---
+**Isolation levels** define which effects of other concurrent transactions yours can observe. **Read committed** prevents dirty reads, **repeatable read** or **snapshot** gives a stable view, and **serializable** makes results equal to some one at a time order, possibly by aborting transactions you must retry. Behaviour differs between databases, so check yours. For critical rules such as balances and seats, use conditional updates, `SELECT ... FOR UPDATE` or serializable with retries.
+## Transactions in Brief
+A transaction groups operations so they all succeed or none do, and leaves data consistent and durable. Isolation is the part that concerns concurrency, and the strictest form is also the most expensive.
+## The Anomalies
+A **dirty read** sees uncommitted data. A **non repeatable read** finds a row changed between two reads. A **phantom** is a new matching row appearing. A **lost update** overwrites another's change. **Write skew** happens when two transactions each check a rule, then change different rows that together break it.
+| Level | Dirty read | Non repeatable | Phantom |
+| Read uncommitted | Possible | Possible | Possible |
+| Read committed | No | Possible | Possible |
+| Repeatable read | No | No | Possible by standard |
+| Serializable | No | No | No |
+## How Databases Really Behave
+The standard table is a minimum. PostgreSQL's repeatable read also blocks phantoms through snapshots, while its default is read committed. MySQL's InnoDB default is repeatable read with its own locking rules. Oracle and SQL Server have their own options. Read your vendor documentation.
+## Multiversion Concurrency Control
+Instead of blocking readers, many databases keep old row versions so each transaction sees a consistent snapshot. Writers still conflict with writers. Old versions are cleaned later.
+## A Lost Update Example
+Two requests read a stock of five, each subtracts one and writes four. One sale vanishes. Fix with an atomic statement:
+```
+UPDATE items SET stock = stock - 1
+WHERE id = 7 AND stock > 0;
+```
+Check the affected row count.
+## Locking Reads
+```
+BEGIN;
+SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+COMMIT;
+```
+Other transactions wait until you finish, which preserves your check.
+## Write Skew
+A clinic requires one doctor on call. Two doctors each see the other is on call and both sign off. Neither row conflicts. Serializable isolation detects this, or lock all the relevant rows.
+!fig Begin, read a view, write and commit or retry.
+## Serializable and Retries
+Serializable implementations may abort a transaction with a serialization error. Your code must catch it and run the whole transaction again, so make transactions safe to repeat and avoid external side effects inside them.
+## Deadlocks
+Two transactions waiting for each other are resolved by aborting one. Lock rows in a consistent order and keep transactions short.
+## Long Transactions
+They hold locks and old versions, causing bloat and blocking. Never wait for user input inside a transaction.
+## Optimistic Concurrency
+Add a version column and update only if it is unchanged. If zero rows change, reload and retry. This suits web applications well.
+## Choosing a Level
+Start with the default and protect specific critical operations. Use serializable where rules span many rows and retries are acceptable.
+## Testing Races
+Write tests that run two connections in a controlled order, pausing between steps. Load tests reveal timing issues that code review misses.
+## Distributed Systems
+Across several databases, isolation is harder. Consider idempotency and compensating actions rather than assuming one global transaction.
+## Related Guides
+See [[tech:sqlite-wal-mode-mvcc|SQLite WAL and MVCC]], [[tech:raft-paxos-consensus-quorum|consensus]], [[tech:crdt-conflict-free-replicated-data-types|CRDTs]], [[tech:database-b-tree-index|indexes]] that affect locking and [[tech:idempotency-keys-exactly-once|idempotency keys]] for safe retries.
+???
+What is a dirty read? :: Reading data another transaction has not committed.
+What is write skew? :: Two transactions break a rule by changing different rows after checking it.
+Which level is strongest? :: Serializable.
+Does serializable never fail? :: It may abort transactions that you must retry.
+How do I avoid lost updates? :: Use atomic updates, locking reads or version checks.
+Are defaults the same everywhere? :: No, they differ between databases.
+
+=== tech/idempotency-keys-exactly-once-message-delivery-explained
+title: Idempotency Keys and Exactly Once: Making Retries Safe in Systems
+mt: Idempotency Keys Explained: Safe Retries and Exactly Once
+md: Learn why retries duplicate actions, how idempotency keys and deduplication fix it, what at least once delivery means and why exactly once is subtle.
+kw: idempotency key, exactly once delivery, at least once vs at most once, retry duplicate payment, outbox pattern, deduplication consumer, idempotent api design
+tags: Idempotency; Distributed Systems; API Design; Messaging; Reliability; Payments
+alt: Four-stage safe retry flow from generating a key to recording the request, processing once and returning the saved result
+badge: RELIABILITY
+t1: Idempotency Keys:
+t2: Retry Without Harm
+s1: Networks lose replies, so design operations that can be repeated without
+s2: charging anyone twice.
+card: Problem|Lost Replies|Timeouts|Retries|Duplicates
+card: Key|One Intent|Client creates ID|Server stores result|Replay safe
+card: Messaging|Delivery Modes|At most once|At least once|Dedup consumer
+dt: Safe Retry Workflow
+dsub: Create a key, record it atomically, do the work and replay the stored answer
+step: 1. Key|Client creates a unique|ID per intent|Tagged
+step: 2. Record|Server inserts the key|before acting|Claimed
+step: 3. Process|Apply the change in the|same transaction|Done Once
+step: 4. Replay|Return the saved result|for repeats|Consistent
+take: Design for duplicates to arrive, because sooner or later they will.
+desc: When a request times out you cannot know whether it succeeded, so clients retry and systems can charge a card or send a message twice. This guide explains idempotent operations, idempotency keys, how to store them safely, concurrent duplicates, expiry and request mismatches, delivery guarantees in queues, why exactly once is usually achieved through deduplication, the outbox pattern, safe consumer design, testing with fault injection, and practical advice for APIs that handle payments, orders, and notifications under unreliable networks.
+exc: The network does not tell you whether your request arrived before the connection dropped. Without a plan, the honest choice to retry becomes a double payment. This article explains how to give each intent a unique identity, how a server can safely remember what it already did, what message brokers really promise and how to build consumers that shrug off duplicates, with examples of the race conditions that catch teams who add retries first and think about safety later.
+---
+An operation is **idempotent** if doing it twice has the same effect as doing it once. For actions that are not naturally so, such as creating a payment, clients send a unique **idempotency key**, and the server stores it with the outcome, returning the saved result for repeats. Message systems usually deliver **at least once**, so consumers must deduplicate. True **exactly once** effects come from combining retries, unique keys and atomic storage, not from the network.
+## The Uncertain Failure
+A client sends a request and hears nothing. The server may never have received it, may be processing or may have succeeded while the reply was lost. Retrying risks duplication; not retrying risks loss.
+## Naturally Safe Operations
+Setting a value, deleting a specific item and reading are typically idempotent. Incrementing, appending and creating new records are not.
+| Operation | Idempotent |
+| Set status to paid | Yes |
+| Add 100 to balance | No |
+| Delete order 7 | Usually yes |
+| Send email | No |
+## Designing With Keys
+The client generates a random identifier for each intent, not each attempt, and sends it in a header. The server inserts it with a unique constraint before doing work. If insertion fails, it looks up the earlier outcome.
+```
+POST /payments
+Idempotency-Key: 3f2a9c1e-...
+```
+## Atomicity Matters
+Recording the key and applying the change should happen in one transaction. If recorded separately, a crash between them leaves a key with no effect, or an effect with no key.
+## Concurrent Duplicates
+Two identical requests may arrive together. The unique constraint lets one win; the other should wait or return a conflict asking to retry shortly.
+## Matching the Payload
+Store a hash of the request body. If the same key arrives with different content, reject it, since that signals a client bug.
+!fig Create a key, claim it, process once and replay the answer.
+## Expiry
+Keep keys long enough to cover realistic retry windows, often a day or more, then delete them. Document the window.
+## Delivery Guarantees
+**At most once** may lose messages. **At least once** may duplicate. Claims of exactly once usually apply within a specific system boundary. Read the fine print.
+## Deduplicating Consumers
+Give each message an identifier and record processed ones in the same transaction as the effect. Or make the effect itself idempotent, such as upserting by a business key.
+## The Outbox Pattern
+To update a database and publish an event reliably, write the event to an outbox table in the same transaction, then have a relay publish it. Publishing may repeat, so consumers still deduplicate.
+## External Services
+When calling a payment provider, pass their idempotency feature your key. For emails or texts, record sends before and after, accepting a small ambiguity or choosing providers that deduplicate.
+## Retry Policy
+Retry with exponential backoff and jitter, cap attempts and only retry errors that may be temporary. See [[tech:rate-limiting-algorithms-token-bucket|rate limiting]] for polite clients.
+## Testing
+Drop replies deliberately, send duplicates in parallel, crash between steps and confirm one effect. Such tests find problems ordinary testing misses.
+## Observability
+Log keys and outcomes so support can explain what happened. Alert on many conflicting keys.
+## Common Mistakes
+Generating a new key on each retry, storing keys without a unique constraint, ignoring body mismatch and assuming the queue guarantees once.
+## Related Guides
+Read [[tech:database-transaction-isolation-levels|isolation levels]], [[tech:raft-paxos-consensus-quorum|consensus]], [[tech:crdt-conflict-free-replicated-data-types|CRDTs]], [[tech:upi-lite-vs-upi-123pay|payment systems]] and [[tech:tcp-three-way-handshake|TCP connections]].
+???
+What is an idempotency key? :: A unique ID for one intent that lets servers ignore repeats.
+Can a queue guarantee exactly once? :: Usually only within limits, so deduplicate consumers.
+How long should keys be kept? :: Longer than your retry window.
+Which operations are safe to retry? :: Those that set or delete specific values, and keyed creations.
+Why store the request hash? :: To detect reuse of a key with different data.
+What is the outbox pattern? :: Saving events with data changes and publishing them afterwards.

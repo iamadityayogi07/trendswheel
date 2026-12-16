@@ -1,0 +1,141 @@
+=== tech/dhcp-dora-process-ip-address-lease-renewal-explained
+desc+: A symptom table and a worked example of a home with two routers are included.
+exc+: A symptom table and a worked two router example are included for readers.
+lead+: A symptom table and a two router example further down cover the faults that catch most households.
+## A Worked Example: The Second Router
+A family adds an old router to extend Wi-Fi in an upstairs room, plugging a cable from the main router into one of its normal ports. Some devices then lose internet at random. The cause is two servers answering Discover messages. A laptop sometimes takes its settings from the old router, which hands out a gateway that leads nowhere. Running ipconfig on an affected machine shows a gateway different from the main router. The fix is to switch the second device to access point mode, or to disable its DHCP server, give it a management address on the main subnet outside the pool and connect it by a normal port. After renewing leases, every device shows the same gateway and the random failures stop. This single mistake accounts for a great many mysterious home network complaints.
+| Symptom | Likely cause |
+| Random devices offline | Two DHCP servers |
+| 169.254 address | No reply reaches client |
+| Address conflict notice | Static inside pool |
+| New guests cannot join | Pool exhausted |
+## Planning a Small Network
+Divide the subnet deliberately. Keep a low range for infrastructure with fixed addresses, such as the router, printer and any server, reserve a block for reservations and leave the rest dynamic. A common home subnet has two hundred and fifty four usable addresses, which is plenty, but guest networks in small businesses may need a shorter lease so departed visitors free their addresses quickly. Write the plan in a note with the router login location, so someone else can repair the network when you are away.
+## What the Client Remembers
+A device that has connected before often skips Discover and asks directly to keep its old address with a Request. If the server agrees, the connection is up almost instantly. If the network has changed, the server replies with a NAK and the client starts again from Discover. This is why moving between networks with similar addressing can sometimes cause a brief delay. Releasing and renewing clears the remembered lease when a device clings to stale settings after a router replacement.
+## Options Beyond the Basics
+Servers can send extra options such as the address of a time server, a web proxy discovery address or boot server details for devices that start from the network. Treat proxy related options with care on untrusted networks, since they can steer traffic. In business environments, administrators restrict which options are sent and monitor changes, because one wrong value can affect every machine at its next renewal.
+
+=== tech/arp-spoofing-explained-man-in-the-middle-lan-defense
+desc+: A defender's checklist and a comparison of home and office protections are included.
+exc+: A defender's checklist and a comparison of home and office protections are included for readers.
+lead+: The defender's checklist further down separates the measures that help at home from those that need managed business equipment.
+## Home Versus Office Defences
+A home router rarely offers switch level inspection, so the practical measures are modest: a strong Wi-Fi password, a guest network for visitors, a separate segment for cameras and gadgets where the router supports it, automatic updates and a periodic look at connected devices. An office with managed switches can do much more. It can enable address snooping, inspect ARP messages, restrict unused ports, require authentication before a device joins and log changes centrally. Both benefit from the same rule: do not rely on the local network to be trustworthy. If applications encrypt and verify, a hostile neighbour can cause disruption but cannot quietly read the content.
+| Setting | Home | Office |
+| Guest network | Yes | Yes |
+| Device list review | Monthly | Automated |
+| ARP inspection | Rarely available | Recommended |
+| 802.1X login | Uncommon | Recommended |
+## A Defender's Checklist
+Keep HTTPS only mode on in the browser. Turn off file and printer sharing on public networks. Use a VPN where policy allows. Never accept a certificate warning to get past a page on a shared network. Record the gateway hardware address at home. Change default router passwords. Remove devices you no longer use. Update firmware. Teach family members that a free network with a familiar name may be a fake one set up nearby, which is a different but related risk that the same habits reduce.
+## Fake Access Points
+An attacker need not spoof ARP if they run their own access point with a convincing name. Devices that reconnect automatically may join it. Disable auto join for open networks and confirm the network name with staff. A login page asking for email passwords is a strong warning sign. Mobile data avoids the problem entirely for sensitive tasks.
+## Responding in a Business
+When monitoring reports a changed gateway binding, identify the switch port, isolate it, preserve logs and check the device before reconnecting. Change credentials that may have crossed the segment unencrypted and review why the attacker could reach it, such as an open wall port in a public area. The goal is to fix the gap, not only to remove the device.
+
+=== tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+desc+: A worked smart home example shows how to share one printer safely across two networks.
+exc+: A worked smart home example shows how to share a single printer safely across two networks.
+lead+: A smart home example further down shows how to share a printer between two networks without removing the separation between them.
+## A Worked Example: Printer on a Separate Network
+A household puts cameras, plugs and a printer on an isolated network for safety. Laptops on the main network can no longer find the printer. There are three options. Move the printer back to the main network, which is simplest if it is trusted. Add the printer by its reserved IP address, which works if the firewall allows the print port from the main network to it. Or enable a multicast reflector on the router between the two segments and allow only the printing port from laptops to the printer. The third keeps discovery working while still preventing cameras from reaching laptops. Whichever you choose, test from each device and confirm that the isolated gadgets cannot initiate connections to your computers.
+| Option | Effort | Risk |
+| Move printer | Low | Printer joins trusted side |
+| Add by address | Low | Manual per device |
+| Reflector plus rules | Medium | Needs careful rules |
+## Reading a Service Browser
+A browser tool lists service types such as printing, file sharing, remote login and media casting. Unexpected entries deserve attention: a file share you did not set up or a remote login on a device that should not offer it. Click through to see the host and port, then find the device and disable the service in its settings. This audit takes a few minutes and often reveals forgotten features left enabled from the factory.
+## Caching and Timing
+Answers carry a time to live. Clients keep them to avoid repeating questions, and devices refresh records before they expire. A printer that changes address after a restart may appear broken for a minute while old entries expire. A DHCP reservation avoids the change. If a list looks wrong, toggling Wi-Fi on the client clears its cache.
+## Design Advice for Small Offices
+Name devices by place and function, such as floor two printer, rather than by owner. Keep a short inventory with addresses. Decide which segment each class of device belongs to and document the exceptions you allow. When something disappears, the inventory and a simple ping by address separate a dead device from a discovery problem in moments.
+
+=== tech/virtual-memory-paging-tlb-page-faults-explained
+desc+: A worked reading of memory statistics shows how to tell healthy caching from real pressure.
+exc+: A worked reading of memory statistics shows how to tell healthy caching apart from real memory pressure.
+lead+: A worked reading of real memory statistics further down shows how to tell healthy caching apart from genuine pressure.
+## A Worked Reading of the Numbers
+A Linux server reports sixteen gigabytes total, one gigabyte free, nine gigabytes of cache and eleven gigabytes available. That looks alarming only if you read the free column. Available memory, which counts reclaimable cache, is high, and the swap columns in vmstat are zero, so nothing is wrong. Another server reports half a gigabyte available, a large cache of nearly zero and steady swap activity. Response times are climbing. Here the working set no longer fits, and the right action is to find the process with growing resident memory, restart or fix it and set a sensible limit, or add memory. The difference between the two is not the free figure but available memory and movement to disk.
+| Reading | Healthy | Under pressure |
+| Available | Comfortable | Near zero |
+| Swap activity | Rare | Continuous |
+| Major faults | Low | High |
+| Response time | Stable | Climbing |
+## Memory Leaks and Growth
+A leak is memory a program holds but no longer needs. In long running services the resident size creeps upward over days. Graph it, compare before and after releases and restart as a temporary measure while the fix is found. Not all growth is a leak: caches inside an application may expand until they reach a configured cap. Set those caps explicitly, because defaults sometimes assume the whole machine is available.
+## Why the First Run Feels Slow
+Opening an application after a reboot reads its code and data from storage, which produces many major faults. The second launch is quicker because the page cache already holds the files. Benchmarking without accounting for this gives misleading results, so run a warm up pass or clear caches consistently between measurements.
+## Choosing How Much RAM
+Count the programs you use together, not the largest one alone. Browser tabs, virtual machines and editors add up. If your machine stays responsive with swap near zero during a busy day, you have enough. If it stutters when switching windows, more memory will help more than a faster processor. On machines with soldered memory, buy enough at the start.
+=== tech/dhcp-dora-process-ip-address-lease-renewal-explained
+## Reading a Capture Line by Line
+When you record the exchange, four lines should appear in order. A Discover from 0.0.0.0 to the broadcast address shows the client asking. An Offer from the server address shows the proposed settings, which you can expand to read the gateway and DNS values. A Request from the client names the server it chose, and an ACK confirms. If you see repeated Discover lines with no Offer, the message is not reaching a server or the reply is being blocked, so test with a cable to remove Wi-Fi from the picture and check any firewall or VLAN between them. If Offers arrive from two different addresses, you have found a second server. Noting the hardware address of the unexpected one usually identifies the device by its maker, which tells you which box to unplug.
+## Keeping a Stable Home Network
+Reserve addresses for devices that others connect to, such as a printer, a storage box or a camera recorder, so bookmarks and settings keep working. Leave phones and laptops dynamic. Choose a lease of about a day for a home, which balances stability with recovery after changes. After replacing a router, expect devices to renew gradually; restarting them speeds this up. Keep the old router's settings noted before removing it, especially any reservations and port forwards, so that rebuilding them takes minutes rather than an evening of guesswork and trial and error.
+=== tech/arp-spoofing-explained-man-in-the-middle-lan-defense
+## What the Attack Does Not Give
+It is worth being precise, because fear leads to poor choices. Sitting between you and the router does not reveal the content of a properly encrypted session, and it does not unlock your phone or read files on your laptop. It can show which services you contact, especially if name lookups are unencrypted, and it can interrupt or delay traffic. It can try to present a fake login page over plain connections or a certificate that your browser rejects. Encrypted name lookups reduce what is visible, and a VPN hides nearly all of it from the local network. Knowing these limits helps you choose sensible precautions instead of avoiding public networks altogether or, at the other extreme, assuming that a padlock makes every action safe.
+## Testing Your Own Network Safely
+If you manage a network and want to confirm that protections work, plan it like any security test. Get written permission from the owner, choose a quiet time, use only your own test devices as targets and have a way to restore normal operation quickly. Confirm that inspection features log and block the forged replies, and that legitimate devices with fixed addresses are not dropped. Record the results and repeat after firmware upgrades. Never try this on a shared or public network, even out of curiosity, because it disrupts other people and breaks the law in many places.
+## Teaching Others
+Explain it as someone answering the door and claiming to be the post office. The defence is not to trust every knock, and to seal important letters so that a middle person cannot read them. A short explanation like this helps staff understand why certificate warnings matter.
+=== tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+exc+: Plain advice.
+## Watching the Messages
+A capture filtered to the multicast port shows discovery in action and is a good learning exercise on your own network. Open a printing dialog and you will see a question for the printing service type, followed by answers with instance names, then further questions for the address and port of the chosen one. If questions go out but no answers return, the device is silent, asleep, on another segment or blocked. If answers arrive but the app still shows nothing, the app may lack permission to see the local network, which is a common cause on recent phones. Checking the packets separates a network problem from an application one in minutes and prevents pointless router resets.
+```
+sudo tcpdump -ni any udp port 5353
+```
+## Sleep and Power Saving
+Many printers and smart devices sleep to save energy. Some stop answering multicast while asleep or rely on a helper to answer for them. If a printer is found right after you wake it but not an hour later, look for a power saving or quick wake setting in its menu. Updating firmware often improves this behaviour. Access points may also filter multicast to conserve airtime, with options named differently by each vendor, so read the manual before turning them off.
+## Choosing What to Expose
+On a laptop, review sharing settings and turn off file, screen and remote login services you do not use. Each enabled service is both a convenience and an announcement. Renaming the device to something neutral costs nothing and avoids telling strangers in a cafe your name. Make this review part of setting up any new computer, and again after major system updates, which sometimes re-enable defaults.
+=== tech/virtual-memory-paging-tlb-page-faults-explained
+exc+: Plain advice.
+## Watching Faults in Action
+You can see these ideas with simple tools. Start a large program and watch the major fault column in the process list or the hard faults graph, which spikes as code is read from storage and then settles. Close and reopen it and the second start produces mostly minor faults, since the data is still cached. Allocate a large array in a small script and notice that resident memory does not rise until you write to each page, because the system hands out physical frames only on first use. These experiments make the difference between reserved and resident memory obvious, and they explain why a program can request far more memory than the machine holds without any immediate effect.
+## Locality and Performance
+Because translations and cache lines are reused, programs that touch nearby data run far faster than those that jump around. Walking an array in order is quick; following scattered pointers causes TLB and cache misses even with plenty of free memory. Database designers lay data out to keep related items on the same pages for this reason. If profiling shows time stuck in memory access, improving locality often helps more than a faster processor. Larger pages help only when a program's working set is big enough to exhaust the translation cache.
+## Questions to Ask Before Buying Hardware
+Is swap busy during normal work? Which process holds the most resident memory? Has it grown since last week? Would closing one application cure the slowness? Answering these takes a few minutes and often saves the cost of an upgrade, or confirms that one is worth it.
+=== tech/dhcp-dora-process-ip-address-lease-renewal-explained
+## When the Router Is Replaced
+Internet providers often swap equipment without warning about addressing. A new router may use a different subnet from the old one, so a printer or storage box with a manually typed address becomes unreachable even though it is powered and connected. This is the strongest argument for reservations or automatic settings on devices and against fixed addresses typed by hand. After a swap, list the devices you care about, check each one's address and update bookmarks, printer ports and backup targets. If the old subnet matters, many routers let you change the local network range to match it, which restores everything at once. Do this from a wired computer, since changing the range briefly drops your own connection.
+## Helping Someone by Phone
+When a relative says the internet is broken, ask them to read the address shown in the network settings. A number beginning 169.254 means the router did not answer, so ask them to check the router lights and cables. A normal home address with no internet points further upstream, to the router's connection or the provider.
+=== tech/arp-spoofing-explained-man-in-the-middle-lan-defense
+## Protecting the Services Themselves
+Defences on the network are one side; the applications are the other. Developers should require HTTPS everywhere, send a strict transport security header so browsers refuse to downgrade, mark cookies secure and validate certificates in mobile apps instead of accepting any. Internal tools deserve the same care, because an office network is a shared segment too. Old devices that only speak unencrypted protocols, such as some printers, cameras and industrial controllers, should be isolated so that intercepting them exposes little. Replace plain remote login and file transfer with encrypted versions. Each of these changes reduces what an intruder gains even if the local trust model is abused, and they keep protecting users on networks you do not control at all, from hotel lobbies to trains.
+## A Short Summary
+ARP trusts whoever answers. Assume a neighbour could lie, encrypt what matters, separate untrusted devices and watch for changes you cannot explain.
+=== tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+## Casting and Speakers
+Media casting relies on the same discovery, which is why a television disappears when a phone joins a different band or a guest network. Check that both devices show the same network name, and that the router bridges its bands into one subnet. Mesh systems usually do, but some extenders create a separate network that breaks discovery. Turning off a phone VPN often restores the list immediately, because the VPN routes traffic away from the local segment. If casting works at first and stops after a while, look for battery optimisation killing the app in the background, or a router setting that drops multicast to idle devices. Restarting the television's network stack, by unplugging it for a minute, clears stale records and often brings it back without changing anything else.
+## A Short Summary
+Discovery is a local shout and a local reply. If the two sides cannot hear each other, check the network they are on before blaming the device, and add a reflector only where you truly need one.
+=== tech/virtual-memory-paging-tlb-page-faults-explained
+## Security Through Separation
+Because each process sees its own address space, one program cannot simply read another's memory. The hardware checks every access against permissions in the page table, so a bug in a browser tab is contained unless an attacker finds a further flaw in the kernel. Randomising where code and data are placed makes such flaws harder to use. Marking data pages as non executable stops injected bytes from running as code. These protections cost little and are enabled by default on modern systems, so avoid tools or tutorials that ask you to disable them for a small speed gain. Keeping the operating system updated matters, since memory management code is complex and fixes arrive regularly.
+## A Short Summary
+Addresses are translated, translations are cached, missing pages are fetched and only sustained shortage is a problem. Read available memory and swap activity, not the free column, and measure before you tune.
+=== tech/dhcp-dora-process-ip-address-lease-renewal-explained
+Keeping these notes beside the router password means the next failure is solved from a written record instead of memory, which matters most when the internet is down and you cannot search for help.
+=== tech/arp-spoofing-explained-man-in-the-middle-lan-defense
+## Questions People Often Ask at Work
+Staff sometimes ask whether they are being watched on the office network. An employer that manages devices can inspect traffic through installed certificates and monitoring agents, which is a policy matter and different from a hostile neighbour forging ARP replies. Read the acceptable use policy and assume work networks are monitored. Keep personal banking and private messages on your own phone and mobile data if that concerns you. Others ask whether antivirus software stops the attack. Some security suites warn when the gateway address changes, which is useful, but they cannot control what other devices send on the segment, so the network settings and encryption still carry the weight of the defence.
+=== tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+## Guests and Shared Printers
+Visitors often want to print without joining your main network. Rather than giving out the private password, offer a simple alternative such as emailing the file to you or using a printer's own direct wireless mode, which you can switch off afterwards. Some routers allow a single permitted device to be reached from the guest network, which keeps the rest hidden. Think about what a visitor could see if you opened discovery fully: every share, speaker and camera that announces itself. A narrow exception for one printer is safer than removing isolation for convenience, and it can be removed again when the visit ends.
+=== tech/virtual-memory-paging-tlb-page-faults-explained
+## Phones Follow the Same Ideas
+Mobile systems use virtual memory too, but they rarely swap to storage. Instead they compress idle pages in memory and, when that is not enough, close background apps, which is why a page reloads when you return to it. Phones with more RAM keep more apps alive. Task killer apps usually work against this design, because closing and reopening costs more energy than leaving the system to manage memory itself. If a phone constantly reloads apps during ordinary use, check for one app consuming unusual memory, clear heavy widgets and consider that the device may simply have too little RAM for your habits.
+=== tech/arp-spoofing-explained-man-in-the-middle-lan-defense
+## Keeping the Perspective
+For most people the bigger dangers are reused passwords, fake login pages sent by message and software left without updates. Fixing those protects you on every network, including the ones where a neighbour could try this trick. Treat local network defences as one sensible layer among several, spend effort in proportion to what you stand to lose and revisit the list when your devices or habits change. A calm, layered approach serves better than worry about any single technique, however clever it sounds when first described.
+=== tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+## Writing It Down
+After you get discovery working, record which network each device sits on, its reserved address and any reflector or firewall rule you added. Months later, when a new router arrives or a setting is reset, that short note turns a long evening of trial and error into ten minutes of restoring what worked. Include the date and the reason for each exception, so you can remove rules that are no longer needed instead of accumulating them forever.
+=== tech/virtual-memory-paging-tlb-page-faults-explained
+## Keeping Expectations Realistic
+No setting turns a small memory machine into a large one. Tuning swap or clearing caches by hand usually hides the symptom for a moment and then costs more as the data is read again. Change one thing, measure with the same workload and keep the change only if the numbers improve. That discipline prevents a collection of half remembered tweaks that make later problems much harder to diagnose for you or anyone who helps.

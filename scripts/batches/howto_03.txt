@@ -1,0 +1,321 @@
+=== how-to/how-to-fix-brightness-slider-missing-windows-11
+title: How to Fix a Missing or Greyed Out Brightness Slider in Windows 11
+mt: Fix Missing or Greyed Out Brightness Slider in Windows 11
+md: Brightness slider gone or stuck in Windows 11? Fix the display driver, monitor device, power settings and hotkeys, or control an external screen properly.
+kw: windows 11 brightness slider missing, brightness greyed out, cannot change screen brightness laptop, generic pnp monitor, brightness keys not working, adaptive brightness windows, ddc ci external monitor
+tags: Windows 11; Brightness; Display Driver; Laptop; Monitors; Troubleshooting
+alt: Four-stage brightness repair flow covering driver check, monitor device, power settings and external screen control
+badge: BRIGHTNESS FIX
+t1: Brightness Slider
+t2: Missing? Bring It Back
+s1: Repair the graphics driver and monitor device, check hotkey software and
+s2: use monitor controls for external screens.
+card: Driver|Graphics First|Vendor driver|Not basic adapter|Restart driver
+card: Device|Monitor Entry|Enable PnP monitor|Scan hardware|Roll back updates
+card: Control|Keys and Screens|Hotkey utility|DDC CI for desktop|Night light check
+dt: Brightness Control Repair Pipeline
+dsub: Restore the driver, the monitor device and the hotkey software that drive brightness
+step: 1. Check|Which screen and which|graphics adapter|Scope Known
+step: 2. Driver|Install the laptop maker|graphics package|Slider Returns
+step: 3. Device|Enable and refresh the|monitor in Device Manager|Panel Seen
+step: 4. External|Use DDC CI or the screen|buttons on desktops|Level Set
+take: A slider needs a driver that can talk to the panel, so basic adapters hide it.
+desc: Fix the Windows 11 brightness slider when it is missing, greyed out, or moves without changing the screen. This guide checks whether you are using a laptop panel or an external monitor, restores the correct graphics driver, re-enables the Plug and Play monitor device, repairs hotkey software for function keys, reviews adaptive brightness and power settings, clears night light confusion, and shows how to control desktop monitors through their buttons or software using DDC CI, so you can set comfortable brightness again.
+exc: A vanished brightness slider nearly always points to the display driver or the monitor device entry, especially after an update or a clean install. External screens behave differently, because Windows does not control their backlight directly. This article walks through both cases, explains what each setting actually changes, covers function keys and vendor utilities, and offers safe options for desktop users who simply want a comfortable level without reaching behind the monitor every evening.
+---
+If the **Windows 11 brightness slider is missing** or greyed out on a laptop, install the graphics driver from the laptop maker, then enable the monitor in **Device Manager** and scan for hardware changes. Restart the graphics driver with `Win + Ctrl + Shift + B`, and reinstall the hotkey utility if function keys do nothing. On desktops and external screens, the slider often does not apply at all, so use the monitor buttons or software that speaks DDC CI. The steps below separate these two situations and fix each one.
+## Laptop Panel or External Monitor
+Start by asking which screen you want to dim. Windows controls a built in laptop panel through the graphics driver. An external monitor has its own backlight and menu, so Windows usually shows no slider for it. Seeing no slider on a desktop PC is normal behaviour rather than a fault, unless your monitor software provides one.
+| Setup | What controls brightness | First step |
+| Laptop screen | Graphics driver | Install vendor driver |
+| Laptop with external | Each screen separately | Check each |
+| Desktop monitor | Monitor menu or DDC CI | Use buttons or tool |
+| Virtual machine | Host system | Adjust on the host |
+## Find the Slider in the Right Place
+In Windows 11, open the quick settings panel by clicking the network, volume, and battery icons, or press `Win + A`. The brightness slider appears there and in **Settings > System > Display**. If it is missing in quick settings but present in Settings, choose the pencil icon to edit and add the brightness control. Check both before assuming it is broken.
+## Check the Display Adapter
+Open **Device Manager > Display adapters**. If you see **Microsoft Basic Display Adapter**, the proper driver is not installed, and brightness control disappears. Install the package from your laptop maker's support page for your exact model. Those include panel specific settings that generic drivers miss. After installing, restart and check the slider.
+## Restart or Roll Back the Driver
+Press `Win + Ctrl + Shift + B` to restart the graphics driver. If the slider vanished after an update, open the adapter in Device Manager, choose the Driver tab, and select **Roll Back Driver**. You can pause updates for a short period while you wait for a fixed version. For a deeper reset, use a clean removal in Safe Mode and reinstall, as covered in our [[how-to:how-to-fix-video-tdr-failure|display driver crash guide]].
+## Enable the Monitor Device
+Expand **Monitors** in Device Manager. You should see a Generic PnP Monitor or a named panel. If it shows a down arrow, right click and enable it. If it has a warning, update or uninstall it, then choose **Action > Scan for hardware changes**. A missing or disabled monitor entry stops Windows from knowing there is a panel that can be dimmed.
+!fig Identify the screen, restore the driver, enable the monitor and use external controls.
+## Show Hidden Devices
+Old monitor entries can pile up after docks and projectors. Use **View > Show hidden devices** and remove greyed out monitors you no longer use. Restart and check. This tidies confusion when the system keeps the wrong device active. Avoid deleting anything you do not recognise outside the monitor section.
+## Repair Function Keys and Hotkey Software
+If the slider works but the keys do not, the laptop maker's hotkey utility or system interface driver is missing. Install it from the support page. Some keyboards require the Fn key or an Fn lock toggle. Check the firmware setting for action keys mode. Third party keyboard remapping programs can also swallow these keys, so close them while testing.
+## Adaptive and Content Based Brightness
+Windows may change brightness on its own, which looks like a broken slider. Under **Settings > System > Display > Brightness**, turn off **change brightness automatically** if your device has a light sensor. Also look for the setting that adjusts brightness or contrast based on content, and disable it if colours shift. Vendor apps may add their own automatic modes.
+## Power and Battery Saver
+Battery saver can lower brightness and override your choice. Review **Settings > System > Power and battery**, and the brightness reduction option under battery saver. Also check the advanced power plan display settings. Some plans limit brightness when unplugged, which can look like the slider is stuck.
+## Night Light and HDR
+Night light changes colour temperature, not backlight level, so it cannot replace brightness. With HDR enabled, the SDR content brightness has its own slider, and the usual control may behave differently. Toggle HDR off temporarily to see whether your normal slider returns, then adjust the SDR level to taste if you keep HDR on.
+## Control External Monitors With DDC CI
+Many monitors accept commands over the video cable through a standard called DDC CI. Enable it in the monitor's menu, then use a trustworthy utility that supports it to add a slider on your desktop. Docks and adapters sometimes block these commands, so connect directly when testing. If the tool cannot read the screen, the monitor or cable does not pass the signal.
+## Update Windows and Firmware
+Install cumulative updates and check for a BIOS update on the maker's page. Some panel backlight controls depend on firmware. Follow instructions, keep power connected, and avoid updating during a storm or with a low battery. After updating, test the slider before reinstalling extra tools.
+## System File Repair
+If the display settings page itself misbehaves, run these in an administrator terminal:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+Restart afterwards. This fixes damaged Windows components but not vendor drivers, so install those again if needed.
+## When the Screen Stays Dim
+A very dim screen even at full setting may be a hardware issue: a failing backlight or inverter, or a damaged ribbon cable. Shine a torch at the panel; if you can faintly see the image, the backlight has failed. An external monitor working normally confirms the computer itself is fine, and a repair shop can replace the panel.
+## A Short Order of Work
+1. Confirm which screen you are dimming.
+2. Install the maker's graphics and hotkey drivers.
+3. Enable and rescan the monitor device.
+4. Turn off automatic brightness and check power saver.
+5. Use DDC CI or buttons for external screens.
+6. Suspect hardware if the image is faint at maximum.
+## Comfort and Eye Strain
+Brightness is about matching the room. A screen much brighter than its surroundings tires the eyes, and a very dim one makes you lean in. Set it so a white page looks like paper under your lamp, not like a light source. Add a light behind the monitor in dark rooms. Take short breaks and use night light in the evening if you prefer warmer colour. These habits matter more than any single number on a slider.
+## Keep the Fix in Place
+After the slider returns, note the driver version and keep the installer. Windows may replace it through updates, so if the control vanishes again you can reinstall the working package quickly. Pause optional driver updates if the problem recurs, and report it to the maker with your model number and Windows build from `winver`, which helps them release a fix for everyone with the same laptop.
+???
+Why is my brightness slider missing? :: Usually the graphics driver is missing or basic, or the monitor device is disabled.
+Why can't I change brightness on my desktop monitor? :: Windows normally does not control external backlights. Use the monitor buttons or DDC CI software.
+My brightness keys do nothing. What now? :: Install the laptop maker's hotkey utility and check the Fn lock.
+Does Night light reduce brightness? :: No. It only changes colour warmth.
+Why does brightness change by itself? :: Adaptive or content based brightness, or battery saver, may be adjusting it.
+Could it be a hardware fault? :: Yes. A faint image at maximum brightness suggests a backlight problem.
+
+=== how-to/how-to-fix-windows-11-wont-wake-from-sleep-black-screen
+title: How to Fix Windows 11 Not Waking From Sleep or Showing a Black Screen
+mt: Fix Windows 11 Not Waking From Sleep: Black Screen Fixes
+md: PC stays black after sleep or will not wake? Check Modern Standby, drivers, fast startup, wake devices and power reports to find the real cause safely.
+kw: windows 11 not waking from sleep, black screen after sleep, powercfg requests, modern standby wake problem, disable fast startup, wake on keyboard mouse, sleep study report
+tags: Windows 11; Sleep; Power Management; Drivers; Modern Standby; Hibernation
+alt: Four-stage wake from sleep repair flow covering immediate recovery, power reports, driver updates and power setting changes
+badge: WAKE FROM SLEEP
+t1: PC Will Not Wake
+t2: From Sleep? Fix It
+s1: Recover safely, read the power reports, update drivers and tune sleep and
+s2: wake settings until resume is reliable.
+card: Recover|Get the Screen Back|Restart graphics|Unplug USB gear|Force restart last
+card: Diagnose|Power Reports|sleepstudy report|Wake history|Event Viewer
+card: Tune|Power Settings|Fast startup off|Hibernate option|Device wake rights
+dt: Sleep Resume Troubleshooting Pipeline
+dsub: Recover the session, identify what blocks resume and adjust drivers and power
+step: 1. Recover|Keyboard shortcuts and|removing peripherals|Screen Returns
+step: 2. Report|Run powercfg reports to|see what happened|Cause Narrowed
+step: 3. Update|Chipset, graphics and|firmware from the maker|Resume Fixed
+step: 4. Adjust|Fast startup, hibernate|and device permissions|Stable Sleep
+take: Note exactly when it fails, because lid, timer and overnight sleep can differ.
+desc: Fix a Windows 11 computer that will not wake from sleep, returns to a black screen, restarts instead of resuming, or wakes and then freezes. This guide explains how to recover the session without losing work, the difference between S3 sleep and Modern Standby, how to run powercfg reports, update chipset, graphics, and firmware, adjust fast startup, hibernation, and USB power settings, review which devices may wake the PC, and decide when to use hibernate instead of sleep for reliability.
+exc: A computer that sleeps but will not wake is usually caught by a driver or firmware problem during resume. Sometimes the PC is awake and only the display failed, which changes the fix completely. This article shows how to tell these apart, what the built in reports reveal, which settings most often solve it, and how to choose hibernate or shut down while you wait for a driver update, without resorting to registry hacks or unknown tools.
+---
+If **Windows 11 will not wake from sleep**, first press `Win + Ctrl + Shift + B` to restart the graphics driver, unplug USB devices and docks, and try the power button briefly. If the machine is awake but the screen is dark, it is a display problem. Then update chipset, graphics, and BIOS from the maker, turn off **fast startup**, and run `powercfg /sleepstudy` or `powercfg /lastwake` to find patterns. Using hibernate is a dependable workaround while you diagnose the underlying driver.
+## Is the PC Awake or Asleep
+Listen for fans, watch the power light, and press Caps Lock to see whether its indicator toggles. If the computer responds to keys or you can hear it, the system resumed and the screen did not. If nothing responds, resume itself failed. This single observation decides whether to look at graphics or at power management.
+| What you notice | Likely area | First test |
+| Fans and lights, black screen | Display or graphics | Restart graphics driver |
+| No response at all | Firmware or driver hang | Update BIOS and chipset |
+| Restarts instead of resuming | Crash during resume | Check Event Viewer |
+| Works with lid, fails after hours | Hibernation transition | Test hibernate |
+## Recover Without Losing Work
+Press the graphics shortcut, then `Ctrl + Alt + Delete` and wait. Close and reopen the lid, and unplug external monitors. A short press of the power button often wakes a system. A long press forces power off and should be your last step, because unsaved work is lost. After restarting, save often until the problem is solved.
+## Know Your Sleep Type
+Run this in a terminal:
+```
+powercfg /a
+```
+It lists available states. Many new laptops use **Standby (S0 Low Power Idle)**, called Modern Standby, which keeps parts of the system active. Older machines use **S3**. The fix differs a little, since Modern Standby depends heavily on well behaved drivers and apps.
+## Run the Power Reports
+The built in reports are useful:
+```
+powercfg /sleepstudy
+powercfg /lastwake
+powercfg /requests
+powercfg /devicequery wake_armed
+```
+The sleep study produces an HTML file showing what stayed active. `lastwake` names what woke the computer, `requests` shows apps blocking sleep, and the device query lists hardware allowed to wake it.
+## Read Event Viewer
+Open **Windows Logs > System** and filter for **Kernel-Power** and **Power-Troubleshooter** entries around the failure. A Kernel-Power 41 entry means the system restarted without a clean shutdown. Note the time and compare with sleep study data. Display event 4101 near that time suggests the graphics driver.
+!fig Recover the session, read the reports, update drivers and tune power settings.
+## Update Drivers and Firmware
+Install the chipset, graphics, storage, and network drivers from the laptop or board maker, plus the latest BIOS. Many resume bugs are fixed in firmware. Use mains power and follow instructions. Windows Update alone may lag behind the vendor's releases for resume issues.
+## Turn Off Fast Startup
+Fast startup mixes shutdown and hibernation and can confuse drivers. Open **Control Panel > Power Options > Choose what the power buttons do**, change unavailable settings, and untick **Turn on fast startup**. This does not change sleep itself but removes a common source of odd behaviour after shutting down.
+## Try Hibernate Instead
+Enable it with:
+```
+powercfg /hibernate on
+```
+Then choose hibernate in the power button options. It saves state to disk and powers off, which avoids many resume faults. It takes a few seconds longer and uses some storage. If hibernate works reliably while sleep does not, you have a practical workaround and a useful clue.
+## Stop Devices Waking or Failing
+In Device Manager, open each keyboard, mouse, and network adapter and review the Power Management tab. Uncheck allow this device to wake the computer for items you do not need. Also turn off **USB selective suspend** in advanced power settings if a USB device fails after wake. Unplug docks to test whether they hang resume.
+## Graphics Specific Checks
+If only the display fails, update or roll back the graphics driver, lower refresh rate temporarily, and try another cable for external screens. Our [[how-to:how-to-fix-second-monitor-not-detected|second monitor detection guide]] covers screens that vanish after sleep, and the [[how-to:how-to-fix-windows-11-black-screen|black screen with cursor fix]] helps if the desktop does not load.
+## Software That Prevents Clean Sleep
+Virtualisation tools, VPNs, audio software, and third party security suites can interfere. Perform a clean boot and test sleep a few times. If it works, restore services in groups. Also check scheduled tasks that wake the machine for updates, which can be disabled in the maintenance settings.
+## Check the Storage Drive
+A drive that does not respond fast enough on resume can freeze the system. Update SSD firmware with the maker's tool after backing up, and check health. Disable aggressive link power management in advanced power settings as a test. See our [[how-to:how-to-fix-dpc-watchdog|DPC watchdog guide]] if a blue screen follows resume.
+## Reset the Power Plan
+A damaged plan can cause strange timers. Restore defaults with:
+```
+powercfg -restoredefaultschemes
+```
+Note that this removes custom plans, so record your preferences first. Then set sleep timers again from settings and test.
+## Battery Drain During Sleep
+If the laptop wakes hot or with a flat battery, something kept it busy. The sleep study shows offenders. Our guide to [[how-to:how-to-stop-windows-11-sleep-battery|Modern Standby battery drain]] explains how to reduce background network activity and when hibernate is a better choice for travel.
+## A Short Order of Work
+1. Decide whether the PC is awake.
+2. Update drivers and BIOS.
+3. Turn off fast startup and test.
+4. Run power reports and check logs.
+5. Disable wake and suspend features one at a time.
+6. Use hibernate while waiting for a fix.
+## Track Your Tests
+Write the date, the sleep method, how long it slept, and the result. Sleep problems are intermittent, so one successful wake proves little. After a change, use the computer normally for several days before judging. When you report the fault to the maker, this log and the sleep study report will help them reproduce it and release a proper fix.
+???
+Why does my PC stay black after sleep? :: Often the system woke but the display did not, usually a graphics or cable issue.
+How do I see what woke my computer? :: Run powercfg /lastwake and powercfg /devicequery wake_armed.
+Is Modern Standby different from sleep? :: Yes. It keeps parts active and depends more on drivers and apps.
+Should I turn off fast startup? :: It is a sensible test since it removes a common source of resume faults.
+Is hibernate safe to use instead? :: Yes. It saves to disk and powers off, though it takes a little longer.
+Can a faulty SSD cause it? :: A slow or failing drive can, so check firmware and health.
+
+=== how-to/how-to-fix-iphone-alarm-not-going-off-or-silent
+title: How to Fix an iPhone Alarm That Does Not Ring or Sounds Too Quiet
+mt: Fix iPhone Alarm Not Going Off or Too Quiet: Full Checklist
+md: iPhone alarm silent or missing? Check volume, alarm sound, Sleep schedule, attention features, Bluetooth audio and updates, then test before you rely on it.
+kw: iphone alarm not going off, iphone alarm no sound, iphone alarm volume low, attention aware features alarm, sleep schedule alarm iphone, alarm plays through bluetooth, iphone alarm troubleshooting
+tags: iPhone; Alarm; iOS; Sound Settings; Focus; Troubleshooting
+alt: Four-stage iPhone alarm repair flow covering volume and tone, Sleep schedule, attention features and testing
+badge: IPHONE ALARM FIX
+t1: iPhone Alarm Silent
+t2: or Too Quiet? Fix It
+s1: Set the ringer volume, pick a real tone, check the schedule and attention
+s2: features, then run a test alarm tonight.
+card: Sound|Volume and Tone|Ringer slider up|Pick a loud tone|Not set to None
+card: Settings|Hidden Lowering|Attention aware|Sleep schedule|Focus rules
+card: Test|Prove It Works|Two minute alarm|Lock the phone|Keep a backup
+dt: iPhone Alarm Troubleshooting Pipeline
+dsub: Check sound and tone, review schedules and features, then verify with a test
+step: 1. Volume|Raise ringer and alerts|and check alarm tone|Audible Setting
+step: 2. Alarm|Confirm time, repeat days|and enabled switch|Schedule Right
+step: 3. Features|Attention aware, Sleep,|Bluetooth and Watch|No Muting
+step: 4. Test|Set a near alarm and|lock the screen|Proven Working
+take: The ringer volume controls alarms, so a low slider means a quiet wake up.
+desc: Fix an iPhone alarm that does not go off, rings very quietly, only vibrates, or plays through headphones or a watch instead. This guide covers ringer and alarm volume, choosing an audible tone, repeat days and time zones, the Sleep schedule in Health, Attention Aware features that lower volume, Focus modes, Bluetooth devices, Apple Watch mirroring, software updates, and a safe way to reset settings, ending with a quick test routine and backup options so important mornings are never left to chance.
+exc: A missed alarm can ruin a day, and the reason is often a small setting. The iPhone uses the ringer level for alarms, can lower sound if it thinks you are looking at it, and follows a separate Sleep schedule. This article explains each of these, how to test safely, what happens with headphones and a watch, and how to set a backup so that an update or a mistaken tap does not leave you asleep before an exam, flight or shift.
+---
+If your **iPhone alarm is not going off** or is very quiet, raise the **Ringtone and Alerts** volume under **Settings > Sounds and Haptics**, open the alarm and check that a sound is selected rather than None, confirm the time, repeat days, and toggle, then turn off **Attention Aware Features** as a test. Review your Sleep schedule and Bluetooth devices. Set a test alarm two minutes ahead with the phone locked. These steps fix most silent or weak alarms without resetting anything.
+## Check the Volume That Matters
+Alarm loudness follows the ringtone and alert volume, not the media volume you use for music. Open **Settings > Sounds and Haptics** and drag the slider. You can also enable **Change with Buttons** so side buttons adjust it, but then remember that pressing them while the screen is off can lower it accidentally. The silent switch does not silence alarms set in the Clock app.
+| Symptom | Likely cause | Fix |
+| No sound, only vibration | Tone set to None | Choose a tone |
+| Very soft | Ringer slider low | Raise it |
+| Fades when you move | Attention features | Turn off to test |
+| Plays in earbuds | Bluetooth output | Disconnect |
+| Wrong time | Time zone or repeat | Edit the alarm |
+## Inspect the Alarm Itself
+Open **Clock > Alarms**, tap Edit, and open the alarm. Check the time and AM or PM, the repeat days, the label, the sound, and whether snooze is on. Make sure the green toggle is on. A one time alarm turns itself off after it rings, which surprises people who expected it to repeat.
+## Choose a Reliable Sound
+Some tones start gently or are quiet by design. Choose a distinct built in sound and test it at full length. Avoid relying on a streaming song as an alarm, because it may need a network connection or a subscription and can fail silently. If you use a custom tone, confirm it still exists after a restore.
+## Sleep Schedule in Health
+The **Sleep** feature has its own wake alarm, set in the Health app or Clock under Sleep and Wake Up. It can override your expectations, for example by ringing only on chosen days or with a different sound and volume. Open it and check the next alarm, the days, and the volume. If you do not use it, turn the schedule off and set ordinary alarms.
+## Attention Aware Features
+When an iPhone with Face ID senses you looking at it, it may lower the alert volume. Open **Settings > Face ID and Passcode** and turn **Attention Aware Features** off as a test. If the alarm is consistently loud afterwards, keep it off or keep your phone out of view while sleeping. This is a common cause of an alarm that starts loud and drops.
+!fig Raise ringer volume, verify the alarm, check schedules and features, then test.
+## Focus Modes and Do Not Disturb
+Focus modes do not normally silence Clock alarms, but automation or a third party alarm app may be affected. If you rely on an app, allow its notifications in the Focus settings and check its own permissions. Keep a Clock alarm as a backup, since it is more reliable than apps that depend on background activity.
+## Bluetooth, Headphones and Speakers
+Alarms can also play through connected headphones or speakers. If they are across the room or switched off but still connected, you may hear little. Disconnect them before sleeping, or check the audio route in Control Center. Test with the speaker you normally sleep beside.
+## Apple Watch Behaviour
+If you wear a watch overnight, the alarm may tap your wrist instead of sounding on the phone, especially with mirroring on. In the Watch app, review alarm notifications and turn mirroring off if you want the phone to ring. A watch on a charger beside you can also ring separately, so decide which device is in charge.
+## Software Updates and Restarts
+Bugs in a particular iOS release can affect alarms. Update under **Settings > General > Software Update**, then restart the phone. Delete and recreate the alarm after the update if it behaves oddly. Keep automatic updates from installing just before an early start, or check the alarm afterwards.
+## Time and Region
+Turn on **Set Automatically** under Date and Time, especially when travelling. A manual time or wrong time zone moves your alarm. After crossing zones, open the Clock app once and confirm the next alarm time shown on the lock screen or Sleep widget is what you expect.
+## Storage and Low Power Mode
+Very full storage can cause odd app behaviour, so keep a few gigabytes free. Low Power Mode does not normally stop Clock alarms, but a dead battery does, so charge overnight. A phone that powers off will not ring, and a damaged cable or charger can leave you with less charge than you expect.
+## Test Properly
+Create a temporary alarm two or three minutes ahead, lock the screen, and place the phone where you usually do. Listen for the full sound and check snooze. Repeat with headphones disconnected and the phone face down. A passed test tells you settings are sound; then delete the test alarm.
+## Reset Settings as a Last Step
+If nothing works, **Settings > General > Transfer or Reset iPhone > Reset > Reset All Settings** restores defaults without erasing your files. You will need to reenter Wi-Fi passwords and preferences. Back up first. If the speaker is silent in all apps and calls, see a repair centre instead.
+## Keep a Backup for Big Days
+For exams, flights, and medicine times, set a second device or an old fashioned clock, and ask someone to call if the stakes are high. Plug the phone in and place it out of arm's reach so snoozing needs effort. A backup is not distrust of the phone; it is simply planning for the one morning when something changes without warning.
+## Speaker and Hardware Checks
+Play a ringtone preview under Sounds and Haptics. If it sounds thin or crackles, clean the speaker grille gently with a soft dry brush and remove any case that covers it. Water exposure can temporarily muffle sound; let the phone dry before testing. If previews are silent while other sound works, restart, and if it persists, ask for a hardware check, because no setting can repair a damaged speaker.
+???
+Why is my iPhone alarm so quiet? :: Alarms follow the ringtone volume, and Attention Aware Features can lower it when you face the phone.
+Does the silent switch mute alarms? :: Clock app alarms normally still sound, but check the selected tone and volume.
+Why did my alarm ring only in my headphones? :: A connected Bluetooth device can take the audio. Disconnect it before sleeping.
+What is the Sleep alarm? :: A separate wake up alarm set in the Sleep schedule with its own settings.
+Will resetting all settings delete photos? :: No, but it resets preferences such as Wi-Fi passwords.
+Is a third party alarm app reliable? :: Built in Clock alarms are generally safer, so keep one as a backup.
+
+=== how-to/how-to-fix-iphone-stuck-on-apple-logo-boot-loop
+title: How to Fix an iPhone Stuck on the Apple Logo or Restarting in a Loop
+mt: Fix iPhone Stuck on Apple Logo or Boot Loop Without Data Loss
+md: iPhone frozen on the Apple logo? Force restart, update through a computer in recovery mode, try restore only if needed, and protect your data first.
+kw: iphone stuck on apple logo, iphone boot loop, iphone recovery mode update, force restart iphone, itunes finder restore, dfu mode iphone, iphone restarting constantly
+tags: iPhone; iOS; Boot Loop; Recovery Mode; Data Safety; Troubleshooting
+alt: Four-stage iPhone boot loop repair flow from force restart to recovery mode update, restore and hardware service
+badge: APPLE LOGO LOOP
+t1: iPhone Stuck on
+t2: the Apple Logo? Fix It
+s1: Force restart, update in recovery mode to keep data, restore only if you
+s2: must and recognise hardware faults early.
+card: Restart|Force It First|Button sequence|Charge the phone|Wait a while
+card: Recover|Update First|Computer and cable|Choose Update|Keeps data
+card: Decide|Restore or Repair|Restore erases|Check backups|Seek service
+dt: iPhone Boot Loop Recovery Pipeline
+dsub: Try the gentlest fix first and only move to erasing when data is safe
+step: 1. Restart|Force restart and charge|for half an hour|Loop May Clear
+step: 2. Update|Recovery mode with a|computer, choose update|Data Kept
+step: 3. Restore|Erase and reinstall, then|recover from backup|System Fresh
+step: 4. Service|Persistent loops point to|battery or board faults|Expert Help
+take: Choose Update before Restore, because Restore erases everything on the phone.
+desc: Fix an iPhone that is stuck on the Apple logo, shows a progress bar forever, or restarts again and again. This guide explains how to force restart each model, charge correctly, use a Mac or Windows computer to update in recovery mode while keeping data, when to restore, what DFU mode is, how to check for existing iCloud or computer backups, deal with low storage after an update, avoid risky third party tools, and recognise battery or logic board faults that need professional repair.
+exc: A phone that never passes the Apple logo looks dead, but it can often be revived without losing anything. The key is to try methods in the right order, starting with a force restart and an update through a computer, and only erasing if those fail and you accept the data loss. This article gives button sequences, computer steps, warnings about tools that promise too much, and the signs that the problem is hardware rather than software.
+---
+If your **iPhone is stuck on the Apple logo** or boot looping, first **force restart** it and leave it charging for at least thirty minutes. If that fails, connect it to a computer, enter **recovery mode**, and choose **Update**, which reinstalls iOS without erasing your data. Only choose **Restore** if Update fails and you have a backup or accept losing what is not backed up. Loops that continue after a clean restore usually mean a hardware fault, so take the phone for service.
+## Understand What Is Happening
+During startup the phone loads the system in stages. An interrupted update, a damaged file, a full storage volume, a faulty battery, or a broken component can stop that process. The logo stays on screen or the phone restarts repeatedly. A software cause can usually be fixed with a computer. A hardware cause cannot.
+| Behaviour | Likely cause | Approach |
+| Stuck after update | Interrupted install | Recovery Update |
+| Loop with low battery | Power problem | Charge and test |
+| Loop after drop or water | Hardware damage | Service |
+| Progress bar frozen | Failed restore | Retry or repair |
+| Shows cable icon | In recovery mode | Connect computer |
+## Force Restart by Model
+For iPhone 8 and later: press and quickly release volume up, press and quickly release volume down, then hold the side button until the Apple logo appears, and keep waiting. For iPhone 7: hold volume down and the sleep button together. For iPhone 6s and earlier: hold the home and power buttons. This does not erase anything.
+## Charge and Wait
+Use a known good cable and charger, plug in for half an hour, and try again. A deeply drained battery can show the logo briefly and shut down. Some updates take a long time, especially after many apps. If a progress bar moves at all, leave it for an hour before interrupting.
+## Prepare a Computer
+Use a Mac with Finder, or a Windows PC with Apple Devices or iTunes, fully updated. Use an original or certified cable and plug directly into the computer, not through a hub. Make sure the computer has enough free space and a stable internet connection, since it downloads the iOS image.
+!fig Force restart, update in recovery mode, restore only if needed, then seek repair.
+## Enter Recovery Mode
+Connect the phone. For iPhone 8 and later, quick press volume up, quick press volume down, then hold the side button until the recovery screen appears, showing a cable and computer. Do not release at the Apple logo. For iPhone 7 hold volume down and sleep. For older models hold home and power. The computer then offers options.
+## Choose Update First
+When the computer asks, choose **Update**. It tries to reinstall iOS while keeping your files. Let it download and finish. If the download takes more than fifteen minutes, the phone may leave recovery mode, so repeat the button sequence. A successful update often ends the loop with everything intact.
+## Restore Only When Needed
+If Update fails twice, **Restore** erases the device and installs a clean system. Afterwards you can set up from an iCloud or computer backup. Confirm a recent backup exists first: check the Apple account's iCloud backups on another device, or the backup list on your computer. Without one, photos and messages not synced elsewhere will be lost.
+## DFU Mode as a Deeper Restore
+Device firmware update mode restores even the low level software and shows a black screen. The button timing is precise and varies by model. It erases the phone. Use it only after standard recovery restore fails, and follow instructions for your exact model carefully.
+## Error Codes During Restore
+The computer may show numbers. Many relate to cable, port, security software, or network blocking. Try another cable and port, restart the computer, pause security tools temporarily, and update the software. Errors that repeat on several computers and cables point toward the phone's hardware.
+## Storage Too Full
+An update that ran out of space can cause a loop. Recovery Update usually resolves it. Once the phone starts, free several gigabytes, remove large downloads, and offload unused apps. Our [[how-to:how-to-fix-iphone-storage-system-data|iPhone system data guide]] explains what takes space and how to clear it safely.
+## Avoid Third Party Repair Tools
+Many programs advertise one click boot loop repair and ask for payment. Some are harmless wrappers around Apple's process, others collect data or fail halfway. Apple's Finder or iTunes already offers Update and Restore for free. Do not jailbreak or flash unofficial firmware to fix a loop.
+## Recognise Hardware Faults
+Suspect hardware if the phone fell or got wet before the loop began, the battery is swollen, the back glass lifts, the phone heats strongly, or restore fails on two computers. A faulty battery, charging port, or board component can trigger restarts. Stop charging a swollen device and get it inspected.
+## Protect Your Data
+If the information matters, ask a qualified repairer about data recovery before restoring. Do not repeatedly force restarts on a phone with liquid damage, since corrosion grows. Note your passcode and Apple account details, because activation lock needs them after a restore.
+## After the Phone Starts
+Update to the latest release, check battery health under Settings, and review storage. Make a fresh backup. If loops return, note when they happen, such as after installing a particular app or while charging, and take that record to support. Turn on iCloud backup so a future problem does not put photos at risk.
+## Prevent Another Loop
+Update on Wi-Fi with power connected and storage free. Do not unplug during installation. Use certified chargers and replace damaged cables. Back up before major releases. These habits turn a boot loop from a disaster into a short inconvenience.
+???
+Will updating in recovery mode erase my data? :: No, Update is designed to keep it, though a backup is always wise.
+What is the difference between Update and Restore? :: Update reinstalls iOS keeping files; Restore erases the phone and installs fresh.
+How long should I leave a progress bar? :: At least an hour if it moves, before interrupting.
+Can a bad battery cause a boot loop? :: Yes. Failing batteries or charging faults can cause repeated restarts.
+Do I need paid repair software? :: No. Finder, Apple Devices or iTunes provides the recovery options.
+Why does restore show an error code? :: Cables, ports, network or security software are common causes, or hardware faults.

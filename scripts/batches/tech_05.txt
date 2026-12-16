@@ -1,0 +1,308 @@
+=== tech/websockets-vs-server-sent-events-vs-long-polling-explained
+title: WebSockets vs Server-Sent Events vs Long Polling: Real Time Web Options
+mt: WebSockets vs Server-Sent Events vs Long Polling Explained
+md: Compare WebSockets, Server-Sent Events and long polling. Learn how each works, reconnection, proxy and scaling issues and which fits your real time feature.
+kw: websockets vs sse, server sent events explained, long polling, real time web app, websocket scaling, eventsource reconnect, http streaming
+tags: WebSockets; Server-Sent Events; Real Time; HTTP; Web Development; Scaling
+alt: Four-stage real time flow from opening a connection to pushing events, handling drops and resuming the stream
+badge: REAL TIME WEB
+t1: WebSockets vs SSE
+t2: vs Long Polling
+s1: Three ways to push updates to a browser, with very different costs when the
+s2: network misbehaves.
+card: Polling|Long Wait|Ordinary HTTP|Server holds|Simple fallback
+card: SSE|One Way Push|Text stream|Auto reconnect|Server to client
+card: WebSocket|Two Way|Full duplex|Low overhead|Custom protocol
+dt: Real Time Update Flow
+dsub: Open the channel, push events, survive drops and resume where you left off
+step: 1. Connect|Browser opens a request|or upgrade|Channel Open
+step: 2. Push|Server sends messages as|events happen|Fresh Data
+step: 3. Drop|Network breaks and the|client notices|Reconnect
+step: 4. Resume|Send last seen ID to|fill the gap|No Loss
+take: Pick the simplest channel that meets the direction and frequency you need.
+desc: Chat messages, live scores, and progress bars need the server to speak without being asked, and there are three common ways to do it. This guide compares long polling, Server-Sent Events, and WebSockets, explains the handshake, message direction, reconnection, resuming missed events, proxy and load balancer pitfalls, authentication, scaling across several servers, back pressure, mobile battery impact, and a simple decision table so you can choose the right tool instead of adding complexity your feature does not need.
+exc: Many teams reach for WebSockets by habit, then spend weeks handling reconnection and proxies for a feature that only sends updates one way. This article describes how each approach behaves, what happens when a connection drops, how to keep messages from being lost and how infrastructure affects long lived connections. It includes small code examples and a choice guide based on how often data flows and whether the browser needs to reply.
+---
+Use **Server-Sent Events** when the server pushes updates one way, such as notifications or progress; it runs over ordinary HTTP and reconnects automatically. Use **WebSockets** when both sides send frequently, such as chat or collaborative editing. Use **long polling** as a simple fallback: the server holds a request until there is news. Whatever you choose, plan for dropped connections, resume from the last seen event, and check that proxies allow long lived streams.
+## Why Plain Requests Fall Short
+HTTP traditionally waits for the client to ask. Asking every second wastes requests and still shows data late. Push techniques keep a path open so updates arrive as they happen.
+## Short and Long Polling
+Short polling repeats requests on a timer. **Long polling** sends a request that the server holds open until data exists or a timeout passes; the client then immediately asks again. It works almost everywhere but creates overhead per message.
+| Feature | Long polling | SSE | WebSocket |
+| Direction | Client pulls | Server to client | Both |
+| Protocol | HTTP | HTTP stream | Upgrade to ws |
+| Auto reconnect | Manual | Built in | Manual |
+| Binary data | Possible | Text only | Yes |
+## Server-Sent Events
+The server responds with `text/event-stream` and writes events as lines.
+```
+id: 42
+event: price
+data: {"symbol":"ABC","value":101}
+```
+The browser's EventSource handles parsing and reconnects, sending the last event identifier so the server can resume.
+```
+const es = new EventSource('/stream');
+es.addEventListener('price', e => render(JSON.parse(e.data)));
+```
+## SSE Limits
+It only sends from server to client, text only, and under HTTP/1.1 browsers limit connections per host, so many tabs can exhaust them. HTTP/2 multiplexing relieves this.
+## WebSockets
+A WebSocket begins as an HTTP request with an upgrade header, then becomes a persistent two way channel with small frames. It suits frequent messages in both directions. You design your own message format and handle reconnection, heartbeats and resume.
+```
+const ws = new WebSocket('wss://example.com/chat');
+ws.onmessage = e => show(e.data);
+ws.send(JSON.stringify({type: 'msg', text: 'hi'}));
+```
+Always use `wss`, the encrypted form.
+!fig Connect, push, reconnect after drops and resume.
+## Heartbeats and Timeouts
+Idle connections are closed by proxies, load balancers and mobile networks. Send a small ping periodically and treat silence as failure. For SSE, comment lines keep the stream alive.
+## Proxies and Buffering
+A reverse proxy may buffer streaming responses, delaying events until a buffer fills. Disable buffering for stream paths and raise read timeouts. WebSockets need upgrade headers passed through.
+## Reconnection Done Well
+Back off with jitter so thousands of clients do not reconnect at once after a restart. Give each event an identifier and keep a short history so clients can catch up. Make handling idempotent so repeats are harmless.
+## Authentication
+Cookies are sent on the initial request, so check the origin to prevent cross site connection hijacking. Browser WebSocket APIs cannot set custom headers, so use a short lived token or cookie carefully, never a long secret in the URL.
+## Scaling Across Servers
+A message published on one server must reach clients on others. A publish and subscribe system or message broker fans it out. Connection counts consume memory and file descriptors, so measure limits and balance connections.
+## Back Pressure
+A slow client accumulates unsent data. Set limits, drop or coalesce stale updates such as price ticks, and close hopeless connections.
+## Mobile Considerations
+Frequent messages keep radios awake and drain battery. Batch updates and use platform push notifications for events when the app is closed.
+## Choosing
+Occasional server updates: SSE or even polling. Interactive two way: WebSocket. Restricted networks: long polling fallback. Start simple and upgrade when measurements demand it.
+## Testing
+Disconnect the network, restart servers and add latency. Confirm no events are lost or duplicated in the user interface.
+## Related Guides
+See [[tech:http3-quic-protocol-explained|HTTP/3]], [[tech:http2-vs-http3-hpack|multiplexing]], [[tech:webrtc-ice-stun-turn|WebRTC]], [[tech:rate-limiting-algorithms-token-bucket|rate limiting]] and [[tech:idempotency-keys-exactly-once|idempotent processing]].
+???
+Is SSE better than WebSockets? :: For one way updates it is simpler; for two way chat use WebSockets.
+Does SSE reconnect by itself? :: Yes, and it can send the last event ID.
+Why are my events delayed? :: A proxy may be buffering the stream.
+What is long polling? :: A request held open until data is ready, then repeated.
+Do WebSockets work through firewalls? :: Usually over port 443 with TLS, though some networks interfere.
+How do I avoid lost messages? :: Number events and replay from the last seen ID.
+
+=== tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+title: UTF-8 and Unicode Explained: Fix Garbled Text and Question Marks
+mt: UTF-8 and Unicode Explained: Fix Garbled Text for Good
+md: Learn the difference between Unicode and UTF-8, how characters become bytes, why mojibake and question marks appear and how to set encodings correctly.
+kw: utf-8 explained, unicode vs utf-8, mojibake fix, byte order mark, utf8mb4 mysql emoji, hindi text shows question marks, character encoding
+tags: UTF-8; Unicode; Encoding; Web Development; Databases; Debugging
+alt: Four-stage text flow from a character to its code point, encoded bytes and correct display
+badge: TEXT ENCODING
+t1: UTF-8 and Unicode:
+t2: No More Garbled Text
+s1: One character, one code point, one or more bytes, and the same setting at
+s2: every hop.
+card: Code Point|Abstract Number|U+0041 is A|Unicode table|Not bytes
+card: Encoding|Bytes On Disk|UTF-8 1 to 4|ASCII compatible|BOM optional
+card: Consistency|Every Layer|File|Database|HTTP header
+dt: Text Round Trip
+dsub: Pick UTF-8, store it, declare it and read it back the same way
+step: 1. Character|Letter or emoji has a|code point|Identity
+step: 2. Encode|Turn code points into|UTF-8 bytes|Bytes
+step: 3. Declare|Tell readers the bytes|are UTF-8|Agreement
+step: 4. Decode|Display using the same|encoding|Correct Text
+take: Garbled text almost always means two layers disagreed about the encoding.
+desc: Strange symbols, boxes, and question marks usually come from software disagreeing about how text is stored as bytes. This guide explains the difference between Unicode and UTF-8, code points and combining characters, byte lengths, the byte order mark, why mojibake happens, correct settings for HTML, HTTP headers, files, spreadsheets, and databases including the MySQL utf8mb4 trap, how to repair damaged text safely, string length surprises with emoji and Indian scripts, and tests to run before shipping multilingual features.
+exc: A name shown as a string of odd symbols is a sign that bytes were read with the wrong rules. This article explains how characters are represented, shows the typical patterns of corruption and what they reveal, and lists the settings that keep text intact from the form field to the database and back. It also covers why counting characters is harder than it looks and how to avoid truncating a letter in half.
+---
+**Unicode** gives every character a number called a **code point**, while **UTF-8** is a way to write those numbers as bytes, using one to four of them and staying compatible with plain ASCII. Garbled text (mojibake) appears when text written in one encoding is read as another. Use **UTF-8 everywhere**: files, HTTP headers, HTML, database tables and connections. In MySQL choose **utf8mb4**, not the older three byte utf8.
+## Characters and Code Points
+The letter A is U+0041, the rupee sign is U+20B9. A code point is an identity, not a storage format. Some visible symbols are built from several code points, such as a base letter plus a combining mark.
+## How UTF-8 Encodes
+| Range | Bytes |
+| U+0000 to U+007F | 1 |
+| U+0080 to U+07FF | 2 |
+| U+0800 to U+FFFF | 3 |
+| U+10000 and above | 4 |
+English text takes one byte per letter. Devanagari takes three per code point, and many emoji take four.
+## Why Mojibake Happens
+Bytes carry no label. If UTF-8 bytes for an accented letter are read as a single byte encoding, one character becomes two odd ones. Saving and re saving in the wrong mode can stack the damage. Question marks or replacement symbols usually mean a conversion lost information.
+## Declaring Encoding on the Web
+```
+Content-Type: text/html; charset=utf-8
+<meta charset="utf-8">
+```
+Put the meta tag early in the head. The HTTP header takes precedence, so keep them consistent.
+## Files and Editors
+Save source and data files as UTF-8. A **byte order mark** at the start is optional in UTF-8 and can break scripts, shell files and some parsers. Choose without BOM unless a tool requires it.
+!fig Character to code point, to bytes, declared and decoded correctly.
+## The MySQL Trap
+The older `utf8` character set in MySQL stores at most three bytes per character, so four byte characters fail. Use `utf8mb4` for tables and set the connection charset too.
+```
+ALTER TABLE posts CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+SET NAMES utf8mb4;
+```
+Back up before converting, and check data first.
+## Spreadsheets and CSV
+Spreadsheet programs may guess the wrong encoding when opening a CSV. Import through the data menu and choose UTF-8, or include a BOM if the recipient's tool needs it.
+## Length and Truncation
+Byte length, code point count and visible characters differ. Cutting a byte string mid character produces invalid data. Truncate by grapheme clusters where users see the result, especially for names and messages.
+## Normalisation
+An accented letter may be a single code point or a base plus mark. They look identical but compare as different. Normalise to a single form such as NFC before storing or comparing.
+## Repairing Damaged Text
+Identify which wrong decoding happened, then reverse it once, on a copy. If characters were replaced by question marks, the original is lost and must come from a backup.
+## Sorting and Case
+Collation decides order and comparison. Case rules vary by language. Test with your users' languages rather than assuming English behaviour.
+## Security Angles
+Lookalike characters can spoof names and links. Restrict usernames to chosen scripts and normalise before checking uniqueness. Reject invalid byte sequences at input.
+## Programming Habits
+Decode bytes into strings at the boundary, work with strings inside and encode once on output. State the encoding explicitly when opening files.
+## Testing
+Use a test string with accents, Devanagari, Chinese and emoji. Send it through forms, storage, exports and email. Compare byte for byte.
+## Related Guides
+See [[tech:zstd-vs-lz4-vs-gzip|compression]] for how text shrinks, [[tech:sqlite-wal-mode-mvcc|SQLite]], [[tech:database-b-tree-index|indexes]], [[tech:http-caching-headers-cache-control-etag|HTTP headers]] and [[tech:content-addressable-storage-merkle-dags|hashing content]].
+???
+Is Unicode the same as UTF-8? :: No, Unicode numbers characters and UTF-8 encodes them as bytes.
+Why do I see odd symbols instead of accents? :: Text was read with the wrong encoding.
+What is utf8mb4? :: MySQL's full four byte UTF-8 character set.
+Do I need a byte order mark? :: Usually not for UTF-8.
+Why is emoji length two or more? :: Some languages count code units, not visible characters.
+Can question marks be recovered? :: Often not, restore from a good copy.
+
+=== tech/power-over-ethernet-poe-802-3af-at-bt-wattage-explained
+title: Power over Ethernet Explained: PoE Standards, Wattage and Cabling
+mt: Power over Ethernet Explained: 802.3af, at, bt and Wattage
+md: Understand PoE standards, power budgets, injectors and switches, cable limits, passive PoE risks and how to choose gear for cameras and access points.
+kw: poe explained, 802.3af 802.3at 802.3bt, poe wattage, poe injector vs switch, power budget calculation, passive poe danger, ip camera cabling
+tags: PoE; Networking; Ethernet; Hardware; Cameras; Access Points
+alt: Four-stage PoE flow from detecting a device to classifying it, supplying power and monitoring the budget
+badge: ETHERNET POWER
+t1: PoE: Power and Data
+t2: on One Cable
+s1: Run cameras and access points without extra sockets, if the budget, standard
+s2: and cable all fit.
+card: Standards|Power Levels|802.3af|802.3at|802.3bt
+card: Sources|Supply Power|PoE switch|Injector|Midspan
+card: Safety|Negotiate First|Detection|Classification|Avoid passive mixups
+dt: PoE Negotiation Flow
+dsub: Detect a compatible device, classify its need, power it and watch the budget
+step: 1. Detect|Switch checks for a|valid signature|Safe Check
+step: 2. Classify|Device states how much|power it needs|Allocation
+step: 3. Power|Voltage applied over|the cable pairs|Device On
+step: 4. Monitor|Track draw against the|switch budget|Stable
+take: Add up the watts of every device before buying the switch, not after.
+desc: Power over Ethernet delivers electricity and data through the same network cable, which simplifies installing cameras, access points, and phones. This guide explains the IEEE standards and their wattage, detection and classification, power sourcing equipment and powered devices, switch power budgets, injectors and splitters, cable category and distance limits, heat in bundles, the risk of passive non standard PoE, calculating requirements, surge and outdoor considerations, and troubleshooting when a device reboots or never starts.
+exc: One cable to a ceiling access point is neat until the camera reboots every night or the switch refuses to power a new device. This article explains the standards, what each level can supply, why the number on the box is not the whole story and how to plan a budget with margin. It also warns about non standard power injectors that can damage equipment and lists checks to run before blaming the device.
+---
+**Power over Ethernet (PoE)** sends power along the same twisted pair cable as data. The IEEE standards are **802.3af** (up to about 15.4 W at the source), **802.3at or PoE+** (up to about 30 W) and **802.3bt** (up to about 60 W or 90 W). Standard equipment checks the device before applying power. Make sure the switch or injector matches the device, the total draw fits the switch **power budget** and cables stay within 100 metres. Avoid non standard **passive PoE** unless the maker specifies it.
+## Why Use PoE
+A single cable avoids placing sockets near ceilings and walls, allows central battery backup and lets you restart a device from the switch.
+## The Roles
+**Power sourcing equipment** (a PoE switch or injector) supplies power. A **powered device** such as a camera accepts it. A splitter can separate power and data for equipment without PoE.
+| Standard | Source power | Device receives |
+| 802.3af | 15.4 W | About 12.95 W |
+| 802.3at | 30 W | About 25.5 W |
+| 802.3bt type 3 | 60 W | About 51 W |
+| 802.3bt type 4 | 90 W | About 71 W |
+The difference is loss in the cable.
+## Detection and Classification
+Before applying voltage, the source probes for a specific resistance signature, so a laptop without PoE support is not powered. The device then indicates its class, and newer methods negotiate finer amounts.
+## Switch Budgets
+A switch with eight PoE ports does not necessarily power eight full loads. The budget, stated in watts, is the total available. Eight 25 W devices need two hundred watts. Exceeding it causes ports to be refused or shut down by priority.
+## Calculating
+List each device with its maximum draw, add them and leave about twenty percent margin for startup, heaters or infrared night modes and future additions.
+## Injectors
+A single port injector powers one device from a normal switch. It is economical for one access point but clutters when many devices exist.
+!fig Detect, classify, power and monitor the device.
+## Cable and Distance
+Ethernet copper runs are limited to 100 metres. Use solid copper cable, not copper clad aluminium, which has higher resistance and heats more. Category 5e handles lower levels; thicker cable reduces loss at high power.
+## Heat in Bundles
+Many powered cables tightly bundled, especially in warm ceilings, can raise temperature. Follow cabling guidance on bundle size and ventilation.
+## Passive PoE Danger
+Some products put a fixed voltage on spare pairs without any check. Plugging a device not designed for it can destroy it. Label such runs and follow the maker's voltage and polarity exactly.
+## Outdoor and Surge
+Cameras outdoors face surges and water. Use outdoor rated cable, weatherproof connectors and surge protection with proper earthing by a qualified installer where required.
+## Backup Power
+Put the switch on a UPS to keep cameras and access points alive in an outage. Size the battery from total watts and desired hours.
+## Troubleshooting
+If a device does not start, test with a short known good cable, check the standard and class, inspect switch power status and budget, and try another port. Reboots at night often mean infrared pushes draw beyond the class or budget.
+## Monitoring
+Managed switches show watts per port and can schedule off hours. Review occasionally.
+## Choosing Gear
+Buy a switch with a budget above your total, ports that support the highest class you need and, if possible, per port controls.
+## Related Guides
+See [[tech:usb-c-power-delivery-epr-240w|USB-C power delivery]] for another negotiated power system, [[tech:wi-fi-7-mlo-multi-link|Wi-Fi 7]] access points that often need PoE+, [[tech:gan-gallium-nitride-chargers|GaN power electronics]], [[tech:wifi-5-vs-wifi-6-vs-wifi-7|router upgrades]] and [[tech:solar-mppt-liFePO4|power station batteries]].
+???
+What is the difference between af, at and bt? :: They provide increasing power levels to devices.
+Can PoE damage a laptop? :: Standard PoE detects support first; passive PoE can harm devices.
+How far can PoE run? :: Ethernet copper is limited to about 100 metres.
+Do I need a PoE switch? :: Or an injector for a single device.
+Why does my camera reboot at night? :: Infrared may exceed the available power.
+What is a power budget? :: The total watts a switch can supply across ports.
+
+=== tech/mtu-path-mtu-discovery-fragmentation-vpn-black-hole-explained
+title: MTU and Path MTU Discovery: Why Large Packets Get Stuck on VPNs
+mt: MTU Explained: Path MTU Discovery, VPNs and Black Holes
+md: Learn what MTU is, why VPNs and tunnels shrink it, how path MTU discovery fails, how to test with ping and how MSS clamping fixes stalled connections.
+kw: mtu explained, path mtu discovery, mtu black hole, vpn pages not loading, mss clamping, ping dont fragment, pppoe 1492, jumbo frames
+tags: MTU; Networking; VPN; Troubleshooting; TCP; Protocols
+alt: Four-stage packet size flow from sending a large packet to meeting a smaller link, reporting back and adjusting
+badge: NETWORKING
+t1: MTU and the Black
+t2: Hole Problem
+s1: When small messages work but large ones vanish, packet size is often the
+s2: hidden cause.
+card: Size|MTU|1500 Ethernet|Tunnel overhead|Headers cost
+card: Discover|Path MTU|Do not fragment|ICMP report|Lower size
+card: Fix|Practical Cures|MSS clamp|Lower MTU|Allow ICMP
+dt: Path MTU Discovery Flow
+dsub: Send large, receive a size report, reduce and continue without loss
+step: 1. Send|Host sends a packet with|do not fragment set|Full Size
+step: 2. Block|A link with smaller MTU|cannot carry it|Too Big
+step: 3. Report|Router returns ICMP with|the allowed size|Feedback
+step: 4. Adjust|Sender lowers size and|resends data|Flow Restored
+take: Blocking all ICMP breaks path discovery and creates silent stalls.
+desc: If web pages half load, file uploads hang, or remote desktop freezes only over a VPN, packets may be larger than some link can carry. This guide explains maximum transmission unit, Ethernet and tunnel overhead, fragmentation, path MTU discovery and the ICMP messages it depends on, black hole symptoms, testing with ping and the do not fragment flag, MSS clamping, sensible settings for PPPoE, WireGuard, and VPNs, jumbo frames, IPv6 differences, and safe troubleshooting order.
+exc: Few faults are as puzzling as a connection that works for small things and fails for big ones. The cause is often a smaller packet limit somewhere along the route combined with a filter that hides the warning. This article shows how sizes add up, how to find the largest packet that gets through, what to change on your router or VPN and when not to touch the setting at all, with commands for common systems.
+---
+The **MTU** is the largest packet a link can carry, commonly **1500 bytes** on Ethernet. Tunnels add headers and shrink the usable size, and **path MTU discovery** relies on ICMP messages to tell senders to use smaller packets. If those messages are blocked, you get an **MTU black hole**: small requests work and large ones stall. Test with a do not fragment ping, then use **MSS clamping** or lower the tunnel MTU, and allow the necessary ICMP types.
+## What MTU Means
+It counts the IP packet size carried by a link, not the frame headers. TCP's maximum segment size is smaller still, typically MTU minus forty bytes for IPv4.
+## Why Tunnels Shrink It
+VPNs and encapsulation wrap your packet inside another. PPPoE uses eight bytes, leaving 1492. WireGuard and other VPNs commonly use values around 1420 or lower, depending on the path.
+| Link type | Typical MTU |
+| Ethernet | 1500 |
+| PPPoE | 1492 |
+| WireGuard | About 1420 |
+| Cellular and tunnels | Often lower |
+## Fragmentation
+IPv4 routers may split a large packet unless the do not fragment flag is set. Fragments are inefficient and often filtered. IPv6 routers never fragment in transit; the sender must adapt.
+## Path MTU Discovery
+The sender marks packets do not fragment. A router with a smaller next link drops it and replies with ICMP fragmentation needed, or packet too big in IPv6, stating the size. The sender reduces accordingly.
+## The Black Hole
+A firewall that drops all ICMP stops the report. TCP handshakes succeed because they are small, then data transfers hang. Symptoms include stalled pages, broken TLS handshakes with large certificates and frozen file copies.
+!fig Send, hit a smaller link, report back and adjust.
+## Testing
+```
+ping -f -l 1472 example.com
+ping -M do -s 1472 example.com
+ping -D -s 1472 example.com
+```
+These are Windows, Linux and macOS forms. 1472 data plus 28 header bytes equals 1500. Reduce until replies return, then add 28 to get the path MTU. Some hosts ignore ping, so test several.
+## MSS Clamping
+Routers can rewrite the maximum segment size in TCP handshakes so both sides send smaller segments. It is effective for TCP through tunnels, although it does not help other protocols.
+## Setting MTU
+Change it on the tunnel interface or router WAN, one step at a time. Record the original. Setting it too low wastes capacity but rarely breaks things.
+## Jumbo Frames
+Frames near 9000 bytes reduce overhead on controlled local storage networks, but every device on the path must agree. Do not enable them on the internet path.
+## UDP and QUIC
+UDP applications must size packets themselves. QUIC probes for a working size, and VPNs using UDP are sensitive to it.
+## Firewall Rules
+Permit ICMP types needed for discovery while still filtering unwanted traffic. Blocking everything causes hard to diagnose faults.
+## A Troubleshooting Order
+Confirm the problem only affects large transfers, test with and without VPN, run ping tests, try a lower tunnel MTU and then check firewalls.
+## When It Is Not MTU
+Slow speeds, DNS failures and certificate errors have other causes. Do not lower MTU as a cure all.
+## Related Guides
+Read [[tech:tcp-three-way-handshake|TCP handshakes]], [[tech:wireguard-noise-protocol|WireGuard]], [[tech:cgnat-carrier-grade-nat|carrier grade NAT]], [[tech:http3-quic-protocol-explained|QUIC]] and [[tech:ipv6-slaac-vs-dhcpv6|IPv6 addressing]].
+???
+What is a normal MTU? :: 1500 bytes on standard Ethernet.
+Why do only large downloads fail? :: A smaller link and blocked ICMP can create a black hole.
+How do I find the path MTU? :: Use ping with do not fragment and lower the size.
+What is MSS clamping? :: Limiting TCP segment size in the handshake.
+Should I enable jumbo frames? :: Only on controlled local networks where all devices support it.
+Does IPv6 fragment at routers? :: No, only the sender can.

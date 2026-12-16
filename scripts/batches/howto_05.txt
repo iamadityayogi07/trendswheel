@@ -1,0 +1,325 @@
+=== how-to/how-to-fix-laptop-touchpad-not-working-windows-11
+title: How to Fix a Laptop Touchpad That Stopped Working on Windows 11
+mt: Fix Laptop Touchpad Not Working on Windows 11 Step by Step
+md: Touchpad dead or jumping on Windows 11? Check the disable key and settings, repair the precision driver, remove conflicts and test for hardware faults safely.
+kw: touchpad not working windows 11, laptop touchpad disabled, precision touchpad driver, hid compliant touch pad missing, touchpad gestures not working, cursor jumping touchpad, i2c hid device error
+tags: Windows 11; Touchpad; Drivers; Laptop; Input Devices; Troubleshooting
+alt: Four-stage touchpad repair flow covering keyboard toggle, settings, driver reinstall and hardware testing
+badge: TOUCHPAD FIX
+t1: Touchpad Not Working?
+t2: Restore It Fast
+s1: Check the toggle and settings, repair the input driver and rule out a
+s2: damaged cable or swollen battery.
+card: Enable|Simple Switches|Function key|Settings toggle|Mouse setting
+card: Driver|Input Stack|I2C HID device|Vendor package|Uninstall and scan
+card: Hardware|Physical Signs|Clean surface|Lifting case|Swollen battery
+dt: Touchpad Repair Pipeline
+dsub: Use a mouse or keyboard to enable, repair and test the touchpad
+step: 1. Toggle|Function key and Windows|touchpad switch|Enabled Again
+step: 2. Driver|Reinstall the HID and|chipset drivers|Device Returns
+step: 3. Conflicts|Remove old utilities and|test a clean boot|Gestures Work
+step: 4. Hardware|Firmware test and check|for physical damage|Fault Confirmed
+take: A lifting touchpad can mean a swelling battery, so stop charging and get it checked.
+desc: Fix a laptop touchpad that stopped working, moves erratically, or lost gestures on Windows 11. This guide uses the keyboard to reach settings, checks the function key toggle and mouse options, repairs the HID and I2C drivers, installs the maker's chipset and touchpad packages, removes conflicting utilities, adjusts sensitivity to stop cursor jumps, tests in firmware and Safe Mode, and explains physical warning signs such as a swollen battery, so you know when the fault is software and when it needs repair.
+exc: A dead touchpad is awkward but usually fixable without a technician. Plug in a mouse or use the keyboard, then check whether the pad was switched off by a key or a setting. After that, the input driver is the most likely cause. This article gives exact paths and keyboard navigation tips, shows how to confirm Windows even sees the hardware, and explains which signs point to a loose cable, damaged pad or battery problem that software cannot solve.
+---
+If your **laptop touchpad is not working on Windows 11**, first press the function key that toggles it, often marked with a pad icon, then check **Settings > Bluetooth and devices > Touchpad**. Plug in a mouse or use the keyboard if needed. Next, restart, reinstall the **HID-compliant touch pad** and **I2C HID** drivers in Device Manager, and install the maker's chipset and touchpad packages. If Windows never sees the device, test in Safe Mode and check for physical damage.
+## Navigate Without a Touchpad
+Keyboard control helps you work. Press `Win + I` for Settings, use `Tab` and the arrow keys to move, and `Enter` to select. `Win + X` opens the quick menu with Device Manager. `Alt + Tab` switches windows. Turn on **Mouse keys** under accessibility settings to move the pointer with the number pad if your laptop has one.
+| Situation | First check |
+| No response at all | Toggle key and settings |
+| Works then stops | Power saving, driver |
+| Cursor jumps | Surface, sensitivity |
+| Clicks fail | Settings or hardware |
+| Missing after update | Roll back driver |
+## Check the Function Key and Indicator
+Many laptops disable the pad with a key combination such as Fn with F6 or F9. Some have a small light or a double tap corner that switches it. Press the combination once and try. If an on screen icon appears, it shows whether the pad is now on.
+## Confirm the Windows Settings
+Open **Settings > Bluetooth and devices > Touchpad**. Turn the toggle on, and check the option that leaves the touchpad on when a mouse is connected. If the whole section is missing, Windows does not currently detect a precision touchpad, which points to driver or hardware.
+## Restart and Update
+Restart the laptop, then install pending Windows updates, including optional driver updates under **Advanced options**. Go to the maker's support page and get the latest chipset, serial IO, and touchpad packages for your exact model. Install chipset components first.
+## Repair the Driver in Device Manager
+Open Device Manager and look under **Human Interface Devices** and **Mice and other pointing devices**. Uninstall the **HID-compliant touch pad** and the **I2C HID Device** entries, then choose **Action > Scan for hardware changes** or restart. If you see a warning icon, note the error code, which helps you search.
+!fig Enable the pad, repair drivers, remove conflicts and check hardware.
+## The I2C Controller
+The pad usually connects through an I2C bus. Under **System devices** or serial controllers, look for Intel or AMD I2C host controllers. A yellow mark there disables the pad even if its own driver is fine. Installing the chipset and serial IO drivers from the maker normally fixes this.
+## Roll Back After an Update
+If the problem started after an update, open the device properties, choose the Driver tab and **Roll Back Driver**. You can also uninstall a recent quality update from update history. Pause further updates briefly while you confirm the fix.
+## Remove Conflicting Software
+Old vendor touchpad utilities, mouse customisation tools, and remote desktop drivers can fight for control. Uninstall those you no longer use and restart. A clean boot through `msconfig` shows whether a background program is blocking input.
+## Stop Cursor Jumping
+Clean the surface with a slightly damp cloth, dry it, and lower sensitivity under the Touchpad settings if palms trigger movement. Increase the tap sensitivity threshold or disable tap to click while typing. Unplug chargers to test, since a faulty or ungrounded charger can cause electrical noise on some laptops.
+## Safe Mode and Firmware Test
+Boot into Safe Mode and try the pad. In the firmware setup, look for a touchpad enable option and set it to enabled. If the pad works in firmware or a diagnostic but not Windows, the fault is software. If it fails there too, suspect hardware.
+## Check for Physical Damage
+Liquid spills, a drop or a loose ribbon cable can disconnect it. A pad that lifts, clicks stiffly or a case that bulges may indicate a **swollen battery** pushing from underneath. Stop charging, do not press on it, and seek service immediately, since a damaged lithium battery can catch fire.
+## Gestures Missing
+If movement works but two finger scroll or three finger swipes do not, open Touchpad settings and enable the gestures. Check the precision touchpad label at the top. A generic mouse driver lacks gestures, so install the maker's package. Some apps also override scroll behaviour.
+## Restore Default Settings
+On the Touchpad page use the reset button to restore defaults. It clears custom gesture mappings that can confuse behaviour. Note your preferences first so you can apply them again.
+## Reset Power Settings
+In Device Manager, open the I2C and HID devices, and where a Power Management tab exists, untick allow the computer to turn off this device. Disable fast startup as a test. A pad that dies after sleep often behaves once these are changed. Our [[how-to:how-to-fix-windows-11-wont-wake-from-sleep|sleep resume guide]] covers related faults.
+## When to Seek Repair
+If diagnostics fail, the device never appears, and drivers are current, the pad, cable or board may be faulty. Under warranty, contact the maker with the model, serial number and the steps tried. External mice keep you productive meanwhile.
+## A Short Order of Work
+1. Toggle key and settings.
+2. Restart and update.
+3. Reinstall HID, I2C and chipset drivers.
+4. Remove old utilities and clean boot.
+5. Test firmware and Safe Mode.
+6. Check for swelling or damage.
+## Keep a Backup Input
+Keep a small wired mouse in your bag, since it needs no pairing or charging. Learn a few keyboard shortcuts so a failed pad is only a nuisance. Record the working driver versions once it is fixed, which makes a future update problem quick to reverse and saves you repeating the search.
+???
+Why did my touchpad stop working suddenly? :: A toggle key, a driver update or a disabled setting are common causes.
+How do I use Windows without a touchpad? :: Use a mouse or keyboard shortcuts such as Win plus I and Tab.
+What is I2C HID Device? :: It is the input interface many touchpads use. Reinstalling it often helps.
+Why does the cursor jump around? :: Palm contact, a dirty surface, sensitivity or charger noise can cause it.
+Is a raised touchpad dangerous? :: It can mean a swollen battery. Stop charging and seek service.
+Do I need the maker's driver? :: It often adds features and fixes that generic drivers lack.
+
+=== how-to/how-to-fix-onedrive-not-syncing-windows-11
+title: How to Fix OneDrive Not Syncing on Windows 11 Without Losing Files
+mt: Fix OneDrive Not Syncing on Windows 11 Without Losing Files
+md: OneDrive stuck or not syncing? Check status, storage and file names, resolve conflicts, reset the client safely and protect files before any major changes.
+kw: onedrive not syncing windows 11, onedrive stuck processing changes, onedrive reset command, onedrive sync conflicts, onedrive path too long, files on demand problem, onedrive storage full
+tags: Windows 11; OneDrive; Cloud Sync; Files; Storage; Troubleshooting
+alt: Four-stage OneDrive sync repair flow covering status checks, problem files, client reset and data verification
+badge: SYNC REPAIR
+t1: OneDrive Not Syncing?
+t2: Fix It Safely
+s1: Read the status icon, find the blocking file, check space and reset the
+s2: client only after protecting your data.
+card: Status|Read the Icon|Paused or error|Account signed in|Storage free
+card: Files|Find Blockers|Long paths|Invalid characters|Open documents
+card: Reset|Client Repair|Unlink if needed|Reset command|Verify online
+dt: OneDrive Sync Repair Pipeline
+dsub: Identify the cause, clear blocking files, reset safely and confirm in the cloud
+step: 1. Status|Check icon, pause state|and account|Cause Visible
+step: 2. Blockers|Rename, shorten paths and|close locked files|Queue Moves
+step: 3. Reset|Restart or reset the|sync client|Sync Restarted
+step: 4. Verify|Compare files online with|your PC copies|Data Confirmed
+take: Sync is not backup, so copy important work elsewhere before unlinking or resetting.
+desc: Fix OneDrive on Windows 11 when it stays on processing changes, shows a red error, leaves files cloud only, or creates duplicate conflict copies. This guide reads the status icons, checks account sign in and storage, resolves long path and invalid character errors, handles open and locked files, resets the client with a command, repairs Files On-Demand, deals with known folder backup, verifies the web copy before changes, and explains why sync is not the same as a backup.
+exc: A stalled OneDrive can leave you unsure which copy is newest. Before changing anything, check the web version and copy vital files elsewhere. Then work through status, storage, names and client resets in order. This article explains what the icons mean, how to find the one file that blocks the queue, when to unlink and relink, and how to protect your documents when Windows moves desktop and pictures folders into the cloud without you expecting it.
+---
+If **OneDrive is not syncing on Windows 11**, click the cloud icon near the clock to read the message, confirm you are signed in and not paused, and check free space online and on your PC. Fix files with long paths or invalid characters, close open documents, then restart the client. If it still stalls, run the OneDrive **reset** command. Before unlinking or resetting, check the web copy and copy important files elsewhere, because sync is not a backup.
+## Read the Status Icon
+The icon tells you a lot. A blue cloud means available online, a green tick means synced, arrows mean in progress, a red cross means an error, and a pause symbol means paused. Click it to see the named file or message.
+| Message | Meaning | Action |
+| Processing changes | Large or stuck queue | Wait, then check files |
+| Storage full | Quota or disk | Free space |
+| File name not allowed | Invalid characters | Rename |
+| Sign in required | Session expired | Sign in again |
+| Paused | Manual or metered | Resume |
+## Check Sign In and Pause
+Open the icon menu, confirm the right account, and resume if paused. Settings may pause sync on metered networks or in battery saver. Turn those options off temporarily if you want uploads to continue.
+## Check Storage in Both Places
+Visit OneDrive on the web and view your quota. A full account stops uploads. On the PC, keep several gigabytes free; downloads need space. Empty the online recycle bin if you have deleted many files and still see a full quota.
+## Find the Blocking File
+The sync activity list names problem items. Common issues are very long paths, characters such as `: * ? " < > |`, trailing spaces or dots, reserved names like `CON`, and files still open in an application. Rename or move the item, then watch the queue.
+## Shorten Deep Folders
+Move deeply nested projects closer to the root of your OneDrive folder, and avoid syncing build or dependency folders with many tiny files. Those can take hours and cause repeated errors. Keep code in version control instead.
+!fig Read the status, clear blocking files, reset the client and confirm online.
+## Restart the Client
+Right click the icon, choose **Quit OneDrive**, then start it from the Start menu. Restarting often clears a stuck upload. Then pause and resume once.
+## Update OneDrive and Windows
+Install Windows updates and let OneDrive update itself. Old versions can misbehave with new server features. Check the version under the client's About page.
+## Reset the Client
+Press `Win + R` and run:
+```
+%localappdata%\Microsoft\OneDrive\onedrive.exe /reset
+```
+If the file is not there, try `C:\Program Files\Microsoft OneDrive\onedrive.exe /reset`. Wait a few minutes; the icon returns, or start the app again. Reset rebuilds the sync state and may take a while to recheck files. It does not delete your online files.
+## Unlink and Link Again
+If reset fails, open settings, choose **Unlink this PC**, and sign in again. Choose the same folder location if asked. First verify your files are on the web and copy anything that exists only on the PC to another drive.
+## Sync Conflicts
+When two devices edit the same file offline, OneDrive keeps both and adds the computer name. Open both, merge the changes, and delete the extra copy after checking. Office files offer version history online, which helps you recover earlier content.
+## Files On-Demand
+Online only files show a cloud icon and download when opened. To keep them offline, right click and choose **Always keep on this device**. If they fail to open, check the connection and free space. Some older programs struggle with placeholders.
+## Known Folder Backup Surprises
+Windows may move Desktop, Documents and Pictures into OneDrive. Check the backup settings in OneDrive and turn folders off if you did not intend it, then move files back carefully. Verify where files are before deleting anything.
+## Work and School Accounts
+Organisations can block file types, set size limits or require compliant devices. Error messages referencing policy need your administrator. Do not try to bypass rules; ask for the reason and the correct location for your files.
+## Network Problems
+VPNs, proxies, and firewalls can block sync. Test on another network. Disable a VPN briefly. On restricted office networks ask IT whether OneDrive addresses are allowed.
+## Protect Your Data
+Because changes, including deletions, sync to all devices, keep a separate backup on an external drive or another service. Our guide to [[how-to:how-to-follow-3-2-1-encrypted-backup|the 3-2-1 backup strategy]] explains a simple plan. Test restoring a file once in a while.
+## If Files Disappear
+Check the online recycle bin and version history first. Items deleted on another device move there. Restore them before doing anything else. If you see a sudden mass deletion warning, read it before confirming.
+## A Short Order of Work
+1. Read the message and check the web.
+2. Confirm sign in, pause state and space.
+3. Fix problem names and close files.
+4. Restart and update.
+5. Reset, then unlink if needed.
+6. Verify files and back up.
+## Prevent Repeats
+Use short, plain names, avoid syncing temporary folders, keep space free, and let large uploads finish before shutting down. A weekly glance at the icon catches problems while they are small.
+???
+Why is OneDrive stuck processing changes? :: A large queue, a locked file or an invalid name often causes it.
+Does resetting OneDrive delete my files? :: It rebuilds sync state and leaves online files, but verify and back up first.
+Why do I have duplicate files with my PC name? :: Two devices edited the same file, so both versions were kept.
+How do I make files available offline? :: Right click and choose Always keep on this device.
+Is OneDrive a backup? :: Not by itself. Deletions and corruption can sync, so keep another copy.
+Why did my Desktop move to OneDrive? :: Folder backup was enabled. You can turn it off in settings.
+
+=== how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck
+title: How to Fix Outlook Not Receiving Emails or Stuck Syncing
+mt: Fix Outlook Not Receiving Emails or Stuck Syncing
+md: Outlook not receiving mail? Check webmail, offline mode, rules, junk, storage and server sync, repair the profile and data file, and verify account security.
+kw: outlook not receiving emails, outlook stuck syncing, outlook working offline, outlook ost repair scanpst, outlook rules moving mail, new outlook sync problem, mailbox full
+tags: Outlook; Email; Sync; Windows; Microsoft 365; Troubleshooting
+alt: Four-stage Outlook mail recovery flow covering webmail check, rules and filters, sync repair and account security
+badge: MAIL SYNC FIX
+t1: Outlook Not Getting
+t2: Your Mail? Fix It
+s1: Confirm the mail exists on the server, clear offline and filter causes,
+s2: then repair the profile or data file.
+card: Compare|Check Webmail|Is mail there|Server or client|Storage quota
+card: Filter|Where It Went|Rules and junk|Focused inbox|Blocked senders
+card: Repair|Client Fixes|Work online|Repair account|New profile
+dt: Outlook Mail Troubleshooting Pipeline
+dsub: Decide whether the server or the app is at fault, then clear filters and repair
+step: 1. Webmail|Sign in in a browser and|look for the message|Fault Located
+step: 2. Filters|Rules, junk, focused view|and forwarding|Mail Found
+step: 3. Repair|Online mode, update and|profile rebuild|Sync Restored
+step: 4. Secure|Check sign in activity|and stray rules|Account Safe
+take: If the mail is in webmail, the problem is your app, not the sender or server.
+desc: Fix Outlook when new emails stop arriving, the inbox stays on an old date, or sync seems stuck. This guide compares webmail with the app, checks offline mode, filters, rules, focused inbox and junk, reviews mailbox storage and server limits, repairs the account and data file, rebuilds a profile, covers classic and new Outlook on Windows, and shows how to spot malicious forwarding rules that hide mail after an account compromise, so messages reach you again reliably.
+exc: Missing email can cost work and money, so start by finding out where the message actually is. If webmail shows it, the fault is in Outlook. If it is missing everywhere, look at filters, quotas and the sender. This article walks through each case with menu paths, explains data file repair and profile rebuild, and includes a security check, because attackers sometimes add rules that quietly move messages so victims miss warnings.
+---
+If **Outlook is not receiving emails**, first sign in to the webmail version. If the message is there, the problem is your Outlook app: turn off **Work Offline**, check view filters and the **Focused** tab, then repair the account or rebuild the profile. If it is missing online too, check junk, rules, blocked senders, forwarding, and mailbox storage. Also review sign in activity, because a hidden rule can indicate a compromised account.
+## Server or Client
+This single check saves time. Open the mail provider's website in a browser. A message visible there but not in Outlook is a sync problem. A message absent from both is delivery, filtering, or the sender.
+| Where the mail appears | Likely cause | Next step |
+| Webmail only | Outlook sync | Client fixes |
+| Junk or other folder | Filter or rule | Review rules |
+| Nowhere | Sender or server block | Ask sender, check quota |
+| Delayed | Server or sync interval | Check service status |
+## Check Offline Mode and Status
+In classic Outlook, look at the Send/Receive tab and untick **Work Offline**. The status bar shows Connected, Disconnected or Updating. In the new Outlook, check the network banner. Restart the app and the computer.
+## Review View and Filters
+The inbox may be filtered to unread or a date range. Clear filters under the View tab and reset the view. Check the Focused and Other tabs, and search All Mailboxes for the sender.
+## Inspect Rules and Junk
+Open **Rules** and review each. Disable rules that move or delete messages you expect. Check Junk, Deleted Items, Archive, and Conflicts folders. In the junk options, look at the blocked senders list and remove mistakes. Add important addresses to safe senders.
+## Check Forwarding
+In webmail settings under mail forwarding, confirm nothing sends your mail elsewhere. An unexpected forwarding address is a serious warning. Remove it, change the password, and turn on two factor authentication.
+!fig Compare webmail, clear filters, repair the client and check account security.
+## Mailbox Storage
+A full mailbox can reject new messages. Check storage in account settings online. Delete large attachments, empty deleted and junk folders, and archive old mail. Ask your administrator about quotas at work.
+## Update Outlook
+Install updates through File and Office Account, or the Microsoft Store for the new Outlook. Sync bugs are often fixed quickly. Also update Windows.
+## Repair the Account
+In classic Outlook open **File > Account Settings**, select the account, and choose **Repair**. In the new Outlook, remove and add the account. Re-enter the password when asked, and complete any verification.
+## Rebuild the Offline Data File
+Classic Outlook keeps an offline copy. Close Outlook, find the file through **Account Settings > Data Files > Open File Location**, and rename the `.ost` file for your account. Outlook downloads mail again from the server. Do not rename a `.pst` that holds your only copy of local mail.
+## Run the Inbox Repair Tool
+For damaged PST files, run `SCANPST.EXE` from the Office installation folder, select the file, and repair. Back up the file first. The tool creates a log and a backup copy. It does not fix server problems.
+## Create a New Profile
+Open **Control Panel > Mail > Show Profiles**, add a new profile and set it as default. If mail syncs there, the old profile was damaged. Keep it until you confirm everything.
+## Work and School Accounts
+Server rules, retention policies, or quarantine may hold messages. Check the quarantine page if your organisation provides one, or ask IT. Note the sender, time and subject so they can trace it.
+## Add-ins and Security Tools
+Start Outlook in safe mode with `outlook.exe /safe` to disable add-ins. If mail flows, enable them one at a time. Antivirus mail scanning can also block connections; update it or disable only the mail scan briefly.
+## IMAP and Other Providers
+For IMAP accounts, check the server name, port, and encryption against the provider's page, and that IMAP is enabled in the webmail settings. Providers that require app passwords will reject your normal password.
+## Ask the Sender
+If nothing arrives, ask for the bounce message. It states why delivery failed. Delays also occur if the sender's domain has authentication problems; our [[how-to:how-to-verify-email-headers-spf-dkim|email header guide]] helps you read SPF and DKIM results.
+## Security Check
+Review recent sign ins, connected apps and rules. Attackers add rules to hide replies from banks or suppliers. If you find one, remove it, change passwords, sign out all sessions and warn contacts. Save screenshots as evidence.
+## A Short Order of Work
+1. Check webmail.
+2. Clear filters, offline mode and rules.
+3. Check storage and forwarding.
+4. Update, repair and restart.
+5. Rebuild data file or profile.
+6. Review account security.
+## Keep Mail Reliable
+Archive yearly, keep storage comfortable, review rules twice a year and keep your recovery details current. A tidy mailbox syncs faster and makes problems easier to notice.
+???
+Why is Outlook not receiving new mail? :: Common causes are offline mode, filters, rules, storage limits or a damaged profile.
+The mail is in webmail but not Outlook. Why? :: The app is not syncing correctly, so repair the account or rebuild its data file.
+Is it safe to delete the OST file? :: For server based accounts it downloads again. Do not delete PST files without a backup.
+What is SCANPST? :: A tool that repairs damaged Outlook data files. Back up first.
+Can a rule hide mail? :: Yes. Check rules and forwarding, especially after a suspected compromise.
+Why does a full mailbox matter? :: Servers may reject or delay new messages when quota is exceeded.
+
+=== how-to/how-to-fix-mac-wont-boot-stuck-loading-bar-recovery
+title: How to Fix a Mac That Will Not Boot or Stays on the Loading Bar
+mt: Fix a Mac That Will Not Boot or Is Stuck on Loading Bar
+md: Mac frozen on the Apple logo or loading bar? Use Safe Mode, Disk Utility, reinstall macOS over your data and recover files before erasing anything at all.
+kw: mac stuck on loading bar, mac wont boot apple logo, macos recovery disk utility, safe mode mac apple silicon, reinstall macos keep data, mac startup disk repair, share disk mode
+tags: macOS; Mac; Boot Problems; Recovery Mode; Disk Utility; Data Safety
+alt: Four-stage Mac startup repair flow covering power checks, Safe Mode, disk repair and reinstalling macOS
+badge: MAC BOOT FIX
+t1: Mac Stuck on the
+t2: Loading Bar? Fix It
+s1: Try Safe Mode, repair the disk, reinstall macOS over your data and rescue
+s2: files before any erase.
+card: Start|Basic Checks|Disconnect extras|Force restart|Charge battery
+card: Recovery|Repair Tools|First Aid|Safe Mode|Reinstall macOS
+card: Rescue|Protect Data|Time Machine|Share disk mode|Erase only last
+dt: Mac Startup Repair Pipeline
+dsub: Move from simple restarts to disk repair and reinstall while guarding data
+step: 1. Reset|Unplug accessories and|force restart|Glitch Cleared
+step: 2. Safe Mode|Start with minimal|software and caches|Cause Isolated
+step: 3. Repair|Disk Utility First Aid|on volumes and container|Errors Fixed
+step: 4. Reinstall|Install macOS without|erasing the disk|System Restored
+take: Reinstalling macOS over the existing system keeps files, but back up when you can.
+desc: Fix a Mac that stays on the Apple logo or loading bar, restarts repeatedly, or never reaches the desktop. This guide covers force restarting, removing accessories, entering Safe Mode and recovery on Apple silicon and Intel models, running Disk Utility First Aid on the disk and containers, freeing storage, reinstalling macOS without erasing, rescuing files with share disk or Time Machine, using revive or restore through another Mac, and recognising hardware faults that need service.
+exc: A Mac that hangs at startup is often recoverable without losing anything. The order matters: gentle restarts and Safe Mode first, disk repair second, reinstall third, and erasing only when your data is safe. This article explains the different key sequences for Apple silicon and Intel, how to read what Disk Utility reports, how to copy files off a failing Mac, and when the problem lies with the drive or board and needs a technician.
+---
+If your **Mac is stuck on the loading bar** or will not boot, unplug accessories, force restart, and wait at least twenty minutes if an update was running. Then try **Safe Mode**. If that fails, open **macOS Recovery**, run **Disk Utility First Aid**, and choose **Reinstall macOS**, which keeps your files. Do not erase the disk until you have a backup. Repeated failures after reinstall suggest a drive or board fault that needs service.
+## Rule Out the Simple Causes
+Disconnect USB drives, hubs, printers, and displays, then restart. A faulty accessory can stall startup. Check the charger and leave a laptop on power for thirty minutes. If the screen is black, adjust brightness and listen for a startup sound.
+| What you see | Likely cause | First step |
+| Progress bar stuck for hours | Failed update or disk | Safe Mode, then repair |
+| Apple logo then restart | Software or disk fault | Recovery |
+| Question mark folder | Startup disk missing | Recovery, pick disk |
+| Black screen | Display or power | Charge, external screen |
+## Force Restart and Wait
+Hold the power button until it turns off, then start again. Large updates can take a long time, so if the bar moves, let it finish. Interrupting an update repeatedly makes matters worse.
+## Start in Safe Mode
+On **Apple silicon**, shut down, hold the power button until startup options appear, select your disk, hold `Shift`, and continue in Safe Mode. On **Intel**, restart and immediately hold `Shift`. Safe Mode loads fewer extensions and clears some caches. If it boots, remove recently added software and login items.
+## Open Recovery
+Apple silicon: hold the power button until **Options** appears. Intel: hold `Command + R` at startup, or `Option + Command + R` to load recovery from the internet. Recovery needs your user password.
+!fig Restart, try Safe Mode, repair the disk and reinstall macOS over your data.
+## Run Disk Utility First Aid
+Open Disk Utility, choose **View > Show All Devices**, and run First Aid on each volume, then the container, then the physical disk. Read the result. Errors that cannot be repaired are a warning to copy data now.
+## Free Up Space
+A full disk can stop updates. In Recovery, Terminal lets you check with `df -h`. Removing files from Terminal is risky, so if space is the problem, it is usually safer to access the disk from another Mac and move files.
+## Reinstall macOS
+Choose **Reinstall macOS** and select your disk. This installs the system without erasing your user data. Keep the Mac on power and Wi-Fi. If the disk shows as locked, unlock it with your password first.
+## Rescue Files With Share Disk
+Apple silicon Macs offer **Share Disk** in recovery, which lets another Mac see your drive over a cable as a network share. Older Intel models have Target Disk Mode by holding `T`. Copy your documents and photos to the other computer before further repairs.
+## Restore From Time Machine
+If you have a backup, erase only after confirming it contains your recent files. In Recovery choose restore from Time Machine, or install fresh and migrate. Our guide to [[how-to:how-to-fix-macos-timemachine-backup-stuck|stuck Time Machine backups]] helps keep that safety net working.
+## Revive or Restore From Another Mac
+For Apple silicon or T2 models with a failed firmware update, another Mac running Apple Configurator can **revive** the firmware, which keeps data, or **restore**, which erases it. Try revive first. You need a suitable cable and the right port.
+## Run Diagnostics
+Apple Diagnostics is reached by holding `D` on Intel or through startup options on Apple silicon. It reports reference codes for hardware faults. Note them for support.
+## External Drive Start
+On Intel you can boot from an external macOS installer or a system on an external drive to test whether the internal disk is at fault. Startup security settings may need changing. If the external system boots cleanly, the internal storage or its system volume is suspect.
+## Signs of Hardware Failure
+Repeated kernel panics after a clean reinstall, disks that vanish, strange noises, swelling or liquid damage point to hardware. Stop repeating repairs and see an authorised provider. Ask about data recovery before any board replacement.
+## Kernel Panic After Login
+If the Mac boots but crashes, remove third party extensions and security tools, update them, and check the panic report. Safe Mode working while normal mode fails usually points to such software.
+## After It Boots
+Update macOS, check available space, review login items, and run a full backup. Verify your account can sign in and that files open. Turn on FileVault only if you have saved the recovery key.
+## A Short Order of Work
+1. Unplug, restart and wait.
+2. Safe Mode.
+3. First Aid on all levels.
+4. Rescue files.
+5. Reinstall macOS.
+6. Diagnostics and service if it still fails.
+## Keep It Recoverable
+Run Time Machine regularly, keep spare space, and do not update on low battery. Record your Apple account and disk passwords securely. When a startup problem comes again, a current backup turns it into a chore rather than a crisis.
+???
+How long should I wait on a loading bar? :: If it moves, at least twenty minutes and longer for large updates.
+Does reinstalling macOS delete files? :: Normally no, if you do not erase the disk first. Back up if possible.
+How do I enter recovery on Apple silicon? :: Hold the power button until startup options appear, then choose Options.
+Can I recover files from a Mac that will not boot? :: Often yes, using Share Disk, Target Disk Mode or a repair service.
+What does a question mark folder mean? :: The Mac cannot find a startup disk. Check Recovery for your drive.
+When is it hardware? :: If it fails after a clean reinstall or the drive disappears, get it serviced.

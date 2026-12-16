@@ -1,0 +1,91 @@
+=== social/recover-hijacked-whatsapp-account-stolen-verification-code
+## Recognise the Messages That Start It
+Most hijacks begin with a plausible story. A friend says they typed your number by mistake and a code is coming. A caller says you have won a prize and must confirm with a number. A stranger offers a part time job and asks you to scan a screen. A courier says delivery needs you to dial a short code. All of them create urgency and ask you to do something that looks small. Pause, hang up, and call the person or company on a number you already know. No prize, job, or parcel needs your login code.
+| Story you hear | What it really does |
+| Code sent to you by mistake | Gives away your registration code |
+| Dial this to confirm delivery | Forwards your calls |
+| Scan to join the event | Links their computer |
+| Verify to keep your account | Sends you to a phishing page |
+## Email and Cloud Accounts Matter Too
+Your chat backup and recovery email sit behind other logins. If the same person gained access to your email, they could reset the two step PIN you set later. Change that password, sign out unknown devices, and turn on two step verification for the email account. Check the cloud account that stores backups in the same way. Do this from your phone after you have cancelled forwarding, so no verification call can be redirected during the process.
+## Helping Contacts Who Were Targeted
+The thief now has a list of your groups and may try the same trick on other members. Send one clear warning that names the pattern: do not share any code, even if the request seems to come from me. Ask group admins to remove unfamiliar numbers that joined during the takeover. If a contact already shared their code, walk them through re-registration immediately, because speed decides how far the chain spreads. Check again a few days later, since criminals sometimes return with a follow up message pretending to be support.
+
+=== social/recover-hacked-youtube-channel-crypto-livestream-hijack
+desc+: It is written for solo creators and teams.
+## The First Thirty Minutes
+Write the order down and follow it. Disconnect the suspect computer. On a phone, open the Google security check and try to sign out other devices. Change the password if you still can. Message your editors to stop using shared files and not to open recent attachments. Post a short notice on a second platform that the channel is compromised. Then start the recovery form and support contact. Doing these in order stops the scam reaching more viewers while you work on restoring control.
+| Minute | Task | Purpose |
+| 0 to 5 | Isolate the computer | Stop further theft |
+| 5 to 15 | End sessions, change password | Remove access |
+| 15 to 20 | Alert team and audience | Limit losses |
+| 20 to 30 | Open support request | Start restoration |
+## Check Linked Services
+Creators often connect merchandise stores, membership tools, analytics dashboards, scheduling apps, and livestream software. Each connection can hold a token. Revoke all of them in the Google account permissions page, then reconnect only those you still use. Reset stream keys inside your streaming software and in YouTube Studio, because an old key lets someone broadcast without logging in. Review payment providers and any saved cards linked to the account or the browser.
+## What Viewers Should Do if They Sent Money
+Cryptocurrency transfers usually cannot be reversed. Ask affected viewers to record the wallet address, transaction ID, time, and a screenshot of the stream, then report to their police or cyber crime portal and to the exchange they used. Warn them about recovery agents who promise to retrieve funds for a fee, which is a second scam. Say plainly that your channel never runs giveaways that require sending money first, and keep that line in your channel description afterwards.
+
+=== social/whatsapp-verification-code-not-received-fix-guide
+desc+: Each check is quick and safe to try.
+exc+: It takes only a few minutes.
+lead+: Work from the simplest check to the slowest.
+## Android Settings That Block the Code
+Several Android features quietly hide or delay messages. Check the default SMS app is set and allowed to receive messages. Open **Settings > Apps > your messaging app > Permissions** and confirm SMS access. Turn off battery restriction for that app if delivery is delayed. Some phones have a harassment filter or a secure inbox that holds unknown senders separately, so search there. If you use a work profile, make sure the messaging app is in the personal profile that holds the SIM. Set the date and time to automatic, because a wrong clock can break secure connections during registration.
+## iPhone Settings That Block the Code
+On iPhone, open the Messages settings and review filtering for unknown senders, then look through the filtered lists. Check **Settings > Cellular** to confirm the intended line is on. Silence Unknown Callers under phone settings can send the verification call straight to voicemail, so switch it off briefly. Focus modes can hide notifications, which makes a delivered code seem missing. Open the Messages app directly instead of waiting for a banner. Update iOS and carrier settings if a prompt appears.
+## Reinstalling the Right Way
+If the registration screen itself misbehaves, back up chats first if you still can, then reinstall from the official store. Do not clear data on a phone that holds your only copy of messages. After reinstalling, enter the number once and wait. Switching repeatedly between a standard and a business version of the app for the same number also confuses registration, so choose one. A business number moved to the business app can bring history across when the official migration prompt is offered.
+## When the Number Belongs to Someone Else Now
+If you bought a new SIM and the number is already registered, a previous owner may have used it. Completing verification with your SIM moves the account to you, though you might meet their two step PIN and wait period. That is normal. If instead you gave up an old number, remove it from your account using change number before the carrier reissues it, so a stranger cannot inherit your identity in other people's contact lists.
+
+=== social/instagram-reels-upload-stuck-failed-low-quality-fix
+desc+: Each fix is safe for your drafts.
+lead+: Work through the steps in that order.
+## Android Specific Fixes
+Android makers add aggressive power managers that stop uploads when the screen turns off. Open the app's battery setting and allow unrestricted background activity during publishing. Check that the app has permission to access photos and videos, including full access rather than a limited selection if files are missing from the picker. If your gallery shows the file but the app cannot import it, move it to the camera folder and try again. A phone that is nearly full or overheating may fail during encoding, so let it cool and clear large downloads.
+## iPhone Specific Fixes
+On iPhone, enable background refresh and check that Low Data Mode is off for both Wi-Fi and cellular. If photos are stored in iCloud with optimised storage, the full video may need to download before it can upload, so open it in Photos first and wait. Videos recorded in a high efficiency format may convert during sharing, which takes time. Setting the camera to the most compatible format avoids some failures. Restart the phone after clearing space, since the system can report old values until it does.
+## Diagnose With a Test Clip
+A ten second test tells you where the fault lies. Record a new short clip with the camera and try posting it to a close friends list or as a draft. If the test uploads, your app and network work, so the original file is the problem: re-export it with standard settings. If the test also fails, try another network. If it fails there too, the app or account is the cause. This simple comparison saves hours of changing settings at random.
+| Test result | Conclusion |
+| Test works, original fails | Re-export the video |
+| Fails on one network only | Router or carrier issue |
+| Fails everywhere on one phone | App or storage problem |
+| Fails on every device | Account limit or outage |
+=== social/recover-hijacked-whatsapp-account-stolen-verification-code
+desc+: It suits Android and iPhone users.
+exc+: No paid help is needed.
+## One Week Later
+Open linked devices again, confirm your PIN and recovery email, and check that call forwarding is still off. Ask your two closest contacts whether any odd request arrived after you recovered. Write down the date, the story the scammer used, and how you got back in, then share it with your family so the next call or message is recognised before anyone acts on it.
+=== social/recover-hacked-youtube-channel-crypto-livestream-hijack
+desc+: Practical checklists are included.
+exc+: It applies to channels of any size.
+lead+: The order of these steps matters as much as the steps themselves.
+## After the Channel Is Back
+Recovery is not the end of the work. For the next two weeks, check the security page daily for new devices, review channel permissions, and watch for unexpected uploads or scheduled streams. Review your analytics for a fall in impressions and give it time, since a scam broadcast can disturb recommendations for a while. Publish a normal video when you are ready, with a short honest note about what happened. Audiences usually respond well to plain facts. Avoid blaming a named person or company without proof.
+## Build a One Page Response Plan
+Put the plan where the team can reach it without the owner account, such as a printed sheet or a separate shared note. List the channel ID, the recovery email, who holds the security keys, how to contact support, and the holding message for viewers. Add rules for sponsors: files are opened only on the spare device, and no one installs software sent by a brand. Rehearse it once a quarter. A rehearsed plan turns a frightening night into a short list of tasks, and it helps a new editor understand the rules from the first day. Store the backup codes with the printed sheet, not in the browser that could be stolen.
+=== social/whatsapp-verification-code-not-received-fix-guide
+## What Not to Try
+Some advice online causes harm. Do not install modified apps that claim to skip verification, because they can read your messages and lead to a ban. Do not buy a code from a seller or share your number in a group asking for help. Do not keep switching phones to reset the timer. Do not change your number in a hurry while a recovery is in progress, as contacts will lose track and the old number may still hold your groups. Patience and the official options solve most cases, and the rest usually turn out to be a carrier or number problem.
+## Keeping Verification Working Next Time
+Before changing phones, confirm that the SIM is active, the plan is paid, and your recovery email is current. Back up chats and note the PIN in a password manager. Keep the old phone until the new one is fully working. If you travel often, keep your home SIM able to receive texts, or set up the account before you leave. These small preparations mean the next registration takes a minute instead of a day, and they reduce the chance that you are locked out when you need the app most. Tell family members the same, especially anyone who relies on the app for daily contact or payments.
+=== social/instagram-reels-upload-stuck-failed-low-quality-fix
+desc+: No special tools are needed.
+exc+: Both Android and iPhone are covered.
+## Scheduling and Business Accounts
+If you publish through a scheduling service or the business suite, errors can come from the service rather than the app. Check that the connection to your account has not expired, that the file meets the service's size and length limits, and that the music you chose is allowed for scheduled posts. Reauthorise the service from official settings if it shows a permission error. When a scheduled Reel fails, upload the same export directly from the phone once. If that works, report the problem to the scheduling provider with the file details and time.
+## Keep a Simple Troubleshooting Record
+Creators who post often benefit from a short log: date, device, network, export settings, result. After a few weeks, patterns appear. You may find that one router stalls large files, that a particular editor produces a codec the app dislikes, or that uploads fail when storage drops below a certain level. The record turns a mysterious fault into a repeatable fix, and it is useful when a client asks why a post was late.
+## When to Contact Support
+If a clean test clip fails on several networks and devices for more than a day, and Account Status shows nothing, report the problem inside the app. Include the time, device model, app version, the steps you tried, and a screen recording of the error. Send it once. Meanwhile, keep the finished file safe and post it later rather than forcing repeated attempts, which can trigger temporary limits on the account. A short, clear report is easier for a reviewer to reproduce than a long complaint.
+## Cover Images and Captions After Upload
+Once the video is live, check the cover frame on your profile grid, since a poorly cropped cover makes a sharp video look careless. Choose a clear frame or add a custom cover sized for the vertical format, keeping faces and titles near the middle. Edit the caption if a line was cut off, and confirm that any tags and collaborators appear. These finishing checks take a minute and avoid the temptation to delete and repost a video that was otherwise fine, which would reset its early views and comments.
+=== social/recover-hijacked-whatsapp-account-stolen-verification-code
+Keep your operating system and the app updated as well, since updates close faults that criminals use, and review the list of installed apps for anything you do not remember adding, especially ones that asked for permission to read messages or notifications.
+=== social/recover-hacked-youtube-channel-crypto-livestream-hijack
+If several people share the work, agree on one person who confirms security alerts each morning. Unclear responsibility is how warning emails sit unread. That person should also keep the list of devices that are allowed to sign in, and remove any laptop that has been sold, lost or passed on to someone else.
+=== social/whatsapp-verification-code-not-received-fix-guide
+If you are still unsure, our guide to [[social:how-to-stop-random-people|stopping strangers from adding you to groups]] is a useful next step once registration works, because a freshly set up phone often has default privacy choices.
+=== social/instagram-reels-upload-stuck-failed-low-quality-fix
+If your account security is also in doubt, set up [[social:instagram-two-factor-authentication-backup-codes|two factor authentication and backup codes]] before you publish again, so nobody else can post in your name.

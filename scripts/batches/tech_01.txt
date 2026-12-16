@@ -1,0 +1,312 @@
+=== tech/http-caching-headers-cache-control-etag-stale-while-revalidate-explained
+title: HTTP Caching Explained: Cache-Control, ETag and Stale-While-Revalidate
+mt: HTTP Caching Explained: Cache-Control, ETag and CDN Rules
+md: Understand HTTP caching headers. Learn Cache-Control directives, ETag revalidation, stale-while-revalidate, CDN behaviour and how to debug stale pages.
+kw: http caching explained, cache-control max-age, etag if-none-match, stale-while-revalidate, s-maxage cdn, immutable assets, why old page still shows
+tags: HTTP; Caching; Web Performance; CDN; Headers; Debugging
+alt: Four-stage HTTP caching flow from the first response to fresh reuse, revalidation and background refresh
+badge: HTTP CACHING
+t1: HTTP Caching Headers
+t2: Explained Clearly
+s1: How browsers and CDNs decide when to reuse a response and when to ask the
+s2: server again.
+card: Fresh|Reuse Directly|max-age|s-maxage|immutable
+card: Stale|Ask Again|ETag|Last-Modified|304 response
+card: Control|Who May Store|private|public|no-store
+dt: Life of a Cached Response
+dsub: First fetch, fresh reuse, revalidation and background refresh
+step: 1. Store|Server sends headers|that permit caching|Copy Saved
+step: 2. Reuse|Within max-age no|request is sent|Instant Load
+step: 3. Revalidate|Ask with ETag and get|304 if unchanged|Small Reply
+step: 4. Refresh|Serve stale while a new|copy is fetched|No Waiting
+take: Version file names for assets and revalidate HTML, then caching stops being scary.
+desc: HTTP caching decides whether a browser or content delivery network reuses a stored response or asks your server again, and a few headers control all of it. This guide explains Cache-Control directives, freshness and age, ETag and Last-Modified revalidation, the difference between no-cache and no-store, shared and private caches, immutable versioned assets, stale-while-revalidate, the Vary header, safe defaults for HTML and static files, and how to debug the classic complaint that visitors still see an old page.
+exc: Caching can make a site feel instant or leave people staring at yesterday's version. The difference is a handful of response headers that are easy to misread. This article walks through how freshness and validation work, what each common directive really means, which settings suit documents, scripts, images and private data, and how to check what a browser or CDN is actually doing using developer tools and simple command line requests you can repeat.
+---
+**HTTP caching** works on two questions: is the stored copy still fresh, and if not, has the content changed? A `Cache-Control: max-age` value answers the first, so the browser reuses the copy without contacting the server. When it expires, the browser **revalidates** with an `ETag` or `Last-Modified` value and receives a tiny `304 Not Modified` if nothing changed. Use long caching with versioned file names for assets, and revalidation for HTML.
+## Why Caching Matters
+Every request that never leaves the device is faster than any server you could build. Caching also lowers bandwidth bills and protects your origin during traffic spikes. The price is that a wrong setting can keep old content alive after you have published a fix.
+## The Two Kinds of Cache
+A **private cache** lives in one user's browser. A **shared cache**, such as a CDN or corporate proxy, serves many users from one stored copy. A response containing personal data must never be stored in a shared cache. The `private` directive says so, while `public` explicitly allows shared storage.
+| Directive | Meaning |
+| max-age=600 | Fresh for ten minutes |
+| s-maxage=3600 | Shared caches only |
+| no-cache | Store but revalidate every time |
+| no-store | Do not store at all |
+| private | Browser only |
+| immutable | Will not change while fresh |
+## no-cache Is Not no-store
+This is the most common confusion. `no-cache` allows storing the response but requires checking with the server before using it. `no-store` forbids keeping it. Use `no-store` for sensitive pages such as account statements, and `no-cache` for pages that must always be current but benefit from a cheap 304.
+## Freshness and Age
+Freshness lifetime comes from `max-age`, or `s-maxage` for shared caches, or the older `Expires` header. The `Age` header shows how long a response has already sat in a cache. If neither is present, browsers may guess a lifetime from `Last-Modified`, which surprises many developers. Always set an explicit policy.
+## Validation With ETag
+The server sends an `ETag`, an identifier for the version of the content. Later the browser asks with `If-None-Match`. If the identifier still matches, the server replies 304 with no body. `Last-Modified` with `If-Modified-Since` works the same way with timestamps, but has only one second precision.
+```
+curl -I https://example.com/app.css
+curl -I -H 'If-None-Match: "abc123"' https://example.com/app.css
+```
+!fig Store, reuse while fresh, revalidate when stale and refresh in the background.
+## Stale-While-Revalidate
+`Cache-Control: max-age=60, stale-while-revalidate=600` means the copy is fresh for a minute, and for ten more minutes a cache may serve it immediately while fetching a new one in the background. Users never wait, and content is at most slightly old. A related `stale-if-error` can keep serving during origin failures where supported.
+## Immutable Versioned Assets
+Build tools add a hash to file names, such as `main.4f2a9c.js`. Because the name changes when content changes, you can safely send `max-age=31536000, immutable`. The HTML that references the file must be revalidated, so new builds are discovered.
+## Suggested Policies
+For HTML use `no-cache` or a short max-age. For hashed assets use a year and immutable. For images that change in place use a moderate lifetime with validation. For private API responses use `private, no-store`. Test each rule rather than copying it blindly.
+## The Vary Header
+`Vary: Accept-Encoding` tells caches to keep separate copies for compressed and plain versions. Adding `Vary: Cookie` or `User-Agent` can fragment the cache so badly that it rarely hits. Vary only on what truly changes the body.
+## CDN Behaviour
+A CDN may override your headers with its own rules, cache HTML only when configured, and offer purge buttons. After deploying, check response headers for cache status fields that say hit or miss. Purge by URL when you can; purging everything causes a flood to the origin.
+## Debugging a Stale Page
+Open developer tools, look at the network tab and read the response headers. Compare a normal reload with a hard reload. Request the URL with curl to bypass the browser. If curl shows the new content, the problem is the browser cache; if not, check the CDN or origin.
+## Service Workers
+A service worker can cache independently of HTTP headers. A badly written one keeps serving old files forever. Version the cache name, delete old caches on activation and keep a way to unregister it.
+## Security Considerations
+Never cache responses that set session cookies in a shared cache. Be careful with error pages, which can be cached and served after recovery. Cache poisoning can occur when a cache key ignores a header that changes the response.
+## Measuring the Effect
+Look at the cache hit ratio, origin request rate and page timing before and after changes. A higher hit ratio with fewer complaints about stale content is the goal.
+## A Practical Checklist
+Set an explicit policy on every response type. Hash asset names. Keep HTML revalidated. Protect private data with private or no-store. Verify with curl. Document how to purge.
+## Related Guides
+Read about [[tech:http3-quic-protocol-explained|HTTP/3 and QUIC]] and [[tech:http2-vs-http3-hpack|header compression]] for the transport beneath caching. [[tech:cloudflare-workers-edge-compute|Edge workers]] can set cache rules, [[tech:anycast-bgp-vs-geo-dns|anycast routing]] explains how users reach nearby caches, and [[tech:zstd-vs-lz4-vs-gzip|compression formats]] reduce what gets stored.
+???
+What is the difference between no-cache and no-store? :: no-cache stores but revalidates, no-store does not keep the response.
+What does a 304 response mean? :: The cached copy is still valid and no body was sent.
+How long should static files be cached? :: Hashed files can be cached for a year with immutable.
+Why do users see old content? :: A long max-age, CDN rule or service worker is often responsible.
+What does stale-while-revalidate do? :: It serves a slightly old copy while fetching a fresh one.
+Can private pages be cached? :: Only in the browser, or not at all with no-store.
+
+=== tech/bloom-filters-explained-false-positives-databases-caches
+title: Bloom Filters Explained: Fast Membership Checks With False Positives
+mt: Bloom Filters Explained: How They Work and Where Used
+md: Learn how Bloom filters test membership in tiny memory, why false positives happen, how to size them, and where databases, caches and browsers use them.
+kw: bloom filter explained, probabilistic data structure, false positive rate formula, counting bloom filter, lsm tree bloom filter, cuckoo filter, set membership
+tags: Bloom Filter; Data Structures; Databases; Caching; Algorithms; Performance
+alt: Four-stage Bloom filter flow from hashing an item to setting bits, querying bits and confirming with the real store
+badge: DATA STRUCTURES
+t1: Bloom Filters:
+t2: Small Memory, Big Win
+s1: Answer definitely not or possibly yes using a few bits per item and save
+s2: expensive lookups.
+card: Insert|Set Bits|k hash functions|Bit array|No removal
+card: Query|Check Bits|Any zero means no|All ones means maybe|Verify later
+card: Tune|Size It|Bits per item|Hash count|Error target
+dt: How a Bloom Filter Answers
+dsub: Hash the item, set or check bits, then confirm only when the filter says maybe
+step: 1. Hash|Compute several bit|positions per item|Positions
+step: 2. Insert|Turn those bits on in|the array|Stored Hint
+step: 3. Query|Any zero means the|item is absent|Fast Reject
+step: 4. Confirm|All ones means check|the real data|Exact Answer
+take: A Bloom filter never misses a stored item, but it can claim one it never saw.
+desc: A Bloom filter is a compact probabilistic data structure that answers whether an item might be in a set, using far less memory than storing the items themselves. This guide explains how insertion and lookup work, why false positives occur but false negatives do not, how to choose the number of bits and hash functions, what counting and scalable variants add, how cuckoo filters compare, and where databases, storage engines, web caches, and security tools rely on these filters daily.
+exc: Sometimes the expensive part of a system is checking for things that are not there. A Bloom filter cheaply rules most of them out before disk or network access happens. This article explains the idea with a small example, shows how error rate depends on size, covers deletion limits and alternatives, and points to real uses such as key value stores, so you can decide when the trade of a few wrong maybes for big savings makes sense.
+---
+A **Bloom filter** is a bit array plus several hash functions. To add an item you set the bits chosen by the hashes; to check an item you read those same bits. If any bit is zero, the item is **definitely not present**. If all are one, it is **probably present**, with a small false positive chance you can control. It cannot list its contents and a basic filter cannot delete, but it is extremely small and fast.
+## The Problem It Solves
+Imagine a database with billions of keys spread across many files on disk. A request for a missing key might force a read of every file. A small in memory filter per file can say the key is not there, skipping almost all of those reads. The saving is large because negative lookups are common.
+## A Small Example
+Take an array of ten bits, all zero, and two hash functions. Adding apple sets positions two and seven. Adding pear sets four and seven. Asking about mango, the hashes give positions one and seven. Bit one is zero, so mango is absent. Asking about plum might give two and four, both set by other items, producing a false positive.
+| Answer | Meaning | Action |
+| Any bit zero | Not present | Skip lookup |
+| All bits one | Possibly present | Check the store |
+| Store finds nothing | False positive | Return not found |
+| Store finds item | True positive | Return data |
+## Why No False Negatives
+Bits are only turned on, never off. Every bit set for an inserted item stays set, so a later check must find them all. This guarantee is what makes the filter safe as a gatekeeper.
+## Sizing the Filter
+With n items, m bits and k hash functions, the false positive rate is roughly:
+```
+p = (1 - e^(-k*n/m))^k
+k = (m/n) * ln 2
+m = -n * ln p / (ln 2)^2
+```
+In practice about ten bits per item gives around one percent error with seven hashes. Fifteen bits gives roughly a tenth of a percent. Plan for the number of items you expect, because an overfilled filter degrades quickly.
+!fig Hash the item, set bits, query bits and confirm in the real store.
+## Choosing Hash Functions
+The hashes should be fast and well spread, not cryptographic. A common technique derives many positions from two base hashes, which saves computation. Poor hashing clusters bits and raises the error rate.
+## Deletion and Counting Filters
+Clearing a bit would also erase information for other items. A counting Bloom filter replaces each bit with a small counter, allowing removal at the cost of several times more memory. Counter overflow must be handled.
+## Growing Filters
+If the item count is unknown, scalable Bloom filters add new layers with tighter error targets as old ones fill. Queries check each layer, so lookups slow slightly.
+## Cuckoo and Other Alternatives
+Cuckoo filters store short fingerprints and support deletion, often using less space at low error rates, though insertion can fail when nearly full. Quotient and XOR filters offer other trade offs; XOR filters are very compact for static sets.
+## Where They Are Used
+Storage engines based on log structured merge trees use filters to skip files. Distributed databases avoid asking remote nodes. Web caches avoid storing items requested only once. Some security products check addresses against large blocklists before a precise lookup.
+## Concurrency and Persistence
+Setting bits can be done with atomic operations, so many threads can insert safely. To save a filter, write the bit array with its parameters and hash seeds; loading with different settings gives nonsense answers.
+## When Not to Use One
+If the set is small, a normal hash set is simpler and exact. If you need deletion often, need to iterate items or cannot tolerate any error, choose another structure. If the filter does not fit in memory, its benefit shrinks.
+## Common Mistakes
+Using the filter as proof of presence, forgetting to rebuild after many deletions, underestimating item growth and ignoring privacy: a filter can leak hints about membership to someone who can query it.
+## Testing Your Choice
+Build a small prototype, insert realistic keys, then query keys you know are absent and count the positives. Compare with the formula. Measure the time saved in the whole system, not only the filter.
+## Related Guides
+For storage engines that depend on these filters, read [[tech:lsm-trees-rocksdb-compaction|LSM trees and compaction]]. See also [[tech:vector-databases-hnsw-pq-diskann|approximate nearest neighbour indexes]], another trade of accuracy for speed, [[tech:content-addressable-storage-merkle-dags|content addressable storage]], [[tech:columnar-storage-apache-parquet|columnar formats]] with their own skip metadata, and [[tech:sqlite-wal-mode-mvcc|SQLite concurrency]].
+???
+Can a Bloom filter give false negatives? :: No, not in a basic filter without deletions.
+How many bits per item do I need? :: About ten bits for roughly one percent false positives.
+Can I remove items? :: Use a counting filter or a cuckoo filter instead.
+Does it store the data? :: No, only bit patterns, so you cannot list items.
+Is it a security tool? :: It helps screening but must be confirmed by an exact check.
+What happens if it overfills? :: The false positive rate climbs sharply.
+
+=== tech/rate-limiting-algorithms-token-bucket-sliding-window-explained
+title: Rate Limiting Explained: Token Bucket, Leaky Bucket and Sliding Window
+mt: Rate Limiting Algorithms: Token Bucket and Sliding Window
+md: Compare rate limiting algorithms: token bucket, leaky bucket, fixed and sliding windows, distributed counters, HTTP 429 handling and client retry rules.
+kw: rate limiting algorithms, token bucket vs leaky bucket, sliding window counter, http 429 retry-after, redis rate limiter, api throttling design, exponential backoff jitter
+tags: Rate Limiting; API Design; Distributed Systems; Redis; Reliability; Backend
+alt: Four-stage request throttling flow from identifying a caller to checking tokens, rejecting politely and retrying with backoff
+badge: API RELIABILITY
+t1: Rate Limiting:
+t2: Keep APIs Healthy
+s1: Choose an algorithm, pick a key, answer with clear headers and teach
+s2: clients to back off.
+card: Bucket|Allow Bursts|Refill rate|Capacity|Simple state
+card: Window|Count Requests|Fixed or sliding|Per minute|Boundary care
+card: Respond|Be Clear|Status 429|Retry-After|Backoff
+dt: Request Throttling Pipeline
+dsub: Identify the caller, check the budget, respond and let clients recover
+step: 1. Identify|Key by user, token or|address|Caller Known
+step: 2. Check|Spend a token or count|in the window|Decision
+step: 3. Reject|Send 429 with the wait|time when exceeded|Clear Signal
+step: 4. Retry|Client waits with jitter|before trying again|Load Falls
+take: A good limiter protects the service and tells honest clients exactly what to do.
+desc: Rate limiting caps how often a client may call a service, protecting it from abuse, mistakes, and sudden spikes. This guide compares fixed window, sliding window log, sliding window counter, token bucket, and leaky bucket algorithms, explains bursts versus steady rates, choosing the limit key, implementing shared counters across servers, race conditions, fail open or closed decisions, the HTTP 429 status and Retry-After header, and how well behaved clients should back off with jitter and idempotent retries.
+exc: One looping script can take down an API that serves thousands of polite users. Limiting requests stops that, but the algorithm you choose changes how bursts and boundaries behave. This article explains the main approaches in plain terms with a little pseudocode, shows where each fits, and covers the operational details that matter, such as distributed state, what to do when the limiter itself is down and how to communicate limits to developers.
+---
+**Rate limiting** controls how many requests a caller can make in a period. The **token bucket** is the common choice: tokens refill at a steady rate up to a maximum, and each request spends one, so short bursts pass but the long term average is capped. A **sliding window** counts recent requests more smoothly than a fixed window. When a limit is exceeded, reply with **HTTP 429** and a `Retry-After` header so clients can wait.
+## Why Limit at All
+Limits protect shared capacity, slow password guessing, control cost of expensive operations and keep one customer from starving others. They are not a replacement for authentication or a firewall, but they turn a runaway loop into a contained problem.
+## Fixed Window
+Count requests in each calendar minute and reset at the boundary. It is trivial to implement, but a client can send a full allowance at the end of one minute and another at the start of the next, doubling the burst.
+## Sliding Window Log
+Store the timestamp of every request and drop those older than the window. It is precise but memory grows with traffic.
+## Sliding Window Counter
+Keep counts for the current and previous windows and weight the previous one by overlap. It is nearly as smooth as the log with tiny memory, at the price of an approximation.
+| Algorithm | Bursts | Memory |
+| Fixed window | Edge doubling | Tiny |
+| Sliding log | Accurate | Grows |
+| Sliding counter | Smooth | Tiny |
+| Token bucket | Controlled | Tiny |
+| Leaky bucket | Smoothed out | Queue |
+## Token Bucket
+Each key has a number of tokens and a last update time. On a request, add tokens for elapsed time, cap at capacity and subtract one if available.
+```
+tokens = min(cap, tokens + (now - last) * rate)
+last = now
+if tokens >= 1: tokens -= 1; allow
+else: reject
+```
+Capacity controls how large a burst may be, and the rate controls the average.
+## Leaky Bucket
+Requests enter a queue that drains at a fixed rate. It produces a smooth output, which suits systems that cannot handle bursts, but it adds delay and drops items when the queue is full.
+!fig Identify the caller, spend a token, reject politely and let the client retry.
+## Choosing the Key
+Limiting by IP address is easy but punishes many users behind one carrier address and is bypassed by rotating addresses. Prefer user or API token, with an address limit as a second layer for anonymous endpoints. Login endpoints often need limits per account and per address.
+## Distributed Limits
+With several servers, local counters each allow the full amount. A shared store such as Redis keeps one count; perform read and update atomically, for example with a script, to avoid races. Some teams accept approximate local limits to avoid a central dependency.
+## Fail Open or Closed
+If the limiter store is unavailable, decide in advance. Failing open keeps service running but removes protection; failing closed protects the backend but turns an outage of the limiter into a full outage. Critical login paths may fail closed.
+## Communicating Limits
+Return 429, include `Retry-After` in seconds, and document the limits. Many APIs also send remaining quota headers so clients can pace themselves. Do not return 500 for throttling, which invites retries.
+## Client Behaviour
+Wait at least the indicated time. Without one, use exponential backoff with random jitter so clients do not all return together. Retry only safe or idempotent operations, or use an idempotency key.
+```
+delay = random(0, min(max_delay, base * 2 ** attempt))
+```
+## Layering Limits
+Put coarse limits at the edge to absorb floods and finer limits inside the application for expensive features. Limit concurrency too, since a few slow requests can exhaust workers even within a rate limit.
+## Testing
+Simulate bursts, boundary times and clock differences. Check that the response is correct, that limits reset as expected and that legitimate heavy users are not blocked.
+## Monitoring
+Track rejected requests by key and endpoint. A sudden rise may signal an attack or a buggy release. Review limits as usage grows.
+## Related Guides
+Throttling relates to [[tech:tcp-bbr-vs-cubic-congestion-control|congestion control]], which paces traffic at a lower layer. See [[tech:anycast-bgp-vs-geo-dns|load balancing]], [[tech:cloudflare-workers-edge-compute|edge compute]] where limits often run, [[tech:raft-paxos-consensus-quorum|consensus]] for strongly consistent counters, and [[tech:dnssec-chain-of-trust-zone-signing|amplification defences]] for a related protection idea.
+???
+Which algorithm should I choose? :: Token bucket suits most APIs that allow short bursts.
+What status code means rate limited? :: HTTP 429 Too Many Requests.
+Should I limit by IP? :: Use it as a secondary layer, and prefer account or token keys.
+What if the limiter is down? :: Decide beforehand whether to fail open or closed.
+Why add jitter to retries? :: It prevents many clients retrying at the same moment.
+Is rate limiting enough against attacks? :: No, combine it with authentication and network defences.
+
+=== tech/tcp-three-way-handshake-time-wait-connection-states-explained
+title: TCP Handshake and Connection States: SYN, TIME_WAIT and Resets Explained
+mt: TCP Handshake Explained: SYN, TIME_WAIT and Connection States
+md: Follow a TCP connection from SYN to close. Learn the handshake, states, TIME_WAIT, resets, SYN floods, keepalives and how to read ss and netstat output.
+kw: tcp three way handshake, time_wait explained, close_wait meaning, connection reset by peer, syn flood cookies, netstat states, ss command linux
+tags: TCP; Networking; Protocols; Debugging; Linux; Performance
+alt: Four-stage TCP connection lifecycle from handshake to data transfer, teardown and the time wait period
+badge: NETWORKING
+t1: TCP Handshake and
+t2: Connection States
+s1: Read what netstat shows, understand TIME_WAIT and trace resets to their
+s2: real cause.
+card: Open|Three Steps|SYN|SYN-ACK|ACK
+card: Run|Move Data|Sequence numbers|Windows|Retransmits
+card: Close|End Cleanly|FIN exchange|TIME_WAIT|Reset abort
+dt: TCP Connection Lifecycle
+dsub: Open, transfer, close and wait before the port pair is reused
+step: 1. Handshake|Exchange SYN and agree|initial numbers|Established
+step: 2. Transfer|Send segments and|confirm with ACKs|Reliable Flow
+step: 3. Close|Each side sends FIN|when finished|Half Closed
+step: 4. Wait|TIME_WAIT guards against|late packets|Safe Reuse
+take: Many TIME_WAIT sockets are normal, while many CLOSE_WAIT usually point to a bug.
+desc: Every web page, email, and database call over TCP begins with a handshake and ends with a carefully ordered goodbye. This guide explains SYN, SYN-ACK, and ACK, sequence numbers, the connection states you see in netstat and ss, why TIME_WAIT exists and when it causes port exhaustion, what CLOSE_WAIT signals about application bugs, how resets and timeouts happen, SYN floods and cookies, keepalives, and practical commands for tracing a failing connection with capture tools.
+exc: Connection errors look mysterious until you know what each state means. A refused connection, a timeout and a reset each point to a different place. This article follows one connection from opening to closing, explains the states you will meet on a busy server, and shows how to read socket lists and packet captures, so you can decide whether the fault lies with the network, a firewall, the server process or your own client code.
+---
+A **TCP connection** starts with the **three way handshake**: the client sends SYN, the server replies SYN-ACK, and the client answers ACK. Data then flows with sequence numbers and acknowledgements. Closing uses FIN from each side, and the side that closes first waits in **TIME_WAIT** so delayed packets cannot corrupt a new connection. Refused means nothing is listening, a timeout means no reply arrived, and a reset means a side or device aborted.
+## Why a Handshake
+Each side must know the other is reachable and agree on starting sequence numbers, so bytes can be ordered and retransmitted. The handshake also negotiates options such as maximum segment size, window scaling and selective acknowledgement.
+## The Three Steps
+Client SYN carries its initial sequence number. The server SYN-ACK acknowledges it and offers its own. The client ACK confirms. Only then is the connection established on both ends. This costs one round trip before data, which is why [[tech:http3-quic-protocol-explained|QUIC]] combines setup steps.
+| State | Meaning |
+| LISTEN | Waiting for connections |
+| SYN_SENT | Sent SYN, awaiting reply |
+| SYN_RECV | Got SYN, sent SYN-ACK |
+| ESTABLISHED | Open |
+| CLOSE_WAIT | Peer closed, app has not |
+| TIME_WAIT | Waiting after close |
+## Reading Socket Lists
+```
+ss -tan state established
+ss -tan | awk '{print $1}' | sort | uniq -c
+netstat -ano
+```
+Count states to see the shape of a problem. A healthy server shows mostly established and some TIME_WAIT.
+## Data Transfer
+The receiver advertises a window showing how much it can accept. Lost segments are retransmitted after duplicate acknowledgements or a timeout. Congestion control decides how fast to send; see [[tech:tcp-bbr-vs-cubic-congestion-control|BBR versus CUBIC]].
+## Closing
+A clean close exchanges FIN and ACK in each direction. One side may finish sending while still receiving, which is a half close. The active closer enters TIME_WAIT for a period based on the maximum segment lifetime.
+!fig Handshake, transfer, close and wait before reusing the port pair.
+## TIME_WAIT Is Protective
+It ensures the final ACK can be resent and old duplicates expire. Thousands of such sockets are normal on busy clients. Problems arise when a client opens many short connections to the same destination and runs out of source ports. Fix by reusing connections with keep alive and pooling, rather than disabling safety settings blindly.
+## CLOSE_WAIT Is a Warning
+The peer has closed, but your program has not called close. Growing CLOSE_WAIT counts usually mean a leak in application code. Find the process and fix resource handling.
+## Resets
+A RST ends a connection immediately. Causes include sending data to a closed socket, a crashed process, a firewall or middlebox dropping idle sessions, or a server rejecting a request. Capture both ends to see who sent it.
+## Timeouts Versus Refused
+Connection refused arrives quickly because the host replied with a reset. A timeout means SYN packets got no answer, often a firewall, wrong address or routing issue.
+## Keepalives and Idle Devices
+NAT gateways forget idle mappings. Application level heartbeats or TCP keepalive, tuned shorter than the gateway timeout, keep long lived connections alive. See [[tech:cgnat-carrier-grade-nat|carrier grade NAT]] for why mappings vanish.
+## SYN Floods
+Attackers send many SYNs without completing handshakes to fill the pending queue. SYN cookies encode state in the sequence number so the server need not store it until the ACK returns. Edge protection also helps.
+## Capturing Packets
+```
+sudo tcpdump -ni any 'tcp port 443 and (tcp[tcpflags] & (tcp-syn|tcp-rst) != 0)'
+```
+Look for repeated SYNs, unexpected resets and retransmissions. Capture only traffic you are authorised to inspect.
+## Common Fixes
+Reuse connections, set sensible timeouts, close resources in code, raise listen backlogs when queues overflow and check firewall idle rules. Change one setting at a time and measure.
+## Path Size Problems
+A connection that opens but stalls on large transfers may hit an MTU issue. Path MTU discovery can be blocked by filters, so clamping the segment size sometimes helps.
+## Related Guides
+See [[tech:mptcp-multipath-tcp|multipath TCP]] for using two links at once, and [[tech:webrtc-ice-stun-turn|WebRTC NAT traversal]] for another approach to connectivity.
+???
+What is the three way handshake? :: SYN, SYN-ACK and ACK that open a TCP connection.
+Is TIME_WAIT a problem? :: Usually not, unless a client exhausts ports with many short connections.
+What causes CLOSE_WAIT? :: The application has not closed a socket after the peer did.
+Why connection refused? :: Nothing is listening on the port, or it is actively rejected.
+What is a SYN cookie? :: A technique to resist floods without storing half open state.
+How do I see states? :: Use ss on Linux or netstat on most systems.

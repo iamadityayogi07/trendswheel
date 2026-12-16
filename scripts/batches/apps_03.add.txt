@@ -1,0 +1,213 @@
+=== apps/best-free-touch-typing-tutor-apps-monkeytype-klavaro-tux-typing
+desc+: A realistic practice plan is included.
+exc+: A realistic weekly plan is part of it.
+lead+: You need only a keyboard and patience.
+## Reading Your Statistics
+Most tutors show speed, accuracy and sometimes consistency. Speed is often reported as words per minute, counting five characters as a word, so results compare across languages only roughly. Accuracy is the share of correct keystrokes. Consistency shows whether your pace is steady or bursts and stalls. A test with high speed and low accuracy is less useful than it looks, since corrections cost time in real writing. Look for the letters with the longest delay and practise those in words.
+| Metric | What it tells you |
+| Words per minute | Overall pace |
+| Accuracy | Clean keystrokes |
+| Consistency | Steady or bursty |
+| Weak keys | Where to drill |
+## Common Plateaus
+A plateau often appears after a few weeks. Change one thing: try longer texts, add punctuation, practise at a slightly slower pace to rebuild accuracy, or take a two day break. Sleep consolidates motor skills, so short daily sessions beat one long weekend effort. If you stall for weeks, watch for hidden habits such as reaching for the space bar with the wrong thumb.
+## Typing at Work
+Apply the skill in low pressure tasks first, such as notes and drafts. Learn shortcuts for copy, paste, switching windows and deleting a whole word, which save as much time as raw speed. A text expander for repeated phrases helps too, but learn the keys before relying on it.
+## Encouraging a Child
+Let them choose the game, celebrate clean fingers rather than high scores and stop while they still want more. Ten minutes twice a week is a fine start. A keyboard cover that hides letters can be a fun challenge once positions are familiar, but never force it. Skill that comes with enjoyment stays.
+
+=== apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Command examples are included.
+exc+: Useful command examples are included.
+lead+: No account is needed.
+## Preparing an Application Packet
+Suppose a portal asks for one PDF with identity proof, address proof and two certificates under a two megabyte limit. Scan each in grayscale at a moderate resolution, rotate any sideways pages, and name files one to four. Merge them in order, then run compression and check the size. If still too large, lower resolution one step and zoom in on the smallest text. Finally open the file on your phone to confirm it displays. Keep the originals, since a different portal may need another order.
+| Step | Check |
+| Scan | Text readable |
+| Merge | Correct order |
+| Compress | Under limit |
+| Review | Every page opens |
+## Self Hosting Safely
+If you run a web toolkit at home, keep it on the local network or behind a private VPN. Do not expose it to the internet without authentication and HTTPS. Set a modest upload size, clear temporary files and update the container. Remember that anyone who can open the page can upload documents to your machine, so share access only with people you trust.
+## When to Keep Using Desktop Apps
+For a single merge, a desktop app is quicker than maintaining a server. A server pays off when several people need the same tools or when you want OCR and conversion from any device. Start small. If you never open the web app, remove it and keep the desktop tool.
+## Automating Recurring Jobs
+If you assemble the same packet every month, save a short script with qpdf commands and run it on a folder. Check the output page count automatically and name the file with the date. Test with harmless files first and keep the script with a note explaining what it does, so you can adjust it later without guessing.
+
+=== apps/best-free-teleprompter-apps-creators-offline-scrolling-script
+desc+: A simple practice routine is included.
+exc+: Simple practice steps are included.
+lead+: A phone or tablet is enough to start.
+## A Phone and Tripod Rig
+Mount the camera phone on a tripod at eye level. Place a second phone or tablet just below the lens, or use a prompter app that overlays text on the front camera preview. Keep both devices charged and on silent. Stand about two metres away if the room allows, and frame from the chest up with a little space above your head. A plain background and a lamp at forty five degrees improve the picture more than any app setting.
+| Item | Purpose |
+| Tripod | Steady framing |
+| Second screen | Close to lens |
+| Lamp | Soft face light |
+| Lapel mic | Clear voice |
+## Scripts That Are Easy to Update
+Keep one file per video with a title, hook, points and ending. Use headings for sections so you can jump between them. Store reusable introductions and sign offs in a separate file and copy them in. After publishing, add notes on what worked, such as a line that felt stiff. This library saves time and makes your voice more consistent.
+## Practising Delivery
+Read the script three times: once silently, once aloud slowly and once with the prompter. Mark words you stumble on and replace them. Smile before the first line so your voice starts warm. If a take goes wrong, do not restart the whole video; back up one paragraph and continue. You will cut the mistake later.
+## Looking Natural With Glasses
+Lenses reflect screens. Tilt the frames slightly, raise the lamp and reduce screen brightness. If reflections persist, move the screen a little to one side and lower the camera angle until the glare disappears, then test a short clip before recording everything.
+
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+desc+: A first weekend plan is included.
+exc+: A first weekend plan is included.
+lead+: You can begin with a single conversation.
+## Questions That Unlock Stories
+Closed questions produce short answers. Try: what was your house like, who cooked, what was the journey to school, which festival do you remember, how did your parents meet, what work did your father or mother do, what did the neighbours call your family. Show an old photograph and ask who is in it. Allow silence. If someone is tired, stop and return another day. Always ask permission to record and agree who may hear it.
+| Prompt | Often reveals |
+| Old photo | Names and places |
+| Festival memory | Family customs |
+| First job | Migration and work |
+| Parents meeting | Marriage details |
+## Handling Conflicting Facts
+Two relatives may give different years. Record both with their sources and mark the preferred one with a reason. A school certificate usually beats a memory for a birth date, while a memory may be the only source for a nickname or a story. Never delete the other version, since new evidence may change your view. Honesty about uncertainty is a strength of good research.
+## Places and Migration
+Note old place names and how they changed, since districts are renamed and boundaries move. A short timeline of moves explains why records appear in different towns. Mark places on a map if the software allows. Migration stories often connect branches that seemed separate.
+## Passing It On
+Write a one page guide describing where the files are, how to open them and who to contact. Give a trusted relative a copy. Without this, a carefully built tree can be lost when a computer is replaced. Review the guide every year and update the backup.
+=== apps/best-free-touch-typing-tutor-apps-monkeytype-klavaro-tux-typing
+desc+: Posture and finger placement are explained clearly.
+exc+: Posture and finger placement are explained in plain language.
+lead+: No paid course is required.
+## Finger Map Explained
+Each finger owns a small column of keys. The left little finger handles Q, A and Z, plus Tab, Caps Lock and the left Shift. The left ring finger takes W, S and X, the middle finger E, D and C, and the index finger covers two columns, R, F, V, T, G and B. The right hand mirrors this: index for Y, H, N, U, J and M, middle for I, K and the comma, ring for O, L and the full stop, and little finger for P, the semicolon, Enter and right Shift. Thumbs press the space bar. Say the finger name aloud during early lessons so the map sticks, and resist borrowing a stronger finger for a weak one.
+| Finger | Main keys |
+| Left little | Q A Z |
+| Left index | R F V T G B |
+| Right index | Y H N U J M |
+| Right little | P ; / |
+## Using Capitals and Punctuation
+Capital letters use the Shift key on the opposite hand from the letter. Practise this early, because using one hand for both slows you and twists the wrist. Punctuation is where many learners stay slow, so include sentences with commas, apostrophes and question marks in daily drills. Numbers live on the top row and need a longer reach, which is worth practising on its own for a few minutes each week, especially if you type invoices or addresses.
+## Ergonomics for Long Sessions
+Keep the keyboard low enough that shoulders stay relaxed. A chair with armrests at desk height helps, or remove them if they push your shoulders up. Put the screen at arm's length with the top near eye level. Every thirty minutes, look into the distance and open your hands wide. A split or ergonomic keyboard suits some people, but try a borrowed one first, since learning a new shape also takes time.
+## Related Guides
+If you want to remap keys or add shortcuts, see [[apps:best-open-source-keyboard-remapper|keyboard remapping tools]]. For phone typing with privacy, our [[apps:best-open-source-keyboard-apps-android|open source keyboard apps]] avoid sending keystrokes online. To keep a practice habit, a [[apps:best-habit-tracker|habit tracker]] is enough.
+=== apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Safety tips for identity documents are included.
+exc+: Safety tips for identity documents are included too.
+lead+: Every option here runs locally.
+## Understanding What Makes PDFs Large
+A PDF is a container. Text takes very little space, but each embedded photograph or scanned page can take megabytes. Fonts add some, and repeated editing can leave unused objects behind. Saving through a tool that rewrites the structure often removes this waste without touching images. Check size per page: a clean text page is tiny, while a colour scan at high resolution is huge. Knowing where weight comes from tells you whether to lower image resolution, switch to grayscale or simply rewrite the file.
+| Content | Size impact | Remedy |
+| Text | Very small | None needed |
+| Colour scans | Large | Grayscale, lower resolution |
+| Unused objects | Moderate | Rewrite structure |
+| Embedded fonts | Small to moderate | Subset when exporting |
+## Converting Other Formats
+Office documents export to PDF from their own menus, which keeps text searchable and small. Do this rather than printing and scanning a document you already have. Images can be assembled into a PDF with many tools; set page size consistently and rotate first. When converting a PDF back to an editable format, expect layout errors and proofread carefully, especially tables and numbers.
+## Accessibility of Final Documents
+If others will read your document, keep real text rather than images, set a title, and use headings in the source so screen readers can navigate. Scans without OCR are unreadable to assistive technology. A few minutes to add a text layer helps everyone, including you when you search for a number years later.
+## Related Guides
+For annotating and signing on phone or computer, see [[apps:best-free-pdf-annotation-editor|PDF annotation apps]]. For reading comfortably, see [[apps:best-pdf-reader-and-scanner-apps|PDF reader and scanner apps]]. Keep sensitive folders encrypted with our [[apps:best-open-source-file-folder-encryption|folder encryption tools]].
+=== apps/best-free-teleprompter-apps-creators-offline-scrolling-script
+desc+: Lighting and audio advice is included.
+exc+: Lighting and audio advice is included as well.
+lead+: No paid rig is needed.
+## Building a Mirror Rig on a Budget
+A beam splitter mirror in front of the lens is how studios do it, but small DIY rigs exist using a thin glass pane at forty five degrees with the screen below. They require care: the glass must not reflect room lights, and the camera must be shaded behind it. A dark cloth around the lens helps. Mirror mode in the app flips the text so it reads correctly. For most creators the simpler method of placing the screen beside the lens is good enough, so build a mirror rig only if viewers notice your eyes.
+| Method | Effort | Eye line |
+| Screen under lens | Low | Good at distance |
+| Screen beside lens | Low | Slight offset |
+| Mirror rig | Higher | Best |
+| Memorise bullet points | Practice | Natural |
+## Scripts for Different Formats
+A short vertical video needs a hook in the first sentence and very brief lines. A tutorial benefits from numbered steps you can read while showing your screen. An interview needs prompt cards, not a full script. Match the layout to the format: one line per idea for short videos, headings for long ones. Read the hook again after writing the rest, since the best opening is often hidden in the middle of your draft.
+## Editing the Result
+Because a prompter removes long pauses, your cuts can be tight. Remove mistakes, add captions and check that captions match the final words rather than the script. Keep sound levels even. A short proof watch on a phone catches text that is too small on a small screen, which matters if viewers watch mostly there.
+## Related Guides
+For recording screen tutorials, see [[apps:best-open-source-screen-recording|screen recording tools]]. To generate transcripts from your takes, our [[apps:best-offline-podcast-transcription|offline transcription apps]] help. For choosing a phone camera app with manual control, see [[apps:best-foss-camera|open source camera apps]].
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+desc+: Privacy and backup advice is included.
+exc+: Privacy and backup advice is included too.
+lead+: Start with three generations.
+## Organising Files That Last
+Create one folder for the project with subfolders for documents, photographs, audio and exports. Name files with a date and subject, such as the year, the person and the type. Avoid special characters that break on other systems. Record the folder location inside the app so media links survive a move. Keep original scans unchanged and make edited copies for cropping or repair. A clear structure lets someone who has never used your software still find and understand everything.
+| Folder | Contents |
+| documents | Certificates and letters |
+| photos | Scans with names |
+| audio | Interviews |
+| exports | GEDCOM and reports |
+## Restoring Old Photographs
+Dust the print gently and scan without pressing hard. Scan at a resolution high enough to read faces and handwriting. Correct only contrast and obvious damage in a copy, and never present guessed details as real. If an image is precious and fragile, ask a conservator rather than using tape or glue. Note the photographer's stamp or studio name on the back, which can help date the picture and locate where the family lived.
+## Reading Records
+Old documents may use unfamiliar handwriting, abbreviations or scripts. Transcribe exactly what is written, then add an interpretation separately. Ask a person who reads the script. Note the archive or office where you found it and the reference number, so another researcher can return to the source. If you find a mistake in an official record, do not correct it in your notes silently; record both versions.
+## Related Guides
+To protect the digital archive, see [[how-to:how-to-follow-3-2-1-encrypted-backup|the 3-2-1 backup strategy]] and [[apps:best-self-hosted-photo-backup|self-hosted photo backup]]. For recording elders clearly, [[apps:best-audio-editor-voice-recorder|voice recorder apps]] are useful, and [[apps:best-offline-reference|offline reference apps]] can keep history reading available.
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+md: Record family history privately with Gramps and other free genealogy apps: GEDCOM export, source citations, photo handling, privacy and backups.
+=== apps/best-free-touch-typing-tutor-apps-monkeytype-klavaro-tux-typing
+desc+: It helps adults and children.
+lead+: Keep it short and regular.
+## A Daily Fifteen Minute Routine
+Split the session into three parts. Spend five minutes warming up with home row words, five on the current lesson or a list of your weak letters, and five on a relaxed timed test. Finish by writing two sentences of your own. Stop when the timer ends even if it is going well, because ending on a good note makes tomorrow easier. Note the accuracy figure in a small log. On busy days, do only the warm up; keeping the chain matters more than the length. After a month you will have around seven hours of focused practice, which is usually enough to stop looking at the keys for everyday words.
+## When to Move Up a Level
+Advance when accuracy stays above your target for three sessions in a row, not after one lucky run. If errors jump after moving up, spend another few days on the previous lesson. There is no prize for finishing early. Many people rush to speed tests and then plateau because a few letters were never secure. Secure those first and the higher speeds arrive with far less effort.
+=== apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Page order tips are given.
+exc+: Page order tips are given.
+lead+: Test with a harmless file first.
+## Troubleshooting Common Errors
+If a merge fails, one file is often damaged or protected. Open each separately and re save the suspect one, or remove its password if you own it and know it. If page sizes look mixed, set all to one paper size before merging. Blank pages usually come from a scanner feeding two sheets or an empty back side, which you can delete with page extraction. When text turns into squares after conversion, a font was not embedded; export the source again with fonts included. If compression makes a file larger, the images were already optimised, so simply keep the original.
+## A Simple Naming Scheme
+Name files with the date first, then the subject and a version, for example year, month, person and document type. Avoid words like final or latest, which soon mean nothing. Put the merged packet in the same folder as its parts, clearly marked as combined. This makes it easy to rebuild the packet when one certificate changes, and to prove later exactly which version you submitted to an office or employer.
+=== apps/best-free-teleprompter-apps-creators-offline-scrolling-script
+desc+: Common mistakes are covered.
+exc+: Common mistakes are covered too.
+lead+: Test one take first.
+## Measuring Improvement
+Record the same one minute script once a month and compare. Listen for filler words, rushed endings and flat tone. Watch your eyes and shoulders. Ask one honest friend whether it sounds like you. Count how many takes it takes to get a clean section; a falling number shows that writing and delivery are improving together. Keep the clips in a folder with the month in the name, so progress is visible when it feels slow.
+## When Not to Use a Prompter
+For reaction videos, live conversations and personal stories, notes or memory often feel more genuine. A prompter is best for factual explanations, sponsor statements with exact wording and longer scripted lessons. You can mix both: speak the introduction freely, read the precise details, then finish from memory. Viewers care about clarity and sincerity more than whether every word was planned in advance.
+## Caring for Your Voice
+Long scripts strain a dry throat. Drink water, warm up with a few sentences and breathe at punctuation marks. Record the hardest section early in the session while your voice is fresh. If you get hoarse, stop for the day; forcing it makes the recording worse and can irritate your vocal folds for longer.
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+md: Record family history privately with Gramps and other free genealogy apps, with GEDCOM export, source citations, photo handling, privacy and backups.
+desc+: Simple steps are included.
+exc+: Simple steps are included.
+lead+: Do it this month.
+## A Monthly Rhythm
+Family history grows best in small, regular steps. Choose one evening a month. Add one relative's details, scan five photographs, and note one question to ask at the next call. Export the file and copy it to the second drive before closing. Twice a year, send a short summary to cousins with the gaps you hope they can fill. People enjoy answering a specific question far more than a general request for information. After a year you will have dozens of verified entries, a set of labelled photographs and several stories that would otherwise have faded, without any weekend being consumed by the project.
+## Handling Sensitive Discoveries
+Research can uncover a second marriage, a child given up, or a cause of death the family never spoke about. Pause before adding it to a shared chart. Consider who is still alive and who could be hurt. You can record the fact privately with its source and leave it out of exports. Speak with the people most affected before telling others, and accept that some will not want to discuss it. Truth matters, and so does care for the living.
+=== apps/best-free-touch-typing-tutor-apps-monkeytype-klavaro-tux-typing
+lead+: Start today with ten minutes.
+## Choosing Practice Text
+Random letter drills build finger memory, but they can be dull and do not teach the rhythm of real words. Mix in common words, then sentences from books or your own notes. If you write emails, practise typical openings and closings. Students can type a paragraph from a textbook and check it against the original, which also helps revision. Avoid copying text that contains private information into websites that save results.
+=== apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Steps are practical.
+## Questions Before You Send a File
+Run through a short check before attaching anything. Does the file contain only the pages the recipient asked for? Have you removed pages with account numbers that are not needed? Is the file name neutral and free of private details? Can it be opened without a password you forgot to send? Is the size within their limit? Have you searched the text for any hidden words you meant to remove? Six short questions take a minute and prevent most awkward follow up messages, including the worst kind, where you realise that an entire bank statement was attached when one line would have been enough. Keep a copy of what you sent, with the date and recipient, in case it is disputed later.
+## A Note on Archiving
+For documents you must keep for years, export to the archival PDF format if your tool offers it, which embeds what is needed to display the file later. Check it opens in a second viewer and store two copies in separate places. Review the archive once a year and move files to new media before old drives fail.
+=== apps/best-free-teleprompter-apps-creators-offline-scrolling-script
+desc+: Easy.
+lead+: Then adjust.
+## A Checklist Before You Press Record
+Silence the phone and computer, close notification apps and put a sign on the door. Check battery and storage space, since running out mid take is frustrating. Confirm the lens is clean and the frame is level. Make sure the script starts at the top and the speed is set to yesterday's comfortable value. Test the microphone with one sentence and play it back. Set a glass of water within reach but out of frame. Finally, take one breath and begin slightly slower than feels natural, because nerves push everyone to rush the first lines.
+## Keeping a Settings Card
+Write your best font size, speed, distance and lamp position on a small card or note. The next session then starts in minutes instead of half an hour of fiddling. Update it when you change rooms or devices. Creators who record weekly find this single habit saves more time than any feature, because consistency of setup produces consistency in the final video.
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+desc+: Begin today.
+lead+: It is worth it.
+## Using the Tree at Family Gatherings
+Print a large chart with blank spaces and lay it on a table at a wedding or festival. People will correct spellings, add missing children and remember stories when they see names together. Keep a pen and a notebook nearby, and record who said what. Offer to scan photos on the spot with your phone and return the originals immediately. Afterwards, enter the new details within a few days while they are fresh. This turns research into a shared activity and often fills gaps that months of searching records could not.
+## Children and the Family Story
+Show children their place on the chart and one photograph of each great grandparent you can find. Ask them what they would like to know. Let them record a short question to an elder and listen to the answer together. A child who has asked one question is more likely to keep the archive alive than one who is simply handed a file years later.
+=== apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Private.
+lead+: Choose what fits.
+If you are unsure which tool to keep, try all three on the same harmless sample and time each job. Keep the one you can use without reading instructions again next month, since that is the one you will actually reach for when a deadline arrives.
+=== apps/best-free-teleprompter-apps-creators-offline-scrolling-script
+## Working With a Second Person
+If a friend can help, let them run the scroll while you speak. They follow your voice, pausing when you pause and speeding up only when you do. This feels far more natural than a fixed speed and removes the pressure to keep up. Agree two hand signals, one for stop and one for go back. Swap roles sometimes, since watching someone else read teaches you which habits look odd on camera, such as fixed eyes or a flat rhythm at the end of each line.
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+## Choosing What Not to Record
+You do not need every distant cousin. Decide the scope of your tree, such as direct ancestors and their siblings, so the work stays manageable and accurate. Add wider branches only when someone asks or offers reliable information. A focused tree with sources and stories is more valuable than a huge one full of guesses copied from strangers. You can always widen it later, and narrowing the scope now makes it far more likely that the entries you do make will be checked, complete and worth handing on.
+=== apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Tested.
+=== apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+Then keep going at your own pace, one careful entry at a time.

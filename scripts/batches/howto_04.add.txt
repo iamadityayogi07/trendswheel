@@ -1,0 +1,132 @@
+=== how-to/how-to-fix-android-apps-keep-crashing-webview-update
+desc+: Each step says what it removes.
+exc+: You will know what each option deletes.
+lead+: Nothing below erases photos unless you choose a reset.
+## Brand Specific Battery and Memory Managers
+Several phone makers add their own memory cleaners and battery savers that close parts of apps in the background. When the app returns, it may find missing data and crash. Look in battery settings for app launch control, sleeping apps, deep sleeping apps, or background limits, and exempt the affected app. Turn off any virtual memory expansion feature for a test, since slow storage used as extra memory can make heavy apps unstable. After changing one setting, use the phone normally for a day and note whether the crash returns before changing another, so you learn which one mattered.
+| Feature | Possible effect | Test |
+| Sleeping apps | App killed and restarted badly | Exempt it |
+| Memory extension | Slow swapping under load | Turn off |
+| Game booster | Changes performance | Disable |
+| Cleaner tool | Deletes needed files | Remove |
+## Work Profiles and Cloned Apps
+Cloned or dual apps and work profiles run separate copies with separate data. A crash may affect only one copy. Test the original app, and if only the clone fails, delete and recreate the clone. Some banking and security apps refuse to run cloned or on modified phones and close without explanation, which is intentional. Use the standard install for those. If your phone was rooted or has a custom system, many apps check for it and stop, so restoring the official system is the lasting fix.
+## Track the Pattern
+Write down the app, the action, the time and whether you were on Wi-Fi. After a few entries, patterns appear, such as crashes only when opening the camera or printing. That points to a permission or a specific feature. Share the list with the developer. It is far more useful than a general complaint and often leads to a fix in the next release, or a quick workaround you can apply today.
+## After a Factory Reset
+If you reset the phone, restore only what you need. Install apps gradually and watch for the crash before restoring the rest. A backup that brings back a problem app or damaged settings can recreate the fault you tried to remove. Start clean, sign in, update everything, then add your own apps a few at a time, testing for a day between groups so that any relapse can be traced to a particular addition.
+
+=== how-to/how-to-fix-android-no-sim-card-detected-not-registered
+desc+: Dual SIM and eSIM cases are included.
+exc+: Dual SIM and eSIM users are covered as well.
+lead+: Start with the simple checks first.
+## eSIM Problems
+An eSIM has no tray, so reseating does not apply. Open mobile network settings and check that the eSIM profile is listed and enabled. If it vanished after a reset, the profile may have been erased, and you need your carrier to issue a new activation code. Keep a note of how your carrier reissues eSIMs, since some require a store visit with identity. Do not delete an eSIM profile as an experiment. If you move to a new phone, follow the official transfer steps and confirm the new one works before wiping the old.
+## Dual SIM Settings That Mislead
+With two SIMs, one line may be set to data while the other has calls. If only the data line fails, the problem may be the plan or coverage for that carrier. Turn off the second SIM temporarily to test the first alone. Check that preferred network type is set for each line separately, and that data roaming is on if the operator requires it while travelling.
+| Situation | Check |
+| Only data fails | APN and data plan |
+| Only calls fail | Network type and coverage |
+| One SIM shows no service | Toggle that line |
+| Both fail | Phone radio or slot |
+## Logs and Diagnostics
+The hidden test menu opened with `*#*#4636#*#*` on many phones shows radio information, signal strength, and registration state. Availability varies by maker. Do not change values there unless you know what they do, and write down originals before touching anything. A signal reading that never appears, on a phone that previously worked in the same place, supports a hardware or baseband problem worth showing to a service centre.
+## Coverage Versus Fault
+Check whether others on the same carrier have signal where you are. Basements, lifts and rural edges cause temporary no service that looks like a fault. Walk to a window and wait a minute. If signal returns, coverage was the issue. If a friend's phone on the same network works and yours does not, continue with the checks above. Your carrier's coverage map and outage page can confirm a local problem before you spend time resetting settings. An outage usually resolves without any change on your phone, so note the time and check back before replacing anything.
+
+=== how-to/how-to-fix-dns-probe-finished-nxdomain-chrome
+desc+: Windows and phone steps are both included.
+exc+: Windows, Android and iPhone steps are included.
+lead+: Each test tells you where to look next.
+## Reading nslookup Output
+The first lines of the output name the resolver that answered. An address for your router means the router forwards queries to your provider. A lookup that returns addresses proves the name exists for that server. The phrase non existent domain confirms the resolver denies the name. Timeouts mean the server did not reply, which is a different fault, often a firewall or connectivity problem. Run the same query against two or three resolvers to compare answers. Different answers between them can point to filtering, cached old data or a split configuration used inside companies.
+| Output | Meaning |
+| Addresses listed | Name resolves |
+| Non existent domain | Resolver says no |
+| Request timed out | Server unreachable |
+| Different IP on each | Caching or filtering |
+## Company, School and Split DNS
+Internal websites often only resolve on the organisation's network or through its VPN. If an intranet address fails at home, connect the work VPN and confirm the VPN supplies its DNS server. Changing to a public resolver can break internal names, so keep automatic settings on managed devices. Ask IT which names require the VPN rather than editing the hosts file yourself, and report failures with the exact name and time.
+## Developer Situations
+Local projects sometimes use invented names such as project.test. These need a hosts file entry or a local DNS server, and browsers may treat some endings specially. If a domain you registered recently fails, check that nameservers point where you expect and that the records exist, then wait for the previous answer to expire. Use the provider's lookup tools to see what the authoritative server says, since your own cache may still hold the old negative answer for a while.
+## Fixing Recurring Failures
+If the error returns daily, look for a tool that rewrites DNS settings, such as a VPN client, antivirus web shield or ad blocker. Remove one at a time and watch for two days. Record the adapter's DNS values before and after. If the router keeps reverting your settings, log in to it, change the admin password and update the firmware, because unexplained changes to DNS can indicate a compromised router.
+
+=== how-to/how-to-fix-your-connection-is-not-private-certificate-error
+desc+: Safety comes first throughout.
+exc+: Safety advice is included at each step.
+lead+: Read the error code before changing anything.
+## A Worked Example
+Imagine a laptop showing date invalid on every site after being stored for months. The clock reads a date years in the past. Turning on automatic time and restarting the browser clears every warning at once. In another case only one shopping site fails with name mismatch on all devices. The certificate shown belongs to a different domain, which means the site's server is misconfigured. There is nothing to change on your device; contact the shop, and do not enter payment details until it is fixed. A third case fails only on café Wi-Fi: completing the login page resolves it, and banking should wait for a trusted network.
+## Removing an Unknown Root Certificate
+Software you did not install may add a root certificate that lets it read encrypted traffic. On Windows, run `certmgr.msc` and review **Trusted Root Certification Authorities**, sorting by recently added or odd names. Do not delete entries you cannot identify with confidence, since removing a genuine one breaks sites. Instead, find the program that added it, uninstall it, and scan for malware. On work devices, ask IT before touching the store.
+| Finding | Response |
+| Known security product | Update it |
+| Unknown recent root | Investigate and scan |
+| Corporate issuer | Ask IT |
+| Self signed on router | Expected for local admin |
+## Why Reinstalling the Browser Rarely Helps
+The trust decision usually comes from the operating system, the network or the clock, not the browser files. Reinstalling Chrome keeps the same clock and the same interception software. Test a second browser instead: if both fail, the cause is outside the browser. If only one fails, look at its extensions, profile and cache. A new browser profile is a cheap experiment that separates damaged settings from wider problems.
+## Protect Your Accounts If You Proceeded
+If you already clicked through and entered a password on an untrusted network, change it from a safe connection, sign out other sessions and turn on two factor authentication. Watch bank and email alerts for a few weeks. Acting quickly limits any harm if the connection really was intercepted.
+=== how-to/how-to-fix-android-apps-keep-crashing-webview-update
+exc+: Reporting tips are included.
+lead+: Most phones recover early in the list.
+## Crashes After an Android Upgrade
+Right after a major upgrade, older apps may not be ready for the new version. Update everything, then check each failing app's page for recent reviews that mention the same Android release. If many people report it, the developer needs to publish a fix, and waiting is better than resetting your phone. Some apps offer a beta channel with the fix earlier. Keep in mind that an app that has not been updated in years may never work again, so look for an actively maintained alternative and move your data while the old app still opens.
+## Related Android Guides
+Several faults share symptoms with app crashes. If touches register on their own and close apps, see [[how-to:how-to-fix-android-touch-screen-unresponsive|ghost touch fixes]]. If notifications arrive late after clearing battery restrictions, read [[how-to:how-to-fix-android-notifications-delayed|the Doze and notification guide]]. If the phone will not start at all after an update, follow [[how-to:how-to-fix-android-bootloop-without-data-loss|bootloop recovery without data loss]]. Each begins with safe checks, so start with the one that matches what you see, then return here if crashes continue.
+=== how-to/how-to-fix-android-no-sim-card-detected-not-registered
+desc+: Fraud warnings are included.
+exc+: Fraud warnings are included too.
+## Related Guides
+If only mobile internet fails while calls work, follow [[how-to:how-to-fix-android-mobile-data-not-working|mobile data not working]]. If an iPhone in the family shows SOS only, see [[how-to:how-to-fix-iphone-sos-only-no-service|the eSIM and carrier settings guide]]. For charging or port damage that may accompany a drop, check [[how-to:how-to-fix-android-phone-not-charging|USB-C charging faults]]. A single accident can cause several symptoms, so note them all before visiting a repair shop.
+## Before You Visit a Repair Shop
+Back up photos and contacts, note the IMEI, and remove the SIM and memory card. Ask for a diagnosis and a written estimate first. A damaged SIM reader is a modest repair on many models, while board faults cost more. Do not leave your unlocked phone with accounts signed in if you can avoid it. Sign out of banking apps, or use a guest profile where your phone supports one. Ask for the old part back if a component is replaced, and check the signal yourself before paying.
+=== how-to/how-to-fix-dns-probe-finished-nxdomain-chrome
+desc+: Related guides are linked.
+exc+: Related network guides are linked.
+## Related Network Guides
+If the whole connection shows no internet rather than one name failing, start with [[how-to:how-to-fix-windows-11-wifi-connected-no-internet|Wi-Fi connected but no internet]]. If only one computer is slow while others are fine, see [[how-to:how-to-fix-slow-wifi-one-device-only|single device slow Wi-Fi]]. For long pauses on some sites, [[how-to:how-to-fix-ipv6-connection-drops|IPv6 connection drops]] covers another cause. If certificate warnings appear instead, use our [[how-to:how-to-fix-your-connection-is-not-private|certificate error guide]]. Choosing the right guide depends on the exact message, so copy it down before changing settings.
+## Keep a Note of Original Values
+Before editing DNS, photograph the adapter and router screens. Write down the previous servers, whether they were automatic, and the date you changed them. If a different problem appears later, you can quickly rule out your change by restoring the old values for an hour. It also helps anyone else who manages the network understand what happened.
+=== how-to/how-to-fix-your-connection-is-not-private-certificate-error
+desc+: Related guides are linked.
+exc+: Related guides are linked.
+## Related Guides
+If the address does not resolve at all, the problem is different: see [[how-to:how-to-fix-dns-probe-finished-nxdomain|the DNS_PROBE_FINISHED_NXDOMAIN guide]]. If your PC clock is wrong after dual booting, [[how-to:how-to-fix-windows-11-clock-time-sync|fixing clock sync after dual boot]] solves date errors at the source. If Chrome tabs crash instead of warning, read [[how-to:how-to-fix-chrome-aw-snap|the Aw Snap guide]]. To judge suspicious messages that ask you to visit such pages, see [[how-to:how-to-spot-phishing-email|how to spot phishing email]].
+## Teach the Household
+Explain to family members that the warning is a stop sign. Agree that nobody clicks advanced and proceed without asking, especially on shopping or banking pages. Children and older relatives are often the ones tricked by look alike sites. A two minute conversation and a password manager that only fills on the genuine address give strong protection for very little effort. Show them how to close the tab, switch to mobile data and try again later.
+=== how-to/how-to-fix-android-apps-keep-crashing-webview-update
+## Keep a Short Recovery Kit
+Before the next problem appears, make sure your photos and contacts sync to an account you can reach, save authenticator recovery codes offline, and note which apps hold data that exists only on the phone, such as some note or chat apps. With that list ready, clearing data or resetting stops being frightening, and you can act quickly instead of putting up with a crashing phone for weeks because you fear losing something. Review the list every few months and after installing anything important.
+=== how-to/how-to-fix-android-no-sim-card-detected-not-registered
+## When Travelling Abroad
+Roaming adds its own causes. Enable data roaming only if your plan includes it, and choose a partner network manually if automatic selection fails. Some carriers require roaming to be activated before you leave. A local SIM may need the phone to be unlocked, which you can confirm with your home carrier in advance. If a travel eSIM is used, keep the home line enabled for bank messages but turn its data off to avoid surprise charges. Write down your home carrier's international support number before departure, since you may not be able to look it up without service. After returning, restore your usual network selection to automatic so the phone does not stay locked to a foreign operator.
+Keep the original SIM in a small labelled case if you swap it out, because a tiny card is very easy to lose in a hotel room or an airport tray.
+=== how-to/how-to-fix-dns-probe-finished-nxdomain-chrome
+desc+: Exact commands are included.
+lead+: Start with the quickest test.
+## Browser Specific Checks in Edge and Firefox
+Edge shares Chrome's engine, so the same internal page exists at `edge://net-internals/#dns`, and the secure DNS option sits under privacy settings. Firefox has its own DNS over HTTPS setting under network settings, which can send lookups to a different resolver from the rest of your system. If only Firefox fails, or only Firefox works, compare that setting first. Also clear Firefox's cache and restart it. A browser using its own resolver can ignore your hosts file or company DNS, which explains confusing differences between browsers on the same machine.
+## Virtual Machines and Containers
+Developers often see this error inside a virtual machine or container while the host works. The guest may copy an old resolver address or point to a local stub that is not running. Check the guest's DNS configuration, restart its network service and compare a lookup on host and guest. Container tools usually let you set DNS servers in their configuration. After a VPN connects, restart the virtual machine or container engine so it picks up the new values. If the host resolves and the guest does not, the fault is in the virtual network, not the website.
+=== how-to/how-to-fix-your-connection-is-not-private-certificate-error
+desc+: No risky shortcuts.
+exc+: No risky shortcuts.
+## Public Wi-Fi Habits
+Treat open networks as untrusted. Complete the login page first, then use secure sites only after warnings are gone. Prefer mobile data for banking and passwords. A reputable VPN can protect traffic from others on the same network, though it does not fix a broken site and you must trust the provider. Turn off automatic joining of open networks on your phone so it does not connect without your knowledge. Forget networks you no longer use.
+## What to Tell Support
+When you report a certificate problem, include the full address, the exact error code, the date and time with time zone, your device and browser version, the network type, and whether other devices showed the same result. A screenshot of the certificate details showing issuer and validity helps a great deal. With that information a site owner or an IT team can reproduce the problem in minutes instead of asking several rounds of questions while you wait to get back to your task. Avoid sending passwords or personal data in the report, and remove anything sensitive from screenshots first. A careful report protects you and speeds the fix for everyone else who visits the same page.
+=== how-to/how-to-fix-android-apps-keep-crashing-webview-update
+If a crash returns months later, repeat the same order rather than starting with a reset, because the cause is usually a fresh update or a full phone again.
+=== how-to/how-to-fix-android-no-sim-card-detected-not-registered
+If the problem returns every few days, note the times and places it happens. A repeating pattern tied to one location suggests coverage, while random failures everywhere suggest the card, tray or radio. That short record helps the carrier decide whether to issue a new SIM, open a network complaint or refer you to the maker, and it saves you from repeating the whole story at every visit. Keep the ticket numbers they give you alongside your notes.
+=== how-to/how-to-fix-dns-probe-finished-nxdomain-chrome
+## When Only Some Websites Fail
+If a handful of sites fail while the rest load, look for a pattern. Sites in one category may be blocked by a family filter or an internet provider order, and a public resolver will sometimes behave differently from your provider's. Sites that moved hosting recently may still be cached with old records, which clears once the time to live passes. A school or office firewall may block certain domains on purpose. In that case respect the policy and ask the administrator. Make a short list of failing addresses with times, since that evidence shows whether it is filtering, caching or a fault at one company's end.
+=== how-to/how-to-fix-your-connection-is-not-private-certificate-error
+## Checking From a Second Device
+A second device is the simplest honest witness. Open the same address on a phone using mobile data. If it shows no warning, the problem belongs to your first device or its network. If it shows the same warning with the same error code, the site or a wider issue is responsible, and you can stop changing your own settings. Note both results before you contact anyone, including the network used for each, so the person helping you does not have to ask again and can focus on the right side of the connection from the start.
+=== how-to/how-to-fix-your-connection-is-not-private-certificate-error
+Keep that note with the ticket until the site is confirmed working again.

@@ -1,0 +1,290 @@
+=== apps/best-free-phone-as-webcam-apps-android-iphone-usb-wifi
+title: Best Free Ways to Use Your Phone as a Webcam on Windows, Mac and Linux
+mt: Use Your Phone as a Webcam: Best Free Apps and Methods
+md: Turn a spare phone into a sharp webcam. Compare built-in Android and iPhone webcam features, USB and Wi-Fi apps, mounting, lighting, privacy and lag fixes.
+kw: phone as webcam free, android usb webcam mode, iphone continuity camera, droidcam alternative, obs virtual camera phone, webcam lag fix, use old phone as camera
+tags: Webcam; Video Calls; Android; iPhone; OBS; Remote Work
+alt: Four-stage phone webcam workflow from choosing a method to mounting the phone, connecting it and testing the picture
+badge: PHONE WEBCAM
+t1: Your Phone as a
+t2: Sharp Free Webcam
+s1: Use built in webcam modes or trusted apps, over a cable for stability or Wi-Fi
+s2: for freedom.
+card: Built In|No Extra App|Android USB mode|Continuity Camera|Try first
+card: Apps|More Control|USB or Wi-Fi|OBS virtual cam|Check privacy
+card: Setup|Look Better|Rear camera|Eye level mount|Soft light
+dt: Phone Webcam Workflow
+dsub: Pick a method, mount the phone, connect it and check before the call
+step: 1. Choose|Built in mode first,|an app if missing|Method Set
+step: 2. Mount|Eye level with stable|stand and power|Steady View
+step: 3. Connect|Cable for reliability or|strong Wi-Fi|Live Feed
+step: 4. Test|Framing, sound and lag in|your meeting app|Call Ready
+take: Light on your face improves the picture more than any camera upgrade.
+desc: A spare smartphone can produce a much clearer video picture than many laptop cameras, and you may not need to buy or install anything. This guide explains the built in webcam options on recent Android and Apple devices, when to use a third party app or OBS instead, how cable and wireless connections differ, where to mount the phone, how to light your face, and how to fix lag, overheating, missing cameras, and privacy worries.
+exc: Laptop webcams are often small and placed at an awkward angle, while the camera in an old phone is far better. This article compares the built in routes first, then free apps and streaming software, and shows how to set up a stable picture for meetings, classes and recordings. It also covers battery and heat during long sessions, choosing the right microphone, and what permissions a webcam app should never request from you.
+---
+To use your **phone as a webcam**, try the built in option first: many Android 14 and later devices offer a **Webcam** choice when connected by USB, and recent iPhones work with Macs through **Continuity Camera**. If your combination is not supported, use a reputable app or **OBS** with a virtual camera. A cable is the most stable, the rear camera is usually sharper, and good light matters more than resolution. Test in your meeting app before an important call.
+## Why Use a Phone
+Phone sensors and lenses are usually much larger and newer than the ones built into laptop lids. The picture stays clear in ordinary room light and you can place the camera at eye level. An old phone in a drawer can become a permanent desk camera, provided its battery is healthy and it is kept cool.
+| Method | Connection | Notes |
+| Android webcam mode | USB | Depends on device support |
+| Continuity Camera | Wireless or cable | Apple devices |
+| Webcam app | USB or Wi-Fi | Needs desktop helper |
+| OBS capture | Network or cable | Most flexible |
+## Android Built In Webcam Mode
+Connect the phone by a data cable, open the USB notification and look for a webcam option. If it appears, choose it and select the phone camera inside your meeting app. Availability depends on the maker and Android version. Charging only cables will not work, so use one that carries data.
+## iPhone and Mac
+Continuity Camera lets a supported iPhone act as the Mac camera when both use the same account and meet system requirements. Place the phone in a mount above the screen and choose it in the video app menu. Check current Apple requirements, since older devices may not qualify.
+## Third Party Apps
+Several apps stream video to a desktop helper. Read what permissions they ask for, whether the free tier adds a watermark or limits resolution, and whether the video stays on your local network. Download the desktop helper from the official site only. Uninstall it if you stop using it.
+## OBS and Virtual Camera
+OBS Studio can take a network or capture source and expose a virtual camera to meeting software. This helps if you want overlays, crop or filters. It uses more processing, so test performance on older computers. Our guide to [[apps:best-open-source-screen-recording|screen recording tools]] explains the basics of OBS scenes.
+!fig Choose a method, mount the phone, connect and test in the meeting app.
+## USB or Wi-Fi
+USB gives steady frames and charges the phone. Wi-Fi is convenient but drops when the network is busy. If you must go wireless, keep both devices near the router and close heavy downloads.
+## Mounting and Framing
+Use a small tripod or clip so the lens sits at or slightly above eye level. Frame head and shoulders with a little space above. Turn the phone landscape unless the call is mobile only. Disable auto rotate after positioning.
+## Lighting
+Face a window or a lamp placed behind the camera. Avoid a bright window behind you. Soft light reduces noise and keeps skin natural. A sheet of white paper in front of a lamp can soften it.
+## Sound
+The phone microphone may sit far from your mouth. Choose a headset or desktop microphone in the meeting app instead. Turn off the second audio path to avoid echo.
+## Heat and Battery
+Long calls heat the phone, which can lower quality or stop the stream. Remove the case, keep it out of sunlight and lower screen brightness. If the battery is swollen or old, do not leave it charging permanently.
+## Privacy
+A camera app can see your room. Grant only camera and, if needed, microphone access. Deny contacts and location. Close the app after the call and revoke permissions if you remove it. Never accept a stranger's request to install such an app.
+## Lag and Black Screens
+Restart the app and reconnect the cable. Close other programs using the camera. Try another USB port or cable. If the computer cannot see the camera, check operating system camera privacy settings. Testing with the operating system camera app helps isolate the fault.
+## Choosing Resolution
+Meeting services often downscale video, so 720p or 1080p is plenty. Higher settings add heat and bandwidth without visible gain.
+## Setting It Up Permanently
+Label the cable, keep the mount on the desk and note which app and settings worked. A consistent setup saves ten minutes before every meeting and prevents last minute surprises.
+## When to Buy a Webcam Instead
+If you cannot spare a phone, need the camera always ready or find mounting awkward, a basic external webcam is simpler. Compare cost against the time spent troubleshooting.
+## A Test Before the Call
+Join a private test meeting, check framing and sound, then record ten seconds and watch it. Fix light first, then position, then settings.
+## Keeping Both Devices Updated
+Driver and system updates change behaviour. If a setup that worked stops, update both devices, reinstall the helper and re-check permissions before blaming the hardware.
+???
+Can any Android phone act as a webcam? :: Built in support depends on the device and version, otherwise an app is needed.
+Does Continuity Camera work on Windows? :: No, it is an Apple feature for Macs.
+Is USB better than Wi-Fi? :: Usually yes, because it is steadier and charges the phone.
+Why is the picture blurry? :: Clean the lens, improve light and check focus lock.
+Should I leave the phone plugged in all day? :: Avoid it if the phone runs hot or the battery is old.
+Are webcam apps safe? :: Use reputable ones, limit permissions and keep them updated.
+
+=== apps/best-free-tablet-as-second-monitor-apps-spacedesk-deskreen
+title: Best Free Apps to Use a Tablet as a Second Monitor for Your PC or Laptop
+mt: Use a Tablet as a Second Monitor: Best Free Apps to Try
+md: Add screen space with a tablet you own. Compare built-in options, spacedesk, Deskreen and Linux tools, with cable versus Wi-Fi, latency and safety tips.
+kw: tablet as second monitor free, spacedesk setup, deskreen second screen, sidecar ipad, extend display wireless, second screen latency, linux virtual display
+tags: Second Monitor; Tablet; Productivity; Windows; Remote Display; Open Source
+alt: Four-stage second screen workflow from checking built in options to installing software, arranging displays and optimising latency
+badge: SECOND SCREEN
+t1: Tablet as a Second
+t2: Monitor for Free
+s1: Extend your desktop with a spare tablet over cable or Wi-Fi and keep lag and
+s2: privacy under control.
+card: Native|Built In First|Sidecar on Apple|Windows wireless|Check support
+card: Software|Free Options|spacedesk|Deskreen|Linux tools
+card: Tune|Smooth Picture|Lower resolution|Cable if possible|Same network
+dt: Second Screen Setup Workflow
+dsub: Check built in support, install a server, connect and arrange the displays
+step: 1. Check|Operating system and|device support|Options Known
+step: 2. Install|Official server and|viewer apps|Link Ready
+step: 3. Arrange|Set extend mode and|screen positions|Desk Organised
+step: 4. Tune|Adjust quality, rate and|connection|Low Lag
+take: Extend the desktop rather than mirror it to gain real working space.
+desc: Gain extra desktop space without buying a monitor by turning an Android tablet, iPad, or even an old phone into a second display. This guide covers built in features such as Apple Sidecar and Windows wireless projection, free tools like spacedesk and Deskreen, options for Linux users, the difference between cable and wireless links, display arrangement, scaling and resolution, reducing lag, battery care, and keeping screen sharing limited to trusted devices on your own network.
+exc: A second screen makes writing, coding and reference work much easier, and many people already own a suitable tablet. This article explains which free method matches each combination of computer and tablet, how to set extend mode correctly, how to make the picture sharp and responsive, and what to watch for with security on shared Wi-Fi. It also says when a real monitor is the better purchase for you.
+---
+To use a **tablet as a second monitor** for free, check your built in choices first: **Sidecar** on supported Mac and iPad pairs, and wireless projection on some Windows and Android combinations. Otherwise try **spacedesk** for Windows hosts or **Deskreen**, which shows a browser view on another device. Use a cable or strong Wi-Fi, set the display to extend, lower resolution if lag appears, and only connect devices you trust. The sections below walk through each option.
+## Decide What You Need
+Reading documents, chat windows and reference pages tolerate a little delay. Drawing and games do not. Choose your method by how responsive the second screen must be, and by which operating systems you have.
+| Host and tablet | Good first try |
+| Mac and iPad | Sidecar |
+| Windows and Android | spacedesk |
+| Any to browser | Deskreen |
+| Linux | VNC style virtual display |
+## Built In Options
+Apple Sidecar extends or mirrors a Mac display to a supported iPad and can use a stylus. Windows offers projecting features on some hardware, and a few tablets ship with their maker's second screen tool. Built in options usually need fewer installs and ask for fewer permissions.
+## spacedesk
+spacedesk installs a display driver on a Windows computer and a viewer on the tablet or in a browser. It can work over the local network and some versions offer a USB connection. Download from the official site, and allow it through the firewall on private networks only.
+## Deskreen
+Deskreen is an open source project that streams a screen or window to a device with a browser. It is handy for viewing, but whether it can create a true extended display depends on your operating system and setup, so read the project notes. A virtual display adapter may be needed.
+## Linux
+Linux users can create a virtual output and share it with a VNC server, though the steps differ between X11 and Wayland. Test with your desktop environment and keep the server password protected. Search your distribution's documentation before changing graphics settings.
+!fig Check support, install, arrange and tune the second display.
+## Arrange the Displays
+Open display settings, choose extend and drag the screen boxes to match their physical positions, so the mouse moves naturally. Set scaling so text is readable on the smaller tablet.
+## Reduce Lag
+Use a cable where available, move closer to the router, choose five gigahertz Wi-Fi, lower resolution and frame rate, and close heavy downloads. Guest networks often block device to device traffic.
+## Security
+Only run the server when you need it, require a password or pairing confirmation and never use it on public Wi-Fi. A second screen can show private messages, so lock the tablet if you step away.
+## Battery and Heat
+Plug the tablet in, reduce brightness and remove thick cases. An old tablet with a swollen battery should not be used.
+## Stands and Placement
+Place the tablet beside the main screen at a similar height. A simple stand prevents neck strain. Portrait orientation suits documents and chat.
+## Input
+Some tools let you touch or use a stylus on the tablet. Test this before relying on it, because gestures may not map as you expect.
+## Troubleshooting
+Black screen: update the graphics driver and restart the server. Not found: check both are on the same network and the firewall allows it. Choppy video: lower quality. Wrong monitor captured: change the selected display in the app.
+## Removing the Software
+If you stop using it, uninstall the server and virtual display driver, then check that no extra monitor remains in display settings.
+## Is a Real Monitor Better?
+For eight hour work, a full monitor gives larger text, zero lag and less fuss. A tablet is excellent when travelling or testing whether two screens help you.
+## A First Session
+Install, connect, move a chat or notes window to the tablet and work for an hour. If lag bothers you, try a cable before giving up.
+## Related Setup Tips
+Window management tools make extra space more useful; see [[apps:best-split-screen-window-tiling-managers|window tiling managers]]. If an external screen is not detected at all, follow [[how-to:how-to-fix-second-monitor-not-detected|the second monitor fix]].
+???
+Is spacedesk free? :: It offers a free version for personal use; check current licence terms.
+Does Sidecar work with Windows? :: No, it is for Mac and iPad.
+Is USB better than Wi-Fi? :: Usually more stable and lower latency.
+Can a phone be a second screen? :: Yes with some tools, though the screen is small.
+Why is the picture blurry? :: Raise resolution or scaling settings if your network allows.
+Is it safe on public Wi-Fi? :: Avoid it; use a trusted network or cable.
+
+=== apps/best-free-e-signature-apps-docuseal-documenso-self-hosted
+title: Best Free E-Signature Apps: DocuSeal, Documenso and Offline Signing
+mt: Best Free E-Signature Apps: DocuSeal, Documenso and More
+md: Sign and collect signatures without a paid plan. Compare DocuSeal, Documenso and offline PDF signing, legal limits, audit trails and security habits.
+kw: free e signature app, docuseal self hosted, documenso open source, sign pdf offline, digital signature vs electronic signature, audit trail signing, open source docusign alternative
+tags: E-Signature; DocuSeal; Documenso; PDF; Self-Hosting; Open Source
+alt: Four-stage signing workflow from preparing a document to sending it securely, collecting signatures and storing proof
+badge: E-SIGNATURE
+t1: Free E-Signature
+t2: Tools That Fit
+s1: Sign your own files offline, or collect signatures with an open source platform
+s2: you control.
+card: Sign Alone|Offline Tools|Draw or type|Save flattened|No upload
+card: Collect|Open Platforms|DocuSeal|Documenso|Audit record
+card: Trust|Know Limits|Local law matters|Verify identity|Keep copies
+dt: Signing Workflow
+dsub: Prepare the file, choose the right method, send securely and keep proof
+step: 1. Prepare|Final wording and|clear signature fields|Ready Form
+step: 2. Choose|Self sign or request|from others|Right Method
+step: 3. Sign|Verify who signs and|track status|Signed Copy
+step: 4. Archive|Keep the file and audit|record safely|Proof Stored
+take: A drawn image is not the same as a certificate based digital signature.
+desc: Add your signature to documents and request signatures from others without paying for a commercial plan. This guide compares offline PDF signing, open source platforms such as DocuSeal and Documenso, and certificate based digital signatures, explains audit trails, identity checks, self hosting requirements, email delivery, legal limits that vary by country and document type, how to protect signed files, spot signature phishing, and verify that a signed PDF has not been changed after signing.
+exc: Signing a lease or a consent form should not require printing, scanning and a subscription. Free tools can handle many everyday cases. This article explains the difference between a picture of your signature and a cryptographic digital signature, shows when a self hosted platform makes sense, and lists questions to ask before relying on an electronic signature for something important, along with habits that keep signed documents safe and searchable for years.
+---
+For **free e-signatures**, sign your own PDFs offline with a PDF editor, and use **DocuSeal** or **Documenso** when you need other people to sign, either through their hosted free tiers if available or by self hosting. For high value or regulated documents, check the law where you live and consider a **certificate based digital signature**. Keep the final file and audit record, verify who you are sending to, and never click a signature request you did not expect.
+## Electronic and Digital Signatures
+An electronic signature is a broad term, including a typed name or drawn mark. A digital signature uses cryptography and a certificate to detect changes and identify the signer. Which one you need depends on the document and the jurisdiction. Some documents, such as certain property or family matters, may require other formalities.
+| Type | What it proves | Typical use |
+| Drawn image | Intent, weakly | Everyday forms |
+| Platform signature | Intent with audit trail | Agreements |
+| Certificate signature | Integrity and identity | Official filings |
+## Sign Your Own Files Offline
+Many PDF readers can place a drawn or typed signature. Use a clean image on a transparent background, place it, save a new copy and flatten if appropriate. Do not upload identity documents to random websites. See our [[apps:best-open-source-pdf-annotation-editor|PDF annotation apps]].
+## DocuSeal
+DocuSeal is an open source platform for building forms with signature fields and sending them to signers. It can be self hosted, commonly with containers. Check current features and licence terms, since some functions may belong to paid plans.
+## Documenso
+Documenso is another open source signing platform aimed at a familiar send and sign flow. Self hosting needs a database, email sending and HTTPS. Try it on a harmless agreement before relying on it.
+## Self Hosting Requirements
+A signing server must be reliable, use HTTPS, send email through a trusted service, back up its database and receive updates. If you cannot maintain these, a hosted service from a reputable provider may be safer than an abandoned server.
+!fig Prepare the file, choose a method, collect signatures and keep proof.
+## Audit Trails
+Good platforms record who opened and signed, when and from where, and attach a certificate or log. Download it with the signed file. Without records, a dispute becomes a matter of opinion.
+## Verify the Signer
+Send to an address you already trust. For important agreements confirm by phone using a number you know. A link forwarded to the wrong person can be signed by them.
+## Passwords and Sharing
+Protect sensitive files with a password shared through a different channel. Remove unused accounts. Limit who can see templates and completed documents.
+## Signature Phishing
+Scammers send fake document requests to steal logins. Check the sender, hover over links and open the platform directly rather than from an unexpected email. Never enter your email password to view a document.
+## Verify a Digital Signature
+Readers can show whether a signed PDF changed after signing and who issued the certificate. Our [[how-to:how-to-verify-digital-signatures-aadhaar|digital signature verification guide]] explains one common case.
+## Templates
+For repeated forms, make a template with fields, required markers and dates. Test by sending to yourself. Update old templates when terms change.
+## Storing Signed Files
+Keep the final PDF and audit record in a dated folder, back them up and note expiry or renewal dates. Do not edit a signed file; create a new version and sign again.
+## Legal Caveats
+Laws differ and change. For anything with significant money, property or rights at stake, ask a qualified professional which method is acceptable.
+## A First Run
+Sign a test PDF offline, then send yourself a form from your chosen platform, complete it on a phone and download the record. Only then use it with others.
+## Merging Before Signing
+Assemble all pages first, since editing after a digital signature invalidates it. Our [[apps:best-free-pdf-merge-split|PDF merge tools guide]] shows how to build the packet.
+## Accessibility
+Make forms readable on a phone, with large fields and clear labels, so signers are not forced to print.
+???
+Is a drawn signature legally valid? :: Often for everyday agreements, but it depends on law and document type.
+What is the difference from a digital signature? :: Digital signatures use certificates to detect changes and identify signers.
+Are DocuSeal and Documenso free? :: Both are open source; hosted plans and features may differ.
+Can I sign without internet? :: Yes, using an offline PDF tool for your own files.
+How do I know if a request is real? :: Verify the sender through another channel before clicking.
+Should I self host? :: Only if you can keep the server secure and backed up.
+
+=== apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
+title: Best Free Music Notation Apps: MuseScore, LilyPond and Mobile Options
+mt: Best Free Music Notation Apps: MuseScore and LilyPond
+md: Write and print sheet music at no cost. Compare MuseScore Studio, LilyPond and mobile notation tools, MusicXML export, playback, fonts and copyright basics.
+kw: free music notation software, musescore studio, lilypond engraving, write sheet music android, musicxml export, guitar tab software free, transpose score
+tags: Music Notation; MuseScore; LilyPond; Sheet Music; Open Source; Composition
+alt: Four-stage composition workflow from setting up a score to entering notes, checking playback and exporting sheet music
+badge: MUSIC NOTATION
+t1: Free Music Notation
+t2: Software That Prints
+s1: Enter notes, hear them back and export clean parts with open tools and portable
+s2: formats.
+card: Visual|Point and Click|MuseScore Studio|Playback|Part extraction
+card: Text|Engraving Code|LilyPond|Version control|Fine layout
+card: Share|Portable Files|MusicXML|PDF parts|MIDI
+dt: Score Writing Workflow
+dsub: Set up instruments, enter notes, proofread with playback and publish
+step: 1. Set Up|Key, time and|instruments|Blank Score
+step: 2. Enter|Keyboard or mouse note|input|Music Down
+step: 3. Proof|Listen back and check|layout|Errors Fixed
+step: 4. Export|PDF parts and MusicXML|for others|Ready To Play
+take: Keep the editable source and a MusicXML copy, not only the PDF.
+desc: Compose, arrange, and print sheet music using free notation software that rivals paid tools for most musicians. This guide compares MuseScore Studio, LilyPond, and mobile options, explains note entry shortcuts, playback, instrument setup, transposing, guitar tablature, lyrics and chord symbols, page layout, part extraction, MusicXML and MIDI exchange, backing up your work, and copyright basics for arrangements, with a practice plan so you can finish your first clean score in one evening.
+exc: Writing music down lets others play it and helps you remember what you invented. You do not need expensive software for that. This article explains how the graphical and text based options differ, which exports keep your work portable, how to check mistakes by ear and by eye, and what to know before sharing an arrangement of somebody else's song, whether you teach, sing in a choir, play in a band or compose at home.
+---
+For **free music notation**, use **MuseScore Studio** if you want a visual editor with playback, **LilyPond** if you prefer writing music as text with fine engraving, and a mobile notation app for quick ideas on the go. Export **MusicXML** so another program can open your work, plus PDF parts for players. Proof by listening and by reading the page, and check copyright before publishing arrangements.
+## Choose a Style of Working
+A graphical editor suits most musicians: click or type notes and see them appear. A text based system suits programmers and those who want exact control and version history. Many people start graphically and add the other later.
+| Tool | Style | Good for |
+| MuseScore Studio | Visual | Most scores |
+| LilyPond | Text input | Fine engraving |
+| Mobile apps | Touch | Quick ideas |
+| Tab editors | Fretboard | Guitar parts |
+## MuseScore Studio
+MuseScore Studio is free and open source desktop software with a wizard for instruments, key and time signatures, playback and part creation. It imports MusicXML and MIDI. The related online service has separate terms and paid features, so do not confuse the two.
+## LilyPond
+LilyPond turns a text file into engraved output. A simple melody looks like this:
+```
+\relative c' { c4 d e f | g2 g | }
+```
+You can keep files in version control and reuse passages. The learning curve is real, but results are clean.
+## Note Entry Tips
+Choose a note duration with number keys, then type letter names. Use arrow keys to change pitch and shortcuts for ties and slurs. Ten minutes learning shortcuts saves hours.
+## Playback and Proofreading
+Listen to each part alone and together. Playback finds wrong notes but not every notation problem, so also read the page slowly for accidentals, rests and dynamics.
+!fig Set up, enter notes, proof by ear and export parts.
+## Transposing
+Use the transpose function to change key for a singer or for instruments in other keys. Check range afterwards, since a part may become too high or low.
+## Lyrics, Chords and Tab
+Attach lyrics syllable by syllable, add chord symbols above the staff and use linked tablature for guitar. Check that line breaks keep words with notes.
+## Layout for Players
+Break lines at musical phrases, avoid page turns in the middle of fast passages, and increase staff size for older readers. Print a test page.
+## Extracting Parts
+Create separate parts for each instrument so players see only their music. Verify rehearsal letters and bar numbers match the full score.
+## File Formats
+Save the native file for editing, export MusicXML for exchange, MIDI for playback data, and PDF for printing. MIDI loses much notation detail.
+## Backup and Versions
+Name versions with dates and keep a copy in another place. Changes before a rehearsal are easy to lose.
+## Copyright Basics
+Writing down a protected song does not give you the right to distribute it. Personal study differs from publishing. Check permissions or use public domain works for sharing.
+## Mobile Entry
+Phone apps are useful for capturing a tune on the bus. Export or retype it later on a computer. Test export before relying on an app.
+## A First Score
+Pick a short folk melody, set the key and time, enter eight bars, play it, fix two mistakes and export a PDF. Finishing a small score builds confidence.
+## Helpful Companion Tools
+A tuner and metronome help while composing; see [[apps:best-offline-audio-podcast-daw|audio editors]] to record a demo, and [[apps:best-open-source-screen-recording|screen recording tools]] to film a playing tutorial.
+???
+Is MuseScore free? :: The desktop application is free and open source; the online service has separate terms.
+Can it open files from other programs? :: It imports MusicXML and MIDI, with some differences to tidy up.
+Is LilyPond hard? :: It takes practice but gives precise results.
+Can I write guitar tabs? :: Yes, MuseScore supports tablature linked to notation.
+Which format should I share? :: PDF for players and MusicXML for editing.
+May I share an arrangement of a popular song? :: Only with appropriate permission or if it is public domain.

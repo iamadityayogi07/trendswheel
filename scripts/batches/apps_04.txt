@@ -1,0 +1,296 @@
+=== apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
+title: Best Android Accessibility Apps: Screen Reader, Captions and Magnifier
+mt: Best Android Accessibility Apps: Screen Reader and Captions
+md: Make your phone easier to use. A guide to TalkBack, Live Caption, Sound Amplifier, magnification, voice control and safe third party accessibility apps.
+kw: android accessibility apps, talkback screen reader, live caption android, magnification android, voice access, sound amplifier, accessibility permission safety
+tags: Accessibility; Android; TalkBack; Captions; Low Vision; Hearing
+alt: Four-stage accessibility setup workflow from identifying needs to enabling built in tools, adjusting and practising
+badge: ACCESSIBILITY
+t1: Android Accessibility
+t2: Apps That Help
+s1: Built in screen reading, captions, zoom and voice control, set up safely for
+s2: you or someone you care for.
+card: See|Vision Support|TalkBack reader|Magnifier zoom|Large text
+card: Hear|Hearing Support|Live captions|Sound amplifier|Flash alerts
+card: Move|Motor Support|Voice Access|Switch control|Touch settings
+dt: Accessibility Setup Workflow
+dsub: Identify the need, enable built in tools first, tune settings and practise
+step: 1. Identify|Vision, hearing, motor|or thinking support|Needs Clear
+step: 2. Enable|Use built in features|before adding apps|Safe Start
+step: 3. Tune|Speed, size, gestures and|shortcuts|Comfort
+step: 4. Practise|Short daily sessions with|a helper|Independence
+take: Only grant accessibility permission to apps you fully trust, since it is powerful.
+desc: Make an Android phone usable for people with low vision, hearing loss, limited hand movement, or difficulty reading, using built in tools and trustworthy apps. This guide explains TalkBack, magnification, font and contrast settings, Live Caption, Sound Amplifier, Live Transcribe, Voice Access, switch control, shortcuts, emergency features, and the risks of granting the accessibility permission to unknown apps, with a simple setup routine for helping a parent, grandparent, or friend learn the phone with confidence.
+exc: Most Android phones already include powerful accessibility tools that many owners never open. This article shows which ones help with sight, hearing and movement, how to turn them on safely and how to practise without frustration. It also explains why the accessibility permission is a favourite target of scam and spy apps, so you can give it only where needed, and includes tips for setting up a phone for an older relative in an afternoon.
+---
+The best **Android accessibility apps** are usually the ones already on your phone: **TalkBack** for screen reading, **Magnification** and large text for low vision, **Live Caption** and Live Transcribe for hearing, and **Voice Access** for hands free control. Turn them on under **Settings > Accessibility**. Add third party tools only from trusted developers, because the accessibility permission lets an app read your screen and act for you. Below is a setup order and practice routine.
+## Start With the Settings Menu
+Open accessibility settings and read through the categories. Names vary by maker, such as Vision, Hearing, or Interaction. You can set a shortcut, for example holding both volume keys, to turn a chosen feature on and off. This shortcut is a safety net when a feature makes the screen behave differently.
+| Need | Feature |
+| Cannot see text | Font size, display size, magnification |
+| Blind or very low vision | TalkBack |
+| Hard of hearing | Live Caption, Transcribe |
+| Hard to tap | Voice Access, switches |
+## Vision: TalkBack
+TalkBack reads what you touch and changes how gestures work: you explore by touch, then double tap to activate. Learn the tutorial first. Adjust speech speed and verbosity. To turn it off, use the shortcut or say the command if voice control is active. Practise in quiet sessions of ten minutes.
+## Vision: Magnify and Contrast
+Magnification zooms the screen by a gesture or button. Increase font and display size, enable bold text, high contrast text, and colour correction for colour vision differences. Dark mode can reduce glare. A lock screen with larger clock and icons helps too.
+## Hearing: Captions
+Live Caption captions media playing on the phone, often without internet on supported devices. Live Transcribe turns nearby speech into text, useful in conversations. Accuracy varies with noise and accents, so check important details. Do not record people secretly.
+## Hearing: Sound and Alerts
+Sound Amplifier boosts nearby sounds with headphones. Flash notifications and stronger vibration help notice alerts. Some phones support hearing aids directly; pair them in settings and test calls.
+!fig Identify needs, turn on built in tools, tune and practise together.
+## Movement: Voice Access and Switches
+Voice Access lets you say commands such as open, scroll, or tap a numbered label. Switch Access uses external buttons or the camera for simple actions. Set touch and hold delay longer and ignore repeated taps if tremor causes errors.
+## Reading and Thinking Support
+Select to Speak reads chosen text aloud. Reduce clutter by removing unused apps, using a simple launcher, and keeping a few large icons. Our [[apps:best-android-launchers-minimalist-battery|minimalist launcher guides]] can help reduce distraction.
+## Emergency Features
+Set emergency contacts and medical information on the lock screen. Configure emergency SOS and teach the person how to use it. Test without calling emergency services by following the phone's practice guidance.
+## The Accessibility Permission Risk
+This permission allows an app to see screen content and perform taps. Banking malware and stalkerware abuse it. Only enable it for apps you chose yourself from the official store, review the list monthly, and switch off anything unfamiliar. If a caller asks you to enable it, hang up. Our [[how-to:how-to-detect-hidden-spy-apps|spy app detection guide]] shows what to check.
+## Third Party Tools
+Some apps offer specialised reading, object recognition, or communication boards. Check who makes them, whether they work offline, and what data they send. Prefer established organisations and read recent reviews from users with similar needs.
+## Setting Up for an Older Relative
+Sit beside them, not in front. Increase text size first, then add favourite contacts to the home screen. Remove notification noise. Show one task and let them repeat it three times. Write a small card with steps in large print.
+## Practise Without Pressure
+Choose one goal a week, such as answering a call or reading a message aloud. Praise effort. If something goes wrong, use the shortcut to return to normal and try again. Frustration ends learning faster than mistakes.
+## Privacy With Voice and Captions
+Some features process speech online. Check the setting for on device processing. Turn off features you do not use. Avoid sharing screenshots that show private messages when asking for help.
+## Updating and Testing
+After a system update, check that shortcuts and features still work. Some menus move. Keep a note of the chosen settings so a reset can be restored quickly.
+## When to Ask a Specialist
+Low vision services, audiologists, and occupational therapists can recommend aids beyond the phone. A short consultation often saves weeks of trial and error. Organisations for blind and deaf people may offer training.
+## A First Hour Plan
+Set text and display size, enable the shortcut, try magnification, turn on captions, add emergency details, and teach one gesture. Stop while it still feels positive and return tomorrow.
+???
+Does Android have a built in screen reader? :: Yes, TalkBack is included on most devices, though availability may vary.
+Is Live Caption free? :: It is a built in feature on supported phones.
+Is it safe to give accessibility permission? :: Only to apps you trust, because it is very powerful.
+How do I turn TalkBack off quickly? :: Use the volume key accessibility shortcut if you set it up.
+Can I control the phone by voice? :: Voice Access lets you give spoken commands.
+Which settings help older users first? :: Larger text, fewer icons and favourite contacts.
+
+=== apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
+title: Best Measurement Toolbox Apps: Ruler, Level, Compass and Protractor
+mt: Best Android Toolbox Apps: Ruler, Level and Compass
+md: Turn your phone into a handy toolbox. Compare measurement apps, learn accuracy limits, calibrate sensors, refuse risky permissions and measure wisely.
+kw: android ruler app, spirit level app, compass app offline, protractor phone, measure app accuracy, sensor toolbox open source, calibrate compass android
+tags: Measurement; Toolbox; Android; Sensors; Compass; Utilities
+alt: Four-stage phone measurement workflow from calibrating sensors to measuring, checking accuracy and recording results
+badge: TOOLBOX APPS
+t1: Phone Toolbox Apps:
+t2: Ruler to Level
+s1: Handy for quick checks at home, as long as you calibrate and know the limits
+s2: of phone sensors.
+card: Level|Flat and Straight|Bubble view|Calibrate flat|Remove case
+card: Compass|Direction|Figure eight|Away from metal|True north option
+card: Measure|Length and Angle|Screen ruler|Camera estimate|Verify with tape
+dt: Phone Measurement Workflow
+dsub: Calibrate, measure with care, verify important numbers and note the result
+step: 1. Calibrate|Level on a known flat|surface and reset|Baseline Set
+step: 2. Measure|Hold steady and avoid|magnets and metal|Reading
+step: 3. Verify|Compare with a tape or|second method|Trusted Value
+step: 4. Record|Write units and location|beside the number|No Confusion
+take: Use phone readings for estimates and real tools for anything structural or legal.
+desc: Carry a ruler, spirit level, compass, protractor, and simple meters in your pocket using measurement toolbox apps. This guide explains which phone sensors each tool uses, how to calibrate them, why cases and magnets distort readings, how to check screen rulers against a real object, the limits of camera based measuring, which permissions such apps should never need, offline and open source options, sensible home uses, and the situations where a proper tape, level, or professional survey is required.
+exc: A phone level can help hang a picture, and a compass can orient you on a walk, but neither replaces a real instrument for serious work. This article compares common toolbox features, shows how to calibrate and verify, explains why some readings drift, and warns about apps that request far more access than a ruler needs. It also suggests when to reach for a tape measure instead and how to record measurements clearly.
+---
+For quick checks, a phone **toolbox app** gives you a ruler, **level**, compass, and protractor. Choose one that works offline and requests no unnecessary permissions, remove thick cases, calibrate on a known flat surface, keep away from magnets, and verify anything important with a tape measure or spirit level. Camera measuring is useful for estimates only. The sections below explain each tool, its limits, and safe uses.
+## What the Sensors Do
+The accelerometer senses gravity for level and angle. The magnetometer reads the magnetic field for compass heading. The camera plus motion sensors estimate distances in augmented reality apps. Quality varies between phones, so accuracy is never identical.
+| Tool | Sensor | Typical limit |
+| Level | Accelerometer | Small offset needs calibration |
+| Compass | Magnetometer | Metal and magnets distort |
+| Screen ruler | Display | Short lengths only |
+| Camera measure | Camera and motion | Estimate, not precise |
+## Calibrate the Level
+Place the phone on a surface you know is flat, or take two readings turned by one hundred eighty degrees and average. Use the calibrate button if offered. A protruding camera bump tilts the phone, so rest it on the edge of the body or on a flat block.
+## Compass Care
+Move the phone in a figure eight to calibrate. Keep it away from speakers, car dashboards, rebar, and magnetic cases. Heading may be magnetic rather than true north, and the difference depends on location; some apps let you choose.
+## Screen Ruler Checks
+Screen density settings can make a virtual ruler wrong. Compare it with a coin of known size or a credit card, adjust calibration if available, and use it only for small objects.
+## Camera Measurement
+Augmented reality measures by tracking features. Good lighting and textured surfaces help. Plain white walls confuse it. Expect errors of a few percent or more; never cut materials from such a number alone.
+!fig Calibrate, measure, verify and record with units.
+## Protractor and Angles
+Align the phone edge with a surface to read slope or roof angle. Take two readings and compare. For ramps and accessibility, follow official standards and use proper instruments.
+## Other Tools and Their Limits
+Sound meter apps give rough decibel figures; phone microphones are not calibrated for legal noise checks. Light meters vary widely. Metal detector features only sense magnetic changes, not all metals. Treat them as curiosities.
+## Permissions
+A ruler or level needs no contacts, microphone, location, or storage. Decline them. A sound meter needs the microphone, and a true north compass may want location. Grant only for that function and only while using it.
+## Offline and Open Source
+Several open source sensor toolboxes exist on F-Droid. They run without network access. Check the last update and permissions; see the [[apps:best-open-source-android-apps-f-droid|F-Droid guide]].
+## Home Uses
+Hang frames with a level, check a shelf, find a compass bearing for a window, or estimate furniture size before moving. For furniture, measure doorways with a real tape.
+## Safety and Legal Limits
+Do not rely on phone tools for load bearing work, electrical clearances, property boundaries, or medical measures. A qualified person with calibrated equipment is required.
+## Recording Results
+Note value, unit, date, and method. Write approximate next to camera measurements. A photo of the tape in place is useful evidence for repairs.
+## Battery and Storage
+Toolboxes are small and light. Remove unused widgets. Avoid apps with adverts that hide the reading or ask to install other software.
+## Comparing Apps
+Test each on a known flat and a known length. Choose the one with clear numbers, calibration, and unit switching. Keep just one.
+## Common Errors
+Case thickness, camera bump, magnetic mounts, warm phone sensors drifting, and reading in the wrong unit cause most mistakes. Pause and measure twice.
+## A Quick Test
+Level the app on a kitchen counter, rotate the phone and compare. If the two readings differ, calibrate. Then measure a book with a tape and the screen ruler and note the difference.
+???
+Can a phone replace a spirit level? :: For casual tasks it helps, but use a real level for important work.
+Why is my compass wrong? :: Magnets or metal nearby, or it needs calibration.
+Are camera measurements accurate? :: They are estimates, so verify with a tape before cutting.
+Why does the screen ruler differ? :: Display scaling settings may distort it, so calibrate against a known object.
+Do I need internet? :: Most toolbox functions work offline.
+Which permissions should I deny? :: Anything unrelated, such as contacts or storage.
+
+=== apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
+title: Best Free and Open Source Video Meeting Apps: Jitsi Meet and Alternatives
+mt: Best Free Open Source Video Meeting Apps: Jitsi and More
+md: Hold calls without accounts or tracking. Compare Jitsi Meet, self-hosted options and group messaging calls, meeting security, bandwidth and etiquette tips.
+kw: jitsi meet free, open source video conferencing, private video call app, self hosted meetings, meeting security lobby, low bandwidth video call, zoom alternative
+tags: Video Calls; Jitsi Meet; Open Source; Privacy; Remote Work; Meetings
+alt: Four-stage private meeting workflow from choosing a service to securing the room, testing devices and hosting calmly
+badge: VIDEO MEETINGS
+t1: Private Video Calls
+t2: Without the Accounts
+s1: Start a room in seconds, protect it from strangers and keep calls smooth on
+s2: weak connections.
+card: Choose|Which Service|Jitsi public|Self-hosted|Messaging app call
+card: Secure|Keep Out Strangers|Unguessable name|Lobby and password|Moderator role
+card: Smooth|Better Quality|Wired or strong Wi-Fi|Lower video|Headset
+dt: Secure Meeting Workflow
+dsub: Pick a platform, protect the room, test the setup and run the call
+step: 1. Choose|Match size, privacy and|ease of joining|Platform Set
+step: 2. Secure|Random room name, lobby|and moderator|Room Safe
+step: 3. Test|Camera, mic and network|before the meeting|No Surprises
+step: 4. Host|Mute rules, agenda and a|clean ending|Good Meeting
+take: A room with an obvious name is open to anyone who guesses it, so use random ones.
+desc: Run video meetings for family, classes, or small teams without forcing everyone to create an account or giving a company your contact list. This guide compares Jitsi Meet, self hosted conferencing servers, and encrypted messaging app group calls, explains room names, lobbies, passwords, moderator controls, the difference between transport and end to end encryption, bandwidth tips, device checks, recording consent, and a short hosting routine that keeps meetings calm, private, and on time.
+exc: Sharing a link and talking should not require an account wall. Open source tools such as Jitsi make quick calls simple, and self hosting adds control. This article explains which option fits different group sizes, how to stop unwanted guests, why encryption claims need reading carefully, how to fix choppy video and what to agree about recording, with a checklist for hosts who want the meeting to start on time without technical drama.
+---
+For a **free private video meeting**, use **Jitsi Meet** for quick browser links without accounts, a **self hosted** conferencing server if your organisation needs control, or your encrypted messaging app for small family calls. Protect every room with a random name, a lobby or password, and a moderator. Test camera and microphone first, lower video quality on weak networks, and get consent before recording. The sections below cover setup, security, and hosting.
+## Choosing the Right Option
+Think about group size, who must join, and how private the content is. A quick tutoring session differs from a medical discussion. The easiest tool for guests often wins, but sensitive work may require a server you control and policies you understand.
+| Situation | Good fit |
+| Quick call with anyone | Jitsi Meet link |
+| Family group | Messaging app call |
+| Company or school | Self-hosted or managed server |
+| Webinar | Tool with presenter controls |
+## Jitsi Meet
+Jitsi Meet is open source. You open a link in a browser or the app, choose a room name, and others join. Public instances may change their sign in requirements for starting rooms, so check current rules. You can also run your own.
+## Encrypted Messaging Calls
+Apps such as Signal provide end to end encrypted group calls for people who already use them. See our [[apps:best-encrypted-messaging-apps|encrypted messaging comparison]]. They require accounts but protect content well for small groups.
+## Self Hosted Servers
+Running your own server gives control over data and rules, but needs a server with adequate upload bandwidth, updates, TLS certificates, and someone responsible. Start small and test with real users before an important event.
+!fig Pick a platform, secure the room, test devices and host with a plan.
+## Encryption in Plain Terms
+Transport encryption protects data between you and the server; the server may process it. End to end encryption means only participants can read it, but may limit features and large groups. Read what your tool actually offers rather than relying on a label.
+## Room Security
+Use a long random room name, not team meeting. Turn on a lobby so you approve entry, add a password if offered, and give one person moderator rights. Share the link privately, not on public pages. Remove unknown participants quickly.
+## Bandwidth and Quality
+Wired internet or a strong Wi-Fi helps. Close downloads and other video. Lower resolution or turn video off if audio breaks. Audio quality matters most. Our guide to [[how-to:how-to-fix-slow-wifi-one-device-only|single device slow Wi-Fi]] can help troubleshoot.
+## Devices and Sound
+A headset reduces echo. Join a minute early to test. Choose the correct microphone and camera. Mute when not speaking in large groups. See [[how-to:how-to-fix-discord-zoom-google-meet-audio-echo|echo and mic fixes]].
+## Screen Sharing
+Close private tabs and notifications before sharing. Share a single window rather than the whole screen. Check what viewers see with a quick test.
+## Recording and Consent
+Ask everyone before recording and explain where it will be stored and for how long. Laws vary; some places require consent from all. Delete recordings you no longer need.
+## Hosting Well
+Send an agenda, start on time, state the rules for muting and chat, give quieter people a turn, and end with actions. Short meetings are kinder to bandwidth and attention.
+## Accessibility
+Turn on captions where available, speak clearly, share slides beforehand, and allow chat contributions. Ask what participants need.
+## Children and Classes
+Require a lobby, disable private chat if necessary, and have a second adult present. Never publish links openly.
+## Troubleshooting Common Problems
+No sound usually means wrong device or muted tab. Black video often means another app holds the camera. Frozen screens point to network. Rejoining fixes many glitches.
+## A Pre Meeting Checklist
+Random room, lobby on, moderator set, camera and mic tested, documents shared, recording decision made. Five items take three minutes and prevent most incidents.
+???
+Is Jitsi Meet free? :: Yes, it is open source, and public instances are available, with rules set by each operator.
+Do guests need an account? :: Often not for joining, though starting rooms may require sign in on some instances.
+Is it end to end encrypted? :: It depends on settings and features, so check the documentation.
+How do I stop strangers joining? :: Use a random room name, lobby, password and moderator controls.
+Why is my video choppy? :: Usually bandwidth; lower resolution or use a wired connection.
+Can I record a meeting? :: Only with consent, following local law.
+
+=== apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
+title: Best Free Download Managers: aria2, JDownloader and Persepolis Compared
+mt: Best Free Download Managers: aria2, JDownloader and More
+md: Resume broken downloads and queue large files. Compare aria2, JDownloader, Persepolis and browser tools, with checksum verification and safe habits too.
+kw: free download manager, aria2 usage, jdownloader alternative, persepolis download manager, resume interrupted download, verify checksum sha256, segmented download
+tags: Download Manager; aria2; Productivity; Open Source; Checksums; Internet
+alt: Four-stage download workflow from choosing a manager to queueing files, verifying integrity and organising results
+badge: DOWNLOAD MANAGERS
+t1: Free Download
+t2: Managers That Resume
+s1: Queue large files, recover from dropped connections and confirm that what
+s2: arrived is exactly what was published.
+card: Command|aria2 Engine|Resume support|Parallel pieces|Scriptable
+card: Desktop|Friendly Apps|Persepolis|JDownloader|Scheduling
+card: Safe|Trust the File|Official source|Check hash|Scan before open
+dt: Reliable Download Workflow
+dsub: Get files from official sources, resume when needed and verify before use
+step: 1. Source|Use the publisher site|or official mirror|Trusted Link
+step: 2. Queue|Add to a manager with|speed and time limits|Organised
+step: 3. Resume|Continue after a break|instead of restarting|Time Saved
+step: 4. Verify|Compare the checksum or|signature published|Intact File
+take: A fast download of a fake file is worse than a slow download of the real one.
+desc: Manage large downloads that survive dropped connections using free tools such as aria2, Persepolis, and JDownloader, plus the download features already in your browser. This guide explains resuming partial files, parallel segments and their limits, scheduling and speed caps, batch links, verifying SHA-256 checksums and signatures, avoiding bundled installers, using official sources, respecting copyright and site terms, keeping folders tidy, and fixing common errors such as expired links and full disks on Windows, Linux, and Mac.
+exc: A dropped connection near the end of a huge file is frustrating. A download manager can continue from where it stopped, queue jobs for the night and limit speed so calls stay smooth. This article compares command line and graphical tools, shows how to check that a file is genuine, and explains safety problems such as fake download buttons and bundled adware, so you save time without installing something that causes new trouble.
+---
+The most reliable **free download managers** are **aria2** for command line and automation, **Persepolis** as a graphical front end for aria2, and **JDownloader** for many links and hosts. Your browser can also resume many downloads. Always get files from official sources, verify **SHA-256** checksums or signatures, and keep a speed limit so others can use the network. The sections below compare options and explain safe habits.
+## Why Use a Manager
+A manager can split a file into parts, resume after interruption, queue items, and schedule them. Speed gains from parallel connections depend on the server, and many servers limit them, so do not expect miracles.
+| Tool | Best for | Interface |
+| aria2 | Scripts and large files | Command line |
+| Persepolis | Friendly aria2 use | Graphical |
+| JDownloader | Many links | Graphical |
+| Browser | Occasional files | Built in |
+## aria2 Basics
+Download and resume:
+```
+aria2c -c https://example.org/file.iso
+aria2c -c -x 4 -s 4 https://example.org/file.iso
+aria2c -i links.txt
+```
+`-c` continues a partial file, `-x` sets connections per server, and `-i` reads a list. Keep connections modest to be polite to the server.
+## Graphical Options
+Persepolis provides queues and scheduling on top of aria2. JDownloader handles large link collections; download it from the official project and watch the installer for bundled offers. Decline extras.
+## Browser Features
+Modern browsers can pause and resume many downloads and show them in a list. For one installer or document, that is enough. Do not add extensions that request access to every site just to speed downloads.
+## Resume Rules
+Resuming needs server support. If a link expires or the file changes, restart from a fresh link and delete the old part. Keep the partial and control files together until complete.
+!fig Get a trusted link, queue it, resume safely and verify the result.
+## Verify Checksums
+Publishers often list a SHA-256 value. Compare:
+```
+certutil -hashfile file.iso SHA256
+sha256sum file.iso
+```
+A mismatch means a corrupted or altered file. Delete it and download again. Signatures add proof of who published it.
+## Official Sources and Fake Buttons
+Search results and download sites often show large fake buttons. Go to the project's own website or store. Check the address. Avoid cracked software, which often carries malware and is illegal.
+## Speed and Scheduling
+Set a limit so calls and streaming continue. Schedule big files overnight, and watch data caps on mobile or capped plans.
+## Disk Space and Folders
+Check free space before large downloads. Sort into folders for installers, documents, and media. Delete old installers after use.
+## Network Errors
+Timeouts, resets, and throttling happen. Retry later, try another mirror, or use a different network. A proxy or VPN can change speeds in either direction.
+## Security Scanning
+Scan executables before running, and keep your system patched. A checksum match confirms integrity, not safety of a bad publisher.
+## Legal and Ethical Use
+Download only what you have the right to. Respect site terms and rate limits. Bulk scraping can harm small sites.
+## Android and Phones
+Phone browsers resume many files. Choose apps with no unnecessary permissions. Use Wi-Fi for large items and keep the screen settings from killing the job.
+## Automating Recurring Downloads
+A script can fetch a regular file, check its hash, and log results. Keep scripts simple and reviewed, and never run files automatically after download.
+## When a Download Keeps Failing
+Test with a small file from a known site. If that works, the server or link is the problem. Otherwise check security software, proxy, and disk errors.
+## A Recommended Setup
+Use the browser for small files, Persepolis for large ones, aria2 for scripts, and always verify important images such as operating system installers, as in our [[how-to:how-to-verify-usb-bootable-iso|bootable USB guide]].
+???
+Is aria2 free? :: Yes, it is open source and widely available.
+Can every download be resumed? :: Only if the server supports partial requests.
+Does splitting into segments make it faster? :: Sometimes, depending on server limits.
+How do I check a file is genuine? :: Compare the published hash or verify a signature.
+Are third party download accelerators safe? :: Stick to reputable tools and watch installers for extras.
+What if the link expired? :: Get a new link from the official page and restart.

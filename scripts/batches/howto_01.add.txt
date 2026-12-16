@@ -1,0 +1,161 @@
+=== how-to/how-to-fix-windows-11-search-not-working-rebuild-index
+exc+: It is safe for your personal files.
+lead+: Each step is reversible and leaves your files alone.
+## Read the Errors in Event Viewer
+When the service keeps stopping, the logs usually say why. Open **Event Viewer > Windows Logs > Application** and filter for the sources `Windows Search Service` and `ESENT`. ESENT errors point to a damaged database, which the rebuild or rename steps fix. Entries about a corrupted content index say the same thing. Repeated application crashes naming `SearchIndexer.exe` with a third party module in the details suggest a filter handler, often installed by a PDF, mail, or archive program. Update or remove that program and test again before doing anything more invasive.
+| Event clue | What it suggests | Action |
+| ESENT database error | Damaged index files | Rebuild or rename folder |
+| SearchIndexer crash | Bad filter plugin | Update or remove it |
+| Service failed to start | Permissions or disabled | Fix startup type |
+| Access denied on data folder | Security software | Add exclusion and retry |
+## Trim What Gets Indexed
+A smaller index is faster and less likely to break. In **Indexing Options > Modify**, untick folders holding virtual machine disks, game libraries, source code dependencies such as `node_modules`, and large archives. You can also open **Advanced > File Types** and choose whether to index contents or properties only for big document types. Searching contents is useful for notes and reports, but rarely for installers or media. After changes, let the indexer finish before judging results, and check the item count again.
+## Fix Typing Problems in the Search Box
+If results work but you cannot type, the input system is often at fault. Run `%windir%\System32\ctfmon.exe` from the Run box. In **Settings > Time and language > Typing**, review suggestions and keyboard options, and remove keyboard layouts you do not use. Disconnect macro keyboards or remapping tools for a test. A language pack that was partly installed can also block input; remove and add it again. Finally, confirm the clipboard or hotkey utility you installed recently is not capturing the Windows key.
+## Group Policy and Work Devices
+On work or school computers, administrators can disable web results, limit indexing, or turn off parts of search. If settings are greyed out or a message says your organisation manages them, do not try to override policy. Note the exact symptom and ask IT. Home users who applied a tweak tool may have set similar policies; review the tool and revert its changes, or check `gpresult /r` in an elevated terminal to see applied policies.
+## Verify the Fix
+After repair, test three things: typing an app name, typing a document name from your Documents folder, and searching a word inside a text file. Open Indexing Options and confirm the status reads indexing complete. Restart once more and repeat the tests. If results stay correct for a few days, delete the renamed old data folder to reclaim space. Keeping notes of which step solved it will make any future repeat quick to handle.
+## Common Mistakes to Avoid
+Do not delete system packages from forum scripts, do not turn off the indexer permanently to fix a one time fault, and do not run registry cleaners. Each of these creates new problems that are harder to trace than the original. Change one thing, restart, and test.
+
+=== how-to/how-to-fix-windows-11-automatic-repair-loop-startup-repair
+desc+: Every command is explained before you run it.
+exc+: No paid repair tool is required.
+lead+: Do not skip the backup step.
+## Copy Files From Command Prompt
+If you have not backed up, do it now. In the Command Prompt type `notepad` and press Enter, then choose **File > Open** and set the file type to all files. You now have a basic file manager. Find your user folder on the Windows drive, usually under `Users`, then right click Documents, Desktop, and Pictures and copy them to an external drive. For large folders, `robocopy` is better:
+```
+robocopy D:\Users\YourName E:\Backup /E /XJ /R:1 /W:1
+```
+`/XJ` avoids junction loops and the retry limits stop one bad file from stalling the copy. Check that files open on another computer before you trust the backup.
+## Restore a Damaged Registry Hive Carefully
+A corrupt registry can cause the loop. Modern Windows does not automatically refresh the old `RegBack` folder, so do not assume it holds a valid copy; check the file sizes first. Restoring a zero byte hive makes matters worse. System Restore is the safer way to return registry settings. If you have no restore point and no healthy hive backup, move to the in place repair or reset options rather than overwriting files blindly.
+## Disable Automatic Repair to See the Real Error
+Sometimes the loop hides the stop code. From the recovery Command Prompt you can show it:
+```
+bcdedit /set {default} recoveryenabled No
+bcdedit /set {default} bootstatuspolicy IgnoreAllFailures
+```
+Restart and watch for a blue screen code, then note it. Turn the setting back on afterwards with `recoveryenabled Yes` and the default status policy. Some systems require the store path, for example when working from USB. A code such as inaccessible boot device points to storage drivers or controller mode, while a critical process code points to damaged system files.
+## Inaccessible Boot Device After a Firmware Change
+If the loop began after a BIOS update or settings reset, check the storage controller mode. Switching between AHCI, RAID, and vendor storage acceleration modes without preparing Windows stops it from reading the disk. Set the value back to what it was before. Also confirm secure boot and UEFI mode match the way Windows was installed. Do not convert partition styles to fix this.
+| Setting | Should match |
+| Boot mode | UEFI or legacy used at install |
+| Storage mode | AHCI or RAID used at install |
+| Boot order | Windows Boot Manager first |
+| Secure Boot | Same state as before the change |
+## Offline Component Repair
+If Windows is damaged but the disk is healthy, you can repair from a matching installation USB. Find the image index, then run:
+```
+DISM /Image:D:\ /Cleanup-Image /RestoreHealth /Source:wim:E:\sources\install.wim:1 /LimitAccess
+```
+The source version and edition should match the installed system. If the media has `install.esd`, use `esd:` instead of `wim:`. This takes time, so keep power connected.
+## Questions to Ask Before You Wipe
+Before a clean install, confirm the files are copied and readable, you know your account password or Microsoft sign in, you have licences for paid software, and you saved browser bookmarks or enabled sync. Check the drive health. Installing onto a failing disk wastes an afternoon and risks losing whatever was still recoverable, so replace a suspect drive first.
+
+=== how-to/how-to-fix-dpc-watchdog-violation-bsod-windows-11
+desc+: No registry hacks are involved.
+exc+: It is written for desktops and laptops.
+lead+: Work in that order and change one thing at a time.
+## Use LatencyMon to Find Slow Drivers
+Before a crash, a slow driver often shows up as audio crackles or stutter. A latency monitoring tool can list which drivers spend the most time in deferred calls. Run it while doing the activity that triggers the fault, for a few minutes. High values from a network, storage, or audio driver give you a target. Treat the results as hints, not proof, since a single spike is normal. Compare a reading before and after you update the suspect driver to see whether it improved.
+## Network Adapters and VPN Software
+Wi-Fi and Ethernet drivers are common culprits. Get the current driver from the laptop maker or chip vendor. In Device Manager, open the adapter's power management tab and untick allowing the computer to turn off the device, then test. Remove VPN clients, packet filters, and traffic shaping utilities one at a time using their own uninstallers. Some gaming network optimisers install low level drivers that remain after removal, so check with the vendor's cleanup tool.
+| Component | What to try |
+| Wi-Fi adapter | Vendor driver, disable power saving |
+| Ethernet | Vendor driver, turn off energy saving |
+| VPN or filter | Uninstall and retest |
+| Audio interface | Update or unplug |
+## Use Driver Verifier With Care
+Driver Verifier stresses drivers so a faulty one is caught and named. It can cause more crashes or a boot loop, so create a restore point and a recovery USB first. Run `verifier`, choose standard settings for non Microsoft drivers only, and restart. When a crash names a driver, turn verification off with `verifier /reset` in Safe Mode. Never leave it on for daily use. If you are not comfortable with recovery tools, skip this step.
+## Laptop and Sleep Related Crashes
+If crashes happen on wake, update chipset and graphics drivers and firmware. You can test by disabling hibernation or fast startup for a week, under power options, choosing what the power buttons do. Unplug docks before sleep and see whether it changes. A dock or a USB device with poor firmware can fail to respond during resume, which lets a driver wait too long.
+## After the Fix
+Reinstall removed utilities only one by one, leaving several days between them. Keep a restore point before major driver updates. Save the minidumps for a while in case the problem returns, and note the driver versions that work so you can return to them. A short change log turns a second episode into a ten minute rollback instead of a fresh investigation.
+
+=== how-to/how-to-fix-video-tdr-failure-nvlddmkm-display-driver-crash
+desc+: Steps suit NVIDIA, AMD and Intel graphics.
+exc+: Nothing here requires opening the card itself.
+lead+: The order matters, because each step removes one variable.
+## Laptops With Two Graphics Chips
+Many laptops use integrated graphics for the display and a discrete GPU for heavy work. A mismatch between the two drivers can cause crashes. Install the integrated graphics driver from the laptop maker first, then the discrete one. Use the maker's version if a generic installer breaks brightness or external displays. In Windows graphics settings, you can force a specific program to use one chip and see whether the crash follows it. If it happens only on the discrete chip, that points toward its driver, power mode, or hardware.
+| Setup | Test to run |
+| Integrated only | Disable discrete in Device Manager briefly |
+| Discrete forced | Run the same game again |
+| External monitor | Compare with the built in screen |
+| Plugged in vs battery | Note which crashes |
+## Power Plan and PCI Express Settings
+In advanced power options, set **PCI Express > Link State Power Management** to off for a test, and in the vendor control panel prefer maximum performance for the affected game. These reduce power saving transitions that sometimes trigger resets. If the crashes stop, you have a workaround and a clue, and you can report it to the maker. Restore the defaults once a driver update fixes it, since full performance mode uses more energy.
+## Game Specific Fixes
+Verify the game files through its launcher, delete the shader cache so it rebuilds, and update the game. Try switching the graphics API, for example between DirectX versions, if the title offers it. Turn off ray tracing and frame generation for a test. A crash that only occurs with one feature enabled is often a software bug that a patch will fix, and reporting the version and settings helps the developer. Keep your notes with the driver number.
+## Clear the Shader Cache
+Corrupt cached shaders cause stutter and sometimes resets after a driver change. Run Disk Cleanup and select the DirectX shader cache, or delete the vendor cache folder while the game is closed. The first launch afterwards may stutter briefly as it rebuilds. Do not treat this as a permanent fix if crashes return.
+## When a Blue Screen Stops You Booting
+If Windows crashes before you can change anything, force the recovery environment and choose Safe Mode, which uses a basic display driver. From there run the clean uninstaller, or roll back the driver in Device Manager. Recovery also offers uninstalling a recent update. Once the desktop loads normally, install one known good driver and leave automatic driver updates paused for a week while you test.
+## Keep a Change Log
+Note the date, driver version, clock settings, and whether a crash happened. After a week the pattern is usually obvious, and you have evidence for a warranty claim. Changing driver, clocks, and cables at once hides which one mattered, so alter one at a time and give each test enough hours to be meaningful.
+=== how-to/how-to-fix-windows-11-search-not-working-rebuild-index
+desc+: Home and work PCs are both covered.
+exc+: Follow the order and stop when search works.
+## Record What Fixed It
+Write down the build number from `winver`, the step that worked and the date. If search breaks after the next update, you will know whether to rebuild, repair or wait for a patch.
+=== how-to/how-to-fix-windows-11-automatic-repair-loop-startup-repair
+desc+: A recovery order is provided.
+exc+: A clear recovery order is included.
+lead+: Write down every message you see.
+## Laptops With a Vendor Recovery Partition
+Many brands ship their own recovery tool, opened with a function key at power on. It can run hardware diagnostics for the drive and memory, which is useful before you spend hours on software repair. A diagnostic that reports a failed drive settles the question. Vendor restore options usually return the machine to factory condition and erase personal files, so read the warning screens twice and confirm your copy exists first. If the laptop is under warranty, record the diagnostic code and contact the maker.
+## After Windows Starts Again
+Do not assume the job is finished at the first successful boot. Open **Settings > Windows Update** and check history for the update that may have triggered the loop, then pause updates briefly if it is still being offered. Run `sfc /scannow` once inside Windows. Create a new restore point. Back up the files you care about while the system works, and check drive health with the maker's utility. Watch for further forced shutdowns or sudden restarts over the following week, which would suggest the underlying cause is still present.
+| First day check | Why |
+| Update history | Identify the trigger |
+| Drive health | Catch a failing disk |
+| New restore point | Easy way back |
+| Fresh backup | Protects against a repeat |
+## When to Ask for Help
+If the drive holds the only copy of important work and it is not readable, stop. Continued attempts on failing hardware reduce the chance of recovery. A data recovery specialist can image the disk safely. Explain exactly what you have already run, because commands such as a disk check change the file system.
+=== how-to/how-to-fix-dpc-watchdog-violation-bsod-windows-11
+desc+: Gaming and work PCs are both covered.
+exc+: Desktop and laptop owners can follow it.
+lead+: Keep notes as you go.
+## A Worked Example
+Suppose the PC crashes when copying large files to the system drive. Event Viewer shows several warnings from the storage driver shortly before each crash, and the dump names a vendor storage module. The sensible order is to back up, check the drive maker's site for new firmware, install the current chipset package, and then switch the controller to the standard Microsoft driver if the vendor one still appears. After each step, repeat the same large copy. When the copy completes several times over two days, stop changing things. If warnings continue with the standard driver, test the drive with its diagnostic tool and try another slot or cable, since the fault has moved from software to hardware.
+## Power Supply and Thermal Checks
+Overheating storage and chipsets can also stall. An M.2 drive under a graphics card with no heatsink may run very hot during long writes and become unresponsive. Check the temperature in the drive utility while copying. Adding the board's supplied heatsink or improving airflow is cheap. On a desktop, confirm all power connectors are seated, including those for the board and drives, since a loose connector can drop a device for a moment and produce the same symptom.
+| Hardware check | What you want to see |
+| Drive temperature | Comfortably below the maker's limit |
+| Cables and slots | Firm, no damage |
+| Fans and vents | Spinning and clear |
+| Health reading | No warnings |
+## Asking for Help
+When posting on a forum or contacting support, share the stop code, several minidumps in an archive, the exact hardware model, driver versions, and what you already tried. Remove personal information. A precise report gets a useful answer far faster than the words my PC keeps blue screening.
+=== how-to/how-to-fix-video-tdr-failure-nvlddmkm-display-driver-crash
+desc+: Desktop and laptop users are both covered.
+exc+: Gamers and creators can both use it.
+lead+: Take notes as you test.
+## A Worked Example
+Imagine a desktop that shows a black screen, then recovers, only during a particular game after a driver update. Event Viewer lists display event 4101 at each time. Roll back to the previous driver using a clean removal, set the card to stock clocks, and play for an hour. If the problem disappears, the new driver was the trigger; wait for the next release before updating. If it persists, record temperatures. A hotspot reading that climbs steadily to the limit points to dust or poor contact, not software. Clean the cooler, improve case airflow, and test again. Only after driver, clocks, heat, and cables have been ruled out is it reasonable to blame the card.
+## Video Playback Crashes
+Some resets happen only while watching video, because the card's decoder is separate from the 3D engine. Disable hardware acceleration in the browser and media player and test. If that stops it, update the driver and browser, and try a different codec or player. Also turn off multi monitor mismatched refresh rates, since video on one screen and a game on another can raise clock transitions that expose instability.
+| Trigger | First experiment |
+| Browser video | Disable acceleration |
+| Two monitors | Match refresh rates |
+| Recording tool | Close overlay and recorder |
+| Waking from sleep | Update driver and BIOS |
+## Preventing Repeat Crashes
+Keep a restore point before driver updates, install updates only from the maker, clean dust twice a year, and leave factory clocks alone unless you are willing to test carefully. A stable system with a slightly older driver is often better than the newest release with new problems.
+=== how-to/how-to-fix-windows-11-search-not-working-rebuild-index
+desc+: Plain steps throughout.
+=== how-to/how-to-fix-windows-11-automatic-repair-loop-startup-repair
+If the same loop returns after a repair, use the [[how-to:how-to-fix-windows-11-kernel-security|kernel crash and memory diagnosis guide]] to check for unstable memory or a faulty driver underneath the boot failure.
+=== how-to/how-to-fix-dpc-watchdog-violation-bsod-windows-11
+desc+: Safe order included.
+exc+: Each step is reversible.
+If the system also shows constant disk activity, work through the [[how-to:how-to-fix-windows-11-100-percent|100 percent disk usage guide]], and if the machine stops at a black screen after a driver change, use the [[how-to:how-to-fix-windows-11-black-screen|black screen recovery steps]] to get back to the desktop before continuing the diagnosis. Both cover Safe Mode access, which is the safest place to remove a driver that will not uninstall normally. Return to this guide once Windows stays up long enough to collect new dumps.
+=== how-to/how-to-fix-video-tdr-failure-nvlddmkm-display-driver-crash
+desc+: Safe order included.
+lead+: Each result tells you what to try next.
+For related crash codes, compare your notes with the [[how-to:how-to-fix-dpc-watchdog|DPC watchdog violation guide]], since a graphics driver can trigger either error, and with the [[how-to:how-to-fix-windows-11-kernel-security|kernel security check guide]] if the stop code keeps changing, which often indicates unstable memory rather than the graphics card. Running a memory test overnight is a cheap way to rule that out before spending money on a new card or power supply.
+=== how-to/how-to-fix-dpc-watchdog-violation-bsod-windows-11
+desc+: No paid tools.

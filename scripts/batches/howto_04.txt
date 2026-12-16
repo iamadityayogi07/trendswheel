@@ -1,0 +1,320 @@
+=== how-to/how-to-fix-android-apps-keep-crashing-webview-update
+title: How to Fix Android Apps That Keep Crashing or Closing Suddenly
+mt: Fix Android Apps That Keep Crashing or Closing Suddenly
+md: Android apps closing again and again? Update WebView and Play services, clear cache, free storage, test Safe Mode and find the faulty app without data loss.
+kw: android apps keep crashing, app keeps stopping android, android system webview update, clear app cache android, safe mode android, apps closing automatically, google play services crash
+tags: Android; App Crashes; WebView; Storage; Safe Mode; Troubleshooting
+alt: Four-stage Android crash repair flow from updating WebView and services to clearing cache and testing Safe Mode
+badge: APP CRASH FIX
+t1: Android Apps Keep
+t2: Crashing? Fix Them
+s1: Update shared components, clear only what is safe, check storage and test
+s2: in Safe Mode to find the real culprit.
+card: Update|Shared Parts|WebView first|Play services|System update
+card: Clean|Without Losing Data|Clear cache only|Free storage|Restart phone
+card: Isolate|Safe Mode|Third party apps off|Recent installs|Reset preferences
+dt: Android App Crash Repair Pipeline
+dsub: Fix shared components, clean safely, then isolate the app that causes trouble
+step: 1. Update|WebView, services, apps|and system|Common Bug Fixed
+step: 2. Storage|Free space and clear the|app cache|Room To Run
+step: 3. Safe Mode|Disable third party apps|for a test|Culprit Found
+step: 4. Reset|Preferences or reinstall|the faulty app|Stable Phone
+take: When many apps crash at once, suspect a shared component rather than each app.
+desc: Fix Android apps that keep crashing, show the app keeps stopping message, or close the moment you open them. This guide explains why several apps can fail together, how to update Android System WebView, Google Play services, and the system, clear cache without deleting your data, free storage, use Safe Mode to find a faulty download, reset app preferences, check date and permissions, read crash hints, and decide when a factory reset is reasonable, so your phone becomes dependable again without guesswork or risky cleaner apps.
+exc: When one app crashes, the app is usually at fault. When many crash together, a shared part of Android such as WebView or Play services is a likely cause. This article gives the order to check, from updates and storage to Safe Mode and resets, explains what clearing cache and clearing data each remove, warns about steps that erase logins, and shows how to report a crash properly so developers can fix it, instead of installing boosters that make problems worse.
+---
+If **Android apps keep crashing**, restart the phone, update **Android System WebView**, **Google Play services**, and the affected apps from the Play Store, then free some storage. Clear the app's **cache** first, and only clear data if you can sign in again. If many apps fail, boot into **Safe Mode** to see whether a downloaded app is responsible. A system update or a reset of app preferences often solves the rest. Factory reset only after backing up.
+## One App or Many
+Count how many apps are failing and when it started. A single app points to its own bug, settings, or data. Several unrelated apps failing on the same day usually points to a shared component, low storage, a recent update, or a damaged system file. That distinction saves you from reinstalling apps one by one.
+| Pattern | Likely cause | First fix |
+| One app only | App bug or data | Update, clear cache |
+| Many at once | WebView or services | Update components |
+| After installing something | Conflict | Safe Mode test |
+| When storage is full | No room to write | Free space |
+| After system update | Old cached data | Restart, update apps |
+## Restart and Update Everything
+Restart first. Then open the Play Store, go to your profile, **Manage apps and device**, and update all. Check **Settings > System > System update** for Android and vendor patches. Developers often release a fix within days of a widespread crash, so updating is the most likely solution.
+## Fix WebView
+Many apps display pages using Android System WebView. A faulty release can crash mail, banking, and news apps together. Update it in the Play Store. If the crashes started after its latest update, open its Play page and choose **Uninstall updates** where offered, then watch for a fixed version. On some phones, Chrome provides the WebView, so update Chrome too.
+## Clear Cache, Then Data With Care
+Open **Settings > Apps > the app > Storage and cache**. **Clear cache** removes temporary files and is safe. **Clear storage** or clear data resets the app, signs you out, and may delete downloads or unsynced content. Use it only after backing up or confirming your data is in an account online.
+## Free Up Storage
+An almost full phone causes crashes because apps cannot write files. Remove large videos, offload unused apps, and clear downloads. Keep a few gigabytes free. Our guide on [[how-to:how-to-fix-google-play-store-download-pending|pending Play Store downloads]] also covers space related errors during updates.
+!fig Update shared components, clean safely, test in Safe Mode and remove the cause.
+## Boot Into Safe Mode
+Hold the power button, then press and hold the power off option until Safe Mode appears, or follow your phone's method. Only built in apps run. If the crashes stop, a downloaded app is involved. Restart normally and uninstall the most recently added apps one at a time, checking after each.
+## Reset App Preferences
+Under **Settings > Apps**, open the three dot menu and choose **Reset app preferences**. This restores disabled apps, default apps, and permission restrictions without erasing data. It helps when a system app was disabled or a permission blocked by accident.
+## Check Permissions and Battery Rules
+Open the failing app's permissions and allow what it genuinely needs. Aggressive battery saving on some brands kills background parts and causes unstable behaviour. Set the app to unrestricted for a test. Also review any security or cleaner app that freezes other apps, and remove it.
+## Date, Time and Network
+Set date and time to automatic. Wrong clocks break secure connections and licence checks, which some apps handle badly. Switch between Wi-Fi and mobile data to see whether the crash happens only on one network, which may point to a filtering DNS or VPN.
+## Read the Crash Hint
+Note the message and the action that triggers it. Developer options include a bug report that captures logs, which support teams may request. Advanced users can connect a computer and run `adb logcat` while reproducing the crash, then search for the word FATAL to see which component failed.
+```
+adb logcat *:E
+```
+## Reinstall the Problem App
+If only one app fails after all this, uninstall it and reinstall from the official store. Before doing so, sync notes, export chats, or record logins. For banking or authenticator apps, confirm you have recovery codes first, since reinstalling can require new setup.
+## System Cache Partition
+Some phones offer a wipe cache partition option in the recovery menu, which clears temporary system files without erasing personal data. Availability and button combinations vary by brand, so check your manufacturer's instructions and do not choose factory reset by mistake.
+## When a Reset Makes Sense
+A factory reset is the last step when many apps crash, Safe Mode shows the same problem, and updates do not help. Back up photos, chats, and authenticator codes first. If crashes persist on a freshly reset phone with no added apps, suspect memory or storage hardware and get it checked.
+## Report the Problem
+Use the Play Store feedback link or the developer contact address. Include phone model, Android version, app version, and steps to reproduce. Attach a screenshot. Clear reports get fixes faster than a one star review that only says it crashes.
+## Avoid Cleaner and Booster Apps
+Apps promising to speed up your phone often close background processes and remove files that apps need, causing more crashes. Android manages memory well on its own. If one was installed, remove it and restart.
+## A Short Order of Work
+1. Restart and update WebView, services, apps and system.
+2. Free storage and clear cache.
+3. Test Safe Mode.
+4. Reset preferences and check permissions.
+5. Reinstall the faulty app.
+6. Back up and reset only if still unstable.
+## Keep It Stable
+Update weekly, keep storage free, install apps from trusted stores, and remove what you no longer use. A tidy phone with current components rarely has crash storms, and when one does appear you will know which change caused it because there were few.
+???
+Why do many Android apps crash at once? :: A faulty shared component such as WebView or Play services is a common reason.
+Is clearing cache safe? :: Yes. It removes temporary files. Clearing storage also removes app data.
+What does Safe Mode do? :: It runs only built in apps, helping find a problem caused by downloads.
+Will a factory reset fix it? :: It can fix software causes but erases data, so back up first.
+Should I install a phone booster? :: No. Boosters often cause more crashes.
+How do I report a crashing app? :: Send the developer your model, Android version, app version and steps.
+
+=== how-to/how-to-fix-android-no-sim-card-detected-not-registered
+title: How to Fix No SIM Card Detected or Not Registered on Network on Android
+mt: Fix No SIM Card Detected or Not Registered on Android
+md: Phone shows No SIM or Not registered? Reseat the card, check settings and APN, restart radios, test another phone and ask your carrier about blocks safely.
+kw: android no sim card detected, sim not registered on network, sim card error android, apn settings reset, airplane mode trick, sim pin lock, imei check network
+tags: Android; SIM Card; Mobile Network; APN; Carrier; Troubleshooting
+alt: Four-stage SIM detection repair flow covering physical checks, phone settings, network selection and carrier support
+badge: NO SIM FIX
+t1: Android Shows No SIM?
+t2: Get Back on Network
+s1: Check the card and tray, restart the radios, verify settings and let your
+s2: carrier confirm the line and the phone.
+card: Physical|Card and Tray|Clean and reseat|Try other slot|Look for damage
+card: Settings|Radio and SIM|Toggle airplane|Enable the SIM|Reset network
+card: Carrier|Line and Device|Plan active|Replace old SIM|IMEI not blocked
+dt: SIM Detection Troubleshooting Pipeline
+dsub: Separate card, phone, settings and network causes before spending money
+step: 1. Reseat|Power off, clean and|reinsert the SIM|Card Read
+step: 2. Settings|Enable the line and reset|network settings|Radios Fresh
+step: 3. Swap|Try the SIM elsewhere and|another SIM here|Fault Located
+step: 4. Carrier|Plan, block and SIM|replacement checks|Service Restored
+take: Swapping SIMs between two phones quickly shows whether the card or phone is faulty.
+desc: Fix an Android phone that says No SIM card, SIM not detected, or Not registered on network. This guide covers safely removing and cleaning the SIM, checking the tray and slot, restarting the radios, enabling the line on dual SIM phones, choosing the network manually, resetting network settings and APN, checking carrier plan and blocks, testing with another phone and another SIM, looking for software and baseband faults, and knowing when a damaged card or slot needs replacement or repair.
+exc: A phone that suddenly loses its SIM is frightening, but the cause is often simple: a shifted card, a disabled line, a carrier issue or a stuck radio. This article gives a safe order of checks, explains the difference between not detected and not registered, shows how to test whether the card or the phone is failing, and lists what to ask your carrier, including when a replacement SIM or a blocked device is the real reason.
+---
+If your **Android shows No SIM card** or **not registered on network**, turn airplane mode on and off, then power off and reseat the SIM. Check that the SIM is enabled under network settings, try the other slot, and test the card in another phone. If the card works elsewhere, reset network settings and choose the carrier manually. If it fails everywhere, ask your operator for a replacement SIM. A phone that rejects every SIM may have a slot, software, or blocked device problem.
+## Not Detected or Not Registered
+The two messages differ. Not detected means the phone cannot read the card at all, pointing to the card, tray, or slot. Not registered means the card is read but the network refuses or cannot reach it, pointing to plan, coverage, settings, or a block.
+| Message | Meaning | Start with |
+| No SIM card | Card not read | Reseat and clean |
+| Invalid SIM | Card rejected | Carrier check |
+| Not registered | No network access | Settings and plan |
+| Emergency calls only | No service access | Manual network |
+| SIM locked | PIN or PUK needed | Carrier for PUK |
+## Quick Radio Restart
+Switch airplane mode on for thirty seconds and off again. Restart the phone. This refreshes the radio and often clears a temporary registration failure, especially after travel or moving between coverage areas.
+## Remove and Reseat the SIM
+Power off the phone. Use the ejector pin gently, remove the tray, and check the card is seated the correct way with the gold contacts aligned. Wipe the contacts with a soft dry cloth. Do not use liquids or erase the contacts hard. Check the tray for bends and reinsert fully.
+## Try the Other Slot and Another Phone
+Move the SIM to the second slot on dual SIM phones. Then place it in another phone. If it works there, your card is healthy and the first phone needs attention. Put a friend's working SIM into your phone for a short test. These two swaps separate card faults from phone faults in minutes.
+!fig Reseat the card, check settings, swap to locate the fault and contact your carrier.
+## Enable the Line
+Open **Settings > Network and internet > SIMs** or Mobile network, and confirm the SIM is switched on. Set the right SIM for data and calls. An eSIM can be disabled by accident, which looks like no service on that line.
+## Choose the Network Manually
+In mobile network settings, turn off automatic selection, wait for the list, and pick your operator. If it fails to register, the line or coverage is the issue. Switch back to automatic afterwards. Also set the preferred network type to include LTE or 5G and fallbacks as your carrier recommends.
+## Reset Network Settings and APN
+Use **Settings > System > Reset options > Reset Wi-Fi, mobile and Bluetooth**. Then check access point names; choose the default for your carrier, or add the values they publish. A wrong APN breaks data but usually not calls, which helps narrow the fault.
+## Check the SIM PIN and Lock
+If the card asks for a PIN, enter it carefully. Too many wrong attempts require a PUK code from the carrier. Disable the SIM lock in security settings only if you know the PIN. A locked SIM can show no service until unlocked.
+## Confirm Plan and Coverage
+An expired or suspended plan can prevent registration. Check the operator app or call them from another phone. Ask whether there is an outage in your area, and whether your SIM needs replacing for newer networks. Old SIMs may not support 5G features.
+## Software Updates and Baseband
+Update Android and carrier settings. Under **About phone**, check that the baseband version is shown. A blank or unknown baseband suggests a firmware or hardware fault. Reflashing firmware carries risk, so use official tools or a service centre.
+## IMEI and Blocked Devices
+Carriers can block a phone reported lost or stolen. Dial `*#06#` to view the IMEI and ask the operator to check it. In India, the Sanchar Saathi portal helps verify and manage blocked devices. A blocked IMEI cannot be fixed by changing SIMs; you need the legal process or proof of purchase.
+## After Water or Drops
+Recent damage points to the tray, slot, or board. Do not keep inserting cards into a wet slot. Power off, let it dry, and get inspection. A repair centre can replace a damaged SIM reader, often cheaply relative to the phone.
+## Contact the Carrier
+Bring the phone and ID to a store. Ask for a SIM swap, which keeps your number, and confirm activation time. During the swap, messages for banks may pause briefly. Beware of unsolicited calls offering to upgrade your SIM, as this is a common fraud method; initiate requests yourself.
+## Watch for SIM Swap Fraud
+If your phone suddenly loses network and you did not request a change, contact your carrier immediately and check bank accounts. Read our guide on [[how-to:sim-swap-scam-how-to-protect|SIM swap protection]] to recognise the warning signs and protect one time codes.
+## Using Wi-Fi Calling Meanwhile
+While waiting for a fix, apps and Wi-Fi calling may keep you reachable. Note that SMS codes for banks may not arrive without the SIM, so plan urgent transactions with that in mind and keep a second contact method for people who need you.
+## Keep the Card Safe
+Avoid cutting SIMs yourself, handle trays gently, and keep the phone updated. If you travel, note the carrier's support number on paper. Save contacts in your account rather than on the card, so a replacement does not cost you numbers. A spare tray pin in your wallet is handy.
+???
+Why does my phone say no SIM card? :: The card may be loose, dirty, damaged, disabled or the slot faulty.
+What does not registered on network mean? :: The card is read but the carrier network cannot be joined, often plan, coverage or settings.
+Will resetting network settings delete photos? :: No. It clears saved Wi-Fi, Bluetooth and mobile settings only.
+How do I know the SIM is faulty? :: If it fails in another phone too, ask your carrier for a replacement.
+Can a blocked IMEI cause this? :: Yes. A reported device may be refused by networks.
+Is a SIM swap call safe to follow? :: No. Start any SIM change yourself with your carrier.
+
+=== how-to/how-to-fix-dns-probe-finished-nxdomain-chrome
+title: How to Fix DNS_PROBE_FINISHED_NXDOMAIN in Chrome and Other Browsers
+mt: Fix DNS_PROBE_FINISHED_NXDOMAIN Error in Chrome Browser
+md: DNS_PROBE_FINISHED_NXDOMAIN blocking a site? Check the address, flush DNS, change resolver, fix hosts file, VPN and extensions, then test on other devices.
+kw: dns_probe_finished_nxdomain, this site cant be reached dns error, flush dns windows, change dns server, chrome dns cache clear, hosts file blocked site, nslookup test
+tags: DNS; Chrome; Networking; Windows; Browser Errors; Troubleshooting
+alt: Four-stage DNS error repair flow from checking the address to flushing caches, changing resolvers and fixing local blocks
+badge: DNS ERROR FIX
+t1: Fix DNS_PROBE_
+t2: FINISHED_NXDOMAIN
+s1: Confirm the name, clear caches, test another resolver and remove anything
+s2: on your device that rewrites addresses.
+card: Verify|The Name Itself|Check spelling|Try other devices|Domain may be gone
+card: Refresh|Caches|flushdns command|Chrome host cache|Restart router
+card: Unblock|Local Rules|Hosts file|VPN and filters|Extensions off
+dt: DNS Error Troubleshooting Pipeline
+dsub: Decide whether the name, the resolver or your device is at fault, then fix that
+step: 1. Test|Other devices and another|network for the same site|Scope Known
+step: 2. Flush|Clear system and browser|DNS caches|Stale Data Gone
+step: 3. Resolver|Query with nslookup and|switch DNS server|Name Resolves
+step: 4. Local|Hosts, VPN, antivirus|and proxy checks|Block Removed
+take: NXDOMAIN means the resolver says the name does not exist, so test more than one.
+desc: Fix the DNS_PROBE_FINISHED_NXDOMAIN error that says a website cannot be reached in Chrome, Edge, or Android. This guide explains what NXDOMAIN means, how to check the address, compare devices and networks, flush Windows and browser DNS caches, test with nslookup, switch to a trusted resolver or secure DNS, inspect the hosts file, proxy, VPN, and security software, restart the router, and recognise when the domain itself has expired, so you stop guessing and solve the right problem.
+exc: This error means your browser asked where a website lives and was told the name does not exist. The cause may be a typo, a stale cache, a broken resolver, a local block or an expired domain. This article walks through quick tests that reveal which one, with exact commands for Windows, settings for Chrome and Android, and safe changes to DNS, plus how to tell when the problem is on the website's side and waiting is the only option.
+---
+If you see **DNS_PROBE_FINISHED_NXDOMAIN**, check the address for typos and try it on another device or mobile data. If it works elsewhere, flush the DNS cache with `ipconfig /flushdns`, clear Chrome's host cache, and switch your resolver to a trusted public or encrypted DNS. Then review the hosts file, VPN, proxy, and security extensions. If no network can find the name, the website's DNS is broken or the domain has lapsed, and only its owner can fix it.
+## What NXDOMAIN Means
+The Domain Name System turns names into numeric addresses. NXDOMAIN is the response meaning no such domain exists. Your browser cannot connect without an address. It differs from a timeout, where the resolver does not answer at all, and from a certificate error, where the site is reached but not trusted.
+| Where it happens | Likely cause | Fix |
+| Only one device | Cache or local block | Flush and check |
+| Whole home network | Router or ISP DNS | Change DNS |
+| Everywhere | Domain problem | Wait or contact owner |
+| With VPN only | VPN resolver | Change VPN DNS |
+| One subdomain | Missing record | Site owner |
+## Check the Address
+Read the address slowly. A missing letter or wrong ending creates a name that truly does not exist. Try the main domain, then add `www`. Search for the site name and use the official result, being careful of look alike domains.
+## Test on Another Network
+Open the page on your phone using mobile data, not your home Wi-Fi. If it loads, your home network or computer is the issue. If it fails there too, the site may be down or gone. This quick comparison saves unnecessary changes.
+## Flush the Caches
+On Windows run these in an administrator Command Prompt:
+```
+ipconfig /flushdns
+ipconfig /registerdns
+netsh winsock reset
+```
+Restart after the reset. In Chrome, visit `chrome://net-internals/#dns` and clear the host cache. Also restart the browser fully.
+## Ask a Resolver Directly
+Test with:
+```
+nslookup example.com
+nslookup example.com 1.1.1.1
+```
+If the second works while the first fails, your current DNS server is the problem. If both return non existent domain, the name is wrong or gone. The server line at the top shows which resolver you used.
+!fig Test other devices, flush caches, query resolvers and remove local blocks.
+## Change Your DNS Server
+On Windows, open the adapter's settings and set DNS to a provider you trust, such as 1.1.1.1 or 8.8.8.8, with a secondary. Chrome also has **Settings > Privacy and security > Security > Use secure DNS**. On Android, set **Private DNS** in network settings. Our comparison of [[tech:dns-over-https-doh-vs-dot|encrypted DNS methods]] explains the differences.
+## Restart the Router
+Power the router off for a minute. Its own DNS cache and settings may be stale. If you changed router DNS earlier, review it. Some networks block or rewrite DNS; on work or school networks, ask the administrator instead of bypassing rules.
+## Inspect the Hosts File
+Open `C:\Windows\System32\drivers\etc\hosts` as administrator in Notepad. Lines that map the site to a wrong address or to 0.0.0.0 override DNS. Lines starting with `#` are comments. Delete only entries you understand. Ad blockers and malware both edit this file.
+## VPN, Proxy and Security Software
+Turn off your VPN and proxy settings temporarily. Under Windows proxy settings, check that no manual proxy is left over from old software. Security suites with web protection can block names; test by pausing that feature briefly, then turn it back on and add an exception if appropriate.
+## Extensions and Filtering
+Open an incognito window, where most extensions are off. If the site works, disable extensions one at a time. Parental control tools and filtering DNS services also return NXDOMAIN on purpose for blocked categories, so check their dashboard.
+## Android and iPhone
+On Android, toggle airplane mode, set Private DNS to automatic, and clear the browser cache. On iPhone, restart, switch networks, and check any installed DNS profile or filtering app, which may override your settings.
+## Renew the Network Address
+On Windows:
+```
+ipconfig /release
+ipconfig /renew
+```
+This gets fresh settings from the router, including DNS. If the adapter has manual values from an old network, reset to automatic.
+## When the Site Is at Fault
+A domain that expired, a deleted subdomain, or a broken DNS setup returns this error for everyone. Recently changed records take time to spread, depending on their time to live. Contact the owner through social media or an alternative address. There is nothing to fix on your side.
+## Malware Signs
+If many well known sites fail or redirect oddly, scan for malware and check your router's DNS values. A hijacked router can send you to fake pages. Change the router password, update firmware and reset it if the settings keep reverting.
+## A Short Order of Work
+1. Check spelling and try another network.
+2. Flush caches and restart.
+3. Use nslookup with another resolver.
+4. Change DNS or secure DNS.
+5. Review hosts, VPN, proxy, and extensions.
+6. Wait if the domain itself is broken.
+## Prevent Repeats
+Keep a resolver you trust, avoid installing unknown DNS changing tools, and keep router firmware current. Note your original settings before editing so you can revert. A small habit of testing on mobile data first saves a lot of time.
+???
+What does DNS_PROBE_FINISHED_NXDOMAIN mean? :: The DNS resolver says the domain name does not exist, so no address is available.
+Does flushing DNS delete my data? :: No. It only removes cached name lookups.
+Which DNS server should I use? :: One you trust. Common public choices include 1.1.1.1 and 8.8.8.8.
+Why does the site work on mobile data only? :: Your home network or computer resolver or filter is likely at fault.
+Can the hosts file block a website? :: Yes. An entry there overrides DNS lookups.
+What if nobody can reach the site? :: The domain or its records are probably broken, and the owner must fix it.
+
+=== how-to/how-to-fix-your-connection-is-not-private-certificate-error
+title: How to Fix Your Connection Is Not Private and Certificate Errors Safely
+mt: Fix Your Connection Is Not Private Certificate Errors Safely
+md: Seeing Your connection is not private? Fix clock, network and cache issues, know when to stop, and never bypass warnings on banking or login pages at all.
+kw: your connection is not private, net err_cert_date_invalid, err_cert_authority_invalid, certificate error chrome, fix ssl error windows, hsts error, captive portal certificate
+tags: Security; Certificates; Chrome; HTTPS; Networking; Troubleshooting
+alt: Four-stage certificate error handling flow covering clock check, network test, local software and safe decisions
+badge: CERTIFICATE ERRORS
+t1: Connection Not
+t2: Private? Fix Safely
+s1: Check your clock and network, look for interception by local software and
+s2: stop when the warning is genuine.
+card: Basics|Date and Network|Correct clock|Captive portal|Try mobile data
+card: Local|What Interferes|Antivirus scan|Old system|Proxy settings
+card: Decide|Stay Safe|Never on banking|Real site may fail|Report to owner
+dt: Certificate Warning Decision Pipeline
+dsub: Rule out your own device and network, then treat a remaining warning as real
+step: 1. Clock|Set date and time to|automatic|Validity Checked
+step: 2. Network|Switch network and sign in|to any portal|Interception Ruled Out
+step: 3. Software|Update, check antivirus|HTTPS scanning|Trust Restored
+step: 4. Decide|Do not proceed on|sensitive pages|Data Protected
+take: A certificate warning is a safety barrier, so find the cause before passing it.
+desc: Fix the Your connection is not private warning and certificate errors such as date invalid, authority invalid, or name mismatch without weakening your security. This guide explains what certificates prove, how a wrong clock, hotel captive portals, antivirus HTTPS scanning, old operating systems, proxy settings, and stale caches trigger warnings, how to read the error code, when it is safe to proceed and when you must not, what site owners should check, and how to report a broken site.
+exc: A browser certificate warning means it could not confirm that you are really talking to the website you asked for. Often your clock or network is to blame, but sometimes it is a genuine interception attempt. This article helps you tell the difference using the error code and simple tests, lists safe fixes for Windows, Android and Chrome, explains why clicking through is dangerous on sensitive pages, and gives website owners the common causes of broken certificates.
+---
+If you see **Your connection is not private**, first set your date and time to automatic and reload. Then try mobile data, finish any Wi-Fi login page, and clear cache or use a private window. Update your operating system and browser, and check whether antivirus HTTPS scanning or a proxy is involved. If the error remains on a banking, email, or payment site, **do not proceed**. A persistent warning may mean the site's certificate is broken or someone is intercepting the connection.
+## What the Warning Means
+HTTPS uses certificates to prove a server's identity and to protect traffic. The browser checks that the certificate is within its validity period, matches the site's name, and chains to a trusted authority. Failure of any check stops the page. The warning protects your passwords and payment details.
+| Error code | Usual cause | First step |
+| ERR_CERT_DATE_INVALID | Wrong clock or expired | Fix time, check other devices |
+| ERR_CERT_AUTHORITY_INVALID | Untrusted issuer | Network and antivirus |
+| ERR_CERT_COMMON_NAME_INVALID | Name mismatch | Check address |
+| ERR_CERT_REVOKED | Certificate withdrawn | Stop, contact owner |
+| SSL protocol error | Old software or filter | Update |
+## Check Date and Time
+A computer with a dead battery or wrong year rejects valid certificates as not yet valid or expired. Turn on automatic time and time zone. After correcting it, restart the browser. If the clock keeps resetting on an old PC, the motherboard battery may need replacing.
+## Test the Network
+Switch to mobile data or another Wi-Fi. Hotel, airport, and café networks intercept the first page to show a login screen, which causes warnings on secure sites. Open a plain page such as a network sign in address and complete it, then reload. If errors happen only on one network, avoid sensitive activity there.
+## Read the Certificate
+Click the warning's advanced section or the site information icon, then view the certificate. Check the name it was issued for, the issuer, and dates. An issuer named after your antivirus or a corporate proxy shows that something on your side is inspecting traffic. An unfamiliar issuer on a public network is a red flag.
+## Antivirus and Web Filtering
+Some security products scan HTTPS by installing their own certificate. An outdated or damaged install breaks every site. Update the product, or turn off only the HTTPS or web scanning feature temporarily to test, then re-enable it. Do not uninstall protection permanently to silence a warning.
+!fig Fix the clock, test the network, check local software and stop if the warning is real.
+## Update Your System
+Old Windows, Android, or browser versions lack newer root certificates and protocols. Install updates. On Windows, running Windows Update refreshes trusted roots. On very old devices some modern sites simply will not work.
+## Clear Cache and State
+In Chrome open **Settings > Privacy and security > Delete browsing data** and remove cached files for the recent period. In Windows **Internet Options > Content > Clear SSL state**. Try an incognito window to rule out extensions that rewrite pages.
+## Proxy and VPN Settings
+Turn off VPNs and manual proxies for a test. Malware and leftover software sometimes add a proxy that intercepts traffic. Check Windows proxy settings and remove unknown entries, then scan for malware.
+## HSTS and Why Proceed Is Missing
+Some sites tell browsers to require a valid secure connection, so the proceed link is removed. This is intentional. Do not try to override it; fix the underlying cause or wait for the site.
+## When It Is Reasonable to Continue
+Only for a local device you own, such as a router admin page with a self signed certificate, where you typed the local address yourself. Even then, avoid on untrusted networks. Never continue for banks, email, shopping, work portals, or anywhere you enter a password.
+## For Website Owners
+Check that the certificate is current and renewed automatically, that it covers both the bare and www names, that the server sends the intermediate chain, and that the date on the server is correct. Online test tools show chain problems quickly. Expired certificates are the most common cause.
+## Android and iPhone
+On Android, check automatic time, remove unknown user certificates under security settings, and disable suspicious VPN apps. On iPhone, review profiles and certificate trust settings and delete ones you did not install. An unfamiliar profile is a serious warning sign.
+## If Every Site Fails
+When nearly all secure pages fail, the cause is local: clock, antivirus, proxy, or an old system. Run through the basics in order. If only one site fails everywhere, it is the site. If it fails only on your network, speak to the network owner.
+## Report It
+Tell the site owner through a different channel with the error code and time. On work networks, contact IT, who may be running inspection that needs a certificate installed correctly. Never accept certificate installation instructions from a pop up or a stranger.
+## Make It Rare
+Keep the clock automatic, software updated, and avoid public Wi-Fi for banking. A password manager also helps because it will not fill credentials on a look alike address. Recognising the warning as protection rather than a nuisance keeps your accounts safe.
+???
+Is it safe to proceed past the warning? :: Not on banking, email, shopping or any login page. It may expose your data.
+Why does the wrong date cause it? :: Certificates are only valid between set dates, so a wrong clock fails the check.
+What does authority invalid mean? :: The issuer is not trusted, possibly due to interception software or a broken chain.
+Why only on hotel Wi-Fi? :: A captive login page intercepts traffic until you sign in.
+Can antivirus cause it? :: Yes, if its HTTPS scanning certificate is damaged or out of date.
+How can site owners fix it? :: Renew the certificate, include the chain and cover all hostnames.

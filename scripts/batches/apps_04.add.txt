@@ -1,0 +1,183 @@
+=== apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
+desc+: A helper's routine is included too.
+exc+: A setup routine for helpers is included.
+lead+: Most of this costs nothing.
+## Learning TalkBack Gestures Gently
+The first session should cover only four moves: drag a finger to hear what is under it, double tap to open, swipe right to go to the next item and swipe left for the previous one. Scrolling uses two fingers. Back and home gestures differ between phones and versions, so follow the built in tutorial and repeat it twice. Keep the shortcut handy to switch TalkBack off if things become confusing. After a few days add reading controls to change speed and punctuation. Short, frequent sessions beat one long afternoon.
+| Gesture | Result |
+| Drag | Hear items |
+| Double tap | Activate |
+| Swipe right | Next item |
+| Two finger swipe | Scroll |
+## Hearing Aids and Calls
+Many modern hearing aids connect by Bluetooth. Pair them under connected devices, set call audio to the aids and test a call in a quiet room first. Turn on real time text or captions for calls if your phone and carrier support it. Keep the aids charged and update the phone, since connection fixes often arrive with system updates. If audio drops, forget the device and pair again, and ask the audiologist whether a companion app is recommended for your model.
+## Reducing Scam Exposure for Vulnerable Users
+An older person may be targeted by callers who ask them to install apps or enable permissions. Block unknown international calls where useful, turn off installing from unknown sources, and agree a family rule: no one installs anything during a phone call, and a second family member is consulted first. Put a short note with your number near the phone. This protects more than any setting. Review the list of installed apps together once a month and remove anything that nobody recognises.
+## Testing With the Person
+Watch them complete a real task, such as calling a friend or reading a bill, without helping. Note where they hesitate and change one thing at a time. A larger font that pushes a button off screen is a problem you only see in use. Their comfort decides which features stay; a perfectly configured phone they dislike will end up in a drawer. Revisit after two weeks, because needs change as confidence grows.
+
+=== apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
+desc+: Home examples are included too.
+exc+: Practical home examples are included.
+lead+: Setup takes a minute.
+## A Worked Example: Hanging a Shelf
+Measure the wall width with a real tape and mark the centre. Place the shelf bracket, then rest the phone on the shelf board and read the level. Rotate the phone end to end; if the two readings agree, adjust the bracket until both show zero. If they disagree, calibrate first or trust a spirit level. Photograph the marks before drilling, and check for pipes and cables behind the wall using a proper detector, never a phone app. The phone speeds the final adjustment, while the tape and detector handle the parts where a mistake would cost money or cause injury.
+| Task | Best tool |
+| Wall width | Tape measure |
+| Final levelling | Spirit level or calibrated phone |
+| Hidden cables | Proper detector |
+| Quick estimate | Camera measure |
+## Understanding Compass Declination
+A magnetic compass points to magnetic north, which differs from true north by an angle that changes with place and slowly with time. Maps usually use true north. For short walks the difference rarely matters, but for navigation or aligning equipment it can. Apps that offer true north correct it using location. When using paper maps, note the declination printed on the map and apply it consistently, and check direction against visible landmarks.
+## Children and Science Projects
+A toolbox app can make school experiments fun, such as measuring the slope of a ramp, the direction of sunrise or how noise changes across rooms. Teach that readings are estimates and repeat measurements three times, then average. Record the method with the number. This habit, checking and repeating, is the real lesson and applies to every instrument, phone or not.
+## When Sensors Drift
+Sensors warm up and can drift. If a level reads differently after ten minutes in the sun, let the phone cool and recalibrate. After a drop, check readings against a known flat. A phone that consistently reads wrong in one direction may need repair, and a cheap spirit level is a more reliable companion in the meantime.
+
+=== apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
+desc+: A checklist for hosts is included.
+exc+: A host checklist is included.
+lead+: Guests can usually join from a browser.
+## Running a Class or Training Session
+Plan the session in blocks of fifteen minutes with a short break between, since attention drops on video. Share materials beforehand so people with weak connections can follow audio only. Assign a helper to admit latecomers from the lobby and watch the chat, so the presenter is not interrupted. Start with a two minute check that everyone can hear. Record only with consent, and offer a written summary for those who could not attend. After the session, note what broke and fix it before the next.
+| Role | Job |
+| Presenter | Teach and share screen |
+| Moderator | Admit and remove |
+| Chat helper | Collect questions |
+| Note taker | Summary and actions |
+## Low Bandwidth Tactics
+Turn off incoming video when possible, keep your own camera off except when introducing yourself, and use audio only. Ask participants to connect from a quieter time of day. A wired connection or moving closer to the router often helps more than any app setting. If one person has a very poor link, let them dial in by phone if your service offers it, or send them the slides and a chat summary. Accepting audio only meetings removes a lot of frustration.
+## Deciding on Self Hosting
+Ask who will maintain it, what happens during an outage and how many people will join at once. Estimate upload needs, plan monitoring and backups, and document how to restart the service. If the answers are unclear, use a managed or public service and revisit later. A half maintained server with old software can be less private than a reputable public one.
+## Ending Meetings Well
+Summarise decisions aloud, name who does what and by when, and end for everyone so no one stays connected accidentally. Send notes within the day. Clear the room name from shared calendars if it was temporary, so it cannot be reused by strangers.
+
+=== apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
+desc+: Command examples are included.
+exc+: Command examples are included too.
+lead+: No paid accelerator is needed.
+## Mirrors and Official Networks
+Large open source projects publish several mirrors. Pick one close to you, but verify the checksum from the main project page rather than from the mirror itself, so a tampered mirror cannot fool you. Some projects offer torrent files, which verify pieces automatically and share the load. Use them only for content you have the right to receive, and limit upload if your plan has a cap. Our [[apps:best-open-source-torrent-clients|torrent client guide]] explains safe options.
+| Source | Verify with |
+| Official site | Hash on main page |
+| Mirror | Hash from main site |
+| Torrent | Built in piece checks plus hash |
+| Email link | Avoid unless expected |
+## Handling Many Files
+For a course or a set of documents, save links in a text file, one per line, and feed it to aria2 with the input option. Name the destination folder with the date. Review failures in the log and rerun only those. Keep the list, since it records exactly what you fetched and when, useful if a file later needs replacing.
+## Metered and Shared Connections
+On mobile hotspots, set a low connection count and a speed cap, and schedule large jobs for home Wi-Fi. Warn others on the network before pulling tens of gigabytes. Many plans slow down after a threshold, so a single careless download can affect a whole week of work. Checking the file size before starting takes seconds.
+## Cleaning Up
+After installing, delete the installer unless you need it again, and remove partial files that will never finish. Old archives and images waste space and can contain outdated, vulnerable software. A monthly five minute cleanup keeps the folder useful and makes the next search quick. Keep verification notes for important images so you can repeat the check.
+=== apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
+desc+: Clear steps and safety notes are included.
+exc+: Clear steps and safety notes are included for every tool.
+lead+: Change one setting at a time so nothing feels overwhelming.
+## Matching Features to Daily Tasks
+Start from what the person wants to do, not from the menu. To read a medicine label, try the camera with magnification or a text reading lens. To follow a video call, turn on captions and raise the volume of the speaker or headset. To send a message with unsteady hands, try voice typing and increase the keyboard height. To avoid missing the doorbell, turn on flash alerts and a stronger vibration. Writing the task list first stops you enabling ten features that get in each other's way, and it gives you a clear test for whether each change helped. If a feature does not help with a real task within a week, switch it off again.
+| Daily task | Try first |
+| Read a label | Magnification, camera zoom |
+| Follow a call | Captions, headset |
+| Send a message | Voice typing, large keys |
+| Notice the door | Flash and vibration |
+## Keeping Settings After a New Phone
+Note the chosen settings on paper or in a shared note, including text size, shortcut choice, speech speed and caption preferences. When the phone is replaced, restore from backup and then walk through the note, because some accessibility settings do not transfer between brands. Set the shortcut first so you can undo mistakes, then add the rest. Spending twenty minutes on this spares days of frustration for someone who relies on these features to use the phone at all.
+## Support and Community
+Disability organisations and local libraries often run short phone classes and can suggest tools that others with similar needs actually use. Manufacturer support pages document their own features, which may differ from the standard Android menus. Ask people with lived experience before buying paid software, since a built in option may already do the job. Feedback to developers also matters: a short, specific report about a button TalkBack cannot name helps improve the app for everyone who comes next.
+=== apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
+desc+: Calibration steps are explained in plain language for every tool.
+exc+: Each tool has a short calibration and verification routine.
+lead+: A few minutes of setup makes every reading far more dependable, and the same routine works across most Android phones.
+## Comparing Two Toolbox Apps Side by Side
+Install two candidates and run the same three checks. First, rest each on a surface you trust and read the level, then rotate the phone half a turn and read again. Second, point each compass the same way, outdoors and away from vehicles, and compare with a map or a known street direction. Third, measure a sheet of paper of standard size with the screen ruler. Note which app lets you calibrate, hold a reading and switch units. Also check the permissions page and whether the app works in airplane mode. Keep the one that is consistent and quiet, and uninstall the other so you do not end up trusting whichever number suits you.
+| Check | What good looks like |
+| Level turned around | Same value both ways |
+| Compass outdoors | Matches map direction |
+| Paper measure | Within a few millimetres |
+| Airplane mode | Still works |
+## Keeping Readings Honest
+Every phone reading has some uncertainty. Say about when you pass a number to someone else, and give the method. If a decision depends on a few millimetres or a single degree, use a proper tool and, where it matters, a qualified person. Repeat measurements and average them, and be suspicious of a number that looks too exact on screen, since extra decimal places do not mean extra accuracy. The display shows what the sensor reports, not necessarily what is true.
+## Using the Tools While Travelling
+A compass and level help when setting up a camera tripod, checking which way a room faces or parking a caravan on a slope. Download maps beforehand, because a compass tells direction but not position. Remember that airport security and some workplaces limit photography, which affects camera based measuring. Carry a small folding tape for anything you might need to prove, such as luggage dimensions against an airline limit.
+=== apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
+desc+: Practical fixes for choppy audio are also included.
+exc+: Practical fixes for poor audio and video are included too.
+lead+: Ten minutes of preparation prevents most of the problems that derail online meetings, from uninvited guests to silent microphones.
+## Family and Community Calls
+For relatives who find technology hard, send one link with plain instructions: tap the link, allow camera and microphone, wait to be let in. Call them by phone a few minutes early to talk them through it the first time. Keep the group small so everyone gets a turn, and ask one person to mute background noise when someone forgets. Choose a regular day and reuse the same routine, though not the same public room name. Community groups such as a residents association should name two moderators in case one drops out, and should decide beforehand whether chat is allowed and what happens to the messages afterwards.
+| Audience | Keep in mind |
+| Older relatives | One link, early help |
+| Residents group | Two moderators |
+| Study group | Agenda and timer |
+| Client call | Test screen share |
+## Protecting Personal Information on Calls
+Check what is visible behind you, since letters, calendars and family photographs reveal more than you think. Use a blurred or plain background if available. Display your first name only when the group is large or public. Do not paste passwords, identity numbers or payment details into chat, which others may save. If someone asks for a code sent to your phone during a meeting, refuse and leave; legitimate hosts never need it. Delete chat exports and recordings on the date you agreed.
+## Testing Before an Important Event
+Rehearse with two people on different networks and devices. Try joining from a phone browser, share a document, record ten seconds and play it back. Note the sign in steps that guests will meet and write them in the invitation. Prepare a backup, such as a second link or a phone bridge, and tell the host who will send it. Problems found the day before are small, while the same problems at the start time cost everyone patience.
+=== apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
+desc+: Fixes for stalled or corrupted downloads are included.
+exc+: Fixes for stalled and corrupted files are included as well.
+lead+: Set one up once and large operating system images, datasets and course videos become far less stressful to fetch on an unreliable connection.
+## A Worked Example: A Large Installer Image
+Suppose you need an operating system image of several gigabytes on a connection that drops twice an hour. Open the project's official download page, copy the direct link and note the published SHA-256 value. Start aria2 with the continue flag and four connections, saving into a dedicated folder. When the link drops, run the same command again and it carries on. After completion, compute the hash and compare every character, or paste both into a text file and compare them there. Only then write the image to a USB drive. If the hash differs, delete the file and its control file and fetch it again from another mirror.
+| Step | Action |
+| Link | Copy from official page |
+| Fetch | Resume with continue flag |
+| Check | Compare SHA-256 |
+| Use | Write only if matching |
+## When the Server Refuses Extra Connections
+Some servers return errors when a client opens many connections at once, or slow the whole address down for a while. Lower the connection count to one, wait a few minutes and try again. If the site asks for a login or a browser check, download through the browser, since bypassing those controls can break the site's terms. Being a polite client keeps free mirrors available to everyone, which matters for community projects that pay for their own bandwidth.
+## Keeping a Download Log
+For work or study, note the file name, source page, date, size and hash in a simple sheet. It answers later questions about where something came from and whether it was altered. When a project releases a security update, the log tells you which installers on your disk are outdated and should be deleted. It takes under a minute per file and pays back the first time something behaves strangely.
+=== apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
+desc+: Helpful for families.
+## Related Guides
+If small keys are the problem, [[apps:best-open-source-keyboard-apps-android|open source keyboards]] can offer larger layouts without sending what you type online. For reading documents, see [[apps:best-pdf-reader-and-scanner-apps|PDF reader and scanner apps]], and for spoken translation [[apps:best-offline-translation-apps-without-google|offline translation tools]] can help in another language.
+## A Monthly Check In
+Once a month, ask three questions: what was hard this week, what did you avoid doing on the phone, and what do you want to do next. The answers point to the next setting to try or the next skill to practise. Clear out apps that were installed and never used, confirm that emergency contacts are still correct, and check that the accessibility shortcut still works after updates. Keep the visit short and friendly. Confidence grows when the person decides what to learn, and the helper follows rather than takes over the screen.
+=== apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
+exc+: Limits are clear.
+## Related Guides
+For navigating beyond what a compass can tell you, see [[apps:best-offline-vector-map-apps-android|offline map apps]]. For more open source utilities that respect permissions, browse [[apps:best-open-source-android-apps-f-droid|the F-Droid app guide]]. If you keep measurements and receipts for a home project, [[apps:best-note-taking-apps-android|note taking apps]] keep them together with photos, and [[apps:best-android-file-manager|a file manager]] helps you find them later.
+## Planning a Small Home Project
+Draw the room on paper before measuring anything. Mark each wall, window and door, then fill in lengths taken with a tape, adding the phone camera only for a first guess. Note heights separately and record units beside every figure. Take two diagonal measurements to see whether the room is square; if they differ a lot, order flexible materials or plan to trim. Keep the sketch and photos in one folder with the date. When you buy materials, bring the sheet, allow a sensible margin for waste, and ask the seller what tolerance their cutting allows. This routine takes half an hour and avoids the most common mistake, which is ordering from memory.
+## Teaching Others to Measure
+Show how to start a tape at zero rather than at the worn end hook, how to read at eye level and how to call out numbers clearly while someone writes them. Have the learner repeat the reading back. The phone apps can sit beside this as a cross check, not a substitute, and the habit of confirming figures carries over to cooking, sewing and repairs.
+=== apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
+desc+: Simple and practical.
+exc+: Plain advice.
+## Related Guides
+For helping a participant with their computer, see [[apps:best-self-hosted-remote-support|remote support tools]] or compare [[apps:best-encrypted-messaging-apps|encrypted messaging apps]] for small groups. To capture a tutorial without a live audience, [[apps:best-open-source-screen-recording|screen recording tools]] work well, and [[apps:best-free-teleprompter-apps-creators|teleprompter apps]] help a presenter keep to time. If calls drop on your laptop only, check [[how-to:how-to-fix-slow-wifi-one-device-only|the single device Wi-Fi fix]].
+## Writing Meeting Rules People Follow
+Keep rules to four lines and show them on the first slide: mute when not speaking, raise a hand or use chat for questions, no recording without agreement, and one conversation at a time. State what to do if someone behaves badly, such as removal by the moderator, and who will follow up afterwards. Ask for feedback at the end of a series and change one rule if people struggle with it. Clear expectations make shy participants more willing to speak and help hosts act quickly without argument, which is better than relying on goodwill when a stranger or a noisy guest appears in the room.
+## Accounting for Time Zones
+When participants are far apart, give the time in one named zone and link to a converter, or send a calendar invite that adjusts itself. Rotate inconvenient hours so the same people are not always up late. Record a short summary for those who cannot attend, and keep the decision log in a shared document so nobody depends on memory.
+=== apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
+desc+: Practical and safe.
+exc+: Plain advice.
+## Related Guides
+To move fetched files between your own devices without the cloud, see [[apps:best-cross-platform-clipboard-file-drop|local file transfer tools]] or keep folders aligned with [[apps:best-open-source-cloud-sync-apps-android|file sync apps]]. Archives often arrive compressed, so [[apps:best-open-source-archive-zip|open source archivers]] are worth having, and [[how-to:how-to-verify-usb-bootable-iso|verifying and writing an ISO]] covers the next step for operating system images.
+## Understanding Where the Time Goes
+Download speed is limited by the slowest link: your plan, your Wi-Fi, the server or a route in between. A manager cannot exceed your plan. Test with a speed check, then download one large file from a well connected mirror and compare. If both are slow on one device only, the problem is local. If all devices are slow at certain hours, the network is busy. Changing mirrors helps when the server is the limit, while moving closer to the router helps when Wi-Fi is. Knowing which applies saves hours of adjusting settings that cannot help.
+## Scheduling Without Surprises
+If you queue jobs overnight, make sure the computer will not sleep, the disk has room and the laptop is plugged in. Set the queue to stop rather than shut down the machine unless you are sure nothing else is running. Check the log in the morning and verify hashes before using anything. A schedule that silently failed is worse than a manual download, so turn on a completion or error notification if the tool offers one.
+=== apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
+## Small Physical Changes That Help
+Settings are only part of the picture. A case with a raised edge and a wrist strap reduces drops for someone with a weak grip. A stand keeps the screen steady for magnification or video calls. A stylus can be easier than a fingertip for people with tremor or long nails. Keep the charger in the same place with a large plug that is easy to handle, and check that the screen is clean, since smudges make low vision much worse. These inexpensive changes often make more difference on the first day than any app, and they make the software settings easier to learn.
+=== apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
+## Questions to Ask Before Trusting a Reading
+Before acting on a number, pause and ask four things. Was the sensor calibrated today or after the last drop? Is anything magnetic or metallic nearby? Is the phone resting flat, without its case or camera bump tilting it? Would a second method give a similar answer? If you cannot answer yes, repeat the measurement. For a picture frame the cost of being wrong is a small hole in the wall; for cut timber or glass it is wasted money, and for anything holding weight it can be an injury. Match the effort of checking to the cost of a mistake, and the phone becomes a useful helper rather than a source of false confidence.
+## Keeping the Phone Safe on the Job
+Work areas are hard on phones. Dust gets into ports, water splashes and drops crack glass. Keep the device in a zipped pocket when you are not reading it, wipe sensors gently and never rest it on a surface that may tip. Do not hold it near running power tools or strong magnets.
+=== apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
+## Reviewing a Meeting Platform Once a Year
+Services change their terms, sign in rules and limits. Once a year, reread what your chosen platform says about data, check that the server software is updated if you host it, and test a meeting from a fresh device. Ask two regular participants what annoys them and whether anyone has stopped joining because of it. Review who has moderator access and remove people who have left the group. Delete old recordings and exports according to your own rule. If a better option has appeared, trial it with a small group before moving everyone, since switching costs attention and trust. A short annual review keeps a simple setup from drifting into an unsafe one without anyone noticing.
+## When a Call Is the Wrong Tool
+Not everything needs a meeting. A short written update or a shared document often serves better, lets people reply at their own time and leaves a record. Use a call for decisions that need discussion, sensitive matters where tone counts and teaching where questions flow. If the agenda fits in three lines of text, send the three lines instead and save everyone the time and bandwidth.
+=== apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
+## Sharing a Connection Fairly
+In a household or small office, one large download can slow everyone else. Set a global speed limit during working hours, for example around half your plan, and raise it at night. Tell others when you start something very large. Some routers offer quality of service settings that favour calls, which works alongside the manager's limit. On a student or shared network, read the usage rules, since heavy downloading may breach them or cost you access.
+## Protecting Yourself From Traps
+Be wary of files whose name ends in two extensions, such as a document that is really a program, and turn on file extensions in your system so you can see them. Archives that ask you to disable security software to open them are a clear warning sign. A sender you do not know, an urgent message and an unexpected attachment together mean you should delete it. When in doubt, search for the publisher's own page and get the file from there instead. A manager faithfully fetches whatever address you give it, so the judgment about that address remains yours.
+## Choosing One Tool and Learning It
+Pick the single manager that fits your habit and learn five things: add a link, pause, resume, limit speed and find the finished file. That covers almost every everyday case. Explore scripting or link grabbing only when a real task asks for it.

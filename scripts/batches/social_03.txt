@@ -1,0 +1,289 @@
+=== social/recover-hijacked-whatsapp-account-stolen-verification-code
+title: WhatsApp Account Hijacked: How to Get Your Number Back and Stop the Scammer
+mt: WhatsApp Account Hijacked? Get Your Number Back Step by Step
+md: Someone took over your WhatsApp? Re-register your number, handle the seven day PIN wait, remove linked devices, warn contacts and block future takeovers.
+kw: whatsapp account hacked recovery, whatsapp verification code scam, whatsapp two step verification 7 days, whatsapp logged out phone number registered, whatsapp call forwarding scam, recover whatsapp number, whatsapp hijacked
+tags: WhatsApp; Account Recovery; Verification Code; Scams; Two Step Verification; Security
+alt: Four-stage WhatsApp takeover recovery covering re-registration, PIN wait, device cleanup and contact warning
+badge: WHATSAPP RECOVERY
+t1: WhatsApp Hijacked?
+t2: Take Your Number Back
+s1: Re-register with your own SIM, sign the intruder out, warn your contacts
+s2: and add a PIN so it cannot happen again.
+card: Re-register|Your SIM Wins|Enter your number|Use the SMS code|Signs others out
+card: Warn People|Stop the Fraud|Call close contacts|No money by chat|Post elsewhere
+card: Harden|Close the Gap|Set a 6 digit PIN|Add recovery email|Check forwarding
+dt: WhatsApp Takeover Recovery Pipeline
+dsub: Reclaim the number, deal with a PIN delay, clean up devices and protect contacts
+step: 1. Register|Verify your number again|with a fresh SMS code|Control Returns
+step: 2. PIN Wait|If the thief set a PIN,|wait out the delay|Intruder Locked Out
+step: 3. Clean|Remove linked devices and|cancel call forwarding|Gaps Closed
+step: 4. Warn|Tell contacts and report|any money requests|Fraud Stopped
+take: Your SIM card is your strongest proof of ownership, so re-register promptly.
+desc: Recover a hijacked WhatsApp account after a scammer obtained your six digit verification code, redirected your calls, or linked their own device. This guide shows how to register your phone number again, what to do when an unknown two step verification PIN causes a seven day wait, how to remove linked devices, cancel call forwarding codes, secure your SIM with the carrier, warn contacts about money requests, report fraud in India, and set up a PIN, recovery email, and passkey so the same trick cannot work twice.
+exc: If WhatsApp suddenly says your number is registered on another phone, or friends report strange requests for money, act right away. Your SIM card usually lets you reclaim the account, because a new verification code goes to you and signs the other person out. This guide covers the PIN delay, linked devices, call forwarding tricks, warnings to family and groups, what to tell your bank or police, and the settings that stop it happening again, with advice for people who have lost the phone or SIM as well.
+---
+If your **WhatsApp account has been hijacked**, open WhatsApp on your phone, enter your own number, and request a new verification code by SMS or call. Entering it moves the account back to you and logs the other device out. If it then asks for a two step PIN you never set, you may have to wait **seven days** before you can get in without it, but the intruder is already locked out. Immediately warn close contacts by phone, check call forwarding, and after access returns set your own PIN and recovery email.
+## How the Takeover Usually Happens
+The classic trick is a message from a friend, whose account was already taken, saying they sent a code to you by mistake and asking you to forward it. That code is your own registration code. Other routes include a caller who poses as a delivery agent or event organiser and asks you to dial a number starting with an asterisk, which forwards your calls so the voice verification reaches the criminal. A third route is a phishing page or QR code that links their computer to your account while your phone stays signed in.
+| Route | What you notice | Fix |
+| Shared code | You are logged out | Re-register your number |
+| Call forwarding | Calls stop arriving | Cancel forwarding, re-register |
+| Linked device scan | Messages read or sent by others | Remove linked devices |
+| SIM swap | Phone loses network | Contact carrier urgently |
+## Step 1: Register Your Number Again
+Open the app, or reinstall it from the official store if needed. Enter your full number with country code and confirm. Type the six digit code that arrives on your phone. Do not use modified or unofficial WhatsApp apps, which can get accounts banned and may leak messages. If codes are slow, wait for the countdown to finish before trying again, because repeated requests extend the delay. Choose the call option if SMS does not arrive.
+## Step 2: Deal With an Unknown PIN
+Intruders often switch on two step verification so you meet a PIN prompt. WhatsApp allows you to get back in without it after a waiting period of seven days from your verification, and the other person cannot use the account in that time because your verification moved it to your phone. Do not keep guessing. If you added a recovery email earlier, use the reset link sent there. Set a reminder for the end of the waiting period.
+## Step 3: Cancel Call Forwarding
+If you dialled a strange code, turn forwarding off. Many GSM networks accept `##002#` to cancel all forwarding, and `*#21#` shows the status. Codes differ between carriers, so confirm with your provider if nothing changes. Also open the call settings on your phone and check the forwarding menu. A forwarded line lets a criminal receive verification calls for banks and other apps too, which is why this check matters beyond chat.
+!fig Re-register the number, handle the PIN delay, clean devices, and warn contacts.
+## Step 4: Remove Linked Devices
+Once inside, go to **Settings > Linked devices** and log out of every computer or browser you do not recognise. Do this even if you believe the takeover used a code. Then review your profile photo, name, and about text for changes. Our guide to [[social:whatsapp-companion-mode-linked-devices|linked device session hijacking]] explains how those sessions work and how to check them regularly.
+## Step 5: Warn Your Contacts
+The goal of most takeovers is money. Scammers message family and groups with urgent requests for UPI transfers. Call the people most likely to believe it, and ask a friend to post a warning in shared groups. Use status updates on another account or SMS. Ask anyone who already paid to contact their bank at once and record the UPI ID, amount, and time. A short message works well: my WhatsApp was taken over, please do not send money or codes, and call me to confirm anything.
+## Step 6: Report the Fraud
+In India, call **1930** for financial cyber fraud and file a complaint on the national cyber crime portal. Contact WhatsApp support by email or through the in app help option with your number in international format and a description that it was stolen. Keep screenshots from friends showing the scam messages, because they document the timing. If identity documents or bank details were shared in chats, tell the relevant institutions.
+## If You Suspect a SIM Swap
+A sudden loss of network where you normally have signal, along with messages about a new SIM, can mean someone moved your number to their card. Visit or call your carrier immediately, ask them to block the fraudulent SIM and issue a replacement, and ask what identity check was used. Then change bank and email passwords and re-register WhatsApp. Read the [[social:what-happens-when-you-block|blocking behaviour guide]] only after the account is safe, since protecting money comes first.
+## If You Lost Your Phone
+If the phone was stolen, ask your carrier to block the SIM and issue a new one, then register on a new device, which signs out the old one. If you cannot get the number immediately, email support asking for the account to be deactivated. Use your phone maker's remote lock and erase features. A screen lock and a SIM PIN make stolen phones far less useful to a thief.
+## What the Intruder Could and Could Not See
+Chats are stored on devices and backups, so a new registration by a stranger does not normally deliver your old message history to them. They can see new incoming messages and group activity while in control, and members of your groups and their numbers. If you use cloud backup, secure the Google or Apple account too, and consider turning on encrypted backup, described in our [[social:whatsapp-passkeys-encrypted-cloud-backups|passkey and encrypted backup guide]].
+## Protect the Account for the Future
+Open **Settings > Account > Two step verification** and set a six digit PIN you have not used elsewhere. Add a recovery email you can access. Add a passkey if the option appears. In **Settings > Privacy**, limit who can add you to groups and silence unknown callers. Never share any code, even with a close friend. Treat a request to dial a short code as a warning sign. See the full [[social:whatsapp-privacy-settings-you-must-turn-on-now|privacy settings checklist]] for the other switches worth changing.
+> A genuine friend never needs your verification code. If someone asks for it, call them on a voice line before doing anything.
+## Family Members Who Need Help
+Older relatives are frequent targets. Set up their PIN with them, store the recovery email, and rehearse one rule: codes are never shared and money is never sent on the strength of a chat message. Agree on a family question or a callback habit for emergencies. Ten minutes of preparation prevents most of these incidents, and it helps them stay calm if something does go wrong.
+## Business and Group Administrators
+If your number runs a business profile, tell customers through your website and other channels not to pay to any new account details. Review catalog links and automated replies after recovery. Group admins should remove the compromised number temporarily if it is sending links and add it back after confirmation by voice. Keep a second admin in every important group so moderation continues while one person is locked out.
+## A Quick Recovery Checklist
+1. Re-register your number with a fresh code.
+2. Cancel call forwarding and check with your carrier.
+3. Remove unknown linked devices once inside.
+4. Call contacts and groups about money scams.
+5. Report to 1930 or your local cyber unit if anyone paid.
+6. Set a PIN, recovery email, and passkey.
+???
+Will re-registering delete the hacker's access? :: Yes. WhatsApp is active on one primary phone per number, so verifying on yours signs the other phone out.
+Why am I asked to wait seven days? :: Someone set a two step PIN. You can register without it after the waiting period, and they cannot use the account meanwhile.
+Can the hacker read my old chats? :: Old history is generally not transferred by registering your number, though new messages could be seen while they had control.
+How do I turn off call forwarding? :: Many networks accept ##002# to cancel all forwarding. Confirm with your carrier.
+Should I report it to the police? :: Yes, especially if anyone lost money. In India use 1930 and the cyber crime portal.
+How can I stop this happening again? :: Set a PIN and recovery email, never share codes, and never dial codes a stranger gives you.
+
+=== social/recover-hacked-youtube-channel-crypto-livestream-hijack
+title: YouTube Channel Hacked for Crypto Livestreams: How to Recover and Clean Up
+mt: YouTube Channel Hacked? Recover It and Remove the Damage
+md: Channel renamed and streaming crypto scams? Secure the Google account, request recovery, kill sessions, restore branding and appeal any resulting strikes.
+kw: youtube channel hacked recovery, youtube crypto livestream hack, google account session cookie theft, recover youtube channel, youtube channel terminated after hack, youtube sponsor malware, secure youtube creator account
+tags: YouTube; Channel Recovery; Cookie Theft; Creators; Malware; Account Security
+alt: Four-stage hacked YouTube channel recovery covering clean device, Google account recovery, channel restoration and hardening
+badge: CHANNEL RECOVERY
+t1: Hacked YouTube
+t2: Channel Recovery
+s1: Clean the infected computer, win back the Google account, restore the
+s2: channel and close the route the attacker used.
+card: Clean First|Malware Check|Use another device|Scan the old PC|Remove extensions
+card: Recover|Google Account|Official recovery|End all sessions|Check permissions
+card: Restore|Channel & Trust|Undo rename|Delete scam videos|Appeal strikes
+dt: YouTube Channel Hijack Recovery Pipeline
+dsub: Stop the leak, reclaim the login, repair the channel and prevent a repeat
+step: 1. Isolate|Disconnect the infected|computer from accounts|Theft Stopped
+step: 2. Recover|Google account recovery and|creator support|Login Regained
+step: 3. Repair|Branding, videos, users|and linked services|Channel Restored
+step: 4. Harden|Passkeys, roles and safe|sponsor handling|Repeat Blocked
+take: Most creator hijacks steal a live session, so two factor codes alone are not enough.
+desc: Recover a hacked YouTube channel that was renamed, rebranded, or used to stream cryptocurrency giveaway scams. This guide explains how session cookie malware bypasses two factor authentication, how to clean the infected computer, recover the underlying Google account, end all sessions, remove unfamiliar channel managers and connected apps, restore branding and hidden videos, appeal strikes or termination, warn subscribers, and protect the channel with passkeys, hardware security keys, role based access, and a safer process for reviewing sponsorship files.
+exc: A hijacked channel can lose its name, videos, and audience trust within an hour. The usual cause is not a guessed password but a malicious file, often disguised as a brand deal, that copies your signed in browser session. Recovery therefore starts with a clean device, then the Google account, then the channel itself. This article walks through each stage, what to tell support, how to handle strikes caused by the scam streams, and how to stop sponsors, editors, and tools from becoming the next way in.
+---
+When a **YouTube channel is hacked** and starts streaming crypto giveaways, the attacker has usually stolen your signed in browser session with malware. Stop using the infected computer, and from a clean device recover the **Google account** behind the channel, change the password, sign out every session, and remove unknown recovery options. Then request channel help through YouTube creator support, restore your branding, delete scam content, and appeal any strike. Finally, reinstall or thoroughly clean the old machine and move to passkeys or security keys.
+## Why Two Factor Authentication Did Not Stop It
+After you sign in, the browser stores a session cookie so you do not have to log in again. Information stealing malware copies that cookie and sends it to the attacker, who can then act as you without the password or a code. That is why the order of recovery matters: if you change the password on an infected computer, the new session can be stolen too. The entry point is frequently a fake sponsorship email with a password protected archive, a cracked editing plugin, or a game download.
+| Warning sign | Meaning | Action |
+| Channel renamed to a company | Takeover in progress | Recover Google account |
+| Live streams you did not start | Session in use | Report and end sessions |
+| Videos hidden or deleted | Attacker clearing the channel | Note titles, contact support |
+| New channel managers | Persistence | Remove permissions |
+| Email password changed | Full account takeover | Use account recovery |
+## Step 1: Isolate the Infected Computer
+Disconnect it from the internet and do not sign in to anything on it. Use a phone or a different, trusted computer for recovery. Make a note of the file you opened and when, which helps you and support understand the timeline. If you run several creator accounts from that machine, assume all of them are exposed, including ad platforms, social profiles, and any saved payment methods.
+## Step 2: Recover the Google Account
+Go to the Google account recovery page and follow the prompts, preferably from a familiar location and device. If you still have access, open the security check immediately. Change the password, choose **Sign out** on all unfamiliar devices, delete unknown recovery email addresses and phone numbers, remove new passkeys and app passwords, and revoke third party access. Check Gmail filters and forwarding, which attackers use to hide alerts. Our guide on [[how-to:recover-compromised-google-account|recovering a Google account without the phone number]] covers the harder cases.
+!fig Isolate the device, recover the Google account, repair the channel, then harden it.
+## Step 3: Get Creator Support
+Once you can sign in, or if the channel is missing, contact YouTube support through the Help Center. Partner Program members typically have access to creator support chat. Explain that the channel was compromised, give the channel URL or ID, the previous name and handle, the date it happened, and examples of the scam content. If the channel was terminated for the scam streams, state clearly that the activity was unauthorised. Use the support path once and reply in the same thread.
+## Step 4: Restore the Channel
+Check the channel name, handle, avatar, banner, description, links, and featured video. Unlist or delete scam uploads and end scheduled streams. Look for videos set to private and restore them. Review comment settings, blocked words, and held comments, since attackers may disable moderation. In **Studio > Settings > Permissions**, remove everyone you do not recognise and confirm the role of each real collaborator. If your handle changed, see the advice on [[social:youtube-handle-squatting-impersonation-phishing|handle squatting and impersonation]].
+## Step 5: Handle Strikes and Monetisation
+Strikes from content the attacker posted should be appealed with the explanation that your account was compromised. Review monetisation status, AdSense association, and payment details, and confirm no new payee was added. If ad accounts were connected, check for campaigns and charges and contact your bank about any you did not authorise. Keep screenshots of analytics showing the spike, which supports your account of events. Copyright claims are a separate process, covered in our [[social:youtube-shorts-creator-content-id|Content ID strike guide]].
+## Step 6: Clean or Reinstall the Computer
+A scan can miss stealers that already removed themselves or left loaders behind. The safest route is to back up personal files only, then reinstall the operating system from official media. Do not restore programs from the old disk. Change passwords for everything saved in that browser, move to a password manager, and reissue payment cards if they were stored. Afterwards, sign in again and check sessions once more.
+## Warn Your Audience
+Post a community update, a pinned comment, and notices on other platforms saying that the giveaway was fake and no one should send cryptocurrency. Ask viewers to report cloned channels using your name. If someone lost money, direct them to their local cyber crime unit, and do not promise repayment. A calm, factual statement preserves trust better than silence.
+## Spot Fake Sponsorship Offers
+Treat every unexpected offer with care. Confirm the sender's domain matches the real company, and reach the company through its website if in doubt. Be suspicious of password protected archives, executables disguised as documents, links that ask you to install a game or editing tool, and pressure to respond today. Open attachments only on a separate low privilege device that is not signed in to your accounts. Show file extensions in your operating system so a double extension is visible.
+## Set Up Roles Instead of Sharing Passwords
+Editors and managers should use channel permissions with their own Google accounts. Give the lowest role that lets them work, remove them when projects end, and never send the master password in chat. Keep a separate Google account for ownership that is used only for administration, not for daily browsing or email from strangers. This separation means a compromised editor cannot take the whole channel.
+## Harden the Owner Account
+Add a passkey or two hardware security keys, keep one in a safe place, and consider Google's Advanced Protection Program for high value channels. Remove SMS as the only second factor. Run your browser with few extensions, keep software updated, and sign out of creator accounts when browsing untrusted sites. Review the security check monthly. Our comparison of [[social:social-media-2fa-lockdown|hardware keys and authenticator apps]] helps you choose.
+> Never enter your password or a code on a page reached from an email about copyright or partnership. Type the address yourself.
+## Keep an Incident File
+Save the phishing email, the file name, timestamps of alerts, support case numbers, and copies of your statements. Record your channel ID now, before anything goes wrong, along with creation date and early video titles. These details prove long term ownership and speed up any future request. Share the plan with your team so the next person who notices something odd knows exactly who to call.
+???
+How did they get in with 2FA enabled? :: Malware usually steals the signed in session cookie, which skips the password and code prompt.
+Can a terminated hacked channel be restored? :: It can sometimes be reinstated after review when the compromise is shown. There is no guarantee.
+Should I change my password on the infected PC? :: No. Use a clean device first, or the new session may be stolen again.
+Will a virus scan be enough? :: Not always. Reinstalling the operating system is the safest choice after credential theft.
+How do I warn subscribers? :: Post a community update and pinned comment saying the giveaway was fake and to send nothing.
+How can editors work safely? :: Give each their own account with a limited channel role instead of sharing the password.
+
+=== social/whatsapp-verification-code-not-received-fix-guide
+title: WhatsApp Verification Code Not Received: Fixes for SMS, Calls and Long Timers
+mt: WhatsApp Verification Code Not Received? Try These Fixes
+md: WhatsApp code not arriving by SMS or call? Check number format, signal, blocked messages, roaming and timers, then try other methods without scams or bans.
+kw: whatsapp verification code not received, whatsapp otp not coming, whatsapp sms code delay, whatsapp call me verification, whatsapp too many attempts wait, whatsapp registration problem, whatsapp code on new phone
+tags: WhatsApp; Verification; SMS; Troubleshooting; Registration; Android
+alt: Four-stage troubleshooting flow for missing WhatsApp verification codes from number check to network fixes and alternatives
+badge: OTP TROUBLESHOOTING
+t1: WhatsApp Code Not
+t2: Arriving? Fix It
+s1: Check the number, the network and message filters, respect the timer and
+s2: use the call or other official options.
+card: Number|Get It Exact|Right country code|No leading zero|Active SIM
+card: Network|Let SMS Arrive|Good signal|Unblock messages|Restart phone
+card: Patience|Respect Timers|Do not spam retry|Use call me|Wait then retry
+dt: Missing Code Troubleshooting Pipeline
+dsub: Verify the number, restore delivery, wait out limits and use official alternatives
+step: 1. Format|Confirm country code and|the SIM receiving texts|Target Right
+step: 2. Delivery|Signal, filters, spam|folders and roaming|Path Clear
+step: 3. Timer|Stop repeated requests|until countdown ends|Limit Reset
+step: 4. Alternate|Call option, linked phone|or support contact|Code Received
+take: Never pay or share anything with someone who offers to fetch your code for you.
+desc: Fix a WhatsApp verification code that never arrives by SMS or phone call when setting up a new phone, reinstalling the app, or changing numbers. This guide checks country code and number format, SIM activation, signal, blocked and spam filtered messages, short code and international restrictions, roaming, dual SIM settings, app versions, and storage. It explains the countdown timers after too many attempts, the call and device confirmation options, when to contact your carrier or support, and how to avoid scams that imitate verification help.
+exc: Waiting for a six digit code that does not come is frustrating, and tapping resend repeatedly usually makes the wait longer. Start by confirming the number and that your SIM can receive texts from unfamiliar senders. Then clear blocks, check signal, restart, and use the call option when the timer allows. This article gives a calm sequence for Android and iPhone, covers dual SIM and travel cases, explains what the long countdowns mean, and lists what your carrier can check if messages are being filtered on their side.
+---
+If your **WhatsApp verification code is not received**, first confirm that the number and country code are correct and that the SIM in your phone can receive ordinary text messages. Check signal, turn airplane mode on and off, unblock and search spam filtered messages, and restart. Do not request code after code; wait for the countdown to finish, then choose the call option. If nothing arrives, ask your carrier whether short codes or international messages are blocked, update the app, and contact WhatsApp support.
+## Confirm the Number You Are Entering
+Small mistakes cause most failures. Select your country from the list so the code is correct, and type the number without a leading zero or the country code repeated. Check which SIM holds that number, especially on dual SIM phones. If you recently ported the number, confirm the port has completed, because messages can lag during the transition. A number that cannot receive any SMS will not receive a WhatsApp code.
+| Symptom | Likely cause | Try |
+| No SMS and no call | Wrong number or no service | Verify number, test signal |
+| Call works, SMS does not | SMS filtering | Use call option |
+| Long countdown | Too many attempts | Wait it out |
+| Abroad with no code | Roaming limits | Enable roaming for SMS |
+| Code arrives very late | Carrier delay | Use only the newest code |
+## Test That Your Phone Receives Texts
+Ask a friend to send an ordinary message, and request a code from another service. If neither arrives, the problem is with the SIM, plan, or network, not WhatsApp. Check that your prepaid plan is active and that incoming messages are not suspended. Reseat the SIM card, or move it to another phone to test. If you use an eSIM, confirm it is enabled and set to the line that should receive messages.
+## Remove Blocks and Filters
+Open your messaging app and check the blocked list, spam folder, and any filter for unknown senders. On Android, look at the message app settings for spam protection and temporarily disable it. On iPhone, check the filtering of unknown senders under message settings. Third party SMS blockers and call identification apps can hide verification messages too, so disable them for the attempt. A full message inbox or very low storage can also prevent delivery on some phones.
+!fig Check the number, restore delivery, respect the timer, then use alternatives.
+## Restart Network Connections
+Toggle airplane mode for half a minute, restart the phone, and move to an area with stronger coverage. Turn off any VPN while registering. Make sure mobile data or Wi-Fi works, since the app itself needs a connection to request the code. Update the operating system and the app from the official store. If you are using Wi-Fi calling, try switching it off briefly so messages route normally.
+## Respect the Countdown
+After several requests, WhatsApp delays further attempts, sometimes for minutes and sometimes for many hours. Repeating the request, reinstalling, or changing phones usually does not shorten it and can restart the clock. Set an alarm and try once when the timer ends. When a late message does arrive, use only the latest code, because older ones stop working after a new request.
+## Use the Call Option
+Once the SMS timer expires, a button to receive a phone call normally becomes available. Answer the call, listen, and type the digits. Keep the phone off silent and check that unknown callers are not being blocked, including by a silence unknown callers setting or a spam filter. If the call goes to voicemail, the code may be recorded there, so make sure your voicemail has a PIN that is not the default, since criminals exploit weak voicemail to steal codes.
+## Other Sign In Choices
+Depending on your version and account, you may be offered confirmation on a phone where you are already signed in, a passkey, or a code sent by another approved method. Read the screen carefully and use only options displayed inside the app. If you are moving to a new phone and the old one still works, keep it nearby during setup so you can confirm the move and transfer chats. Our guide on [[how-to:transfer-whatsapp-chats-new-phone|transferring chats to a new phone]] explains that process.
+## Dual SIM and Travel Cases
+With two SIMs, set the correct line for messages and make sure both are enabled. When abroad, your home SIM may need roaming turned on to receive SMS, even if you use local data. You do not have to change your WhatsApp number just because you travel. If you have switched to a new number, use the change number feature from the old registration so contacts and groups carry over.
+## Ask Your Carrier
+If other checks fail, contact your operator and ask them to confirm that application to person SMS and international messages are not blocked on your line. Some plans or do not disturb settings filter them. Request a delivery log for the time you tried. A SIM replacement may be needed if the card is damaged. Note the date and reference of the call so you can follow up.
+## Beware of Code Scams
+While you are struggling, never accept help from a stranger who offers to generate the code or asks you to forward it. A code you did not request arriving unexpectedly means someone is trying to register your number; do nothing with it. Read about [[social:recover-hijacked-whatsapp|recovering a hijacked account]] if the app suddenly logs you out, and add two step verification once you are in. Websites selling virtual numbers for verification are unreliable and can lose you the account later.
+## Contacting WhatsApp Support
+From the registration screen there is usually a help option that lets you email support. Include your number in international format, phone model, operating system version, carrier, the error text, and what you have already tried. Attach a screenshot. Send one message and reply in the same thread. Support cannot bypass verification for someone who cannot show control of the number.
+## After You Get In
+Set a six digit two step PIN and recovery email, check linked devices, and restore your backup if prompted. Review the [[social:whatsapp-privacy-settings-you-must-turn-on-now|privacy settings]] while you are there. Make a note that your number must stay active, because an inactive number can be reassigned by the carrier to someone else, who could then register it.
+> A verification code is a key to your account. Type it only into the official app, and only when you requested it yourself.
+## A Short Order to Follow
+1. Confirm number, country code, and active SIM.
+2. Receive a test text.
+3. Clear blocks and spam filters.
+4. Restart and improve signal.
+5. Wait for the timer and try the call option.
+6. Ask the carrier, then WhatsApp support.
+???
+Why is my WhatsApp code not arriving? :: Common causes are a wrong number, weak signal, blocked messages, carrier filtering, or too many recent attempts.
+How long should I wait after too many tries? :: Follow the countdown shown. It can range from minutes to many hours, and retrying early does not help.
+Can I get the code by phone call? :: Yes, the call option normally appears after the SMS timer ends.
+Do I need internet and SMS? :: You need a connection for the app and a line that can receive the SMS or call.
+I received a code I did not request. What now? :: Ignore it and share it with nobody. Turn on two step verification.
+Can I use a virtual number? :: It is risky and may fail or get reclaimed. Use a number you control long term.
+
+=== social/instagram-reels-upload-stuck-failed-low-quality-fix
+title: Instagram Reels Upload Stuck, Failing or Blurry: How to Fix It
+mt: Fix Instagram Reels Upload Stuck, Failed or Blurry Quality
+md: Reels stuck at upload or looking blurry? Fix network, storage, cache and export settings, turn on high quality uploads and keep drafts safe while testing.
+kw: instagram reels not uploading, reels stuck uploading, instagram reel blurry after upload, instagram high quality upload setting, reels export settings 1080x1920, instagram upload failed fix, reels drafts
+tags: Instagram; Reels; Upload Errors; Video Quality; Creators; Troubleshooting
+alt: Four-stage Instagram Reels upload fix covering draft safety, network checks, app repair and correct export settings
+badge: REELS UPLOAD FIX
+t1: Fix Stuck and Blurry
+t2: Instagram Reels
+s1: Protect the draft, stabilise the connection, repair the app and export the
+s2: video in a format that survives compression.
+card: Protect|Save the Draft|Keep the original|Do not uninstall|Note the error
+card: Connect|Stable Upload|Switch network|Disable data saver|Check outage
+card: Export|Right Format|1080 x 1920|H.264 MP4|30 fps works well
+dt: Reels Upload Repair Pipeline
+dsub: Keep the file safe, fix delivery and the app, then export a clean master
+step: 1. Save|Keep the source video|outside the app draft|Nothing Lost
+step: 2. Network|Test speed and switch|Wi-Fi or mobile data|Stable Link
+step: 3. App|Update, clear cache and|free up storage|Errors Cleared
+step: 4. Export|Vertical 1080p with a|sensible bitrate|Sharp Result
+take: Uploading a clean vertical master beats repeatedly re-editing inside the app.
+desc: Fix Instagram Reels that stay stuck on uploading, show a failed message, lose audio, or look blurry after posting. This guide shows how to protect your draft, test upload speed, switch networks, disable data saver, clear the Android cache, free storage, update the app, turn on high quality uploads, and export with vertical resolution, a compatible codec, and a sensible frame rate. It also explains processing delays, muted audio from licensing, HDR washout, and what to check when only one account or one video fails.
+exc: A Reel that will not upload or turns soft and grainy after posting usually comes down to connection, app state, or export settings. Work through them in order so you do not lose your draft. This article covers quick network tests, cache and storage cleanup, the high quality upload switch, export recommendations for phone editors and desktop software, how to tell processing delay from real quality loss, and when the problem is a platform outage or an account restriction instead of anything on your phone, so you can stop guessing and publish.
+---
+If an **Instagram Reel is stuck uploading**, fails, or looks blurry, first keep a copy of the original video, then switch between Wi-Fi and mobile data, turn off data saver and VPN, update the app, and free storage. Turn on the **upload at highest quality** option in the media quality settings. Export a vertical 1080 by 1920 MP4 using H.264 video and AAC audio. A freshly posted Reel can look soft for a few minutes while processing finishes, so check again before deleting it.
+## Protect Your Work First
+Do not uninstall the app or clear all data while a draft holds your only edit, because drafts may be stored on the phone and can be lost. Save the source clips and, if the editor allows, export the finished video to your gallery. Write down the caption, hashtags, and music choice in a notes app. With those saved, you can troubleshoot freely without rebuilding the piece from memory.
+| Symptom | Likely cause | Fix first |
+| Stuck at a percentage | Weak or changing network | Switch connection |
+| Upload failed message | App glitch or storage | Update, free space |
+| Blurry after posting | Compression or setting | High quality upload, re-export |
+| No audio | Music licensing or muted track | Replace audio |
+| Washed out colours | HDR footage | Export in SDR |
+## Check the Connection
+Upload speed matters more than download speed. Run a speed test and look at the upload figure. A crowded home network, a weak signal, or a hotspot with limits can stall large files. Try another network, stay close to the router, and keep the app open on screen until the upload finishes, since aggressive battery saving can suspend it. Turn off any VPN or private DNS for the attempt.
+## Turn Off Data Saving and Turn On High Quality
+In the app, open **Settings and activity > Data usage and media quality** and switch off the data saving option, then enable uploading at highest quality. Also check the phone's own data saver and low data mode, which restrict background transfers. These settings change how much the app compresses before sending, so they directly affect sharpness.
+## Repair the App
+Update Instagram from the official store. On Android, open **Settings > Apps > Instagram > Storage** and clear the cache only. On iPhone, offload and reinstall if needed after saving drafts externally. Restart the phone to release memory. Keep several gigabytes free, because video processing needs temporary space. If you recently installed a modified version of the app, remove it, as unofficial clients break uploads and risk the account.
+!fig Save the draft, fix the connection and app, then export a clean vertical master.
+## Export Settings That Work
+Aim for a clean source rather than relying on the app to fix it:
+- **Resolution:** 1080 by 1920, aspect ratio 9:16.
+- **Format:** MP4 or MOV with H.264 video and AAC audio.
+- **Frame rate:** 30 fps, or match the footage if it was shot at 60.
+- **Bitrate:** a moderately high setting, roughly 8 to 12 Mbps for 1080p, is a reasonable starting point rather than an official limit.
+- **Colour:** standard dynamic range.
+Very large 4K files are downscaled anyway and take longer to send. Upscaling a low resolution clip will not add detail.
+## Deal With HDR and Washed Out Colour
+Many phones record high dynamic range by default, and conversion can make highlights blow out or colours look pale. Turn HDR video off in camera settings for social content, or convert to standard range in your editor before export. Record a short test and compare on another phone, since your own screen may hide the problem.
+## Audio Problems
+A muted or missing soundtrack is often a licensing matter, not an upload error. Business accounts have a narrower music library, and copyrighted audio may be blocked in some regions. Use tracks from the in app library that is available to your account type, or original audio you have rights to. Check that the clip's volume slider is not at zero and that external audio was actually exported.
+## Processing Delay or Real Blur
+Right after posting, the platform may serve a lower quality version while it finishes processing. Wait a few minutes, then view on another device with a good connection. The viewer's network also affects quality, so one person seeing blur does not mean everyone does. If it stays soft after an hour, delete and repost the clean export once, not repeatedly, because repeated uploads of the same file can look like spam.
+## Account and Outage Checks
+If every upload fails on every network and device, look for a service outage and check **Account Status** for restrictions. A temporary block on posting produces errors that resemble technical faults; our guide to [[social:instagram-action-blocked|Action Blocked messages]] explains what to do. If only one video fails, re-export it, since a damaged file or unusual codec is likely.
+## Edit Outside the App When Needed
+For long or layered projects, edit in a dedicated editor and upload the finished file. Keep text and faces away from the edges, where interface buttons cover them. Preview on a phone before posting. If you need free tools, see our list of [[apps:best-free-video-converter-compressor|video converters]] for changing codecs without cloud uploads, which helps when a camera or screen recorder produces a format the app dislikes.
+## Protect Privacy in Uploads
+Before posting, check the frame for addresses, number plates, school uniforms, and screen notifications. Videos can reveal more than photos. Review who can remix or download your Reel in sharing settings; our guide on [[social:instagram-collab-posts-remix-download|remix and download permissions]] shows the switches. Turn off location tags unless they are part of the point.
+> Test with a short private or close friends post when you are unsure, so your audience does not see experiments.
+## A Reliable Publishing Routine
+1. Shoot in 1080p standard range.
+2. Edit and export a vertical MP4.
+3. Keep a copy in your gallery and cloud storage.
+4. Upload on stable Wi-Fi with high quality enabled.
+5. Wait for processing, then check on a second device.
+6. Note what worked so the next post is routine.
+???
+Why is my Reel stuck uploading? :: Usually a weak or changing network, data saving settings, low storage, or an app glitch.
+How do I upload Reels in high quality? :: Enable highest quality uploads in media quality settings and export a clean 1080 by 1920 file.
+Will clearing cache delete my drafts? :: Clearing cache is generally safer than clearing data, but save your video externally first.
+Why does my Reel look blurry only at first? :: Processing may still be running. Check again after a few minutes.
+Why is there no sound? :: Music licensing, account type restrictions, or a muted track are common reasons.
+What format should I export? :: MP4 with H.264 video and AAC audio in a 9:16 frame works well.

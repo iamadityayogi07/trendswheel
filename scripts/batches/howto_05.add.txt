@@ -1,0 +1,155 @@
+=== how-to/how-to-fix-laptop-touchpad-not-working-windows-11
+desc+: Keyboard only navigation is explained.
+exc+: Keyboard only navigation is included.
+lead+: No tools are needed to begin.
+## Reading Device Manager Error Codes
+A warning triangle carries a code in the device properties that narrows the cause. Code 10 means the device could not start, often a driver or bus problem, so reinstall the chipset and serial drivers. Code 43 means the device reported a fault, which can follow a failed update or a hardware issue. Code 28 means no driver is installed. Code 22 means it was disabled, so enable it. Write the code down before uninstalling anything, because it tells you whether the next step is a driver package or a repair visit.
+| Code | Meaning | Next step |
+| 10 | Cannot start | Chipset and serial drivers |
+| 28 | No driver | Install maker package |
+| 22 | Disabled | Enable the device |
+| 43 | Reported failure | Update, then test hardware |
+## If You Recently Reinstalled Windows
+Fresh installs often lack the serial IO or I2C controller driver, so the pad is invisible until those arrive. Connect a mouse, run Windows Update, then install the maker's packages in this order: chipset, serial IO, touchpad, hotkey utility. Restart between them. After the last, check that the Touchpad page appears in Settings. If the laptop maker offers a support assistant, it can list missing components for your serial number.
+## A Cleaning and Care Routine
+Skin oil and dust affect capacitive surfaces. Wipe the pad weekly with a soft cloth, avoid lotions before use, and keep drinks away from the keyboard. Do not lift the laptop by the palm rest with one hand if the case flexes. If you use an external mouse most of the time, check the pad occasionally so a developing fault is noticed while the warranty is still active.
+## Related Input Problems
+If typing also misbehaves, such as repeated characters, see [[how-to:how-to-fix-mechanical-keyboard-key-chatter|key chatter and double typing fixes]]. If the screen is what stops responding after a sleep, use [[how-to:how-to-fix-windows-11-wont-wake-from-sleep|the wake from sleep guide]]. For graphics related freezes that also block input, try [[how-to:how-to-fix-video-tdr-failure|display driver crash repair]]. And if Windows itself will not load, begin with [[how-to:how-to-fix-windows-11-automatic-repair|the automatic repair loop guide]] before touching drivers.
+
+=== how-to/how-to-fix-onedrive-not-syncing-windows-11
+desc+: Home and work accounts are covered.
+exc+: Home and work accounts are both covered.
+lead+: Most fixes take a few minutes.
+## Selective Sync and Missing Folders
+Sometimes files are not failing but simply not chosen. Under OneDrive settings, choose **Account** and **Choose folders**, and check that the folder you expect is ticked. A folder shared with you may need to be added as a shortcut before it appears on your computer. Shared folders also follow the owner's permissions, so a removed share disappears from your view. Ask the owner before assuming data was lost.
+| Situation | Where to check |
+| Folder absent on PC | Choose folders |
+| Shared folder missing | Add shortcut online |
+| View only file | Permissions |
+| Personal Vault | Unlock first |
+## Large Uploads and Bandwidth
+Very large files can take hours on slow upload links. Check the limit under OneDrive network settings and set it to adjust automatically or a sensible value, so other work stays usable. Keep the laptop awake and on power. Split huge archives only if a tool can rejoin them reliably. If a single file fails repeatedly, try uploading it through the web page to see whether the server rejects it, which also tells you whether the client is at fault.
+## Personal and Work Accounts Together
+Running both on one PC is common and confusing. Each has its own icon and folder. Check you are looking at the correct one. Drag and drop between them copies rather than moves in some cases, which creates duplicates. Label folders clearly and avoid keeping company documents in a personal account, which can break policy and complicate leaving a job.
+## Related Guides
+If the computer is slow while syncing, see [[how-to:how-to-fix-windows-11-100-percent|100 percent disk usage fixes]]. If your phone photos are not arriving, the [[how-to:how-to-fix-google-drive-whatsapp-backup|cloud backup stuck guide]] and [[how-to:how-to-fix-icloud-photos-stuck-syncing|iCloud Photos sync guide]] follow similar logic. For a PC that will not start after a sync related crash, use [[how-to:how-to-fix-windows-11-automatic-repair|the automatic repair guide]].
+
+=== how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck
+desc+: Classic and new Outlook are both covered.
+exc+: Classic and new Outlook users are both covered.
+lead+: Start with the webmail test.
+## New Outlook Versus Classic Outlook
+Menus differ between the two Windows versions. The new app looks like the web and keeps settings under a gear icon, while classic uses File and Account Settings. Some add-ins and local PST features exist only in classic. If one version fails to sync, trying the other or the web shows whether the fault sits in the app. Switching toggles are offered in some editions, and IT may control which one you use.
+| Task | Classic | New Outlook |
+| Repair account | File, Account Settings | Remove and add |
+| Rules | Rules button | Settings, Mail |
+| Data file | Data Files tab | Not used the same way |
+| Safe mode | outlook.exe /safe | Not applicable |
+## Search Folders and Conversation View
+Conversation grouping can hide new replies under an old thread, making mail look missing. Turn off conversation view under View settings as a test. Also check that search folders are not mistaken for the inbox. Sort by date received and confirm the newest item's time against webmail.
+## Time and Sync Intervals
+An incorrect computer clock can make new messages sort into odd places or appear delayed. Set time automatically. For IMAP accounts, the send and receive interval under Send/Receive settings may be long; shorten it to a few minutes. Press F9 to force a check and watch the status bar for errors, noting any code shown.
+## Related Guides
+If suspicious messages led to this, read [[how-to:how-to-spot-phishing-email|spotting phishing email]]. If your whole connection is unstable, try [[how-to:how-to-fix-windows-11-wifi-connected-no-internet|Wi-Fi with no internet]] or the [[how-to:how-to-fix-dns-probe-finished-nxdomain|DNS error guide]]. Certificate warnings from mail servers relate to our [[how-to:how-to-fix-your-connection-is-not-private|certificate error guide]]. Secure the address afterwards with a strong password and two factor authentication.
+
+=== how-to/how-to-fix-mac-wont-boot-stuck-loading-bar-recovery
+desc+: Apple silicon and Intel steps are both given.
+exc+: Steps for Apple silicon and Intel models are both given.
+lead+: Protect your files at every stage.
+## Target the Right Model
+Check which Mac you have before pressing keys. A Mac with an Apple chip uses the power button to reach startup options, while Intel Macs use key combinations at the chime. If you are unsure, About This Mac on a working machine, or the label and purchase year, tells you. Using the wrong sequence simply boots normally and wastes time. Laptops also need enough charge for recovery operations, so keep the charger connected throughout.
+## Verbose Mode for Clues
+On Intel Macs, holding `Command + V` at startup shows text messages instead of the loading bar. The last lines before a stall can name a failing driver or disk. Take a photo to show support. Apple silicon offers fewer options here, so rely on Safe Mode, diagnostics and the reinstall log. If messages repeat about I/O errors, copy data as soon as possible, since that wording suggests the drive is struggling to read.
+| Clue on screen | Suggests |
+| I/O errors | Failing storage |
+| Kernel extension named | Third party software |
+| APFS repair messages | File system damage |
+| Endless restart | Deeper fault |
+## When the Password Is Not Accepted
+Recovery may ask for a user password to unlock an encrypted disk. Use the account that enabled FileVault, or the recovery key you saved. Several wrong attempts add delays. If neither works, support cannot read the data without it, so keep the key somewhere safe before trouble starts.
+## Related Guides
+If the machine boots but an external drive is invisible, see [[how-to:how-to-fix-macos-external-drive-not-mounting|external drive mounting fixes]]. Slowness after recovery may be indexing, covered in [[how-to:how-to-fix-mac-spotlight-indexing-battery-drain|the Spotlight guide]]. If apps are blocked after reinstall, read [[how-to:how-to-fix-macos-cannot-verify-developer|the unidentified developer guide]]. For battery problems that stop startup, check [[how-to:how-to-fix-macbook-battery-not-charging|MacBook charging fixes]].
+=== how-to/how-to-fix-laptop-touchpad-not-working-windows-11
+desc+: Every step is reversible.
+exc+: Every step is reversible.
+lead+: Work down the list slowly.
+## Gaming Modes and Vendor Control Centres
+Many gaming laptops include a control centre that disables the touchpad automatically while a game runs, or when an external mouse connects. If the pad dies only during play, or only when the mouse receiver is plugged in, look in that utility and in the game's overlay for a lock option. Some keyboards also have a gaming mode that blocks the Windows key and pad together. Turn the mode off and test. Updating the control centre fixes cases where the toggle gets stuck after a sleep cycle. If you do not use its other features, uninstalling it and installing only the driver is a reasonable test, though fan and lighting controls may go with it.
+## Test With a Second User Account
+A damaged profile can hold broken gesture or accessibility settings. Create a local test account and sign in. If the pad works there, reset the Touchpad settings in your own account or migrate files to a new profile. If it fails in both, the issue is system wide, so focus on drivers, firmware and hardware. This five minute check prevents hours of driver reinstalling when the real cause is a single setting stored for your user.
+## Keep Notes for Support
+Record the laptop model, Windows build from `winver`, when the fault began, what changed that day and which steps you tried. Photograph any Device Manager error. A support agent can skip the basic script if you present this, and a repair shop will quote more accurately. Include whether the pad works in firmware setup, since that single fact tells them if the fault is in software or hardware.
+=== how-to/how-to-fix-onedrive-not-syncing-windows-11
+desc+: Safety checks come first.
+exc+: Safety checks come before any reset.
+lead+: Check the web copy first.
+## A Worked Example
+Suppose the icon shows a red cross and the message says a file cannot be uploaded. The activity list names a spreadsheet in a deeply nested project folder. Opening it shows it is still open on another computer. Close it there, then move the folder two levels up to shorten the path. Within a minute the arrows return and the tick appears. If the same file fails again, open it on the web and check version history, then copy its content into a new file with a simpler name. This pattern of finding one blocking item solves most stuck queues without any reset at all.
+## Antivirus and Controlled Folder Access
+Security features can block OneDrive from writing to protected folders. Windows ransomware protection may list recent blocked actions in its history. If OneDrive appears there, allow it through the listed option rather than switching protection off. Third party antivirus may also hold files during scanning, so add the sync folder to its trusted list only if you understand the risk. After a change, pause and resume sync and watch whether the file finishes.
+## Restoring After a Mistake
+If many files were changed or deleted by accident or by malware, the web interface offers a restore option for your whole library to an earlier time on eligible accounts. Use it carefully, because it also reverses good changes made since then. Copy any new work elsewhere first. Check the recycle bin for individual items before restoring everything, and tell others who share the folders so they do not keep editing during the rollback.
+=== how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck
+mt: Fix Outlook Not Receiving Emails or Stuck on Sync
+desc+: Security checks are included.
+exc+: A short security check is part of the process.
+lead+: Do not delete anything yet.
+## Autoarchive and Retention Surprises
+Classic Outlook can move old messages automatically to an archive file, and company retention policies can move or delete items on a schedule. If messages seem to vanish rather than fail to arrive, check the AutoArchive settings under advanced options and look for an archive data file in the folder list. Also check the Recoverable Items area through webmail, where recently deleted mail can often be restored for a limited period. Ask your administrator about retention rules before assuming a fault.
+## When Mail Stops for Everyone
+If colleagues report the same thing, the cause is likely on the server side: an outage, a domain or DNS problem, an expired subscription or a mail flow rule. Check the service status page for your provider and tell your administrator with sample times. Domain owners should confirm MX records still point to the mail service after any hosting change, because a website migration often replaces them by mistake, which silently sends mail nowhere. Fixing it requires the correct records and patience while changes spread.
+## Phone and Tablet Copies
+Mail apps on phones sync separately. If your phone receives mail but the PC does not, the server is fine and the desktop app needs attention. If the phone deletes mail as it downloads, a POP setting is removing it from the server, so switch that account to IMAP or Exchange. Review each device on your account and remove any you no longer use.
+=== how-to/how-to-fix-mac-wont-boot-stuck-loading-bar-recovery
+desc+: Data safety comes first.
+exc+: Data safety comes first throughout.
+lead+: Note each result.
+## A Worked Example
+A MacBook stops at three quarters of the bar after an update. A force restart and a thirty minute wait change nothing. Safe Mode reaches the desktop, which shows the disk and system are basically sound. The owner removes a recently installed security extension, restarts normally and the Mac boots. In a second case Safe Mode also stalls. First Aid reports errors it repairs on the container, and reinstalling macOS over the data brings the desktop back with files intact. In a third, First Aid cannot repair the disk, so files are copied by Share Disk before anything else, and the drive is sent for service.
+## Before an Erase
+If erasing becomes necessary, confirm three things: your files exist somewhere else and open, you know your Apple account password, and you have a way to reinstall software licences. Sign out of services where you still can, and deauthorise apps that limit device counts. Erase with the recommended format for your Mac, then install macOS and migrate from the backup. Erasing is the cleanest fix for software corruption but never a fix for failing hardware.
+## After a Successful Repair
+Run a fresh backup the same day. Check free space and keep at least fifteen percent spare. Update macOS and applications. Remove old kernel extensions and login items you no longer need. Watch for new panics over the next week, and if they appear, note the time and the panic report so a technician has something concrete to examine.
+=== how-to/how-to-fix-laptop-touchpad-not-working-windows-11
+exc+: No data is touched.
+Keep the laptop on a firm, flat surface while you test, since a flexing case on a sofa or bed can press the pad from below and make a healthy unit seem faulty.
+=== how-to/how-to-fix-onedrive-not-syncing-windows-11
+desc+: No files are removed.
+exc+: No files are removed.
+## Choosing a Good Folder Habit
+Keep one top level folder per project, with short names and a date where useful. Move finished projects into an archive folder that you leave online only. Exclude temporary exports, virtual machines and installers. Teach family or colleagues the same habit, because one person's deeply nested export folder can stall the queue for a shared library. A tidy structure makes errors rare and makes the one that does happen easy to find in the activity list. Review it at the end of each month and delete what you no longer need.
+=== how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck
+## Keep a Simple Record
+When you report the problem, give the provider or your administrator the sender's address, the time it was sent, the subject, and whether webmail showed it. Add the Outlook version, account type and any error code from the status bar. Note which steps you already tried. This information lets them search server logs for the message rather than guessing. If money or a deadline depends on a missing email, call the sender and ask for a resend or another channel while the investigation runs, and do not assume silence means it was never sent.
+=== how-to/how-to-fix-mac-wont-boot-stuck-loading-bar-recovery
+mt: How to Fix a Mac That Will Not Boot or Stalls on Loading
+desc+: No tools are required.
+lead+: Note what you see.
+## Setting Up a Safety Net Now
+Once the machine works, set up a Time Machine drive and check that it completes. Keep a second copy of irreplaceable photos in a cloud service or another disk. Write down your Apple account email, the disk encryption recovery key and the model name, and store the note away from the Mac. Create a macOS installer on a spare USB drive if you have the space and time. These four preparations turn the next failure into an orderly afternoon: you know what to do, you have the tools, and your files are not at risk while you do it. Check them again every six months, and after any major upgrade, so nothing has quietly stopped working.
+For laptops that are rarely connected to power, plan an occasional charge and update session, because a Mac left flat for months may need a longer first start and a few pending updates before it behaves normally again.
+=== how-to/how-to-fix-laptop-touchpad-not-working-windows-11
+When the pad works again, create a restore point and note the date. If a later update breaks it, you can return to this state in a few minutes instead of repeating the whole diagnosis from the beginning.
+=== how-to/how-to-fix-onedrive-not-syncing-windows-11
+## When to Ask for Help
+If a reset and relink both fail and the same error returns, collect the message, the file name, your OneDrive version and the time, and contact Microsoft support or your administrator. Ask them to check the server side of your account, since quota, policy or a stuck server item cannot be cleared from your PC. Keep your own copy of important files outside the sync folder until support confirms the account is healthy, and do not delete the old folder until you have opened a sample of files from the new one and compared their dates. A careful handover protects work that would be hard to recreate.
+=== how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck
+mt: Fix Outlook Not Receiving Emails or Stuck While Syncing
+desc+: It suits home and office users.
+exc+: Home and office users can follow it.
+lead+: Change one thing at a time.
+## Shared and Delegated Mailboxes
+Shared mailboxes have their own sync and permission settings. If only a shared inbox is behind, confirm you still have access and that cached mode for shared folders is not causing delays. Turning off the option to download shared folders, then restarting Outlook, forces a fresh view from the server. Very large shared mailboxes can take a long time to cache, so limiting the cached period to a few months reduces the load. Ask the mailbox owner whether rules or an automatic mover were added recently, since another user's rule can redirect messages you expect to see.
+## Signatures of a Healthy Setup
+After the fix, send yourself a test message from another account and reply from your phone. Both should appear in webmail and Outlook within a minute or two. Check that sent items sync, that the unread count matches, and that calendar invitations arrive. Watch for a day before assuming it is solved, and keep the renamed data file for a week in case something was held only locally.
+=== how-to/how-to-fix-mac-wont-boot-stuck-loading-bar-recovery
+desc+: Clear steps are given.
+=== how-to/how-to-fix-laptop-touchpad-not-working-windows-11
+Keep the maker's support page bookmarked for your exact model as well.
+=== how-to/how-to-fix-onedrive-not-syncing-windows-11
+Finally, note which setting or file caused the stall, so that the same mistake is easy to recognise and avoid the next time the red cross appears on the icon beside your clock.
+=== how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck
+If your organisation offers a help desk, send them your notes early rather than after many experiments. Their server logs can show whether a message arrived, was filtered or was rejected, which ends the guessing quickly. Ask them to confirm the outcome in writing, so you can refer back to it if the same sender goes missing again, and record the date of the fix alongside your own notes.
+=== how-to/how-to-fix-mac-wont-boot-stuck-loading-bar-recovery
+## When to Stop Trying
+Know your stopping point before you start. If the drive cannot be read, if First Aid fails repeatedly, or if the machine is warm, swollen or wet, further attempts can reduce what a specialist can recover. Power it off and seek help. State clearly that the data matters more than a quick repair, ask for a written quote, and confirm whether the service would erase the drive before they begin. Many providers will erase or replace storage by default, so say what you need to keep, and ask them to return any old drive or board where that is possible under their policy. A short, clear instruction at the counter prevents the most painful misunderstanding of all.

@@ -1,0 +1,176 @@
+=== apps/best-free-open-source-resume-builder-apps-reactive-resume-openresume
+desc+: Practical examples are included.
+exc+: Practical examples are included.
+lead+: No account is needed for several of them.
+## A Worked Tailoring Example
+Suppose an advert asks for experience with inventory systems, spreadsheet reporting and supplier communication. Your master file lists twelve achievements from three jobs. Pick the three that match those words honestly, move them to the top of the relevant role, and adjust the summary to say what you want and what you bring in two sentences. Remove an unrelated certificate that takes space. Export, then read the PDF on a phone, since recruiters often open files there. If a line wraps awkwardly, shorten it. The whole exercise takes about fifteen minutes and usually improves replies more than any template change. Keep the old version so you can reuse it for a similar opening.
+| Advert asks for | Show |
+| Inventory systems | A stock accuracy result |
+| Reporting | A report you automated |
+| Supplier contact | A negotiation or delivery fix |
+## Students and First Jobs
+With little work history, lead with education, projects, volunteering and skills used in real situations. Describe what you made, for whom and what changed, such as a club website that raised event sign ups. Include part time work and state the responsibility you handled. Do not invent experience; interviewers ask follow up questions. One clean page is ideal. Ask a teacher or friend to proofread. A resume built this way shows initiative better than a long list of adjectives.
+## Accessibility of the Final PDF
+Choose a readable font size, strong contrast and real headings so screen readers can navigate. Do not rely on colour alone to separate sections. Set the document title in the export settings, since some viewers show it in the tab. Test by zooming to two hundred percent. An accessible file is also easier for hurried readers.
+## Keeping the Builder Current
+If you self host, subscribe to release notes and back up before upgrading. If you use a public instance, download your data file regularly. Projects evolve, and templates may change between versions. Recheck the PDF after updates, because spacing can shift. A five minute review before sending protects you from a sudden second page or a broken link.
+
+=== apps/best-self-hosted-recipe-manager-apps-mealie-tandoor
+desc+: Setup and security are covered.
+exc+: Setup tips are included.
+lead+: Both can be tried on an ordinary computer.
+## A Simple Weekly Routine
+Choose a planning day. Look at what is already in the fridge and pick two dishes that use it. Add three reliable dinners and one new recipe. Generate the list and remove staples you have at home. Shop once. During the week, move a meal if plans change instead of abandoning the plan. After a month, delete recipes nobody enjoyed and tag favourites. This small loop saves money and decisions, and it is where the app pays for the effort of setting it up.
+| Day | Task |
+| Sunday | Plan and generate list |
+| Monday | Shop or order |
+| Midweek | Adjust meals |
+| Month end | Prune and tag |
+## Updating Containers Safely
+Before updating, back up the data folder and note the current version. Pull the new image, restart and check that recipes and images appear. Read release notes for database changes. If something breaks, restore the backup and pin the previous version until a fix arrives. Avoid automatic updates for anything holding family data unless you also have automatic backups that you have tested.
+## Troubleshooting Import Failures
+Some sites block automated reading or show recipes only after scripts load. Try the page's print view, which is often cleaner. Paste text into the editor with one ingredient per line. Images can be uploaded manually. Recipes from printed books can be typed once, or scanned with a text recognition tool and corrected. Always note the source and the page number so you can find the original later.
+## Kitchen Tablet Setup
+An old tablet on a stand makes a good kitchen screen. Keep the display awake while cooking, raise the font size and keep it away from steam and splashes. A voice assistant can set timers, but keep the steps visible. If the home network drops, open the recipe before you start so it stays on screen. Wipe the screen with a dry cloth, not running water.
+
+=== apps/best-private-journal-diary-apps-encrypted-offline
+desc+: A starter setup is included.
+exc+: A starter setup is included.
+lead+: No paid plan is required to begin.
+## Comparing Storage Choices in Practice
+Imagine three writers. One wants to write at night on one phone and never sync: an offline diary with a lock and a monthly export suits them. Another writes on a laptop and phone: an end to end encrypted note tool keeps both updated, provided the password is saved safely. A third wants files that will open in twenty years: Markdown in an encrypted folder is the durable choice. None is best for everyone. The right one matches how many devices you use, how much setup you accept and how strongly you fear loss versus exposure.
+| Writer | Suggested setup |
+| One phone | Offline app plus export |
+| Phone and laptop | Encrypted sync notes |
+| Long archive | Markdown in a vault |
+## Writing Prompts That Work
+Prompts help when the page is blank. Try: what took my energy today, what gave it back, a sentence someone said that stayed with me, a decision I am avoiding, something I did well even slightly. Answer only one. Over weeks you will see themes. Keep a short list of prompts at the top of your journal folder and rotate them. Do not force gratitude on hard days; honest entries are more useful than cheerful ones.
+## Protecting Against Curious People
+Set the screen to lock quickly, hide notification previews and avoid journal widgets on the home screen. Do not use an obvious name for the app shortcut if someone checks your phone, though remember that hiding an icon is not security. If you are in a situation where someone monitors you or forces access, safety comes first; talk to a trusted support service about safer ways to record events.
+## Keeping Exports Readable
+Choose open formats. Name files by date so they sort correctly. Store a short note explaining how to open them and where the key lives. In five years you will thank yourself, or a family member you choose may need instructions. Review the backup once a year on a fresh device to make sure nothing silently broke.
+
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+desc+: Beginners and regular lifters can use it.
+exc+: Beginners and regular lifters can use it.
+lead+: No subscription is needed.
+## Reading Your Numbers
+After a month, patterns appear. If squats climb while presses stall, you may need more pressing volume or better rest before that day. If every lift falls in one week, look at sleep, illness, stress and food before the programme. Compare the same conditions, such as the same day and order, because exercise order affects results. A simple estimated one repetition maximum from a calculator can show trend, but treat it as an estimate and never test a true maximum without safety spotters and experience.
+| Signal | Possible response |
+| Reps rising | Add a little weight |
+| Stall two weeks | Change range or rest |
+| All lifts down | Take an easier week |
+| Joint pain | Change exercise, seek advice |
+## Home Workouts
+Without a gym, log bodyweight moves, resistance bands and tempo. Progress by more repetitions, harder variations or slower lowering. Create custom entries such as incline push up with the step height noted. Consistency matters more than equipment, and a log shows you are improving even when the weights cannot increase.
+## Importing Old Records
+If you have notes in a spreadsheet, check whether your app can import CSV and match column names. Otherwise enter only the last few weeks, which are the ones you will compare against. Keep the old file for reference. Do not spend an evening typing years of history that you will not read.
+## Deleting and Moving On
+When you stop using an app, export first, then clear its data. Check whether any account exists and delete it too. Remove health platform permissions that the app held. A tidy exit prevents old services from keeping data you thought was only on your phone.
+=== apps/best-free-open-source-resume-builder-apps-reactive-resume-openresume
+desc+: It suits students and experienced workers.
+## Sending and Tracking Applications
+Send the file type the employer asks for. If a portal rebuilds your details into its own fields, correct the mistakes before submitting. Keep a simple tracker with company, role, date, version sent and follow up date. Follow up once, politely, after a reasonable wait. Protect yourself from fake job offers: real employers do not ask for fees or bank details before hiring, and you should confirm the recruiter through the company's own site. Our guide to [[social:linkedin-phishing-fake-recruiter|fake recruiter scams]] shows the warning signs. A tracker also helps you notice which version of your resume brings replies.
+| Column | Example |
+| Company | Acme Services |
+| Version | ops-reporting |
+| Sent | Date |
+| Next step | Follow up in ten days |
+## Related Tools
+If you need to combine a resume with certificates into one file, see [[apps:best-free-pdf-annotation-editor|PDF editing apps]]. To keep your files safe, consider [[apps:best-free-open-source-file-folder-encryption|folder encryption]] for the master folder, especially if it holds identity documents. A password manager will store job portal logins, which saves repeated resets.
+=== apps/best-self-hosted-recipe-manager-apps-mealie-tandoor
+desc+: A weekly routine is included.
+exc+: A weekly planning routine is included too.
+## Organising a Family Collection
+Start with the dishes you already make. Ask each person for two favourites and type them with their tips. Photograph handwritten cards, then transcribe them so they are searchable, and keep the image attached. Use a few tags only, such as breakfast, dinner, sweet and festival. Add who the recipe came from. In a year the collection becomes a record that children can cook from, which no website bookmark can do. Review it at festival time and add the dishes people asked for.
+## Comparing With Notes Apps
+If you only save ten recipes a year, a notes app is enough. The dedicated manager earns its place when you scale servings, plan weeks, generate lists and share with others. Consider the upkeep honestly: a server needs updates and backups. If nobody will maintain it, choose the simpler option and you will still keep your recipes. You can move to a full manager later by importing the links you saved. A plain folder of text files is a good halfway step.
+## Related Guides
+If you already host services at home, a [[apps:best-open-source-dashboards-homelab|home dashboard]] gives the household one page of links, and our [[apps:best-self-hosted-cloud-drive|self-hosted cloud drive guide]] can store photos of recipe cards. For remote access, keep the VPN approach described above rather than opening a port to the internet.
+=== apps/best-private-journal-diary-apps-encrypted-offline
+desc+: Backup advice is included.
+exc+: Backup advice is included as well.
+## Journaling for Specific Goals
+Some people write to track sleep, anxiety, work progress or a health condition. Decide the few things you will note and use the same words each time, so you can search them later. For a symptom diary, record time, what happened and what helped, and bring the pages to a clinician. For work, note decisions and reasons, but keep company secrets out of personal apps. For grief or stress, write freely and do not judge the grammar. The purpose decides how strict the structure needs to be.
+| Goal | What to note |
+| Sleep | Bedtime, wake time, mood |
+| Work | Decisions and reasons |
+| Health | Time, symptom, relief |
+| Feelings | What happened and response |
+## Related Privacy Tools
+Protect the device itself with a strong screen lock, updates and encryption. A [[apps:best-local-passwordless-ssh-agent|secret service or password manager]] approach keeps keys safe, and our [[apps:best-open-source-file-folder-encryption|encryption guide]] helps with vaults. For private note taking without a diary format, see [[apps:best-note-taking-apps-android|note apps for Android]]. Avoid installing several journal apps at once, since each creates another copy to secure.
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+desc+: Export steps are explained.
+exc+: Export steps are explained clearly.
+lead+: Setup takes a few minutes.
+## Comparing Features Before You Commit
+Spend one session testing two apps side by side. Time how long it takes to log three sets. Check whether you can find last week's weight without leaving the screen. Look for custom exercise creation, unit switching, and an export button. Test what happens if you close the app mid workout, since losing a half finished session is frustrating. After that trial the choice is usually obvious. Delete the other app so you do not split your history between two places.
+| Test | Pass if |
+| Log three sets | Under a minute |
+| Find last week | Visible at once |
+| Close and reopen | Session preserved |
+| Export | File opens elsewhere |
+## Related Apps
+For timers and intervals, see [[apps:best-android-stopwatch-pomodoro|stopwatch and interval apps]]. To stay focused between sets, [[apps:best-screen-time-app-blocker|focus and app blockers]] can silence distractions. If you record outdoor routes, an [[apps:best-offline-vector-map|offline map app]] helps plan them without data. Check permissions on each, because fitness and location data are sensitive.
+=== apps/best-free-open-source-resume-builder-apps-reactive-resume-openresume
+desc+: Simple steps included.
+## Reviewing Before You Send
+Read the finished page aloud once. Awkward phrases and repeated words are easier to hear than to see. Check that every date range is consistent and that the newest role uses the present tense only if you still hold it. Confirm the phone number and email by sending yourself a test message. Open the PDF on another device to check fonts and page breaks. Then ask one trusted person to read it and name the job they think you want. If their answer matches your aim, send it. If not, sharpen the summary and the first two bullet points, which carry most of the weight in a quick screening.
+Finally, keep a dated copy of each version you send, so that when an interviewer quotes a line you can open exactly the document they are holding and prepare examples that match it.
+=== apps/best-self-hosted-recipe-manager-apps-mealie-tandoor
+desc+: Phone access too.
+exc+: Phone access is covered.
+## Food Safety and Scaling Notes
+A recipe manager can store notes that keep people safe. Mark allergens with a clear tag such as nuts or gluten, and check ingredient labels rather than trusting an imported list. When scaling up, cook large batches in wider, shallower containers so they cool quickly, and follow reliable guidance on reheating and storage times. When scaling down, watch for liquid evaporating faster. Write what actually happened in the notes, such as needed ten more minutes in our oven, so the next cook is not misled by a number copied from a website. Over time these notes make the collection fit your kitchen rather than someone else's.
+=== apps/best-private-journal-diary-apps-encrypted-offline
+desc+: Simple habits included.
+exc+: Simple habits are included.
+lead+: Test your backup early.
+## What to Do if a Phone Is Lost
+If the phone holding your journal disappears, sign out sync sessions from another device where possible, change the app password, and use your phone maker's remote lock and erase. Because a strong screen lock and encrypted storage protect most offline data, the chance of exposure is low but not zero. Restore from your latest export on the new phone and check that the newest entries are present. Then tighten your backup schedule so the next loss costs you days of writing, not months. Record where the export lives in your password manager notes so you can find it quickly when you are stressed. Test the restore once a year so the instructions stay accurate.
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+exc+: Simple routines help.
+lead+: Begin with one routine.
+## Keeping Motivation Honest
+A log rewards showing up. Mark completed sessions and look at the month, not a single day. Missed a week because of work or illness? Start again with lighter loads rather than chasing the old numbers on the first day. Set goals you control, such as three sessions a week, before weight goals that depend on many factors. Note one thing that went well after each session. These small records matter on flat weeks, when the chart looks still but your technique, consistency and confidence are improving in ways a number cannot show. Over a year, the habit matters more than any single lift.
+## Data You Should Not Collect
+Skip progress photos in apps that sync to unknown servers, and do not store weight history in services that sell data. If you want photos, keep them in an encrypted folder. Turn off social sharing features unless you actively want them. Children and teenagers should use simple logs with an adult's guidance, focusing on technique and enjoyment rather than numbers or body appearance. A record should support health, never make someone feel worse about their body.
+=== apps/best-free-open-source-resume-builder-apps-reactive-resume-openresume
+desc+: Privacy is explained.
+exc+: Privacy is explained.
+=== apps/best-self-hosted-recipe-manager-apps-mealie-tandoor
+desc+: Honest limits noted.
+lead+: Start small.
+## Moving From Bookmarks and Screenshots
+Migration feels heavy, so do it in small steps. Export your browser bookmarks, delete the dead links, and import only the dishes you have cooked or truly plan to cook. For screenshots, type the few that matter and drop the rest. Set a limit of five recipes per sitting. When a recipe site is gone, search your photos and messages for the version you used, or ask the friend who sent it. Tag each import with tried or untried, so planning starts from food you already trust. After a few weekends the old pile is gone, and the new collection contains only things your household actually eats.
+## When a Manager Is Not Worth It
+If nobody else will use it, or if maintaining a server sounds like a chore, choose a simpler route without guilt. A printed binder, a shared album or a single document can serve a kitchen well. The aim is cooking dinner with less friction, not running software. You can return to a self hosted tool later, and whatever plain text you saved in the meantime will import or paste in with little effort.
+=== apps/best-private-journal-diary-apps-encrypted-offline
+desc+: Writing tips follow.
+exc+: Tips are included.
+## A Month of Gentle Practice
+In the first week, write three lines each evening. In the second, add one sentence on what you learned. In the third, try a single longer entry about something that is on your mind. In the fourth, reread the month and note one pattern, such as better days after walking or poor days after late screens. Adjust one thing in your routine and watch the next month. This slow cycle turns the diary from a record into a tool for noticing. If writing ever leaves you feeling worse for days, shorten entries, switch to practical notes and speak with someone you trust or a professional. The journal should serve you, and stopping or changing how you use it is always allowed.
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+desc+: Simple routines help.
+## Choosing Units and Settings Once
+Set kilograms or pounds on the first day and do not switch midway, because mixed units make history misleading. Set the default rest time and keep the screen awake during workouts if the app offers it. Turn off promotional notifications and keep only your own reminders. Put the app on your home screen for one tap access. Decide where exports go, such as a dated folder, and repeat the export on the first day of each month. These small choices take five minutes and remove most of the reasons people abandon a tracker after two weeks. They also make your data tidy enough to compare a year later, which is when a log becomes genuinely useful for planning the next block of training.
+## Sharing With a Coach
+If you work with a coach, send the exported file or a screenshot of the week rather than granting account access. Agree which fields matter, such as sets, reps and effort, and write a short note about sleep or soreness. Keep your own copy so you retain the history if you change coaches. A clear export lets a coach adjust the plan quickly without collecting more information about you than the job needs.
+=== apps/best-free-open-source-resume-builder-apps-reactive-resume-openresume
+desc+: Examples follow.
+A final tip is to revisit the master file after every project or course, while the details are still clear, so the next application starts from current facts.
+=== apps/best-self-hosted-recipe-manager-apps-mealie-tandoor
+lead+: No rush.
+=== apps/best-private-journal-diary-apps-encrypted-offline
+If you keep a journal for a child or a relative in your care, ask permission where possible and keep those notes separate from your own, with their own lock and their own backup, so private details are not mixed together or shared by accident later on.
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+desc+: Setup is quick.
+exc+: Start today.
+lead+: Keep it simple.
+## A Note on Calorie Burn Figures
+Many trackers show calories burned. Treat these as rough estimates, since they depend on body size, effort and movement that a phone cannot see. Do not eat back a number as if it were exact, and do not use it to punish yourself after a meal. Focus on performance and how you feel. If weight management matters for health reasons, speak with a clinician or a dietitian who can tailor advice. Your log is best at showing consistency and strength, which it measures directly, rather than energy, which it can only guess.
+=== apps/best-private-journal-diary-apps-encrypted-offline
+Review these arrangements once a year so they stay accurate.
+=== apps/best-gym-workout-tracker-apps-android-offline-open-source
+desc+: Easy.
+exc+: Now.
