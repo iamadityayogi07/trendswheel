@@ -34,6 +34,9 @@ A search for names ignoring case defeats a normal index if it lowercases the col
 ## Reviewing Indexes Over Time
 Applications change. An index added for a feature that was removed still costs writes. Query the database statistics for indexes with no recent scans, confirm across a whole month including reports and then drop them with a note. Keep index definitions in migration files so that every environment stays identical and reviewers can ask why each one exists.
 === tech/database-transaction-isolation-levels-explained-anomalies
+desc+: Everyday seat booking and stock examples make the differences concrete.
+exc+: Familiar booking and inventory cases make each anomaly easy to recognise.
+lead+: Short SQL examples show each problem and the statement that prevents it.
 desc+: A worked seat booking example shows the race and three correct fixes.
 exc+: A worked seat booking example shows the race and three different ways to fix it correctly.
 lead+: A seat booking example further down shows the race condition and three correct ways to close it.
@@ -81,9 +84,6 @@ On tables that receive constant inserts, such as event logs, every extra index s
 ## Getting Safe Practice
 Keep a staging copy with realistic volume, because a query that is instant with a thousand rows can behave entirely differently with ten million. Record timings before and after each change, note the plan and review them together. Small, evidence based steps build a database that stays fast as it grows, without a tangle of forgotten indexes.
 === tech/database-transaction-isolation-levels-explained-anomalies
-desc+: Plain examples.
-exc+: Plain examples.
-lead+: Each is explained simply.
 ## Setting the Level in Code
 Most drivers and frameworks allow the level to be set for one transaction rather than for the whole database. In SQL it looks like this.
 ```

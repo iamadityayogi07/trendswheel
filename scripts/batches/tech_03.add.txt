@@ -35,6 +35,7 @@ An attacker need not spoof ARP if they run their own access point with a convinc
 When monitoring reports a changed gateway binding, identify the switch port, isolate it, preserve logs and check the device before reconnecting. Change credentials that may have crossed the segment unencrypted and review why the attacker could reach it, such as an open wall port in a public area. The goal is to fix the gap, not only to remove the device.
 
 === tech/mdns-bonjour-zeroconf-local-network-discovery-explained
+exc+: It also covers what each announcement reveals about your devices.
 desc+: A worked smart home example shows how to share one printer safely across two networks.
 exc+: A worked smart home example shows how to share a single printer safely across two networks.
 lead+: A smart home example further down shows how to share a printer between two networks without removing the separation between them.
@@ -52,6 +53,7 @@ Answers carry a time to live. Clients keep them to avoid repeating questions, an
 Name devices by place and function, such as floor two printer, rather than by owner. Keep a short inventory with addresses. Decide which segment each class of device belongs to and document the exceptions you allow. When something disappears, the inventory and a simple ping by address separate a dead device from a discovery problem in moments.
 
 === tech/virtual-memory-paging-tlb-page-faults-explained
+exc+: Clear examples show when adding memory helps and when it does not.
 desc+: A worked reading of memory statistics shows how to tell healthy caching from real pressure.
 exc+: A worked reading of memory statistics shows how to tell healthy caching apart from real memory pressure.
 lead+: A worked reading of real memory statistics further down shows how to tell healthy caching apart from genuine pressure.
@@ -81,7 +83,6 @@ If you manage a network and want to confirm that protections work, plan it like 
 ## Teaching Others
 Explain it as someone answering the door and claiming to be the post office. The defence is not to trust every knock, and to seal important letters so that a middle person cannot read them. A short explanation like this helps staff understand why certificate warnings matter.
 === tech/mdns-bonjour-zeroconf-local-network-discovery-explained
-exc+: Plain advice.
 ## Watching the Messages
 A capture filtered to the multicast port shows discovery in action and is a good learning exercise on your own network. Open a printing dialog and you will see a question for the printing service type, followed by answers with instance names, then further questions for the address and port of the chosen one. If questions go out but no answers return, the device is silent, asleep, on another segment or blocked. If answers arrive but the app still shows nothing, the app may lack permission to see the local network, which is a common cause on recent phones. Checking the packets separates a network problem from an application one in minutes and prevents pointless router resets.
 ```
@@ -92,7 +93,6 @@ Many printers and smart devices sleep to save energy. Some stop answering multic
 ## Choosing What to Expose
 On a laptop, review sharing settings and turn off file, screen and remote login services you do not use. Each enabled service is both a convenience and an announcement. Renaming the device to something neutral costs nothing and avoids telling strangers in a cafe your name. Make this review part of setting up any new computer, and again after major system updates, which sometimes re-enable defaults.
 === tech/virtual-memory-paging-tlb-page-faults-explained
-exc+: Plain advice.
 ## Watching Faults in Action
 You can see these ideas with simple tools. Start a large program and watch the major fault column in the process list or the hard faults graph, which spikes as code is read from storage and then settles. Close and reopen it and the second start produces mostly minor faults, since the data is still cached. Allocate a large array in a small script and notice that resident memory does not rise until you write to each page, because the system hands out physical frames only on first use. These experiments make the difference between reserved and resident memory obvious, and they explain why a program can request far more memory than the machine holds without any immediate effect.
 ## Locality and Performance

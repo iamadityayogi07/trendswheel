@@ -1,4 +1,5 @@
 === apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
+desc+: It also suggests how a helper can check in without taking over.
 desc+: A helper's routine is included too.
 exc+: A setup routine for helpers is included.
 lead+: Most of this costs nothing.
@@ -17,6 +18,7 @@ An older person may be targeted by callers who ask them to install apps or enabl
 Watch them complete a real task, such as calling a friend or reading a bill, without helping. Note where they hesitate and change one thing at a time. A larger font that pushes a button off screen is a problem you only see in use. Their comfort decides which features stay; a perfectly configured phone they dislike will end up in a drawer. Revisit after two weeks, because needs change as confidence grows.
 
 === apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
+exc+: The accuracy limits of each tool are stated plainly so nobody over trusts them.
 desc+: Home examples are included too.
 exc+: Practical home examples are included.
 lead+: Setup takes a minute.
@@ -35,6 +37,8 @@ A toolbox app can make school experiments fun, such as measuring the slope of a 
 Sensors warm up and can drift. If a level reads differently after ten minutes in the sun, let the phone cool and recalibrate. After a drop, check readings against a known flat. A phone that consistently reads wrong in one direction may need repair, and a cheap spirit level is a more reliable companion in the meantime.
 
 === apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
+desc+: Bandwidth fixes and privacy habits for family and class calls are included.
+exc+: It ends with simple habits that protect personal information during calls.
 desc+: A checklist for hosts is included.
 exc+: A host checklist is included.
 lead+: Guests can usually join from a browser.
@@ -53,6 +57,8 @@ Ask who will maintain it, what happens during an outage and how many people will
 Summarise decisions aloud, name who does what and by when, and end for everyone so no one stays connected accidentally. Send notes within the day. Clear the room name from shared calendars if it was temporary, so it cannot be reused by strangers.
 
 === apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
+desc+: Safe habits for official sources and checksums are explained throughout.
+exc+: Each method relies on official sources and a simple integrity check.
 desc+: Command examples are included.
 exc+: Command examples are included too.
 lead+: No paid accelerator is needed.
@@ -130,13 +136,11 @@ Some servers return errors when a client opens many connections at once, or slow
 ## Keeping a Download Log
 For work or study, note the file name, source page, date, size and hash in a simple sheet. It answers later questions about where something came from and whether it was altered. When a project releases a security update, the log tells you which installers on your disk are outdated and should be deleted. It takes under a minute per file and pays back the first time something behaves strangely.
 === apps/best-android-accessibility-apps-screen-reader-live-captions-magnifier
-desc+: Helpful for families.
 ## Related Guides
 If small keys are the problem, [[apps:best-open-source-keyboard-apps-android|open source keyboards]] can offer larger layouts without sending what you type online. For reading documents, see [[apps:best-pdf-reader-and-scanner-apps|PDF reader and scanner apps]], and for spoken translation [[apps:best-offline-translation-apps-without-google|offline translation tools]] can help in another language.
 ## A Monthly Check In
 Once a month, ask three questions: what was hard this week, what did you avoid doing on the phone, and what do you want to do next. The answers point to the next setting to try or the next skill to practise. Clear out apps that were installed and never used, confirm that emergency contacts are still correct, and check that the accessibility shortcut still works after updates. Keep the visit short and friendly. Confidence grows when the person decides what to learn, and the helper follows rather than takes over the screen.
 === apps/best-free-measurement-toolbox-apps-android-ruler-level-compass
-exc+: Limits are clear.
 ## Related Guides
 For navigating beyond what a compass can tell you, see [[apps:best-offline-vector-map-apps-android|offline map apps]]. For more open source utilities that respect permissions, browse [[apps:best-open-source-android-apps-f-droid|the F-Droid app guide]]. If you keep measurements and receipts for a home project, [[apps:best-note-taking-apps-android|note taking apps]] keep them together with photos, and [[apps:best-android-file-manager|a file manager]] helps you find them later.
 ## Planning a Small Home Project
@@ -144,8 +148,6 @@ Draw the room on paper before measuring anything. Mark each wall, window and doo
 ## Teaching Others to Measure
 Show how to start a tape at zero rather than at the worn end hook, how to read at eye level and how to call out numbers clearly while someone writes them. Have the learner repeat the reading back. The phone apps can sit beside this as a cross check, not a substitute, and the habit of confirming figures carries over to cooking, sewing and repairs.
 === apps/best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives
-desc+: Simple and practical.
-exc+: Plain advice.
 ## Related Guides
 For helping a participant with their computer, see [[apps:best-self-hosted-remote-support|remote support tools]] or compare [[apps:best-encrypted-messaging-apps|encrypted messaging apps]] for small groups. To capture a tutorial without a live audience, [[apps:best-open-source-screen-recording|screen recording tools]] work well, and [[apps:best-free-teleprompter-apps-creators|teleprompter apps]] help a presenter keep to time. If calls drop on your laptop only, check [[how-to:how-to-fix-slow-wifi-one-device-only|the single device Wi-Fi fix]].
 ## Writing Meeting Rules People Follow
@@ -153,8 +155,6 @@ Keep rules to four lines and show them on the first slide: mute when not speakin
 ## Accounting for Time Zones
 When participants are far apart, give the time in one named zone and link to a converter, or send a calendar invite that adjusts itself. Rotate inconvenient hours so the same people are not always up late. Record a short summary for those who cannot attend, and keep the decision log in a shared document so nobody depends on memory.
 === apps/best-free-download-manager-apps-aria2-jdownloader-resume-downloads
-desc+: Practical and safe.
-exc+: Plain advice.
 ## Related Guides
 To move fetched files between your own devices without the cloud, see [[apps:best-cross-platform-clipboard-file-drop|local file transfer tools]] or keep folders aligned with [[apps:best-open-source-cloud-sync-apps-android|file sync apps]]. Archives often arrive compressed, so [[apps:best-open-source-archive-zip|open source archivers]] are worth having, and [[how-to:how-to-verify-usb-bootable-iso|verifying and writing an ISO]] covers the next step for operating system images.
 ## Understanding Where the Time Goes

@@ -1,4 +1,6 @@
 === tech/websockets-vs-server-sent-events-vs-long-polling-explained
+desc+: Reconnection, proxies and security checks are treated as first class concerns.
+lead+: Begin with the simplest method that works and change only when measurements demand it.
 desc+: A worked progress bar example and a deployment checklist are included.
 exc+: A worked progress bar example and a deployment checklist help you ship it safely.
 lead+: A worked example further down shows how little code a one way progress feed really needs.
@@ -17,6 +19,7 @@ Validate the origin on every upgrade or stream request, authenticate before send
 Some corporate proxies break streaming or upgrades. Libraries that try WebSocket then fall back to polling hide the difference, at the price of extra code and complexity. If your audience includes such networks, decide early and test from one. Otherwise, a clear message asking the user to retry may be enough. Whatever you choose, make the core feature work without live updates, for example by offering a refresh button, so a blocked channel never leaves the user stuck with no way forward.
 
 === tech/utf-8-unicode-character-encoding-explained-mojibake-fix
+lead+: Once you find the faulty layer, correct its setting and test again.
 desc+: A worked diagnosis of a broken name field shows how to find the guilty layer.
 exc+: A worked diagnosis of a broken name field shows how to locate the faulty layer quickly.
 lead+: A worked diagnosis further down shows how to find which layer corrupted a name in a real application.
@@ -70,9 +73,7 @@ The minimum MTU that IPv6 links must support is larger than in IPv4, and because
 ## Explaining It to Others
 Think of a parcel that will not fit through one narrow door on the route. If the doorman sends a note back with the size, the sender packs smaller parcels and everything arrives. If the note is thrown away, the sender keeps trying the same large parcel and nothing gets through, while small letters pass without trouble. That picture explains most cases and helps non specialists understand why the fix is a number.
 === tech/websockets-vs-server-sent-events-vs-long-polling-explained
-desc+: Plain advice.
 exc+: Honest trade offs are stated.
-lead+: Start simple.
 ## Message Design
 Whichever channel you use, design the messages before the transport. Give each one a type, an identifier, a timestamp and a small payload. Version the format so that old clients ignore fields they do not know instead of crashing. Prefer sending the current state of a thing over a change instruction when possible, since a client that missed one update is then repaired by the next. Keep messages small and compress only if measurements show a benefit, because compression costs memory for every open connection. Document which events exist in the same place as your API reference, with an example of each, so front end and back end developers share one source of truth and do not guess.
 ## Testing Under Real Conditions
@@ -80,7 +81,6 @@ Laptop testing on fast Wi-Fi hides most problems. Throttle the network in develo
 ## Cost Planning
 Ten thousand idle connections consume memory even when nothing is sent. Estimate per connection memory on your stack, multiply by peak users and add headroom. Managed services charge by connection time or messages, so read the pricing and model a busy day. Sometimes a polite poll every thirty seconds is cheaper and perfectly adequate, and choosing it is good engineering rather than a failure of ambition.
 === tech/utf-8-unicode-character-encoding-explained-mojibake-fix
-lead+: Then fix it.
 ## Encodings You May Still Meet
 Older systems exported files in regional single byte encodings, and some banking or government feeds still do. UTF-16 appears in certain Windows tools and programming language internals, using two or four bytes per code point, and often starts with a byte order mark. When you receive a file of unknown origin, do not guess silently. Inspect the first bytes, try decoding with the likely candidates on a copy and confirm with someone who can read the language that the result makes sense. Convert once to UTF-8 at the point of entry and record the source encoding beside the import job, so the next delivery is handled the same way and nobody repeats the detective work.
 ## Names, Addresses and Respect

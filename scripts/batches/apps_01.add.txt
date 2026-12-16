@@ -51,6 +51,7 @@ Set the screen to lock quickly, hide notification previews and avoid journal wid
 Choose open formats. Name files by date so they sort correctly. Store a short note explaining how to open them and where the key lives. In five years you will thank yourself, or a family member you choose may need instructions. Review the backup once a year on a fresh device to make sure nothing silently broke.
 
 === apps/best-gym-workout-tracker-apps-android-offline-open-source
+desc+: Export options matter too, so your training history stays yours.
 desc+: Beginners and regular lifters can use it.
 exc+: Beginners and regular lifters can use it.
 lead+: No subscription is needed.
@@ -172,5 +173,4 @@ Many trackers show calories burned. Treat these as rough estimates, since they d
 === apps/best-private-journal-diary-apps-encrypted-offline
 Review these arrangements once a year so they stay accurate.
 === apps/best-gym-workout-tracker-apps-android-offline-open-source
-desc+: Easy.
 exc+: Now.

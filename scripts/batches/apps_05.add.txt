@@ -55,6 +55,7 @@ If signing requests land in spam, people will not sign. Use a proper sending ser
 ## Migrating or Leaving a Service
 Before committing, check that you can export signed documents and audit records in bulk. Try it once. If a service raises prices or changes terms, you can then move without losing history. Store exports outside the platform as well, organised by year and counterparty. This single habit protects you more than any feature, because signed agreements often need to be produced long after the tool that collected them has changed or disappeared entirely from your list of subscriptions.
 === apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
+desc+: Layout advice helps players read your pages comfortably at a music stand.
 desc+: Sharing tips are included.
 exc+: Sharing tips are included as well.
 lead+: Start with eight bars.
@@ -147,7 +148,6 @@ If you find an error once everyone has signed, do not edit the file. Write a sho
 ## Reminders and Expiry
 Set a sensible expiry on requests and send one polite reminder. Old open requests clutter the system and can be signed long after terms have changed. Cancel those you no longer need. For renewals, set a calendar note a month before the end date, so you have time to send a fresh document rather than rushing it.
 === apps/best-free-music-notation-apps-musescore-lilypond-sheet-music
-desc+: It is practical.
 ## Fixing Common Notation Mistakes
 Beginners often write rhythms that do not add up to the bar length, which software may fill with rests you did not intend. Check each bar has the correct number of beats. Beam notes to show the beat clearly, not across it. Spell accidentals to match the key, writing a sharp where the line is rising and a flat where it falls, unless the harmony suggests otherwise. Place dynamics under the staff for instruments and above for voices. Add tempo at the start and wherever it changes. Slurs show phrasing, while ties join the same pitch, and confusing them is one of the most common errors a player will notice immediately.
 | Mistake | Fix |

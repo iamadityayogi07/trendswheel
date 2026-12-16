@@ -19,6 +19,7 @@ If someone sleeps beside you, agree on a sound and volume. A small speaker at th
 If you want help limiting late scrolling, see our [[apps:best-screen-time-app-blocker|screen time and focus apps]]. For journaling at night, the [[apps:best-private-journal-diary-apps|private journal guide]] gives a gentle method, and [[apps:best-android-stopwatch-pomodoro|timer apps]] can act as a simple meditation bell if you prefer not to install anything new.
 
 === apps/best-trip-itinerary-flight-tracker-apps-privacy-offline
+desc+: A short cleanup routine for after the trip is included too.
 desc+: A pre trip checklist is included.
 exc+: A checklist helps you pack and prepare.
 lead+: A little preparation at home saves stress at the airport.
@@ -37,6 +38,7 @@ Planning apps work for trains and road journeys too. Save tickets with QR codes 
 See [[apps:best-offline-navigation-dashcam|navigation and vehicle apps]] for driving, [[apps:best-offline-translation|offline translation apps]] for signs and menus, and [[apps:best-free-open-source-file-folder-encryption|folder encryption]] for keeping copies of documents safe on your device.
 
 === apps/best-shared-grocery-shopping-list-apps-offline-open-source
+desc+: A first month plan helps the whole household settle in.
 desc+: A first week plan helps you start.
 exc+: A first week plan helps the household start.
 lead+: Start simple and add features only when you miss them.
@@ -55,6 +57,7 @@ Not everyone enjoys apps. Offer a paper pad on the fridge that one person transf
 If you also track spending, the [[apps:best-budget-finance-apps-android|budget app comparison]] helps, and [[apps:best-open-source-diet-macro|diet and calorie trackers]] pair with meal planning. Keep permissions lean across all of them, since together they reveal a detailed picture of your household.
 
 === apps/best-free-astronomy-stargazing-apps-stellarium-offline-sky-maps
+desc+: Advice for cold nights and sharing the sky with children is included.
 desc+: A first night plan is included for beginners.
 exc+: Beginners get a simple first night plan.
 lead+: You can learn the basics in one evening.
@@ -133,14 +136,12 @@ exc+: Setup takes very little time and effort.
 ## Related Reading
 For quiet focus during the day, our [[apps:best-android-stopwatch-pomodoro|interval timer apps]] can mark work and rest, and [[apps:best-offline-music-player-apps-android-flac|offline music players]] can loop your own calm tracks. If late notifications keep waking you, the [[how-to:how-to-manage-android-notification-channels|notification channel guide]] shows how to silence the noisy ones while keeping urgent calls.
 === apps/best-trip-itinerary-flight-tracker-apps-privacy-offline
-desc+: Easy steps.
 exc+: Each step is easy to follow.
 ## A Worked Example
 Imagine a four day city trip. The timeline lists the outbound flight with its terminal, a train from the airport with the station name, the hotel check in after two, two museum bookings with QR codes and the return flight. Offline maps cover the city, and the hotel is pinned. Passport copies sit in an encrypted folder. A friend receives the summary. On day two the museum changes its entry time, and the confirmation is updated in the note in seconds. On the return, the airline app warns of a gate change before the screen does. Nothing relied on a single app or a live connection, and the whole setup took one evening.
 ## Luggage and Belongings
 Put a name and phone number inside and outside each bag, photograph the contents for claims, and keep medicines and chargers in hand luggage within the airline's rules. A small tracker tag can help locate a delayed bag, but it does not replace reporting it at the desk. Note the tag number from your baggage receipt in your timeline. If your bag is missing, file the report before you leave the airport and keep the reference.
 === apps/best-shared-grocery-shopping-list-apps-offline-open-source
-desc+: Templates save effort.
 ## Festival and Bulk Shopping
 Large shopping days deserve their own list. Start a week ahead and add items as you remember them. Split into perishables to buy late and staples to buy early. Assign items to people if several are shopping, using initials next to each line. Set a rough budget and tick expensive items off first. After the event, copy the list, delete what went unused and keep it for next year. Over a few seasons your festival list becomes accurate, and you avoid both running out and buying twice.
 ## Ordering Online From the Same List
@@ -148,7 +149,6 @@ If you order groceries online, keep the list open beside the store site. Add ite
 ## Keeping the List Calm
 Turn off notifications for every change, which quickly become noise. A single daily summary or none is enough. Clear finished items so the screen stays short. If an item sits unticked for weeks, ask whether anyone really wants it. A short list is easier to shop from and more likely to be read.
 === apps/best-free-astronomy-stargazing-apps-stellarium-offline-sky-maps
-desc+: Practical tips help.
 exc+: Practical tips are included for cold nights.
 ## Photographing the Sky With a Phone
 Many phones have a night mode that can capture stars if held completely still. Use a tripod or lean the phone against a solid object, set a timer to avoid shake and choose the longest exposure offered. The Moon needs the opposite: lower the exposure so it is not a white blob. Do not expect telescope quality. The goal is a memory of the night. Keep the screen dim and in red mode, and finish your observing before taking photos, because the bright preview will spoil your dark adaptation for a while.
@@ -160,17 +160,14 @@ Pick one target for each month, such as a planet at opposition, a meteor shower 
 ## A Gentle Way to Stop Using an App
 If a tool starts to feel like a chore, or you feel pressured by streaks, delete it and keep the practice. Sit for five minutes with a kitchen timer and a fan running. Many people find that after learning the basic routine they no longer need guidance. Keep one sound file saved for difficult nights and let the rest go. The measure of success is how you sleep and cope in daytime, never the number of sessions recorded on a screen. Return to an app only if it clearly helps again.
 === apps/best-trip-itinerary-flight-tracker-apps-privacy-offline
-desc+: Simple.
 ## Questions to Ask Before Booking
 Read change and cancellation terms before paying, not after a delay. Check baggage allowances, airport transfer times and whether your connecting flight is on one ticket, since separate tickets may not protect a missed connection. Note the name on each booking exactly as it appears on your identity document. Save the terms with the confirmation in your planner. A minute spent reading at booking saves an argument at the desk, and it tells you which parts of your plan are flexible if something changes on the way.
 ## Keeping Family Informed Without Constant Tracking
 A shared timeline and an agreed check in are usually enough. If someone wants live location, set it to expire at the end of the trip and tell them when it stops. Constant tracking drains battery and can feel intrusive. Decide together what counts as an emergency and who to call first, so a missed message is not treated as a crisis.
 === apps/best-shared-grocery-shopping-list-apps-offline-open-source
-desc+: Kids can help.
 ## A Month of Improvement
 In week one, everyone adds items and you notice gaps. In week two, reorder categories to match your store and add the staples template. In week three, try planning a few meals and let ingredients fill the list. In week four, review what was wasted or bought twice and adjust. By the end of the month the list should save you at least one extra trip. If it does not, simplify rather than adding features. The best system is the one the household keeps using without being reminded, even on a busy evening.
 === apps/best-free-astronomy-stargazing-apps-stellarium-offline-sky-maps
-desc+: Beginners welcome.
 ## Common Beginner Mistakes
 Trying to see everything in one night leads to cold frustration. Choose two or three targets. Checking a bright phone every minute ruins night vision, so read the plan before you go out. Buying a large telescope first often ends with it gathering dust; binoculars and patience teach more. Expecting colour photographs through an eyepiece disappoints, since faint objects look grey to the eye. Set modest goals and you will enjoy the quiet, the slow turning of the sky and the small thrill of finding an object by yourself. See our [[apps:best-offline-translation-apps-without-google|offline translation guide]] if you use star charts in another language.
 === apps/best-shared-grocery-shopping-list-apps-offline-open-source

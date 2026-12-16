@@ -17,6 +17,8 @@ Apply the skill in low pressure tasks first, such as notes and drafts. Learn sho
 Let them choose the game, celebrate clean fingers rather than high scores and stop while they still want more. Ten minutes twice a week is a fine start. A keyboard cover that hides letters can be a fun challenge once positions are familiar, but never force it. Skill that comes with enjoyment stays.
 
 === apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
+desc+: Each option keeps your documents on hardware that you personally control.
+lead+: Match the tool to how often you need it and who else will use it.
 desc+: Command examples are included.
 exc+: Useful command examples are included.
 lead+: No account is needed.
@@ -35,6 +37,8 @@ For a single merge, a desktop app is quicker than maintaining a server. A server
 If you assemble the same packet every month, save a short script with qpdf commands and run it on a folder. Check the output page count automatically and name the file with the date. Test with harmless files first and keep the script with a note explaining what it does, so you can adjust it later without guessing.
 
 === apps/best-free-teleprompter-apps-creators-offline-scrolling-script
+desc+: A second person, a remote or a keyboard can control the scroll.
+lead+: Record one short test take first, then adjust the speed until it sounds natural.
 desc+: A simple practice routine is included.
 exc+: Simple practice steps are included.
 lead+: A phone or tablet is enough to start.
@@ -53,6 +57,9 @@ Read the script three times: once silently, once aloud slowly and once with the 
 Lenses reflect screens. Tilt the frames slightly, raise the lamp and reduce screen brightness. If reflections persist, move the screen a little to one side and lower the camera angle until the glare disappears, then test a short clip before recording everything.
 
 === apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
+desc+: It closes with a manageable routine for adding one story at a time.
+exc+: A steady monthly routine keeps the research moving without overwhelming anyone.
+lead+: A single recorded conversation this month is a worthwhile place to begin.
 desc+: A first weekend plan is included.
 exc+: A first weekend plan is included.
 lead+: You can begin with a single conversation.
@@ -157,7 +164,6 @@ Name files with the date first, then the subject and a version, for example year
 === apps/best-free-teleprompter-apps-creators-offline-scrolling-script
 desc+: Common mistakes are covered.
 exc+: Common mistakes are covered too.
-lead+: Test one take first.
 ## Measuring Improvement
 Record the same one minute script once a month and compare. Listen for filler words, rushed endings and flat tone. Watch your eyes and shoulders. Ask one honest friend whether it sounds like you. Count how many takes it takes to get a clean section; a falling number shows that writing and delivery are improving together. Keep the clips in a folder with the month in the name, so progress is visible when it feels slow.
 ## When Not to Use a Prompter
@@ -166,9 +172,6 @@ For reaction videos, live conversations and personal stories, notes or memory of
 Long scripts strain a dry throat. Drink water, warm up with a few sentences and breathe at punctuation marks. Record the hardest section early in the session while your voice is fresh. If you get hoarse, stop for the day; forcing it makes the recording worse and can irritate your vocal folds for longer.
 === apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
 md: Record family history privately with Gramps and other free genealogy apps, with GEDCOM export, source citations, photo handling, privacy and backups.
-desc+: Simple steps are included.
-exc+: Simple steps are included.
-lead+: Do it this month.
 ## A Monthly Rhythm
 Family history grows best in small, regular steps. Choose one evening a month. Add one relative's details, scan five photographs, and note one question to ask at the next call. Export the file and copy it to the second drive before closing. Twice a year, send a short summary to cousins with the gaps you hope they can fill. People enjoy answering a specific question far more than a general request for information. After a year you will have dozens of verified entries, a set of labelled photographs and several stories that would otherwise have faded, without any weekend being consumed by the project.
 ## Handling Sensitive Discoveries
@@ -178,28 +181,21 @@ lead+: Start today with ten minutes.
 ## Choosing Practice Text
 Random letter drills build finger memory, but they can be dull and do not teach the rhythm of real words. Mix in common words, then sentences from books or your own notes. If you write emails, practise typical openings and closings. Students can type a paragraph from a textbook and check it against the original, which also helps revision. Avoid copying text that contains private information into websites that save results.
 === apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
-desc+: Steps are practical.
 ## Questions Before You Send a File
 Run through a short check before attaching anything. Does the file contain only the pages the recipient asked for? Have you removed pages with account numbers that are not needed? Is the file name neutral and free of private details? Can it be opened without a password you forgot to send? Is the size within their limit? Have you searched the text for any hidden words you meant to remove? Six short questions take a minute and prevent most awkward follow up messages, including the worst kind, where you realise that an entire bank statement was attached when one line would have been enough. Keep a copy of what you sent, with the date and recipient, in case it is disputed later.
 ## A Note on Archiving
 For documents you must keep for years, export to the archival PDF format if your tool offers it, which embeds what is needed to display the file later. Check it opens in a second viewer and store two copies in separate places. Review the archive once a year and move files to new media before old drives fail.
 === apps/best-free-teleprompter-apps-creators-offline-scrolling-script
-desc+: Easy.
-lead+: Then adjust.
 ## A Checklist Before You Press Record
 Silence the phone and computer, close notification apps and put a sign on the door. Check battery and storage space, since running out mid take is frustrating. Confirm the lens is clean and the frame is level. Make sure the script starts at the top and the speed is set to yesterday's comfortable value. Test the microphone with one sentence and play it back. Set a glass of water within reach but out of frame. Finally, take one breath and begin slightly slower than feels natural, because nerves push everyone to rush the first lines.
 ## Keeping a Settings Card
 Write your best font size, speed, distance and lamp position on a small card or note. The next session then starts in minutes instead of half an hour of fiddling. Update it when you change rooms or devices. Creators who record weekly find this single habit saves more time than any feature, because consistency of setup produces consistency in the final video.
 === apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
-desc+: Begin today.
-lead+: It is worth it.
 ## Using the Tree at Family Gatherings
 Print a large chart with blank spaces and lay it on a table at a wedding or festival. People will correct spellings, add missing children and remember stories when they see names together. Keep a pen and a notebook nearby, and record who said what. Offer to scan photos on the spot with your phone and return the originals immediately. Afterwards, enter the new details within a few days while they are fresh. This turns research into a shared activity and often fills gaps that months of searching records could not.
 ## Children and the Family Story
 Show children their place on the chart and one photograph of each great grandparent you can find. Ask them what they would like to know. Let them record a short question to an elder and listen to the answer together. A child who has asked one question is more likely to keep the archive alive than one who is simply handed a file years later.
 === apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
-desc+: Private.
-lead+: Choose what fits.
 If you are unsure which tool to keep, try all three on the same harmless sample and time each job. Keep the one you can use without reading instructions again next month, since that is the one you will actually reach for when a deadline arrives.
 === apps/best-free-teleprompter-apps-creators-offline-scrolling-script
 ## Working With a Second Person
@@ -208,6 +204,5 @@ If a friend can help, let them run the scroll while you speak. They follow your 
 ## Choosing What Not to Record
 You do not need every distant cousin. Decide the scope of your tree, such as direct ancestors and their siblings, so the work stays manageable and accurate. Add wider branches only when someone asks or offers reliable information. A focused tree with sources and stories is more valuable than a huge one full of guesses copied from strangers. You can always widen it later, and narrowing the scope now makes it far more likely that the entries you do make will be checked, complete and worth handing on.
 === apps/best-free-pdf-merge-split-compress-toolkit-apps-stirling-pdf-pdfsam
-desc+: Tested.
 === apps/best-free-family-tree-genealogy-apps-gramps-offline-gedcom
 Then keep going at your own pace, one careful entry at a time.
