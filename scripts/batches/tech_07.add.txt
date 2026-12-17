@@ -1,0 +1,185 @@
+=== tech/oidc-vs-saml-single-sign-on-explained
+desc+: Setup errors are covered.
+exc+: A closing checklist helps you review an existing integration for the weaknesses that attackers actually look for.
+lead+: The sections below walk through both flows.
+## Initiated by Whom
+In a flow started by the application, the app creates a request with an identifier and later checks that the response answers it. SAML also permits the identity provider to send an assertion without any request, which is what happens when a user clicks an app tile in a company portal. That is convenient and harder to secure, because there is no request to match. If you must accept it, shorten the validity window, remember used assertion identifiers until they expire and never let the accompanying return address send the user to an arbitrary site.
+## Claims, Attributes and Roles
+Beyond identity, providers send names, groups and roles. Decide which system is authoritative for permissions. Mapping provider groups to application roles is convenient, but a renamed group can silently remove or grant access. Keep the mapping explicit, log changes and default to the lowest privilege when an expected attribute is missing. Very large group lists can also exceed header or cookie limits, so request only those you use.
+## Multiple Customers
+A business application often connects a different identity provider for each customer. Choose the provider from something the user types or visits, such as their email domain or a dedicated address, and keep every customer's keys, issuer and allowed domains separate. A response from one customer's provider must never be able to create a session in another customer's account. Test that case explicitly; it is the mistake with the worst consequences.
+## Break Glass Access
+If the provider is unavailable or misconfigured, administrators can be locked out of everything at once. Keep a small number of protected local accounts with strong unique passwords and a second factor, store them securely, alert on their use and test them occasionally.
+## Reading a Failing Login
+Browser developer tools show the redirects. Note the parameters sent and the error returned, but never paste live tokens or assertions into public websites to decode them, since they may grant access until they expire. Decode them locally or use your provider's own diagnostic tools.
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+desc+: Examples are included.
+exc+: A worked growth story shows the three used together over several years.
+lead+: The sections below compare them with examples.
+## Estimating Before You Build
+Write down current rows, growth per month, writes per second at peak and the size of the working set that needs to stay in memory. Project two years ahead. A single well configured server handles far more than many teams expect, and the projection often shows that replicas and a partitioned history table are enough. If the numbers do point to sharding, you have time to choose the key carefully instead of in the middle of an incident.
+## Multi Primary Replication
+Some systems let several nodes accept writes. That helps with geography and failover, but two nodes can change the same row at once. The database must then pick a winner or merge, and simple last write wins can silently discard a change. Use it only when the data model tolerates conflicts or a clear resolution rule exists.
+## Reading From Replicas Safely
+Separate queries by how fresh they must be. Reports and search pages can tolerate seconds of delay. Payment balances and permission checks usually cannot. Make the choice explicit in code, for example by naming the connection, so that a new developer does not send a sensitive read to a lagging copy by accident. Alert when lag exceeds what the product can accept.
+## Moving to Shards Without Downtime
+A common approach is to copy existing data to the new layout, apply ongoing changes so the copy stays current, verify that both match, switch reads and then writes, and keep the old system until confidence is high. Each step needs a way back. Practise on a copy of production and time it.
+## The Largest Customer Problem
+With tenant based sharding, one very large tenant can outgrow a shard by itself. Plan how to move a single tenant to its own server, or how to split it on a secondary key, before it happens. Routing through a lookup table rather than a fixed formula makes such moves much easier.
+## Operational Readiness
+Dashboards should show each shard separately. An average across ten shards can hide one that is failing. Runbooks should say what users experience when one shard is down and whether the rest of the service keeps working.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+desc+: Failure cases are covered.
+exc+: It also covers the small design habits that prevent the most common production surprises.
+lead+: The sections below show how each behaves when things fail.
+## Choosing Partition Counts
+In a log system, the number of partitions caps how many consumers in one group can work in parallel. Too few limits throughput; too many adds overhead and slows recovery. Adding partitions later changes which partition a key maps to, which can break ordering for that key during the change. Estimate peak rate and the time one consumer needs per message, then leave headroom.
+## Rebalancing Pauses
+When consumers join or leave a group, partitions are reassigned and processing can pause. Long processing steps may cause a consumer to be judged dead and removed, triggering repeated rebalances. Keep handling time within the configured limits, move very slow work to a separate queue and use cooperative assignment where your client supports it.
+## Message Size
+Brokers work best with small messages. For a large file, store it in object storage and send a reference with a checksum. This keeps the broker fast and lets consumers fetch the data only if they need it. Set access controls so that the reference alone is not enough to read sensitive files.
+## Delayed and Scheduled Work
+Reminders and retries need delays. Some brokers offer delayed delivery through features or plugins; logs usually need retry topics with increasing waits or an external scheduler. Do not make a consumer sleep while holding a message, since that blocks everything behind it.
+## Tracing a Message
+Give every message an identifier and carry a correlation identifier from the original request. Log both at production, consumption and failure. When a customer asks why an email never arrived, you can follow one path instead of guessing. Without this, asynchronous systems are very hard to debug.
+## Testing Failure Deliberately
+Kill a consumer while it is processing, restart the broker in a test environment and send the same message twice. Confirm that nothing is lost and nothing is applied twice. These three tests find most mistakes before users do.
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+desc+: Failure modes are covered.
+exc+: Deployment advice explains how to release without dropping requests.
+lead+: The sections below compare both and show what to configure.
+## Slow Start
+A newly added server has cold caches and unfinished initialisation. If the balancer immediately gives it a full share, especially with least connections, it can be overwhelmed and fail its health check. A slow start setting increases its share over a short period. Readiness checks should also pass only after the application is really able to serve.
+## Idle Timeout Mismatches
+If the balancer keeps a connection open for longer or shorter than the backend expects, one side may close it just as the other sends a request, producing occasional errors that are hard to reproduce. A common rule is to make the backend keep idle connections open longer than the balancer does. Check the defaults of both and set them explicitly.
+## Overload Behaviour
+When every server is busy, queueing requests forever makes things worse. Limit connections per backend, return a clear error early and let clients retry with backoff. Shedding some load keeps the rest of the users served. Decide which requests matter most, such as checkout ahead of recommendations.
+## Security at the Edge
+The balancer is a natural place to enforce modern TLS versions, limit request sizes and apply rate limits. Restrict backends so they accept traffic only from the balancer, otherwise attackers can bypass those controls by connecting directly. Keep the management interface off the public internet.
+## Testing a Failover
+Stop one backend during a quiet period and watch error rates and response times. Then stop the active balancer if you run a pair. Note how long recovery takes and whether sessions survive. A redundancy that has never been exercised is an assumption.
+## Cost Considerations
+Managed balancers charge for hours and traffic, while self run ones cost staff time. Compare both with your actual volume, and include the effort of certificate renewal, upgrades and on call duty.
+=== tech/oidc-vs-saml-single-sign-on-explained
+exc+: Real failure messages are translated into plain causes.
+lead+: Then they turn to security and troubleshooting.
+## Choosing Token and Session Lifetimes
+Short token lifetimes limit the damage from theft but mean more frequent renewal. An ID token is meant to be consumed at login and can expire within minutes. Your application session may last hours. Refresh tokens, if you use them, are far more sensitive: keep them on the server, rotate them on use and revoke them when a user signs out or changes credentials. For administrative areas, ask the provider for a fresh authentication before a risky action, so that a laptop left unlocked is not enough.
+## Consent and Onboarding
+When connecting a customer, exchange exact values in writing: entity or client identifiers, redirect or consumer addresses, signing certificate or discovery address and the attributes you expect. A shared form prevents long email threads. Test with one user before enabling the whole organisation, and agree who to call when a certificate is about to expire.
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+exc+: It also explains what each choice asks of the team that must operate it.
+lead+: Each section notes the cost as well as the benefit.
+## Connection Pooling
+Many slowdowns blamed on database size are really connection exhaustion. Each connection consumes memory on the server, and hundreds of application processes can open thousands. A pooler sits between them and shares a smaller number of real connections. Set the pool size from measurement, not guesswork, and watch for queries that hold a connection while waiting on something external. This single change sometimes removes the pressure that was driving talk of sharding.
+## Caching Alongside Replicas
+A cache in front of the database absorbs repeated reads, but it brings its own staleness. Decide how entries expire or are invalidated when data changes. Guard against many requests rebuilding the same expired entry at once. Treat the cache as disposable: the system should survive, more slowly, if it is emptied.
+## Archiving Old Data
+Not all rows need to live in the hot database. Move finished orders or old logs to cheaper storage with a clear retention rule, keep them queryable for audits and delete what you are no longer permitted to keep. A smaller primary means faster backups, faster restores and fewer reasons to split it.
+## Reviewing the Choice
+Revisit capacity numbers every quarter. Growth that was forecast may not arrive, and a new feature can change the write pattern completely. A short written review prevents both premature complexity and sudden emergencies.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+exc+: Each pattern is explained with the trade it asks you to accept.
+lead+: The design habits apply to either tool.
+## Retention and Storage
+A log keeps data for a time or size limit whether or not anyone read it. Set retention long enough to recover from a consumer outage, including weekends and holidays, and monitor disk space. Some topics can instead keep only the latest value per key, which suits current state such as a user's settings. A queue broker, by contrast, grows only when consumers fall behind, and a long backlog there can strain memory and disk, so set limits and alerts.
+## Priorities and Fairness
+If one noisy producer floods a shared queue, everyone else waits. Separate queues or topics by importance or by tenant, and give urgent work its own consumers. Priority features exist in some brokers, but separate queues are easier to reason about and monitor.
+## Documenting Contracts
+Write down, for each queue or topic, who publishes, who consumes, what the message means, how long it is kept and what happens on failure. A one page table saves hours when something breaks at night and stops teams from removing a field that another service quietly relies on.
+## Starting Small
+Introduce one asynchronous flow, such as email sending, and run it for a while. Learn how you monitor, retry and replay before moving critical payments or inventory onto messaging. Confidence earned on a low risk path is worth more than a large design on paper.
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+exc+: Each setting is linked to the symptom it causes when wrong.
+lead+: Practical settings follow the comparison.
+## Logging That Helps During an Incident
+Record the chosen backend, the status code, the time spent waiting for the backend and the total time for every request at layer 7, or connection duration and bytes at layer 4. Add a request identifier and pass it to the application. When users report intermittent errors, these fields show within minutes whether one server, one path or one client network is responsible.
+## Protocol Upgrades
+HTTP/2 and HTTP/3 change how many requests share a connection. A balancer may speak a newer protocol to clients and an older one to backends, or the reverse. Check which combination you run, since it affects connection counts and how evenly work spreads. For UDP based HTTP/3, confirm that the balancer and firewalls handle it, and that clients can fall back.
+## Session Draining for Long Connections
+A WebSocket may stay open for hours, so waiting for it to finish is unrealistic. Set a maximum drain time and have clients reconnect automatically with a short random delay, which prevents all of them returning at once. Design the application so that reconnecting restores state quietly.
+## Review Before Launch
+Confirm health checks fail when the application cannot serve, draining is enabled, timeouts are consistent, forwarded headers are trusted only from the balancer and someone knows how to remove a bad server by hand.
+=== tech/oidc-vs-saml-single-sign-on-explained
+desc+: A test list is included.
+exc+: You will leave with concrete tests to run before users arrive.
+## Native and Single Page Applications
+Mobile and desktop apps cannot keep a client secret, because anyone can extract it from the installed package. Use the authorization code flow with PKCE and open the system browser rather than an embedded web view, so the user can see the real address and reuse an existing session. Register redirect addresses that only your app can receive, such as verified links. Single page applications running entirely in the browser face a similar problem with stored tokens: any injected script can read what the page can read. Many teams therefore place a small server side component in front, which performs the exchange and gives the browser only a secure, HTTP only cookie.
+## Calling Your Own APIs
+The ID token tells the client who signed in. It is not meant to authorise calls to your API. Request an access token intended for that API, and have the API validate its issuer, audience, expiry and scopes. Keeping the two tokens separate prevents a token issued to one application from being replayed against another service that happens to trust the same provider. Scope names should describe actions, such as reading invoices, so that a reviewer can tell what a client is allowed to do without reading code.
+## Audit and Monitoring
+Record sign in successes and failures with the provider, application, time and reason, without logging tokens. Watch for sudden rises in failures, logins from unusual places and accounts that were never deprovisioned. Review the list of connected applications periodically and remove integrations that no longer have an owner, since each one is a path into your accounts.
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+desc+: Costs are explained.
+exc+: A short comparison table sums it up for quick reference.
+## Failure Drills
+Scaling designs are only as good as their recovery. Once a quarter, stop a replica and confirm that reads move elsewhere without errors. In a test environment, stop the primary and time how long promotion takes, how many writes are lost and whether the application reconnects by itself. With shards, take one offline and check that only its customers are affected, and that the error they see is clear. Write the results down with the date. Surprises found in a drill are cheap; the same surprises during a real failure cost customers and sleep.
+## Communicating the Plan
+Product and support teams need to understand what a change in architecture means for users. A move to replicas may introduce brief staleness that support should recognise. A shard migration may need a short window of read only access. Explaining these in plain words ahead of time prevents confusion and builds trust. It also forces the engineering team to state the user visible effect of each step, which is a useful test of whether the plan is complete.
+## A Note on Managed Services
+Cloud providers offer replicas, automatic failover and partition management with a few settings. They remove much routine work, but the underlying behaviour remains: replicas still lag, a poor partition key still hurts and cross shard queries are still expensive. Read the service limits, especially maximum connections, storage and write throughput, before assuming the platform solves the design question for you.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+desc+: Monitoring is covered.
+## Ordering and Retries Together
+Retrying a failed message later can break ordering, because newer messages for the same key are processed in the meantime. If order matters, pause that key or partition until the failure is resolved, or make each event carry a version so that an older one arriving late is ignored. Choose which behaviour your business can accept. An address change applied out of order is harmless if only the newest version wins, while a sequence of account debits and credits may need strict order.
+## Capacity During Spikes
+A queue absorbs bursts only if consumers can catch up afterwards. Work out how long a backlog takes to clear at full speed. If an hour of peak traffic takes a day to drain, users will notice. Scale consumers automatically on backlog size where you can, within the limits of partitions and downstream databases, and protect those databases from being overwhelmed by the sudden catch up.
+## Security of Stored Messages
+Messages sit on disk, sometimes for days. Encrypt storage, restrict who can browse queues through management tools and avoid putting passwords or card numbers in payloads. Store a reference and let the consumer fetch the sensitive value from a protected source when needed, so that a copied log file reveals little.
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+desc+: Examples are given.
+exc+: A short review list closes the guide for your next release.
+## Choosing for Databases and Caches
+Database protocols are not HTTP, so layer 4 balancing or a protocol aware proxy is used. Writes must go to the primary, so a generic round robin across all nodes is wrong. Use a proxy that understands roles, or separate addresses for writing and reading, and confirm that failover updates them. Connection based balancing also means a few busy clients can concentrate load, so pooling on the application side helps.
+## Balancing Inside a Cluster
+Container platforms often give services a virtual address that spreads connections at layer 4. For gRPC and other long lived protocols this leads to uneven load, which a service mesh or client side balancing can fix by distributing individual requests. Decide whether that extra component is justified by measuring per instance load first.
+## Documenting the Path
+Draw the route a request takes from the browser to the application, including DNS, any content delivery network, the global balancer, the local balancer and the server. Note where TLS ends and which component adds each header. During an outage this drawing is the fastest way to decide where to look, and it often reveals an unnecessary hop or an unprotected direct route. See also [[tech:http-caching-headers-cache-control|caching headers]] for reducing load before it reaches the servers at all.
+=== tech/oidc-vs-saml-single-sign-on-explained
+## Keeping Dependencies Current
+Authentication libraries receive security fixes that matter more than most updates. Pin versions so builds are repeatable, subscribe to the project's advisories and upgrade promptly when a fix concerns signature or token validation. Remove unused protocol support from your configuration, since a feature you do not use can still be a way in. A yearly review of the whole login path, including certificates, redirect addresses and administrator accounts, catches drift that no single change would reveal.
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+desc+: Plan ahead.
+## A Quick Comparison to Remember
+If the complaint is that reads are slow and there are many of them, look at indexes, caching and then replicas. If one enormous table makes maintenance painful, partition it. If writes or storage exceed what one machine can do even after tuning, shard. If the fear is losing data or downtime, that is replication plus independent backups. Saying which sentence describes your situation, with a number attached, is usually enough to stop an argument about architecture and start a useful piece of work that the team can finish and measure.
+## Questions Before Sharding
+Can the busiest queries be answered from one shard? What happens to reports that need everything? How will a new shard be added at three in the morning? Who owns the routing table? If these have no answers, more preparation is needed before moving data.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+desc+: Practical examples are included.
+exc+: A closing example ties them together.
+## Migrating From Direct Calls
+Suppose a checkout service calls an email service directly and fails when email is slow. First, record the event in the same database transaction as the order. Second, publish it from that record to a queue. Third, move email sending into a consumer that checks whether this order's message was already sent. Fourth, watch the queue depth and dead letters for a week before removing the old direct call. Each step is reversible, and checkout stops depending on the health of the mail provider. The same pattern works for invoices, search indexing and notifications, which is why it is often the first thing teams move onto messaging.
+## Further Reading Inside This Site
+Caching and replay problems are easier to reason about once you understand how storage engines write data, which is covered in [[tech:content-addressable-storage-merkle|content addressed storage and deduplication]] and related explainers. For browsers that need live updates from these events, a server pushes them over an open connection, usually fed by the same consumer that processes the event, so that users see changes without reloading.
+## A Short Decision Record
+Write one paragraph stating the workload, the delivery guarantee you need, the retention period and who operates the broker. Revisit it after six months with real numbers.
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+desc+: Stay up.
+exc+: Start with health checks today.
+## Rate Limits and Fairness
+A layer 7 balancer can limit requests per client, per key or per path before they reach the application. Choose the identity carefully: many users can share one address behind a carrier or office network, so limiting by address alone may punish innocent people. Return a clear status and a retry hint, and log what was rejected. Combine edge limits with application limits, because the balancer does not know how expensive a particular request is for your database.
+## Compression and Buffering
+Balancers can compress responses and buffer slow clients, freeing backends sooner. Buffering should be disabled for streaming responses, server sent events and large downloads, or data will arrive in bursts or not at all. If a live feature works directly against a server but not through the balancer, buffering is the first thing to check, followed by timeouts.
+## Reviewing Logs After Release
+After each deployment, compare error rates and response times per backend for a few minutes. A single new instance with a bad setting stands out quickly this way, and you can drain it before most users notice anything at all.
+=== tech/oidc-vs-saml-single-sign-on-explained
+Put that review in the calendar with a named owner.
+## One Last Test
+Disable a test account at the provider and confirm it can no longer sign in to the application.
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+Write the answers down and date them.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+desc+: Stay reliable.
+Include the failure behaviour in that note: what happens when the broker is unreachable, who is alerted and how long producers may buffer before work is refused. These three answers prevent most arguments during a real outage and make the design review much shorter.
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+## Removing a Server by Hand
+Every team should know how to take one backend out of rotation without a deployment, whether through a configuration flag, an administration command or the cloud console. Practise it once, write the exact steps in the runbook and note how to put the server back. During an incident, a clear manual step is often faster and safer than waiting for automation to notice a partial failure.
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+Then share them with the team before any data moves.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+desc+: Learn it.
+Keep that note beside the code, so that the next engineer can find it without asking anyone.
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+Rehearsal also shows whether your dashboards reveal that the server is out, which matters more than the step itself. If nobody can tell, add that signal first, then repeat the exercise and confirm that the graph changes within a minute of the action being taken.
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+Review it again after the first incident, while the details are still fresh in everyone's mind.

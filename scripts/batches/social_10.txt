@@ -1,0 +1,313 @@
+=== social/discord-rtc-connecting-no-route-voice-fix
+title: Discord Stuck on RTC Connecting or No Route: Voice Chat Fix Guide
+mt: Discord RTC Connecting or No Route Error: How to Fix It
+md: Discord voice stuck on RTC Connecting or No Route? Check VPN, firewall, DNS, region and router settings in order to get your calls working again.
+kw: discord rtc connecting, discord no route error, discord voice not connecting, discord firewall udp, discord voice region, discord call fails wifi
+tags: Discord; Voice Chat; Networking; Troubleshooting; Firewall; Gaming
+alt: Four-stage Discord voice repair from restarting to network tests, firewall rules and router checks
+badge: VOICE FIX
+t1: Discord RTC or
+t2: No Route Error
+s1: Voice uses a different path than text, so test the network, firewall and
+s2: router in that order.
+card: Quick|First Steps|Restart app|Check status|Other channel
+card: Network|Path Checks|VPN off|Change DNS|Mobile data
+card: Allow|Firewall|UDP traffic|Antivirus|Router
+dt: Voice Connection Repair
+dsub: Restart, test another path, allow the traffic and adjust the router
+step: 1. Restart|Quit Discord fully|and reopen|Fresh Session
+step: 2. Isolate|Try mobile hotspot or|another server region|Fault Located
+step: 3. Allow|Permit UDP through|firewall and antivirus|Path Open
+step: 4. Tune|Restart router and|check QoS settings|Stable Call
+take: If a hotspot works, the fault is in your own network, not your account.
+desc: Text chat loads but the voice channel hangs on RTC Connecting or shows No Route. Voice uses real time traffic that firewalls, VPNs, routers, and some networks treat differently from web pages. This guide explains how to isolate the cause with a hotspot test, change voice region, check service status, allow Discord through Windows firewall and antivirus, handle school or office blocks, reset DNS and network settings, adjust router options, and fix microphone and permission issues that look like connection errors, so you can join calls reliably again.
+exc: These two errors look alarming but usually mean the voice connection cannot be established between your device and the server. This article gives a short sequence of tests that pinpoint whether the problem is the app, your computer, your router or the network you are on, then shows the matching fix for each and explains when nothing on your side will help.
+---
+If Discord is stuck on **RTC Connecting** or shows **No Route**, restart the app, turn off any **VPN or proxy**, check the service status and try another voice channel. Then test with a **mobile hotspot**. If that works, your network is blocking voice traffic: allow Discord in the **firewall and antivirus**, restart the router, change DNS and ask your network administrator if you are at school or work. Update audio drivers only if the call connects but you cannot hear.
+## What the Errors Mean
+RTC Connecting indicates the app is trying to set up the real time voice link. No Route means it could not find a path to the voice server. Text messages travel over ordinary web connections, which explains why chat works while voice fails.
+| Symptom | Likely area | First test |
+| Stuck connecting | Firewall or router | Hotspot |
+| No Route | Network block | VPN off |
+| Connects, no sound | Devices | Audio settings |
+| Drops mid call | Unstable link | Wired connection |
+## Quick Wins
+Quit the app fully from the system tray and reopen it. Update it. Check the status page for incidents. Join a different server or channel. If only one server fails, its region or settings may be the cause, and a moderator can change the voice region where the option exists.
+## Test With a Hotspot
+Connect the computer to your phone's hotspot and join the same channel. If it connects, your home, school or office network is responsible. If it still fails, focus on the computer.
+## VPNs and Proxies
+Disable VPN, proxy and custom network filters, then retry. Some VPN servers block or throttle voice traffic. If you need the VPN, try another location or protocol.
+## Firewall and Antivirus
+Allow Discord in the Windows firewall for private networks. Some security suites inspect or block traffic; add an exception and test. Do not leave protection disabled; test, then re enable and allow only what is needed.
+!fig Restart, isolate the network, allow voice traffic and tune the router.
+## DNS and Network Reset
+Set a reputable DNS resolver and flush the cache with ipconfig /flushdns in a command prompt. A network reset in Windows settings helps if other apps also behave strangely, though it removes saved networks. Our [[tech:dns-over-https|DNS privacy guide]] explains resolvers.
+## Router Settings
+Restart the router and modem. Update firmware. If there is a quality of service feature, check that it is not deprioritising voice. Avoid double NAT where possible, for example two routers in a row. Do not open ports blindly; voice normally works without forwarding.
+## School and Office Networks
+Managed networks often block the protocols voice needs. Ask the administrator. Using a tunnel to evade policy can break rules and have consequences.
+## Audio Device Checks
+If the call connects but you cannot hear or speak, choose the right input and output devices in voice settings, check permissions for the microphone, raise volume and test with the built in microphone test. Bluetooth headsets switch profiles and lower quality. See [[how-to:fix-bluetooth-audio-stutter-delay|Bluetooth audio fixes]].
+## Quality of Service Option
+The app has a setting that marks packets with high priority. Some routers handle this badly. Turn it off and retry.
+## Mobile App
+Check microphone permission, turn off battery saving for the app and switch between Wi-Fi and mobile data. Restart the phone if audio routing is confused.
+## Echo and Noise Features
+Noise suppression or echo cancellation can cut voices. Toggle them while testing. They are not connection problems.
+## Collect Details If It Persists
+Note the time, server, region, network and whether the hotspot worked. Debug logging in the app can help support. Share only what support requests.
+## What You Cannot Fix
+A provider outage or routing problem between your ISP and the service needs their action. Report it with your notes and try again later.
+## A Worked Example
+A player gets No Route at a friend's flat. Hotspot works. The router's parental filtering was blocking voice. After adjusting the filter's allowed apps, calls connect.
+## Keeping Calls Stable
+Use a cable where possible, close heavy downloads during calls, keep drivers updated and restart the router occasionally.
+## Account Safety While Troubleshooting
+Do not download unofficial voice fix programs. Token stealing tools are often disguised that way, as described in [[social:discord-token-stealers-qr-login|our token theft guide]].
+## A Short Summary
+Restart, status, VPN off, hotspot test, firewall, router, audio devices, support.
+## Related Guides
+See [[social:discord-voice-end-to-end-encryption|Discord voice encryption]], [[social:discord-server-verification-bots|verification bots]] and [[how-to:fix-windows-11-wifi-connected-no-internet|Wi-Fi connected but no internet]].
+???
+Why does text work but not voice? :: Voice uses different real time traffic that may be blocked.
+Is No Route an account ban? :: No, it is usually a network path problem.
+Will a VPN fix it? :: Sometimes, but often it is the cause, so test with it off.
+Should I open router ports? :: Usually not necessary, so test other causes first.
+Why can I connect but not hear? :: Check input and output devices and permissions.
+Can school networks block it? :: Yes, ask the administrator about policy.
+
+=== social/x-twitter-rate-limit-exceeded-error-fix
+title: X Rate Limit Exceeded: Why Posts Stop Loading and What Actually Helps
+mt: X Rate Limit Exceeded Error: Causes and What Helps
+md: Seeing rate limit exceeded on X and nothing loads? Learn what rate limits are, what triggers them, how long to wait and how to avoid hitting them again.
+kw: rate limit exceeded x, twitter not loading posts, x posting limit, too many requests error, x api limits, why can't I see tweets
+tags: X; Twitter; Rate Limits; Troubleshooting; Social Media; API
+alt: Four-stage response to a rate limit from recognising the message to pausing, checking apps and resuming gently
+badge: RATE LIMITS
+t1: Rate Limit
+t2: Exceeded on X
+s1: Stop refreshing, find what is making requests for you and wait for the
+s2: window to reset.
+card: Know|What It Is|Request caps|Time windows|Plan based
+card: Cause|Common Triggers|Heavy scrolling|Third apps|Automation
+card: Fix|Sensible Steps|Pause|Revoke access|Return slowly
+dt: Recovering From Rate Limits
+dsub: Recognise the limit, pause, remove noisy clients and return gradually
+step: 1. Spot|Read the error and|note the time|Known Cause
+step: 2. Pause|Stop refreshing and|close extra tabs|Load Drops
+step: 3. Audit|Remove apps that call|the service for you|Fewer Calls
+step: 4. Resume|Return after the reset|window and go slowly|Stable Feed
+take: Refreshing repeatedly is the fastest way to stay limited for longer.
+desc: When X shows Rate limit exceeded, or your timeline and profiles stop loading, you have reached a cap on how many requests your account or app can make in a period. This guide explains what limits exist in general terms, why heavy use, multiple tabs, extensions, third party tools, and automation trigger them, how long to wait, what to do on the web and phone, how creators and developers can plan around limits, and how to tell a rate limit from an outage or account restriction without relying on rumours.
+exc: Specific numbers change often, so this article avoids quoting figures that may be out of date and focuses on behaviour. You will learn which actions count, how to diagnose whether a limit, a bug or a restriction is happening, what you can change today and how to build posting and monitoring habits that stay comfortably below the ceiling, with a short developer section on handling errors politely.
+---
+**Rate limit exceeded** means you have made too many requests in a short window. Stop refreshing, close duplicate tabs, **log out of unused apps**, disable automation and **wait**, since limits reset over time; the exact duration depends on the action and your plan. Check the service status to rule out an outage, and check for account restriction notices. When you return, avoid rapid scrolling and repeated reloads. Paid plans may change some limits, so read the current help page rather than old screenshots.
+## What a Rate Limit Is
+A service caps how often actions can be repeated to protect its systems and reduce abuse. Reading posts, searching, following, liking, posting and sending messages can each have limits. Developers get separate limits for programmatic access.
+| Symptom | Possible cause | Check |
+| Posts stop loading | Read limit | Wait and retry |
+| Cannot follow | Action limit | Slow down |
+| Cannot post | Posting limit or restriction | Notices |
+| Everyone affected | Outage | Status reports |
+## Why Ordinary Users Hit It
+Long scrolling sessions, rapid profile hopping, many open tabs that refresh automatically and browser extensions that fetch data can add up. A tool that downloads or monitors posts in the background may use your quota without you noticing.
+## Limit, Outage or Restriction
+If friends and news report problems, it is likely an outage. If only your account is affected and a notice mentions rules, it is a restriction. A generic rate message with no notice is probably a limit. See [[social:x-twitter-account-suspended-locked-appeal|suspension and lock appeals]].
+## What To Do Now
+Close the app or tabs and wait. Do not keep pressing refresh. Sign out of the duplicate sessions you no longer need. Restart the app later.
+!fig Recognise the limit, pause, remove noisy clients and return slowly.
+## Audit Connected Apps
+Open settings and review apps with access. Revoke ones you do not use, especially schedulers or analytics tools. See [[social:remove-third-party-apps-google-facebook|removing app access]].
+## Browser Extensions
+Disable extensions that modify the timeline or auto refresh. Test in a private window without extensions.
+## How Long to Wait
+Many limits reset within minutes to hours, some daily. The message may not say. Try after an hour and, if it persists, the next day.
+## Creators Who Post Often
+Space posts, avoid posting the same text repeatedly, batch your replies and do not follow or unfollow many accounts at once. Schedule through reputable tools within their rules.
+## Developers
+Read the current documentation for your access level. Handle the too many requests response by honouring the reset time and backing off exponentially. Cache results, request only needed fields and avoid polling tight loops.
+## A Backoff Pattern
+Wait, retry, double the wait after each failure, stop after a ceiling and log the event. Randomising the delay prevents many clients retrying together.
+## Avoid Workarounds
+Rotating accounts, proxies and scrapers to evade limits may break terms and lead to suspension. It is not worth the risk for ordinary use.
+## Security Angle
+If you hit limits without doing much, someone else may be using your account or an app you authorised is active. Change your password, review sessions and turn on two factor. See [[social:x-twitter-two-factor-hardware-key|two factor on X]].
+## Reading News Safely
+During an outage, rumours claim special fixes. Ignore tools that ask for your login.
+## A Worked Example
+A researcher keeps six auto refreshing columns open. The limit appears each afternoon. Closing four columns and lengthening refresh intervals ends the errors.
+## Keeping Within Bounds
+Use lists to focus reading, turn off autoplay if it causes extra loading, and take breaks. Fewer requests also helps your attention.
+## A Short Summary
+Stop, wait, remove noisy apps, check notices and return gently.
+## If It Persists for Days
+Contact support with the time, device and message text. Include whether extensions or apps were removed.
+## Data Saver and Browsers
+Data saver modes and aggressive reload extensions can add requests; test without them.
+## Teams
+If several people share an account through tools, their combined activity counts. Coordinate who monitors when.
+## Related Guides
+Also read [[social:x-twitter-grok-ai-scraping-opt-out|AI training opt out]], [[social:x-twitter-bookmarks-likes-list-visibility|visibility of likes and lists]] and [[tech:rate-limiting-algorithms|how API rate limiting works]].
+???
+How long does the limit last? :: It depends on the action and plan, from minutes to a day.
+Does paying remove limits? :: It can change some, so check the current help page.
+Is my account banned? :: A limit alone is not a ban, so look for a notice.
+Why did it happen with little use? :: An extension or connected app may be making requests.
+Should I keep refreshing? :: No, wait and return later.
+How should developers respond? :: Back off and respect the reset time.
+
+=== social/reddit-blocked-by-network-security-error-fix
+title: Reddit Says You Have Been Blocked by Network Security: How to Fix It
+mt: Reddit Blocked by Network Security Error: Practical Fixes
+md: Reddit showing blocked by network security? Check VPN and shared IPs, browser extensions, cookies and user agents, then appeal the block the right way.
+kw: reddit blocked by network security, reddit whoa there pardner, reddit 403 blocked, reddit vpn blocked, reddit login blocked, reddit access denied
+tags: Reddit; Access Errors; VPN; Browser; Troubleshooting; Privacy
+alt: Four-stage fix for a Reddit security block from identifying the network to cleaning the browser and requesting review
+badge: ACCESS ERRORS
+t1: Reddit Blocked
+t2: by Network Rules
+s1: Shared addresses, VPNs and odd browsers trigger filters, so change one
+s2: thing and test again.
+card: Network|Address Reputation|VPN exit|Shared Wi-Fi|Data centre
+card: Browser|Client Signals|Extensions|Cookies|User agent
+card: Appeal|Ask For Review|Note the code|Official form|Wait
+dt: Unblocking Path
+dsub: Change the network, clean the browser, sign in and report if still blocked
+step: 1. Network|Turn off VPN or try|mobile data|New Address
+step: 2. Browser|Private window and no|extensions|Clean Client
+step: 3. Sign In|Log in to your account|if offered|Trusted User
+step: 4. Report|Send the block code to|support|Review
+take: If mobile data works, the block is on your network address, not you.
+desc: The message You have been blocked by network security can appear when you simply try to read a thread, with no rule broken. It usually comes from automated filtering of an IP address, browser, or script. This guide explains why VPN servers, shared networks, data centre addresses, privacy extensions, and unusual user agents trigger it, how to test each factor, what signing in changes, how to request a review with the right details, what developers should do with the official API, and which unsafe proxy sites to avoid completely.
+exc: A block page feels personal, but it is often about an address or a browser fingerprint shared with others. This article walks through a fast isolation test, explains how to fix each cause, describes when the block will clear on its own and warns against web proxies that ask you to enter your password. It also helps privacy minded users choose settings that protect them without looking like a bot.
+---
+If Reddit says you are **blocked by network security**, first turn off your **VPN** or switch to **mobile data**. If that loads, your network address is flagged. Next try a **private window** with extensions off, clear cookies for the site and update the browser. Logging in can help. If you are still blocked on a normal connection, use the link or support form shown, include the **block reference** and wait. Do not enter your password into proxy or mirror sites.
+## Why the Block Appears
+Sites filter traffic that looks automated or abusive. An address shared by many users, especially VPN and hosting ranges, may inherit a bad reputation from someone else. Unusual browser settings can add to suspicion.
+| Cause | Sign | Fix |
+| VPN or data centre IP | Works without VPN | Change server |
+| Shared Wi-Fi | Works on mobile data | Ask network owner |
+| Extension or script | Works in clean browser | Disable it |
+| Heavy requests | After scraping | Stop and wait |
+## Test the Network
+Disable VPN and proxy, then reload. Try mobile data. If only one network is blocked, the address is the cause. Restarting the router may give a new address, though not always.
+## Test the Browser
+Open a private window, which usually disables extensions. If it works, turn extensions back on one at a time. Ad blockers with unusual rules, user agent switchers and script blockers are common. Clear cookies for the site.
+## Update and Standardise
+Use a current browser. Very old versions or spoofed user agents look like bots.
+!fig Change network, clean the browser, sign in and then ask for a review.
+## Signing In
+A logged in account with history is often treated differently. If the block page offers login, use the official site, checking the address bar.
+## Rate and Scraping
+Scripts that fetch pages quickly get blocked. Use the official API with a registered application, identify your client honestly and respect limits. See [[tech:rate-limiting-algorithms|rate limiting explained]].
+## Using a VPN Safely
+If privacy matters, try a different server or a reputable provider with less crowded addresses, or exclude the site from the tunnel using split tunnelling. Remember that excluding it reveals your address to the site.
+## Public and Work Networks
+On school, hotel or office networks, the address is shared. Use mobile data or ask the administrator. Do not evade policy.
+## Request a Review
+Copy the reference shown, note your network type and browser and submit the support form. Be brief. Do not send repeated requests.
+## How Long It Lasts
+Many address based blocks expire. Waiting a day and retrying from a clean browser is often enough.
+## Avoid Proxy Mirrors
+Sites that promise to open blocked pages can read what you type and inject adverts or malware. Never log in through them.
+## Check Your Own Device
+If blocks follow you across networks, scan for malware or unwanted extensions that send traffic. Unknown traffic can make your address look like a bot.
+## A Worked Example
+A user sees the message only with their VPN's popular server. Switching servers fixes it. Another sees it on all networks, caused by a user agent extension left on after web development.
+## For Moderators
+If your community members report it, the cause is likely on their side. Point them to these checks.
+## Privacy Balance
+Blocking all cookies and scripts can trigger filters. Allow what the site needs while keeping trackers limited.
+## A Short Summary
+VPN off, mobile data, private window, clean cookies, login, report.
+## Keep Notes
+Record what you tried and results so support can help.
+## Mobile App
+Update the app, clear its storage or reinstall, and check for VPN apps that run in the background.
+## Related Guides
+See [[social:reddit-account-suspended-appeal|account suspension appeals]], [[social:reddit-anonymity-data-wiping|Reddit anonymity]] and [[social:reddit-api-llm-licensing|content and API rules]].
+???
+Did I break a rule? :: Not necessarily, the block is often automated by address or client.
+Why does mobile data work? :: It gives you a different network address.
+Do extensions cause this? :: Some can, so test a clean private window.
+Should I use a proxy site? :: No, it can capture your login.
+How long will it last? :: Often a day or less, though it varies.
+Can developers avoid it? :: Use the official API and respect limits.
+
+=== social/facebook-videos-not-playing-or-buffering-fix
+title: Facebook Videos Not Playing or Buffering: Fixes for Phone and Browser
+mt: Facebook Videos Not Playing or Buffering: How to Fix It
+md: Facebook videos stuck loading, black screen or no sound? Test your connection, clear cache, check autoplay and data saver, then fix browser settings.
+kw: facebook videos not playing, facebook video buffering, black screen facebook video, facebook no sound video, facebook autoplay not working, watch videos not loading
+tags: Facebook; Video Playback; Buffering; Browser; Android; iPhone
+alt: Four-stage video playback fix from checking the connection to app cleanup, settings and browser repair
+badge: PLAYBACK FIX
+t1: Facebook Video Will
+t2: Not Play? Fix It
+s1: Separate slow internet from app and browser faults, then correct the
+s2: setting responsible.
+card: Connection|Speed Check|Other sites|Router|Data plan
+card: App|Phone Fixes|Cache|Updates|Data saver
+card: Browser|Desktop Fixes|Extensions|Acceleration|Autoplay
+dt: Playback Repair Flow
+dsub: Test the network, clean the app or browser and adjust playback settings
+step: 1. Speed|Check other video sites|play smoothly|Network Judged
+step: 2. Clean|Clear cache and update|app or browser|Fresh Start
+step: 3. Settings|Review autoplay, data|saver and sound|Preference Set
+step: 4. Test|Try another video and|device|Cause Confirmed
+take: If every video site stutters, fix the connection before the app.
+desc: A Facebook video that spins forever, plays a black screen, or runs without sound can be caused by your connection, the app, the browser, or a setting that changed. This guide shows how to test the network, clear cache safely, update the app, review data saver, autoplay and video quality options, fix hardware acceleration and extension problems in browsers, handle missing sound and muted autoplay, recognise videos removed or restricted by region, and report genuine platform faults with useful details instead of reinstalling repeatedly.
+exc: Playback problems are easier to solve when you test in the right order. This article begins with a quick comparison on another video site and device, then works through the phone app and the desktop browser separately, with the settings that commonly cause black screens or silence. It ends with the cases you cannot fix yourself, such as deleted or restricted videos.
+---
+If **Facebook videos will not play**, check whether other video sites work, switch between Wi-Fi and mobile data, then **update the app**, **clear its cache** and turn off **data saver**. In a browser, disable extensions, try a private window and toggle **hardware acceleration**. For silent videos, tap the speaker icon, check the phone's media volume and silent mode. If only one video fails, it may be removed, private or restricted in your region.
+## Narrow It Down
+Play a video on another site. If that stutters too, the connection is the problem. If only Facebook fails, look at the app or browser. If only one video fails, the video itself is likely.
+| Symptom | Likely cause | First step |
+| All sites buffer | Network | Restart router |
+| Black screen with sound | Graphics | Toggle acceleration |
+| No sound | Mute or volume | Check icons |
+| One video only | Availability | Try later |
+## Network Checks
+Move closer to the router, pause large downloads, switch networks and restart the router. A slow connection causes lower quality or buffering. Disable VPN as a test.
+## Phone App
+Update the app, force stop it, clear the cache on Android and restart. On iPhone, offload and reinstall if needed, after noting your login. Ensure free storage.
+## Data Saver and Autoplay
+Settings often limit video on mobile data. Check media and contacts, or data usage options, and the phone's own data saver. Autoplay can be set to Wi-Fi only.
+## Sound Problems
+Many videos start muted. Tap the speaker. Check media volume, silent switch and Bluetooth output. A connected headset may be receiving audio.
+!fig Test the network, clean the app, check settings and confirm on another device.
+## Desktop Browser
+Update the browser, clear cached files, disable extensions such as blockers or video downloaders and try a private window. Allow the site to autoplay with sound if your browser blocks it. Change hardware acceleration and restart the browser.
+## Graphics Drivers
+A black or green picture can come from drivers. Update them from the manufacturer. See [[how-to:fix-windows-11-bluetooth-missing|audio device troubleshooting]] if a headset is involved.
+## Codec and Protected Content
+Rarely, missing system media components cause failures. Keep the system updated. Some browsers lack certain formats.
+## Ad Blockers and DNS
+A filter list or DNS blocker can stop video servers. Test with it disabled and whitelist if needed.
+## Restricted Videos
+Deleted posts, private audiences, age limits and regional blocks show errors that you cannot bypass legitimately.
+## Uploading Your Own Videos
+If your uploads look poor, export higher resolution and wait for processing. See [[social:youtube-video-stuck-processing|processing behaviour]] for similar ideas.
+## Work and School
+Networks may limit video. Use your own connection or ask.
+## Report a Fault
+Use the in app report option with a screenshot, device and version.
+## A Worked Example
+Videos play on a phone but not a laptop. A private window works, so an extension is found: a video downloader. Removing it fixes playback.
+## Prevent Repeats
+Keep software updated and limit extensions.
+## Cached Data Size
+Large caches can slow old phones; clear them occasionally.
+## Scam Warning
+Never install a player or codec offered by a pop up on a video. That is a common malware lure. See [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|suspicious link steps]].
+## A Short Summary
+Test, clean, check settings, update drivers and accept restrictions.
+## Related Guides
+Read [[social:facebook-two-factor-code-not-received|login codes]], [[social:facebook-profile-lock-audience|privacy audience]] and [[how-to:fix-android-mobile-data-not-working|data problems]].
+???
+Why do videos buffer only on Facebook? :: App cache, data saver or server issues can cause it.
+Why is there no sound? :: The video is often muted by default or volume is low.
+What causes a black screen? :: Graphics acceleration or driver issues are common.
+Will reinstalling help? :: It can clear app faults but not network problems.
+Can ad blockers stop video? :: Yes, test with them disabled.
+Why can I not watch one video? :: It may be removed, private or region restricted.

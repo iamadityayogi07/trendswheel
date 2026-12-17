@@ -1,0 +1,320 @@
+=== apps/best-free-document-converter-pandoc-markdown-tools
+title: Best Free Document Converter Tools: Pandoc, LibreOffice and Markdown
+mt: Best Free Document Converters: Pandoc and LibreOffice
+md: Convert Markdown, Word, PDF and HTML for free. Compare Pandoc, LibreOffice and Calibre, keep formatting intact and avoid uploading private files online.
+kw: free document converter, pandoc tutorial, markdown to word, docx to markdown, libreoffice batch convert, convert html to pdf, offline file converter
+tags: Documents; Markdown; Pandoc; Office Apps; Command Line; Open Source
+alt: Four-stage document conversion from identifying formats to choosing a tool, converting and checking the output
+badge: CONVERTERS
+t1: Convert Documents
+t2: Without Uploading
+s1: Pick the converter that matches your formats and always check the result
+s2: before sending it.
+card: Text|Markup|Pandoc|Many formats|Scriptable
+card: Office|Word Files|LibreOffice|Batch mode|PDF export
+card: Books|E-readers|Calibre|EPUB|Metadata
+dt: Safe Conversion Flow
+dsub: Name the source and target, convert a copy, inspect and then batch
+step: 1. Identify|Know source format|and target need|Clear Goal
+step: 2. Copy|Work on a duplicate|file only|Safe Original
+step: 3. Convert|Run the tool with|a simple command|Output
+step: 4. Inspect|Check headings, tables|and images|Accurate
+take: Conversion keeps structure better than visual layout.
+desc: Turning a Markdown note into a Word file, a Word report into clean text, or a web page into a PDF is a common chore, and many websites ask you to upload private documents to do it. This guide compares free offline converters, mainly Pandoc, LibreOffice, and Calibre, with practical commands and settings. It explains which formats convert well, why layout often shifts, how to use reference templates, process folders in batches, preserve images and tables, handle PDFs realistically, and protect confidential material.
+exc: Offline converters give you control and privacy that upload sites cannot promise. This article shows which tool suits which job, gives short command examples you can copy and adapt, explains what gets lost during conversion and offers a checking routine so that a converted file does not reach a client or teacher with broken headings or missing pictures.
+---
+For free offline conversion, use **Pandoc** between Markdown, Word, HTML and many text formats, **LibreOffice** for office files and PDF export, and **Calibre** for e-books. Work on a **copy**, expect **layout** to change more than structure, use a **reference document** for styling and check headings, tables and images afterwards. Avoid uploading confidential files to unknown converter sites, since you cannot control what happens to them.
+## Structure Versus Layout
+Converters are good at keeping headings, lists, links and tables. They are weaker at exact page positions, columns, text boxes and fonts. Decide which you need.
+| Task | Tool | Expectation |
+| Markdown to Word | Pandoc | Very good |
+| Word to PDF | LibreOffice | Good |
+| EPUB changes | Calibre | Good |
+| PDF to Word | Varies | Imperfect |
+## Pandoc Basics
+Pandoc is a command line program that reads one format and writes another. Install it from the official site or your package manager. A typical command:
+```
+pandoc notes.md -o report.docx
+pandoc report.docx -t gfm -o report.md
+```
+The first creates a Word file, the second turns Word into GitHub style Markdown.
+## Styling With a Reference File
+Generate a reference document, edit its styles once and reuse it, so every output has your fonts and headings. The manual explains the option.
+## PDF Output From Pandoc
+PDF requires an extra engine such as a LaTeX distribution or another supported renderer. If you prefer simplicity, create a Word or HTML file and print to PDF.
+## LibreOffice for Office Files
+Open a file and export. For folders, the headless mode converts many at once:
+```
+soffice --headless --convert-to pdf *.docx
+```
+Run it from the folder, after closing other LibreOffice windows.
+!fig Identify formats, work on a copy, convert and inspect.
+## Calibre for E-books
+Calibre converts between EPUB and other reader formats and edits metadata. Books with copy protection are a different matter; respect licences. See [[apps:best-open-source-epub-comic|library tools]].
+## Images and Links
+Keep images in the same folder and use relative paths. Check that links still work.
+## Tables
+Simple tables survive. Merged cells and nested tables often break.
+## Citations
+Pandoc supports citations with a bibliography file, useful for students.
+## The PDF Problem
+PDF stores positions, not structure. Converting back to editable text loses order. Ask for the source file if you can. Scans need OCR; see [[apps:best-offline-ocr|text recognition]].
+## Privacy
+Online converters receive your file. For contracts, medical or identity documents, stay offline. See [[apps:best-open-source-pdf|PDF tools]].
+## Batch Scripts
+Write a short loop, test on two files, then run all. Keep originals in a separate folder.
+## Encoding
+Use UTF-8 to avoid broken characters, especially for Indian languages and accented text.
+## A Worked Example
+A writer keeps a manuscript in Markdown, converts to Word for an editor using a reference style, then imports tracked changes manually.
+## Common Mistakes
+Overwriting originals, skipping the preview and expecting a perfect PDF to Word round trip.
+## Which to Choose
+Pandoc for text, LibreOffice for office, Calibre for books.
+## Keep Versions
+Name outputs with a date and keep the source under version control if it changes often.
+## Related Guides
+See [[apps:markdown-knowledge-base|Markdown note tools]] and [[apps:best-open-source-office-suites|office suites]].
+???
+Is Pandoc free? :: Yes, it is open source.
+Can it convert PDF to Word? :: Pandoc does not read PDF, so use other tools.
+Why did my layout change? :: Formats describe layout differently.
+Are online converters safe? :: Avoid them for confidential files.
+How do I convert many files? :: Use a loop or LibreOffice headless mode.
+How do I fix broken characters? :: Make sure files use UTF-8.
+
+=== apps/best-free-self-hosted-team-chat-apps
+title: Best Free Self Hosted Team Chat Apps: Matrix, Mattermost and More
+mt: Best Free Self Hosted Team Chat Apps Compared Fairly
+md: Want team chat you control? Compare Matrix, Mattermost, Rocket.Chat and Zulip, with hosting needs, mobile alerts, encryption, backups and upkeep.
+kw: self hosted team chat, matrix synapse element, mattermost team edition, rocket chat self hosted, zulip open source, slack alternative free, private team messaging
+tags: Self Hosting; Team Chat; Collaboration; Open Source; Privacy; Servers
+alt: Four-stage self hosted chat rollout from listing needs to installing, securing and maintaining the server
+badge: TEAM CHAT
+t1: Self Hosted Chat
+t2: Options and Trade-offs
+s1: Choose by features, encryption, mobile alerts and how much upkeep your team
+s2: can really handle.
+card: Federated|Open Network|Matrix|Element apps|Bridges
+card: Workspaces|Channel Style|Mattermost|Rocket.Chat|Integrations
+card: Threads|Topic Based|Zulip|Clear history|Async teams
+dt: Team Chat Rollout
+dsub: List needs, pilot with a few people, secure it and plan upkeep
+step: 1. Needs|Users, files, search,|compliance|Requirements
+step: 2. Pilot|Run one option with a|small group|Feedback
+step: 3. Secure|HTTPS, backups and|access control|Protected
+step: 4. Operate|Update, monitor and|support users|Reliable
+take: Self hosting gives control and also makes you responsible for uptime.
+desc: Commercial chat services limit history on free plans and keep your messages on their servers, which some clubs, schools, and small firms want to avoid. This guide compares free self hosted chat options including Matrix with Element, Mattermost, Rocket.Chat, and Zulip. It covers features, licence and edition limits, server requirements, end to end encryption differences, mobile push notifications, user management, backups, updates, abuse handling, and migration, so you can decide whether running your own chat is worth the effort.
+exc: Running a chat server is a commitment rather than a one time install. This article explains how the leading open options differ in structure and administration, what they cost in hardware and time, where free editions stop and paid features begin, and how to test with a small group before asking everyone to move.
+---
+The leading free self hosted chat options are **Matrix** (with Element clients), **Mattermost**, **Rocket.Chat** and **Zulip**. Choose Matrix for federation and strong encryption, Mattermost or Rocket.Chat for familiar channels and integrations, and Zulip for topic threaded discussion. Check **edition limits** and licences, plan **HTTPS, backups and updates**, test **mobile notifications** and pilot with a small group first. If nobody will maintain the server, a hosted plan is safer.
+## Should You Self Host
+Benefits are control of data, custom policy and no per seat bill. Costs are time, hardware and responsibility. A forgotten server is a security risk.
+| Option | Structure | Note |
+| Matrix | Rooms, federated | Encryption built in |
+| Mattermost | Teams and channels | Editions differ |
+| Rocket.Chat | Channels | Editions differ |
+| Zulip | Streams and topics | Great for async |
+## Matrix and Element
+Matrix is an open protocol. You run a homeserver and users connect with clients such as Element. Federation lets your users talk to others, which you can restrict. End to end encryption is available, but users must save recovery keys. See [[tech:end-to-end-encryption|how encryption works]].
+## Mattermost
+A workplace style chat with channels, search and integrations. The free edition has limits on some administration and compliance features; read the current comparison.
+## Rocket.Chat
+Feature rich with many integrations and omnichannel options. Again, check which features need a paid plan.
+## Zulip
+Every message has a topic, which keeps discussion readable for teams that respond later.
+## Server Needs
+Small teams can run on a modest virtual server, but memory and storage grow with users and files. Read official requirements.
+!fig List needs, pilot, secure and operate the chat server.
+## HTTPS and Access
+Put the service behind a reverse proxy with a valid certificate. Require strong passwords and two step login. See [[how-to:setup-reverse-proxy-https|reverse proxy setup]].
+## Push Notifications
+Mobile alerts may use a relay service run by the project or require your own setup. Confirm how this works and what data passes through.
+## Backups
+Back up the database and uploaded files together and test restoring. See [[apps:best-automated-backup-sync|encrypted backup tools]].
+## Updates
+Read release notes, back up first and update regularly.
+## User Management
+Plan invites, offboarding and guest access.
+## Moderation and Policy
+Publish rules, decide retention and respect local law and privacy duties.
+## Migration
+Export from your old service if allowed and expect imperfect history import.
+## A Worked Example
+A volunteer club pilots Zulip with ten people, adopts topic naming and moves after a month.
+## Common Mistakes
+No backups, open registration and ignoring updates.
+## Which to Choose
+Matrix for openness, Mattermost or Rocket.Chat for channel work, Zulip for threads.
+## When Hosted Is Better
+Without a maintainer, use a reputable provider and export periodically.
+## Related Guides
+See [[apps:best-self-hosted-kanban|project boards]] and [[apps:best-encrypted-messaging-apps|private messaging apps]].
+???
+Is self hosted chat free? :: Software may be free, but hosting and time cost money.
+Which has end to end encryption? :: Matrix offers it, others differ, so check.
+Do mobile alerts work? :: Usually, but test and understand the relay.
+How much server power is needed? :: It depends on users, files and features.
+Can we move old messages? :: Sometimes, with limits.
+Is it safe to leave unmaintained? :: No, unpatched servers are risky.
+
+=== apps/best-free-family-calendar-chores-shared-apps
+title: Best Free Family Calendar and Chore Apps: Shared Planning That Works
+mt: Best Free Family Calendar and Chore Sharing Apps Compared
+md: Keep a household organised for free. Compare shared calendars, task lists and self hosted chore tools, set fair rotations and protect family privacy.
+kw: free family calendar app, shared chore app, family task list, household organiser free, shared calendar android iphone, donetick grocy chores, chore rotation
+tags: Family; Calendars; Productivity; Self Hosting; Sharing; Household
+alt: Four-stage family planning from choosing one shared calendar to adding tasks, rotating chores and reviewing weekly
+badge: FAMILY PLANNER
+t1: Share the Load
+t2: Family Planning Tools
+s1: One shared calendar and a short task list reduce reminders and forgotten
+s2: errands.
+card: Calendar|Shared Events|Google|Apple family|CalDAV
+card: Tasks|To Do Lists|Shared lists|Due dates|Assignees
+card: Home|Self Hosted|Grocy|Vikunja|Private data
+dt: Household Planning Routine
+dsub: Agree one home, add events, assign tasks and hold a short weekly review
+step: 1. Choose|Pick one calendar|and one list|One Place
+step: 2. Enter|Add appointments,|bills and school dates|Visible
+step: 3. Assign|Give each task one|owner|Accountable
+step: 4. Review|Ten minutes each week|to adjust|Fair
+take: A tool works only when everyone agrees to look at it.
+desc: Missed school events, double booked evenings, and arguments about whose turn it is to do the dishes are planning problems that a shared system can ease. This guide compares free ways to coordinate a household, including shared calendars from major platforms, private CalDAV options, shared task lists, and self hosted tools such as Grocy and Vikunja. It explains how to set permissions, assign and rotate chores fairly, share with grandparents or children, set useful reminders, protect private details, and keep the habit going.
+exc: The best family planner is the one your household will actually open. This article suggests a simple setup that takes an evening, shows how to divide responsibilities without nagging, explains privacy settings that stop sensitive appointments leaking and offers a weekly review that keeps the system accurate after the first enthusiasm fades.
+---
+To organise a household free, pick **one shared calendar** (Google, Apple or a private CalDAV server) and **one shared task list**, assign every chore an **owner and date**, and hold a **ten minute weekly review**. Use colours for people, reminders sparingly and **limit sharing** of sensitive events. For privacy or tinkering, try self hosted tools such as **Grocy** or **Vikunja**, but only if someone will maintain them.
+## Start With One Place
+Spreading plans across chats, paper and three apps causes misses. Agree where appointments and tasks live.
+| Need | Good fit |
+| Events | Shared calendar |
+| Chores | Task list with assignees |
+| Shopping | Shared list |
+| Home stock | Grocy |
+## Shared Calendars
+Create a family calendar in your platform and invite members with suitable permissions. Choose who can edit. Add school timetables, bills and visits. See [[apps:private-calendar-contacts-sync|private calendar sync]].
+## Task Lists
+Shared lists in common apps let you assign and tick off. Keep titles clear, such as Take out recycling Tuesday.
+## Self Hosted Tools
+Grocy tracks groceries, chores and household items. Vikunja is a task manager with sharing. Running them requires a server and backups.
+## Fair Chore Rotation
+List tasks by frequency and effort, rotate weekly and balance the heavy ones. Adjust for age and schedule.
+## Children
+Give age appropriate tasks and praise completion. Avoid public shaming charts.
+!fig Choose one home, enter events, assign tasks and review weekly.
+## Reminders
+Set reminders for the person responsible, not the whole family.
+## Grandparents
+Share read access if they help with pickups. Simple printed weekly views help some relatives.
+## Privacy
+Medical or personal appointments can show as busy. Review who sees what and remove access when circumstances change. See [[how-to:android-app-permissions-privacy-checkup|permission checks]].
+## Shopping Lists
+See [[apps:best-shared-grocery-shopping|grocery list apps]].
+## Bills and Renewals
+Add due dates with a lead reminder, such as a week before insurance.
+## Weekly Review
+Look at the coming week, swap tasks if someone is busy and remove old items.
+## Offline Needs
+Check that the app shows the schedule without signal.
+## A Worked Example
+A family moves dinner plans and chores into a shared calendar and list; arguments about who forgot drop because ownership is visible.
+## Common Mistakes
+Too many categories, no owner and notifications for everything.
+## Which to Choose
+Use the platform your family already has; add a self hosted tool only for a real need.
+## Keeping It Going
+Celebrate a good week and simplify when it feels heavy.
+## Related Guides
+See [[apps:best-habit-tracker-apps|habit tracking]] and [[apps:best-open-source-finance-split-bill|splitting expenses]].
+???
+Which app is best for families? :: The one everyone already has and will open.
+How do I share a calendar? :: Create a family calendar and invite members with permissions.
+How do we divide chores fairly? :: Rotate them by frequency and effort.
+Can children use these apps? :: With supervision and suitable accounts.
+Is self hosting needed? :: Only if you want more control and can maintain it.
+How often should we review? :: Once a week works well.
+
+=== apps/best-free-audio-converter-tools-lossless-mp3
+title: Best Free Audio Converter Tools: FLAC, MP3, Opus and Batch Methods
+mt: Best Free Audio Converter Tools for FLAC, MP3 and Opus
+md: Convert audio without paying or uploading. Compare fre:ac, Audacity and FFmpeg, pick the right format and bitrate and keep tags and quality intact.
+kw: free audio converter, flac to mp3, freac converter, ffmpeg audio convert, opus vs mp3, batch convert music, keep metadata tags, lossless audio
+tags: Audio; Converters; FFmpeg; Music; Open Source; Utilities
+alt: Four-stage audio conversion from choosing source and format to converting, tagging and checking playback
+badge: AUDIO CONVERT
+t1: Convert Audio
+t2: Keep Quality High
+s1: Start from the best source, choose a sensible format and never repeatedly
+s2: re-encode lossy files.
+card: Simple|Graphical|fre:ac|Batch jobs|Tag keeping
+card: Edit|Trim and Fix|Audacity|Effects|Export formats
+card: Power|Command Line|FFmpeg|Scripts|Any format
+dt: Audio Conversion Flow
+dsub: Keep a lossless master, convert copies, preserve tags and verify
+step: 1. Source|Use the lossless or|highest quality file|Best Start
+step: 2. Format|Choose for the device|that will play it|Compatible
+step: 3. Convert|Batch with tags and|folder structure|Organised
+step: 4. Verify|Play samples and check|tags and length|Confirmed
+take: Converting lossy to lossless does not restore lost quality.
+desc: Old players, car stereos, phones, and editing programs each prefer different audio formats, and online converters often add limits or collect your files. This guide compares free offline options: fre:ac for simple batch conversion, Audacity for editing and export, and FFmpeg for scripted jobs. It explains lossless and lossy formats, sensible bitrates for music and speech, keeping metadata and album art, avoiding repeated re-encoding, organising folders, respecting copyright, and checking results so your music and recordings stay usable.
+exc: Choosing the right format matters more than choosing a converter. This article shows when to keep FLAC, when MP3 or AAC is the safe choice and when Opus saves space, then walks through graphical and command line methods with examples, plus a checklist to make sure tags, track order and sound quality survive the change.
+---
+For free audio conversion, use **fre:ac** for easy batch jobs, **Audacity** when you need to edit, and **FFmpeg** for scripts and unusual formats. Keep a **lossless master** such as FLAC or WAV, convert copies to **MP3, AAC or Opus** for devices, avoid re-encoding lossy files and **check tags and playback** afterwards. Converting an MP3 to FLAC only makes it bigger; it cannot restore lost detail.
+## Lossless and Lossy
+Lossless formats keep every sample; lossy formats remove data to save space.
+| Format | Type | Good for |
+| FLAC | Lossless | Archive |
+| WAV | Uncompressed | Editing |
+| MP3 | Lossy | Old devices |
+| AAC | Lossy | Phones |
+| Opus | Lossy | Efficiency |
+## Bitrate Choices
+Speech can use lower rates than music. For music, moderate to high variable bitrates usually sound fine to most people. Test on your own equipment.
+## fre:ac
+Open source converter for Windows, macOS and Linux. Add files, choose output, set folder patterns and start. It can rip CDs and keep tags.
+## Audacity
+An editor that opens many formats and exports them. Good for trimming silence, normalising or joining. Check current privacy settings.
+## FFmpeg
+Powerful command line tool:
+```
+ffmpeg -i song.flac -b:a 192k song.mp3
+ffmpeg -i talk.wav -c:a libopus -b:a 48k talk.opus
+```
+The first creates MP3, the second a compact speech file.
+## Batch With FFmpeg
+Loop over files in a folder and write to a new folder. Test on two files first.
+!fig Start from a good source, pick a format, convert and verify.
+## Metadata and Art
+Check artist, album, track number and cover image. Some conversions drop them. See [[apps:best-free-music-tagger|tag editors]].
+## Avoid Generation Loss
+Always convert from the original, not from another lossy copy.
+## Volume Differences
+Use loudness normalisation or replay gain rather than raw amplification.
+## Car and Speaker Compatibility
+Many devices accept MP3 most reliably. Read the manual and test one track.
+## Podcast Files
+Speech in mono at modest bitrate saves space. See [[apps:best-audio-editor-voice-recorder|audio editors]].
+## Copyright
+Convert music you own or are permitted to use. Do not bypass protection.
+## Storage Planning
+FLAC albums take several times the space of MP3. Keep masters on backed up storage.
+## Organising
+Use folders by artist and album and consistent names.
+## A Worked Example
+A user converts a FLAC library to MP3 copies for a car, keeping originals and checking two albums first.
+## Common Mistakes
+Overwriting originals, deleting FLAC after conversion and ignoring tags.
+## Which to Choose
+fre:ac for most, Audacity to edit, FFmpeg for automation.
+## Check Results
+Listen to the start and end of samples and compare duration.
+## Related Guides
+See [[apps:best-offline-music-player-apps-android-desktop|audio players]] and [[apps:best-free-video-converter|video converters]].
+???
+Is FLAC better than MP3? :: It keeps all data, while MP3 discards some.
+Can converting improve quality? :: No, it cannot restore lost detail.
+Which format works everywhere? :: MP3 is widely supported.
+Are online converters needed? :: No, offline tools work well.
+Will tags be kept? :: Usually, but check them.
+What bitrate for speech? :: Lower rates such as 48 to 64 kbps can suffice with Opus.

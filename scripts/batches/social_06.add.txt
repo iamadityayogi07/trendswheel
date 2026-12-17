@@ -1,0 +1,121 @@
+=== social/sextortion-response-guide-stop-blackmail-report-protect-yourself
+desc+: It also covers what to do if money has already been sent and how to speak to family.
+exc+: A clear order of actions helps you keep control, protect your accounts and get the right people involved without facing the offender alone.
+lead+: The sections below explain each action in order, including what to do if money has already left your account.
+## The First Hour, Minute by Minute
+Put the phone down for a few breaths before typing anything. In the first few minutes, take screenshots of the chat from the beginning, including the offender's username, display name and any phone number. In the next few, capture the profile page and the list of accounts they claim to have collected, if they sent one. Then stop answering. Silence is not a mistake: replies, even angry ones, tell the offender you are still reachable and may still pay. Change your privacy settings so your follower list is hidden, then report the account. After that, call or message one person you trust. You do not need to tell them every detail. Saying someone is blackmailing me online and I need you to sit with me is enough. Finally, write down the time of each step, since a short timeline helps any investigator.
+## What Investigators Usually Ask For
+Officers handling these cases generally want to know when contact began, on which app, what was shared, what was demanded, how payment was requested and whether anything was posted. Bring screenshots, payment identifiers and the profile links. If you deleted something, say so honestly. Embarrassment about how the conversation started does not reduce your right to protection. If an officer is dismissive, ask for a written acknowledgement, escalate to a senior officer or the cyber cell and use the online national portal so there is a recorded complaint number.
+## Handling the Fear of Exposure
+The threat works because it imagines the worst possible reaction from everyone you know. In practice, people shown such a message are usually more angry at the sender than judgemental about you, and platforms remove intimate imagery posted without consent. Decide in advance who you would tell and what you would say if something appeared. Having that plan written down takes away much of the offender's leverage and makes it easier to sleep. A counsellor or helpline can rehearse the conversation with you.
+## Workplaces and Schools
+If the offender threatens to contact an employer or school, consider telling one trusted manager, teacher or welfare officer first. Give only what is needed: that you are being targeted, that police are informed and that any message should be saved and not opened. Institutions often have safeguarding procedures, and early notice stops a surprise from becoming a crisis.
+## Money That Has Already Been Sent
+Contact your bank or payment app at once and ask whether the transfer can be held. Report the recipient identifier. In India the 1930 helpline exists for rapid reporting of financial fraud, and speed matters because funds move quickly between accounts. Keep reference numbers. Do not send a second payment to recover the first, and be wary of anyone who messages claiming they can get your money back for a fee.
+## Securing Devices
+Check your phone for unfamiliar apps and remove them, especially anything installed during the conversation. Change passwords from a device you trust, beginning with email, then social accounts, then banking. Enable two step verification with an authenticator app. If a link was opened and you entered a password on it, treat that account as compromised.
+## Looking After Yourself
+Sleep, eat and limit how often you check for new messages. Ask your trusted person to look at the phone for you if you cannot bear to. Feelings of shame are common and they are not a measure of what you did wrong. Speak to a counsellor if worry continues, and seek urgent help at once if you feel unable to stay safe. The situation is temporary and people handle it with you every day.
+
+=== social/report-fake-account-impersonating-you-instagram-facebook-x-linkedin
+desc+: A simple case log and a message you can copy to warn your contacts make follow up much easier.
+exc+: A short warning message you can copy and a simple case log help you act quickly and follow up without repeating yourself.
+lead+: The sections below include a warning message you can copy and a short case log format for follow up.
+## A Message You Can Copy
+Keep the warning short so people read it. Something like this works: Someone has made a fake profile using my name and photos. I have not sent you any new friend request or asked for money. Please do not reply, do not share any code sent to your phone, and report the profile. If you have already sent money, tell me and contact your bank today. Post it on your real account and send it privately to family members who may not see public posts. Avoid naming or linking the offender in public, because that can draw attention to the clone and invite arguments in the comments.
+## A Simple Case Log
+Write one line per event: date, platform, profile address, what you did and what reply came back. For example, the first line records when a friend told you about the request, the second records your report and its reference, the third records the response. When you escalate to a police complaint or a second report, this log saves you from reconstructing the story from memory, and it shows investigators that the behaviour is repeated rather than a single incident.
+| Date | Action | Result |
+| Day 1 | Screenshots and report | Reference saved |
+| Day 3 | Second report with ID | Under review |
+| Day 7 | Search for new copies | None found |
+## Why Clones Target Contacts
+The usual plan is simple. The offender copies your public photos, sends requests to your friends, waits for some to accept and then writes about an emergency, an investment or a code sent by mistake. Because the face and name are familiar, people lower their guard. That is why a warning is often more urgent than the removal itself. Encourage friends to verify any unusual request by calling you on a number they already have, not one supplied in the chat.
+## When Your Photos Are Used on Dating Sites
+Images are sometimes placed on dating profiles under another name. You can report to the dating service as impersonation or stolen photos, even without an account, through its support page. Search with a reverse image tool to find other copies, but be cautious about uploading private pictures to unknown search sites. Use only well known services and public images you have already posted.
+## If You Are a Public Figure or Professional
+Doctors, teachers, lawyers and small business owners are attractive targets because their names carry trust. List your official accounts on your website, email signature and printed material. Tell clients that you will not ask for payment to a personal account through social media. If a clone uses your professional title to sell advice or products, report it to the platform and consider informing the relevant professional body, since it can affect others.
+## Reducing What Can Be Copied
+You cannot stop someone saving a public photo, but you can reduce the supply. Review which albums are public, remove old tagged photos, hide your friends list and keep your birth date and hometown private. A clone with a sparse profile is easier for your contacts to recognise. Search your own name once a month, set a calendar reminder and report early, before a fake account has gathered followers and looks established.
+
+=== social/whatsapp-notifications-not-working-delayed-fix-android-iphone
+desc+: A short brand specific checklist for common Android skins and iPhone focus settings is included too.
+exc+: A short brand specific checklist for common Android phones and iPhone focus settings helps you finish the job quickly.
+lead+: Brand specific battery menus are listed further down, since they are the most common cause on Android.
+## Brand Specific Battery Menus
+Android makers add their own layers, and names move between versions, so treat these as places to look. On Samsung phones, check the battery settings for background usage limits and remove WhatsApp from sleeping or deep sleeping lists. On Xiaomi, Redmi and POCO devices, open the app's info page and enable autostart, then set battery saver to no restrictions. On OnePlus, Oppo and Realme, look for app battery management and allow background activity, and check auto launch. On Vivo, find high background power consumption settings. On phones close to stock Android, the app battery page with its unrestricted option is usually enough. Locking the app in the recent apps screen helps on some models, though it is not required on all.
+## Notification Sounds That Go Silent
+A custom tone stored on a removed memory card or in a deleted folder can leave a chat silent while everything else looks correct. Reset the tone to default, then choose a new one from the system list. Check that the notification volume slider is raised, since many people turn it down during a meeting and forget. Also check whether vibration is set to off for calls or messages inside WhatsApp's own settings.
+## Do Not Disturb Schedules
+Schedules are a frequent surprise because they were set once and forgotten. Look at bedtime, driving and work modes, and at automation from a car or watch that may switch them on. Allow exceptions for your close family and for repeated calls. If messages arrive all day and vanish only between certain hours, a schedule is almost certainly responsible.
+## Watches and Other Devices
+A connected watch can take over alerts, so your phone stays quiet in your pocket. Open the watch companion app, review which apps are mirrored and whether phone alerts are muted while wearing the watch. Disconnect Bluetooth briefly as a test. Car systems and earbuds can also capture sounds, which makes it seem as though nothing arrived.
+## A Methodical Test Sheet
+Change one thing, lock the phone for five minutes and ask a friend to send a numbered message. Note whether it arrived, with sound, and after how long. After three or four tests you will know whether the problem is the chat, the app, the system or the network. Guessing and changing everything at once may fix it, but you will not know what to repeat after the next update.
+| Test | Condition | Tells you |
+| Screen off on Wi-Fi | Normal use | Baseline delay |
+| Screen off on mobile data | Different network | Wi-Fi fault |
+| Charging | No battery saving | Power limits |
+| After restart | Fresh registration | Temporary fault |
+## When Nothing Works
+If tests show delays for many apps, the issue is system wide: look at the Google services, date and time settings, a VPN or a firewall app. Disable any blocker temporarily. If only WhatsApp is affected after all checks, update it, back up, then reinstall. Contact support through the in app help option if the fault survives a clean install, and include your phone model, system version and the test results.
+
+=== social/youtube-video-stuck-processing-or-low-quality-upload-fix
+desc+: A release checklist helps you publish sharp video on time and avoid unnecessary reuploads.
+exc+: A short release checklist helps you publish sharp video on time, avoid unnecessary reuploads and keep your links and comments.
+lead+: The release checklist at the end shows how to avoid the blurry first hour on every future upload.
+## A Worked Example: A Forty Minute Tutorial
+A creator records a tutorial at 1440p, edits it and exports a fourteen gigabyte file. On a twenty megabit upload connection the transfer alone takes about an hour and a half. The video then appears in standard definition within minutes, but 1440p arrives only after several hours. If the creator had scheduled release for the same evening, viewers would have seen a soft picture. The better routine is to export the night before, upload as private overnight, check quality in the morning on a computer with the quality menu set manually and schedule release for the chosen time. If the export is huge, lowering the bitrate to a sensible figure cuts upload time with little visible change.
+## Reading Studio Messages
+Studio shows messages during upload, processing and checking. Read them instead of refreshing repeatedly. A message about an abandoned upload means the transfer was interrupted: choose the same file again. A processing failure message suggests the file itself. A checks in progress notice concerns claims, not sharpness. Note the exact wording before searching for help, since the fix depends on which stage stopped.
+## Testing the Source File
+Open the file in a player that shows codec information. Confirm the video codec, resolution, frame rate and audio codec. If the frame rate reads as variable, convert it. If the file only plays in one special program, export again with a common preset. Copy the file to the internal drive before uploading, because a slow or disconnecting external drive can stall the transfer midway and leave a partial upload.
+## Phone Uploads
+Uploading from a phone adds risk: the app can be paused when the screen locks, mobile data may be restricted and the battery may run low. Plug in, stay on strong Wi-Fi, keep the app open and check the app's settings for upload quality, since some default to a reduced size to save data. For important videos, transfer to a computer and upload from a browser.
+## Why Reuploading Is a Last Resort
+A new upload has a new address. Playlists, embedded players, links shared by viewers and accumulated comments stay with the old one. Deleting the original also removes its history. Wait a full day, contact support if necessary and reupload only when you are sure the file was at fault. If you must, do it before promotion and update any links you control.
+## Protecting Your Workflow
+Keep a folder with your export preset, a test clip that processed quickly and a note of your upload speed. Before a big release, run the test clip to confirm that the account and connection behave normally. That small check separates a platform delay from a problem with your new file, and it saves you from changing settings that were never the cause.
+=== social/sextortion-response-guide-stop-blackmail-report-protect-yourself
+## If the Threats Continue After You Report
+Some offenders send new messages from fresh accounts. Do not answer them. Screenshot each one, note the date and add it to the same complaint so investigators see the pattern. Block the new account, keep your profiles private for a few weeks and ask friends to ignore requests from strangers. If a threat mentions your home, workplace or physical safety, contact the police immediately and treat it as urgent. Persistence after a report is useful evidence, and it usually fades when nothing is gained.
+=== social/report-fake-account-impersonating-you-instagram-facebook-x-linkedin
+## Messaging Apps and Cloned Numbers
+Impersonation also happens on messaging apps, where a stranger uses your photo with a different number and writes to relatives. You cannot control that account, but you can act quickly. Ask recipients to report and block the number inside the app, save the chat first and tell them to call your real number before believing any urgent request. Post a short note in family groups. If money was requested, report the payment identifier to the bank and the cyber police. Set your profile photo to be visible to contacts only, which removes the easiest material for copying.
+## After the Profile Is Removed
+Removal is not quite the end. Ask the contacts who accepted the request whether they shared any code, password or money, and help them secure their accounts if so. Check that your own login is safe, review recent sessions and change the password if anything looks unfamiliar. Keep your case log for a few months. If the clone returns, you can point to the earlier reference and the platform can see that this is a repeat.
+## Explaining It to Older Relatives
+Keep the advice to two rules: never send money because of a message, and always call the person on the number you already have. A short, calm conversation now prevents an anxious one later, and it protects them from similar tricks that use other people's names.
+=== social/whatsapp-notifications-not-working-delayed-fix-android-iphone
+## Group Chats and Mentions
+Large groups generate many alerts, so people mute them and forget. A muted group can still notify you about replies or mentions depending on your settings, which creates confusion when some messages alert and others do not. Open the group information, check the mute duration and the notification choice, and decide deliberately. For a busy group you only skim, muting it and checking at set times is often better than letting it train you to ignore every sound.
+## Archived and Locked Chats
+Archived chats stay quiet by design unless your setting brings them back when a new message arrives. Look in the archive if a conversation seems to have vanished along with its alerts. Locked chats show limited previews to protect privacy, so the banner may say little or nothing. That is expected behaviour, not a fault, and you can change the preview option if it is inconvenient.
+## Privacy While Fixing
+While troubleshooting you may be tempted to show your screen to someone helping you. Turn previews off first, close private chats and never share the six digit verification code, even with a person claiming to be support. Genuine help with notifications never needs it.
+=== social/youtube-video-stuck-processing-or-low-quality-upload-fix
+## Live Stream Archives
+Recordings of live streams follow their own path. After a long stream ends, the archive can stay in low quality for some time while it is processed, and editing it in Studio triggers further processing. Do not trim and retrim repeatedly, because each change restarts work. Wait for the archive to reach high definition, then make all edits in one pass. If you plan to reuse the recording, keep a local copy from your streaming software as well.
+## Thumbnails and Publishing Order
+A custom thumbnail uploads separately and can be set while processing continues, so prepare it in advance. Complete the title, description and end screen settings during the wait. Some elements need the video to finish processing before they can be added. Publishing only after everything is ready avoids a first impression with a random frame, a missing description and a soft picture all at once.
+## Setting Expectations With an Audience
+If you announce a premiere time, leave a buffer of a day for long or high resolution releases. Say the time only after high definition is confirmed. Viewers forgive a short delay far more readily than a blurry launch, and you avoid replying to many comments asking why the picture looks poor while the server is still working through its queue.
+## When Several Channels Share a Computer
+Check you are uploading to the intended channel, and that another transfer in the background is not using the upload bandwidth you counted on.
+=== social/report-fake-account-impersonating-you-instagram-facebook-x-linkedin
+## Checking for Copies on Other Networks
+One clone often means others. Search your name and username on the other services you use, and on ones you do not, since offenders choose places where you are unlikely to look. Note each profile found with its link and report them one at a time using the same evidence. If you have no account on a service, use its public form and state that you never registered there.
+=== social/whatsapp-notifications-not-working-delayed-fix-android-iphone
+## After a Phone Change or Restore
+Moving to a new phone resets many choices. Restored apps may arrive without notification permission, battery settings return to defaults and custom tones may not copy across. After setting up a new device, open WhatsApp once, accept the notification prompt, check the battery page, review focus modes and ask someone to send a test message while the screen is off. Doing this on the first day prevents missed messages during the week when people are still getting used to the new phone and assume everything came over unchanged. Repeat the same check for calls, since they use a separate alert category and are easy to overlook until an important one is missed.
+=== social/youtube-video-stuck-processing-or-low-quality-upload-fix
+## Common Myths
+Changing the title or thumbnail does not speed processing. Deleting and uploading the same file again usually joins the queue anew and can make you wait longer. A paid promotion does not improve resolution. Switching the upload to public early does not push it ahead in line. Uploading a file at a higher resolution than you recorded adds size without adding detail, although some creators upscale deliberately for other reasons; test it on a private upload before adopting it. The reliable levers are a clean source file, a steady connection and time.
+## A Two Minute Pre Upload Check
+Open the export, jump to the start, middle and end, listen for sound, confirm the duration matches your timeline and read the file size. If the size is far smaller than usual, the render probably stopped early. This quick look takes less time than a single failed upload and catches the most common cause of a video that never finishes processing.
+=== social/whatsapp-notifications-not-working-delayed-fix-android-iphone
+## Keeping Notifications Useful
+Once alerts work again, avoid the opposite problem of too many. Mute noisy groups, keep sound only for people who matter and let the rest show a silent badge. A phone that buzzes constantly gets ignored or silenced entirely, which recreates the missed message you set out to fix. Review your choices after a week and adjust the ones that still annoy you.
+=== social/youtube-video-stuck-processing-or-low-quality-upload-fix
+## Sharing the Routine With a Team
+If someone else edits or uploads for you, write the routine down: the export preset, where files are stored, how long before release to upload and who confirms high definition. Include the screenshot of the quality menu showing the expected options. A shared checklist means a release does not depend on one person remembering, and a problem is noticed before the audience sees it.

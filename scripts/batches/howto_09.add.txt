@@ -1,0 +1,329 @@
+=== how-to/fix-microphone-not-working-windows-11
+desc+: A pre call checklist is included.
+exc+: A short pre call checklist stops the same problem from interrupting your next meeting.
+lead+: A pre call checklist further down prevents surprises.
+## A Pre Call Checklist
+Five minutes before anything important, confirm the headset is charged and connected, open sound settings and speak to see the meter move, open the meeting app and check which input it uses, join a test call or record a sentence and listen back, then mute and unmute once to learn the button. Close recording tools that are not needed. Keep a backup, such as a phone with the meeting app, ready to join if the computer fails. This routine takes less time than apologising while you search menus in front of colleagues.
+| Step | What to see |
+| Sound settings | Meter moving |
+| App settings | Right device named |
+| Test recording | Clear voice |
+| Backup | Phone ready |
+## Understanding Levels and Distance
+A microphone that is too far from your mouth forces the software to raise gain, which brings noise and echo. Place a headset boom near the corner of your mouth and a desk microphone a hand width away, slightly off to the side to avoid popping sounds. If people say you are quiet, move closer before raising the level. If they say you clip or distort, lower the level. Recording a short sample and listening back is better than guessing, because you do not hear yourself as others do.
+## Background Noise and Privacy
+Noise suppression features help in busy rooms but can swallow quiet speech. Test both on and off. Also remember that a working microphone hears everything, so mute when not speaking and check the taskbar indicator that shows when an app is using it. If you see it while no app should be listening, open privacy settings to see which program accessed the microphone recently and remove access from anything you do not recognise.
+## Shared and Work Computers
+On shared machines, another user's settings may select a different device. Each account keeps its own preferences, so check them after signing in. On work computers, security policies may disable microphones for certain apps; ask your IT team rather than altering settings. Keeping a spare inexpensive wired headset in the drawer provides a quick test and a fallback when a wireless one runs out of power.
+
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+desc+: A drop log template helps.
+exc+: A simple drop log template turns a vague complaint into evidence.
+lead+: A drop log template further down reveals the pattern.
+## A Drop Log Template
+Each time it happens, note the time, what you were doing, where you sat, whether a phone also lost the connection and what was running. After a few days look for clusters.
+| Time | Activity | Other devices | Place |
+| 09:10 | Call | Fine | Desk |
+| 14:30 | Download | Dropped | Sofa |
+| 21:00 | Video | Dropped | Bedroom |
+If drops cluster at one place, it is signal. At one hour, it is interference or load. With one activity, such as large downloads, it may be heat or driver stress.
+## Signal Strength in Plain Terms
+Walls, floors and metal weaken radio signals, and the higher frequency bands travel less far than lower ones. A laptop that sits at the edge of coverage may connect and drop repeatedly as the signal fluctuates. Move the router higher and more central, avoid placing it inside a cabinet and consider a wired connection or a second access point for distant rooms. Testing beside the router first tells you whether distance is the problem.
+## Adapter Settings Worth Trying
+In the adapter's advanced properties you may find options such as roaming aggressiveness and preferred band. Lowering roaming aggressiveness can stop the adapter from hopping between nodes when you sit still. Set preferred band to the one that is most stable for you. Change one setting at a time and note it so you can restore the default. These controls differ between manufacturers, so do not worry if some are missing.
+## Heat and Hardware
+A very hot adapter in a thin laptop can reset. Keep vents clear and use a hard surface. If drops occur with every network, including a hotspot, and a new driver does not help, the wireless card or antenna may be faulty. An inexpensive USB wireless adapter is a useful test: if it stays connected, the internal hardware is suspect and a repair or the external adapter is the answer.
+
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+desc+: A backup priority list is included.
+exc+: A short priority list shows what to copy first when time is limited.
+lead+: A priority list further down shows what to copy first.
+## What to Copy First
+When a drive is failing, time matters, so rank your data. First, anything unrecoverable: family photos, videos and original creative work. Second, documents such as contracts, tax records and certificates. Third, things that take effort to rebuild, such as project files, password vaults and application settings. Last, items you can download again, such as installers and media you bought. Copy in that order to a different physical drive or cloud location, and check each batch opens before moving on.
+| Priority | Examples |
+| First | Photos, videos, originals |
+| Second | Legal and financial files |
+| Third | Projects and settings |
+| Last | Re-downloadable items |
+## Reading Health Honestly
+A single tool showing good does not prove safety, and a warning does not mean the drive will stop today. Treat any warning as a reason to replace soon and to keep backups current. Record the values each month for important machines so that you notice changes. Sudden increases in bad or pending sectors deserve immediate action. Manufacturers' own tools are preferable because they understand model specific attributes that generic readers may misinterpret.
+## After You Replace It
+Install the new drive, restore data, check that folders opened correctly and run a fresh health check as a baseline. Keep the old drive powered off for a few weeks in case something is missing, then wipe it securely if it still works, or destroy it physically if it held sensitive information and cannot be wiped. Update your backup schedule to include the new drive, since a tool configured for the old one may have silently stopped.
+## Lessons Worth Keeping
+Drives fail, sometimes without warning. A second copy, ideally a third in another location, turns a disaster into a delay. Schedule automatic backups, test restoring a file every few months and keep recovery keys outside the computer. These habits cost little and matter far more than any repair utility.
+
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+desc+: A tone test is included.
+exc+: A simple tone test helps you judge whether cleaning made a difference.
+lead+: A tone test further down shows whether cleaning helped.
+## A Simple Tone Test
+Play the same short audio clip at half volume in a quiet room before and after cleaning. Listen for loudness, clarity and rattling. Record it with another phone held at the same distance both times. A real improvement is easy to hear in the recording, while wishful thinking is not. Test both speakers if the phone has stereo, since the top speaker often doubles as the earpiece and may be blocked separately.
+| Test | What to listen for |
+| Before cleaning | Baseline loudness |
+| After cleaning | Clearer and louder |
+| With headphones | Compare source quality |
+| Call to a friend | Earpiece clarity |
+## Low Volume Versus Distortion
+Quiet but clear sound suggests dirt, a case or a volume limit. Harsh or crackling sound suggests damage or water. A volume limit meant to protect hearing may also restrict maximum output; check sound settings for such options and understand the risk before raising them. Avoid volume booster apps that push beyond safe levels, as they can damage the speaker and your ears.
+## Accessibility and Hearing
+If you find everything quiet, check mono audio and balance, try headphones and consider whether your hearing may have changed. Phones can also route sound to hearing aids, which changes behaviour. An accessibility shortcut may have been activated by accident. These checks cost nothing and prevent replacing parts that were working.
+## Records for Repair
+Note when it started, any drop or water contact, which sounds fail and whether headphones work. Ask the repairer to test the speaker and earpiece separately and to show you the fault. Ask whether water damage affects warranty cover, and keep the invoice in case the problem returns.
+
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+desc+: A timeline of what to try is included.
+exc+: A simple timeline tells you what to try now and what to leave for tomorrow.
+lead+: A timeline further down shows what to try and when.
+## A Sensible Timeline
+In the first fifteen minutes, check status, network, date and toggle once. After an hour, restart and check again. After a few hours, confirm the line can send a text and has any credit needed. The next day, try another toggle and update. If it still fails after twenty four hours, contact the carrier, then Apple. This timing avoids constant toggling, which can make the server side wait longer and adds no information.
+| When | Step |
+| Now | Status, network, time |
+| One hour | Restart, check |
+| Same day | SMS and credit test |
+| Next day | Carrier, then Apple |
+## Two Numbers on One Phone
+With two lines, choose which one new conversations use and confirm both are listed in send and receive. An inactive secondary line can stall activation. Temporarily turning it off may help while the main line activates. Name your lines clearly, such as personal and work, so the choice is easy. If a work line is managed by your employer, ask them whether messaging is restricted.
+## When Friends See Green Bubbles
+If others send ordinary texts, they may still think your number is not using iMessage. Once activation succeeds, a new message from them should switch after a short while. Ask them to delete the old thread and start a fresh one if it does not. If you moved to a different phone brand earlier, follow Apple's process for deregistering the number so messages arrive normally.
+## Keeping Your Account Secure
+Activation trouble can tempt people to share codes with strangers online who offer help. Never share verification codes. Only enter your password on genuine Apple screens, and enable two factor authentication. If you receive unexpected sign in prompts while troubleshooting, choose not to allow them and change your password from a trusted device.
+=== how-to/fix-microphone-not-working-windows-11
+desc+: It covers work and home.
+exc+: The same order works for headsets, webcams and built in laptop microphones.
+lead+: Start with the quickest checks and stop when the meter moves.
+## Using the Built In Recorder as a Neutral Test
+The Sound Recorder app, included with Windows, gives a neutral test that is independent of any meeting tool. Record ten seconds while speaking normally, then play it back. If the recording is clear, Windows and the hardware work, and the fault lies in the specific app. If the recording is silent, the problem is at the system level. This single test halves the list of suspects and costs a minute, which makes it the first thing to try before reinstalling anything or changing drivers.
+## Microphones on Monitors and Webcams
+Many monitors and webcams include microphones that Windows may prefer over your headset after they are plugged in. Disable unwanted inputs in sound settings so they cannot be selected by accident. If you dock a laptop, remember that the dock can add its own devices. A quick look at the input list after connecting a new accessory prevents the common complaint that people can hear you but your voice sounds far away and hollow.
+## When Only One Website Fails
+Browsers remember a permission per site. If a single site cannot hear you, click the lock or settings icon beside the address, reset the microphone permission to ask and reload the page. Check the browser's general microphone selection too, since it can differ from the Windows default. Corporate proxies or extensions that block media may interfere, so try a private window to compare.
+## Keeping Call Quality High
+Close unused audio apps, plug in the laptop during long calls and use a wired headset where reliability matters. Update your drivers from the maker once a quarter rather than after every notification. Note the working setup, so that after a future update you can restore it quickly rather than working everything out again from the start.
+## A Note for Remote Workers
+If your income depends on calls, keep a spare wired headset and know how to join by phone. Test them monthly. When something fails five minutes before a meeting, switching to the spare is far better than diagnosing while others wait, and you can finish the troubleshooting calmly afterwards with your notes.
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+desc+: It suits laptops.
+exc+: It suits laptops at home, in hostels and in small offices.
+lead+: Work through them in order and test after each one.
+## Watching the Connection in Real Time
+While you work, keep a small command window running that pings the router. When replies stop, note the clock. If pings to the router fail, the link between laptop and router is broken. If pings to the router succeed but the internet fails, the problem is beyond the router, with the provider or its equipment. This single distinction saves hours of adjusting adapter settings for a fault that sits outside your home. Stop the command with control and C when finished.
+## Sleep, Lid and Dock Behaviour
+Drops that happen after the lid is closed, when waking from sleep or when undocking point to power transitions. Turn off modern standby features if your maker offers a choice, update the dock firmware and check whether the adapter reconnects after a short delay. A scheduled task or vendor utility that switches between wired and wireless can also cause brief interruptions when the dock is moved.
+## Hotel and Shared Networks
+Public networks may sign you out after a time limit, require a browser login again or restrict devices. A captive portal can look like a disconnection. Open a web page to see whether a sign in screen appears. Use a personal hotspot for important calls when the shared network is unreliable, and avoid entering sensitive information on networks you do not trust.
+## Updating Router Firmware Safely
+Follow the maker's instructions, use a wired connection where possible and do not power off during the update. Note your settings or export them first so that you can restore them. After the update, check the wireless name, password and security type, since some updates reset options. If the router is old and no longer receives updates, plan to replace it, since security matters as much as stability.
+## Ask the Provider With Evidence
+When you contact support, give times of drops, the results of the ping test and whether other devices were affected. Ask them to check line quality and errors on their side. Clear evidence leads to a line test or a technician visit instead of another round of being told to restart your router.
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+desc+: Act early.
+exc+: Early action keeps your files safe and your costs low.
+lead+: Treat any doubt as a reason to copy files today.
+## Understanding the Difference Between Failing and Full
+A slow computer is not always a failing drive. A drive that is nearly full, heavily fragmented on a hard disk, or busy with updates and antivirus scans can behave badly while being healthy. Check free space, look at Task Manager for what is using the disk and allow a large update to finish. If slowness continues with a healthy report and plenty of space, look elsewhere, such as memory or malware. Confusing these causes leads people to replace a perfectly good drive.
+## Working With a Laptop
+Laptops may use a soldered or proprietary storage module. Check what your model uses before buying a replacement, and whether you need a special screwdriver or adapter. If you are not comfortable opening it, a local technician can swap it and restore your data from the copy you made. Ask for the old drive back.
+## Network and External Storage
+A network attached storage box can also report drive health. Check its dashboard and enable email alerts so that a failing disk is noticed even when nobody is looking. Redundant setups keep running after one disk fails but are not a backup, since deletion and damage can be copied to all disks. Keep a separate copy of anything important.
+## When Recovery Software Is Appropriate
+If a healthy drive lost files through deletion, recovery tools may help. For a drive with physical faults, software can make things worse by repeatedly reading bad areas. Specialists use clean rooms and imaging hardware. The cost is high, so weigh it against the value of the data, and remember that a good backup would have made the question unnecessary.
+## Habit to Keep
+Set a monthly reminder to check health and to confirm that the last backup ran successfully. Both take minutes. Together they give you warning and a safety net.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+desc+: Try it today.
+exc+: Try the steps before paying for a repair.
+lead+: Most fixes take only a few minutes.
+## Testing in a Quiet Room
+Background noise hides differences. Play a familiar song and a spoken clip, then listen at the top and bottom of the phone. Cover one speaker at a time with a finger to tell which one is weak. If the bottom speaker is weak and the top is fine, the problem is local to that grille. If both are weak, look at settings or software first.
+## Checking Sound Settings After Updates
+Updates can add equaliser or adaptive sound features that change volume behaviour. Look for sound quality, effects or adaptive options and turn them off to compare. Some phones also have a setting that reduces volume when headphones were recently connected. Reset sound preferences if your maker offers it, then adjust levels again.
+## Speaker and Water Resistance
+Water resistance is not a guarantee, and seals weaken with age and repair. After getting a phone wet, let it dry thoroughly and avoid charging until it is dry. Do not expose it to heat. A sound that remains muffled after a day may indicate trapped liquid or damage, and a repair centre can check before corrosion spreads.
+## Third Party Equaliser Apps
+Sound enhancers can clash with system audio. Remove them while testing, and remember that safe mode disables them automatically. If they caused the issue, replace them with the built in equaliser or none at all.
+## Looking Ahead
+Keep the grille clear, avoid pockets full of sand and check the speaker after cleaning. A quick monthly test catches gradual loss before it becomes a serious problem.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+desc+: Stay patient.
+exc+: A patient approach beats repeated resets every time.
+lead+: Give each step a few minutes before moving on.
+## Screen Time and Restrictions
+Screen Time content restrictions can switch off FaceTime or block changes to accounts, which looks like activation failure. Open the restrictions and check allowed apps and account changes. Parents should review these on a child's phone. Managed work phones may also restrict messaging. If an option is greyed out, that is usually why.
+## Keeping Messages Safe During Troubleshooting
+Turn on Messages in iCloud or make a backup before major steps, so that history is preserved. Note that turning features off and on does not normally remove messages, but a full restore can. Keep photos and attachments that matter saved elsewhere too.
+## Understanding Email Addresses as Senders
+You can send from your email address or phone number. If phone activation stalls, messages may still work with the email address, which is useful while the number is verified. Choose the number again once it activates so that contacts reach you consistently.
+## Carrier Questions to Ask
+Ask whether the line is provisioned for SMS, whether international verification messages are permitted, whether any block exists on premium or overseas texts and whether the eSIM profile is complete. A short, precise list gets a faster answer than saying iMessage does not work.
+## A Final Tip
+Write down which change finally worked, such as enabling SMS or switching networks. If you move phones again, you will know what to try first and can finish activation in minutes.
+=== how-to/fix-microphone-not-working-windows-11
+exc+: Each check is quick.
+## Reading Error Messages in Meeting Apps
+Messages such as no microphone detected, microphone blocked or device in use point in different directions. No detected device suggests hardware or driver. Blocked suggests a permission in Windows, the browser or a security tool. In use means another program holds exclusive access, so close recorders and other call apps. Note the exact words before you close the window, because they save time if you ask for help.
+## Gaming Headsets and Software
+Many gaming headsets install their own control software with a separate mute, noise gate and sidetone. A noise gate set too high can cut your voice completely even though Windows shows a signal. Open the maker's app, lower or disable the gate and check the mute state. After testing, restore the setting that works and save it as a profile.
+## Maintaining Hardware
+Check cables for kinks, keep the plug clean and avoid pulling the headset by the cord. Intermittent sound when the cable moves signals a break, which software cannot fix. A replacement cable or headset is usually inexpensive compared with the time lost in calls.
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+exc+: Testing takes a day or less.
+## Comparing Two Computers
+If another laptop on the same desk stays connected while yours drops, the difference is in your computer. Compare adapter models, driver dates and power settings between them. If the other laptop also drops in the same spot, move to the router side of the investigation. This side by side comparison is quicker than reading logs and gives a clear answer about where to spend effort.
+## Smart Home Devices and Load
+Many connected gadgets can crowd a modest router. Disconnect or pause some and see whether stability improves. A router that struggles with dozens of devices may need replacing or a separate network for gadgets. Guest networks can isolate them and protect your computer at the same time.
+## When to Replace Hardware
+An old router, an outdated wireless card or damaged antenna cables can all cause intermittent faults. If tests consistently point to one part and settings have been exhausted, replacing it is reasonable. Keep the old part until the new one proves stable for a week, and record what you changed so that you can return it if it does not help.
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+exc+: It works for desktops and laptops.
+## Listening and Watching Without Panic
+Keep a short note of symptoms and dates. A single freeze may be a software hiccup, while repeated ones on the same files deserve attention. Pay attention to unusual fan noise or heat too, since overheating affects drives. If the computer suddenly refuses to start, do not keep power cycling it; connect the drive to another machine or ask a specialist, especially when the files matter.
+## Recovery Options Explained Simply
+Home tools recover deleted files from healthy drives. Imaging tools copy a weak drive sector by sector to a good one, then you work on the copy. Professional labs handle mechanical and controller faults. Choosing the right level depends on the symptom and the value of the data, and trying too many tools on a weak disk can reduce what a lab can later recover.
+## Protecting Warranty
+If the drive is new, check the maker's warranty and keep proof of purchase. Follow their procedure for returns and remove or wipe your data first where possible. Ask how they handle drives that cannot be wiped, since replacement units may involve returning the old one with data still on it.
+## Summing Up Priorities
+Copy first, test second, replace third, verify fourth. That sequence avoids the common mistake of spending an evening diagnosing while the drive deteriorates.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+exc+: Works on most brands.
+## Contact and Notification Specifics
+If only some alerts are silent, check the channel settings for that app, then custom ringtones for particular contacts and blocked lists. An app may have its sound set to none, or a notification category may be marked silent after an update. Test each with a friend to confirm the change. A two minute check often restores the one sound you actually miss.
+## Sound After a Software Update
+Note whether the problem began right after an update. Restart, clear the cache partition where offered and check forums for your model. Report it through the maker's feedback tool with your test results. Wait for the next patch before drastic steps like a reset, which takes time and risks data.
+## Care Habits
+Avoid covering the speaker with tight cases, keep the phone out of the bathroom steam and clean the grille monthly. These habits keep sound clear and avoid expensive repairs. If you work outdoors in dust, a protective case with open speaker cutouts is worth choosing carefully.
+## When a Repair Is Worth It
+Compare the price of a speaker replacement with the value of the phone and its remaining updates. A simple speaker or earpiece part is often inexpensive, while water damage can affect many components and make repair uneconomical.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+exc+: No reset is needed at first.
+## Documenting Your Attempts
+Write down the time of each toggle, the network used and any message shown. Carriers often ask when you first tried, and a short log answers immediately. It also stops you from repeating the same step endlessly. If a representative suggests something you have tried, you can say when and what happened, which moves the conversation to the next level.
+## Common Misunderstandings
+Activation is not tied to your Apple password alone, the phone number has a separate verification and a reset does not repair a carrier block. Buying a new cable, clearing photos or installing third party tools does nothing for activation. Knowing this saves time and keeps you from trying risky apps advertised as activation fixers.
+## If You Sell or Give Away a Phone
+Sign out of messaging and your account before erasing. Otherwise the new owner may see activation errors or your number may stay linked. Ask the carrier to confirm the number is free for the next device. This simple step saves both of you trouble later.
+## Helping Someone Else
+Sit with them, check the status page, confirm credit and try one toggle together. If it fails, note the message and call the carrier with them.
+=== how-to/fix-microphone-not-working-windows-11
+## A Short Summary You Can Keep
+Hardware mute, plug, input selection, permission, level, app setting, driver, second device. Run them in that order and stop as soon as the meter moves and a recording plays back clearly. Keep this list near your desk, because the same fault tends to return after updates and new headsets, and a two minute check beats a frantic search while a meeting waits.
+## Helping a Colleague
+Ask them to share their screen and open sound settings. Watch the meter while they speak. Most problems show themselves within a minute, and you will know whether to adjust the input, the permission or the app. Let them make the changes so that they remember how next time.
+## When to Buy New Hardware
+If the headset fails on two devices and the cable is intact, replace it. Choose one with a physical mute and a good warranty, and test it on the first day while returns are still possible.
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+## Keeping the Fix Documented
+Write the change that worked, the date and the router firmware version in a small note. After the next update, if drops return, you will know where to look first. Share it with others at home so anyone can repeat the steps.
+## A Note on Public Holidays and Evenings
+Neighbourhood congestion rises in the evening. If drops only occur then, a different channel or the higher band may help, and a wired connection for critical work removes the variable entirely. A long cable along a skirting board is cheap and dependable.
+## Summing Up
+Find which side fails, read the report, fix power saving, update drivers, tune the router and test with a cable. A methodical evening usually ends weeks of frustration.
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+## Checking Other Machines
+If one drive failed, ask whether other computers in the home are of the same age and model. A quick health check and a backup on each of them takes a short while and may prevent a second surprise. Put the reminder in a shared calendar so it is not forgotten.
+## A Note on Cloud Sync
+Synced folders protect against a dead drive but can also sync damaged or deleted files. Keep version history switched on and verify that you can restore an earlier copy. A separate backup remains the stronger protection.
+## One Page Plan
+Write where backups live, how to restore them and who to call. Keep it printed, because the computer may be the thing that fails.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+desc+: Simple steps first.
+## Restarting the Audio Stack
+If sound disappears after using a car or a speaker, turn the device off fully, wait a minute and power on. Forget the old Bluetooth device and pair again if the problem returns when it reconnects. A stale pairing can redirect audio silently and is easy to miss.
+## Child Profiles and Limits
+Family controls may limit volume or block apps from playing sound. Check the settings in the parental tool and the child's profile before assuming a fault. Adjust with care, since volume limits protect young ears.
+## Summing Up
+Volume, mode, route, app, safe mode, clean, repair. Following this order saves money and keeps you from replacing hardware that works.
+## A Short Note for Travellers
+Airline and car adapters can leave phones routed to a socket that no longer exists. Unplug everything, restart and check the output picker again. It is a small step that solves a surprising number of silent phone complaints after a trip.
+## Testing After Cleaning
+Leave the phone for a few minutes after cleaning so that any moisture from a cloth evaporates, then run your tone test again and compare.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+desc+: Simple steps first.
+## Where to Look for Settings
+Menu names shift with iOS versions, so use the search field at the top of settings and type messages or FaceTime. From there, you can reach send and receive options quickly without scrolling through many screens. Searching also helps when you are reading instructions written for a slightly older system.
+## When the Phone Was Restored From Backup
+After restoring, activation may wait while data syncs. Keep the phone charging on Wi-Fi and give it time. Sign in prompts may appear for several services; enter your password only on the genuine screens and confirm that the number listed is the current one.
+## If Only One Feature Works
+It is possible for calls through FaceTime to activate while messages do not, or the reverse. Treat them separately: check each toggle and address list, and report to support which one fails.
+## Summing Up
+Time, network, status, toggle, carrier. Work through these calmly, give each a little while and keep your data backed up.
+## A Final Check
+Send a message to a friend with an iPhone and confirm the bubble turns blue, then place a short FaceTime call to confirm both features work before you consider it done.
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+exc+: Give it a try.
+## Adapter Choice for Older Laptops
+If the internal card is old and supports only older standards, a modern USB adapter can improve range and stability for little money. Check that it has drivers for your Windows version from the maker, plug it in, disable the internal adapter and test for a day. If the drops stop, you have both a fix and a diagnosis, since the problem was in the original card or its antenna.
+## When Updates Keep Changing Settings
+Some updates restore power saving options. After large Windows updates, open the adapter properties and confirm your choices are still there. A short checklist on your desk makes this a ten second task rather than a new investigation each time.
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+## Teaching the Household
+Show everyone the warning signs and where to save files that are backed up. Tell them to report clicking noises or disappearing files at once rather than hoping they go away. Early reporting is often the difference between copying a folder and paying a recovery service.
+## Recording the Replacement
+Note the new drive's model, purchase date and warranty length. Keeping this on file makes returns simpler and helps you plan the next replacement before the drive is very old.
+## A Calm Conclusion
+A warning is useful information. Act on it, keep copies and the failure of a part costs you an evening instead of your memories.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+exc+: Try them.
+## Comparing Streaming Apps
+If one streaming app is quiet while others are fine, check its own volume slider and audio quality or normalisation settings. Normalisation can make some tracks seem softer by design. Update or reinstall that app only, leaving the rest of the phone alone.
+## Records Help
+Keep a note of which step restored sound. The next time it happens, start there. Many silent phone complaints repeat for the same reason, such as a forgotten focus mode, and knowing it saves minutes every time.
+## Final Word
+Most silent phones are a setting away from working again.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+exc+: Very useful.
+## Keeping the Phone Up to Date
+Updates often fix activation faults. Turn on automatic updates and restart after installing. Check carrier settings updates too, since they can change how messaging is provisioned.
+## Final Word
+If nothing works after a day, ask the carrier to refresh the line and then contact Apple with your notes. Most cases resolve at this stage without erasing the phone.
+## One More Note
+Keep your Apple account security current, so that an activation fix never turns into an account problem later. Review trusted numbers and devices once the messages are flowing again.
+## Summing Up Again
+Keep it simple and patient: status, time, network, one toggle, then carrier.
+=== how-to/fix-microphone-not-working-windows-11
+## One More Scenario to Try
+Sign in to a different Windows account and test the microphone there. If it works, a setting or app in your usual profile is the cause, which narrows the search considerably. If it fails there too, the driver or hardware is the likelier culprit, and you can move on without doubting your own settings.
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+## Asking a Neighbour
+If neighbours report the same evening drops, interference or provider load is likely. Comparing notes costs nothing and can save you from changing hardware that is working perfectly well.
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+desc+: Act today.
+## Keeping Spares Ready
+An external drive of equal or larger size, kept ready and labelled, turns a warning into a quick copy job. Buy it before you need it, since shops may be closed when symptoms appear on a weekend. Format it once and test that it works.
+## Checking the Result
+After restoring, open a sample from each important folder. Confirm photos display, documents open and projects load. Only then consider the old drive's contents safe to erase.
+## Final Word
+Treat backups as routine, not as an emergency task, and failing hardware loses most of its power to hurt you.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+desc+: Act today.
+exc+: Easy.
+## One Last Comparison
+Ask a friend with the same model to play your test clip at the same setting. A clear difference confirms a hardware fault, while similar results suggest the phone is simply not very loud, which is useful to know before paying for a repair you do not need.
+## Final Tip
+Keep your test clip saved on the phone for next time.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+desc+: Act calmly.
+## After Success
+Once activation works, review which number and addresses are used for new conversations, update contacts who still have an old address and remove any account you no longer use. A clean configuration reduces the chance of the same error when you next upgrade or change carriers, and messages arrive where you expect them.
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+Note the result and the time, then review it after a week of normal use.
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+## Reassess Each Year
+Once a year, review which data you could not afford to lose and whether it is covered. New photos, new projects and new devices change the answer over time.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+desc+: Easy steps.
+exc+: Every step is simple to reverse.
+## Keeping Expectations Realistic
+A small phone speaker has limits. If it is clear but modest in volume, a Bluetooth speaker or headphones may serve music better than any repair, while calls and alerts remain perfectly usable. Judge by clarity and reliability rather than sheer loudness, and you will avoid spending money chasing a problem that is really a design limit.
+## Before Handing It Over
+Back up photos, note your account sign in details and remove payment cards you do not want on the device. A repairer needs only access to test sound, not your private files.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+## A Note on Family Devices
+Each person should use their own account so that messages and activation do not overlap. Shared accounts cause confusing sign in prompts and can mix conversations across devices.
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+exc+: Stay safe.
+## A Closing Checklist
+Volume sliders set, silent modes off, Bluetooth checked, safe mode tried, grille cleaned and a test clip compared. If all six are done and the speaker is still weak, you can take the phone to a repairer with confidence that the problem is physical rather than a setting.
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+## Keeping Notes for Next Time
+Record your carrier's support number and the steps that worked. The next phone change will then take minutes instead of an afternoon of guessing, and anyone helping you can follow the same order. Store the note with your phone's purchase papers so it is easy to find when needed.
+It costs nothing and saves real time.

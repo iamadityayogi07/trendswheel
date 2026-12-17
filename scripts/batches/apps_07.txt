@@ -1,0 +1,325 @@
+=== apps/best-free-data-recovery-software-photorec-testdisk-recuva
+title: Best Free Data Recovery Software: PhotoRec, TestDisk, Recuva and More
+mt: Best Free Data Recovery Software and When to Use Each
+md: Deleted files or a lost partition? Compare free recovery tools, learn what each can restore, and follow steps that protect the data before you scan.
+kw: free data recovery software, photorec tutorial, testdisk recover partition, recuva free, windows file recovery, undelete files free, sd card photo recovery
+tags: Data Recovery; Storage; Windows; Linux; Utilities; Backup
+alt: Four-stage recovery from stopping writes to imaging the drive, scanning with the right tool and saving elsewhere
+badge: RECOVERY TOOLS
+t1: Lost Files? Free
+t2: Recovery Options
+s1: Stop using the drive, image it if possible and recover files onto a
+s2: different disk.
+card: Deleted|Recent Loss|Recuva|Windows File Rec|Recycle Bin
+card: Partition|Lost Volume|TestDisk|Rewrite table|Careful use
+card: Raw|Carving|PhotoRec|By file type|No names
+dt: Safe Recovery Sequence
+dsub: Stop writing, image the drive, choose the tool and save results elsewhere
+step: 1. Stop|Do not save anything|to the affected drive|Data Kept
+step: 2. Image|Make a sector copy if|the disk is weak|Safe Copy
+step: 3. Scan|Pick a tool for the|type of loss|Files Found
+step: 4. Save|Write results to a|separate disk|No Overwrite
+take: Every write to the damaged drive lowers your chance of recovery.
+desc: Accidentally deleting photos, formatting a memory card, or losing a partition feels final, but free tools can often bring data back if you act carefully. This guide compares PhotoRec, TestDisk, Recuva, and Microsoft Windows File Recovery, explains which suits deleted files, formatted cards, or damaged partitions, why solid state drives behave differently, how to image a failing disk first, where to save recovered files, and when a professional lab is the safer choice for irreplaceable material.
+exc: The first rule of recovery is to stop writing to the affected device. This roundup explains what each free tool does well and badly, gives a plain walkthrough for common situations and sets realistic expectations, including the reasons some files return without names or folders and others cannot be rebuilt at all, so you can decide how far to go.
+---
+To recover lost files, **stop using the drive immediately**, then choose a tool by the type of loss. **Recuva** or **Windows File Recovery** suit recently deleted files, **TestDisk** can restore lost partitions and **PhotoRec** carves files from formatted or damaged media by their content. Always **save results to a different disk**. On solid state drives with TRIM, deleted data is often unrecoverable. If the drive is failing or the files are priceless, stop and use a professional service.
+## Why Stopping Matters
+When a file is deleted, the space is marked free but the data may remain until something overwrites it. Installing software, browsing or downloading on the same disk can destroy it. Install recovery tools on another drive or run them from a USB stick.
+| Situation | Suggested tool |
+| Deleted today | Recuva or Windows File Recovery |
+| Formatted card | PhotoRec |
+| Lost partition | TestDisk |
+| Failing disk | Image first or lab |
+## Check the Easy Places
+Look in the recycle bin, cloud trash, version history and backups. These give complete files with names. See [[how-to:recover-unsaved-or-overwritten-word-excel|document recovery]].
+## Recuva
+A Windows program with a simple wizard for deleted files on disks and cards. It shows a state indicator that estimates how intact each file is. Download it only from the maker and decline bundled offers.
+## Windows File Recovery
+A command line tool from Microsoft available through the store. It offers regular and extensive modes. A typical form restores a folder from one drive to another:
+```
+winfr C: D: /regular /n \Users\Name\Documents\
+```
+Read the syntax help first. The source and destination must differ.
+## TestDisk
+An open source tool that searches for lost partitions and can rewrite partition tables. Writing the wrong table causes harm, so image the disk and read the documentation. It is text based.
+## PhotoRec
+Shipped with TestDisk, it ignores the file system and carves data by signatures. It recovers many formats but typically loses names and folders. Choose a destination on another disk and expect to sort results.
+!fig Stop writing, image the disk, scan with the right tool and save elsewhere.
+## Imaging a Weak Drive
+If the disk clicks or reads slowly, make an image with a tool such as ddrescue and work on the copy. Repeated scans of a dying disk can finish it.
+## Memory Cards and Cameras
+Remove the card, set the write protect switch if present and use a card reader. Do not format again. See [[how-to:recover-deleted-photos-android|phone photo recovery]].
+## Solid State Drives
+TRIM tells the drive that deleted blocks may be erased, so recovery often returns empty data. This protects performance but lowers recovery odds.
+## Sorting Carved Results
+Expect thousands of files. Sort by type and size, open previews and discard fragments. Photo metadata may help restore dates.
+## Phones
+Modern phones encrypt storage and limit access, so desktop tools rarely help with internal memory. Check cloud trash and gallery recycle bins.
+## Encrypted Drives
+Unlock the volume with the key before scanning. Without the key, data is unreadable.
+## Professional Recovery
+Labs use clean rooms and hardware tools. Cost is high, so weigh it against the data. Choose services with clear quotes.
+## Avoid Scams
+Some programs show fake lists and charge to restore. Use established tools and test on a small sample.
+## Prevent Next Time
+Keep automatic backups and test restores. See [[how-to:follow-3-2-1-encrypted-backup|backup strategy]] and [[apps:disk-space-analyzer|storage tools]].
+## A Worked Example
+A traveller formats a camera card. They stop shooting, use a reader and PhotoRec writes hundreds of images to a laptop. Names are generic but pictures are intact.
+## Common Mistakes
+Saving recovered files to the same disk, running repair commands before copying and installing software onto the affected drive.
+## Which to Start With
+Recycle bin, then Recuva for deletes, PhotoRec for formats, TestDisk for partitions.
+## A Note on Legal Use
+Recover only data on devices you own or are permitted to examine.
+## Related Guides
+Read [[how-to:fix-corrupted-usb-flash-drive|corrupted flash drives]] and [[how-to:check-ssd-hard-drive-failing|drive health warnings]].
+???
+Can I recover files from an SSD? :: Often not, because of TRIM.
+Where should recovered files go? :: To a different drive than the source.
+Does PhotoRec keep file names? :: Usually not, since it carves by content.
+Is TestDisk safe for beginners? :: It can cause harm if misused, so image first.
+Should I format a card to fix it? :: No, recover files before formatting.
+When should I use a lab? :: For failing hardware and irreplaceable data.
+
+=== apps/best-free-system-monitor-tools-windows-linux
+title: Best Free System Monitor Tools for Windows and Linux: CPU, RAM and Disk
+mt: Best Free System Monitor Tools for Windows and Linux
+md: See what slows your computer. Compare free system monitors such as Task Manager, Process Explorer, btop and Mission Center, and read the numbers well.
+kw: free system monitor, process explorer, btop linux, mission center, resource monitor windows, cpu ram disk usage tool, find what slows pc
+tags: Monitoring; Performance; Windows; Linux; Utilities; Troubleshooting
+alt: Four-stage performance check from observing resources to identifying the process, testing a change and confirming improvement
+badge: MONITOR TOOLS
+t1: System Monitor
+t2: Tools That Help
+s1: Watch processor, memory, disk and network together before blaming any
+s2: single program.
+card: Built In|Already There|Task Manager|Resource Monitor|System Monitor
+card: Power|Deeper Detail|Process Explorer|Process Monitor|htop
+card: Modern|Linux Picks|btop|Mission Center|Glances
+dt: Performance Investigation Flow
+dsub: Observe, identify the busy process, change one thing and measure again
+step: 1. Observe|Note which resource|is saturated|Bottleneck
+step: 2. Identify|Sort processes by|that resource|Culprit Found
+step: 3. Change|Close, update or|uninstall one thing|Test Made
+step: 4. Confirm|Compare readings after|a restart|Result Known
+take: Find the saturated resource first, then look for the process using it.
+desc: A slow computer is a symptom, and a monitoring tool helps you find the cause instead of guessing. This guide compares free system monitors for Windows and Linux, including Task Manager, Resource Monitor, Process Explorer, btop, htop, Mission Center, and Glances. It explains how to read processor, memory, disk, network, and temperature figures, spot memory leaks and runaway processes, check startup load, avoid fake cleaner apps, and record measurements so you can tell whether a change actually made your machine faster.
+exc: Numbers are only useful if you know what normal looks like for your own machine. This article introduces the built in and third party options, shows how to read them together and offers a short routine for slowdowns, including how to distinguish a busy disk from a busy processor, and when high memory use is perfectly healthy.
+---
+Start with the tools you already have: **Task Manager** and **Resource Monitor** on Windows, or the desktop **system monitor** on Linux. For deeper detail add **Process Explorer** on Windows, or **btop**, **htop** or **Mission Center** on Linux. Find which resource is **saturated**, sort processes by it, change one thing and measure again. High memory use alone is often normal; sustained **100 percent disk** or processor use with sluggishness is the real clue.
+## Four Resources to Watch
+Processor, memory, storage and network. A fifth, temperature, matters on laptops. The slowest one limits the machine.
+| Reading | Healthy sign | Warning sign |
+| CPU | Spikes then drops | Stuck near 100 |
+| Memory | Some free or cached | Heavy paging |
+| Disk | Short bursts | Constant full activity |
+| Temperature | Stable | Rising and throttling |
+## Task Manager
+Press Control, Shift and Escape. The processes tab sorts by resource, performance shows graphs and startup apps lists what loads at boot.
+## Resource Monitor
+Open it from the performance tab to see which files and network connections each process uses, helpful for disk and network puzzles.
+## Process Explorer
+A Microsoft Sysinternals tool that shows process trees and which handles or files a program holds. Useful for stuck files. Download from Microsoft only.
+## Linux Choices
+btop and htop show colourful live views in a terminal. Mission Center gives a graphical overview. Glances summarises many metrics, including over a network.
+```
+sudo apt install btop
+btop
+```
+Package names differ by distribution.
+## Reading Memory Correctly
+Modern systems use spare memory for cache. Low free memory is not a problem if available memory is healthy and there is little swapping.
+!fig Observe the busy resource, find the process, change one thing and confirm.
+## Disk Bottlenecks
+Check response time. Long times with full activity suggest a slow or failing drive. See [[how-to:check-ssd-hard-drive-failing|drive health]] and [[how-to:fix-windows-11-100-percent-disk-usage|disk at 100 percent]].
+## Runaway Processes
+A process using a whole core for minutes may be stuck. Note its name, end it if safe and update or remove the program. Unknown names deserve a search and a security scan.
+## Network Usage
+Cloud sync, updates and backups can saturate upload. See [[apps:bandwidth-monitor|bandwidth monitors]].
+## Temperatures and Fans
+Use a hardware monitor if the laptop throttles. See [[apps:hardware-temperature-fan-control|temperature and fan tools]].
+## Startup Load
+Disable unneeded startup entries. Keep security and drivers.
+## Logging Over Time
+For intermittent slowness, record readings. Windows performance monitor can log counters; on Linux, tools like sysstat collect history.
+## Fake Optimisers
+Programs promising to boost speed often add adverts. Avoid registry cleaners.
+## Malware Clues
+Unexpected processor use when idle, especially with a fan running, can indicate mining software. Scan with security tools. See [[how-to:remove-browser-hijacker|cleanup steps]].
+## Privacy
+Some monitors can send data. Prefer open or well known ones.
+## A Worked Example
+A laptop freezes each afternoon. Task Manager shows the disk at full use from a sync client. Scheduling sync overnight solves it.
+## Common Mistakes
+Ending system processes, chasing single spikes and ignoring the disk.
+## Which to Choose
+Built in first; Process Explorer for detail; btop for Linux terminals; Mission Center for graphs.
+## Keep a Baseline
+Note idle readings today, so tomorrow's anomaly is obvious.
+## Related Guides
+See [[how-to:fix-chrome-high-memory|browser memory]] and [[how-to:fix-windows-11-high-ram-memory-leak|memory leaks]].
+???
+Is high RAM use bad? :: Not by itself, cached memory is normal.
+What should I check first? :: Whether CPU, memory or disk is saturated.
+Is Process Explorer safe? :: It is a Microsoft tool, download it from them.
+Which monitor for Linux terminals? :: btop or htop are popular choices.
+Do cleaner apps speed up PCs? :: Usually not, and some cause problems.
+How do I catch intermittent lag? :: Log readings over time.
+
+=== apps/best-free-internet-speed-test-apps-open-source
+title: Best Free Internet Speed Test Tools: Accurate and Private Options
+mt: Best Free Internet Speed Test Tools and How to Use Them
+md: Get honest speed results. Compare LibreSpeed, OpenSpeedTest, M-Lab and iperf3, test wired versus Wi-Fi and measure latency, jitter and bufferbloat.
+kw: free internet speed test, librespeed, openspeedtest self hosted, mlab speed test, iperf3 lan test, test latency jitter bufferbloat, accurate speed test
+tags: Networking; Speed Test; Open Source; Home Internet; Utilities; Troubleshooting
+alt: Four-stage accurate speed testing from preparing the network to running wired tests, checking latency and recording results
+badge: SPEED TESTS
+t1: Test Your Speed
+t2: The Honest Way
+s1: Measure wired and wireless separately and look at latency under load, not
+s2: only download.
+card: Web|Browser Tests|LibreSpeed|M-Lab|Provider test
+card: Local|Your Network|iperf3|OpenSpeedTest|Router to PC
+card: Quality|More Than Mbps|Latency|Jitter|Loss
+dt: Honest Speed Testing
+dsub: Prepare, test wired first, compare Wi-Fi and record latency under load
+step: 1. Prepare|Stop downloads and|other devices|Clean Line
+step: 2. Wired|Test with a cable to|see the line speed|Baseline
+step: 3. Wireless|Repeat over Wi-Fi in|usual places|Gap Seen
+step: 4. Record|Note latency under|load and time of day|Evidence
+take: A slow Wi-Fi result says nothing about your line until you test by cable.
+desc: A speed test number can mislead if the connection, device, or server is wrong. This guide compares free and open speed testing options, including LibreSpeed, OpenSpeedTest, M-Lab tests, and iperf3 for your own network. It shows how to prepare a fair test, compare wired and wireless results, understand download, upload, latency, jitter, and packet loss, spot bufferbloat, respect privacy, log evidence for your provider, and decide whether the problem is the internet line, the router, or the device.
+exc: Testing correctly turns a vague complaint into something a provider can act on. This article explains which tool answers which question, what a good result looks like for calls, gaming and video, why results differ between servers and how to run repeatable tests at different hours, so you can spot congestion rather than blaming your equipment.
+---
+For a fair **internet speed test**, stop downloads, connect by **cable**, run a test such as **LibreSpeed**, an **M-Lab** test or your provider's tool, then repeat over **Wi-Fi**. Note **download, upload, latency, jitter and loss**, including latency while the line is busy. Test at different times. To measure your own network rather than the internet, use **iperf3** or **OpenSpeedTest** between two devices. One test is a clue; several form evidence.
+## What the Numbers Mean
+| Measure | Affects | Note |
+| Download | Video, files | Headline figure |
+| Upload | Calls, backups | Often much lower |
+| Latency | Gaming, calls | Lower is better |
+| Jitter | Call quality | Variation in delay |
+| Loss | Everything | Should be near zero |
+## LibreSpeed
+An open source test you can use on public servers or host yourself. It runs in a browser without extra apps and can be configured to limit data collection.
+## M-Lab Tests
+A research platform that publishes open measurement data. Read the privacy note, since results may be public.
+## Provider and Commercial Sites
+Convenient and widely used, though they may show adverts and favour nearby servers. Check the privacy policy.
+## OpenSpeedTest on Your Network
+Host it on a computer or small server to measure speed from phones to that machine, isolating Wi-Fi performance from your line.
+## iperf3
+A command line tool for two machines:
+```
+iperf3 -s
+iperf3 -c 192.168.1.10
+```
+Run the first on a server and the second on a client, using your server's address. See [[how-to:run-local-speed-test|LAN testing guide]].
+!fig Prepare, test by cable, compare wireless and record latency under load.
+## Prepare a Fair Test
+Pause cloud sync, updates and streaming, close other tabs, restart the router if it has not been for weeks and disable VPN.
+## Wired Versus Wireless
+A gap between them points to Wi-Fi. Check band, distance and channel. See [[how-to:speed-up-slow-wifi|Wi-Fi tuning]].
+## Latency Under Load
+If latency jumps while downloading, the router's queues may be bloated. See [[how-to:stop-router-bufferbloat|bufferbloat fixes]].
+## Why Results Vary
+Server load, distance, device power, browser and time of day. Use the same server and device to compare.
+## Device Limits
+Old phones or laptops with slow network cards cannot reach high speeds. A 100 megabit cable or port caps results. See [[how-to:test-ethernet-cat5e-cat6|cable checks]].
+## Talking to Your Provider
+Send a table of dates, times, wired results, server and latency. Ask for line diagnostics.
+## Mobile Networks
+Signal strength and tower load matter. Test in the same place. Testing uses data.
+## Privacy
+Speed tests reveal your address and provider. Prefer tools with clear policies or self hosted ones.
+## A Worked Example
+A family with a 200 megabit plan gets 40 on Wi-Fi in a bedroom but 190 by cable. Adding an access point fixes the room.
+## Common Mistakes
+Testing only once, over weak Wi-Fi, while others stream, and judging by download alone.
+## Which to Use
+LibreSpeed for quick open checks, iperf3 for your network, provider test for support tickets.
+## Automating Checks
+A small script or scheduled test can log results, but respect server terms and avoid constant testing.
+## Related Guides
+See [[how-to:diagnose-packet-loss-jitter|packet loss diagnosis]] and [[apps:dns-benchmark-speed-testing|DNS benchmarking]].
+???
+Why is my speed lower than my plan? :: Wi-Fi, device limits or congestion are common causes.
+Should I test with a cable? :: Yes, to establish the line speed.
+What is good latency? :: Under about thirty milliseconds is comfortable for many uses.
+Does a VPN change results? :: Often, so test without it first.
+Can I test my home network only? :: Yes, with iperf3 or a local server.
+Do tests use data? :: Yes, sometimes a lot on fast lines.
+
+=== apps/best-free-android-battery-health-monitor-apps
+title: Best Free Android Battery Health Apps: What They Measure and What They Cannot
+mt: Best Free Android Battery Health Apps and Their Limits
+md: Check battery wear on Android with built in menus and free apps. Learn what estimates mean, which to trust, and habits that actually help battery life.
+kw: android battery health app, check battery health android, accubattery alternative, battery cycle count android, battery temperature monitor, extend battery life
+tags: Android; Battery; Monitoring; Apps; Maintenance; Hardware
+alt: Four-stage battery assessment from checking built in data to using a monitor over time and acting on the findings
+badge: BATTERY APPS
+t1: Android Battery
+t2: Health Checks
+s1: Use built in figures first, then treat app estimates as trends rather than
+s2: exact values.
+card: Built In|System Data|Settings menu|Support app|Cycle info
+card: Apps|Estimates|Capacity trend|Temperature|Charge speed
+card: Habits|What Helps|Avoid heat|Charge limit|Updates
+dt: Battery Assessment Path
+dsub: Check built in data, observe over weeks and change habits based on evidence
+step: 1. Look|Open battery settings|and support tools|First Data
+step: 2. Track|Use one monitor app|for a few weeks|Trend Built
+step: 3. Judge|Compare runtime with|your own memory|Reality Check
+step: 4. Act|Limit heat, update or|replace the battery|Longer Life
+take: An app estimate is a trend, not a laboratory measurement.
+desc: A phone that dies at thirty percent or barely lasts a day raises the question of whether the battery is worn. Android gives some information itself, and free apps estimate more, though their accuracy varies. This guide explains where to find built in battery data, what capacity estimates, cycle counts, temperature, and charge speed can tell you, which app types are worth trying, how to avoid fake boosters, which habits extend life, and how to decide whether a replacement is justified.
+exc: Battery apps cannot measure chemistry directly; they infer it from charging behaviour and system readings that differ between phones. This article sets out realistic expectations, suggests a way to collect useful data over a few weeks and separates habits that genuinely reduce wear from myths about closing apps or draining to zero.
+---
+To check **Android battery health**, first look in **battery settings** or your maker's support or diagnostics app, where some phones report health or cycle count. Free monitor apps then **estimate capacity** over several charge sessions; treat the figure as a **trend**, not an exact value. Watch **temperature** and screen on time, avoid heat and use a charge limit if available. If runtime has collapsed or the battery swells, arrange a replacement.
+## What the Phone Already Knows
+Settings often show screen on time and app usage. Some makers add a health reading or a diagnostic test in their support app. Menus differ widely.
+| Source | Gives | Limit |
+| Settings | Usage by app | No capacity |
+| Maker tools | Health on some models | Brand specific |
+| Monitor app | Estimated capacity | Needs weeks |
+| Service centre | Proper test | Costs time |
+## How Estimate Apps Work
+They watch current and percentage during charging and compare with the design capacity. Errors come from phones that report little data. Run several charges, especially from low levels, before trusting a number.
+## Choosing an App
+Look for clear explanations, minimal permissions, little advertising and no claims to repair batteries. Check recent reviews and the privacy policy. Some open source monitors exist in trusted repositories.
+## Cycle Count
+A full cycle is the equivalent of using a whole charge, spread across sessions. Not all phones expose it.
+## Temperature Readings
+Heat accelerates wear. A monitor can show spikes during gaming or charging under a pillow.
+!fig Read built in data, track for weeks, compare runtime and act.
+## Charge Speed
+Watts and current vary with level and heat. A very slow rate may point to a weak charger or cable. See [[how-to:verify-usb-c-charger-cable|charger checks]].
+## Wakelocks and Drain
+Some apps stay awake. Check battery usage for unexpected entries. See [[how-to:android-battery-drain-fixes|drain fixes]].
+## Habits That Help
+Avoid heat, use a charge limit around eighty percent if offered, keep software updated and do not leave the phone in a hot car.
+## Myths
+Closing recent apps constantly, draining to zero and cleaner apps do not restore capacity.
+## Signs for Replacement
+Rapid drop from half to zero, swelling, unexplained shutdowns and very short runtime. See [[how-to:check-iphone-battery-cycle-count|comparison with iPhone tools]].
+## Calibration
+An occasional full cycle may improve percentage accuracy but not capacity.
+## After Replacement
+Collect data again as a new baseline.
+## Privacy
+Monitoring apps can see usage. Grant only what is needed and uninstall when finished.
+## A Worked Example
+A user sees an estimate of 78 percent and short runtime. A service test confirms wear; a new battery restores a full day.
+## Common Mistakes
+Trusting a single reading, installing several monitors at once and ignoring heat.
+## Which to Use
+Built in tools first; one monitor for trends; service for decisions.
+## Related Guides
+See [[apps:battery-calibration-charge-controller|charge controller apps]], [[how-to:calibrate-android-battery|battery calibration]] and [[how-to:stop-android-apps-running-background|background app limits]].
+???
+Can an app show exact battery health? :: No, it estimates from charging data.
+How long before the estimate is useful? :: A few weeks of normal charging.
+Do cleaner apps improve battery? :: Usually not, and some increase drain.
+Is heat harmful? :: Yes, it speeds up wear.
+When should I replace the battery? :: With large runtime loss, shutdowns or swelling.
+Does draining to zero help? :: Not for modern batteries.

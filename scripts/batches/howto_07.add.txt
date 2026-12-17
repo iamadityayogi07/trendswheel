@@ -1,0 +1,190 @@
+=== how-to/fix-gmail-not-receiving-emails
+desc+: A tracking log for senders is included.
+exc+: A small tracking log helps you and the sender find exactly where mail stopped.
+lead+: A tracking log further down helps you and the sender trace the path.
+## A Tracking Log You Can Share
+When mail goes missing for a business, a simple log prevents arguments about who is at fault. Record the sender address, recipient address, date and time in your time zone, subject line, whether the sender received a bounce and what you found when searching. Add one test from another provider. With this in hand, a domain administrator can look at server logs and find the rejection quickly, while a vague statement that emails do not arrive leaves them nothing to search. Keep one line per message and update it as you test.
+| Field | Example |
+| Sender | billing at a supplier |
+| Time sent | 10:15 local |
+| Bounce text | Quota or policy words |
+| Test result | Arrived from another host |
+## Settings Worth Checking Twice a Year
+Review filters, blocked senders, forwarding, connected apps, recovery details and storage. Delete old filters that no longer make sense, since a rule written for one project can catch unrelated messages later. Remove apps that have mail access and that you no longer use. Empty trash and spam to free space. Checking on a schedule costs ten minutes and prevents most surprises, including the hidden forward that an intruder might add and leave running for months.
+## Inbox Layout Traps
+Tabs, priority inbox and conversation view can each hide things. A new reply added to an old thread may sit far down the list under an earlier date. Turn off conversation view briefly if you suspect this, or search by sender. On the phone, check whether the app is showing only one label, such as primary, instead of all inbox items. Also confirm that the right account is selected, since many people have personal and work accounts and check only one.
+## Helping a Parent or Colleague
+Ask what they expected, from whom and when. Search for the address with them, then walk through filters. Do not ask for their password; sit beside them or use screen sharing where they control the screen. If you find unfamiliar rules or forwarding, secure the account first: change the password, review sessions and enable two step verification. Then recover the missing mail. Explain what happened in plain words, so they know what to watch for and are not frightened by the settings they saw.
+
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+desc+: A preparation checklist prevents future lockouts.
+exc+: A short preparation checklist means the next forgotten password is a two minute problem.
+lead+: A preparation checklist further down prevents a repeat.
+## A Preparation Checklist
+Do these while you can sign in. Add a recovery email and phone to your Microsoft account and confirm they work. Print or save the encryption recovery key in two places, not on the same computer. Create a second administrator account with a strong password kept in your password manager. Make a password reset disk for local accounts if you use one. Turn on a backup of important folders and test restoring a file. Write down, for a family member, where these things are kept without writing the passwords themselves.
+| Preparation | Why it matters |
+| Recovery email and phone | Online reset |
+| Recovery key copy | Encrypted drive access |
+| Second admin | Local reset |
+| Tested backup | Safe reset |
+## Common Mistakes at the Sign In Screen
+Caps lock, a different keyboard layout and number lock cause many failures. Check the language indicator in the corner and use the reveal button to see what you typed. If you recently changed the Microsoft password, the PC may still expect the old one until it connects to the network, so try the previous password offline. After several wrong attempts, wait before trying again, since repeated failures can lock the account for a while.
+## If the Drive Is Encrypted and the Key Is Lost
+Check every account that may have stored it: your personal account, a work or school account, a printout in a drawer and any USB stick you saved it to. A device setup may have saved it automatically when you first signed in. If none exists, the data cannot be recovered, and reinstalling Windows gives a working computer without the old files. This is the price of strong encryption and the reason to store the key when you first switch it on.
+## A Note for Repair Shops and Helpers
+Before doing anything, confirm ownership, ask whether the drive is encrypted and take no action that could destroy data without written consent. Explain that a password change from outside may make some protected files unreadable. Offer the least destructive route first and document each step. Customers who understand the risk can decide, and helpers who keep records protect both sides if something goes wrong.
+
+=== how-to/fix-android-fingerprint-sensor-not-working
+desc+: A test sheet helps isolate the fault.
+exc+: A simple test sheet helps you isolate the fault and explain it to a technician.
+lead+: A test sheet further down helps you isolate the cause.
+## A Test Sheet
+Try ten unlocks in each condition and count successes. Dry finger with no protector, dry finger with protector, a different finger, safe mode and after a restart. The numbers show whether the change helped, which is more reliable than a feeling.
+| Condition | Successes of ten | Note |
+| Dry, current setup | Count | Baseline |
+| Protector removed | Count | Film effect |
+| Safe mode | Count | App effect |
+| New enrolment | Count | Data effect |
+Keep the sheet with the phone model and system version. A repair centre can use it to decide whether the part needs replacing.
+## Positioning Tips
+Place the pad of the finger flat rather than the tip, and cover the whole sensor area. Press lightly but firmly, especially on optical sensors where a brief light is used. In bright sun, shade the screen. Hold the phone as you normally would during enrolment, because the angle of your thumb when you pick it up is different from the angle when you hold it in your palm. Small changes in position explain many rejections.
+## Accessibility Considerations
+Some people cannot use fingerprints because of skin conditions, injuries or limited movement. A PIN, password or pattern remains available, and some phones offer face unlock or trusted devices such as a paired watch. Choose the method that is comfortable and secure for you, and consider longer PINs if you rely on them alone. Set the screen timeout so that you do not have to unlock far more often than needed, which reduces frustration.
+## After Any Change
+Repeat the test sheet after updates, new protectors or repairs. If accuracy drops after an update, report it with your numbers and wait for a fix while using the PIN. Do not lower security by disabling the screen lock just because the sensor is temperamental.
+
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+desc+: A timed test reveals whether charging is really slow.
+exc+: A short timed test shows whether charging is really slow or only feels that way.
+lead+: A timed test further down shows whether it is really slow.
+## A Timed Charging Test
+Start at about twenty percent, plug in with a wall adapter, leave the phone locked and note the level after thirty minutes. Repeat with a different cable or adapter on another day. A large difference identifies a weak part. If both are slow and the phone is warm, heat or an active app is likely. If only wireless is slow, try wired. Writing down results avoids relying on memory and helps a technician.
+| Test | Setup | Level after 30 min |
+| One | Cable A, adapter A | Note |
+| Two | Cable B, adapter A | Note |
+| Three | Cable B, adapter B | Note |
+## Why Charging Slows Near Full
+Batteries accept current quickly at low levels and more slowly as they fill. The last twenty percent can take as long as much of the earlier climb. This is normal and protects the cell. Judge speed from the middle range rather than the end. If you need a quick top up before leaving, charge from low to about half, which is fastest.
+## Apps That Drain While Charging
+Navigation, video calls, games and hotspot use can consume nearly as much as a small adapter supplies, so the level barely rises. Close them or lock the screen. Check battery usage for an app that runs heavily in the background and update or reinstall it. A sudden drain together with warmth is worth investigating.
+## Accessories and Safety
+Only use chargers with safety certification. Discard frayed cables. Do not charge under pillows or bedding, where heat builds up. If a charger sparks, smells or becomes very hot, unplug it at the wall and replace it. These habits protect the phone and your home, and they cost very little compared with a damaged device.
+=== how-to/fix-gmail-not-receiving-emails
+desc+: It suits home and work.
+exc+: It applies to personal and work accounts.
+## When the Sender Says It Was Delivered
+A sender may see a delivered status even though you cannot find the message. Delivery only means the receiving server accepted it. After that, your filters, forwarding or spam handling decide where it goes. Search by the sender domain rather than the exact address, since companies often send from a different subdomain or a marketing service. Look for the message under unfamiliar names, such as a billing provider acting for a shop. Ask the sender for the message identifier or exact send time, which lets an administrator trace it in logs. If nothing matches after a full search, the sender may have typed your address with a small mistake, so ask them to read it back to you letter by letter.
+## Attachments and Security Blocks
+Some attachment types are refused outright for safety, including certain executable and archive files. The sender usually receives a bounce explaining this. Ask them to share a cloud link instead of attaching the file, and open links only when you trust the source. Large attachments can also be converted to links automatically, which recipients sometimes overlook. If a message looks incomplete, scroll to the bottom for a view entire message option, because long messages are clipped.
+## Mobile Notification Versus Delivery
+Sometimes mail arrives but your phone stays silent. Check notification settings for the app and the specific label, battery optimisation and focus modes. Open the app and pull to refresh. If messages appear on the website and not on the phone, the problem is synchronisation rather than delivery, and the fix is in the app settings, account sync and storage on the device rather than in your mailbox.
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+desc+: Your files come first.
+exc+: Your own files remain the priority throughout.
+## Keyboard and Network Checks on the Lock Screen
+Before assuming the password is wrong, confirm the keyboard. Some laptops have function lock or number keys that change typed characters. Click the language button in the corner and select your usual layout. Use the eye icon to reveal the text. If you changed your Microsoft password online recently, the computer needs network access to accept it. Choose the network icon on the lock screen and join your Wi-Fi, then wait a minute and try again. If the computer cannot connect before sign in, use a wired cable where possible.
+## Understanding Encrypted Files
+Windows can encrypt files individually for a user, in addition to whole disk encryption. An administrator resetting a password can make those files unreadable unless the recovery certificate was saved. If you used that feature, look for the exported certificate before choosing an admin reset. Most home users have not, but it is worth checking for folders marked with a lock or green names. When in doubt, try the gentler route first, such as security questions or the Microsoft reset.
+## After a Reset, Restore Calmly
+If you reset the PC, sign in with your account, restore files from backup, reinstall programs from official sources and set up security again: password, hello PIN, recovery options and encryption key storage. Do not restore unknown programs from old backups. Use the chance to remove clutter and software you never used.
+=== how-to/fix-android-fingerprint-sensor-not-working
+desc+: Your PIN remains the fallback.
+exc+: Your PIN stays the reliable fallback.
+## When the Reader Works Only Sometimes
+Intermittent failure is often environmental. Cold weather dries skin, sweat and lotion leave films and gloves obviously block reading. Try enrolling a finger in the conditions you face most, such as after washing hands, and another when dry. A registered thumb and index finger of each hand gives four chances. If failures happen only after a restart, note that the phone requires the PIN first by design, which can look like a fault but is not.
+## Software Updates and Calibration
+Some makers provide a sensor calibration or diagnostic menu through their support app. Use only official tools. After a major update, delete and re-enrol prints, since changes to the matching software can reduce accuracy with older templates. If many users of your model report the same issue after an update, wait for the next patch and keep using the PIN. Report the problem through the maker's feedback tool with your counts.
+## Protecting Sensitive Apps
+While the sensor is unreliable, switch important apps such as banking to a PIN or password, and do not disable their lock. Keep screen lock enabled. If you must hand the phone to a repairer, back up, note the sign ins you will need and remove saved payment cards if you are concerned. A reputable repair centre does not need your passwords, though they may ask you to unlock the phone to test it.
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+desc+: Safety signs are listed too.
+exc+: Safety warning signs are listed too.
+## Using a Second Phone as a Control
+Try your cable and adapter with another compatible device, and try a friend's cable on your phone. If their phone charges normally on your parts and yours does not on theirs, the phone or its port is at fault. If both behave badly on one part, replace that part. This swap takes a few minutes and tells you more than any app claiming to test a battery. Remember that older devices may not use the newest fast charging standards, so compare like with like.
+## Software and Settings After an Update
+In the days after an update, the phone may index photos and rebuild data, which uses power and warmth and makes charging seem slow. Leave it connected to Wi-Fi and power overnight. If the problem remains after several days, check battery usage for a runaway app and restart. Low power mode can also change background behaviour. Avoid restoring from scratch unless you have a backup and other steps have failed.
+## Looking After the Cable
+Coil it loosely, keep it away from chair wheels and pets, and hold the plug when unplugging. Replace it at the first sign of bare wire or a bent connector. A damaged cable can short and harm the port, turning a small replacement cost into a repair bill. Keep one spare at work or in the car so you are not tempted to use an unknown charger in a hurry.
+=== how-to/fix-gmail-not-receiving-emails
+## Checking for a Compromised Account
+If mail vanishes without any rule you made, assume someone may have access. Open the security section of your Google account and review recent activity, devices and third party access. Sign out unfamiliar sessions, change the password to a unique one and turn on two step verification with an authenticator or passkey. Then look again at filters, forwarding and the send as settings, which attackers use to reply in your name. Warn contacts if messages were sent that you did not write. After securing the account, watch it for a week and repeat the check.
+## Business Domain Records in Plain Words
+If you own the address at your own domain, three records matter. SPF lists which servers may send for you, DKIM signs messages so receivers can check they were not altered and DMARC tells receivers what to do when checks fail. Errors in these cause sent mail to be rejected, while incoming mail depends on the MX records that point to your mail provider. A wrong or expired MX record stops mail completely. Your domain registrar or host shows them, and your mail provider publishes the correct values. Change one record at a time and wait for it to spread.
+## A Weekly Habit for Important Mail
+If missing a message would cost money, set a routine: check spam twice a week, keep an eye on storage, add key senders to contacts and ask clients to confirm important requests by another channel. Such habits cost a few minutes and give you early warning of a problem, long before a customer complains that you never replied.
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+## Helping a Family Member Remotely
+Guide the person with short questions. What exactly is on the screen, is there an email address or a plain name, and is there a link about resetting. Do not ask them to read passwords aloud, and do not send remote control software during a locked state, since it cannot run there. If the account is a Microsoft account, use your own device to walk them through the recovery page on theirs or ask them to visit on their phone. If they are unsure about ownership, such as a second hand machine, help them find the purchase record before anything else.
+## What a Clean Reinstall Looks Like
+When every route fails and the data is backed up or not needed, create installation media on another computer from the official download page, boot from it and follow the prompts. Delete only partitions you understand, keep the recovery partition if unsure and sign in with your account afterwards. A genuine licence usually activates automatically from your account or firmware. Install drivers from the manufacturer and update before restoring files. The process takes an hour or two and leaves a clean, predictable system.
+## Why Not Use Random Videos
+Videos that promise instant bypass often use risky tricks that break updates, weaken security or require downloading programs from unknown hosts. Some are designed to steal. The official routes above are slower only in appearance, because they do not leave you repairing damage later or wondering what a stranger's program installed on your computer.
+=== how-to/fix-android-fingerprint-sensor-not-working
+## Cleaning Without Damage
+Use a microfibre cloth. For stubborn marks, lightly dampen it with water, never spray directly on the phone and avoid harsh solvents that damage coatings. For side buttons, wipe around the edges where skin oil and dust collect. Check that a case does not press the button or cover part of the sensor, which is a common hidden cause, especially with a new case that fits slightly differently.
+## Testing After Repairs
+If the screen was replaced, ask the shop to confirm the fingerprint reader works before you leave and to run any required calibration. Aftermarket displays may not support the sensor at all, so ask about part quality when getting quotes. Keep the invoice. If the reader stops working soon after a repair, return promptly while the warranty on the work applies, and describe exactly when it failed.
+## When To Accept a PIN
+If the hardware is faulty and the phone is old, using a strong PIN may be the sensible choice rather than paying for a repair. Modern systems secure the data either way, and a memorable six digit or longer code with automatic lock protects you. Consider replacing the device if it no longer receives security updates.
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+## Battery Replacement Decisions
+When maximum capacity is low and the phone dies early, a battery replacement can restore a full day of use. Use an authorised provider so that parts meet the specification and the phone's health information reports correctly. Compare the cost with the value of the phone and how long you expect to keep it. A replacement does not fix a damaged port, so make sure the diagnosis names the right part before you pay.
+## Protecting the Port
+Keep the phone out of pockets with loose lint where possible, avoid plugging in with a damp connector and do not force a plug that resists. Wireless charging reduces wear on the port if you use it often. When you see debris, power off before cleaning, and stop if you feel resistance, since a broken pin turns a simple clean into a repair.
+## When the Phone Is Completely Dead
+Leave it connected to a wall adapter for half an hour before pressing anything, then force restart. A deeply discharged battery can take a while before the screen shows a symbol. If nothing appears after trying two chargers and cables, have it examined, and tell the repairer about any drop or water exposure that happened recently.
+=== how-to/fix-gmail-not-receiving-emails
+## If Only One Sender Is Affected
+When every other message arrives, the cause is specific to that sender. Check the blocked list and filters for their address or domain, mark one of their messages as not spam if found, add them to your contacts and reply to them so that the service learns you correspond. Ask them to check for bounces, to confirm your exact address and to try sending a short plain text message without links or attachments. If the plain message arrives and the normal one does not, something in its content or format is triggering filtering, and their email team can adjust it. Record which version worked.
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+exc+: It stays on the safe side.
+## Keeping Accounts Organised Afterwards
+Once you are back in, spend ten minutes on tidying. Remove old user profiles you no longer need, rename unclear accounts and check which ones are administrators. Give each person their own account. Turn on device find for laptops and record the serial number. Review sign in options and remove a PIN or method that others know. Note the date. When someone in the home later forgets a password, the path will be obvious and the data safe.
+## A Short Note on Security
+The same options that help you recover also could help someone else who has your email or phone. Protect the recovery email with a strong password and two factor authentication. Do not store the recovery key in the same folder as the computer. Treat anyone asking for a code as a warning sign, since genuine support does not need it.
+=== how-to/fix-android-fingerprint-sensor-not-working
+exc+: Nothing needs special tools.
+## Explaining the Result to Family
+If someone else in the family struggles with the reader, sit with them and enrol together in a quiet moment with dry hands. Show where the sensor is, demonstrate a flat press and count successful unlocks. Older people often press too lightly or with the tip. Set a clear PIN as a backup and write the hint somewhere private. Five patient minutes prevent weeks of frustration and repeated calls for help.
+## Keeping the Sensor Healthy
+Avoid gritty pockets, wipe the screen occasionally and replace scratched protectors, since deep scratches scatter light on optical readers. Update the system when offered, and review the registered prints twice a year, removing any you do not recognise or no longer use. A small amount of care keeps unlocking quick for the life of the phone.
+## Summing Up
+Start with the simplest steps, record results and move to repair only after software checks are exhausted.
+## Checking for Damage Signs
+Look closely at the sensor area under good light. Cracks across the reader, lifted glass, discolouration or a button that no longer clicks suggest physical damage. Do not press harder to compensate. Take a photo for the repairer and note when the change appeared, especially after a drop. A damaged reader can also affect other functions on side button designs, such as the power key, so mention any related symptom when you book the visit.
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+exc+: Work through it calmly.
+## Recording Results for Support
+Write down the phone model, software version, adapter wattage, cable brand and what happened in each test. Include photographs of any port damage and the exact wording of warnings. With this information, an authorised technician can reproduce the issue faster and you can compare quotes. It also protects you if the fault returns after a repair, because you can show that the symptoms match.
+## Traveller's Notes
+Hotel and airport USB outlets may provide little power and can carry data lines you do not need. Use your own adapter in a wall socket. A small power bank from a reputable brand is safer than a borrowed cable of unknown origin, and it lets you keep charging when outlets are scarce.
+## A Final Word on Safety
+Never leave a swollen battery in a hot car or charge it overnight. Power the phone off, keep it on a non flammable surface and arrange service promptly. Safety comes before saving a few messages.
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+Write that down today, while the steps are fresh.
+=== how-to/fix-android-fingerprint-sensor-not-working
+exc+: Simple checks first.
+lead+: Each step takes a minute or two.
+## Comparing With Another Unlock Method
+While investigating, note whether the PIN screen, the face unlock and the power button all behave normally. If the screen also misses touches or the button double presses, the problem is wider than the sensor and points to the display or the frame. Mention that in your service request, because a technician can then check the connector and the screen together instead of replacing the reader alone.
+## A Note on Security Updates
+Makers sometimes adjust biometric behaviour for safety, such as asking for the PIN more often or lowering acceptance after many attempts. These changes can feel like a fault. Read the update notes, and if the phone asks for the PIN after a long idle period or a restart, that is deliberate protection rather than a broken sensor. Keeping the phone updated remains the right choice.
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+exc+: Start now.
+lead+: Start with the simplest part, the power source, and work toward the phone.
+## Cold, Heat and Storage
+Batteries dislike extremes. A phone left in a car on a hot afternoon or carried outside in freezing air may refuse to charge until it returns to a comfortable temperature. Let it rest indoors for twenty minutes before trying again. If you plan to store a spare phone for months, charge it to around half, switch it off and top it up occasionally, since a fully drained cell left for a long time can be hard to revive. These habits preserve capacity and avoid the surprise of a phone that will not wake when you need it.
+## Keeping a Charging Kit
+Keep one good adapter and cable at home, one at work and note their ratings. When something goes wrong you can swap immediately and learn which part failed, instead of guessing. Label the pieces and discard any that have become unreliable so that they do not return to the drawer and cause the same confusion again.
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+That habit saves stress when it matters.
+=== how-to/fix-android-fingerprint-sensor-not-working
+desc+: Easy steps.
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+exc+: No tools needed.
+## Asking for Help Well
+When you message a friend or support line, say what you tested, what happened and what you want to know. A clear message such as two cables and two adapters give the same slow result and the port looks clean is answered much faster than my phone will not charge. It also stops people from suggesting steps you have already completed, and it keeps the conversation focused on the remaining causes such as the battery or the port.
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+Review these settings again after you replace or upgrade the computer, because new devices need the same preparation.
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+exc+: Simple.

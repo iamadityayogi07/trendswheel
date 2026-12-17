@@ -1,0 +1,165 @@
+=== tech/cap-theorem-consistency-models-explained
+desc+: Testing advice is included.
+exc+: It also shows how to state the guarantee a feature needs in one plain sentence, which makes database choices and code reviews far easier than arguing over two letter labels.
+lead+: The sections below separate the theorem from the everyday guarantees people actually rely on.
+## Writing the Requirement in Plain Words
+Before picking a setting, write what the user must observe. After I change my password, the old one must stop working everywhere. After I post a comment, I must see it, although others may see it a few seconds later. Two people must never be able to buy the same seat. Each sentence names an observer, an action and a tolerance for delay. The first and third need strong coordination. The second needs only that the author reads their own write. Once written this way, most of the choice makes itself, and reviewers can check the code against the sentence.
+## What Clients Do During a Failure
+A consistent system that refuses requests pushes the problem to the caller. The application must show a useful message, retry with backoff and avoid repeating an operation that may already have happened. An available system that accepts divergent writes pushes the problem to reconciliation. Someone must decide what a merged record means and whether the user should be told. Neither behaviour is free, so design the user experience for the chosen one rather than discovering it during an outage.
+## Stale Reads in Disguise
+Staleness is not only about replicas in another region. Caches, search indexes, materialised reports and browser storage are all copies that lag behind the source. A system can use a strongly consistent database and still show old data through any of these. List every copy of an important value and state how it is refreshed. Many reported consistency bugs turn out to be a cache that nobody invalidated.
+## Numbers To Ask For
+Instead of asking whether something is eventually consistent, ask how long convergence usually takes and what the worst observed delay is, then monitor it. A lag of fifty milliseconds and a lag of ten minutes are both eventual, yet they lead to very different products. Alert when the delay crosses the point where users would notice or money would be at risk.
+=== tech/hash-tables-collisions-load-factor-explained
+desc+: Code examples are included.
+exc+: It ends with a short checklist for choosing keys and sizes, so that a map which behaves well in a small test keeps behaving well when the data becomes large and messy.
+lead+: The sections below follow one lookup from the key to the value.
+## Reducing the Hash to a Slot
+The hash is usually a large number, while the array is small. Taking the remainder after dividing by the table size is the simple method. When the size is a power of two, a bit mask keeps only the low bits, which is faster but means the low bits must be well mixed. A poor hash that only varies in high bits would then send everything to a few slots. Good libraries apply an extra mixing step to protect against this.
+## Deletion in Open Addressing
+If an entry is simply cleared, a later lookup may stop at the empty slot and miss items that were placed beyond it. A tombstone marks the slot as deleted: searches continue past it and inserts may reuse it. Too many tombstones lengthen searches, so tables rebuild occasionally to clear them. Workloads with constant insertion and removal, such as session tables, are where this cost shows.
+## Choosing Keys
+Prefer keys that are small, immutable and cheap to compare. A long string is hashed in full on each operation, so caching the hash or using a numeric identifier can help in hot paths. When a key has several parts, combine them as a tuple or structure that the library knows how to hash, instead of joining strings with a separator that might also appear inside the values and make two different keys look identical.
+## Concurrency
+A plain table is usually unsafe when several threads modify it, because a resize in one can corrupt what another is reading. Use a concurrent map from your standard library, or protect access with a lock. Sharding one large map into several, each with its own lock, reduces contention. Check the documentation, since some languages fail loudly and others silently produce wrong results.
+## Sizing in Advance
+If you know roughly how many items you will insert, reserve that capacity. It removes repeated allocation and copying, reduces memory fragmentation and gives steadier response times. Do not reserve far more than you need, since sparse tables waste memory and can slow iteration over all entries.
+=== tech/digital-signatures-code-signing-explained
+desc+: Commands are included.
+exc+: It closes with habits for users and a short key protection list for anyone who publishes software, because both sides of a signature have to do their part.
+lead+: The sections below show how to check a download yourself.
+## Trust On First Use Versus Verified Keys
+When you first import a developer's public key from the same page as the download, you are trusting that page. Later releases signed with the same key give real assurance that the source has not changed, which is useful even if the first step was weak. Stronger assurance comes from confirming the fingerprint through a second route, such as the project's documentation, a signed release announcement or a key already shipped by your operating system. Write down the fingerprint you accepted so that a change is noticeable.
+## What Warnings Usually Mean
+An unknown publisher warning means the file is unsigned or signed by a certificate the system cannot connect to a trusted root. A warning about reputation may appear for legitimate but new or rarely downloaded files. A message that the signature is invalid or the file is damaged is different and more serious: the content does not match what was signed. Do not bypass that one. Download again from the official source, and if it persists, report it to the publisher.
+## Signing in Build Pipelines
+Automated builds need to sign without a person typing a password, which tempts teams to store keys as plain files or environment variables. Prefer a signing service or hardware backed key where the pipeline requests a signature and never sees the key. Restrict which branches and reviewers can trigger a release. Keep an audit record of what was signed and when, so that an unexpected signature can be spotted quickly.
+## If a Key Is Lost or Stolen
+Lost keys can strand users, since updates signed with a new key may be rejected. Plan rotation ahead where the platform supports it and keep secure backups. For a stolen key, request revocation at once, publish a clear notice, release a new version signed with a fresh key and explain how users can check they have the right one. Speed and honesty limit the damage.
+## Verifying Containers and Packages
+Modern tools can sign container images and attach statements about how they were built. A deployment system can then refuse images without a valid signature from your own pipeline. This stops an unreviewed image from reaching production even if someone can push to the registry.
+=== tech/linux-boot-process-systemd-initramfs-explained
+desc+: Commands are included.
+exc+: It finishes with a calm recovery order to follow when the machine will not start, so that evidence is gathered before anything is changed.
+lead+: The sections below walk through each stage and its usual failures.
+## Seeing Messages That Are Hidden
+Many distributions show a splash screen that hides kernel and service messages. At the GRUB menu, press the key to edit the entry, remove the words quiet and splash from the line beginning with linux and boot once. The change is temporary. You will then see where the sequence pauses, such as a device that never appears or a service that keeps retrying. Photograph the last screen; it is often enough to identify the cause.
+## Reading a Unit's Story
+When a service fails, ask systemd for its status and then for its log lines from this boot. The status shows the command that ran, its exit code and recent messages. Check the unit's dependencies, since it may have failed only because something it needs failed first. Fix the earliest failure in the chain and reboot, rather than working on the last visible symptom.
+## Editing Services Safely
+Do not change the unit files shipped by packages, because updates overwrite them. Use the systemd edit command to create an override that changes only what you need, then reload the daemon and restart the service. To undo a change, remove the override file. This keeps your modifications visible and reversible.
+## A Calm Recovery Order
+First, note what changed: an update, a new disk, an edited file. Second, try an older kernel from the menu. Third, boot to rescue mode and read the journal. Fourth, check filesystems and free space. Fifth, use live media if the system cannot reach a shell. Change one thing at a time, and write down each change so that it can be reversed. If the data matters and the disk may be failing, copy it off before attempting repairs.
+=== tech/cap-theorem-consistency-models-explained
+desc+: Myths are corrected.
+exc+: Myths are corrected along the way.
+lead+: The guide also shows how to test it.
+## Idempotency During Retries
+When a request times out in a partitioned system, the client cannot know whether it was applied. Retrying may create a second order or a second payment. Give each operation a unique key that the server remembers, so that a repeat returns the original result. This removes much of the danger of uncertainty without requiring stronger consistency everywhere. See [[tech:idempotency-keys-exactly-once|idempotency keys]] for the pattern.
+## Availability in Practice
+The theorem's definition of availability is strict: every working node must answer. Service level targets are looser and measure the fraction of successful requests over a month. A consistent system that loses the minority side for two minutes may still meet a very high target. So choosing consistency does not mean accepting a fragile service. Good placement of replicas across independent failure zones makes majority loss rare, and clients that reconnect to the healthy side hardly notice.
+## A Note on Single Server Databases
+One database on one machine does not face a partition between replicas, because there are none. It gives straightforward consistency and simply becomes unavailable when it fails. Adding replicas is what introduces the choice. Many small applications are well served by a single server with tested backups and a quick recovery plan, and they can postpone distributed trade offs until real requirements demand them.
+## The Short Version
+Partitions happen, so decide beforehand what each feature does then. Strong where mistakes cost money or trust, relaxed where brief staleness is harmless, and measured in both cases.
+=== tech/hash-tables-collisions-load-factor-explained
+desc+: Pitfalls are listed.
+exc+: Common pitfalls are listed with their symptoms.
+lead+: Each step includes a practical note.
+## Equality and Hashing Must Agree
+Every language with custom keys asks for two functions: one that says whether two keys are equal and one that produces a hash. The rule is that equal keys must give equal hashes. The reverse is not required, since different keys may collide. Breaking the rule produces a confusing symptom: you insert an item and then cannot find it with an identical looking key. Comparing text without normalising case or Unicode form is a frequent source of this, so normalise before both hashing and comparing.
+## Sets and Caches
+A set is a hash table that stores keys without values, used to test membership and remove duplicates. A cache is often a table combined with a list that records recency, so that the least recently used item can be evicted in constant time. Memory use grows without a limit unless eviction exists, and an unbounded cache is a common cause of slow memory leaks in long running services.
+## Measuring Collisions
+Some libraries expose statistics such as bucket counts or longest chain. If lookups are slower than expected, inspect how keys distribute. A few very large buckets point to a weak hash or to data that is more regular than you assumed, such as identifiers that are all multiples of the table size. Changing the hash or the table size often restores performance immediately.
+## The Short Version
+Hash to find the slot, handle collisions, keep the table from getting too full and never change a key while it is stored. With those four points, most behaviour of dictionaries becomes predictable.
+=== tech/digital-signatures-code-signing-explained
+desc+: Risks are explained.
+exc+: Limits are stated plainly throughout the guide.
+lead+: Common warnings are decoded as well.
+## Browser Extensions and Mobile Stores
+Stores sign or verify packages before delivering them, which protects against tampering in transit. It does not guarantee that the developer is trustworthy, and an extension that was safe last year can be sold to someone who adds tracking in a signed update. Review permissions, remove extensions you no longer use and notice when an update asks for more access than before. The signature will look perfectly valid, so your judgment is the remaining check.
+## Long Term Verification
+Archived documents and software may need checking years later, after certificates have expired and authorities have changed. Timestamps and retained revocation information help, and some document formats support embedding it. If a signature matters legally, keep the original file untouched, since converting or resaving it usually breaks verification. Store a copy of the certificate chain and note the date you verified it.
+## Why Hash Strength Matters
+If two different files can be made to share a digest, a signature over one also fits the other. That is why broken hash functions were retired from signing. Use current algorithms and update old tooling, even when it still appears to work, because attackers look for the weakest accepted option.
+## The Short Version
+Hash, sign with a private key and verify with a public key that you have a reason to trust. Treat a valid result as identity and integrity, then decide about safety using the source, the publisher and your own caution.
+=== tech/linux-boot-process-systemd-initramfs-explained
+desc+: Recovery is covered.
+exc+: Recovery steps are ordered by risk.
+lead+: Recovery commands are included.
+## Network and Remote Machines
+A server without a screen is harder to debug. Check whether the hosting provider offers a serial or web console that shows boot messages. Add nofail to non essential mounts so that a missing disk does not stop the machine from reaching the network. Before rebooting a remote server after editing boot files, verify the configuration syntax, keep a second session open and confirm that you can reach the console if it does not return.
+## Timers and Sockets
+Not every unit starts at boot. Timers run tasks on a schedule and sockets start a service only when a connection arrives. When something seems missing, list the timers and sockets before assuming it failed. This design shortens startup, since rarely used services are not loaded until needed, and it explains why a process can appear long after you logged in.
+## Keeping Notes for Next Time
+Record the symptom, the stage, the command that revealed the cause and the fix. Linux problems often recur after similar changes, such as a disk replacement, and a short note turns an afternoon of searching into five minutes. Store it somewhere you can read when the machine itself is down, such as on your phone or in a shared document.
+## The Short Version
+Firmware, loader, kernel with initramfs, then systemd. Find the stage, read its messages, change one thing and keep a way back. That approach works across distributions even though the exact tools differ slightly.
+=== tech/cap-theorem-consistency-models-explained
+## Monotonic Reads and Why Users Notice
+Imagine refreshing a page and seeing a new comment, refreshing again and finding it gone, then seeing it return. Each response was valid for some replica, yet the experience looks broken. The cause is that successive requests reached copies at different stages of replication. Keeping a user on one replica for a session, or remembering the newest version the user has seen and only accepting replicas at least that fresh, prevents time from appearing to run backwards. It costs far less than global strong consistency and removes the most visible symptom of lag.
+## Regions and Regulation
+Where data is replicated also affects law and privacy. Copying personal records to another country may require consent or contracts. Decide placement together with the consistency design, since a strongly consistent system spread across continents pays for every write in round trip time, while a regional one is faster but needs a plan for losing that region. Record the decision and the reasons, so that a later expansion does not quietly copy data somewhere it should not be.
+=== tech/hash-tables-collisions-load-factor-explained
+## Where You Meet Hash Tables Daily
+Programming language objects and dictionaries, database hash joins, caching layers, symbol tables in compilers, routers matching addresses and the deduplication of files all rely on the same idea. A hash join, for example, builds a table from the smaller set of rows and then probes it with each row from the larger one, which is why the database prefers it when a suitable index is missing. When a query plan switches strategy because the smaller side no longer fits in memory, performance can drop suddenly, and the underlying structure explains why.
+## A Practice Exercise
+Write a tiny table with eight slots and chaining, insert a dozen words and print the chain lengths. Then change the hash to use only the first letter and print them again. The second run shows clustering immediately. Add resizing at a load factor of 0.75 and watch chains shorten. An hour of this makes the theory concrete, and it is far easier to remember than a definition. Keep the code, since it is a useful reference the next time a lookup is unexpectedly slow.
+=== tech/digital-signatures-code-signing-explained
+## A Checklist Before Running a Downloaded Program
+Ask whether you meant to download it and whether the address is the maker's. Check that the file is signed and that the publisher name matches the company you expect, not a similar spelling. Compare the hash if the site publishes one, and verify a signature file if the project offers it. Scan with your security software. If any step looks wrong, stop and search for the official source again. These checks take a couple of minutes and catch most fake installers that rely on hurried clicking.
+## For Organisations
+Restrict which software may run using application control, allowing only publishers you have approved. Review exceptions regularly, since a temporary allowance often becomes permanent. Keep an inventory of signing certificates your own teams hold, with expiry dates and owners, so that nothing lapses unexpectedly or remains usable after a person leaves the company.
+=== tech/linux-boot-process-systemd-initramfs-explained
+## When the Screen Stays Black
+A black screen after the bootloader is often a graphics driver problem rather than a failed boot. Try switching to a text console with the keyboard shortcut for another virtual terminal, or connect over the network if the machine accepts it. If you can log in, the system booted and the desktop failed. Temporarily adding the nomodeset option at the GRUB menu can get a basic display, after which you can reinstall or update the driver. Note which driver version changed, since that usually explains why it worked yesterday.
+## Filesystem Checks
+An unclean shutdown may leave a filesystem needing repair, and the boot drops to a shell asking you to run a check. Run it on the unmounted device named in the message, read the prompts carefully and keep backups in mind. Repeated failures can indicate failing hardware, so check the drive's health before trusting it again.
+=== tech/cap-theorem-consistency-models-explained
+## Reviewing an Existing System
+Take one important operation, such as placing an order, and follow it through every store it touches. At each step ask what happens if the next component cannot be reached: does the request fail, wait, or continue and repair later? Write the answers in a table and compare them with what the product team believes. Gaps usually appear where a message is published without confirmation, a cache is updated before the database or a timeout is treated as failure when the action may have succeeded. Fixing those three patterns removes many inconsistencies without changing databases at all.
+## Keeping the Discussion Grounded
+Avoid saying a product is a CP or AP system as if that settled everything. The behaviour depends on configuration, the operation and the kind of failure. Ask for the specific setting and test it. A short experiment with two nodes and a blocked network link teaches more than a comparison chart, and it often changes which option the team prefers once they have watched the errors appear.
+=== tech/hash-tables-collisions-load-factor-explained
+## Reading Performance Claims Carefully
+Benchmarks of hash maps vary with key type, table size, hit rate and processor cache. A library that wins with integer keys and mostly successful lookups may lose with long strings and many misses. Test with your own data shape before switching implementations, and remember that the standard library is usually good enough. Replace it only when profiling shows the map is a real share of your running time, and measure again after the change to confirm the improvement holds under load.
+## The Cost of Being Wrong
+A badly chosen key or a missing capacity hint rarely breaks correctness, but it can make a service slow exactly when traffic peaks. Those are the problems that are hardest to debug, because tests with small data look fine. A quick load test with realistic volume catches them early.
+=== tech/digital-signatures-code-signing-explained
+## When You Publish Your Own Software
+Even a small open source tool benefits from signed releases. Generate a key, keep it off the build server if you can, publish the fingerprint in your repository and documentation and show users the exact verification command. Sign the checksum file as well as the binaries. Announce any key change in a signed message from the old key when possible. These habits cost little and give careful users a way to confirm they received what you built, which builds trust that a download button alone cannot.
+## The Difference Between Trust and Proof
+A signature proves a mathematical fact about a key. Trust is your decision about who holds that key and whether they act well. Keeping the two separate helps you react sensibly: a failed check is a reason to stop, while a passing check is a reason to continue with ordinary care.
+=== tech/linux-boot-process-systemd-initramfs-explained
+desc+: Stay calm.
+## Secure Boot and Custom Drivers After Updates
+A kernel update can rebuild third party modules, and if signing fails the module is refused while Secure Boot is on. The symptom may be missing graphics or wireless rather than a boot failure. Check the journal for messages about rejected modules, then sign and enrol the key your distribution created, or reinstall the driver package so that it is signed again. This is a common cause of a working machine losing a device overnight, and it is easy to mistake for hardware failure.
+## Preparing Before Trouble
+Keep a current live USB, know the key that opens your firmware boot menu and back up the partition layout. Ten minutes of preparation turns a frightening failure into a routine repair and gives you a way in when the installed system will not start.
+=== tech/hash-tables-collisions-load-factor-explained
+desc+: Learn why.
+When in doubt, choose the standard map, give it sensible keys and measure before replacing it with anything more exotic.
+=== tech/digital-signatures-code-signing-explained
+desc+: Check first.
+Write the verification steps beside each release, so that a user can follow them without searching for instructions elsewhere.
+=== tech/linux-boot-process-systemd-initramfs-explained
+exc+: Calm steps.
+lead+: Stay methodical.
+## Comparing a Good Boot With a Bad One
+If the machine boots sometimes and not others, keep the logs from a successful start and compare them with a failed one. Look for a device that appears late, a service that times out only on some attempts or a network that was not ready. Intermittent failures often come from timing, such as a slow disk or a USB device that is still initialising. Adding a dependency or a longer timeout for the specific unit, and nothing broader, usually settles it. Confirm over several restarts before calling it fixed.
+## Passing Knowledge On
+If others maintain the same machine, store the recovery notes where they can reach them, including the disk layout, the encryption recovery phrase location and who to contact. A clear note saves a colleague from guessing at three in the morning.
+=== tech/hash-tables-collisions-load-factor-explained
+A clear note in the code explaining why a capacity or custom hash was chosen will save the next reader from undoing it by accident.
+=== tech/digital-signatures-code-signing-explained
+Test those steps yourself on a clean machine before publishing, because a command that only works on your own setup helps nobody.
+=== tech/linux-boot-process-systemd-initramfs-explained
+exc+: Stay safe.
+Review these notes after major upgrades, since package names, tool options and default targets can change between releases. A yearly check, done while the system is healthy, keeps the instructions accurate for the day they are needed, and it is a good moment to confirm that your live USB still starts on current hardware and that the recovery phrase can still be found.
+## One Habit Worth Keeping
+After any change to boot files, reboot while you are present and able to intervene, instead of letting an unattended restart discover the problem days later.
+=== tech/hash-tables-collisions-load-factor-explained
+Revisit that note when the data grows tenfold, since a choice that was right at first may no longer be.

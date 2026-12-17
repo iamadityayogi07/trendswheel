@@ -1,0 +1,172 @@
+=== how-to/recover-unsaved-or-overwritten-word-excel-files-windows
+desc+: A settings checklist and a worked scenario are included.
+exc+: A settings checklist and a worked office scenario show how the pieces fit together.
+lead+: A settings checklist further down protects the next document.
+## A Worked Scenario at the Office
+An accounts assistant spends the morning building a budget sheet, then opens last year's file, copies a tab and saves it under the new file name without thinking. The morning's work appears gone. First they close nothing else and check whether the file sits in a synced folder. It does, so version history lists snapshots at several times that morning. They download the eleven o'clock version under a different name, compare it with the current file and copy the missing sheets across. Had the file been on a local drive with no history, they would have looked at the recovery folder and the temporary files, which only help while Office still holds them. The difference between a five minute fix and a lost morning was the choice of save location made weeks earlier.
+## Settings Checklist
+Open Word and Excel options and confirm AutoRecover saves every five minutes or less, that the option to keep the last autosaved version when closing without saving is ticked and that the recovery location is on a drive with space. Turn on AutoSave for cloud documents. In Windows settings, set up backup to an external disk or a second location and check once that you can restore a file from it. A backup you have never tested is a hope rather than a safeguard.
+| Setting | Recommended |
+| AutoRecover interval | Five minutes or less |
+| Keep last autosave | On |
+| Cloud AutoSave | On for shared work |
+| File History | On with a tested restore |
+## When Several People Edit
+Shared documents in the cloud record changes by user and time. If a colleague overwrote a section, open the history, find the point before the change and copy that part back rather than restoring the whole file, which would undo others' work. Agree a habit of adding comments before large deletions. For spreadsheets with formulas, check totals after restoring, because a partial copy can leave references pointing to the wrong place.
+## Protecting Sensitive Recoveries
+Temporary and recovery files can contain salaries, medical notes or other private data. After you have recovered your work, do not leave copies on shared computers. Delete the extra files or move them to a protected folder. If you must send a damaged file to a colleague for help, remove confidential parts first, and never upload it to an unknown repair website that may keep a copy.
+## Why Some Files Cannot Be Rescued
+If the program was closed normally, AutoRecover was off, the file was never saved, the drive was a solid state disk with cleanup active and no cloud copy existed, there may be nothing to find. Knowing this helps you stop searching and start rebuilding. Write the outline while the memory is fresh, ask colleagues for figures you shared and check your email for drafts. Then spend ten minutes on the checklist above so that it cannot happen the same way twice.
+
+=== how-to/fix-usb-ports-not-working-windows-11
+desc+: A test table and worked example guide you.
+exc+: A simple test table and a worked example show how to record results and decide what is broken.
+lead+: A test table further down helps you record what you tried.
+## A Test Table to Fill In
+Write down each combination so that you do not rely on memory. Use the same known good device for every port.
+| Port | Device | Cable | Result |
+| Rear one | Mouse | None | Note |
+| Rear two | Drive | Original | Note |
+| Front | Drive | Original | Note |
+| Hub | Drive | Spare | Note |
+After filling it in, a pattern stands out. Only front ports failing points to the internal header. Only drives failing suggests power limits. Everything failing after an update suggests drivers. Recording this takes two minutes and saves an hour of guessing, and it is exactly what a repair technician will ask.
+## Power Hungry Devices
+External hard drives, some phones and audio interfaces draw more current than a port can supply, especially through a passive hub. Symptoms include clicking, repeated connect sounds or random disappearance. Use a powered hub or a drive with its own supply. Short, good quality cables lose less voltage than long thin ones. If a drive works on a desktop rear port but not on a laptop side port, the laptop may simply provide less power.
+## Speed Problems Are Different
+A port that works slowly is not dead. A fast drive on an older port, a cable that supports only older speeds or a hub in the middle can limit transfers. Check the labels on ports and cables, and consult the manual for which ports support higher rates. Changing a cable often restores the expected speed without any software fix.
+## After a Windows Update
+If the problem began right after an update, open Update history and note the recent driver or cumulative update. Rolling back a driver in Device Manager, under the driver tab, is safer than removing whole updates. Keep a restore point before changes. If many users report the same issue with a particular update, waiting for a fix may be the best option, while working around it with a different port.
+## Protecting Your Data
+Always eject drives safely before unplugging. A drive that disconnects during writing can become corrupted. If a drive shows odd errors, copy important files off first and check its health before trusting it again. Keep a second copy of anything on a removable disk, since small drives fail or get lost more often than internal storage.
+
+=== how-to/remove-browser-hijacker-search-engine-changes-chrome-edge
+desc+: A persistence checklist and a follow up plan are included.
+exc+: A persistence checklist and a two week follow up plan make sure it does not return.
+lead+: A two week follow up plan further down confirms the fix.
+## A Persistence Checklist
+When a hijacker returns after removal, work through every place that can relaunch it: installed programs, browser extensions on every profile, scheduled tasks, startup folder, startup apps, services with strange names, browser shortcuts, proxy settings, browser policies and the sync account. Tick each one. Do not assume that because the visible symptom disappeared the cause is gone; many of these tools wait a while before acting. If you find a file path in a task or startup entry, note it, then check that folder for further files before deleting them.
+## A Two Week Follow Up
+On the day of cleanup, write down the current search engine and home page. Check again after a restart, after two days and after two weeks. Look at the extensions list and scheduled tasks each time. If something reappears, you know approximately when it was recreated, which helps narrow down the trigger, such as opening a particular program. Keep the notes until the machine has been clean for a month.
+## Phones and Tablets
+The same symptom on a phone usually comes from a permission given to a website or an app with overlay access. Open browser site settings and remove notification permissions, delete recently installed apps and check which apps can draw over others. Do not install cleaning apps advertised by the pop up itself. A restart in safe mode on Android can help you remove a stubborn app, after which the phone should be restarted normally.
+## Shared Household Accounts
+If several people use one login, each may add extensions without knowing what they do. Create separate user accounts, keep children on standard accounts that require a password for installs and agree that browser extensions are approved by one adult. This reduces repeat infections more than any single tool and gives everyone a simple rule to follow.
+## Reporting the Source
+If a download site pushed unwanted software, stop using it and consider reporting it to the browser vendor or your security product. Keep the installer file name so that you can warn others. When an advert led you there, note which site showed it. Sharing this information with family members is often the most useful prevention, because people remember a real example far better than a general warning.
+
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+desc+: A decision table and brand notes help.
+exc+: A decision table and brand notes help you decide between a setting, a part and a repair.
+lead+: A decision table further down helps you choose the next step.
+## A Decision Table
+| Battery report | Charger test | Next step |
+| Healthy | Fails with other charger | Port or board repair |
+| Healthy | Works with other charger | Replace charger |
+| Worn badly | Any | Replace battery |
+| Healthy | Charges when off | Heat or power draw |
+Use the table after you have checked for a charge limit. It prevents buying a battery when the charger is at fault, which is a common and expensive mistake.
+## Brand Utilities
+Maker software often hides the setting under names such as conservation mode, battery care, maximum lifespan, adaptive charging or smart charging. Search the utility and also the firmware setup screens. Some laptops learn your routine and stop at a lower level until they expect you to unplug. If you need full charge now, use the override button or turn the feature off temporarily, then re enable it later, since it helps long term health when the machine lives on a desk.
+## Heavy Workloads
+A thin laptop with a small charger may consume more power while gaming or rendering than the adapter supplies, so the battery drains or stays flat even while connected. Reduce the load, use a balanced power mode or use the higher wattage adapter the maker specifies. If you only see the issue under load, nothing is broken.
+## Travel and Adapters
+Power quality in unfamiliar places varies. Use a grounded adapter, avoid overloaded extension strips and check the voltage range printed on the charger before using a converter. A failing socket can look like a failing laptop, so test at another location before drawing conclusions.
+## Before You Visit a Repairer
+Back up your files. Write down the model and serial number, when the problem began, what changed such as a drop or update and the results of your tests. Bring the charger and cable. Ask for a written estimate and whether the replacement battery is a genuine or certified part. A clear description shortens the visit and helps you compare quotes without being talked into unnecessary work.
+=== how-to/recover-unsaved-or-overwritten-word-excel-files-windows
+exc+: It is written for students and office workers.
+## Checking Other Places a Copy May Hide
+Before giving up, think about every route the document may have travelled. Did you print it to a PDF, attach it to an email, share it to a chat, upload it to a learning portal or open it on another computer. Email sent folders, chat media folders and browser download folders often hold an older version that is better than nothing. Print spoolers occasionally keep a job briefly, and a colleague may still have the file open. Search your whole user folder by part of the title or by date, including the Downloads folder, since people often save there by habit without noticing.
+## When Excel Is the Problem
+Spreadsheets have their own traps. A sort that separated columns, a formula replaced by values or a deleted sheet can look like total loss when only part is damaged. Use undo first if the file is still open. If it was saved and closed, version history is the route. Copy a damaged sheet into a new workbook to avoid dragging corruption along. When a workbook refuses to open, try Open and Repair, then ask to extract data if repair fails. Formulas may be lost in extraction, so check totals carefully before relying on the result.
+=== how-to/fix-usb-ports-not-working-windows-11
+exc+: Both laptops and desktops are covered.
+## Using Another Operating System as a Judge
+A quick way to separate hardware from software is to start the computer from a live USB of a Linux distribution, if at least one port and the boot menu work. If the ports behave normally there, Windows configuration is the problem. If they fail there too, suspect hardware or firmware. This test does not change your installed system when you choose to try it without installing. Make sure you do not select any installation option, and remove the drive afterwards. See the multiboot guide for creating a suitable drive.
+## Virtual Machines and Capturing Software
+A virtual machine can capture a USB device so that Windows no longer sees it. Close the virtual machine or release the device from its menu. Some security tools block removable storage by policy, showing nothing in File Explorer while the device appears in Device Manager. Review your endpoint software settings, and on a work computer ask IT, since such blocks are deliberate and should not be bypassed.
+## Cleaning Ports Safely
+Dust and lint can stop contact. Power the computer off, use a gentle puff of air and a plastic pick if needed, never metal, and never spray liquid into a port. Inspect with a light. If a plug feels loose or wobbles far more than others, the socket is worn and repair is sensible before it damages the board.
+=== how-to/remove-browser-hijacker-search-engine-changes-chrome-edge
+exc+: It applies to any Chromium browser.
+## Checking the Hosts File and DNS
+Some adware changes how names are resolved so that familiar addresses lead elsewhere. The hosts file, found in the system32 drivers etc folder, normally holds only comments and a few local entries. Lines sending popular sites to unfamiliar numbers are a warning. Edit it with administrator rights only if you understand the change, keeping a backup copy. Also look at the DNS servers set on your network adapter and router. If they are addresses you did not set and your provider did not give you, restore automatic settings and change the router password, since a compromised router can redirect every device at home.
+## Verifying the Cleanup
+After restarting, open the browser and check that the search engine, home page and new tab page are what you chose. Visit a few known sites and confirm the address bar shows the expected domain with a secure connection. Run the security scan once more. If everything is stable for a few days, restore any trusted extensions one at a time, waiting a day between each, so that if a problem returns you know which addition caused it.
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+exc+: It works for most Windows laptops.
+## Reading the Battery Report in Detail
+Open the saved file in a browser. Under installed batteries you will see the design capacity and the full charge capacity. Divide the second by the first to get a rough health percentage. A battery at ninety percent is fine; one near half will run for much less time. The recent usage section shows when the laptop was on battery or mains, which can reveal a charger that disconnects. Capacity history shows whether decline is gradual or sudden. A sudden drop after an update may be a reporting glitch, so repeat the report after a few full charge cycles before judging.
+## Linux and Dual Boot Clues
+If you also run Linux on the machine, its power tools show charge thresholds set by firmware or drivers. A limit configured there can persist and make Windows show the battery stuck. Check the other system before buying parts. The same applies when a previous owner configured a cap; firmware settings travel with the computer, not the operating system, so look in the setup screens on a second hand device.
+=== how-to/recover-unsaved-or-overwritten-word-excel-files-windows
+exc+: Start now.
+## Making Recovery Part of Your Routine
+Once a week, open one older version of an important document from history to confirm that the feature works for your files. Teach family members the two clicks that restore it. A skill practised when nothing is wrong is far easier to use under pressure, and it shows you early if a folder you assumed was protected is not being synced at all.
+## A Short Note on Autosave Surprises
+AutoSave writes changes immediately, so an experiment can overwrite the original before you notice. When trying something risky in a shared or synced file, make a copy first, or note the time so that you can restore that version later. This single habit combines the benefit of constant saving with the safety of keeping a known good state.
+=== how-to/fix-usb-ports-not-working-windows-11
+exc+: Start here.
+lead+: No special tools are needed.
+## Keeping Notes for Warranty
+If the computer is under warranty, record dates, error codes and what you tried, and take photographs of any physical damage before touching it. Manufacturers often ask for the same information, and a written log shows that you did not cause the fault. Avoid opening sealed parts, which can affect cover, and ask the maker for advice before attempting an internal repair on a laptop. A quick support ticket with your notes is often faster than many guesses.
+## Accessibility Keyboards and Devices
+If you rely on a USB switch, adaptive keyboard or other assistive hardware, keep a spare input method available during tests, such as a built in keyboard or on screen keyboard. Before uninstalling controllers, confirm that you can still operate the computer, or ask someone to sit with you. Accessibility devices may need their own drivers reinstalled after a reset, so download them beforehand and keep the installers ready.
+=== how-to/remove-browser-hijacker-search-engine-changes-chrome-edge
+exc+: Follow along.
+## Explaining It to a Relative
+When helping someone else, avoid blame. Show them the extensions page and ask which names they recognise. Agree on a rule: do not click install buttons on pop ups, and call before downloading anything unfamiliar. Put a note with your number near the computer. Returning a week later to check the search engine and extension list catches problems early and reassures them that help is available without embarrassment.
+## When Sync and Accounts Matter
+Sign out of sync on shared computers you do not control. If an attacker might know your browser account password, change it and review devices signed in to it, because synced passwords and bookmarks travel with that account. Enable two factor authentication on it, and remove devices you no longer own. This closes the path by which a cleaned computer can be changed again from somewhere else.
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+exc+: Test safely.
+## Deciding Between Repair and Replacement
+An older laptop with a worn battery and a damaged port may cost more to fix than it is worth. Compare the price of the parts and labour with a replacement that still receives updates. If the machine is otherwise good, a battery replacement often gives it several more years. Ask whether parts are available for your exact model before ordering, since look alike batteries with different connectors are common. Keep the old part until the new one is proven, and recycle it responsibly afterwards.
+=== how-to/recover-unsaved-or-overwritten-word-excel-files-windows
+## Teaching New Colleagues
+Include these steps in onboarding: where files are saved, how to open version history and whom to ask when something disappears. New staff often save to the desktop or download folder, which history does not cover. A short demonstration on the first day avoids the most common loss, and it removes the fear that makes people close windows in a hurry.
+=== how-to/fix-usb-ports-not-working-windows-11
+exc+: It helps.
+## When the Device Works on Another Computer
+If the same drive or mouse works elsewhere, the fault is on this computer. Compare drivers, operating system version and power settings between the two machines. Temporarily create a new user account and test there, since a damaged profile or a user specific tool can interfere. Check for recently installed software that manages devices, such as peripheral utilities, and remove those you do not use. If nothing changes, the next step is the chipset driver from the manufacturer and then the firmware update, in that order, followed by a hardware check by a technician if the failure persists in the live system test.
+## Keeping Drivers Stable
+After you find a working driver, do not let random utilities replace it. Record its version, pause optional updates for a short time if a new one breaks things, and resume them later, because security fixes matter. A restore point before each driver change gives you a safe way back. Over a year these habits prevent most repeat problems and make future troubleshooting much shorter.
+=== how-to/remove-browser-hijacker-search-engine-changes-chrome-edge
+lead+: Allow about thirty minutes.
+## Recognising Fake Warnings
+Hijackers often show pages claiming your computer is infected, with a flashing alert, a sound and a phone number. No genuine operating system asks you to call a number from a web page. Close the tab, or end the browser from Task Manager if it will not close, and do not restore the session when it reopens. Never allow a stranger to control your computer remotely. If you already did, disconnect from the internet, uninstall the remote tool, change passwords from another device and contact your bank if money or cards were mentioned.
+## Keeping the Browser Lean
+Fewer extensions mean fewer risks and a faster browser. Every few months, ask of each one whether you still use it and whether its permission to read all sites is justified. Remove anything that changed owners or started showing adverts. Prefer built in features over add ons where possible. Keep the browser updated, since security fixes close the doors these programs exploit, and restart it after updates so that they take effect.
+## When the Family Shares One Machine
+Show everyone where the extensions page is. A two minute check once a month by whoever uses the computer most can reveal a new item long before pop ups begin, and it makes cleaning quick.
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+## Watching the Charging Curve
+Charging is fast when the battery is low and slows near full to protect the cells. A laptop that sits at ninety nine percent for a long time is usually normal behaviour. A better test is to drain to about thirty percent, connect the charger with the lid closed and note the level after twenty minutes. A healthy system should show a clear rise. Repeat with the machine idle and then under load. If the level climbs when idle but not under load, the adapter is undersized for the work, not faulty. Record the times and percentages so that you or a technician can compare them with a later test.
+## Software That Controls Power
+Some utilities for fan control, performance modes or gaming change power limits and may also affect charging. Close or uninstall them and restart. Reset the Windows power plan to default. If the problem vanishes, add tools back one by one to find the culprit. Keeping only the tools you actually use reduces surprises and makes future faults easier to trace.
+## Summary of Signals
+A limit feature stops charging at a set level and is normal. A weak or wrong charger charges slowly or only when off. A worn battery drains fast and shows low capacity in the report. A damaged port cuts out when moved. A swollen battery is a safety issue that needs immediate service. Match your symptom to one of these before spending money.
+=== how-to/recover-unsaved-or-overwritten-word-excel-files-windows
+Review these habits after any scare, while the lesson is still fresh in everyone's mind.
+=== how-to/fix-usb-ports-not-working-windows-11
+## A Last Look at the Event Log
+Windows records device errors. Open Event Viewer, go to the system log and filter around the time you plugged in the device. Repeated warnings about a hub or a driver can point to the failing part, and the message text is useful to quote to a manufacturer. Do not be alarmed by every warning, since many are harmless; look for entries that appear exactly when the fault does. Saving those lines with your test table gives a repairer a clear picture and can shorten the visit considerably, which matters if the computer is needed for work or study.
+## Summing Up
+Change one variable, note the result, move from simple to complex and stop before opening hardware you are not comfortable with. That order protects both your data and your equipment.
+=== how-to/remove-browser-hijacker-search-engine-changes-chrome-edge
+## After Everything Is Clean
+Set up protections so that the next incident is smaller. Keep Windows Security on, enable reputation based protection for apps and downloads, use a standard account day to day and keep backups of important files. Teach everyone to pause when a page demands an immediate click. Record the date you cleaned the machine and what you removed, so that if something odd appears later you can tell whether it is new. A calm, repeatable routine costs little and saves hours of frustration when a search page suddenly changes again on a busy evening.
+## One Page Checklist
+Programs, extensions, policies, tasks, startup, shortcuts, proxy, notifications, search engine, home page, scan, passwords. Print it and tick each line. If every line is clear and the problem remains, seek professional help or reinstall from official media after backing up your files.
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+## Protecting Your Data First
+If the battery is failing or the port is unreliable, back up important files now, while the machine still runs. A sudden loss of power can interrupt a save and damage open documents. Copy work to an external drive or cloud folder, note which programs need reinstall keys and keep the recovery key for disk encryption somewhere safe, because a repair that replaces the board may require it. With the data safe you can investigate the charging problem without pressure and choose the repair that makes sense.
+## Caring for the Charger
+Do not wrap the cable tightly around the brick, unplug by holding the connector rather than the cord and keep the brick off soft bedding where it overheats. Replace a frayed cable immediately, since exposed wires are a shock and fire risk. A good charger often outlasts the laptop when treated gently.
+## A Closing Tip
+Keep a second charger of the correct wattage at the place you work most. It gives you an instant comparison the next time the message appears and reduces wear on a single cable that travels every day. Label it so that nobody mistakes it for a phone charger.
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+exc+: Act early.
+lead+: Start with the charger.
+## Questions Worth Asking Before You Pay
+Ask the repairer whether they tested with a known good charger, whether the port was inspected under magnification and whether the replacement battery matches the original specification. Request the old part back and a short note of the fault. A shop that explains its tests clearly is more likely to fix the right thing the first time, and your notes make it easy to compare a second opinion if the price seems high or the explanation does not match what you observed.

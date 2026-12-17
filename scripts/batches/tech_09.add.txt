@@ -1,0 +1,169 @@
+=== tech/sql-injection-parameterized-queries-explained
+desc+: Code patterns are included.
+exc+: It also explains what to do if you find such a flaw in a system that is already running.
+lead+: The sections below show both the flaw and the repair.
+## Numbers Are Not Automatically Safe
+Developers sometimes join a number into a query because it cannot contain quotes. If the value actually arrives as text from a web request and is never converted, it can contain anything. Even when converted, the habit spreads to the next field that is not numeric. Bind every value, without exception. A single consistent rule is easier to review than a list of cases where joining is supposedly harmless.
+## Finding Old Code
+In a large project, search for query methods whose argument contains concatenation or template interpolation. Look in reporting screens, export features, administrative tools and background jobs, which often receive less review than the public pages. Check migration scripts and helper functions that accept a condition as a string. List each finding with the source of its input and fix the ones reachable from outside first.
+## Writing a Test for a Fix
+Add a test that submits values containing quotes, semicolons and comment markers and confirms that they are stored and returned as ordinary text. A surname with an apostrophe is a friendly and realistic case. If the test fails, the code still treats input as part of the command. Keeping such tests in the suite stops a later refactor from reintroducing the problem.
+## Database Specific Features
+Some databases allow file access, system commands or extensions from SQL. Disable what you do not use and do not grant those rights to the application account. A flaw that only reads one table is serious; a flaw that can run operating system commands is far worse, and configuration decides which of the two you have.
+## Talking to Non Developers
+Explain it as a form that lets a visitor write part of the instruction given to the filing clerk, instead of only filling in a name. The fix is a form where the name goes in its own box that the clerk never reads as an instruction. That picture helps managers understand why the repair is small and why it should not wait.
+=== tech/xss-content-security-policy-explained
+desc+: Rollout steps are included.
+exc+: A short list of review points helps teams keep the protection in place as the site grows.
+lead+: The sections below show each layer with a small example.
+## Server Rendered Templates
+Most server template engines escape variables by default, and provide a filter that turns escaping off. Search your templates for that filter and justify each use. Values placed inside inline scripts are a special case: do not build JavaScript by pasting text into it. Pass data as JSON in a safely encoded data attribute or a JSON script block, and read it from code.
+## Markdown and User Content
+Markdown often permits raw HTML. If users write Markdown, either disable raw HTML in the renderer or sanitise the output afterwards. Check link schemes too, since a link can point at a script. Render user content from a separate origin when it includes uploaded files, so that a malicious file cannot read your site's data.
+## Uploaded Files
+An uploaded HTML or SVG file served from your domain can run script with your site's authority. Serve uploads with an attachment disposition or from a different domain, set the correct content type and add a header that stops browsers from guessing types. Allow only the formats you actually need.
+## Reading Violation Reports
+CSP reports include the blocked resource and the directive. Browser extensions create much of the noise, so filter it. Group reports by directive and source, fix the repeated legitimate ones and look closely at anything unexpected, because a sudden report about an unknown script host can be the first sign of an injection attempt.
+## Keeping Protection Current
+Frameworks and sanitisers release security fixes. Update them, watch advisories and review any new third party tag before adding it. Marketing tools are a frequent source of new scripts, so agree who approves them and remove those that are no longer used.
+=== tech/docker-image-layers-multi-stage-builds-explained
+desc+: Commands are included.
+exc+: It finishes with a short audit you can run on any existing image today.
+lead+: The sections below build the example step by step.
+## A Short Audit
+List the history of your image and note the largest layers. Check which user the container runs as. Search the filesystem for environment files, keys and version control folders. Count how many packages are present that the application never calls. Scan for known vulnerabilities and note which come from the base image, since updating it fixes many at once. Record the size and findings, fix the biggest first and compare after the next build.
+## Architecture Differences
+Images are built for particular processor architectures. A laptop with an Arm chip and a server with an x86 chip need matching builds or a multi architecture image. An image that runs slowly or fails with an exec format error usually has this mismatch. Build for the target platform explicitly in your pipeline.
+## Caching in Automated Builds
+A fresh build machine has no cache, so every build starts from nothing unless you export and import it. Most systems can store cache in the registry or a shared volume. Measure build time before and after, since a poorly configured cache can be slower than rebuilding, especially with very large layers.
+## Entry Points and Commands
+The entry point defines the program and the command provides default arguments. Use the array form so that signals reach the program directly. A shell wrapper can swallow the stop signal and leave the platform to kill the process after a timeout, losing in flight work.
+## Debugging Minimal Images
+Images without a shell are harder to inspect. Keep a debug variant, or attach a temporary troubleshooting container that shares the process namespace. Do not add tools to the production image merely for convenience, since that returns the weight and risk you removed.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+desc+: Costs are explained.
+exc+: It closes with a few questions that settle most choices in minutes.
+lead+: The sections below compare them by use and cost.
+## Questions That Settle Most Choices
+Does the data change in small pieces many times a second? Use block storage. Do people or old programs need the same folder and file locks? Use file storage. Is it a large pile of files written once and read through the web? Use object storage. Does it need to be kept for years and rarely read? Choose a cold object tier and check the retrieval time and fee first.
+## Small Files Matter
+Millions of tiny objects mean millions of requests, which cost money and time. Where possible, bundle related records, such as a day of logs, into one object before uploading. On shared file systems, huge numbers of files in one directory slow listing and backup, so spread them across subfolders.
+## Network Placement
+Keep computing close to the storage it reads. Reading from a bucket in another region adds delay and transfer charges. If users are worldwide, cache at the edge instead of copying everything everywhere.
+## Testing Restores
+A backup nobody has restored is a hope. Once a quarter, restore a random file and a whole directory or database snapshot to a separate place and check that it opens. Record how long it took, since that number tells you what an outage would feel like.
+## Planning for Growth
+Estimate the size after two years and the number of requests per day. Recheck when a new feature stores a new kind of data. A choice that was right for a few thousand uploads may need lifecycle rules or a different tier at millions.
+=== tech/sql-injection-parameterized-queries-explained
+desc+: Testing is covered.
+exc+: The goal is a habit of binding every value, so that the question of whether a particular input is dangerous never needs to be asked again during a review.
+lead+: The guide closes with a review checklist and incident steps.
+## Query Builders and Dynamic Filters
+Search screens often let users combine several optional filters, which tempts developers to assemble text. Build the list of conditions in code from fixed fragments that you wrote, and collect the matching values in a parallel list to be bound. The text of each condition never comes from the user, only the values do. Query builder libraries do this for you, and they keep the code readable when filters multiply. The same approach covers optional ordering and paging, where the limit and offset should be bound or strictly converted to integers within a sensible maximum.
+## Other Injection Families
+The same mistake appears outside SQL. Shell commands built from input, directory service filters, document database query objects and template engines all mix data with instructions. The cure has the same shape: use an interface that keeps them apart, such as passing arguments as a list instead of a shell string, and reject object types where only a string is expected. Once a team recognises the pattern, it spots these relatives quickly in review and stops them before release.
+## Database Accounts Per Purpose
+Separate the account used by the public website from the one used by the administration area and the one used by migrations. The website account should not be able to create or drop tables. If a flaw appears in the public pages, the damage stops at what that account can see and change. Creating these accounts takes an hour and is one of the best value steps after fixing the queries themselves.
+=== tech/xss-content-security-policy-explained
+desc+: Examples are included.
+exc+: Each layer is explained in terms of what it stops and what it cannot fix.
+lead+: The guide ends with a rollout plan you can follow.
+## Sanitising Rich Text Correctly
+Sanitise on output as well as on input when the rules may change, because content stored last year was cleaned by last year's library. Keep the allow list small: paragraphs, emphasis, lists and links cover most comment systems. Remove event handler attributes and style, restrict link schemes and add attributes that stop new windows from controlling the opener. Test with the examples that your sanitiser's own documentation lists as dangerous, and update the library promptly when a bypass is announced.
+## API Responses and Client Rendering
+A JSON endpoint is safe only if it is served with the correct content type and the client renders its values as text. If an error message echoes input and the response is interpreted as HTML, it can execute. Set the content type explicitly, add the header that disables type sniffing and avoid building markup strings from API data in the browser. Component libraries that accept HTML strings deserve the same suspicion as innerHTML.
+## Training the Team
+Show developers a harmless alert appearing from a comment field in a test copy, then fix it together. Seeing it once makes the rule memorable. Add a checklist item to reviews for any use of raw HTML, and record the reason whenever one is accepted.
+=== tech/docker-image-layers-multi-stage-builds-explained
+desc+: Security is covered.
+exc+: Along the way you will see why a single careless copy instruction can leak a private key to everyone who can pull the image, and how to check for that before publishing anything.
+lead+: The guide ends with a short audit for existing images.
+## Package Managers Inside Images
+When installing system packages, update the index, install and remove the cache in one instruction. Splitting them leaves the cache in an earlier layer and may reuse a stale index later. Install only what is required at runtime, avoid recommended extras where your distribution allows it and pin versions for important releases. For language dependencies, use the production option so that test frameworks and compilers are not shipped to servers.
+## Resource Limits at Run Time
+A small image does not limit memory or processor use. Set limits in your orchestrator, or one faulty container can starve the others on the same host. Run with a read only filesystem where possible, mount temporary directories explicitly and drop capabilities the application does not need. These settings cost a few lines and reduce what an attacker can do after finding a flaw.
+## Registry Hygiene
+Tag images with a version or commit identifier, keep a retention rule so that old ones are removed and restrict who can push. A registry anyone can write to is a route into every server that pulls from it. Enable scanning there if available and act on critical findings rather than letting a report pile up.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+desc+: Security is covered.
+exc+: Real examples from web applications, offices and home servers show how the three often work together, since most systems of any size end up using more than one of them.
+lead+: The guide ends with questions that settle most choices.
+## Home and Small Office Setups
+A network attached storage box offers file sharing to computers and often an object compatible interface as an extra. It works well for documents, photos and local backups. It is not a substitute for a copy elsewhere, because theft, fire or ransomware can take the box and everything on it. Pair it with a cloud or off site copy, and protect the device with updates and strong account passwords, especially if it is reachable from the internet.
+## Moving Large Amounts of Data
+Uploading terabytes over a home connection can take weeks. Calculate the time from your upload speed before starting, throttle the job so that others can use the network and use tools that resume after interruption and verify checksums. Some providers offer shipped devices for very large transfers. Keep the source until the destination has been verified.
+## Naming and Organisation
+Object keys cannot be renamed cheaply, since a rename is a copy followed by a delete. Decide a naming scheme early, such as a prefix for the customer and date, and avoid putting personal information in names, which often appear in logs and address bars. A little planning here prevents a costly reorganisation later.
+=== tech/sql-injection-parameterized-queries-explained
+## Keeping Database Traffic Observable
+Turn on query logging in a test environment and read what your application really sends. Frameworks sometimes generate statements you did not expect, and seeing placeholders in the log confirms that binding is working, while literal user text inside a statement is a warning sign. In production, record slow and failed queries without storing personal values. Pair this with a limit on request rates so that automated probing is slowed; the techniques are described in [[tech:rate-limiting-algorithms|rate limiting algorithms]]. Review the logs after each release, since new features are where new query code appears.
+=== tech/xss-content-security-policy-explained
+## Protecting the Rest of the Response
+A few other headers complement the policy. One stops your pages from being framed by other sites, which prevents tricks that hide your buttons under a fake page. Another forces encrypted connections for future visits. A referrer policy limits what address information leaks to third parties. Set them once in your web server or edge configuration and verify them with browser developer tools. Caching rules matter too, since a page containing personal data should not be stored by shared caches, as explained in [[tech:http-caching-headers-cache-control|HTTP caching headers]]. A nonce based policy also needs pages that are not cached with a fixed nonce, so check that your caching and CSP setups agree with one another before enforcing.
+=== tech/docker-image-layers-multi-stage-builds-explained
+## Comparing Before and After
+Record the image size, build time and vulnerability count before you change anything. Apply one improvement at a time, rebuild and record again. This shows which change delivered the benefit and gives you a concrete result to share with the team. It also catches the occasional surprise, such as a smaller base that breaks a library at run time, while the cause is still obvious. Run the application's tests inside the new image, not only on your laptop, because the runtime environment is what has changed. Keep the old image tag available until the new one has run in production for a while, so that rolling back takes seconds.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+## Questions About Deletion and Recovery
+Find out what happens when a file is deleted in each system you use. Some offer a recycle bin or snapshot, some keep previous versions only if versioning was enabled earlier and some remove data immediately. Turn on the protection you want before you need it. Set a reasonable retention period, since keeping everything forever costs money and may break data protection obligations. Document who is allowed to delete in bulk, require a second approval for that action and test recovery from an accidental mass deletion on a sample bucket or folder. The exercise often reveals a missing permission boundary that would be expensive to discover later.
+=== tech/sql-injection-parameterized-queries-explained
+## Reviewing Third Party Components
+Plugins, admin panels and older libraries often contain their own database code. Keep an inventory of what runs against your database, update it and remove what is unused. A forgotten plugin with a known flaw can undo the care taken in your own code. Subscribe to security notices for the platform you use and schedule time to apply them, since attackers usually begin scanning soon after a flaw is published. Where a component cannot be updated, restrict who can reach it, for example by requiring a VPN or an additional login in front of it, until it can be replaced. Record the decision and set a date to revisit it, so that a temporary measure does not quietly become permanent. A short monthly review of this list is enough for most small teams and takes less than an hour.
+## Why This Flaw Persists
+It persists because the unsafe version is short, works in testing and looks reasonable to someone who has not seen it exploited. Make the safe version the easiest one in your codebase: provide a helper that accepts a statement and a list of values, ban raw concatenation through a linter rule and show the helper in onboarding. When the convenient path is also the safe path, most mistakes never happen.
+=== tech/xss-content-security-policy-explained
+## Handling Old Code That Uses innerHTML
+Large applications often have many assignments of HTML strings. Do not rewrite everything at once. Search for them, classify each as constant text, trusted server markup or data from users, and fix the last group first. Replace them with text assignment or with element creation. Where markup is genuinely needed, pass the string through the sanitiser at that single point. Add a linter rule that flags new uses, so the count only goes down. Track the remaining number in your issue tracker and reduce it with each release. A gradual plan that is actually carried out protects users sooner than a large refactor that keeps being postponed, and each fixed location is one fewer place for a future mistake to hide.
+## What To Do After Finding a Live Hole
+Fix the output, deploy, then check logs for signs of exploitation such as unusual parameters. Invalidate sessions if theft is plausible, tell affected users when required and add a test for the exact payload. Review similar fields, since the same mistake is rarely made only once.
+=== tech/docker-image-layers-multi-stage-builds-explained
+## Choosing Between Slim and Distroless
+A slim distribution image keeps a shell and package manager, which helps during early development and troubleshooting. A distroless or scratch image removes them, which reduces the tools available to an intruder and the number of packages to patch. Many teams develop with the slim variant and ship the minimal one, using a build argument or separate target to switch between them. Make sure certificates, time zone data and user entries your program expects are present in the minimal image, because their absence produces confusing errors such as failed secure connections. Test these in the pipeline, not after deployment, and document the choice in the repository so that the next maintainer understands why a familiar shell is missing.
+## Keeping the Dockerfile Readable
+Comment each stage with its purpose, group related commands and avoid clever one liners that nobody can maintain. Readability is part of security, since reviewers only catch mistakes in files they can follow.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+## Monitoring What You Store
+Watch growth, request counts and unusual access patterns. A sudden rise in downloads may mean a leaked link or a misconfigured application looping on requests. A budget alert catches surprises before the monthly bill. Review public access settings periodically, because a temporary exception granted for a demo can easily be forgotten. For shared folders, check which accounts still have access after staff changes, and remove permissions that nobody can explain. For block volumes, watch free space and alert well before a database fills the disk, since running out can stop writes and sometimes damage data. These routine checks take little time and prevent the most common storage incidents, which are usually about neglect and not about the technology itself.
+=== tech/sql-injection-parameterized-queries-explained
+## Talking About Risk With a Client
+When you find injection in a client's project, describe the impact in their terms: which data could be read or changed, who would be affected and how long the repair takes. Attach the failing example from a test environment only, never from live customer data. Agree a date, fix the reachable cases first and confirm with a retest. A short written summary helps them meet any reporting duties and shows that the issue was handled responsibly rather than quietly patched and forgotten.
+=== tech/xss-content-security-policy-explained
+## A Small Project Plan
+Week one, inventory places where data reaches the page and remove raw HTML assignments that are easy to replace. Week two, add the sanitiser where formatting is truly required and write tests with hostile samples. Week three, deploy the policy in report only mode and collect reports. Week four, fix what the reports reveal and enforce. Adjust the pace to your team, but keep the order, since enforcing a policy before cleaning the code tends to break pages and leads people to switch it off again, which leaves them worse off than a slower start would have.
+=== tech/docker-image-layers-multi-stage-builds-explained
+## When the Build Is Slow Anyway
+If builds remain slow after ordering instructions well, check what is sent as context. A large folder of media or old archives in the project directory is transferred on every build even if nothing uses it. Add it to the ignore file. Then look for steps that download large tools each time and consider a prepared base image maintained by your team, rebuilt on a schedule. That moves the slow work out of every developer's daily loop while keeping updates under control.
+## The Short Version
+Order from stable to changing, separate build from run, keep secrets out, run without root and rebuild often.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+## A Simple Decision Record
+Write down the data type, expected size, access pattern, chosen storage, backup method and monthly estimate. Revisit it yearly or when a new feature appears. This one page prevents repeated debates, helps a new colleague understand the design and makes the cost visible before it surprises anyone. It also records what you would do if the provider changed prices or terms, which is worth thinking about before it happens. Keep the record beside the infrastructure code so that changes to one prompt a look at the other, and ask whoever owns the budget to read it once, since their questions often expose assumptions about growth that engineers did not notice.
+=== tech/xss-content-security-policy-explained
+desc+: Stay safe.
+exc+: Stay alert.
+## Testing the Policy Itself
+After enforcing, try loading a test script that the policy should block and confirm that the browser refuses it and sends a report. Check pages that are rarely visited, such as password reset, checkout errors and account export, since they often carry old inline handlers. Use the browser console on each to look for violations. Repeat after adding any new feature that loads external code. A policy that was never tested may be weaker than expected, for example because a broad wildcard crept into a directive or because one template still allows inline code. A short automated check in the deployment pipeline that reads the response headers and fails on unsafe values keeps the protection from eroding unnoticed.
+=== tech/docker-image-layers-multi-stage-builds-explained
+desc+: Stay lean.
+## Sharing Images Across a Team
+A common base image with the organisation's certificates, a standard user and logging settings saves repeated work and keeps behaviour consistent. Own it like a product: version it, publish changes and set a schedule for rebuilding. Teams that depend on it should test new versions quickly and report breakage. Avoid stuffing it with every tool anyone once needed, because every extra package is inherited by all services, along with its vulnerabilities and its size. Keep it minimal and let individual services add what only they require.
+## A Final Check Before Release
+Run the image as the unprivileged user with a read only filesystem in a test environment and confirm the application still starts, writes only where expected and shuts down cleanly on a stop signal.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+desc+: Choose well.
+## When Performance Surprises You
+If an application feels slow, measure where time goes before changing storage type. A database on block storage may be limited by configured operations per second rather than by the disk technology. A file share may be slow because of thousands of metadata requests from one program. An object workload may be fine once requests are made in parallel. Raising a provisioned limit, batching operations or adding a cache is often cheaper than migrating. Keep graphs of latency and request counts so that the next surprise can be explained from evidence rather than from guesses, and note the change that fixed it for future reference.
+=== tech/xss-content-security-policy-explained
+Note the date of each check so that gaps are visible.
+=== tech/docker-image-layers-multi-stage-builds-explained
+## Keeping Old Images From Lingering
+Deployed environments sometimes keep running an image long after its source has moved on. List what is actually running, compare it with the latest build and redeploy anything older than your patch window. An image that is never rebuilt accumulates known flaws even if nothing in your code changes, which surprises teams that consider a stable service finished. A monthly rebuild and redeploy, automated and watched, keeps that debt from building up and also proves that the build still works.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+desc+: Plan now.
+## Offering Downloads to Customers
+For reports and exports, generate the file, store it as an object with a random key, return a signed link with a short lifetime and delete it after a few days. This avoids serving large files through your application servers and limits exposure if a link is forwarded. Log who requested each export, because reports often contain sensitive information, and make sure the link cannot be guessed from the customer name or date.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+## Deciding Who Owns the Data
+Name an owner for each store, someone who approves access, watches the bill and decides when data is deleted. Without an owner, buckets and volumes outlive the projects that created them, costing money and holding information nobody remembers is there.
+=== tech/object-storage-vs-block-vs-file-storage-explained
+Review that list of owners twice a year and close anything that nobody claims, after a final backup.

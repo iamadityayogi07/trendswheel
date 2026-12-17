@@ -1,0 +1,322 @@
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+title: Best Free Bulk File Renamer Tools for Windows, macOS and Linux
+mt: Best Free Bulk File Renamer Tools for Every Desktop OS
+md: Rename hundreds of photos, scans or downloads at once. Compare free tools for Windows, macOS and Linux, with patterns, preview tips and safe undo habits.
+kw: bulk rename files free, batch rename photos, powerrename windows, advanced renamer, krename linux, rename files by date taken, regex rename tool
+tags: File Management; Productivity; Windows; macOS; Linux; Utilities
+alt: Four-stage bulk rename workflow from copying files to designing a pattern, previewing and verifying results
+badge: FILE TOOLS
+t1: Bulk Rename Files
+t2: Without Mistakes
+s1: Preview every change, work on copies first and keep a way back before you
+s2: apply a pattern.
+card: Windows|Built In and Free|PowerRename|Advanced Renamer|Bulk Rename Utility
+card: macOS|Native Tools|Finder rename|Automator|Shortcuts app
+card: Linux|Desktop and CLI|KRename|Thunar renamer|rename command
+dt: Safe Bulk Rename Flow
+dsub: Copy, design the pattern, preview every name and then verify the result
+step: 1. Copy|Work on a duplicate|folder first|Originals Safe
+step: 2. Pattern|Choose date, number|and text parts|Clear Names
+step: 3. Preview|Scan the new names|for clashes|Errors Caught
+step: 4. Apply|Rename, then spot|check files|Verified
+take: A preview column is the most important feature of any renaming tool.
+desc: Renaming two hundred holiday photos, scanned invoices, or downloaded lectures one at a time wastes an afternoon and invites mistakes. This guide compares free bulk renaming tools for Windows, macOS, and Linux, including PowerRename, Advanced Renamer, Bulk Rename Utility, Finder, Automator, KRename, and command line options. It explains naming patterns, date based renaming from photo metadata, numbering, regular expressions, conflict handling, undo options, and a safe workflow that protects your originals before you press the rename button.
+exc: A good naming scheme makes files easy to find years later, and a good tool applies it without surprises. This roundup explains which free program suits casual users, photographers and power users, shows example patterns you can copy, warns about pitfalls such as cloud synced folders and linked files and describes how to check results before deleting any backup copy.
+---
+The best free **bulk file renamer** depends on your system. On Windows, **PowerRename** (part of Microsoft PowerToys) handles search and replace with a live preview, while **Advanced Renamer** and **Bulk Rename Utility** add numbering and metadata rules. macOS has **Finder rename** and the Shortcuts app. Linux users can use **KRename**, **Thunar Bulk Rename** or the **rename** command. Whatever you choose, work on a copy, preview every new name and keep an undo path.
+## Decide on a Naming Scheme First
+Good names sort correctly and describe content. Start dates as year, month, day. Use hyphens or underscores instead of spaces if scripts will read them. Add a short subject and a padded number, such as 2026-12-17_trip_001. Decide before you open any tool, because renaming twice is wasted effort.
+| Part | Example | Why |
+| Date | 2026-12-17 | Sorts by time |
+| Subject | family-trip | Searchable |
+| Number | 001 | Keeps order |
+| Extension | jpg | Leave unchanged |
+## Windows: PowerRename
+Install Microsoft PowerToys, then right click selected files and choose the rename option. It offers search and replace, regular expressions, case changes and counters, with a preview column that shows old and new names. It is ideal for quick fixes such as removing IMG_ prefixes or changing a word in many names.
+## Windows: Advanced Renamer
+Advanced Renamer offers rule based methods stacked in order, including date from photo metadata and numbering. It shows conflicts before applying. It suits photo collections and larger jobs. Check its licence terms for business use.
+## Windows: Bulk Rename Utility
+This long running tool exposes many options in one window, which looks busy but is powerful. Change one section at a time and watch the preview column.
+## macOS: Finder and Shortcuts
+Select files in Finder, choose rename, and pick replace text, add text or format with an index or date. For repeated tasks, build a Shortcuts workflow that renames items passed to it.
+## Linux: KRename and Thunar
+KRename gives a wizard with preview, and file managers such as Thunar include a bulk rename dialog. Both are comfortable for desktop users.
+## Command Line Options
+The Perl rename utility on many distributions uses expressions:
+```
+rename -n 's/IMG_/trip_/' *.jpg
+```
+The -n flag shows what would change without doing it. Remove it only after checking the list. On Windows PowerShell:
+```
+Get-ChildItem *.jpg | Rename-Item -NewName { $_.Name -replace 'IMG_','trip_' } -WhatIf
+```
+The WhatIf switch previews the result.
+!fig Copy the files, build a pattern, preview the names and verify.
+## Renaming Photos by Date Taken
+Photo files often carry a capture time in their metadata. Tools that read it can name files by when the picture was taken rather than when copied. If cameras had wrong clocks, correct them first. See [[apps:best-open-source-photo-organizer|photo organisers]] and, to remove location data before sharing, [[apps:metadata-exif-scrubber|metadata scrubbers]].
+## Regular Expressions Without Fear
+A few patterns cover most jobs. A digit is backslash d, one or more is a plus, and brackets capture text for reuse. Test on a few files first. If an expression does something odd, undo and simplify.
+## Handling Conflicts
+Two files cannot share a name. Good tools warn you. Add numbers or keep the original name as a suffix when in doubt.
+## Undo and Backups
+Some tools keep an undo log; others do not. Copy the folder before a large rename. Keep the copy until you have opened a few files.
+## Watch Out for Linked Files
+Projects, playlists and catalogues that reference file names may break. Rename through the application that manages them, or update the links afterwards.
+## Synced Folders
+Renaming thousands of files in a cloud folder triggers many uploads. Pause sync, rename, then resume and check.
+## File Types and Extensions
+Never change extensions unless you also convert the file. Hide extensions off so you can see them.
+## Which Should You Choose
+For quick search and replace, PowerRename. For rich rules, Advanced Renamer. For macOS, Finder. For Linux, KRename or the command line.
+## Worked Example
+A teacher has 180 scanned worksheets named scan followed by numbers. They rename by class, subject and padded sequence, preview, notice two duplicates and add a suffix, then apply.
+## Common Mistakes
+Skipping the preview, sorting wrongly before numbering, mixing date formats and renaming originals with no copy.
+## Privacy
+Names can reveal personal details. Avoid full names or identity numbers in shared files.
+## Related Guides
+See [[apps:disk-space-analyzer|finding large and duplicate files]], [[apps:best-open-source-archive-zip|archive tools]] and [[how-to:clean-hidden-junk-duplicate-files|cleaning clutter]].
+???
+Can I undo a bulk rename? :: Some tools offer undo, but a backup copy is safest.
+Does renaming change the file contents? :: No, only the name, unless you also edit data.
+How do I rename by photo date? :: Use a tool that reads capture metadata from the image.
+Is the command line safe? :: Yes if you preview with a test flag first.
+Can I rename files in a cloud folder? :: Yes, but pause sync for large batches.
+What is padding in numbers? :: Adding zeros so that sorting stays in order.
+
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+title: Best Free Partition Managers for Resizing, Cloning and Fixing Disk Layouts
+mt: Best Free Partition Manager Tools for Windows and Linux
+md: Resize, create or format partitions safely with free tools. Compare Windows Disk Management, GParted, KDE Partition Manager and DiskGenius limits.
+kw: free partition manager, gparted resize, windows disk management extend volume, kde partition manager, partition tool for windows, convert mbr to gpt, resize ntfs safely
+tags: Disk Management; Partitions; Windows; Linux; Storage; Utilities
+alt: Four-stage partition change from backup to choosing the tool, applying operations and verifying the system boots
+badge: DISK TOOLS
+t1: Manage Disk
+t2: Partitions Safely
+s1: Back up first, understand what each operation moves and verify the system
+s2: boots afterwards.
+card: Windows|Built In|Disk Management|DiskPart|Shrink limits
+card: Linux|Live Tools|GParted|KDE Partition|cgdisk and parted
+card: Safety|Before Changes|Backup|Power stable|Recovery key
+dt: Safe Partition Workflow
+dsub: Back up, choose the tool, queue the changes and verify before moving on
+step: 1. Backup|Copy files and save|keys elsewhere|Net Ready
+step: 2. Plan|Note sizes, types|and what moves|Layout Set
+step: 3. Apply|Run one change at|a time on power|Done Safely
+step: 4. Verify|Boot and check files|and free space|Confirmed
+take: Moving the start of a partition is slower and riskier than shrinking its end.
+desc: Running out of space on C, preparing a dual boot, or tidying an old disk layout usually means touching partitions, where one mistake can cost data. This guide compares free partition tools for Windows and Linux, including Disk Management, DiskPart, GParted Live, KDE Partition Manager, and command line utilities. It explains what each can and cannot do, why recovery partitions block extension, how to handle BitLocker, convert MBR to GPT, check for errors, and follow a safe backup first routine before changing anything.
+exc: Partition tools look similar but differ in how safely they move data and which file systems they understand. This roundup matches tools to tasks, gives the order of operations for common jobs such as extending a drive or adding a Linux partition and lists the warning signs that mean you should stop and get a full image of the disk before continuing.
+---
+For everyday Windows changes, the built in **Disk Management** and **DiskPart** can shrink, extend and format volumes without extra software. For moving partitions, resizing from the front or handling Linux file systems, boot **GParted Live** or use **KDE Partition Manager** on Linux. Always **back up first**, save your **BitLocker recovery key**, keep the laptop on mains power and apply **one change at a time**. No tool removes the risk of power loss during a move.
+## Understand the Layout
+A disk has a partition table, GPT or MBR, and partitions such as EFI system, Windows, recovery and data. Check the current layout before planning. Free space must be next to the partition you want to extend, on the correct side.
+| Task | Built in tool | Live tool |
+| Shrink C | Yes | Yes |
+| Extend into adjacent space | Yes | Yes |
+| Move a partition | No | Yes |
+| Linux file systems | No | Yes |
+## Windows Disk Management
+Press Windows plus X and open Disk Management. Right click a volume to shrink or extend. If extend is greyed out, unallocated space is not directly to the right. Shrink may be limited by unmovable files, explained in [[how-to:shrink-extend-windows-partition|resizing stubborn volumes]].
+## DiskPart
+DiskPart works from a command prompt. It is precise and unforgiving. Confirm the selected disk and partition before any command:
+```
+diskpart
+list disk
+select disk 0
+list partition
+```
+Do not run clean unless you intend to erase the disk.
+## GParted Live
+Download the image from the official site, write it to a USB drive and boot it. It shows partitions graphically and queues operations until you press apply. It handles NTFS, ext4 and more. Read each pending action before applying.
+## KDE Partition Manager
+On Linux desktops it offers similar operations within the running system for unmounted partitions.
+## Command Line on Linux
+parted, fdisk and cgdisk edit tables; resize2fs resizes ext file systems. These suit people comfortable with terminals.
+!fig Back up, plan the layout, apply one change and verify.
+## Third Party Windows Tools
+Several vendors offer free editions that move partitions. Read which operations are locked behind payment, install only from official sites and decline bundled extras. Trials that stop halfway are not where you want to be with disk changes.
+## Recovery Partition in the Way
+Windows places a recovery partition after C on many machines. Extending C past it needs moving it, which built in tools cannot do. Back up before any attempt, or leave it and use the space as a second volume.
+## BitLocker
+Suspend protection before changes, and have the recovery key available. See [[how-to:decrypt-bitlocker-drive-recover-lost-recovery-key|recovery key locations]].
+## Check the Disk First
+Run a read only check and review drive health. A failing drive should be imaged, not resized. See [[how-to:check-ssd-hard-drive-failing|drive health]].
+## Converting MBR to GPT
+Windows includes a conversion tool for system disks that meets its conditions. Take a backup and confirm firmware supports UEFI. See [[how-to:enable-secure-boot-tpm-2|boot mode conversion]].
+## Cloning and Imaging
+For a bigger drive, cloning is safer than resizing in place. See [[apps:best-free-disk-cloning-imaging|cloning tools]].
+## Dual Boot Planning
+Shrink Windows from inside Windows first, then install Linux into unallocated space. See [[how-to:dual-boot-ubuntu-linux|dual boot setup]].
+## Power and Time
+Large moves take hours. A power cut can destroy the partition. Use a charger and do not interrupt.
+## After the Change
+Boot the system, open files, run a check and confirm sizes. Keep the backup for a week.
+## A Worked Example
+A user wants 100 GB more for C. Disk Management shows a recovery partition in the way, so they create a data volume instead and move downloads there, avoiding risk.
+## Common Mistakes
+Selecting the wrong disk, applying many queued operations without reading, ignoring warnings and assuming the tool keeps a backup.
+## Which Tool to Choose
+Built in tools for simple shrink or extend, a live environment for moves and Linux file systems, cloning tools when upgrading hardware.
+## Related Guides
+Also read [[how-to:free-up-c-drive-winsxs|freeing space on C]] and [[apps:linux-live-usb-multiboot|bootable USB tools]].
+???
+Can Windows resize partitions itself? :: Yes for many shrink and extend cases.
+Why is extend volume greyed out? :: Free space is not adjacent on the correct side.
+Is GParted safe? :: It is well regarded, but backups are still essential.
+Will I lose data when resizing? :: Not normally, but failures can destroy it.
+Do I need to suspend BitLocker? :: It is sensible, with the recovery key ready.
+Should I move the recovery partition? :: Only with a full backup and good reason.
+
+=== apps/best-free-code-editors-vs-code-alternatives
+title: Best Free Code Editors: VS Code, VSCodium, Zed, Neovim and Others
+mt: Best Free Code Editors and VS Code Alternatives Compared
+md: Choosing a free code editor? Compare VS Code, VSCodium, Zed, Sublime, Notepad++, Neovim and JetBrains community editions by speed, privacy and features.
+kw: free code editor, vs code alternative, vscodium, zed editor, neovim setup, notepad++ alternative, lightweight ide for beginners
+tags: Developer Tools; Code Editors; Open Source; Programming; Productivity; Privacy
+alt: Four-stage editor selection from listing needs to trying candidates, adding extensions and committing to one workflow
+badge: DEV TOOLS
+t1: Free Code Editors
+t2: Worth Trying
+s1: Match the editor to your language, hardware and privacy needs, not to
+s2: popularity.
+card: Popular|Full Featured|VS Code|VSCodium|Extensions
+card: Fast|Lightweight|Zed|Sublime Text|Notepad++
+card: Keyboard|Terminal First|Neovim|Vim|Helix
+dt: Choosing a Code Editor
+dsub: List your needs, try two options, add only what you use and keep it simple
+step: 1. Needs|Languages, size and|hardware limits|Criteria Set
+step: 2. Trial|Use two editors on a|real task|Feel Tested
+step: 3. Add|Install a few trusted|extensions only|Lean Setup
+step: 4. Commit|Learn shortcuts and|sync settings|Productive
+take: The best editor is the one that stays out of your way on your real projects.
+desc: A code editor shapes how comfortably you write software, yet new developers often pick one without comparing options. This guide reviews free editors including Visual Studio Code, VSCodium, Zed, Sublime Text, Notepad++, Neovim, Helix, and JetBrains community editions. It compares startup speed, extension ecosystems, telemetry and licensing, language support, remote work, and accessibility, offers setup tips for beginners, explains how to audit extensions safely, and gives a simple method for choosing based on your projects and computer.
+exc: No editor is best for everyone, because a student on an old laptop needs something different from a team working in large repositories. This roundup lays out strengths and limits, notes where licence terms or paid features matter, explains privacy settings worth checking and helps you move between tools without losing your shortcuts, snippets and habits.
+---
+For most people, **Visual Studio Code** is the easiest free start thanks to its extensions; **VSCodium** offers a community build without Microsoft branding and telemetry; **Zed** and **Sublime Text** focus on speed (Sublime is free to evaluate, with a paid licence expected for continued use); **Notepad++** suits quick edits on Windows; and **Neovim** or **Helix** reward keyboard focused users. Pick by your language, hardware and privacy needs, and test on real work before committing.
+## What to Compare
+Speed to open and search, support for your languages, debugging, version control, extension safety, licence and telemetry, and accessibility features. Popularity alone tells you little.
+| Editor | Strength | Watch for |
+| VS Code | Huge extension library | Telemetry settings |
+| VSCodium | Community build | Different extension store |
+| Zed | Very fast, modern | Platform and feature maturity |
+| Neovim | Highly configurable | Learning curve |
+## Visual Studio Code
+It supports most languages through extensions, has a built in terminal and debugging and is widely documented. Review telemetry and privacy settings. The Microsoft distribution has its own licence, while the source code is open.
+## VSCodium
+A community built version from the open source code with telemetry removed. It uses the Open VSX extension registry, so a few extensions from Microsoft's store may be unavailable or not permitted.
+## Zed
+A newer editor written for performance, with collaboration features. Check platform support and extension availability for your needs.
+## Sublime Text
+Known for speed and multiple cursors. It can be evaluated free, and continued use expects a paid licence.
+## Notepad++
+A light Windows editor for configuration files, logs and small scripts, with syntax highlighting.
+## Neovim and Helix
+Terminal editors that keep your hands on the keyboard. Neovim is configurable with Lua and plugins; Helix ships with sensible defaults. Expect a week or two to become comfortable.
+## JetBrains Community Editions
+Editions for some languages offer deep code analysis. Check which editions are free for your use, since licensing terms change.
+!fig List needs, try two editors, add only what you use and learn shortcuts.
+## Extensions and Safety
+Extensions run with your permissions. Install only well known publishers, read what they access and remove unused ones. Malicious extensions have been used to steal tokens. See [[apps:best-free-regex-tester|developer toolbox apps]].
+## Setting Up for Beginners
+Install one language extension, a formatter and nothing else at first. Turn on auto save if you like, learn to search files and open the terminal.
+## Privacy and Telemetry
+Check settings for usage data, crash reports and AI features that send code to a service. Turn off what your employer or project does not allow. Consider local assistants; see [[apps:best-free-local-coding-ai|local coding assistants]].
+## Performance on Old Hardware
+If a full editor lags, disable heavy extensions, exclude large folders from indexing or choose a lighter one.
+## Remote and Container Work
+Many editors connect over SSH to remote machines. Protect keys with a passphrase. See [[how-to:set-up-ssh-key-authentication|SSH keys]].
+## Git Support
+Built in views help beginners, but learning basic commands helps everywhere. See [[apps:best-open-source-git-gui-clients|Git clients]].
+## Accessibility
+Check screen reader support, high contrast themes and font scaling.
+## Migrating Settings
+Export keybindings and snippets; many editors import from others or offer similar keymaps.
+## A Worked Example
+A student on a 4 GB laptop finds a large editor slow. A lighter editor with one language extension handles their assignments comfortably.
+## Common Mistakes
+Installing dozens of extensions, chasing themes instead of learning shortcuts and ignoring licence terms at work.
+## Which to Choose
+Beginners: VS Code or VSCodium. Speed seekers: Zed or Sublime. Windows quick edits: Notepad++. Keyboard lovers: Neovim or Helix.
+## Related Guides
+See [[apps:best-free-docker-desktop-alternatives|container tools]] and [[apps:best-free-api-testing|API testing clients]].
+???
+Is VS Code really free? :: Yes for the editor, with its own licence terms for the Microsoft build.
+What is VSCodium? :: A community build of the open source code without telemetry.
+Which editor is fastest? :: Lightweight editors such as Zed or Notepad++ often start quickly.
+Are extensions safe? :: Only from trusted publishers, since they can access your files.
+Do I need an IDE? :: Large projects may benefit from deeper analysis tools.
+Can I switch later? :: Yes, settings and shortcuts can usually be recreated.
+
+=== apps/best-free-medication-reminder-apps-android-offline
+title: Best Free Medication Reminder Apps: Reliable Alerts and Private Logs
+mt: Best Free Medication Reminder Apps for Android Users
+md: Never miss a dose again. Compare free and private medication reminder apps, set reliable alarms, handle battery limits and share logs with your doctor.
+kw: medication reminder app free, pill reminder android offline, medicine alarm for elderly, dose tracker private, battery optimisation alarms, refill reminder app
+tags: Health Apps; Reminders; Android; Privacy; Elderly Care; Productivity
+alt: Four-stage reminder setup from listing medicines to scheduling, protecting alarms and reviewing the log
+badge: HEALTH APPS
+t1: Medication
+t2: Reminders That Ring
+s1: Reliable alarms matter more than fancy charts, so test them and protect
+s2: them from battery limits.
+card: Basics|Schedules|Times and doses|Refill alert|As needed
+card: Reliability|Make It Ring|Battery setting|Exact alarms|Test day
+card: Privacy|Your Data|Local storage|Export log|Permissions
+dt: Reliable Reminder Setup
+dsub: Enter medicines carefully, secure the alarm, test and review with a doctor
+step: 1. List|Names, strengths and|times from the label|Accurate
+step: 2. Schedule|Set alarms and refill|warnings|Planned
+step: 3. Protect|Allow exact alarms and|no battery limits|Reliable
+step: 4. Review|Share the log with a|clinician|Informed
+take: An app supports a care plan and never replaces medical advice.
+desc: Missing a blood pressure tablet or taking an antibiotic twice can happen to anyone, especially when several medicines have different times. This guide compares types of free medication reminder apps, explains how to choose one that stores data privately, set accurate schedules and refill alerts, stop Android battery features from delaying alarms, support an elderly relative, record missed or skipped doses, export a log for a doctor, and plan for travel and phone failure. It is practical information, not medical advice.
+exc: A reminder is only useful if it rings on time and if the information in it is correct. This article focuses on reliability and privacy rather than flashy features, shows how to test your setup, explains which permissions deserve caution and offers a simple backup method on paper for the days when a phone is lost, flat or broken.
+---
+A good free **medication reminder app** should let you enter each medicine with dose and time, ring reliably even when the phone is idle, record taken and skipped doses, warn about refills and export your log. Prefer apps that **store data on your device** or explain clearly where it goes. On Android, allow **exact alarms** and remove **battery restrictions**, then test a reminder. Always follow your doctor or pharmacist; an app cannot check interactions reliably.
+## What Matters Most
+Reliability, accuracy, simplicity and privacy. Charts and badges are secondary. An app that is confusing gets abandoned within a week.
+| Feature | Why it matters |
+| Exact alarms | Ringing on time |
+| Skip and snooze record | Honest history |
+| Refill reminder | Avoid running out |
+| Export | Share with a clinician |
+## Types of Apps to Consider
+Dedicated pill reminder apps offer dose logs. General calendar or alarm apps work for one or two medicines. Open source options found in trusted repositories may avoid adverts and tracking. Check current store listings, permissions and reviews, since apps change ownership and features.
+## Setting Up Accurately
+Copy the name and strength exactly from the packaging. Enter the dose as prescribed, not as you remember it. Note instructions such as with food. Ask a pharmacist to check the schedule if you take several medicines.
+## Making Alarms Ring
+Modern Android restricts background work. In app settings set battery use to unrestricted, allow alarms and reminders permission and allow notifications with sound. Do not Disturb may silence them, so add an exception. See [[how-to:fix-android-notifications-delayed|why alerts arrive late]].
+## Test Before You Rely
+Create a test reminder two minutes ahead with the phone locked. Restart the phone and test again, since some apps do not reschedule after a reboot.
+!fig List medicines, schedule them, protect the alarms and review the log.
+## Privacy and Permissions
+A medicine list reveals health conditions. Avoid apps that ask for contacts or location without reason. Read the data policy, look for local storage and encrypted backup and use a screen lock. See [[apps:best-privacy-focused-health|privacy minded health apps]].
+## Helping an Older Relative
+Use large text, loud tones and simple names. Set it up with them and practise once. Some families use a weekly pill organiser together with the phone, which shows at a glance whether a dose was taken.
+## Recording Missed Doses
+Tap skip with a reason rather than ignoring the alarm. It gives your doctor real information. Ask what to do if you miss a dose, because the answer differs by medicine.
+## Refills
+Enter the number of tablets and let the app warn you a week ahead. Count stock monthly.
+## Travel and Time Zones
+Discuss timing changes with a clinician before long trips. Some apps shift schedules automatically, which may not be what you want.
+## Back Up Outside the Phone
+Write a paper list with names, doses and times. Keep it in your wallet and share with a family member. It helps in an emergency.
+## What an App Cannot Do
+It cannot confirm you swallowed the tablet, judge symptoms or reliably check interactions. Contact emergency services for urgent problems.
+## Avoiding Double Doses
+Mark a dose taken immediately. A pill organiser with days helps. If unsure whether you took it, ask a pharmacist rather than taking another.
+## A Worked Example
+A man with three medicines finds alarms late on a budget phone. After allowing exact alarms and unrestricted battery, they ring on time.
+## Which to Choose
+For one medicine, the clock app is fine. For several, a dedicated reminder with export. For strict privacy, an offline open source app.
+## Related Guides
+See [[apps:android-productivity-widget|calendar widgets]] and [[how-to:set-up-emergency-sos|emergency SOS setup]].
+???
+Are free reminder apps reliable? :: Many are if battery and alarm settings are correct.
+Why did my alarm not ring? :: Power saving or Do Not Disturb may have blocked it.
+Is my data private? :: It depends on the app, so read its policy.
+Can an app check drug interactions? :: Do not rely on it, ask a pharmacist.
+What should I do if I miss a dose? :: Follow your clinician's advice for that medicine.
+Should I keep a paper list? :: Yes, it helps if the phone fails.

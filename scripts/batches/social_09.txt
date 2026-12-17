@@ -1,0 +1,305 @@
+=== social/stop-abusive-comments-and-dm-requests-instagram-hidden-words
+title: Stop Abusive Comments and Message Requests on Instagram, Facebook and YouTube
+mt: Stop Abusive Comments and DM Requests: Filter Settings
+md: Tired of insults and spam under your posts? Set up keyword filters, hidden words, comment approval and message request controls without going silent.
+kw: instagram hidden words, filter abusive comments, block spam comments, youtube comment moderation, facebook page profanity filter, message requests settings, stop bullying comments
+tags: Comment Moderation; Instagram; YouTube; Facebook; Online Harassment; Creator Safety
+alt: Four-stage comment protection setup from listing abusive patterns to filtering, reviewing and reporting
+badge: COMMENT CONTROL
+t1: Stop Abusive
+t2: Comments and DMs
+s1: Layer keyword filters, approval queues and request controls so abuse is
+s2: hidden before you see it.
+card: Filter|Words and Phrases|Custom list|Spelling tricks|Emoji terms
+card: Limit|Who Can Reach|Followers only|Request folder|Tag controls
+card: Act|When It Persists|Restrict|Block|Report
+dt: Layered Comment Defence
+dsub: Automatic filters first, then limits on who can interact, then direct action
+step: 1. List|Note words, names and|spam phrases you see|Targets Known
+step: 2. Filter|Add them to hidden|word lists|Most Hidden
+step: 3. Limit|Restrict comments and|message requests|Less Reach
+step: 4. Act|Block and report the|repeat accounts|Pressure Off
+take: Filters hide abuse from you and others, while reports help remove it.
+desc: Insults, scam links, and unwanted messages can make posting feel unsafe, but you do not have to choose between reading everything and switching comments off. This guide shows how to build a custom word list, use hidden words and request filtering, approve comments before they appear, limit who can comment or tag you, use restrict and block properly, handle moderation on Facebook pages and YouTube, keep evidence of serious threats, and support a teenager or small business that is being targeted by repeat accounts.
+exc: Good moderation is layered. Automatic filters catch the repetitive abuse, limits reduce who can reach you and a short review routine handles the rest. This article explains each layer in plain language, warns about over filtering that hides friendly comments, shows what to record before deleting and describes when a problem has moved from annoying to something the police or a lawyer should see.
+---
+To stop abusive comments, turn on the platform's **hidden words** or keyword filter and add your own list, restrict **who can comment** and who can message you, enable **approval** for posts that attract trouble, then use **restrict, block and report** for repeat accounts. Save screenshots of threats before removing them. Review the hidden queue weekly so genuine comments are not lost. Menu names change, so search the settings for hidden words, comment moderation or message requests.
+## Make Your Own Word List
+Read back a week of comments and note the insults, nicknames, scam phrases, competitor spam and odd spellings used to avoid filters, such as numbers replacing letters. Include links patterns like dot com spelled out. A list built from your real comments works better than a generic one.
+| Category | Example pattern | Handle with |
+| Slurs and insults | Words and misspellings | Hide filter |
+| Crypto and giveaways | Phrases and links | Hide or approve |
+| Personal details | Your address or school | Filter and report |
+| Repeat copy text | Same line posted often | Filter phrase |
+## Instagram Controls
+In privacy settings you can hide offensive words and add a custom list that applies to comments and, optionally, message requests. You can also limit interactions for a period, which hides comments from people who do not follow you or who only recently followed. Restrict makes someone's comments visible only to them unless you approve. Our [[social:instagram-action-blocked-try-again-later|action block guide]] covers over zealous actions by your own account.
+## Facebook Pages and Profiles
+Pages have keyword moderation and a profanity filter option. Choose words to hide, review hidden comments and assign moderators. Personal profiles can limit who may comment on public posts.
+## YouTube Comments
+In the Studio settings, add blocked words, hide links, hold potentially inappropriate comments for review and appoint moderators. Trusted viewers can be approved automatically. Held comments need a regular look. Spam that impersonates your channel should be reported, as described in our [[social:youtube-handle-squatting-impersonation|impersonation guide]].
+## Message Requests
+Keep strangers' messages in a request folder instead of the main inbox. Turn off requests from people you do not follow where offered and do not open suspicious links. For messages with images you do not want to see, use options that blur or hide media.
+!fig List patterns, filter them, limit access and act on repeat offenders.
+## Restrict, Mute or Block
+Restrict is quiet: the person may not know. Mute hides their content from you. Block prevents interaction with that account. Some people make new accounts, so combine blocking with filters.
+## Keep Evidence
+Before deleting a threat, screenshot the comment with username, date and link. Keep a folder. Our [[social:handle-online-harassment-cyberbullying|harassment guide]] shows how to build a record for police.
+## When to Involve Police
+Threats of violence, stalking, sexual threats, publishing your address or repeated campaigns are serious. Report to the platform and to the police or cyber cell. Do not reply to threats.
+## Avoid Over Filtering
+Words with innocent meanings can be caught. Check the hidden queue weekly and adjust. A filter that hides your supporters defeats the purpose.
+## For Teenagers
+Sit together and set filters and private account options. Keep conversation open and agree who to tell. Avoid taking the phone away as punishment for being bullied. See [[social:instagram-teen-accounts-dms-link-prefetch|teen account protections]].
+## For Small Businesses
+Set a public comment policy, answer genuine complaints politely and remove abuse. Appoint a moderator and a backup, and give them written rules.
+## Protect Your Own Wellbeing
+Turn off notifications from non followers during a pile on, ask a friend to read comments and take breaks. You do not owe an audience to abusers.
+## Monthly Review
+Update your word list, remove inactive moderators and check that the filters are still on after app updates.
+## A Worked Example
+A home baker posts a video that goes viral and receives hundreds of comments, some cruel and many with scam links. They enable limit interactions for a week, add the most common phrases to hidden words, ask a friend to approve held comments each evening and block the two accounts that repeat. Orders continue while the noise falls.
+## A Short Summary
+Filter first, limit second, act on repeat offenders third and keep records of anything serious.
+## Spam That Pretends to Be You
+Fake replies using your photo may promise prizes. Pin a comment saying you never ask for money, and report those accounts.
+## Third Party Moderation Tools
+If you use a tool, check what access it requests and revoke it when you stop. Never share your password.
+## Related Guides
+See [[social:how-to-protect-your-privacy-on-social-media|privacy basics]], [[social:report-fake-account-impersonating-you|impersonation reporting]] and [[social:doxxing-osint-defense-checklist|limiting what abusers can find]].
+???
+Will a blocked person know? :: They may notice, while restrict is quieter.
+Can filters hide friendly comments? :: Yes, so check the hidden queue regularly.
+Do filters apply to messages? :: Many platforms offer a setting for message requests.
+Should I reply to abuse? :: Usually no, hide, record and report it.
+When should police be involved? :: Threats, stalking, sexual threats or doxxing.
+How often should I update the list? :: Monthly and after any surge.
+
+=== social/snapchat-cant-log-in-something-went-wrong-error-fix
+title: Snapchat Login Error Something Went Wrong: Fixes and Safe Account Recovery
+mt: Snapchat Login Error Fixes: Something Went Wrong Guide
+md: Snapchat showing a login error or temporary lock? Check service status, app, network and device causes, reset safely and avoid unofficial app traps.
+kw: snapchat something went wrong login, snapchat login error, snapchat temporarily disabled, c14a error, unauthorized third party apps snapchat, reset snapchat password
+tags: Snapchat; Login Errors; Account Recovery; Troubleshooting; Security; Apps
+alt: Four-stage Snapchat login fix from checking outages to removing unofficial apps, resetting the password and securing the account
+badge: LOGIN ERRORS
+t1: Snapchat Login
+t2: Error? Fix Steps
+s1: Rule out outages and network blocks, remove unofficial apps and recover
+s2: through official pages only.
+card: Check|Outside Causes|Service status|Network|VPN
+card: Clean|Your Device|Official app|No mods|Cache
+card: Recover|Official Routes|Password reset|Verification|Support form
+dt: Snapchat Login Fix Order
+dsub: Outside causes, device causes, account causes and then official recovery
+step: 1. Status|See if many users are|affected|Outage Ruled Out
+step: 2. Network|Try mobile data with|VPN off|Path Clear
+step: 3. Device|Update the official|app and remove mods|Client Clean
+step: 4. Recover|Reset password or use|the official form|Access Back
+take: Modified apps that add features are a common reason accounts get locked.
+desc: A Snapchat login that ends in Something went wrong, a temporary lock, or an endless loading screen can have several causes, from a service outage to a flagged device or an unofficial app. This guide explains how to check status, test the network, update or reinstall the official app, remove modified clients and automation tools, handle temporary and permanent locks, reset your password through the email or phone on file, use the official support form, and secure the account after you are back in.
+exc: The message rarely says what went wrong, so it helps to check causes in order. This article starts with outside problems you cannot fix, moves to your device and network and finishes with account problems that need official recovery. It also warns about services that promise to unlock accounts and collect your login details, and explains how to protect your Memories and friends once you are signed back in.
+---
+If Snapchat says **something went wrong** at login, first check whether others are reporting an **outage**, then turn off your **VPN**, switch networks, update the **official app** and restart the phone. Remove any **modified or third party** Snapchat tools. If the account is temporarily locked, wait the stated period rather than retrying repeatedly, then reset your password using the email or phone on the account. Use the official support pages if it continues, and never give your login to a recovery service.
+## Read the Exact Message
+Write down the wording and any code. A message about a temporary lock differs from one about wrong credentials or a connection problem. Screenshots help support. Codes change between versions, so search the official help pages instead of relying on old forum lists.
+| Symptom | Likely area | First step |
+| Spinner never ends | Network | Switch network |
+| Something went wrong | Device or service | Update and retry |
+| Temporary lock | Account activity | Wait |
+| Wrong password | Credentials | Reset |
+## Outages First
+When the service has a problem, nothing you change will help. Look for official status posts or widespread reports. Wait before reinstalling.
+## Network Checks
+Disable VPN and private DNS, switch between Wi-Fi and mobile data and check whether a school or office network blocks the service. A shared network with many users can trigger blocks.
+## Device Checks
+Update the app and operating system, clear the Android app cache, check date and time are automatic and free storage. Do not use rooted or jailbroken tools that alter the app. Reinstall from the official store only after confirming you know your login details.
+## Unofficial Apps and Plugins
+Add ons that save others' snaps, hide your viewing or automate streaks break the rules and are a frequent cause of locks. They may also steal credentials. Remove them and change your password. See [[social:remove-third-party-apps-google-facebook|removing third party access]].
+!fig Check status, test the network, clean the device and recover officially.
+## Temporary Versus Permanent
+A temporary lock usually follows unusual activity and ends after a period. Repeated attempts may extend it. A permanent ban relates to serious violations and has limited appeal routes. Read the notice you receive.
+## Reset the Password
+Use the forgotten password option with your email or verified phone. Check spam. Choose a unique password and store it in a manager. If the email or phone were changed by someone else, use the compromised account path. Our [[social:recover-hacked-snapchat-account|hacked Snapchat guide]] covers that.
+## Verification Codes
+Codes can fail if the number changed or filtering blocks them. Request once, wait and check the number shown. Do not share codes with anyone.
+## Contact Support
+Use the official help site form, give your username, email, device and the error. Be factual and send one request.
+## Secure After Recovery
+Turn on two factor authentication, preferably with an authenticator app, check login activity, remove unknown devices and confirm your phone and email.
+## Protect Memories
+Export anything you cannot lose. Our data download guide explains requesting a copy, and remember that Memories are stored with the account.
+## Phishing Traps
+Messages offering to restore streaks or unlock accounts usually lead to fake login pages. Type the official address yourself.
+## Parents Helping Teens
+Check the account email belongs to the teen, avoid sharing passwords around and use family tools rather than logging in as them. See [[social:snapchat-family-center|Family Center overview]].
+## A Worked Example
+A student installs a saver tool, then sees the error everywhere. They remove the tool, wait a day, reset the password from their email and enable two factor. Access returns and stays.
+## Preventing Repeats
+Keep one official app, avoid rapid actions, keep contact details current and do not log in from many devices.
+## If Nothing Works
+Wait several days, keep your notes and follow up on the support ticket. Creating duplicate accounts to evade a block can cause further action.
+## A Short Summary
+Outage, network, device, password, support, in that order.
+## Keep a Record
+Note dates, errors and replies so you can answer support quickly.
+## Related Guides
+Also read [[social:social-media-2fa-lockdown|two factor lockdown]], [[social:snapchat-ghost-mode-location|location privacy]] and [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|steps after clicking a phishing link]].
+???
+Why does Snapchat say something went wrong? :: Outages, network blocks, app faults or account locks can all cause it.
+How long does a temporary lock last? :: It varies, so wait and avoid repeated attempts.
+Do mods cause locks? :: Yes, unofficial apps are a frequent cause.
+Can support unlock it? :: They decide after review through official channels.
+Will reinstalling delete my account? :: No, but make sure you know your login details first.
+Should I pay an unlock service? :: No, it risks your account and money.
+
+=== social/tiktok-videos-getting-zero-views-causes-and-fixes
+title: TikTok Videos Stuck at Zero Views: Real Causes and What to Check
+mt: TikTok Zero Views? Causes, Checks and Practical Fixes
+md: New TikTok videos getting no views? Check account status, upload health, privacy settings, copyright and content signals before deleting or starting over.
+kw: tiktok zero views, tiktok video no views, tiktok shadowban check, under review tiktok, tiktok account status, why my tiktok not getting views
+tags: TikTok; Creators; Reach; Account Health; Troubleshooting; Algorithm
+alt: Four-stage view diagnosis from checking account status to upload health, settings and content quality
+badge: CREATOR HEALTH
+t1: Zero Views on
+t2: TikTok? Diagnose
+s1: Check restrictions, privacy and upload problems before blaming the algorithm
+s2: or deleting videos.
+card: Status|Account Health|Warnings|Under review|Restrictions
+card: Settings|Visibility|Private mode|Audience|Region
+card: Content|First Seconds|Clear hook|Sound rights|Originality
+dt: Zero Views Diagnosis
+dsub: Rule out restrictions and settings first, then study the content honestly
+step: 1. Status|Open account and video|status notices|Flags Found
+step: 2. Settings|Confirm the video is|public|Visible
+step: 3. Upload|Check file, sound and|connection|File Healthy
+step: 4. Content|Improve opening and|test variations|Learn Signals
+take: Wait a day before judging, since distribution can start slowly.
+desc: Seeing a new TikTok sit at zero or a handful of views can feel like a silent ban, but several ordinary causes come first. This guide explains how to check account and video status notices, review privacy and audience settings, look for under review or restricted flags, fix upload and sound problems, avoid reposted or watermarked content, read analytics honestly, improve the opening seconds, run small controlled tests, handle appeals, and ignore shadowban removal services that ask for your password or promise instant growth.
+exc: Before deleting videos or buying growth services, run a methodical check. Settings, a pending review, a muted sound or a broken upload explain many cases, and weak openings explain many more. This article gives a diagnosis order, a simple testing method with one change at a time and realistic expectations, so creators and small businesses can fix genuine problems without chasing myths about hidden penalties.
+---
+If a TikTok shows **zero views**, open the video and your **account status** for warnings, confirm it is set to **public**, wait up to a day for review and processing, and check that the **sound is allowed** and the upload completed. Avoid reposted clips with other platforms' watermarks. If nothing is flagged, improve the **first two seconds** and test one change at a time. Do not buy views or give your password to services that claim to remove a shadowban.
+## Allow Time First
+Processing and review take time, particularly for new accounts or videos with certain subjects. Check again after several hours and the next day before acting. Views may also appear with a delay in analytics.
+| What you see | Possible cause | Action |
+| Under review | Checks in progress | Wait, then appeal if stuck |
+| Zero after a day | Settings or flag | Check status |
+| Few views only | Audience response | Test content |
+| Muted audio | Rights | Change sound |
+## Account and Video Status
+Look in the account or support area for violation notices and restrictions. A video may be limited to followers or not recommended. Read the stated reason and follow the appeal option if the decision looks wrong. See [[social:tiktok-account-banned-appeal|the ban appeal guide]].
+## Privacy Settings
+A private account or a video set to only you or friends will not reach strangers. Check the post's audience, comment settings and whether a business or teen setting limits reach.
+## Upload Health
+Export vertical video with clear audio, upload on stable Wi-Fi and watch it after posting. A black frame, missing sound or partial upload reduces watch time. Update the app and avoid editing through apps that add watermarks.
+## Sound and Rights
+Commercial accounts have a limited music library. A muted or removed track can affect performance. Use original audio or licensed sounds.
+!fig Check status, settings and upload, then improve content through small tests.
+## Originality Signals
+Reposting others' clips, adding another service's logo or uploading the same video repeatedly may limit recommendation. Make content that is clearly yours.
+## The First Two Seconds
+Start with movement, a clear statement or a visible result. Remove long intros. Use readable text. Ask a friend where they would swipe away.
+## Test One Variable
+Post similar videos with different openings, lengths or times and compare watch time after a day. Changing everything at once teaches nothing.
+## Reading Analytics
+Average watch time and the share of viewers who finish matter more than a single view number. A small audience that watches fully is a good sign.
+## Consistency and Niche
+A clear theme helps the system and viewers understand you. Post at a pace you can keep. Quality beats frequency.
+## Myths
+Hashtags alone will not rescue a weak video, deleting old posts rarely helps and no secret button resets reach. Treat claims of guaranteed virality with caution.
+## Avoid Scams
+Growth services asking for login details can steal the account. Buying followers adds accounts that never watch and weakens signals.
+## A Worked Example
+A baker posts three videos with zero views. Status shows nothing, but the account is private from an earlier setting. Turning it public and reposting the next new video resolves it. A later dip is traced to a long silent intro, fixed by starting with the finished cake.
+## When to Appeal
+If a video is marked for a violation you disagree with, appeal once with a short explanation.
+## Rest and Return
+Taking a week off does not cure restrictions. Fix the cause, then resume with your best material.
+## Business Accounts
+Check region and category settings, and ensure that disclosure of promotions is used where required.
+## A Short Summary
+Wait, check status and privacy, verify upload, test content, ignore scams.
+## Related Guides
+Read [[social:tiktok-data-harvesting-fingerprinting|privacy defence]], [[social:youtube-video-stuck-processing|upload processing on YouTube]] and [[social:instagram-shadowban-mechanics|Instagram reach mechanics]].
+???
+Is zero views a shadowban? :: Not necessarily, check status, privacy and processing first.
+How long should I wait? :: Up to a day before judging a new video.
+Does deleting and reposting help? :: Only if you fix the actual problem.
+Do watermarks matter? :: Watermarks from other platforms may limit recommendation.
+Should I buy views? :: No, it harms account signals and risks safety.
+Can I appeal a restriction? :: Use the in app appeal if offered.
+
+=== social/recover-hacked-linkedin-account-email-changed
+title: LinkedIn Account Hacked: How to Recover Access and Protect Your Network
+mt: LinkedIn Account Hacked? Recover Access Step by Step
+md: Cannot sign in to LinkedIn or see strange messages? Secure your email, use official recovery, remove intruders, warn contacts and prevent another takeover.
+kw: recover hacked linkedin account, linkedin email changed, linkedin compromised account, linkedin sending spam messages, linkedin identity verification recovery
+tags: LinkedIn; Account Recovery; Hacked Account; Phishing; Professional Safety; Security
+alt: Four-stage LinkedIn recovery from securing email to requesting access, cleaning the profile and warning contacts
+badge: ACCOUNT RECOVERY
+t1: LinkedIn Hacked?
+t2: Recover It Safely
+s1: Secure your email first, follow official recovery, then remove intruder
+s2: changes and warn your network.
+card: Secure|Email First|New password|Filters|Two factor
+card: Recover|Official Route|Reset|Verify identity|Report
+card: Repair|After Access|Sessions|Messages|Contacts
+dt: LinkedIn Takeover Recovery
+dsub: Secure the email, regain the account, remove damage and tell contacts
+step: 1. Email|Change password and|remove forwarding|Root Secured
+step: 2. Recover|Use reset or the|compromised form|Access Back
+step: 3. Clean|End sessions and fix|profile edits|Intruder Out
+step: 4. Warn|Tell contacts to ignore|strange messages|Harm Limited
+take: A hijacked professional profile is used to phish your colleagues.
+desc: A hijacked LinkedIn profile can send job offers, investment pitches, or malicious links to colleagues under your name. This guide shows how to recognise a takeover, secure the email account that controls recovery, use the official password reset and compromised account routes, prepare identity verification if asked, sign out unfamiliar sessions, remove changes the intruder made, check connected apps and payment methods, warn your network and employer, report phishing sent from your profile, and set up stronger protection so it does not happen again.
+exc: Speed matters because every hour a stranger controls your profile they can message people who trust you. This article gives a practical order of actions, explains what to do when the login email has been changed, lists the signs of phishing that often cause the takeover and shows how to restore your reputation with a short, honest message once you are back in.
+---
+If your **LinkedIn account is hacked**, secure your **email** first with a new password and two factor authentication, then use LinkedIn's **password reset** or the **compromised account** help flow. If your email was changed, follow the identity verification route on the official site. Once in, **sign out other sessions**, change the password, turn on two step verification, undo profile and contact changes, remove unknown apps and **warn contacts** to ignore messages sent during the takeover.
+## Signs of a Takeover
+Login alerts from unfamiliar places, a password that no longer works, a changed email or headline, connection requests you did not send and messages offering jobs or investments are warning signs. A colleague may notice first.
+| Sign | Meaning | Action |
+| Password fails | Changed or reset | Recovery flow |
+| Strange messages | Active intruder | Warn and end sessions |
+| Email changed | Deeper takeover | Verify identity |
+| New apps linked | Access granted | Remove |
+## Secure the Email Account
+Recovery mail goes there. Change its password, review forwarding rules and filters, check recovery options and sign out other devices. An attacker who reads your inbox can undo every step.
+## Use Official Routes
+Type the address yourself or use the app. Try the forgotten password option with each email or phone you ever added. If that fails, use the help centre article for a compromised or hacked account and submit the form.
+## Identity Verification
+You may be asked to verify with a document through an official partner or the site. Upload only there. Use a clear photo and matching name. Read the privacy information. Our [[social:linkedin-identity-verification-clear-persona|verification data guide]] explains how such checks work.
+## Once You Are In
+Change to a unique password, enable two step verification with an authenticator app, sign out all other sessions and check the email and phone list for additions.
+!fig Secure email, recover access, clean up changes and warn your network.
+## Clean the Profile
+Restore your headline, photo and experience. Delete posts and messages you did not write. Cancel pending connection requests. Check privacy settings for loosened visibility.
+## Connected Apps and Payments
+Remove unrecognised third party apps. If you pay for premium, review billing and contact your bank about unfamiliar charges.
+## Warn Your Network
+Post: my account was accessed by someone else, please ignore messages and links sent between these dates and do not send money. Message close contacts directly.
+## Tell Your Employer
+If you use LinkedIn for work, inform your IT team, since colleagues may be targeted and company credentials could be at risk.
+## Report Phishing
+Report messages sent from your profile. Ask recipients who clicked to change passwords and scan devices. See [[social:linkedin-phishing-fake-recruiter|fake recruiter attacks]].
+## How It Usually Happens
+Reused passwords from breaches, fake login pages sent as job offers and malicious files from recruiters are common. Check your password against breach notifications and stop reusing it.
+## Check Your Devices
+Run a security scan, remove suspicious browser extensions and apps. A stealer on your computer can capture new passwords.
+## If Recovery Is Denied
+Gather proof, reply to the same case and ask for escalation. Do not create a second profile immediately, as duplicates can complicate matters.
+## A Worked Example
+A consultant receives a job file and runs it. A day later messages offering crypto go to contacts. They scan the computer first, then secure email, submit the recovery form, sign out sessions and post a warning. Two contacts had almost replied.
+## Prevent a Repeat
+Use a password manager, unique passwords, authenticator two factor and caution with attachments. Review login activity monthly.
+## A Short Summary
+Email, recovery, sessions, cleanup, warnings, protection.
+## Keep a Timeline
+Record when you noticed, what you did and case numbers.
+## Related Guides
+Read [[social:linkedin-account-restricted-appeal|restricted account appeals]], [[social:social-media-2fa-lockdown|strong two factor]] and [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|phishing click steps]].
+???
+What if the hacker changed my email? :: Use the compromised account form and identity verification.
+Should I warn my contacts? :: Yes, so they ignore links and money requests.
+How did they get in? :: Often reused passwords or fake login pages.
+Is it safe to upload ID? :: Only through official LinkedIn pages.
+Do I need to scan my computer? :: Yes, malware can capture new passwords.
+Should I make a new profile? :: Not first, as duplicates can complicate recovery.

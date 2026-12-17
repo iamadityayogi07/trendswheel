@@ -1,0 +1,330 @@
+=== how-to/fix-google-photos-not-backing-up
+title: Google Photos Not Backing Up: Stuck Uploads and Missing Photos Fixes
+mt: Google Photos Not Backing Up? Fix Stuck Uploads Now
+md: Photos stuck on preparing or never uploading? Check backup settings, account, storage, folders, data limits and battery rules, then verify your copies.
+kw: google photos not backing up, google photos stuck uploading, backup preparing google photos, device folders backup, google storage full photos, photos not syncing android
+tags: Google Photos; Backup; Android; iPhone; Cloud Storage; Troubleshooting
+alt: Four-stage photo backup repair from checking account and settings to storage, network and verification
+badge: PHOTO BACKUP
+t1: Google Photos Not
+t2: Backing Up?
+s1: Confirm the account, switch on the right folders, clear space and remove
+s2: limits that pause uploads.
+card: Account|Right Login|Correct email|Backup on|Quality choice
+card: Folders|What Uploads|Camera|WhatsApp|Screenshots
+card: Limits|What Pauses It|Storage|Data saver|Battery
+dt: Photo Backup Repair Path
+dsub: Check the account and folders, free space, allow background work and verify
+step: 1. Account|Open the app with the|intended email|Correct Vault
+step: 2. Folders|Enable the folders you|actually care about|Nothing Missed
+step: 3. Limits|Free storage and|relax battery rules|Flowing Again
+step: 4. Verify|Check on the web that|items appear|Proven Safe
+take: A backup is only real once you can see the photo from another device.
+desc: When Google Photos says preparing, waiting for connection, or simply stops adding new pictures, you may discover months later that nothing was saved. This guide explains how to check the signed in account, turn on backup for the right folders, deal with full storage, data saver and battery restrictions, fix large or damaged files that block the queue, handle iPhone background limits, confirm that uploads reached the cloud, and keep a second copy so one phone failure cannot erase your family memories.
+exc: Backup problems are easy to miss because the app looks normal. This article gives a clear order of checks, from the account and folder switches to storage and power settings, shows how to find the item that blocks a queue and finishes with a verification routine and a simple second copy plan that does not depend on a single service or a single phone.
+---
+If **Google Photos is not backing up**, open the app and check the **correct account** is signed in and **backup is on**. Turn on backup for the needed **device folders**, make sure your account **storage** is not full, allow **background data** and set battery use to **unrestricted**. Stay on Wi-Fi if mobile data backup is off. Then look for a single large or damaged file blocking the queue, and **verify** on the website that new photos appear.
+## Confirm the Account
+Tap the profile picture and check the address. Many phones hold several accounts, and photos may be going to another one. Verify backup status under the same menu.
+| Status shown | Meaning | Action |
+| Off | Not backing up | Enable |
+| Waiting | Condition unmet | Check network and power |
+| Preparing | Processing | Wait, then inspect |
+| Complete | Uploaded | Verify on web |
+## Turn On the Right Folders
+The camera folder is usually included. Screenshots, downloads, messaging media and other camera apps often need enabling in backup settings under device folders.
+## Storage Space
+Photos share storage with mail and Drive. When full, uploads stop. Check usage and remove large items or upgrade. See [[how-to:free-up-google-account-storage|storage cleanup]].
+## Network Rules
+Backup may be limited to Wi-Fi. Data saver on the phone or app can pause it. Some public networks block large uploads.
+## Battery and Background
+Set the app to unrestricted and add it to any vendor autostart list. See [[how-to:stop-android-apps-running-background|how background limits work]] and reverse them for this app only.
+!fig Check account and folders, free space, allow background work and verify.
+## Stuck on Preparing
+A very large video or a corrupt file can stall the queue. Look for items with a warning icon. Move that file elsewhere or back up in smaller sessions. Clear app cache on Android and restart.
+## iPhone Limits
+iOS restricts background uploads. Open the app periodically, allow access to all photos, enable background app refresh and keep the phone charging on Wi-Fi. Low power mode slows it.
+## Quality Setting
+Choose original quality if you want exact files, storage saver to reduce size. Check which you chose before deleting originals.
+## Verify on Another Device
+Open photos on a computer browser with the same account. Spot check dates, albums and videos. Count recent items.
+## Before You Free Up Space
+Only use the free up space feature after confirming uploads. Deleted items go to trash for a limited period.
+## Clock and Date
+Wrong date settings on photos can put them far back in the timeline, so search by date or place.
+## Partner Sharing and Albums
+Shared views do not copy files into your own backup unless saved. See [[social:google-photos-partner-sharing|sharing privacy]].
+## Second Copy
+Cloud sync is not a backup by itself, since deletions sync too. Export with Google Takeout occasionally and keep a copy on a drive. See [[how-to:follow-3-2-1-encrypted-backup|the 3-2-1 rule]].
+## Security
+Turn on two factor authentication for the account. Losing access means losing photos.
+## When the Phone Is Broken
+If the phone dies, check the web first. If the last backup is old, try [[how-to:recover-deleted-photos-android|recovery options]].
+## A Worked Example
+A parent finds no photos since summer. The app is signed into a work account. Switching accounts and enabling folders uploads the backlog overnight.
+## A Short Summary
+Account, folders, space, network, battery, blocked file, verify.
+## Reduce Backlog Smartly
+Upload over several nights on charger and Wi-Fi. Avoid switching the phone off.
+## Videos
+Long videos take time. Leave the app open for large ones.
+## Family Phones
+Set each person to their own account and show them where the status is.
+## Related Guides
+See [[apps:self-hosted-photo-backup|self hosted photo backup]] if you prefer your own server, and [[how-to:archive-family-old-hdd-cd-dvd-photos|archiving old family discs]].
+???
+Why does it say preparing for hours? :: A large or damaged item or a limit may block the queue.
+Do all folders back up? :: Only the ones you enable, apart from camera.
+Is sync the same as backup? :: Not quite, since deletions can sync.
+Will mobile data be used? :: Only if you allow it in settings.
+How do I know photos are saved? :: View them from another device or the web.
+Does storage saver reduce quality? :: It compresses some files, so choose original if it matters.
+
+=== how-to/fix-chrome-high-memory-usage-windows
+title: Chrome Using Too Much Memory on Windows: Find the Tab or Extension Responsible
+mt: Chrome Using Too Much Memory? Find and Fix the Cause
+md: Browser slowing your PC and eating RAM? Use Chrome Task Manager, memory saver, extension audits and profile checks to find the real cause and fix it.
+kw: chrome high memory usage, chrome using too much ram, chrome task manager, memory saver chrome, extension memory leak, browser slow windows 11
+tags: Chrome; Performance; Memory; Extensions; Windows; Troubleshooting
+alt: Four-stage browser memory diagnosis from measuring processes to auditing extensions, enabling memory saver and testing a clean profile
+badge: MEMORY FIXES
+t1: Chrome Eating
+t2: Your RAM?
+s1: Measure which tab or extension uses the memory before changing settings
+s2: or reinstalling.
+card: Measure|Find the Culprit|Browser manager|Per tab|Per extension
+card: Trim|Reduce Load|Memory saver|Fewer tabs|Remove add ons
+card: Isolate|Test Profile|Fresh profile|No sync|Compare
+dt: Browser Memory Diagnosis
+dsub: Measure usage, remove heavy items, enable saving features and test clean
+step: 1. Measure|Open the browser task|manager and sort|Offender Seen
+step: 2. Trim|Close or remove the|heavy item|Memory Freed
+step: 3. Settings|Enable memory saver|and update|Steady State
+step: 4. Isolate|Try a new profile to|rule out data|Cause Proven
+take: Unused RAM is wasted, so worry only when other programs slow down.
+desc: A browser that grows to many gigabytes can make a whole computer crawl, especially on machines with eight gigabytes of memory or less. This guide explains why Chrome uses separate processes, how to read its built in task manager, identify leaking tabs and heavy extensions, turn on memory saver, manage startup pages and background apps, test a clean profile, check hardware and graphics settings, and decide whether more memory would actually help, without deleting your bookmarks or signing out of everything unnecessarily.
+exc: High memory use is often normal, but sometimes one page or add on is leaking. This article shows how to measure before you change anything, separate the browser from the rest of Windows, apply changes one at a time and keep your data safe. It also covers profile testing and the signs that your computer simply needs more memory for the way you work.
+---
+If **Chrome uses too much memory**, press **Shift plus Esc** to open its **Task Manager**, sort by memory and close the heaviest tab or remove the heavy **extension**. Turn on **Memory Saver** in performance settings, update the browser, reduce pages that open at startup and test a **new profile**. Check Windows Task Manager to see whether the whole system is short of RAM. Adding memory helps only if pressure remains after these steps.
+## Why It Uses So Much
+Chrome separates tabs and extensions into processes for stability and security. That costs memory but stops one crash from taking down everything. Modern pages are heavy.
+| Observation | Likely cause |
+| One tab very large | Leaky or complex page |
+| Many small processes | Extensions and tabs |
+| Grows over hours | Memory leak |
+| Whole PC slow | Low RAM or other apps |
+## Measure First
+Open the browser task manager with Shift and Esc. Note the top entries. In Windows Task Manager, see total memory and whether disk activity is high from paging.
+## Find Leaking Tabs
+A page whose memory keeps climbing while idle is leaking. Reload it, close it or use a lighter site version. Web mail and editors can grow over long sessions.
+## Audit Extensions
+Disable all, then enable one at a time while watching memory. Remove those you do not use, especially ad or shopping tools. See [[how-to:remove-browser-hijacker|hijacker removal]] if something unfamiliar appears.
+## Memory Saver
+Under performance settings, enable memory saver. Inactive tabs are unloaded and reload when clicked. Exclude sites that must stay active, such as a music player.
+!fig Measure, trim extensions and tabs, enable saving and test a clean profile.
+## Startup and Background
+Check what opens at startup. Under system settings, turn off continue running background apps when closed, if you do not need it.
+## Hardware Acceleration
+Toggle it and restart as a test, especially with graphics problems. It changes where work happens.
+## Cache and Site Data
+Clearing cache frees disk, not mainly memory. Clear site data for a misbehaving site only.
+## Test a New Profile
+Create a fresh profile without sync and compare. If it behaves, your old profile or extensions are the issue. Move bookmarks and passwords carefully.
+## Update Everything
+Update Chrome, drivers and Windows. Restart now and then.
+## Tab Habits
+Use bookmarks and reading lists instead of dozens of open tabs. Group tabs and close finished groups.
+## When RAM Is the Limit
+With eight gigabytes and many apps, upgrade if possible. See [[how-to:upgrade-laptop-ram|upgrading laptop memory]].
+## Alternatives
+A lighter browser may help some, but test with the same extensions to compare fairly.
+## Check for Malware
+Unexplained processes or constant CPU suggest a scan.
+## A Worked Example
+A user sees 6 GB and a price tracking extension at the top. Removing it drops usage by half.
+## A Short Summary
+Measure, remove, save, test profile, upgrade.
+## Disk Paging
+If Windows is paging heavily, keep free disk space for the page file.
+## Work Profiles
+Separate work and personal profiles to keep extensions apart; see [[how-to:split-personal-work-chrome-firefox-profiles|profile splitting]].
+## Keeping It Lean
+Review add ons every few months.
+## Related Guides
+Read [[how-to:fix-windows-11-high-ram-memory-leak|system memory leaks]] and [[how-to:fix-chrome-aw-snap|crash page fixes]].
+???
+Is high memory use bad? :: Only if it slows other work or causes crashes.
+How do I see which tab is heavy? :: Use the browser task manager.
+Does memory saver lose my tabs? :: No, they reload when you return.
+Will clearing cache help RAM? :: Not much, since cache mainly uses disk.
+Should I reinstall Chrome? :: Try extensions and a new profile first.
+Is more RAM the answer? :: Only if pressure remains after trimming.
+
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+title: PC Games Crashing With DirectX or Visual C++ Errors on Windows: Fix Guide
+mt: Game Crashes With DirectX or Visual C++ Errors? Fix Them
+md: Missing DLL or DirectX error when a game starts? Repair runtimes, update graphics drivers, verify game files and check overlays, safely and in order.
+kw: directx error game crashing, visual c++ redistributable missing, msvcp140.dll missing, game crashes on launch windows 11, verify game files, graphics driver game crash
+tags: Gaming; DirectX; Windows; Drivers; Visual C++; Troubleshooting
+alt: Four-stage game crash repair from reading the error to repairing runtimes, updating drivers and isolating overlays
+badge: GAME FIXES
+t1: Game Crashing?
+t2: Fix Runtime Errors
+s1: Read the message, repair official runtimes, update drivers and remove
+s2: overlays one at a time.
+card: Read|Error Text|DLL name|Code|Event log
+card: Repair|Official Sources|Runtimes|DirectX|Game files
+card: Isolate|Conflicts|Overlays|Overclock|Antivirus
+dt: Game Crash Repair Order
+dsub: Identify the failing part, repair runtimes and drivers, then remove conflicts
+step: 1. Read|Note the exact error|and DLL name|Clue Found
+step: 2. Runtime|Repair Visual C++ and|run game installers|Libraries Fixed
+step: 3. Driver|Install the maker's|current driver|Stable Video
+step: 4. Isolate|Disable overlays and|overclocks|Conflict Gone
+take: Never download single DLL files from random websites.
+desc: A game that closes at launch, shows a missing DLL message, or reports a DirectX device error can stop an evening before it starts. This guide explains how to read the message, repair Visual C++ redistributables and DirectX components from official sources, update or cleanly reinstall graphics drivers, verify game files in the launcher, check Windows updates, turn off overlays and overclocks, review antivirus interference, read Event Viewer, and avoid dangerous DLL download sites, so you can find the real cause instead of reinstalling the whole game.
+exc: Most launch crashes trace back to a missing runtime, a driver or a tool that hooks into the game. This article follows that order with the exact places to click and the commands to run, shows how to interpret common wording and warns against the quick fixes that cause malware infections, ending with a way to record the details that developers or support staff will need.
+---
+If a **game crashes with a DirectX or Visual C++ error**, note the **exact message**, repair the **Visual C++ Redistributables** from Microsoft, run the game's bundled **DirectX installer**, update your **graphics driver** from the maker and **verify game files** in the launcher. Then turn off **overlays** and **overclocking** and check antivirus logs. Do not download DLL files from unknown sites. Use Event Viewer to identify the failing module if crashes continue.
+## Read the Message
+A missing msvcp or vcruntime DLL points to Visual C++. A device removed or hung message points to graphics. An access violation can be many things.
+| Message | Likely area |
+| msvcp or vcruntime missing | Visual C++ runtime |
+| d3dx or xinput missing | Legacy DirectX files |
+| Device removed or hung | Driver or hardware |
+| Crash to desktop | Overlay, files or mod |
+## Repair Visual C++
+Install the latest supported redistributables from Microsoft, both x86 and x64 as needed. In Settings, apps, choose modify and repair on installed entries.
+## DirectX Components
+Windows includes DirectX, but older games may need legacy files installed by their own setup. Look in the game folder for a redistributable folder and run it.
+## Graphics Driver
+Download from the GPU maker or laptop maker. For stubborn cases, use a clean install option. See [[how-to:fix-video-tdr-failure-nvlddmkm|driver timeout fixes]].
+## Verify Game Files
+Steam and other launchers can check files and download damaged ones. Do this before reinstalling.
+## Overlays and Hooks
+Disable chat, recording and performance overlays. Close monitoring and lighting tools. Test again.
+!fig Read the error, repair runtimes, update the driver and remove conflicts.
+## Overclocking and Heat
+Return the CPU and GPU to stock. Watch temperatures. See [[how-to:fix-windows-11-kernel-security-check-failure|memory and stability checks]].
+## Antivirus
+Check quarantine history. Restore only files you trust from the legitimate installer, and add an exception sparingly.
+## Windows Health
+```
+sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+Run as administrator.
+## Compatibility
+For older games try compatibility mode or running as administrator once, then compare.
+## Event Viewer
+Look under application logs for an error at the crash time. Note the faulting module name.
+## Mods
+Remove mods and custom launchers and test vanilla.
+## Safety Warning
+Sites offering single DLLs may carry malware and mismatched versions. Use official installers.
+## A Worked Example
+A player sees a missing vcruntime error. Repairing the redistributable fixes it. Another finds an overlay crashing a DirectX 12 title.
+## Report to Developers
+Include system specs, error text, logs and steps.
+## A Short Summary
+Read, runtimes, DirectX, driver, files, overlays, health, logs.
+## Keep Disk Space
+Games need free space for updates and shader caches.
+## Rebuild Shader Cache
+Some crashes end after clearing the shader cache in the driver panel.
+## Related Guides
+Also see [[how-to:fix-windows-11-black-screen-cursor-only|black screen recovery]], [[how-to:enable-hardware-accelerated-gpu-scheduling|GPU scheduling]] and [[how-to:remove-browser-hijacker|unwanted software removal]].
+???
+Why is a DLL missing? :: A required runtime is not installed or is damaged.
+Should I download the DLL separately? :: No, repair the official package instead.
+Does DirectX need reinstalling? :: Usually run the game's installer for legacy files.
+Can overlays crash games? :: Yes, disable them while testing.
+What does device removed mean? :: The graphics driver lost contact with the GPU.
+Should I reinstall the game? :: Verify files first.
+
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+title: PDF Will Not Open or Says Damaged: How to Repair or Recover the Content
+mt: PDF Will Not Open or Is Damaged? Recover It Safely
+md: PDF reader says the file is damaged? Check the download, extension and viewer, try other readers, repair tools and backups without risking your data.
+kw: pdf file damaged cannot be repaired, pdf will not open, recover corrupted pdf, pdf download incomplete, open pdf in browser, repair pdf offline
+tags: PDF; File Repair; Documents; Troubleshooting; Windows; Backup
+alt: Four-stage PDF recovery from verifying the file to trying other viewers, repairing and requesting a fresh copy
+badge: PDF RESCUE
+t1: PDF Damaged?
+t2: Recover the Pages
+s1: Check the file is complete, try other viewers, repair a copy and ask for
+s2: a fresh one.
+card: Verify|The File|Size check|Extension|Real format
+card: Open|Other Viewers|Browser|Another reader|Another device
+card: Recover|Last Resort|Repair tool|Older version|Sender
+dt: PDF Recovery Order
+dsub: Confirm the file, try readers, repair a copy and obtain a clean version
+step: 1. Verify|Compare size and|download again|Complete File
+step: 2. Open|Try a browser and a|second reader|Viewer Ruled Out
+step: 3. Repair|Work on a copy with|trusted tools|Pages Saved
+step: 4. Replace|Ask the sender for a|fresh export|Clean Source
+take: Many damaged PDF messages are just unfinished downloads.
+desc: A message saying the file is damaged and cannot be repaired often appears when a PDF is truncated, renamed, protected, or opened by an outdated viewer. This guide explains how to check file size and format, re-download safely, open the document in a browser or second reader, recover pages with printing or command line tools, restore an earlier version, handle password protected and scanned files, avoid risky online repair sites with private documents, and prevent future corruption when sharing or storing important PDFs.
+exc: Before assuming your document is lost, confirm it is complete and try a different reader. This article walks through simple verification, safe repair techniques that run on your own computer, ways to extract text or images from a partly readable file and the point at which asking for a new copy is faster than repair, with advice on protecting sensitive content.
+---
+If a **PDF will not open**, check its **size** and download it again, confirm the **extension** is really .pdf, and try opening it in a **web browser** or another reader. If parts show, **print to PDF** to make a clean copy or use a trusted local repair tool on a duplicate. Restore an **earlier version** from backup or ask the sender to **export again**. Avoid uploading private documents to unknown repair websites.
+## Check the Basics
+A very small file or a size that differs from the sender's is a truncated download. A file renamed from .docx or .html will fail even with a .pdf ending.
+| Symptom | Likely cause |
+| Zero or tiny size | Failed download |
+| Opens in browser only | Old or faulty reader |
+| Asks password | Protected file |
+| Blank pages | Missing fonts or damage |
+## Download Again
+Clear the browser cache for that file, use a stable connection and save rather than preview.
+## Check the Real Type
+Open the file in a text editor and look at the first characters. A PDF starts with %PDF. If you see HTML, you saved an error page or login screen.
+## Try Other Viewers
+Browsers have built in viewers. A different reader may be more tolerant. Update your current one.
+## Print to Clean Copy
+If pages display, print and choose save as PDF. This rebuilds structure, though links and forms may be lost.
+## Local Tools
+Command line utilities can rewrite files. Work on a copy:
+```
+qpdf --qdf --object-streams=disable damaged.pdf repaired.pdf
+mutool clean damaged.pdf cleaned.pdf
+```
+Errors may still occur if data is missing.
+!fig Verify the file, try viewers, repair a copy and get a fresh export.
+## Extract Text and Images
+If some pages open, copy text or extract images with a tool. Scanned pages need OCR.
+## Passwords
+Ask the owner for the password. Removing protection you are not entitled to is not appropriate.
+## Older Versions
+Cloud version history or File History may hold a good copy. See [[how-to:recover-unsaved-or-overwritten-word-excel|version history steps]].
+## Email Attachments
+Ask to resend as a compressed archive, which verifies integrity on opening.
+## Storage Health
+Repeated corruption suggests a failing drive or USB stick. See [[how-to:fix-corrupted-usb-flash-drive|drive repair]].
+## Malware Caution
+Unexpected PDFs may be dangerous. Keep readers updated and disable unneeded scripting. See [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|suspicious file response]].
+## Online Tools
+They receive your whole document. Use only for public files.
+## Prevention
+Export with standard settings, keep the original source file, verify after copying and keep backups.
+## Checksums
+For important archives, record a hash so that you can detect changes. See [[how-to:verify-sha256-checksum|checksum verification]].
+## Forms
+Fillable forms may need a capable reader. Do not flatten originals until sure.
+## A Worked Example
+A contract fails to open. It is 2 KB and contains an HTML login page. Signing in and downloading again solves it.
+## A Short Summary
+Size, type, viewer, clean copy, tool, history, sender.
+## Large Files
+Very large PDFs may exceed memory on phones; open on a computer.
+## Fonts
+Missing text may be fonts not embedded; ask for a re export with embedding.
+## Related Guides
+See [[how-to:merge-split-sign-pdf-files-offline|offline PDF editing]] and [[how-to:compress-pdf-without-losing-quality|compression without quality loss]].
+???
+Why does it say damaged? :: Incomplete downloads or wrong format are common reasons.
+How do I check the real format? :: A PDF begins with a %PDF marker.
+Can printing to PDF fix it? :: Often, if pages still display.
+Are online repair sites safe? :: Not for private documents.
+Can I recover text from a broken file? :: Sometimes partially, with extraction tools.
+How do I stop it happening? :: Keep originals and verify copies.

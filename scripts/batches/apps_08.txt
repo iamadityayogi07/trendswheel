@@ -1,0 +1,318 @@
+=== apps/best-free-presentation-software-powerpoint-alternatives
+title: Best Free Presentation Software: PowerPoint Alternatives That Deliver
+mt: Best Free PowerPoint Alternatives for Slides and Talks
+md: Compare free presentation tools such as LibreOffice Impress, Google Slides, Canva's free tier and Marp by offline use, format support and ease of use.
+kw: free presentation software, powerpoint alternative, libreoffice impress, google slides offline, marp markdown slides, open pptx free, slide design tool
+tags: Presentations; Office Apps; Education; Productivity; Open Source; Collaboration
+alt: Four-stage presentation workflow from outlining to building slides, checking compatibility and rehearsing
+badge: SLIDE TOOLS
+t1: Free Presentation
+t2: Tools Compared
+s1: Choose by where you will present, who must edit and which file format the
+s2: room expects.
+card: Offline|Desktop Suites|Impress|OnlyOffice|Local files
+card: Online|Browser Tools|Google Slides|Canva free|Share links
+card: Text|Markdown Decks|Marp|reveal.js|Versioned
+dt: Slide Building Flow
+dsub: Outline first, build simple slides, check the file and rehearse aloud
+step: 1. Outline|Write the message and|three points|Clear Story
+step: 2. Build|Use one layout style|and large type|Readable
+step: 3. Check|Open the file on the|presenting machine|No Surprises
+step: 4. Rehearse|Time yourself and|plan a backup|Confident
+take: A simple deck that opens reliably beats a fancy one that breaks.
+desc: A good presentation does not require paid software, but the choice of tool affects how your slides look on another computer. This guide compares free options, including LibreOffice Impress, ONLYOFFICE, Google Slides, Canva's free tier, and Markdown based tools such as Marp and reveal.js. It covers offline use, PowerPoint compatibility, collaboration, export formats, fonts, accessibility, templates, and privacy, and ends with a pre talk checklist so your slides open correctly and your audience can actually read them.
+exc: Students, teachers, freelancers and small businesses all need slides, often in a hurry. This roundup explains which free tool suits offline work, shared editing, quick design or version controlled text decks, what to watch when moving files between tools and how to prepare a backup in case the projector computer behaves unexpectedly.
+---
+The best free presentation tool depends on your situation: **LibreOffice Impress** for offline desktop work, **Google Slides** for shared online editing, **ONLYOFFICE** for good Office file handling, **Canva's free tier** for quick design and **Marp** or **reveal.js** for decks written as text. Test your file on the presenting computer, **embed or use common fonts**, export a **PDF backup** and keep slides simple and readable.
+## How to Choose
+Ask four questions: do you need offline use, who else edits, what format must you deliver and how much design help do you want. Free tiers change, so check current limits.
+| Need | Good fit |
+| Offline and private | LibreOffice Impress |
+| Shared editing | Google Slides |
+| Office file fidelity | ONLYOFFICE |
+| Text and code | Marp, reveal.js |
+## LibreOffice Impress
+A free open source desktop program. It opens and saves PowerPoint files, though complex animations and fonts can change. It works without an account or internet.
+## ONLYOFFICE
+Desktop and server editions with close compatibility with Office formats. The community editions have conditions; read them for business use.
+## Google Slides
+Real time collaboration, comments and version history in a browser, with an offline option after setup. Content lives on Google's service, so follow your organisation's data rules.
+## Canva Free
+Templates and drag and drop design make attractive slides fast. Some elements require payment and export options vary, so check before building a whole deck around premium assets.
+## Marp and reveal.js
+Write slides in Markdown or HTML, store them in version control and export to PDF. Ideal for technical talks with code. See [[apps:markdown-knowledge-base|markdown tools]].
+!fig Outline, build simple slides, test the file and rehearse.
+## Compatibility Tips
+Use common fonts, avoid exotic transitions, group objects carefully and check charts after conversion. Keep images at reasonable sizes to keep files small.
+## Export a Backup
+Export to PDF. If the computer lacks your software, the PDF still displays. Carry it on a drive and a cloud link.
+## Design That Helps the Audience
+One idea per slide, at least 24 point body text, high contrast and few words. Replace bullet walls with a diagram or picture. See [[apps:best-open-source-vector-graphics|diagram tools]].
+## Accessibility
+Add alternative text to images, avoid relying on colour alone and use large type. Caption videos.
+## Images and Licences
+Use photos you own or with suitable licences and credit where required.
+## Presenting From a Phone or Tablet
+Some apps can present and control slides remotely. Test the connection before the talk.
+## Screen and Cables
+Carry adapters. Know the projector resolution and check that nothing is cut off.
+## Video and Audio
+Embed or keep local copies, since streaming may fail. Test sound.
+## Teaching and Classrooms
+Share decks early as PDF. See [[apps:free-screen-annotation-whiteboard|annotation and whiteboard tools]].
+## Privacy
+Online tools store your content. Remove confidential data or use offline software.
+## A Worked Example
+A student builds in an online tool, exports PDF, then finds the classroom computer lacks a font. The PDF opens perfectly and saves the day.
+## Common Mistakes
+Tiny text, too many animations, unreadable charts and no backup.
+## Which to Choose
+Impress for offline, Slides for teams, Canva for quick visuals, Marp for technical talks.
+## Rehearsal Routine
+Read aloud, time it, cut a slide if over, and prepare an opening sentence you know by heart.
+## Keeping Files Organised
+Name files with date and topic and archive the final version with its PDF.
+## Related Guides
+See [[apps:best-open-source-office-suites|office suites]] and [[apps:screen-recording-obs|recording a talk]].
+???
+Can free tools open PowerPoint files? :: Most can, though complex effects may change.
+Which works offline? :: Desktop suites such as LibreOffice Impress.
+Is Canva completely free? :: It has a free tier with some paid elements.
+How do I avoid font problems? :: Use common fonts or export a PDF.
+What is Marp? :: A tool that turns Markdown into slides.
+Should I take a backup copy? :: Yes, a PDF on a drive or link.
+
+=== apps/best-free-vehicle-maintenance-mileage-log-apps
+title: Best Free Vehicle Maintenance and Mileage Log Apps for Cars and Bikes
+mt: Best Free Vehicle Maintenance and Fuel Log Apps Compared
+md: Track servicing, fuel economy, tyres and documents. Compare spreadsheet, offline and self hosted car or bike log options and build a useful record.
+kw: vehicle maintenance app free, fuel log app, mileage tracker offline, lubelogger self hosted, bike service record, car expense tracker, service reminder app
+tags: Vehicle Care; Expense Tracking; Self Hosting; Productivity; Android; Records
+alt: Four-stage vehicle record workflow from noting details to logging fuel and service, setting reminders and reviewing costs
+badge: VEHICLE LOGS
+t1: Service and Fuel
+t2: Logs That Help
+s1: Record dates, odometer and costs consistently so reminders and resale
+s2: history work.
+card: Simple|Spreadsheet|Full control|Easy export|No account
+card: Apps|Phone Loggers|Fuel entries|Reminders|Offline options
+card: Server|Self Hosted|LubeLogger|Family access|Backups
+dt: Vehicle Record Routine
+dsub: Set up the vehicle, log consistently, set reminders and review trends
+step: 1. Setup|Enter make, fuel type|and start odometer|Baseline
+step: 2. Log|Record fuel, service|and repairs|History
+step: 3. Remind|Set date and distance|alerts|On Time
+step: 4. Review|Check economy and|yearly cost|Insight
+take: A simple log filled in every time beats a detailed one abandoned after a month.
+desc: Remembering when the oil was changed, when the insurance expires, or how much fuel the car uses is harder than it looks. This guide compares free ways to keep a vehicle log, from a spreadsheet to offline phone apps and self hosted tools such as LubeLogger. It explains what to record, how to calculate fuel economy correctly, set service reminders by date and distance, store documents safely, protect location privacy, export data, and use the history when selling the vehicle.
+exc: A clear record saves money by catching problems early and supports warranty claims and resale. This article helps you choose a method that you will actually keep using, lists the fields that matter for cars and two wheelers, shows how to measure economy consistently and suggests reminder intervals to confirm in your owner's manual.
+---
+For a vehicle log, a **spreadsheet** gives full control, a **phone logging app** makes entries quick at the pump and a self hosted tool such as **LubeLogger** suits families or tinkerers who want their own server. Record **date, odometer, fuel litres or gallons, cost, service work and documents**, set reminders by **date and distance** and follow your **owner's manual** for intervals. Back up your data and keep location tracking off unless you need it.
+## What to Record
+Consistency matters more than detail.
+| Field | Why |
+| Date and odometer | Anchors every entry |
+| Fuel and cost | Economy and budget |
+| Service type | Warranty and safety |
+| Documents | Renewal dates |
+## Spreadsheet Method
+Create columns for date, odometer, quantity, price, full tank yes or no and notes. A formula calculates distance per unit between full tanks. It works offline and exports easily.
+## Phone Apps
+Many logging apps add quick forms, charts and reminders. Choose one with export, clear permissions and little advertising. Check whether backup needs an account.
+## Self Hosted Option
+LubeLogger is an open source web app for maintenance and fuel records. It needs a server or home computer and regular backups. See [[how-to:setup-reverse-proxy-https|secure home access]] before exposing anything.
+## Fuel Economy Properly
+Fill the tank fully each time, note the odometer and divide distance by fuel added. Partial fills distort figures, so mark them. Compare over several tanks.
+## Service Reminders
+Use the manufacturer's intervals in months and kilometres, whichever comes first. Include brakes, tyres, coolant, battery and filters.
+!fig Enter the vehicle, log each event, set reminders and review costs.
+## Tyres
+Record pressure checks, tread depth and rotation. Uneven wear suggests alignment.
+## Documents
+Store copies of registration, insurance and emission or fitness certificates with expiry dates. In India, check digital document apps accepted by authorities.
+## Two Wheelers
+Track chain cleaning, brake wear and engine oil more often.
+## Privacy
+Avoid apps that log location continuously without reason. Turn off trip tracking if not needed.
+## Sharing With Family
+Agree who enters what, to avoid gaps.
+## Export and Backup
+Export monthly and store a copy elsewhere.
+## Selling the Vehicle
+A dated service history with receipts raises buyer confidence.
+## Spotting Problems
+A sudden drop in economy may signal low tyre pressure, a dirty filter or a fault. Check [[apps:offline-navigation-dashcam-obd2|diagnostic readers]] for warning codes.
+## Budgeting
+Yearly totals show true running cost, including insurance and repairs.
+## A Worked Example
+An owner sees economy fall by ten percent, checks pressure and finds a slow leak. A cheap repair saves a tyre.
+## Common Mistakes
+Forgetting odometer readings, mixing units and skipping small repairs.
+## Which to Choose
+Spreadsheet for minimalists, app for convenience, server for control.
+## Keeping the Habit
+Enter fuel at the pump before driving away.
+## Related Guides
+See [[apps:best-open-source-finance-split-bill|expense splitting]] for shared trips and [[apps:free-measurement-toolbox|phone measurement tools]].
+???
+How often should I service? :: Follow the manual's time and distance intervals.
+How do I calculate fuel economy? :: Divide distance by fuel between full tanks.
+Is a spreadsheet enough? :: Often yes, if you fill it in every time.
+Does a log help resale? :: A dated history with receipts reassures buyers.
+Should apps track my location? :: Only if you need trip logging.
+What if I forget entries? :: Start again from today, consistency matters more.
+
+=== apps/best-free-virtual-camera-background-apps-obs
+title: Best Free Virtual Camera Tools: OBS, Background Blur and Better Video Calls
+mt: Free Virtual Camera Tools for Better Video Calls and Streams
+md: Improve calls and streams for free. Use OBS Virtual Camera, blur backgrounds, add overlays, choose lighting and avoid heavy tools that slow your PC.
+kw: obs virtual camera, free virtual background, background blur video call, webcam effects free, virtual camera windows mac linux, improve webcam quality
+tags: Video Calls; OBS; Webcam; Streaming; Productivity; Accessibility
+alt: Four-stage video setup from improving light to adding a virtual camera, testing in the meeting app and keeping performance healthy
+badge: CAMERA TOOLS
+t1: Virtual Camera
+t2: Setup for Calls
+s1: Fix light and framing first, then add software only where it helps the
+s2: conversation.
+card: Basics|Physical Setup|Light|Eye level|Plain wall
+card: Software|OBS Studio|Virtual Camera|Scenes|Filters
+card: Built In|Easy Option|Meeting blur|Windows effects|No install
+dt: Better Video Call Path
+dsub: Improve the picture physically, then use effects and test on the real app
+step: 1. Light|Face a window or|lamp|Clear Face
+step: 2. Frame|Camera at eye level,|shoulders visible|Natural Look
+step: 3. Effects|Blur or background,|built in first|Privacy
+step: 4. Test|Check in the meeting|app and watch load|Stable Call
+take: Good light does more for your image than any filter.
+desc: A dim, grainy, or cluttered video call distracts everyone, and you do not need paid software to improve it. This guide explains how to use lighting and framing, built in background blur in meeting apps and operating systems, and OBS Studio's free virtual camera for scenes, overlays, and filters. It covers setup on Windows, macOS, and Linux, performance limits, privacy, audio sync, meeting app compatibility, organisational rules, and a quick test routine before important interviews or classes.
+exc: Virtual camera tools are powerful but can add delay or strain an older computer. This article shows the simplest route that gets a good result, when OBS is worth learning, what to check if the camera does not appear in your meeting app and why some organisations restrict extra video software.
+---
+To look better on calls for free, **improve light and camera height**, use your meeting app's built in **background blur**, and add **OBS Studio's Virtual Camera** only if you need overlays, multiple scenes or filters. In OBS, add your webcam source, start the virtual camera and select it in the meeting app. Keep resolution modest on older computers, test **audio and video sync** and check your organisation's rules before installing anything.
+## Fix the Physical Setup First
+Face a soft light source, avoid a bright window behind you and raise the camera to eye level. Wipe the lens. These changes beat software.
+| Problem | Simple fix |
+| Dark face | Light in front |
+| Looking down | Raise the laptop |
+| Messy room | Blur or tidy wall |
+| Grainy | More light, clean lens |
+## Built In Effects
+Many meeting apps offer blur and virtual backgrounds. Some operating systems provide studio effects on supported hardware. No extra install and usually efficient.
+## OBS Virtual Camera
+Download OBS from the official site. Create a scene, add a video capture device for your webcam, arrange it and click start virtual camera. Choose OBS Virtual Camera in the meeting app. Behaviour and permissions differ between platforms.
+## Adding Overlays
+Add a name card, logo or slides. Keep text large and unobtrusive. Do not cover your mouth.
+## Filters
+Colour correction, sharpening and crop can help. Use lightly; heavy filters look unnatural.
+## Green Screen
+A plain green cloth with even light gives cleaner cut outs than software alone.
+!fig Improve light, frame yourself, add effects and test in the meeting app.
+## Performance
+Each effect uses processor or graphics power. Watch task manager, close other apps and lower resolution if the call stutters. See [[apps:best-free-system-monitor|system monitors]].
+## Camera Not Listed
+Restart the meeting app after starting the virtual camera, check permissions and update both.
+## Audio Sync
+Video processing can add delay. Test with a recording and set an audio offset if needed.
+## Phone as a Webcam
+A modern phone often has a better camera. See [[apps:free-phone-as-webcam|phone webcam options]].
+## Privacy
+Check what appears on screen before sharing: notifications, documents and family members. Close private windows.
+## Organisation Rules
+Workplaces may block third party video tools. Ask before installing on managed devices.
+## Accessibility
+Sign language users need good light and framing of hands. Captions help others.
+## Interviews
+Use a plain background, natural look and a tested setup. Do not experiment on the day.
+## A Worked Example
+A tutor adds a lamp and raises the laptop; blur from the meeting app does the rest without extra software.
+## Common Mistakes
+Window behind, camera below chin, heavy filters and no test call.
+## Which to Use
+Built in blur for simplicity, OBS for scenes and overlays.
+## Keep Settings
+Save OBS scene collections for reuse.
+## Related Guides
+See [[apps:screen-recording-obs|screen recording]], [[how-to:fix-microphone-not-working-windows-11|microphone fixes]] and [[how-to:fix-windows-11-camera-not-working|camera errors]].
+???
+Is OBS free? :: Yes, it is open source software.
+Do I need a green screen? :: No, but it gives cleaner results.
+Why is the virtual camera missing? :: Restart the meeting app and check permissions.
+Will it slow my computer? :: Effects use resources, so test first.
+Can I use it at work? :: Check your organisation's policy.
+What matters most for quality? :: Light and camera position.
+
+=== apps/best-free-time-zone-meeting-planner-tools
+title: Best Free Time Zone Meeting Planners for Remote Teams and Families
+mt: Best Free Time Zone Meeting Planner Tools Compared
+md: Scheduling across countries? Compare free time zone tools, calendar features and polls, avoid daylight saving mistakes and pick fair meeting times.
+kw: time zone meeting planner free, world clock meeting, schedule across time zones, daylight saving mistake, meeting poll tool, google calendar time zone
+tags: Productivity; Remote Work; Calendars; Scheduling; Collaboration; Utilities
+alt: Four-stage cross time zone scheduling from listing locations to comparing overlap, polling and sending a calendar invite
+badge: SCHEDULING
+t1: Plan Meetings
+t2: Across Time Zones
+s1: Store times with a named zone, check daylight saving and share a calendar
+s2: invite, not a typed hour.
+card: Compare|Overlap Views|World clock|Planner grid|Fair hours
+card: Calendar|Built In|Secondary zone|Invite zones|Availability
+card: Poll|Find Consensus|Options|Deadline|Confirm
+dt: Cross Zone Scheduling Flow
+dsub: List places, find overlap, poll people and send one authoritative invite
+step: 1. List|Cities of everyone,|not just offsets|Zones Known
+step: 2. Overlap|Find hours that are|reasonable for all|Options
+step: 3. Poll|Ask people to choose|by a deadline|Agreement
+step: 4. Invite|Send calendar entry|in one zone|No Confusion
+take: Write the city name, not a three letter abbreviation that may be ambiguous.
+desc: Arranging a call between people in India, Europe, and the Americas easily goes wrong by an hour, especially around daylight saving changes. This guide compares free tools and features for planning across time zones, including world clock planners, calendar secondary zones, meeting polls, and messaging app scheduled messages. It explains offsets, abbreviations, and daylight saving traps, shows how to rotate inconvenient slots fairly, set up invites that convert automatically, and record decisions so nobody misses a meeting.
+exc: Good scheduling is as much about fairness as arithmetic. This article offers a simple method for finding overlap, explains why named time zones are safer than fixed offsets, shows how calendars handle conversion and suggests team habits that stop the same colleague always taking the late night slot.
+---
+To schedule across time zones, list each person's **city**, compare overlap with a **world clock or meeting planner**, ask with a **poll** and send a **calendar invite** that converts automatically. Prefer named zones such as Asia/Kolkata or Europe/London over abbreviations, check **daylight saving** dates and write the time with its zone in messages. Rotate awkward hours so the burden is shared.
+## Offsets and Zones
+An offset such as plus five and a half hours describes a moment, while a zone name carries rules including daylight changes. Using the zone avoids errors.
+| Term | Meaning | Risk |
+| IST | India standard time | Also used elsewhere |
+| GMT | Reference | Confused with summer time |
+| Named zone | City rules | Safest |
+## Free Planner Tools
+World time websites show several cities side by side with a slider. Check the reviews and avoid sites filled with intrusive ads. Many phones have a world clock.
+## Calendar Features
+Calendar apps let you show a second time zone and create events in a chosen zone. Invitations convert to each recipient's local time. See [[apps:private-calendar-contacts-sync|private calendar options]].
+## Polls
+Offer three or four options with a deadline. Confirm the winner with an invite. Some open source schedulers and calendar tools support this. See [[apps:self-hosted-forms-survey-booking|self hosted booking tools]].
+## Daylight Saving Traps
+Some regions change clocks and others do not, and they change on different dates. Recheck recurring meetings in the weeks around changes.
+## Writing Times Clearly
+Say Tuesday 15 December, 18:00 London (23:30 India). Include the date since it may differ.
+!fig List places, find overlap, poll and send one invite.
+## Fair Rotation
+If no slot is good for all, rotate the inconvenient one monthly and record meetings for those who cannot attend.
+## Protecting Sleep
+Set working hours in your calendar so people see them.
+## Asynchronous Alternatives
+Not every topic needs a meeting. A shared document or recorded update may work better.
+## Family Calls
+Put two clocks on your phone and use reminders. Note holidays.
+## Flights and Travel
+Devices update zones automatically if allowed; calendar entries created with zones stay correct.
+## Software Developers
+Store times in UTC with the zone, not local strings.
+## Reminders
+Send one the day before with the converted time.
+## A Worked Example
+A team in Delhi, Berlin and Austin finds one hour overlap, rotates quarterly and records the sessions.
+## Common Mistakes
+Abbreviations, assuming everyone changes clocks, and typed times without date.
+## Which to Use
+A world clock for quick checks, calendar invites for firm meetings, polls for groups.
+## Privacy
+Avoid sharing full calendars publicly; share free busy only.
+## Keep a Shared Note
+List team cities and preferred hours.
+## Related Guides
+See [[apps:cross-platform-pomodoro-time-tracking|time tracking]] and [[apps:best-open-source-video-conferencing|video meetings]].
+???
+What is the safest way to share a time? :: Send a calendar invite that converts automatically.
+Why are abbreviations risky? :: Some refer to more than one zone.
+When do daylight saving errors happen? :: Around change dates that differ by country.
+How do I make meetings fair? :: Rotate awkward slots among regions.
+Should recurring meetings be checked? :: Yes, after clock changes.
+Do world clock apps work offline? :: Many phone clocks do.

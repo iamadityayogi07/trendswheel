@@ -1,0 +1,190 @@
+=== tech/vlan-802-1q-network-segmentation-explained
+desc+: Testing is included.
+exc+: A sample layout with rules is included, followed by a method for confirming from each segment what can and cannot be reached, so that the design is proven rather than assumed to work.
+lead+: The sections below start with one switch and grow from there.
+## Drawing the Plan First
+Before touching any setting, write a small table. For each VLAN note a number, a name, the subnet, which devices belong to it, which networks it may reach and which may reach it. Then list every switch port and access point with the role it will have. This drawing is what you consult when something stops working, and it stops the common habit of adding exceptions until nobody remembers why they exist. Choose numbers you can read at a glance, such as ten for trusted, twenty for smart devices and thirty for guests, and use matching third digits in the subnets.
+| VLAN | Purpose | May reach |
+| 10 | Trusted | Internet, IoT |
+| 20 | Smart devices | Internet only |
+| 30 | Guests | Internet only |
+| 99 | Management | Network gear |
+## Keeping Yourself Connected
+The most frequent disaster is changing the port you are using and losing access to the switch. Work from a port that you will not modify until the end, or keep a second management path. Many devices let you save a configuration without making it permanent, so that a restart restores the old one. Use that while experimenting. Once the design works, save it, export a copy and note the date. If you do get locked out, the physical reset button returns the device to defaults, which is a nuisance but not a loss if you have the export.
+## Printers and Casting
+A printer used by everyone is a typical exception. Place it in the trusted network and permit only the printing ports from the others, or give it its own small segment. For casting from a phone to a television in the smart device network, allow the specific traffic and add a discovery reflector. Add one exception at a time and test, so that you know which rule solved the problem.
+## Knowing When It Is Too Much
+A flat network with a guest isolation feature may be enough for a small flat with a few devices. Segmentation pays off when you have many gadgets, visitors or work equipment at home. Start with two or three networks rather than eight, and expand only when a real need appears.
+=== tech/event-loop-async-await-explained
+desc+: Examples are included.
+exc+: It ends with a short set of review questions that catch most asynchronous mistakes before they reach users, including the ones that only appear under load.
+lead+: The sections below show the loop turning, step by step.
+## Following One Request
+A request arrives. The handler parses it and awaits a database query. At that point the function steps aside and the loop accepts another request, which may await a call to a payment service. When the database answers, the system places the first handler's continuation in a queue, and the loop runs it when the current work finishes. The handler formats the result and replies. At no moment did two pieces of your code run together, yet two requests progressed. That is the whole idea.
+## Measuring Loop Delay
+Schedule a timer to fire every few hundred milliseconds and record how late it actually runs. A healthy service is late by a millisecond or so. If delays of hundreds of milliseconds appear, something is blocking. Correlate the spikes with request logs to find the handler responsible, often a large serialisation, a synchronous cryptographic call or a regular expression that backtracks badly on unusual input.
+## Backpressure
+If data arrives faster than it can be processed, memory grows until the process fails. Streams and queues should pause the producer when a buffer fills. Respect the signals your library provides, such as the return value of a write or a drain event, instead of pushing everything into memory and hoping the consumer keeps up.
+## Background Tasks
+Starting a task without awaiting it can be right, such as writing an audit record, but errors then disappear unless you attach a handler. Keep a reference to the task, log failures and make sure shutdown waits for important ones or persists them to a durable queue, so that a deployment does not lose them halfway.
+## Review Questions
+Is every promise awaited or deliberately handled? Are independent calls started together? Is there a limit on how many run at once? Does each external call have a timeout? Is any step computing for more than a few milliseconds? Five questions, asked in review, prevent most trouble.
+=== tech/gpu-graphics-rendering-pipeline-explained
+desc+: Tuning is included.
+exc+: A tuning order that starts with the stage that is actually limiting your frame rate is given at the end, along with the measurements that show whether a change helped.
+lead+: The sections below walk through one frame in order.
+## Textures and Filtering
+Textures are images wrapped onto surfaces. Smaller pre made versions, called mipmaps, are used for distant objects so that the hardware samples sensibly and the picture does not shimmer. Filtering modes, including anisotropic filtering, improve sharpness on surfaces viewed at an angle. On modern desktop hardware anisotropic filtering is usually cheap, while very high resolution textures mainly cost memory. If stuttering appears when new areas load, memory or storage speed may be the cause rather than shading power.
+## Shadows
+Shadows are often produced by rendering the scene again from each light's point of view into a depth map. That multiplies geometry work and memory use. Lowering shadow resolution or the number of shadow casting lights can give a large improvement with a modest visual change, which is why it is a common first setting to try.
+## Shader Compilation Stutter
+Some games compile shaders the first time an effect appears, causing brief hitches that lessen after a while. Updated drivers and games that pre compile at launch reduce this. It is different from a steady low frame rate and needs a different remedy, so note when the stutter happens before changing settings.
+## A Sensible Tuning Order
+First, cap the frame rate at what your display supports, which lowers heat. Second, find which side limits you with the resolution test. Third, if pixel bound, try upscaling, shadows and effects. Fourth, if processor bound, reduce view distance, crowds and physics. Change one thing, play the same scene and compare frame time graphs rather than a single average number. A consistent repeatable test is what turns guessing into tuning.
+=== tech/race-conditions-deadlocks-explained
+desc+: Testing is covered.
+exc+: A short review checklist closes the guide, useful for anyone adding threads, background jobs or database transactions to an existing application.
+lead+: The sections below build each problem and repair from small examples.
+## Visibility, Not Only Timing
+On modern processors, one thread's writes are not guaranteed to be seen by another in the order written unless synchronisation says so. A flag set by one thread may seem never to change in another because a compiler cached it. Locks and atomic types provide the needed ordering. Plain variables shared without them can fail in ways that look impossible when reading the source, and may work on one machine and fail on another.
+## Idempotency and Retries
+When a transaction is retried after a deadlock, the whole operation runs again. Make sure that side effects outside the database, such as sending an email, happen only after a successful commit, or protect them with a unique key. Otherwise the retry that rescues your data may send the customer two messages.
+## Reproducing a Rare Failure
+Write a test that launches many workers performing the same operation at once and checks the invariant afterwards, for example that the total balance is unchanged. Run it repeatedly, since one pass proves little. Adding a tiny delay between the read and the write widens the window and makes the failure appear reliably, which lets you verify that your fix closes it. Remove the delay afterwards.
+## Logging Without Changing Behaviour
+Recording to a buffer with a sequence number, thread identifier and short message disturbs timing less than writing to the console. When the failure happens, dump the buffer. The order of events often reveals that two operations you assumed could not overlap did.
+## Review Checklist
+Identify every piece of shared state. Confirm each has one owner or one lock. Check that lock order is documented. Make sure no lock is held across slow calls. Ensure database errors for deadlock are caught and retried. Decide what happens when a timeout fires.
+=== tech/vlan-802-1q-network-segmentation-explained
+exc+: A companion guide covers router setup.
+## Following One Frame Across a Trunk
+A laptop on an access port in VLAN ten sends an ordinary untagged frame. The first switch notes that the port belongs to ten and, when forwarding towards a second switch over a trunk, inserts the tag carrying that number. The second switch reads the tag, looks up which of its own ports belong to ten, removes the tag and delivers the frame. A device in VLAN twenty plugged into the second switch never sees it, because the switch will not forward a frame from ten out of a port assigned to twenty. The laptop and the destination know nothing about any of this.
+## Where MAC Addresses Are Learned
+Switches keep a table of which hardware addresses appear on which ports, and they keep it per VLAN. Broadcasts and unknown destinations are flooded only within the same VLAN. This is why segmentation reduces background chatter: a device that broadcasts constantly disturbs only its own group. It is also why the same address can exist in two VLANs without confusion, although that usually points to a configuration worth checking.
+## Voice and Special Cases
+Office phones often carry a computer behind them on one cable. The switch port sends voice traffic tagged in one VLAN and the computer's traffic untagged in another, so calls can be prioritised. Virtualisation hosts similarly use a trunk so that virtual machines in different networks share one physical adapter, with the hypervisor doing the tagging. In both cases the principle is unchanged: tags identify the network on a shared wire.
+## Reading a Capture
+When troubleshooting, a packet capture on a trunk mirror shows the tag, the identifier and the priority. If the identifier is missing where you expected it, the port is in access mode or the tag was stripped earlier. If a device gets an address from the wrong subnet, the port is assigned to the wrong VLAN or the native setting differs between the two ends.
+=== tech/event-loop-async-await-explained
+exc+: Small examples in two languages keep the ideas concrete.
+lead+: The same ideas apply across languages and runtimes.
+## Phases in Server Runtimes
+In Node.js the loop proceeds through phases for timers, pending callbacks, polling for input and output, immediate callbacks and close handlers, and it drains promise continuations between callbacks. You rarely need the exact order, but it explains why an immediate callback and a zero delay timer can run in either order outside an input callback. Do not write code whose correctness depends on such subtleties; express the dependency by awaiting the thing you need.
+## Worker Threads and Processes
+Heavy tasks such as image resizing, report generation or encryption of large files can run in separate workers that have their own loops and memory. Communicate with messages and keep the data passed small, since copying has a cost. Use a pool sized to the number of cores instead of starting a worker per request. For work that must survive a restart, a durable job queue with separate consumer processes is a better home than an in memory worker.
+## Graceful Shutdown
+When a service stops, stop accepting new requests, let in flight ones finish with a deadline, flush queued logs and close database connections. A signal handler coordinates this. Without it, a deployment cuts requests in half and users see errors exactly when you release, which is easy to prevent and frustrating to debug afterwards.
+=== tech/gpu-graphics-rendering-pipeline-explained
+exc+: Desktop and phone graphics chips are both covered.
+lead+: Phones and desktops differ in important ways.
+## Compute Shaders
+Modern GPUs also run general programs that are not tied to drawing triangles. Engines use them for particle movement, culling invisible objects, post processing and physics. Because they use the same execution units as shading, a heavy compute pass competes with drawing for time. Some hardware can overlap the two, which improves utilisation when work is arranged well.
+## Presentation and Latency
+The finished image waits in a buffer until the display takes it. With synchronisation enabled, the frame appears on a refresh boundary, avoiding tearing but possibly adding delay. Extra queued frames smooth pacing yet make input feel sluggish. Low latency modes reduce the queue. Choose based on whether responsiveness or smoothness matters more for the game you play.
+## Power and Battery
+Rendering at a higher frame rate than you notice costs energy and heat. On a laptop or phone, a sensible cap extends battery life and reduces throttling, often giving a steadier experience than chasing the highest number. Lowering brightness helps the battery separately, since the display itself is a large consumer.
+## Reading a Frame Time Graph
+A flat line means consistent pacing. Regular spikes suggest a periodic task, such as streaming assets or garbage collection in the engine. A slope that rises in particular areas points at scene complexity. Note where in the game each spike happens before changing anything, so you can confirm the fix later in the same place.
+=== tech/race-conditions-deadlocks-explained
+exc+: Database and application examples appear side by side.
+lead+: Both application code and databases are covered.
+## Semaphores, Readers and Writers
+Beyond a simple mutex, a semaphore permits a fixed number of holders, useful for limiting connections or parallel downloads. A reader writer lock lets many readers proceed together while a writer has exclusive access, which helps data read far more often than it changes. These are more complex to reason about, and writers can be starved if readers arrive continuously, so use them only when measurement shows a plain lock is a bottleneck.
+## Condition Variables
+When a task must wait until something becomes true, such as a queue having an item, a condition variable lets it sleep and be woken. Always recheck the condition after waking, in a loop, because wakeups can be spurious and another task may have taken the item first. Many languages offer channels or blocking queues that hide these details and are safer to use.
+## Initialisation Races
+Two threads may both find a shared resource not yet created and both create it. Use the language's once mechanism or initialise before starting workers. Singletons written by hand with a check and no synchronisation are a classic source of rare failures at startup, when load arrives all at once after a restart.
+## Livelock and Starvation
+Tasks that keep backing off for each other can stay busy without progressing, and a low priority task can wait indefinitely. Randomised delays and fair queues help. Watch for work that is perpetually retried but never completes, and alert on age as well as on count.
+=== tech/vlan-802-1q-network-segmentation-explained
+desc+: Captures are explained.
+## Quality of Service Bits
+The same tag carries a three bit priority value that switches can use when a link is busy. Voice and video are usually given higher priority than bulk copies, so a large backup does not break up a call. Priority only matters under congestion, and it works when every device along the path honours it. Home networks rarely need to tune it, but it explains why some office configurations list a number beside each VLAN and why phone vendors ask for specific values.
+## Stacking Tags
+Service providers sometimes place a second tag around a customer's tag so that many customers can keep their own numbering over one network. This is called stacked or double tagging. It is unrelated to home setups, yet worth knowing when a capture shows two tags, or when a frame appears larger than expected and is dropped by equipment with a small maximum size.
+=== tech/event-loop-async-await-explained
+desc+: Shutdown is covered.
+## Testing Asynchronous Code
+Tests should await the work they start, otherwise they may pass before the code has run. Use fake clocks to move time forward instantly when checking timeouts and retries. Simulate slow and failing dependencies, including a response that never arrives, and confirm that your timeout fires. A test that only covers quick success proves little about behaviour during an outage, which is when asynchronous bugs usually appear.
+## The Short Version
+One task runs at a time. Await gives others a turn. Start independent work together, limit how much, time it out, handle its failures and keep heavy computation elsewhere.
+=== tech/gpu-graphics-rendering-pipeline-explained
+desc+: Pacing is covered.
+lead+: Each is covered.
+## Why Two Games Behave Differently
+Engines choose different approaches. One may draw thousands of small objects and be limited by the processor, while another uses expensive per pixel effects and is limited by the graphics chip. A setting that transforms performance in one title may do nothing in another. Use the measurements for the game in front of you instead of copying a list of settings from elsewhere, and recheck after large updates, since engine changes and new drivers can move the bottleneck.
+## The Short Version
+Commands, vertices, triangles, fragments, tests, display. Each has a cost that grows with a different thing, so identify which one you are short of before turning anything down.
+=== tech/race-conditions-deadlocks-explained
+desc+: Patterns are shown.
+## Explaining a Concurrency Bug in a Report
+State the invariant that was broken, the two sequences of events that interleave to break it and the change that prevents the interleaving. A short table with each step for both workers is clearer than a paragraph. Include how you reproduced it and how often, plus the test that now guards it. Reviewers can then verify the reasoning rather than trusting that a lock somewhere probably fixed it.
+## The Short Version
+Know what is shared, give it one protector, take locks in one order, keep them briefly and test with many workers. Where possible, remove the sharing instead.
+=== tech/vlan-802-1q-network-segmentation-explained
+## Documenting and Maintaining the Network
+Keep the plan beside the router, electronically and on paper. When you add a device, decide its group before plugging it in, and set the port or choose the matching Wi-Fi name. Twice a year, look at the client list for each network and investigate anything unfamiliar. Apply firmware updates to switches and access points, since they are computers with their own flaws. Remove rules that were added for a device you no longer own, because forgotten exceptions are how separation slowly disappears. A network that is understood by one person only is fragile, so show someone else where the notes are and how to reset to the saved configuration if you are away.
+=== tech/event-loop-async-await-explained
+## Mixing Synchronous Libraries
+Sometimes the only library for a job is synchronous. Calling it directly inside an async handler blocks everyone. Wrap it so that it runs on a thread pool or in a worker, and set a limit on the pool so that slow calls cannot pile up without bound. Watch the pool queue length, since a saturated pool behaves like a blocked loop from the outside. If the library performs network input and output, look for an async alternative, which is usually more efficient and easier to cancel. Document why any blocking call remains, so that a later change does not move it back onto the loop by accident.
+## Reading Stack Traces
+Errors from asynchronous code may show only the last step. Runtimes increasingly preserve async stacks, and adding the operation name and identifiers to errors helps even more. Catch at the boundary where you can add context, then rethrow rather than swallowing, so that the original cause is not lost.
+=== tech/gpu-graphics-rendering-pipeline-explained
+## Monitoring Tools
+Operating system task managers show processor and graphics use, though a low overall processor figure can hide one saturated core. Vendor overlays show frame rate, temperatures and memory use. Profilers designed for developers break a frame into passes and show which one is slow. For players, a frame time overlay and temperature reading are enough. Turn overlays off when you are done, as some add a small cost or conflict with anti cheat software. Keep a note of your baseline figures in a game you know well, so that a driver update or a new setting can be judged against a real number rather than a feeling.
+## A Note on Drivers
+Graphics drivers change performance and fix bugs. Install them from the chip maker or your device maker, and if a new version causes problems, roll back to the previous one and report the issue with your hardware details and the game affected.
+=== tech/race-conditions-deadlocks-explained
+## Concurrency in User Interfaces
+Desktop and mobile apps update the screen from one main thread. Updating it from a background thread may crash or corrupt the display, so results must be posted back to the main thread. Long work on that thread freezes the interface, which users experience as a hang. A common race is a request that returns after the user has left the screen, or an older response arriving after a newer one. Cancel pending work when the view closes and tag responses with a sequence number so that stale ones are ignored. These small measures prevent many of the flickering and wrong data complaints that are hard to reproduce.
+## Choosing the Simplest Tool
+Reach first for immutability, then a queue, then a standard concurrent collection, then a lock, and only then anything hand written. Each step down the list adds ways to be wrong.
+=== tech/vlan-802-1q-network-segmentation-explained
+## One Last Check
+After any change, repeat the isolation tests from a guest device and from a smart device.
+Record the result and date beside the plan, so that the next person can see when it was last verified and by whom.
+=== tech/event-loop-async-await-explained
+desc+: Stay responsive.
+## Rate Limits From Other Services
+Many external services limit how many requests you may send. Running calls together makes it easy to exceed that limit and receive errors. Read the documented limit, use a limiter that spaces requests, honour retry hints in responses and add a small random delay when retrying so that many clients do not return at the same moment. Cache answers that do not change often, which removes calls altogether. When a dependency is failing, stop calling it for a short period and return a fallback, a pattern usually called a circuit breaker. It protects your own service from queueing endless waiting requests and gives the other side room to recover.
+=== tech/gpu-graphics-rendering-pipeline-explained
+desc+: Try it.
+lead+: Read on.
+## Variable Rate and Foveated Shading
+Newer hardware can shade some regions of the screen at lower detail, such as fast moving edges or areas the eye is not focused on. This saves fragment work with little visible change when tuned well, and it is especially valuable in headsets, where eye tracking shows where the viewer is looking. Support depends on the chip and the game, so it appears as an option in some titles and is invisible in others. Treat it as one more way of spending the frame budget where it is noticed.
+=== tech/race-conditions-deadlocks-explained
+desc+: Fix them.
+## Files and Processes
+Races are not limited to threads. Two programs writing the same file, or a scheduled job starting before the previous run finished, cause the same kind of damage. Use file locks, write to a temporary file then rename it into place, and make scheduled jobs check for an existing run. An atomic rename means readers see either the old file or the new one, never a half written mix, which fixes many configuration and report problems with very little code.
+=== tech/event-loop-async-await-explained
+desc+: Learn it.
+## Where Async Code Usually Goes Wrong in Review
+Look for an async function passed to a method that ignores returned promises, such as a plain for each. The loop finishes immediately while the work carries on unobserved, and errors vanish. Use an ordinary loop with await for sequential work, or map to a list and wait for all of them together. Look also for a try block that returns a promise without awaiting it, because the catch clause will not see its failure. These two patterns account for a surprising share of silent bugs, and a linter rule can flag both automatically so reviewers do not have to spot them by eye.
+=== tech/gpu-graphics-rendering-pipeline-explained
+desc+: Measure first.
+lead+: Then measure.
+## Memory Bandwidth
+The graphics chip constantly reads textures and writes colour and depth. On systems where processor and graphics share memory, both compete for the same bandwidth, so a second memory channel can raise frame rates noticeably on integrated graphics. Dedicated cards have their own fast memory. Running out of capacity causes data to move over a slower path and produces sharp stutters, which is why lowering texture quality can cure hitching even when average frame rate barely changes. Check memory use in your monitoring tool before assuming that the shading units are the limit, and close other applications that hold graphics memory.
+=== tech/race-conditions-deadlocks-explained
+desc+: Debug calmly.
+exc+: Test under load.
+## When To Ask for a Second Pair of Eyes
+Concurrency reasoning is easy to get wrong alone. Ask a colleague to try to break your design by proposing an unlucky interleaving at each step. Draw the two timelines side by side and walk through them together. Ten minutes of this often finds a gap that hours of testing would miss, and it spreads understanding of which data is protected by what. Record the conclusion in a short comment next to the lock, stating what it guards and in which order it must be taken relative to others, so that the next person does not have to rediscover it.
+=== tech/event-loop-async-await-explained
+## Cleaning Up Resources
+Asynchronous code can leak connections, timers and listeners when an error path skips the cleanup. Use a finally block, or your language's context manager, so that release happens whether the operation succeeds, fails or is cancelled. Watch counts of open sockets over a long running test.
+=== tech/gpu-graphics-rendering-pipeline-explained
+desc+: Keep notes.
+## Cooling and Placement
+A laptop on a soft surface blocks its vents and throttles sooner. Raise the back, clean dust from the intakes and use the manufacturer's performance profile while plugged in. A desktop benefits from clear airflow and sensible fan curves. These physical steps often recover more performance than any menu setting and cost nothing at all.
+=== tech/race-conditions-deadlocks-explained
+exc+: Stay patient.
+## Keeping the Fix From Regressing
+Add the stress test to continuous integration with enough repetitions to catch the fault, and keep it fast by shrinking the data rather than the number of workers. If it ever fails, treat it as real instead of rerunning until it passes.
+=== tech/gpu-graphics-rendering-pipeline-explained
+Write down the settings that worked, along with the driver version, so that you can return to them after an update changes behaviour.
+=== tech/race-conditions-deadlocks-explained
+exc+: And keep notes.
+Note the cause in the test name, so that whoever sees it fail understands what it protects.
+=== tech/gpu-graphics-rendering-pipeline-explained
+Then compare the same scene again after the next update, using the figures you noted, so that any regression is obvious early.

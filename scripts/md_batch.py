@@ -170,7 +170,9 @@ def load(path):
             else:
                 f[k] = v
         a = adds.get(key, {"body": []})
-        lines = body.split("\n") + a["body"]
+        lines = body.split("\n")
+        cut = next((i for i, l in enumerate(lines) if l.strip() == "## Related Guides"), len(lines))
+        lines = lines[:cut] + a["body"] + lines[cut:]
         html = body_to_html(lines, slug, f["alt"], routes)
         if a.get("lead+"):
             html = html.replace("</p>", " " + inline(a["lead+"], routes) + "</p>", 1)
@@ -179,8 +181,8 @@ def load(path):
         else:
             pid = next_id
             next_id += 1
-        mins = 360 + (pid - FIRST_ID) * 4
-        when = f"2026-12-16T{mins // 60:02d}:{mins % 60:02d}:00.000Z"
+        mins = 360 + (pid - 902) * 4
+        when = f"2026-12-17T{mins // 60:02d}:{mins % 60:02d}:00.000Z"
         faq = [{"title": q.strip(), "description": an.strip()}
                for q, an in (l.split(" :: ", 1) for l in faq_text.split("\n") if " :: " in l)]
         posts.append({

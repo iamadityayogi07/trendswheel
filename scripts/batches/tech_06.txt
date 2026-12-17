@@ -1,0 +1,337 @@
+=== tech/secure-boot-uefi-keys-shim-dbx-revocation-explained
+title: Secure Boot Explained: UEFI Keys, Shim, DBX and Why Updates Break Boots
+mt: Secure Boot Explained: UEFI Keys, Shim and DBX Updates
+md: How Secure Boot checks your PC before the OS starts: PK, KEK, db and dbx keys, the Linux shim, revocation updates and safe ways to fix boot errors.
+kw: secure boot explained, uefi keys pk kek db dbx, secure boot violation fix, shim mok linux, dbx revocation update, bootkit protection
+tags: Secure Boot; UEFI; Firmware; Security; Operating Systems; Linux
+alt: Four-stage Secure Boot chain from firmware keys to bootloader check, kernel verification and revocation
+badge: BOOT SECURITY
+t1: Secure Boot
+t2: The Chain of Trust
+s1: Firmware only runs boot code that is signed by a key it trusts and not
+s2: listed as revoked.
+card: Keys|Who Is Trusted|Platform Key|KEK|Allowed db
+card: Deny|Revocation|dbx list|Old loaders|Updated
+card: Linux|Shim Layer|MOK keys|Signed GRUB|Modules
+dt: Secure Boot Verification
+dsub: Each stage checks the next before handing over control
+step: 1. Firmware|Loads key databases|from protected store|Trust Roots
+step: 2. Verify|Checks bootloader|signature and dbx|Allow or Deny
+step: 3. Loader|Verifies the kernel|it starts|Chain Holds
+step: 4. OS|Loads signed drivers|and services|Protected
+take: Secure Boot checks who signed code, not whether the code is free of bugs.
+desc: Secure Boot is a firmware feature that refuses to start boot software unless it carries a signature the computer trusts. It protects against bootkits that hide beneath the operating system, yet it also explains puzzling errors after updates, dual boot installs, or firmware resets. This guide explains the Platform Key, KEK, allowed and forbidden databases, how Linux uses a signed shim and machine owner keys, why revocation lists change, what a Secure Boot violation means, how to check your status, and how to fix problems without weakening protection unnecessarily.
+exc: Most people meet Secure Boot only when something refuses to start. Behind that message is a simple idea: each stage of startup verifies the next one using keys stored in firmware. Understanding who holds those keys and why some signatures get revoked makes dual booting, driver installation and recovery far less mysterious, and helps you decide whether disabling the feature is worth the trade.
+---
+**Secure Boot** is a UEFI firmware feature that only runs boot code **signed by a trusted key** and **not listed as revoked**. The firmware holds a **Platform Key (PK)**, **Key Exchange Keys (KEK)**, an **allowed database (db)** and a **forbidden database (dbx)**. Windows loaders are trusted by Microsoft keys, and many Linux distributions use a Microsoft signed **shim** that then verifies their own files. It stops tampered bootloaders, but it does not fix software bugs or protect a system once an attacker already controls it.
+## The Problem It Solves
+Before an operating system loads, nothing else is running to watch for tampering. Malware placed in the bootloader could start first, hide itself and disable security tools. Secure Boot moves the check into firmware, so that unsigned or altered boot files are rejected before they execute.
+## The Four Key Stores
+Each store has a role, and they form a hierarchy.
+| Store | Who controls it | What it does |
+| PK | Device owner or maker | Authorises changes to KEK |
+| KEK | Maker and Microsoft | Authorises changes to db and dbx |
+| db | Trusted signers | Code signed by these may run |
+| dbx | Revocation list | Listed code or keys are blocked |
+The firmware consults dbx first. A file signed by a trusted key is still refused if its hash or certificate appears there.
+## How a Boot Is Verified
+The firmware reads the boot entry, loads the EFI file and checks its signature. If valid, control passes to the loader. The loader then verifies the next stage, such as a kernel or the Windows boot manager chain. The idea is called a chain of trust, because each link relies on the one before.
+!fig Firmware verifies the loader, the loader verifies the kernel and revoked code is blocked.
+## Why Linux Uses a Shim
+Signing every distribution's kernel directly with Microsoft keys would be impractical. Instead a small program called shim is signed by Microsoft and embeds the distribution's certificate. Shim verifies GRUB and the kernel using that certificate. Users who build drivers themselves can enrol a **Machine Owner Key (MOK)**, which shim also trusts.
+## Third Party Drivers on Linux
+With Secure Boot on, unsigned kernel modules such as some graphics or virtualisation drivers may be refused. Distributions usually offer to create a key and ask you to enrol it at the next restart using a one time password. After enrolment, modules signed with that key load normally.
+## Checking Your Status
+On Windows, open System Information and read the Secure Boot State line. On Linux, a common tool reports it:
+```
+mokutil --sb-state
+```
+The command prints whether Secure Boot is enabled. If mokutil is absent, install it from your distribution.
+## Revocation and DBX Updates
+When a signed loader is found to have a serious flaw, attackers can reuse the old, still signed file. Vendors respond by adding its hash or certificate to dbx. These updates arrive through operating system or firmware updates. After a revocation, outdated installers, rescue USB sticks or old dual boot loaders may stop starting, even though they worked last month.
+## Certificate Expiry and Renewal
+The certificates that anchor Secure Boot have finite lifetimes, and vendors have been distributing newer ones to replace older Microsoft certificates. Keep the operating system and firmware updated so your machine receives them. Check your maker's guidance for the current position on your model, since dates and procedures differ.
+## Reading a Secure Boot Violation
+A message such as security violation or invalid signature means the firmware or shim rejected a file. Typical causes are an old installer media, a bootloader replaced by another system, an unsigned tool, reset keys or an incomplete update. Note exactly what you were starting and what changed recently.
+## Fixing Without Giving Up Protection
+Update the installation media to a current release, update firmware, restore default keys in the firmware menu if they were cleared, or repair the bootloader from the matching system. Disabling Secure Boot works as a temporary diagnostic, but re-enable it once the cause is found. See [[how-to:how-to-fix-grub-rescue|dual boot loader repair]] if a loader has been broken.
+## BitLocker and Recovery Keys
+Changing Secure Boot settings or keys can change measurements that disk encryption relies on, triggering a recovery prompt. Save your recovery key before touching firmware options. The related mechanism is explained in [[tech:tpm-2-0-measured-boot|TPM and measured boot]].
+## Dual Booting Safely
+Install both systems in UEFI mode, keep separate or shared EFI system partitions carefully and update both regularly. Before resizing partitions or changing keys, back up important data. Old distribution releases are more likely to be hit by revocations.
+## Taking Ownership of Keys
+Advanced users can replace the factory keys with their own and sign only their software. This increases control and risk: a mistake can leave the machine unable to start, and some add-in cards carry firmware signed with vendor keys that must remain trusted. Read your board's documentation first.
+## What Secure Boot Does Not Do
+It does not scan files for malware, encrypt your disk or stop attacks against a running system. A vulnerable but signed driver can still be abused until it is revoked. Treat it as one layer beside updates, encryption and careful software installation.
+## A Worked Example
+Someone updates Windows, then an old Linux USB refuses to boot with a violation message. The stick was built from a release whose loader has since been revoked. Downloading a current image and rewriting the stick solves it, with Secure Boot still on.
+## Common Mistakes
+Clearing all keys while experimenting, forgetting the recovery key, leaving the feature off permanently after one failed boot and using years old rescue media.
+## Should You Keep It On
+For most people, yes. It costs nothing in daily use and blocks a serious class of attack. Turn it off only for a specific reason, understand what you give up and turn it back on afterwards.
+## Server and Virtual Machines
+Virtual machines can emulate UEFI with their own key stores, so a guest may fail to boot for the same reasons. Check the hypervisor settings and choose the correct template for the guest operating system.
+## Related Guides
+See [[tech:android-project-treble-gki-verified-boot|Android verified boot]] and [[how-to:how-to-fix-windows-update-stuck|repairing Windows updates]].
+???
+What does Secure Boot actually check? :: The digital signature of boot files against trusted and revoked lists.
+Can Linux use Secure Boot? :: Yes, many distributions use a signed shim.
+Why did my old USB stop booting? :: Its loader may have been added to the revocation list.
+Is disabling Secure Boot dangerous? :: It removes a protection against boot level tampering.
+What is a MOK? :: A key you enrol so that shim trusts your own signed modules.
+Will changing keys trigger BitLocker recovery? :: It can, so save the recovery key first.
+
+=== tech/aslr-dep-stack-canaries-control-flow-integrity-explained
+title: ASLR, DEP, Stack Canaries and CFI: How Modern Exploit Defences Work
+mt: ASLR, DEP, Stack Canaries and CFI Exploit Defences
+md: Why memory bugs rarely give instant control today. Understand ASLR, DEP, stack canaries, CFI and memory tagging, their limits and how to enable them.
+kw: aslr explained, dep nx bit, stack canary, control flow integrity, buffer overflow mitigation, memory tagging extension, exploit protection windows linux
+tags: Security; Memory Safety; Operating Systems; Compilers; Exploit Mitigation; Programming
+alt: Four-stage defence layers against memory bugs from canaries to non executable memory, randomised addresses and control flow checks
+badge: MITIGATIONS
+t1: Exploit Defences
+t2: Layer by Layer
+s1: Each mitigation removes one assumption an attacker needs, and none fixes
+s2: the underlying bug.
+card: Stack|Canaries|Secret value|Checked on return|Abort early
+card: Memory|DEP and ASLR|No execute|Random layout|Harder guess
+card: Flow|CFI and Tags|Valid targets|Shadow stack|Hardware help
+dt: Layers Against Memory Bugs
+dsub: A crash is preferable to silent takeover
+step: 1. Canary|Detects overwritten|return areas|Abort
+step: 2. DEP|Data pages cannot|run as code|Blocked
+step: 3. ASLR|Addresses change per|run or boot|Uncertain
+step: 4. CFI|Jumps must land on|approved targets|Constrained
+take: Mitigations raise cost, while safe code and updates remove bugs.
+desc: Memory corruption bugs have been exploited for decades, yet on a current system a single overflow rarely hands an attacker the machine. That is because several overlapping defences, built into compilers, operating systems, and processors, break the steps an exploit needs. This guide explains stack canaries, data execution prevention, address space layout randomisation, control flow integrity, shadow stacks, and memory tagging in plain language, shows how each can be bypassed, how to check and enable them on Windows, Linux, and Android, and why memory safe languages matter.
+exc: A crash that used to mean full compromise may now only terminate one process. Understanding why helps developers choose compiler settings, helps administrators judge patch urgency and helps curious users make sense of security advisories that mention bypassing ASLR or return oriented programming. This article walks through each layer, what it assumes and where it stops.
+---
+Modern systems defend against memory bugs with **layers**: **stack canaries** detect overwritten return data, **DEP (the NX bit)** stops data from executing as code, **ASLR** randomises memory addresses, **control flow integrity and shadow stacks** restrict where execution can jump, and **memory tagging** catches some invalid accesses in hardware. None of them removes the bug. They turn many would-be takeovers into crashes, which is why patching and safer languages still matter.
+## The Original Problem
+In languages such as C, writing past the end of a buffer can overwrite neighbouring data, including the address a function returns to. Early attacks placed their own instructions in the buffer and redirected execution there. Each defence below breaks one link in that chain.
+## Stack Canaries
+The compiler places a secret value between local buffers and the saved return address. Before the function returns, it checks the value. A linear overflow that reaches the return address must first damage the canary, so the program aborts. It does not help against writes that skip over the canary or leaks that reveal it.
+| Defence | Stops | Does not stop |
+| Canary | Linear stack overflow | Targeted writes, leaks |
+| DEP | Running injected code | Reusing existing code |
+| ASLR | Guessing addresses | Attacks after a leak |
+| CFI | Arbitrary jump targets | Data only attacks |
+## Data Execution Prevention
+Processors can mark memory pages as not executable. Stack and heap pages hold data, so attempts to run them fault. Attackers answered with **return oriented programming**, stringing together small pieces of code that already exist in the program and its libraries.
+## Address Space Layout Randomisation
+ASLR loads the program, libraries, stack and heap at unpredictable addresses. Reusing code requires knowing where it is. The strength depends on how many bits are random and on whether the program is built as position independent. An information leak that discloses one address often defeats it for that module.
+!fig Canaries detect, DEP blocks execution, ASLR hides addresses and CFI limits jumps.
+## Control Flow Integrity
+CFI checks that indirect calls and jumps land only on legitimate targets, such as the start of functions with matching types. Implementations vary in precision; coarse checks leave more room than fine grained ones. Windows Control Flow Guard and Clang CFI are examples.
+## Shadow Stacks and Branch Protection
+A shadow stack keeps a second, protected copy of return addresses and compares on return. Intel calls its version CET; Arm offers pointer authentication, which signs addresses, and branch target identification. These need processor support and software compiled to use them.
+## Memory Tagging
+Arm's Memory Tagging Extension assigns small tags to memory and pointers. A mismatch signals use after free or out of bounds access, often catching bugs probabilistically rather than guaranteeing detection. It is valuable for finding bugs and hardening.
+## Checking on Linux
+You can inspect a binary's build protections and the kernel setting:
+```
+cat /proc/sys/kernel/randomize_va_space
+```
+A value of 2 means full randomisation on typical distributions. Tools such as checksec report canaries, NX and position independence for individual programs.
+## Checking on Windows
+Open Windows Security, App and browser control and then Exploit protection settings to see system wide and per program options. Avoid disabling defaults to make an old program work unless you understand the trade.
+## Android and Mobile
+Android combines ASLR, no execute memory, compiler hardening and, on supported hardware, pointer authentication or tagging. Keeping the phone updated matters more than any setting. See [[tech:memory-safe-languages-rust|memory safe languages]].
+## Compiler Flags for Developers
+Common hardening options include stack protector, position independent executables, fortified library functions, non executable stack and read only relocations. Enable them in release builds and test. Sanitisers such as AddressSanitizer are for testing rather than production, since they cost performance.
+## Bypasses in Practice
+Real exploit chains combine a leak to defeat ASLR, a write primitive to hijack a pointer and reused code to satisfy DEP. Data only attacks change values such as permission flags without redirecting control at all. That is why layered defence, least privilege and sandboxing matter together.
+## Sandboxing as a Further Layer
+Browsers isolate sites in separate processes with restricted permissions, so compromising a renderer does not grant system access. Read [[tech:browser-site-isolation-v8-sandbox|browser sandboxing]] and [[tech:linux-cgroups-v2-namespaces|container isolation]].
+## What Users Should Do
+Install updates promptly, avoid running unknown software as administrator, keep built in protections enabled and be wary of programs that ask you to turn them off. Most attacks still rely on unpatched flaws or deception.
+## A Worked Example
+A document viewer has a heap overflow. With all defences, the first attempt crashes because the attacker guessed an address wrongly. Only an additional leak bug would turn it into code execution, and even then a sandbox limits what that code can touch.
+## Common Mistakes
+Assuming ASLR alone makes a program safe, disabling protections for performance without measuring, compiling without position independence and treating repeated crashes as harmless rather than investigating them.
+## Why Crashes Are Signals
+Frequent crashes in the same component may indicate someone probing a flaw, or just a bug. Report them, collect logs and update. Silent ignoring helps attackers more than defenders.
+## The Direction of Travel
+New code is increasingly written in languages that prevent most memory errors, while hardware adds checks for older code. Both approaches reduce risk, and neither replaces testing.
+## Related Guides
+See [[tech:branch-prediction-speculative-execution|speculative execution]] and [[how-to:how-to-enable-secure-boot-tpm|enabling firmware security features]].
+???
+Does ASLR stop all attacks? :: No, an address leak can defeat it.
+What does DEP do? :: It prevents data memory from being executed as code.
+Can a stack canary be bypassed? :: Yes, by leaks or writes that avoid it.
+What is return oriented programming? :: Reusing existing code pieces to perform actions.
+Do mitigations fix the bug? :: No, patching is still needed.
+Should I disable protections for old software? :: Only with care, and prefer updated software.
+
+=== tech/floating-point-ieee-754-precision-errors-explained
+title: Floating Point Explained: Why 0.1 Plus 0.2 Is Not Exactly 0.3
+mt: Floating Point Explained: Why 0.1 + 0.2 Is Not Exactly 0.3
+md: Understand IEEE 754 floating point, rounding errors, safe comparisons, money handling and when to use decimals or integers in real world programs.
+kw: floating point explained, 0.1 + 0.2 not 0.3, ieee 754 double precision, rounding error programming, compare floats safely, decimal for money, integer overflow precision
+tags: Programming; Numerics; Computer Science; IEEE 754; Debugging; Data Types
+alt: Four-stage view of a decimal number becoming binary, being rounded, combined and compared with tolerance
+badge: NUMERICS
+t1: Floating Point
+t2: And Rounding Errors
+s1: Many decimal fractions have no exact binary form, so tiny differences are
+s2: expected behaviour.
+card: Layout|Sign Exp Frac|64 bits|Range|Precision
+card: Errors|Rounding|Binary form|Accumulation|Cancellation
+card: Fixes|Safe Practice|Tolerance|Decimals|Integers
+dt: How a Decimal Becomes a Float
+dsub: Convert, round, compute and compare with care
+step: 1. Convert|Decimal turned to|binary fraction|Repeats
+step: 2. Round|Stored in limited|bits|Approximate
+step: 3. Compute|Each operation may|round again|Drift
+step: 4. Compare|Use tolerance or|exact types|Correct
+take: Floats trade exactness for a huge range, which suits science and not money.
+desc: Almost every programmer has been surprised that adding 0.1 and 0.2 produces 0.30000000000000004. This is not a bug in the language but the result of how computers store fractions in binary under the IEEE 754 standard. This guide explains the sign, exponent, and fraction fields, why some decimals cannot be represented exactly, how errors accumulate, safe ways to compare numbers, when to use integers or decimal types for money, the meaning of infinity and NaN, precision limits for large integers, and practical debugging steps.
+exc: Small numerical errors cause real defects in billing, reporting, games and data pipelines. Knowing what floating point can and cannot represent lets you predict where trouble appears, choose the right type at design time and write tests that do not fail for harmless differences. This article uses short examples rather than heavy mathematics to build that intuition.
+---
+**0.1 + 0.2** is not exactly **0.3** because most decimal fractions cannot be written **exactly in binary**. Numbers are stored in the **IEEE 754** format with a fixed number of bits, so each value is **rounded** to the nearest representable one. Errors are tiny but real. Compare floats with a **tolerance**, store money as **integer minor units** or a **decimal type**, and remember that integers above about nine quadrillion lose exactness in double precision.
+## Binary Fractions
+In base ten, one third repeats forever. In base two, one tenth also repeats forever. The computer stops after a set number of bits and rounds, producing a value close to but not equal to 0.1.
+## The Structure of a Double
+A 64 bit double has three parts.
+| Part | Bits | Meaning |
+| Sign | 1 | Positive or negative |
+| Exponent | 11 | Scale, power of two |
+| Fraction | 52 | Significant digits |
+This gives about fifteen to seventeen significant decimal digits and an enormous range. A 32 bit float has about seven digits.
+## Spacing Between Numbers
+Representable values are not evenly spaced. Near one, neighbours are extremely close. Near very large numbers the gap can exceed one, so adding one to a huge value may change nothing at all.
+```
+console.log(0.1 + 0.2);
+console.log(9007199254740992 + 1);
+```
+In JavaScript the first prints 0.30000000000000004 and the second prints 9007199254740992.
+## Why Errors Accumulate
+Each operation rounds its result. Summing millions of values adds many small errors, and the order matters: adding tiny numbers to a large total can lose them entirely. Algorithms such as Kahan summation reduce this, and sorting by magnitude helps.
+## Catastrophic Cancellation
+Subtracting two nearly equal numbers leaves few correct digits, magnifying earlier errors. Rearranging a formula can avoid it, as with some methods for solving quadratic equations.
+!fig Convert the decimal, round to bits, compute and compare with tolerance.
+## Comparing Safely
+Do not test floats for equality after arithmetic. Check whether the difference is small relative to the size of the values:
+```
+Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b), 1)
+```
+The right tolerance depends on the problem. A fixed tiny number fails for large values.
+## Money Belongs in Integers or Decimals
+Store amounts in the smallest unit, such as paise or cents, as integers, or use a decimal type that represents base ten exactly. Decide the rounding rule explicitly, for example round half to even, and apply it at defined points such as per line item. Never accumulate currency in binary floats and round only for display.
+## Databases
+SQL has DECIMAL and NUMERIC types for exact values, plus REAL and DOUBLE for approximate ones. Choose DECIMAL for financial columns. See [[tech:database-b-tree-index|database internals]].
+## Large Integers and Identifiers
+Identifiers larger than the safe integer limit get silently altered when parsed as doubles, which is a common cause of wrong IDs in web applications. Send them as strings, or use a big integer type.
+## Special Values
+IEEE 754 includes positive and negative infinity, negative zero and NaN, meaning not a number. NaN is not equal to anything, including itself, so check with a dedicated function.
+## Rounding Modes and Display
+Printing a float may show a shortened form that hides the underlying value. Format to the precision you need when presenting results, but keep the stored value unchanged until a business rule says otherwise.
+## Graphics and Games
+Far from the origin, positions lose precision and objects can jitter. Games often re-centre coordinates or use different types for large worlds.
+## Machine Learning
+Models use lower precision formats such as FP16 or INT8 to save memory and speed. See [[tech:npu-quantization|quantisation]].
+## Testing Numeric Code
+Write tests with tolerances, include extreme values and verify totals against an exact calculation on a small sample. Reproduce on the target language and hardware, since libraries and compiler settings can differ.
+## A Worked Example
+A shop sums thousands of prices as floats and the daily total differs from the ledger by a few paise. Switching to integer paise and rounding tax per line fixes the mismatch.
+## Common Mistakes
+Using equality checks, using floats for currency, parsing large IDs as numbers and assuming formatting equals storage.
+## When Floats Are Right
+Scientific measurement, graphics, signal processing and statistics work well with floats, because inputs already have uncertainty and range matters more than exact decimals.
+## Debugging a Suspicious Result
+Print with high precision, check the order of operations, look for subtraction of close values and test with rational or decimal arithmetic for comparison. This usually shows whether the issue is rounding or logic.
+## Language Differences
+Python offers decimal and fractions modules, Java has BigDecimal and JavaScript has BigInt for integers. Learn the options in your language before inventing your own.
+## Related Guides
+See [[tech:utf-8-unicode-character-encoding|text encoding pitfalls]] and [[tech:columnar-storage-apache-parquet|columnar data formats]].
+???
+Is floating point broken? :: No, it follows a standard with known rounding behaviour.
+Why is 0.1 inexact? :: It has no finite binary representation.
+How should I store money? :: Integer minor units or an exact decimal type.
+What is NaN? :: A special value meaning not a number, unequal to itself.
+Why did my large ID change? :: It exceeded the exact integer range of doubles.
+Does float or double matter? :: Double has far more precision than float.
+
+=== tech/tcp-nagle-algorithm-delayed-ack-latency-explained
+title: Nagle's Algorithm and Delayed ACK: The Hidden 40 ms Latency Problem
+mt: Nagle Algorithm and Delayed ACK: TCP Latency Explained
+md: Small messages stalling for tens of milliseconds? Learn how Nagle's algorithm and delayed ACK interact, how to measure it and when to set TCP_NODELAY.
+kw: nagle algorithm, delayed ack, tcp nodelay, 40ms latency tcp, small packet problem, tcp cork linux, reduce api latency
+tags: Networking; TCP; Performance; Latency; Programming; Protocols
+alt: Four-stage view of a small write waiting for an acknowledgment while the receiver delays its reply
+badge: TCP LATENCY
+t1: Nagle and Delayed ACK
+t2: A Hidden Delay
+s1: Two sensible optimisations can wait on each other and add tens of
+s2: milliseconds.
+card: Sender|Nagle Rule|Buffer small|Wait for ACK|Fewer packets
+card: Receiver|Delayed ACK|Hold reply|Piggyback data|Timer
+card: Fix|Options|TCP_NODELAY|Batch writes|Corking
+dt: How the Stall Happens
+dsub: A second small write waits for an acknowledgment that is being delayed
+step: 1. Write|App sends first small|chunk|Sent
+step: 2. Write|Second chunk held by|Nagle rule|Waiting
+step: 3. Delay|Receiver postpones|its ACK|Pause
+step: 4. Release|ACK timer fires and|data flows|Latency
+take: Write whole messages at once, then decide whether to disable Nagle.
+desc: Some applications feel sluggish on a fast network, with a suspicious pause of around forty milliseconds on each exchange. A common cause is the interaction between Nagle's algorithm on the sender and delayed acknowledgments on the receiver. Both are reasonable optimisations that together can stall small messages. This guide explains each mechanism, the write pattern that triggers the delay, how to recognise it in packet captures, the role of TCP_NODELAY, corking, and buffering, the trade offs on different networks, and how web protocols and libraries usually handle it.
+exc: Latency problems that look random often follow precise rules. Understanding how TCP decides when to send and when to acknowledge lets you find a hidden pause that no amount of bandwidth removes, choose sensible socket options and avoid the opposite mistake of flooding the network with tiny packets. This article shows the pattern, how to confirm it and how to fix it properly.
+---
+If small messages over TCP pause for tens of milliseconds, **Nagle's algorithm** and **delayed ACK** may be waiting on each other. Nagle holds a small segment while earlier data is unacknowledged; the receiver delays its acknowledgment hoping to attach it to a reply. The **write, write, read** pattern triggers it. Fix it by sending each message with **one write**, and set **TCP_NODELAY** for interactive traffic. Capture packets to confirm before changing settings.
+## Why Nagle Exists
+Early interactive sessions sent one byte per packet with large headers, wasting capacity. Nagle's rule says: if there is unacknowledged data in flight, buffer small writes until an acknowledgment arrives or a full segment is ready. It reduces tiny packets without timers.
+## Why Acknowledgments Are Delayed
+Receivers often wait briefly before acknowledging, hoping to combine the acknowledgment with response data or acknowledge two segments at once. The standard allows a delay of up to a few hundred milliseconds, and common systems use much shorter timers, often around 40 milliseconds on Linux and 200 on Windows, though behaviour varies with mode and version.
+## The Deadly Combination
+An application writes a header, then writes a body, then waits for a reply. The header goes immediately. The body is small and there is unacknowledged data, so Nagle holds it. The receiver has not got the whole request, so it has nothing to reply with and delays its acknowledgment. Both wait until the timer expires.
+| Step | Sender | Receiver |
+| First write | Sends header | Receives |
+| Second write | Held by Nagle | Waiting for more |
+| Timer | Still waiting | Sends ACK |
+| After ACK | Sends body | Processes request |
+## Recognising It in a Capture
+Use a packet analyser and look at timing. You will see a small segment, a gap of roughly the delayed ACK time, an acknowledgment, then the rest of the request. Tools are covered in [[apps:best-network-analyzer-packet-capture|packet analysis apps]].
+!fig A second small write waits for an acknowledgment the receiver is delaying.
+## Fix One: Send Once
+Assemble the header and body in one buffer and write it in a single call. Many libraries offer buffered writers or scatter gather calls. This solves the problem without disabling anything and reduces system calls.
+## Fix Two: TCP_NODELAY
+Setting this socket option disables Nagle, so small writes go immediately:
+```
+setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
+```
+It suits request response protocols, games and terminal sessions. The cost is more packets if your code writes in small pieces, so combine it with good buffering.
+## Fix Three: Corking on Linux
+TCP_CORK holds data until you release it, letting you build a response from several writes then flush at once. It is useful for servers sending headers followed by a file.
+## The Receiver Side
+Linux offers a quick acknowledgment option that is not sticky and must be set again, so it is rarely the best fix. You usually control the sender's write pattern far more easily than the peer's acknowledgment policy.
+## HTTP and Frameworks
+Many HTTP servers, database drivers and RPC libraries already set TCP_NODELAY and batch writes. If you see the pause in a custom protocol or an unusual client, check its socket options first.
+## Database Clients
+Chatty protocols that send many tiny queries suffer most, especially across regions. Pipelining or batching statements helps more than socket tuning.
+## Effect on Throughput
+Disabling Nagle does not normally hurt bulk transfers, which send full segments anyway. The risk is an application writing one byte at a time, which would generate many packets and overhead.
+## Wireless and High Latency Links
+On long paths, round trips dominate, so eliminating extra waits matters more. Also consider connection reuse. See [[tech:tcp-three-way-handshake|connection setup costs]] and [[tech:http3-quic-protocol|QUIC]].
+## Measuring Properly
+Record response times at the application and in captures. Change one thing and repeat under the same conditions. Averages hide the problem; look at high percentiles.
+## A Worked Example
+A custom service writes a four byte length then the payload. Each call takes about 40 milliseconds on a local network. Combining both into one write drops it to under a millisecond.
+## Common Mistakes
+Turning on TCP_NODELAY but still writing in tiny pieces, blaming the network for application write patterns and tuning kernel settings globally before capturing traffic.
+## When Not to Change It
+Telemetry or logging that sends many tiny records benefits from batching. Keep Nagle or buffer in the application so the network is not flooded.
+## Related Behaviour: Congestion Control
+Nagle concerns small writes, while congestion control governs how fast data flows overall. They are different issues. See [[tech:tcp-bbr-vs-cubic|congestion control]].
+## Checking Existing Sockets on Linux
+You can inspect active connections and timers with the ss tool, which shows options and round trip estimates, helping you confirm what a running service actually uses.
+## Guidance for Developers
+Design protocols that send complete messages, reuse connections, measure tail latency and document which socket options you set and why.
+## Related Guides
+See [[how-to:run-local-speed-test|LAN performance tests]] and [[tech:websockets-vs-server-sent-events|realtime web transports]].
+???
+What causes the 40 ms delay? :: Often Nagle waiting while the receiver delays its acknowledgment.
+Is TCP_NODELAY always better? :: It suits interactive traffic, but batch your writes.
+Does it affect big downloads? :: Usually little, since full segments are sent.
+How can I confirm the cause? :: Capture packets and inspect the timing gaps.
+What write pattern triggers it? :: Two small writes followed by a read.
+Can I fix it on the server only? :: Fix whichever side sends the split small writes.

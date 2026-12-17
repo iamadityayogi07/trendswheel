@@ -1,0 +1,325 @@
+=== tech/cap-theorem-consistency-models-explained
+title: CAP Theorem and Consistency Models Explained Without the Myths
+mt: CAP Theorem and Consistency Models Explained Simply
+md: What CAP really says, how partitions force a choice, the meaning of eventual, causal and strong consistency, quorums and how to pick for your app.
+kw: cap theorem explained, eventual consistency, strong consistency, linearizability, quorum reads writes, network partition, pacelc, distributed database trade off
+tags: Distributed Systems; Databases; Consistency; Architecture; Computer Science; Backend
+alt: Four-stage view of a write replicating, a network partition occurring and the system choosing to refuse or diverge
+badge: CONSISTENCY
+t1: CAP Theorem
+t2: Without the Myths
+s1: When the network splits, a system must choose between answering and
+s2: staying consistent.
+card: CP|Refuse Some|Stay correct|Minority waits|Banking
+card: AP|Keep Answering|May diverge|Merge later|Carts
+card: Models|Consistency|Strong|Causal|Eventual
+dt: What Happens During a Split
+dsub: Replicas lose contact and the system must decide how to behave
+step: 1. Normal|Writes replicate to|all copies|In Sync
+step: 2. Split|Network separates|replicas|Partition
+step: 3. Choose|Refuse requests or|accept divergence|Trade
+step: 4. Heal|Reconcile and repair|differences|Converge
+take: The choice only appears during a partition, and it can differ per operation.
+desc: The CAP theorem is quoted constantly and misunderstood almost as often. It does not say you must pick any two of three at all times. It says that when a network partition occurs, a replicated system cannot keep every node answering and also keep them perfectly consistent. This guide explains consistency, availability, and partition tolerance in plain terms, walks through strong, causal, and eventual consistency, shows how quorums work, introduces the latency trade off described by PACELC, and helps you choose per feature.
+exc: Choosing a database or designing replication involves trade offs that marketing labels blur. This article separates the formal theorem from everyday consistency guarantees, uses concrete examples such as shopping carts and account balances, and gives questions to ask about any system so you know what a user will see when parts of it cannot talk to each other.
+---
+The **CAP theorem** says that during a **network partition**, a distributed data system must give up either **consistency** (every read sees the latest write) or **availability** (every working node answers). Partitions cannot be designed away, so the real decision is how to behave when one happens. **Strong consistency** suits balances and unique usernames, while **eventual consistency** suits feeds and counters. Many databases let you choose **per request** with quorum settings.
+## The Three Words
+Consistency in CAP means something specific, linearizability: the system behaves as if there is one copy. Availability means every request to a non failed node gets a response. Partition tolerance means the system keeps working despite lost messages between nodes.
+| Term | Means | Not |
+| Consistency | Latest write visible | The C in ACID |
+| Availability | Every node answers | Uptime percentage |
+| Partition | Lost communication | A crashed disk only |
+## Why You Cannot Just Choose Two
+In any real network, messages can be delayed or lost. A system that does not tolerate partitions is not a practical distributed system. So the choice is between C and A at the moment of a partition. When the network is healthy, a system can offer both.
+## A Simple Scenario
+Two data centres each hold a copy of your account. The link between them breaks. A withdrawal arrives at one. Either it waits or refuses until it can confirm with the other, keeping consistency, or it accepts and risks both sides spending the same money, keeping availability.
+## CP Behaviour
+Systems built around consensus usually let only the side with a majority continue. The minority refuses writes, and often reads, until the link returns. Coordination services and many strongly consistent databases behave this way. See [[tech:raft-paxos-consensus|consensus and quorum]].
+## AP Behaviour
+Other systems accept writes on both sides and reconcile later. They stay responsive and must handle conflicts, using timestamps, version vectors or data types that merge. See [[tech:crdt-conflict-free-replicated|CRDTs]].
+!fig Replicas lose contact and the system either refuses or diverges, then repairs.
+## Consistency Models Between the Extremes
+Strong or linearizable: reads see the latest completed write. Sequential: all see one order, not necessarily in real time. Causal: related events appear in the right order to everyone. Eventual: copies converge if writes stop.
+## Session Guarantees
+Useful promises for users include reading your own writes and never seeing time go backwards. Many apps need only these, not global strong consistency.
+## Quorums
+With N replicas, if writes wait for W and reads query R, then R plus W greater than N means read and write sets overlap. With three replicas, two and two is common. Overlap helps but does not by itself guarantee linearizability, because of concurrent writes and failure handling.
+## PACELC
+The PACELC idea extends CAP: if there is a partition, choose availability or consistency, else choose latency or consistency. Even without failures, waiting for distant replicas costs time.
+## Choosing Per Feature
+Use strong guarantees for payments, inventory at the last item and uniqueness. Use weaker ones for likes, view counts and recommendations. State what the user sees during a failure for each.
+## Database Settings
+Many systems expose read concern, write concern or consistency levels. Defaults differ and are not always what you assume. Read the documentation for your version and test.
+## Transactions Are Another Topic
+Isolation levels describe concurrent transactions on data, separate from replica consistency. See [[tech:database-transaction-isolation-levels|isolation levels]].
+## Clocks and Ordering
+Using wall clock time to decide the winner is risky because clocks drift. Prefer version numbers or logical clocks. See [[tech:ntp-network-time-protocol|clock synchronisation]].
+## Designing for Conflicts
+Make operations mergeable, such as adding to a set rather than replacing a list, and keep history so a user can resolve conflicts that software cannot.
+## A Worked Example
+A shopping cart accepts items on both sides of a partition and merges them by union. A removed item may reappear, which is annoying but acceptable. A bank transfer is refused until the majority side is reachable.
+## Common Mistakes
+Assuming your database is strongly consistent by default, treating eventual as immediate, ignoring what happens to clients during failover and picking by slogan.
+## Testing Behaviour
+Simulate partitions in a test cluster, write on both sides and check what survives after healing. Tools that inject network faults help.
+## Questions to Ask a Vendor
+What happens to writes in a minority partition? Can a read be stale, and by how much? How are conflicts resolved? What is the latency cost of the strongest setting?
+## Related Guides
+See [[tech:database-sharding-vs-replication|replication and sharding]] and [[tech:message-queues-kafka-vs-rabbitmq|asynchronous messaging]].
+???
+Can a system have all three? :: Not during a partition.
+Is eventual consistency unreliable? :: No, it converges, but reads may be stale.
+What is linearizability? :: Behaving like a single up to date copy.
+Do quorums guarantee strong consistency? :: Overlap helps but other conditions matter.
+What is PACELC? :: CAP plus the latency trade off when there is no partition.
+Which should I choose for money? :: Strong consistency.
+
+=== tech/hash-tables-collisions-load-factor-explained
+title: Hash Tables Explained: Collisions, Load Factor and Real Performance
+mt: Hash Tables Explained: Collisions, Load Factor, Speed
+md: How hash tables give near constant lookups, how collisions are resolved, why load factor and resizing matter, attack risks and when a tree wins instead.
+kw: hash table explained, hash collision resolution, load factor resizing, open addressing vs chaining, hash flooding, dictionary performance, hashmap java python
+tags: Computer Science; Data Structures; Programming; Performance; Algorithms; Security
+alt: Four-stage hash table lookup from hashing a key to selecting a bucket, handling a collision and returning a value
+badge: DATA STRUCTURE
+t1: Hash Tables
+t2: How They Really Work
+s1: A hash function turns a key into a position, and collision handling decides
+s2: performance.
+card: Hash|Key to Index|Fast function|Spread evenly|Deterministic
+card: Collide|Two Keys|Chaining|Open addressing|Probing
+card: Grow|Resize|Load factor|Rehash all|Amortised
+dt: A Lookup Step by Step
+dsub: Hash, pick a slot, resolve collisions and return the value
+step: 1. Hash|Compute a number|from the key|Number
+step: 2. Index|Reduce to a slot in|the array|Position
+step: 3. Probe|Compare keys and|follow collisions|Match
+step: 4. Return|Give the value or|report missing|Result
+take: Average speed is excellent, worst case speed depends on collisions.
+desc: Dictionaries, maps, sets, caches, and database indexes often rely on hash tables, which find a value by key in roughly constant time. This guide explains what a hash function does, why different keys can land in the same place, how chaining and open addressing resolve collisions, what load factor and resizing mean, why worst case behaviour can collapse, how hash flooding attacks exploit it, how ordering and memory layout affect speed, and when a sorted tree or array is the better choice.
+exc: Understanding hash tables explains performance surprises in real programs, such as a sudden pause during growth or a slow lookup on unusual input. This article builds the idea step by step with a small example, compares the main collision strategies, covers keys that change after insertion and gives practical guidance for choosing and tuning a map.
+---
+A **hash table** stores key value pairs in an array. A **hash function** turns the key into a number, which is reduced to a **slot** index. When two keys share a slot, a **collision**, the table uses **chaining** or **open addressing**. The **load factor**, items divided by slots, is kept low by **resizing**. Average lookups are constant time, but bad hashing can make them linear. Keys should be **immutable** while stored.
+## Why Arrays Are Fast
+An array can jump straight to any position. A hash table converts an arbitrary key, such as a username, into a position, gaining that speed for any key type.
+## The Hash Function
+A good table hash is fast, deterministic during the program and spreads keys evenly. It does not need to be cryptographic. Cryptographic hashes serve different goals; see [[tech:argon2id-vs-bcrypt|password hashing]].
+## A Tiny Example
+With eight slots, a key hashing to 42 goes to slot 2, because 42 modulo 8 is 2. A key hashing to 50 also lands in slot 2.
+| Key | Hash | Slot of 8 |
+| apple | 42 | 2 |
+| pear | 50 | 2 |
+| fig | 13 | 5 |
+## Separate Chaining
+Each slot holds a small list of entries. Collisions extend the list. Deletion is simple, but pointers cost memory and jump around it. Some implementations turn long chains into balanced trees.
+## Open Addressing
+All entries live in the array. On collision the table probes other slots by a rule, such as the next one or a calculated step. It is cache friendly but sensitive to high load, and deletion needs markers called tombstones.
+## Probing Strategies
+Linear probing is simple and can cluster. Robin Hood hashing balances probe distances. Modern designs check many slots at once using processor vector instructions.
+!fig Hash the key, choose a slot, resolve collisions and return the value.
+## Load Factor
+As the table fills, collisions increase. Implementations resize when a threshold is passed, often between about 0.7 and 0.9 depending on design. A larger table wastes memory and speeds lookups.
+## Resizing
+Growing means allocating a bigger array and reinserting entries. One insertion becomes slow, though averaged over many it is cheap. Some systems move entries gradually to avoid latency spikes. Pre sizing avoids repeated growth.
+```
+counts = {}
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+```
+This Python counts words with a dictionary.
+## Worst Case
+If many keys collide, each lookup scans them all, so time grows with the number of items. Attackers who can choose keys may force this.
+## Hash Flooding Defence
+Many languages randomise hashing with a per process seed, and some use stronger functions for strings. Limit request sizes as well. See [[tech:rate-limiting-algorithms|rate limiting]].
+## Keys Must Not Change
+If a key is modified after insertion, its hash changes and lookup fails. Use immutable keys, and ensure equal objects produce equal hashes.
+## Iteration Order
+Order may be undefined or follow insertion, depending on language and version. Do not rely on it unless documented.
+## Memory and Cache
+Speed depends on how data is laid out. Contiguous storage usually beats scattered nodes, so two tables with the same complexity can differ greatly.
+## When a Tree or Sorted Array Is Better
+Trees keep keys ordered and support range queries. Small collections may be faster scanned linearly. Databases commonly use trees for range access. See [[tech:database-b-tree-index|B tree indexes]].
+## Distributed Hashing
+Spreading keys across servers uses related ideas, including consistent hashing to limit movement when servers change. See [[tech:anycast-bgp-vs-geo-dns|consistent hashing]].
+## Probabilistic Cousins
+Bloom filters use several hashes to test membership compactly, with false positives. See [[tech:bloom-filters-explained|Bloom filters]].
+## A Worked Example
+A service builds a map one item at a time for millions of records, pausing during resizes. Reserving capacity up front removes the pauses.
+## Common Mistakes
+Mutable keys, writing a weak custom hash, ignoring equality rules and assuming order.
+## Measuring
+Profile memory and lookup time with realistic keys, not random ones only.
+## Related Guides
+See [[tech:vector-databases-hnsw|similarity search structures]] and [[tech:lsm-trees-rocksdb|storage engine structures]].
+???
+Are hash tables always fast? :: Usually, but collisions can slow them.
+What is load factor? :: Items divided by the number of slots.
+Why does a resize pause? :: All entries must be moved.
+Can keys be changed? :: Not while stored in the table.
+Is the order guaranteed? :: Only if the language documents it.
+When should I use a tree? :: When you need ordering or ranges.
+
+=== tech/digital-signatures-code-signing-explained
+title: Digital Signatures and Code Signing: What They Prove and What They Do Not
+mt: Digital Signatures and Code Signing Explained Clearly
+md: How digital signatures work, what code signing proves, certificate chains, timestamps, revocation, checking downloads and why signed is not safe.
+kw: digital signature explained, code signing certificate, verify download signature, public key signing, timestamping code, certificate revocation, gpg verify
+tags: Security; Cryptography; Software; Code Signing; Certificates; Verification
+alt: Four-stage signing and verification from hashing a file to signing with a private key and checking with a public key
+badge: SIGNATURES
+t1: Code Signing
+t2: What It Proves
+s1: A signature shows who signed a file and that it has not changed, not that it
+s2: is harmless.
+card: Sign|Private Key|Hash file|Create value|Keep secret
+card: Verify|Public Key|Recompute|Compare|Chain
+card: Limits|Not Safety|Stolen keys|Bad author|Still check
+dt: Sign and Verify
+dsub: The private key creates a value only the matching public key can check
+step: 1. Hash|Summarise the file|into a digest|Fingerprint
+step: 2. Sign|Use the private key|on the digest|Signature
+step: 3. Ship|Publish file with|signature and cert|Delivered
+step: 4. Verify|Recompute and check|with public key|Trusted
+take: A valid signature answers who and whether changed, never whether it is safe.
+desc: When your computer says a program is from a verified publisher, or a Linux package manager accepts an update, a digital signature is doing the work. This guide explains how public key signing differs from encryption, how a file is hashed and signed, how certificate chains connect a key to an identity, why timestamps keep old software valid, what revocation does, how to verify downloads with checksums and signatures, why signed software can still be malicious, and how developers should protect signing keys.
+exc: Signatures are easy to trust blindly and easy to misread. This article explains exactly which question they answer, how to check one by hand for a downloaded file, what a warning about an unknown publisher means and why the strongest algorithm cannot help if the private key has been stolen or the publisher behaves badly.
+---
+A **digital signature** lets anyone with the **public key** confirm that data was signed by the holder of the **private key** and has **not changed**. **Code signing** applies this to programs and updates, usually with a **certificate** that links the key to a publisher. A valid signature shows **origin and integrity**, **not safety**. Verify downloads from official sources, check the publisher name and remember that stolen keys and dishonest publishers exist.
+## Signing Versus Encryption
+Encryption hides content. Signing does not hide anything; it proves authorship and detects change. A signed file can be read by anyone.
+## The Steps
+The signer hashes the file, producing a short digest, and applies the private key to it. The verifier hashes the received file again and checks the signature against that digest with the public key. Any change to the file alters the digest and fails.
+| Question | Answered by signature |
+| Was it altered? | Yes |
+| Who signed it? | Yes, if the key is trusted |
+| Is it safe? | No |
+| Is it the newest? | No |
+## Common Algorithms
+RSA with suitable key sizes, ECDSA and Ed25519 are widely used, paired with SHA-256 or stronger. Older algorithms such as SHA-1 should not be trusted for new signatures.
+## Certificates and Chains
+A certificate binds a public key to a name and is signed by an authority. Your system holds trusted root certificates and follows the chain from the signing certificate to a root. See [[tech:acme-protocol-ct-logs|certificate issuance]].
+## Operating System Behaviour
+Windows shows publisher details and warns for unsigned or new files. macOS checks signatures and notarisation. Android requires every app to be signed and refuses updates signed by a different key. See [[how-to:verify-apk-safe-before-installing|checking an APK]].
+## Timestamps
+A certificate expires, yet software signed while it was valid should still run. A trusted timestamp records when signing happened, so verification can consider that time.
+!fig Hash the file, sign the digest, distribute and verify with the public key.
+## Revocation
+If a key is stolen, the certificate can be revoked. Systems check revocation lists or services, though offline machines may not learn of it immediately.
+## Checksums Are Not Signatures
+A published SHA-256 value detects corruption but not a website compromise that replaces both file and checksum. A signature made with a key you already trust is stronger. To compute a hash on Windows:
+```
+Get-FileHash .\installer.exe -Algorithm SHA256
+```
+Compare the output with the value from the official page.
+## Verifying With GPG
+Projects often publish a signature file and public key. Import the key, check its fingerprint from a second source, then run verify on the signature. A good signature from an unverified key proves little.
+## Why Signed Malware Exists
+Attackers buy certificates using front companies, steal keys or compromise a build system so that a legitimate publisher signs bad code. Supply chain attacks show that trust in a signature is trust in the whole process.
+## Protecting Signing Keys
+Keep private keys in hardware modules, restrict who can trigger signing, log every signature and separate build from signing. See [[tech:hardware-security-modules|secure hardware]].
+## Reproducible Builds
+When independent people can build identical binaries from source, they can confirm that the distributed file matches the code.
+## Package Managers
+Linux distributions sign repository metadata, so tampered packages are rejected. Adding third party repositories extends trust to their keys, so add only those you need.
+## Updates
+Signed updates stop attackers from substituting files in transit. The updater must also prevent rollback to old vulnerable versions.
+## Practical Habits
+Download from the maker, read the publisher name, do not disable warnings to install unknown tools and keep systems updated so revocations arrive.
+## A Worked Example
+A user downloads a tool from a search advert. The file has a signature from an unfamiliar company that does not match the maker. They delete it and fetch from the official site, where the publisher matches.
+## Common Mistakes
+Trusting any signature, comparing checksums from the same compromised page, ignoring mismatched publisher names and losing your own signing key backup.
+## Signing Documents
+The same idea secures documents and messages. Legal recognition depends on local law and the type of signature, so check requirements.
+## Related Guides
+See [[tech:fido2-ctap2|hardware security keys]] and [[tech:secure-boot-uefi-keys|boot signature checks]].
+???
+Does a signature mean software is safe? :: No, only who signed it and that it is unchanged.
+What if the certificate expired? :: A valid timestamp can keep older signatures acceptable.
+Are checksums enough? :: They detect corruption, not a compromised source.
+Can signed malware exist? :: Yes, through stolen keys or deception.
+Why does Android refuse my update? :: It was signed with a different key.
+What should developers protect most? :: The private signing key.
+
+=== tech/linux-boot-process-systemd-initramfs-explained
+title: The Linux Boot Process: Firmware, GRUB, initramfs and systemd
+mt: Linux Boot Process Explained: From GRUB to systemd
+md: Follow Linux from power on to login: firmware, bootloader, kernel, initramfs, systemd targets and the commands that find slow or failing boots quickly.
+kw: linux boot process explained, grub initramfs, systemd boot targets, systemd-analyze blame, kernel command line, emergency mode fix, boot logs journalctl
+tags: Linux; Operating Systems; Boot; systemd; Troubleshooting; Sysadmin
+alt: Four-stage Linux startup from firmware to bootloader, kernel with initramfs and systemd reaching the login screen
+badge: LINUX BOOT
+t1: Linux Boot
+t2: Power On to Login
+s1: Knowing which stage you are in tells you which tool and which log to
+s2: reach for.
+card: Start|Firmware|UEFI|Finds loader|Secure Boot
+card: Load|Kernel|GRUB|initramfs|Mounts root
+card: Init|systemd|Units|Targets|Journal
+dt: Boot Stages
+dsub: Each stage hands control to the next
+step: 1. Firmware|Initialise hardware|and find loader|UEFI
+step: 2. Loader|Choose kernel and|pass options|GRUB
+step: 3. Kernel|Unpack initramfs and|mount root|Drivers
+step: 4. systemd|Start services up to|the target|Login
+take: Identify the failing stage first, then read its messages.
+desc: When a Linux machine hangs on a black screen or drops to an emergency prompt, knowing the boot sequence turns guesswork into diagnosis. This guide follows startup from firmware through the bootloader, kernel, initial RAM filesystem, and systemd to the login screen. It explains what each stage needs, how kernel command line options work, how to read boot logs, measure slow startup with systemd-analyze, recover from a bad fstab entry or missing driver, use rescue targets, and avoid common mistakes when editing boot configuration.
+exc: Each boot stage leaves clues: a firmware message, a bootloader menu, a kernel panic or a failed unit. This article explains how to recognise where a failure sits, which commands show the details and which fixes are safe to try, so that you can recover a system calmly instead of reinstalling at the first sign of trouble.
+---
+A typical Linux boot runs **firmware**, then a **bootloader** such as **GRUB**, then the **kernel** with an **initramfs** that loads drivers and finds the real root filesystem, then **systemd**, which starts services up to a **target** such as graphical login. To diagnose problems, note where it stops, read **journalctl -b** and check **systemd-analyze blame** for slow units. Fix a bad **/etc/fstab** from rescue mode, and keep a working older kernel.
+## Stage One: Firmware
+UEFI initialises hardware and reads boot entries pointing to an EFI program on the system partition. With Secure Boot, signatures are checked. See [[tech:secure-boot-uefi-keys|Secure Boot]].
+## Stage Two: Bootloader
+GRUB shows a menu, loads the kernel and initramfs into memory and passes a command line. systemd-boot is a simpler alternative on some distributions.
+| Problem | Likely stage | First look |
+| No boot device | Firmware | Boot order, disk |
+| grub rescue | Loader | Reinstall loader |
+| Kernel panic | Kernel | Options, root device |
+| Emergency mode | systemd | Failed mounts |
+## Kernel Command Line
+Options such as root and quiet tell the kernel where the root filesystem is and how to behave. You can edit them temporarily at the GRUB menu to test, without changing files.
+## Stage Three: Kernel and initramfs
+The kernel unpacks a small temporary filesystem holding drivers and scripts needed to reach the real root, for example for encrypted or LVM volumes. If a needed driver is missing, the boot stops. Rebuild the image with your distribution's tool.
+!fig Firmware loads the bootloader, which loads the kernel and initramfs, which start systemd.
+## Stage Four: systemd
+The first process starts units: services, mounts, sockets and timers, respecting dependencies, until the default target is reached.
+```
+systemctl --failed
+journalctl -b -p err
+systemd-analyze blame
+```
+The first lists failed units, the second shows errors from this boot and the third ranks startup time.
+## Targets
+multi-user.target is a text system with networking; graphical.target adds a desktop; rescue.target and emergency.target give minimal shells.
+## A Bad fstab Entry
+A wrong UUID or a missing disk listed without nofail can drop you to emergency mode. Remount the root writable, comment out the line, correct it with the real identifier from blkid and test with mount before rebooting.
+## Slow Boot
+Check blame and critical chain. A service waiting for network or a missing device often dominates. Disable only what you understand. See [[how-to:how-to-check-linux-server-disk-io|disk and memory checks]] if the disk is full.
+## Previous Boot Logs
+If journals persist, inspect the last boot with journalctl -b -1. Otherwise enable persistent logging.
+## Kernel Updates
+Keep at least one older kernel in the menu so you can boot it if a new one fails.
+## Encrypted Root
+The initramfs prompts for a passphrase or uses a TPM to unlock. Keep a recovery passphrase. See [[tech:tpm-2-0-measured-boot|measured boot]].
+## Dual Boot
+Windows updates can reset boot order. Restore the entry in firmware or reinstall the loader from live media. See [[how-to:how-to-fix-grub-rescue|GRUB rescue]].
+## Using a Live USB
+Boot live media, mount the root and EFI partitions, chroot and repair the loader or initramfs. Note partitions carefully.
+## Containers Are Different
+Containers do not boot a kernel; they share the host's. See [[tech:linux-cgroups-v2-namespaces|container isolation]].
+## A Worked Example
+After adding a data disk, a server stops at emergency mode. The journal shows a failed mount. The fstab line had the wrong identifier; correcting it restores startup.
+## Common Mistakes
+Editing generated files that will be overwritten, removing old kernels, ignoring full boot partitions and rebooting repeatedly without reading errors.
+## Keeping the Boot Partition Healthy
+A small boot partition can fill with old kernels, breaking updates. Remove old versions with the package manager, not by deleting files.
+## Related Guides
+See [[tech:linux-eevdf-vs-cfs|scheduler design]] and [[how-to:verify-usb-bootable-iso|building rescue media]].
+???
+What is initramfs for? :: Loading drivers needed to reach the real root filesystem.
+What does systemd do? :: It starts and supervises services at boot.
+How do I see failed services? :: Use systemctl --failed.
+Why am I in emergency mode? :: Often a failed mount or filesystem problem.
+Should I keep old kernels? :: Yes, at least one known good one.
+How can I find slow units? :: Use systemd-analyze blame.

@@ -1,0 +1,414 @@
+=== how-to/fix-microphone-not-working-windows-11
+title: Microphone Not Working on Windows 11: Permissions, Devices and Driver Fixes
+mt: Windows 11 Microphone Not Working? Fix It Step by Step
+md: Nobody can hear you on Windows 11? Check permissions, input device, volume, app settings, drivers and exclusive mode, then test before your next call.
+kw: windows 11 microphone not working, mic no input windows, microphone privacy settings, headset mic not detected, realtek microphone driver, meeting app mic fix
+tags: Windows 11; Microphone; Audio; Meetings; Drivers; Troubleshooting
+alt: Four-stage microphone fix from checking hardware to permissions, input selection and driver repair
+badge: MIC FIXES
+t1: Mic Silent on
+t2: Windows 11?
+s1: Test the hardware, allow access, choose the right input and repair the
+s2: driver.
+card: Hardware|Physical Checks|Mute switch|Plug fit|Other device
+card: Access|Permissions|Privacy toggle|Desktop apps|Browser site
+card: Sound|Settings|Input device|Level|Exclusive mode
+dt: Microphone Repair Flow
+dsub: Check the device, grant access, set the input and then fix drivers
+step: 1. Device|Look for mute buttons|and try another port|Hardware Clear
+step: 2. Allow|Turn on microphone|access for apps|Access Granted
+step: 3. Select|Pick the input and|raise its level|Signal Visible
+step: 4. Repair|Update or reinstall|the audio driver|Voice Back
+take: A moving input meter proves Windows can hear you.
+desc: Your voice disappears in a meeting, game chat, or recorder although the headset looks connected. This guide shows how to check hardware mute switches and ports, allow microphone access in Windows privacy settings, choose the correct input device, raise levels and run the built in test, fix app and browser permissions, deal with exclusive mode and enhancements, reinstall audio drivers, use troubleshooters, and test with a second device, so you know whether the problem is the microphone, the app, or the computer.
+exc: Most silent microphone problems are caused by a privacy toggle, the wrong selected input or a muted headset button. This article checks those first, then works through drivers and app settings, with the exact menu paths in Windows 11. It also shows a simple way to prove whether the hardware works before spending money on a new headset or sound device.
+---
+If your **microphone is not working on Windows 11**, check any **mute switch** on the headset, open **Settings, System, Sound** and select the correct **input device**, then watch the level meter while you speak. Under **Privacy and security, Microphone**, allow access for apps and desktop apps. Check the app's own audio settings and browser permissions. Update or reinstall the **audio driver**, turn off exclusive mode, and test the headset on another device to rule out hardware.
+## Hardware First
+Many headsets have a mute button or a boom arm that mutes when raised. Check the plug is fully in the correct jack. Laptops may need a combined headset jack. Try a different USB port.
+| Symptom | Likely cause |
+| Meter flat everywhere | Permission or driver |
+| Works in settings, not app | App settings |
+| Very quiet | Level or distance |
+| Crackly | Cable or driver |
+## Choose the Right Input
+In sound settings, pick the headset microphone instead of a webcam or virtual device. Speak and watch the meter. If it moves, Windows hears you.
+## Privacy Permissions
+Turn on microphone access, then access for apps and for desktop apps. Some security tools add a separate block, so check them.
+## Levels and Enhancements
+Open the device properties, raise input volume and disable audio enhancements if the sound is distorted. Run the start test option.
+## App and Browser Settings
+Meeting apps choose their own device. Open their audio settings. In a browser, click the lock icon and allow the microphone for the site.
+!fig Check hardware, allow access, select the input and repair the driver.
+## Exclusive Mode
+In the old sound control panel, device properties, advanced tab, untick the option allowing applications to take exclusive control, then test.
+## Drivers
+In Device Manager, expand audio inputs and sound controllers. Update, or uninstall and restart. Get drivers from your computer maker. See [[how-to:fix-no-sound-audio-device-missing|missing audio device fixes]].
+## Troubleshooter
+Run the recording audio troubleshooter in settings and read its findings.
+## Virtual Devices
+Streaming and noise removal tools create virtual microphones. Select the physical one while testing and close them.
+## Bluetooth Headsets
+They switch to a lower quality hands free profile when the mic is used. Choose correct devices and keep them charged. See [[how-to:fix-bluetooth-audio-stutter-delay|Bluetooth audio tips]].
+## Test on Another Device
+Plug the headset into a phone or another computer. If it fails there, replace it.
+## Services
+Make sure Windows Audio services are running, and restart them if needed.
+## After Updates
+Updates may reset permissions or change default devices. Recheck.
+## Echo and Feedback
+Use headphones to avoid speaker sound returning into the mic. See [[how-to:fix-discord-zoom-google-meet-audio-echo|call audio fixes]].
+## A Worked Example
+A teacher's voice vanishes after an update. The default input changed to a webcam. Selecting the headset fixes it.
+## A Short Summary
+Mute, input, privacy, level, app, driver, another device.
+## Before a Call
+Test five minutes early, say a sentence and listen to a recording.
+## Keeping It Working
+Label your headset port, keep drivers current and avoid unneeded virtual devices.
+## For Accessibility
+Voice typing needs a working microphone; test there too.
+## Work Devices
+IT policies may block microphones; ask before changing settings.
+## Related Guides
+Read [[how-to:fix-windows-11-camera-not-working|camera fixes]], [[how-to:fix-android-microphone-not-working|phone microphone fixes]] and [[how-to:fix-windows-11-taskbar-start-menu|shell fixes]].
+???
+Why can apps not hear me? :: Permission, wrong input or app settings are common causes.
+Where is the microphone permission? :: Privacy and security, then Microphone.
+What if the meter does not move? :: Check mute, cable, port and drivers.
+Why is Bluetooth quality poor on calls? :: It switches to a hands free profile.
+Can updates change the default mic? :: Yes, check the input selection afterwards.
+How do I know if the headset is broken? :: Test it on another device.
+
+=== how-to/fix-wifi-keeps-disconnecting-windows-11
+title: WiFi Keeps Disconnecting on Windows 11: Stop Random Drops for Good
+mt: WiFi Keeps Disconnecting on Windows 11? Stop the Drops
+md: Wi-Fi dropping every few minutes on your laptop? Check signal, channel, power saving, drivers, roaming and router settings with logs and measured tests.
+kw: wifi keeps disconnecting windows 11, wifi drops laptop, network adapter power management, wlan report, wifi driver update, router channel interference
+tags: Windows 11; Wi-Fi; Networking; Drivers; Router; Troubleshooting
+alt: Four-stage wireless drop diagnosis from measuring signal to adapter settings, driver repair and router changes
+badge: WI-FI DROPS
+t1: WiFi Keeps
+t2: Disconnecting?
+s1: Log the drops, fix power saving and drivers, then adjust the router and
+s2: channel.
+card: Measure|Find the Pattern|Signal bars|Wlan report|Time of day
+card: Device|Adapter Fixes|Power saving|Driver|Forget network
+card: Router|Home Side|Firmware|Channel|Band split
+dt: Drop Diagnosis Path
+dsub: Observe the pattern, compare devices, fix the adapter and tune the router
+step: 1. Compare|Do other devices drop|at the same time|Side Identified
+step: 2. Report|Run the built in wlan|report and read it|Reasons Seen
+step: 3. Adapter|Disable power saving|and update driver|Stable Link
+step: 4. Router|Change channel and|update firmware|Fewer Drops
+take: If every device drops together, the router or provider is the cause.
+desc: A connection that drops during calls, downloads, or games is frustrating and hard to pin down. This guide shows how to tell whether the computer or the router is at fault, read the Windows wireless report, turn off adapter power saving, update or roll back network drivers, forget and rejoin networks, change router channels and bands, reduce interference, handle mesh roaming, and record drop times, so you can apply one fix at a time and know which change actually stopped the disconnections.
+exc: Random drops usually have a pattern once you write them down. This article helps you find it, then works through the adapter settings, drivers and router options that most often cause instability, with commands that show why Windows thinks the link was lost. It finishes with a short method for proving the fix over a day of normal use.
+---
+If **Wi-Fi keeps disconnecting on Windows 11**, check whether **other devices** drop too. If only the laptop does, turn off the adapter's **power saving**, update or roll back its **driver**, forget and rejoin the network and run **netsh wlan show wlanreport**. If all devices drop, restart and update the **router**, change its **channel** and check for interference or provider faults. Note the time of each drop to find the pattern.
+## Which Side Is Failing
+Watch a phone and the laptop at once. Shared drops point to the router or line. Single drops point to the laptop.
+| Pattern | Likely cause |
+| All devices | Router or provider |
+| One laptop | Adapter or driver |
+| Only far rooms | Weak signal |
+| Evening only | Interference or load |
+## Read the Wireless Report
+Run an administrator command prompt:
+```
+netsh wlan show wlanreport
+netsh wlan show interfaces
+```
+The first creates a page of session history and reasons; the second shows signal and channel.
+## Power Saving
+In Device Manager, open the wireless adapter, Power Management, and untick allowing the computer to turn it off. In advanced power plan settings set wireless adapter power saving to maximum performance while testing.
+## Drivers
+Update from the laptop maker. If drops began after an update, roll back. See [[how-to:fix-slow-wifi-one-device-only|single device fixes]].
+## Forget and Rejoin
+Remove the saved network and reconnect with the password. Disable random hardware address for a network if the router filters devices.
+## Network Reset
+As a later step, reset network settings. You will need to enter passwords again.
+!fig Compare devices, read the report, fix the adapter and tune the router.
+## Router Basics
+Restart it, update firmware and check it is ventilated. Place it centrally and away from microwaves and thick walls.
+## Channels and Bands
+Try a different channel on 2.4 or 5 GHz. Splitting band names helps you control which one the laptop uses. See [[how-to:speed-up-slow-wifi-link-speed|channel width tuning]].
+## Mesh and Extenders
+Roaming between nodes can cause brief drops. Test near one node and update mesh firmware.
+## Interference
+Bluetooth devices, cordless phones and neighbours share airspace. See [[how-to:fix-weak-wifi-bluetooth-interference|interference fixes]] for similar principles.
+## Security Software and VPN
+Disable temporarily to test. Some filter drivers break connections.
+## IP Conflicts
+Two devices with the same address can drop one. Use router DHCP and avoid manual duplicates.
+## Provider Problems
+If the router's status shows the internet down, contact the provider with times.
+## Cable Test
+Connect by Ethernet for a day. If stable, the wireless link is the issue. See [[how-to:test-ethernet-cat5e-cat6-cable|cable testing]].
+## Unwanted Devices
+Too many connected devices or a neighbour using your network can overload it. See [[how-to:find-who-is-stealing-home-wifi|checking connected devices]].
+## A Worked Example
+A laptop drops each time it idles. Disabling adapter power saving ends it.
+## A Short Summary
+Compare, report, power, driver, router, channel, cable.
+## Proving the Fix
+Run a continuous ping and watch for lost replies over an hour:
+```
+ping -t 192.168.1.1
+```
+## Mobile Hotspot Test
+Connect to a phone hotspot. If it stays stable, your home network is the source.
+## Keep Notes
+Write each change with date.
+## Related Guides
+See [[how-to:diagnose-packet-loss-jitter|packet loss diagnosis]] and [[how-to:stop-router-bufferbloat|bufferbloat fixes]].
+???
+Why does only my laptop disconnect? :: Power saving or driver problems are typical.
+How do I see why it dropped? :: Generate the Windows wlan report.
+Should I change channel? :: Try it if neighbours share the same one.
+Does a driver rollback help? :: Yes, if drops began after an update.
+Can a VPN cause drops? :: Some filter software can, so test without it.
+When should I call the provider? :: When the router shows the internet connection failing.
+
+=== how-to/check-ssd-hard-drive-failing-backup-before-data-loss
+title: Is Your SSD or Hard Drive Failing: Warning Signs and What to Do First
+mt: Is Your Drive Failing? Check SMART and Back Up Now
+md: Freezes, clicks or corrupted files? Back up first, then read SMART health, run safe checks and decide when to replace your SSD or hard drive today.
+kw: check ssd health windows, hard drive failing signs, smart data drive health, clicking hard drive, chkdsk risks, crystaldiskinfo caution status
+tags: Storage; SSD; Hard Drive; Backup; Hardware Health; Data Recovery
+alt: Four-stage drive health response from recognising symptoms to backing up, reading health data and replacing
+badge: DRIVE HEALTH
+t1: Drive Failing?
+t2: Back Up First
+s1: Copy what matters before testing, then read health data and replace at
+s2: the first serious warning.
+card: Signs|Warnings|Freezes|Corrupt files|Clicks
+card: Save|Backup First|Important data|Second drive|Verify
+card: Check|Health Data|SMART status|Vendor tool|Error log
+dt: Drive Failure Response
+dsub: Notice the signs, save data, check health and replace before total loss
+step: 1. Notice|Slowdowns, errors and|odd noises|Alert
+step: 2. Copy|Back up important files|immediately|Data Safe
+step: 3. Check|Read SMART values with|a trusted tool|Health Known
+step: 4. Replace|Clone or reinstall on|a new drive|Risk Removed
+take: Testing a dying drive can finish it, so copy data before diagnostics.
+desc: A computer that freezes, shows disk errors, loses files, or takes minutes to open folders may have a drive nearing failure. This guide explains the warning signs for solid state and hard drives, why backup comes before testing, how to read SMART health values, what a caution status means, when to run check disk and when to avoid it, how to clone or reinstall onto a new drive, and when a specialist recovery service is worth the cost for irreplaceable data.
+exc: Drives often give hints before they fail, but not always. This article helps you act on the hints safely: protect data first, check health with built in and vendor tools, interpret the results without panic and plan a replacement. It also explains why some popular repair commands can be risky on a damaged disk and what to do if the drive makes unusual noises.
+---
+If you suspect a **failing SSD or hard drive**, **back up important files immediately** before running any tests. Then check **SMART health** with your drive maker's tool or a trusted utility, look at Windows event logs for disk errors and replace the drive if it reports **caution or bad** health, growing reallocated sectors or repeated read errors. Do not run repeated repair scans on a clicking drive; power it off and consult a recovery specialist if data is irreplaceable.
+## Warning Signs
+| Sign | Meaning |
+| Long freezes and slow reads | Retries on bad areas |
+| Files vanish or corrupt | Damaged blocks |
+| Clicking or grinding | Mechanical fault |
+| Drive disappears | Controller or cable |
+## Back Up First
+Copy documents, photos, keys and licences to another drive or cloud. Do not copy everything at once if the drive is struggling; start with what you cannot replace.
+## Check Health
+Use the maker's tool or a SMART reader. Windows shows basic status:
+```
+Get-PhysicalDisk | Select-Object FriendlyName, HealthStatus, MediaType
+```
+Healthy does not guarantee safety, but a warning is a clear signal. See [[apps:free-ssd-nvme-benchmark-smart|drive health tools]].
+## Values That Matter
+Reallocated or pending sectors, uncorrectable errors and wear percentage on SSDs. A rising count matters more than a single number.
+## Event Logs
+In Event Viewer, look for disk or storage controller errors near freeze times.
+## Check Disk Cautions
+chkdsk with repair options writes to the drive and can stress a failing one. Use read only checks first, after backup.
+!fig Notice symptoms, copy data, read health and replace early.
+## Cables and Power
+On desktops, a loose cable or weak power can mimic failure. Reseat with power off.
+## SSD Specifics
+SSDs can fail suddenly. Keep firmware updated using official tools and leave free space.
+## Hard Drive Noises
+Power off. Continued use can scrape surfaces. Recovery labs need the drive untouched.
+## Cloning
+If health allows, clone to a new drive. See [[how-to:clone-nvme-ssd-to-larger-drive|cloning guide]].
+## Fresh Install
+A clean install avoids copying corrupted files. Restore data from backup.
+## Encrypted Drives
+Keep the recovery key ready. See [[how-to:decrypt-bitlocker-drive-recover-lost-recovery-key|recovery keys]].
+## External Drives
+Eject safely. Avoid drops. See [[how-to:fix-windows-11-external-hard-drive-keeps-disconnecting|disconnect fixes]].
+## When to Call a Specialist
+Irreplaceable data plus clicking, not detected or physical damage. Ask for a no data no fee policy.
+## Secure Disposal
+Wipe or destroy old drives before recycling. See [[apps:secure-file-shredder|secure erase tools]].
+## A Worked Example
+A laptop freezes daily. SMART shows reallocated sectors rising. The owner copies data, fits a new SSD and keeps the old disk aside until files are checked.
+## A Short Summary
+Back up, check, log, replace, verify, dispose.
+## Backup Verification
+Open a few copied files. A copy you cannot open is not a backup.
+## After Replacement
+Set up automatic backups so the next failure is a minor event. See [[how-to:follow-3-2-1-encrypted-backup|3-2-1 backups]].
+## Related Guides
+Read [[how-to:fix-windows-11-100-percent-disk-usage|disk at 100 percent]] and [[how-to:check-used-laptop-battery-ssd|checking a used laptop]].
+???
+Should I run chkdsk first? :: Back up first, since repairs write to the drive.
+Can SSDs fail without warning? :: Yes, so backups matter.
+What does caution mean? :: The drive reports a problem, so plan replacement.
+Is a clicking drive repairable? :: Stop using it and seek recovery if data matters.
+Can I clone a failing drive? :: If readable, carefully, after copying key files.
+How often should I check health? :: A few times a year and after symptoms.
+
+=== how-to/fix-android-phone-no-sound-speaker-muffled
+title: Android Phone Has No Sound or Muffled Speaker: Settings and Cleaning Fixes
+mt: Android No Sound or Muffled Speaker: Fixes That Work
+md: No ringtone, silent videos or muffled calls? Check volume types, modes, Bluetooth, apps and speaker grilles, then test hardware before paying for repair.
+kw: android no sound, phone speaker muffled, android volume low, sound only with headphones, clean phone speaker, safe mode sound test
+tags: Android; Audio; Speaker; Hardware; Settings; Troubleshooting
+alt: Four-stage phone sound fix from checking volume and modes to Bluetooth, safe mode and speaker cleaning
+badge: PHONE SOUND
+t1: No Sound on
+t2: Your Android?
+s1: Check volume streams and silent modes before cleaning or repairing the
+s2: speaker.
+card: Settings|Volume Streams|Media|Ring|Call
+card: Routing|Output Path|Bluetooth|Headphone mode|Cast
+card: Hardware|Speaker Care|Grille|Case|Water
+dt: Sound Fault Isolation
+dsub: Check settings, output routing, software and then the speaker itself
+step: 1. Volume|Raise media, ring and|call sliders|Levels Right
+step: 2. Output|Turn off Bluetooth and|check output picker|Path Correct
+step: 3. Safe Mode|Test without third|party apps|App Ruled Out
+step: 4. Speaker|Clean gently and run a|sound test|Verdict
+take: Sound that returns in safe mode points to an app, not the hardware.
+desc: Silent videos, a quiet ringtone, or muffled calls can be caused by one slider, a connected earbud, a mode, or a blocked speaker grille. This guide explains the separate volume streams on Android, do not disturb and silent modes, Bluetooth and headphone routing, app specific settings, safe mode testing, system updates, safe speaker cleaning, water exposure, built in diagnostics, and when to use authorised repair, so you do not replace a speaker when a setting is to blame.
+exc: Phones have several volumes and several outputs, which makes silence confusing. This article checks each one in a sensible order, shows how to separate software from hardware with a quick test and gives gentle cleaning advice that avoids damaging the mesh. It also covers muffled calls, which often involve the earpiece rather than the loudspeaker.
+---
+If your **Android phone has no sound**, raise the **media, ring, notification and call** volumes, turn off **silent** and **Do Not Disturb**, disconnect **Bluetooth** and check the output picker in the volume panel. Restart, test in **safe mode**, and update the system. Clean the **speaker grille** gently, remove a blocking case and play a test tone. If a speaker stays silent or distorted, especially after water or a drop, seek authorised repair.
+## Volume Streams
+Press a volume button and open the panel. Media, call, ring, notification and alarm are separate. A zero media slider makes videos silent while calls work.
+| Silent thing | Check |
+| Videos and games | Media slider |
+| Calls | Call volume |
+| Alerts | Ring and notification |
+| Alarm | Alarm slider |
+## Modes
+Silent, vibrate, Do Not Disturb and focus schedules mute selected sounds. Check them.
+## Output Routing
+Turn Bluetooth off. Some phones think headphones are still connected; insert and remove a wired headset. Stop casting.
+## App Settings
+Some apps mute videos by default. Check the speaker icon and the app's own volume.
+## Restart and Update
+A restart fixes stuck audio services. Install updates.
+## Safe Mode
+Hold the power button, long press power off and accept safe mode. If sound works there, remove recent apps.
+!fig Set volumes, fix routing, test safe mode and clean the speaker.
+## Clean the Speaker
+Remove the case. Use a soft dry brush along the grille and gentle air. Do not poke needles or spray liquid. See [[how-to:safely-clean-smartphone-speaker|speaker cleaning tips]].
+## Muffled Calls
+The earpiece at the top has its own mesh. Check screen protectors that cover it.
+## Water Exposure
+Power down and dry. Do not heat. Get service if sound stays weak.
+## Diagnostics
+Use the maker's support app or hidden test menus carefully. A test tone helps compare.
+## Factory Reset
+Only after backup and only if safe mode points to software.
+## Accessibility
+Mono audio and balance settings can shift sound to one side. Set balance to centre.
+## Hardware Faults
+Crackling at all volumes or silence after a drop suggests speaker damage.
+## Ringer Not Sounding for Some People
+Check contact specific ringtones and blocked numbers.
+## A Worked Example
+Calls are fine but videos are silent; a media slider set to zero after a meeting.
+## A Short Summary
+Sliders, modes, outputs, safe mode, clean, repair.
+## Using Headphones Test
+If headphones work, the amplifier is fine and the speaker or grille is suspect.
+## Case and Accessories
+Some cases block ports. Test without.
+## Keeping Speakers Clear
+Avoid sand and pocket lint, and clean monthly.
+## Related Guides
+See [[how-to:fix-android-microphone-not-working|microphone fixes]], [[how-to:fix-android-notifications-delayed|notification delays]] and [[how-to:android-safe-mode-explained|safe mode]].
+???
+Why are videos silent but calls fine? :: Media volume is separate and may be at zero.
+Why does sound only play in headphones? :: Output routing or a stuck jack detection.
+How do I clean the speaker? :: Gently with a soft dry brush, never needles.
+Can a case muffle sound? :: Yes, check the openings.
+Is safe mode useful? :: It shows whether a third party app is interfering.
+When is it hardware? :: Persistent distortion or silence after tests.
+
+=== how-to/fix-imessage-facetime-activation-waiting-error-iphone
+title: iMessage or FaceTime Stuck on Waiting for Activation: How to Fix It
+mt: iMessage Waiting for Activation: Practical iPhone Fixes
+md: iMessage or FaceTime stuck activating? Check network, date, Apple account, number settings, carrier SMS and server status before erasing your iPhone.
+kw: imessage waiting for activation, facetime activation error, imessage not activating, apple id sign in imessage, carrier sms activation, iphone number not verified
+tags: iPhone; iMessage; FaceTime; Apple; Activation; Troubleshooting
+alt: Four-stage activation fix from checking status and network to account settings and carrier support
+badge: ACTIVATION
+t1: iMessage Stuck
+t2: Activating?
+s1: Check service status, time, network and carrier SMS before signing out or
+s2: resetting.
+card: Basics|Quick Checks|Status page|Network|Date and time
+card: Account|Sign In|Apple account|Send address|Toggle off on
+card: Carrier|Number Link|SMS credit|Roaming|Support
+dt: Activation Repair Flow
+dsub: Check outside causes, refresh toggles, verify account and ask the carrier
+step: 1. Status|Check Apple service|status and network|Outside Checked
+step: 2. Basics|Set automatic time and|update iOS|Phone Ready
+step: 3. Toggle|Turn iMessage off and|on, sign in again|Fresh Try
+step: 4. Carrier|Confirm SMS works and|number is active|Number Verified
+take: Activation can take up to a day, so give it time before erasing anything.
+desc: A new iPhone, a swapped SIM, or a reset can leave iMessage and FaceTime showing waiting for activation, so blue bubbles never return. This guide explains how activation uses your network, Apple account, and carrier, how to check service status, correct date and time, update iOS, toggle features safely, verify your number and send addresses, handle SMS charges and roaming, avoid repeated resets, and know when to ask the carrier or Apple, without losing your messages.
+exc: Activation usually completes by itself, but several small things can block it. This article checks them in order, explains what an activation message costs in some places and why the carrier may be involved, and shows how to keep your history safe while troubleshooting. It also covers eSIM transfers and dual SIM phones, where the wrong line is often selected.
+---
+If **iMessage or FaceTime says waiting for activation**, connect to **Wi-Fi or mobile data**, set **date and time** to automatic, check Apple's **system status**, update iOS and toggle the feature off and on after a minute. Make sure you are signed in with the correct Apple account and your **carrier allows SMS**, since activation may send a message. Wait up to 24 hours before trying again, then contact your carrier or Apple.
+## What Activation Needs
+The phone contacts Apple, may send a text to verify your number and links your account. A weak link, wrong time or blocked SMS can stall it.
+| Message | Likely cause |
+| Waiting for activation | Delay or network |
+| Activation unsuccessful | Carrier or account |
+| Sign in required | Account issue |
+| No number listed | Verification pending |
+## Check Service Status
+If Apple reports an issue, wait. Changes on your phone will not help.
+## Network and Time
+Switch between Wi-Fi and mobile data. Disable VPN. Automatic date and time avoids certificate errors.
+## Update
+Install the latest iOS and carrier settings from about page prompts.
+## Toggle Carefully
+Turn iMessage and FaceTime off, restart, turn them on and wait. Do not repeat every few minutes.
+## Account and Send Addresses
+In message settings, check send and receive addresses and sign in again if needed. Check which number is used for new conversations.
+!fig Check status, set time, toggle and confirm with the carrier.
+## Carrier Checks
+Confirm the line can send SMS, including international ones for verification in some regions. Prepaid lines may need credit. Ask the carrier if the number is provisioned.
+## eSIM and Dual SIM
+Check the active line in mobile settings and that the eSIM is complete. See [[how-to:fix-iphone-sos-only-no-service|no service fixes]].
+## Network Settings Reset
+Resetting network settings clears Wi-Fi passwords. Try only after other steps.
+## Travel and Roaming
+Activation abroad may need roaming for the SMS. Check charges.
+## New Number
+If you changed numbers, sign out and sign in so the new one links.
+## Do Not Erase First
+A restore rarely fixes carrier problems and risks data. Back up first. See [[how-to:backup-iphone-to-external-ssd|backups]].
+## Message History
+Turning iMessage off does not delete saved messages, but confirm cloud sync before big changes.
+## Scams
+Messages claiming your activation failed with a link are phishing. See [[how-to:spot-phishing-email-avoid-scams|spotting phishing]].
+## Contact Support
+Give Apple the model, iOS version, carrier and exact message.
+## A Worked Example
+A traveller's phone fails activation on hotel Wi-Fi; switching to mobile data with SMS enabled completes it in an hour.
+## A Short Summary
+Status, network, time, update, toggle, carrier, support.
+## FaceTime Specific
+Check screen time restrictions, which can disable it.
+## For Families
+Help older relatives by checking credit and the toggle once.
+## Related Guides
+Read [[how-to:transfer-esim-between-android-phones|eSIM transfer basics]], [[how-to:fix-iphone-personal-hotspot|hotspot fixes]] and [[how-to:fix-iphone-face-id-disabled|Face ID fixes]].
+???
+How long does activation take? :: Usually minutes, sometimes up to a day.
+Why does it send a text? :: To verify your phone number with Apple.
+Will turning it off delete messages? :: Saved messages normally remain on the device.
+Do I need SMS credit? :: Some carriers require it for the verification message.
+Is a factory reset necessary? :: Rarely, so try carrier and account checks first.
+Why does FaceTime work but not iMessage? :: Each has its own setting and verification.

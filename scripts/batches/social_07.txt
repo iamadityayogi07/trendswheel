@@ -1,0 +1,272 @@
+=== social/instagram-suspicious-login-attempt-loop-cant-log-in-fix
+title: Instagram Suspicious Login Attempt Loop: How to Get Back Into Your Account
+mt: Instagram Suspicious Login Loop: How to Get Back In
+md: Stuck on Instagram's suspicious login or confirm it's you screen? Verify safely, clear the loop, fix app and network causes and secure the account after.
+kw: instagram suspicious login attempt, confirm it's you instagram loop, instagram login code, can't log into instagram, instagram checkpoint stuck, login help selfie
+tags: Instagram; Login; Account Security; Verification; Troubleshooting; Phishing
+alt: Four-stage login recovery flow from reading the challenge to verifying on a trusted device and securing the account
+badge: LOGIN HELP
+t1: Instagram Login
+t2: Loop? Break It
+s1: Verify from a device and network Instagram already knows, then secure the
+s2: account properly.
+card: Verify|Confirm It Is You|Email code|SMS code|Video selfie
+card: Stabilise|Trusted Setup|Usual phone|Usual network|Updated app
+card: Secure|After Entry|New password|Two factor|Check sessions
+dt: Breaking the Login Loop
+dsub: Read the challenge, verify calmly, remove causes and lock the account down
+step: 1. Read|Note which proof the|screen requests|Clear Task
+step: 2. Verify|Use your usual device|and network|Trusted Signal
+step: 3. Clean|Update app, fix time|and disable VPN|Loop Cleared
+step: 4. Secure|Change password and|add two factor|Protected
+take: Repeated attempts look like attacks, so slow down and try once per hour.
+desc: Instagram sometimes blocks a genuine login with a suspicious attempt warning, asks you to confirm your identity, and then returns you to the same screen again. This guide explains why that happens, which verification routes are official, how to use a trusted device and network, what to do when the code never arrives, when a video selfie helps, how to tell a real security email from a phishing copy, common app and connection causes of the loop, and how to secure the account once you are back in.
+exc: A login loop feels like the app is broken, but it is usually a security check that cannot complete. Trying again and again from new devices and networks often makes it worse. This article gives a calm order of steps, shows the official recovery routes, explains why a VPN or wrong clock can matter, warns about fake support accounts that target locked out people and lists the settings to change after you regain access so the challenge does not return.
+---
+If Instagram keeps showing **suspicious login attempt** or **confirm it is you**, stop retrying, then log in from the **phone and network you normally use** with the latest app, any VPN off and automatic date and time on. Complete the offered check with the **email or SMS code** or the video selfie option if shown. If no code arrives, use the login help link for other options. After entry, change your password, enable two factor authentication and remove unknown sessions. Never pay anyone to unlock an account.
+## Why the Challenge Appears
+Instagram compares a login with what it knows about you: device, location, network and behaviour. A new phone, travel, a VPN, a password entered wrongly several times or an app from an unofficial source can all look risky. A leaked password tried by someone else can also trigger it, which is why the check exists.
+## Read the Screen Carefully
+Note exactly what is requested: a code to email, a code to phone, a selfie, a confirmation that it was you or a new password. Each needs a different action. Screenshots help if you contact support later.
+| Screen says | Do this | Avoid |
+| Code sent to email | Check inbox and spam | Requesting many codes |
+| Confirm it was you | Approve on a known device | Ignoring the alert |
+| Verify with selfie | Follow instructions in good light | Using another face |
+| Try again later | Wait several hours | Repeated retries |
+## Use a Trusted Setup
+The device and network you have used for months carry trust. Switch off any VPN and public Wi-Fi, use home Wi-Fi or mobile data and keep location consistent. If you have another device still logged in, open it and approve the request there.
+## Fix App Side Causes
+Update the app from the official store, restart the phone, set the clock to automatic and clear the app cache on Android. On iPhone, offload or reinstall the app if problems persist. Make sure you are not using a modified version, which can itself cause checkpoints.
+## When the Code Does Not Arrive
+Check spam and filters, confirm the number or email shown, wait a few minutes between requests and ensure the phone can receive SMS. If the address shown is not yours, the account may be compromised: follow our [[social:recover-hacked-instagram-account|hacked account recovery guide]].
+!fig Read the request, verify from a trusted device, remove blockers and secure the account.
+## Video Selfie Verification
+Where offered, it asks you to move your head on camera to confirm a person matching the account photos. Use even light, a plain background and remove heavy filters. It suits accounts with your face in photos; accounts without personal photos may be offered a different route.
+## Official Routes Only
+Use the login help link on the sign in screen or the official account recovery pages. Instagram does not ask for your password or codes through direct messages. Anyone offering to unlock your account for money is running a scam.
+## Phishing Lookalikes
+Attackers send emails about suspicious activity with a link to a fake login page. Check the sender carefully, do not click: open the app and look in the security section for recent emails from the company, which many accounts now list.
+## Wait Without Making It Worse
+After several failures, pause for a day. Rapid retries, multiple devices and password resets in a row can extend the block.
+## Business and Creator Accounts
+If other admins manage the account through a business tool, ask them to check access and add you back rather than creating a new profile. Note linked Facebook pages, which can provide another route.
+## After You Get In
+Change the password to a unique one from a password manager. Enable two factor authentication with an authenticator app and save the backup codes offline. Review login activity and linked apps, and update your recovery email and phone.
+## If Access Never Returns
+Keep the case details: username, email, phone, when you created it, the error text and screenshots. Submit the official form once and wait for a response. Avoid creating several new accounts, which can lead to further restrictions.
+## Preventing a Repeat
+Keep recovery details current, avoid unofficial apps, limit third party services that log in on your behalf and tell family not to share codes.
+## Related Guides
+Also read [[social:instagram-two-factor-authentication-backup-codes|Instagram two factor and backup codes]], [[social:instagram-account-disabled-suspended|disabled account appeals]], [[social:remove-third-party-apps-google-facebook|removing third party access]] and [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|what to do after clicking a phishing link]].
+???
+Why does Instagram keep asking me to confirm? :: It does not yet trust the device, network or attempt.
+Should I use a VPN while recovering? :: No, turn it off and use a familiar network.
+What if I no longer have the phone number? :: Use the email route or the selfie and login help options.
+Can someone unlock my account for a fee? :: No genuine service does, so treat it as a scam.
+Will reinstalling help? :: It can clear app faults but not a security block.
+How long should I wait between tries? :: Several hours, or a day after repeated failures.
+
+=== social/facebook-two-factor-code-not-received-fix-recovery-options
+title: Facebook Two-Factor Code Not Received: Every Recovery Option That Works
+mt: Facebook 2FA Code Not Received: Recovery Options That Work
+md: Locked out because Facebook's login code never arrives? Try saved devices, backup codes, authenticator apps and official recovery, then rebuild 2FA safely.
+kw: facebook two factor code not received, facebook login code sms, facebook backup codes, facebook approve login, lost authenticator facebook, facebook identity verification
+tags: Facebook; Two-Factor Authentication; Recovery; Account Security; SMS; Backup Codes
+alt: Four-stage two factor recovery flow from checking delivery to using backups, proving identity and rebuilding protection
+badge: 2FA RECOVERY
+t1: Facebook Code Not
+t2: Arriving? Options
+s1: Check delivery, use a saved device or backup code, then prove identity
+s2: through official forms.
+card: Delivery|Check Basics|Signal and SMS|Short codes|Spam filters
+card: Backup|Other Factors|Saved device|Backup codes|Authenticator
+card: Official|Last Resort|Identity upload|Recovery page|Patient wait
+dt: Two Factor Recovery Path
+dsub: Try delivery fixes, then backup factors, then identity recovery and rebuild
+step: 1. Deliver|Signal, number and|filters checked|SMS Path
+step: 2. Fallback|Saved browser, device|or backup code|Way In
+step: 3. Prove|Identity upload when|asked officially|Verified
+step: 4. Rebuild|Authenticator and new|backup codes|Safer Setup
+take: Save backup codes before you need them, because SMS can fail at any time.
+desc: A missing login code can leave you outside your own Facebook account even though your password is correct. This guide explains why codes fail to arrive, how to check SMS delivery and number changes, use a recognised device or browser, backup codes, or an authenticator app, follow the official identity verification route, avoid recovery scams, and then rebuild two factor authentication with more than one method, so a lost phone or changed number never shuts you out of photos, messages, pages, and groups again.
+exc: Two factor authentication is worth having, but relying on one text message creates a single point of failure. This article walks through quick delivery checks first, then every alternative way in, explains what to prepare before submitting identity documents and finishes with a simple layout of primary and backup methods. It is written for ordinary users and page managers who cannot afford to lose access to years of content and contacts.
+---
+If the **Facebook login code is not arriving**, check signal, confirm the number on the screen is current, look for SMS blocking or spam filtering and wait several minutes before requesting again. Then choose **try another way**: approve from a device already logged in, use a **backup code** or an **authenticator app**. If none work, follow Facebook's official recovery and identity steps. Once back, add an authenticator and save new backup codes offline. Never share a code with anyone who contacts you.
+## Why Codes Go Missing
+Common reasons are weak signal, a changed or recycled number, carrier delays, blocked short codes, a full inbox, dual SIM phones listening on the wrong line, travel abroad and too many requests in a short time. Some messaging apps filter automated senders into a separate folder.
+| Cause | Test | Fix |
+| Weak signal | Receive another SMS | Move or restart |
+| Wrong line | Check which SIM | Enable that SIM |
+| Blocked sender | Spam folder | Unblock |
+| Too many requests | Wait | Retry later |
+## Delivery Checks
+Restart the phone, toggle airplane mode and send yourself a test text. Ask the carrier whether short code messages are blocked. If the number was ported recently, delivery can lag. On dual SIM devices make sure the registered SIM is active.
+## Use a Recognised Device
+If a phone, tablet or browser is still signed in, a notification may offer to approve the new login. Open the Facebook app on that device and look at notifications or security settings. Keep it logged in until you finish rebuilding your factors.
+## Backup Codes
+Facebook lets users generate one time codes to keep offline. Each works once. Search your password manager, printed notes and photo folders where you may have saved them. Once you use one, generate a new set.
+## Authenticator Apps
+If you set up an authenticator earlier, its six digit codes work without signal. If they are rejected, check the phone clock is automatic. If you moved phones, see our [[how-to:transfer-authenticator-2fa-codes|authenticator transfer guide]].
+!fig Check delivery, use a backup factor, verify identity and rebuild protection.
+## Official Identity Recovery
+From the login screen choose the option that you cannot access your codes. Follow the on screen prompts, which may request a photo of an identification document. Upload only on the official site or app. Response times vary, and repeated submissions can slow review.
+## Lost or Recycled Numbers
+If the old number now belongs to someone else, remove it from the account after you get in. Until then, use email or saved devices. Our [[social:virtual-phone-numbers-voip-sms|phone number risk guide]] explains why carriers reassign numbers.
+## Avoid Recovery Scams
+Accounts posting that a specialist can recover your profile for a fee are fraudsters. They may take money, ask for codes and hijack the account. Official support does not request your password.
+## Pages and Ad Accounts
+If you manage business pages, ask another admin to check the page while you recover. Make sure at least two trusted people have admin access in future.
+## Rebuild Your Factors
+Set an authenticator app as primary, keep SMS only as a backup if needed, add a security key if you use one, generate backup codes and store them somewhere separate from your phone. Add a current recovery email.
+## Test Your Setup
+Sign in on a private window on another device to check each method works, before you need it.
+## If You Were Targeted
+Unexpected codes can mean someone has your password. Change it, check login activity and remove unknown devices. See [[how-to:otp-codes-you-didnt-request|unrequested OTP codes]].
+## Keep a Recovery Sheet
+Record which factors exist, where codes are stored and who can help. A single page saves hours.
+## Related Guides
+Read [[social:social-media-2fa-lockdown|2FA lockdown with keys and TOTP]], [[social:recover-hacked-facebook-account|recovering a hacked Facebook account]] and [[how-to:lost-authenticator-app-recovery|lost authenticator recovery]].
+???
+Why am I not getting the SMS? :: Signal, number changes, carrier filtering or rate limits are common causes.
+What are backup codes? :: One time codes saved earlier that work without SMS.
+Can I approve from another device? :: If it is still signed in, you may receive a prompt.
+Should I send ID to someone who messages me? :: No, only through the official recovery flow.
+How often should I request a code? :: Wait a few minutes between requests.
+What is the best second factor? :: An authenticator app or security key with backup codes.
+
+=== social/facebook-page-admin-access-lost-recover-business-page
+title: Lost Admin Access to Your Facebook Page: How to Recover a Business Page
+mt: Lost Facebook Page Admin Access: How to Get It Back
+md: Removed as admin or a former employee holds your Page? Check access levels, use Meta support and dispute routes, gather proof and lock down ownership.
+kw: lost facebook page admin access, recover business page, meta business suite page access, former employee has page, facebook page hijacked, page ownership dispute
+tags: Facebook; Business Pages; Meta Business; Access Control; Recovery; Small Business
+alt: Four-stage page recovery flow from checking access to gathering ownership proof, contacting support and hardening roles
+badge: BUSINESS PAGES
+t1: Recover Your Page
+t2: Admin Access
+s1: Find who holds control, prove the business is yours and rebuild roles so it
+s2: cannot happen again.
+card: Check|Who Has Control|Business portfolio|Page access|Activity history
+card: Prove|Ownership Papers|Registration|Domain email|Invoices
+card: Harden|Prevent Repeat|Two admins|2FA required|Offboarding
+dt: Page Access Recovery
+dsub: Investigate, document, request support and restructure ownership
+step: 1. Investigate|Check roles, business|accounts and emails|Picture Clear
+step: 2. Document|Collect proof the|brand is yours|Evidence Ready
+step: 3. Request|Use official support or|dispute forms|Case Opened
+step: 4. Harden|Add backup admins and|require two factor|Secure Future
+take: A business Page should never depend on one personal account.
+desc: Losing control of a business Facebook Page can stop customer messages, adverts, and posts overnight. This guide explains how Page access and business portfolios work, how to check whether another person or company still holds control, what evidence proves ownership, the official support and dispute routes, what to do if the Page was hijacked or a departed employee kept it, how to protect adverts and payment methods, and how to set up roles so the business never depends on a single personal profile again.
+exc: Many small businesses discover that their Page was created years ago under one employee's account. When that person leaves or the account is compromised, access vanishes. This article shows how to find out exactly what happened, gather the documents support teams expect, communicate with customers while the case is open and restructure ownership using a business portfolio, at least two administrators and compulsory two factor authentication so the same problem does not come back.
+---
+If you **lost admin access to a Facebook Page**, first check your other business accounts and ask anyone who may still have access to add you back. Look for emails about role changes, check whether the Page sits inside a **Meta business portfolio**, and collect **proof of ownership** such as business registration, domain email and invoices. Then use Meta's official support for hacked or disputed Pages. Pause adverts and remove payment methods if you can, and after recovery keep at least two admins with two factor authentication.
+## Understand the Layers
+A Page is managed through access granted to personal profiles, and may also belong to a business portfolio that owns assets such as ad accounts. Someone can lose access to one layer while still having another. Check each before concluding that control is gone.
+| Layer | What it controls | Check |
+| Page access | Posting and messages | Page settings |
+| Business portfolio | Ownership of assets | Business settings |
+| Ad account | Spending | Ads manager |
+| Partner access | Agencies | Partners list |
+## Find Out What Happened
+Search your email for notices about removal or new admins. Ask colleagues and agencies whether they can see the Page. A voluntary removal, an accidental change, a departed employee and a hack call for different responses.
+## Ask the Current Admin
+If a former employee or agency holds it, request transfer politely in writing and keep the record. Many cases resolve this way. Contracts that say the business owns its accounts help.
+## Gather Proof
+Collect business registration, tax or utility documents, website domain ownership, an email address on that domain, past advert invoices paid from your card, screenshots showing you managing the Page and the Page address. Consistency between these matters more than volume.
+!fig Investigate roles, gather proof, open an official case and harden ownership.
+## Contact Official Support
+Use the business help centre and the report a hacked or compromised account options. If your portfolio is eligible for chat support, use it. Describe facts in order with dates. Keep case numbers and reply in the same thread.
+## Hijacked Pages
+If a stranger added themselves and removed you, report as compromised, warn customers on your other channels and secure the personal accounts of all staff, since the attacker likely came through one of them. Check the Page for posted scam content.
+## Stop the Money Leak
+Hijackers often run adverts on your payment method. Contact your bank or card issuer, dispute unauthorised charges and remove the card from the ad account if you can still reach it. Report the charges to the platform.
+## Tell Customers
+Use your website, email and other profiles to say that the Page is not under your control and to ignore offers or payment requests from it.
+## Trademark Routes
+If someone else runs a Page using your brand name, an intellectual property report may apply when you own the trademark. Use it only for genuine rights.
+## Restructure After Recovery
+Own the Page inside a business portfolio registered to the company. Give two or more trusted people full control, require two factor authentication for everyone, give agencies partner access instead of personal logins and review the list every quarter.
+## Offboarding Checklist
+On the day someone leaves, remove their access, change shared passwords, check ad accounts and confirm that recovery emails are company owned.
+## Keep Documents Ready
+A folder with registration, domain proof and admin list shortens any future case.
+## Legal Help
+If the Page is valuable and the holder refuses to release it, a lawyer can send a formal notice. Agreements drafted in advance avoid this.
+## Related Guides
+See [[social:facebook-two-factor-code-not-received|missing 2FA codes]], [[social:recover-hacked-facebook-account|hacked account recovery]], [[social:linkedin-phishing-fake-recruiter|phishing that targets work accounts]] and [[social:remove-third-party-apps-google-facebook|removing app access]].
+???
+Can Meta give me back a Page? :: Sometimes, with proof of ownership and the official process.
+What if an ex employee controls it? :: Ask in writing first, then use dispute routes with evidence.
+Should I create a new Page? :: Only as a last resort, since followers and history are lost.
+How many admins should a Page have? :: At least two trusted people with two factor authentication.
+What if adverts are running on my card? :: Contact your bank and report the charges immediately.
+What proof helps most? :: Business registration, domain email and past invoices together.
+
+=== social/meta-ad-account-disabled-appeal-payment-policy-guide
+title: Meta Ad Account Disabled: How to Appeal and Fix Policy or Payment Flags
+mt: Meta Ad Account Disabled: Appeal Steps That Actually Help
+md: Ad account restricted on Facebook or Instagram? Read the reason, fix policy or payment problems, request review properly and protect your business assets.
+kw: meta ad account disabled, appeal ad restriction, facebook ads disabled payment, business verification meta, ad policy violation review, account quality
+tags: Meta Ads; Appeals; Advertising; Business Accounts; Policy; Payments
+alt: Four-stage ad account recovery flow from reading the restriction to fixing causes, requesting review and preventing repeats
+badge: AD APPEALS
+t1: Ad Account Disabled?
+t2: Appeal It Properly
+s1: Find the exact reason, correct it, submit one clear review and protect the
+s2: rest of your assets.
+card: Read|Account Quality|Stated reason|Affected asset|Deadline
+card: Fix|Correct Causes|Landing page|Payment|Identity
+card: Appeal|One Clear Case|Facts and proof|Short text|Wait for reply
+dt: Ad Restriction Appeal Flow
+dsub: Diagnose the flag, repair it, request review and reduce future risk
+step: 1. Diagnose|Open account quality|and note the policy|Reason Known
+step: 2. Repair|Fix ads, pages, bills|or verification|Cause Removed
+step: 3. Appeal|Request review with a|short factual note|Case Filed
+step: 4. Prevent|Document rules and|limit risky changes|Stable Account
+take: Fix the problem before appealing, because a second identical case rarely helps.
+desc: A disabled advertising account can halt sales overnight and leave a business unsure why. This guide explains where to find the restriction reason, the common triggers such as policy wording, landing page problems, payment failures, unusual activity and missing verification, how to fix them, how to write a short appeal that reviewers can check, what evidence to attach, what to do while you wait, why creating new accounts to evade a ban is risky, and how to organise ownership so one problem does not freeze everything.
+exc: Advertising reviews are partly automated, so legitimate businesses can be flagged. The best results come from understanding the stated reason, correcting it carefully and sending a single clear request. This article offers a practical diagnosis order, an appeal template in plain language, a list of documents to prepare and habits that reduce future flags, without promising outcomes nobody can guarantee. It also explains how to protect your Pages, pixel and payment methods while the case is open.
+---
+When a **Meta ad account is disabled or restricted**, open the **account quality** area of your business tools and read the exact reason and the affected asset. **Fix the cause** first: rejected ad wording, broken or misleading landing page, failed payment, missing business or identity verification or a suspected compromise. Then **request review** with a short, factual statement and proof. Do not create replacement accounts to get around the restriction. While waiting, secure logins, check for unauthorised charges and keep records.
+## Find the Real Reason
+Restrictions can apply to an ad, an ad account, a Page, a business portfolio or a personal profile. Each has its own review option. Note the policy named, the date and any deadline. Screenshot it before changes hide details.
+| Trigger | Typical fix |
+| Prohibited or restricted content | Rewrite or remove ad |
+| Misleading claims | Add clear, true information |
+| Failed payment | Update method and pay balance |
+| Verification required | Submit requested documents |
+| Unusual login activity | Secure accounts |
+## Policy Wording
+Avoid promises that sound guaranteed, before and after health images, targeting personal attributes and sensational claims. Read the current advertising standards for your category, since some categories require authorisation.
+## Landing Page Problems
+The destination must load, match the ad and show real business details, price and refund information. Pop ups that trap visitors and broken mobile layouts cause rejections. Test on a phone.
+## Payment Issues
+Check for declined cards, expired methods, spending thresholds and unpaid balances. Contact your bank if international charges are blocked. Paying the balance may be needed before review.
+## Verification
+Business verification asks for legal documents and matching names and addresses. Make sure your website, registration and business profile agree exactly. Small mismatches delay reviews.
+!fig Read the flag, repair the cause, send one review and tighten your setup.
+## If the Account Was Compromised
+Unfamiliar campaigns or admins indicate a hack. Remove them if you can, change passwords, enable two factor authentication and report it as compromised. See [[social:facebook-page-admin-access-lost|recovering Page access]].
+## Writing the Appeal
+State who you are, what the business does, what was flagged, what you changed and why the ad complies. Attach relevant proof. Example: We sell handmade candles. The flagged ad used the word cure. We removed it, updated the page and attached our registration. Keep it brief and polite.
+## While You Wait
+Do not submit many duplicate requests. Keep organic posting and customer service going. Use other channels to reach buyers. Watch your email and the account quality page.
+## If the Review Is Denied
+Ask whether another review level exists, correct anything missed and use business support if eligible. Sometimes the decision stands. Plan other marketing channels.
+## Why New Accounts Are Risky
+Creating another account to bypass a ban can spread restrictions to your whole portfolio and breaks the rules.
+## Protect Your Assets
+Keep two admins, require two factor authentication, separate agencies as partners and record pixel and domain ownership.
+## Reduce Future Flags
+Review ads before launch against a checklist, keep claims truthful, launch gradually with a new account and keep billing current.
+## Keep Records
+Save creative versions, invoices and appeal texts. Evidence of compliance is easier to show when it is organised.
+## Related Guides
+Read [[social:meta-accounts-center-ad-preferences|ad preferences and interests]], [[social:facebook-two-factor-code-not-received|login code problems]], [[social:facebook-marketplace-access-restricted|Marketplace restrictions]] and [[social:youtube-monetization-rejected-reused|monetisation appeals]].
+???
+Where do I see why it was disabled? :: In the account quality area of your business tools.
+How long does review take? :: It varies from hours to days or more, with no guaranteed time.
+Can I make a new ad account instead? :: Avoid it, as evading restrictions can worsen them.
+What if the payment failed? :: Update the method, clear the balance and then request review.
+Does verification help? :: It can be required and helps confirm your business.
+Should I hire a recovery agent? :: Be cautious, since many promise results they cannot deliver.

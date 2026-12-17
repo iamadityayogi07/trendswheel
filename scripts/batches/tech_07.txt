@@ -1,0 +1,327 @@
+=== tech/oidc-vs-saml-single-sign-on-explained
+title: OIDC vs SAML: How Single Sign-On Works and Which to Choose
+mt: OIDC vs SAML: How Single Sign-On Really Works Today
+md: Compare OpenID Connect and SAML for single sign-on: tokens versus XML assertions, login flows, common security mistakes, logout and how to choose.
+kw: oidc vs saml, single sign-on explained, openid connect flow, saml assertion, identity provider service provider, id token validation, sso security
+tags: Authentication; Security; Identity; Web Development; Enterprise; Protocols
+alt: Four-stage single sign-on flow from the app redirecting to the identity provider to verifying the response and creating a session
+badge: IDENTITY
+t1: Single Sign-On
+t2: OIDC and SAML
+s1: An app trusts an identity provider to confirm who you are, without ever
+s2: seeing your password.
+card: OIDC|Modern Apps|ID token|JSON|Built on OAuth
+card: SAML|Enterprise|XML assertion|Signed|Browser POST
+card: Safety|Validate All|Signature|Audience|Expiry
+dt: A Single Sign-On Login
+dsub: Redirect, authenticate, return proof and create a session
+step: 1. Redirect|App sends browser to|identity provider|Request
+step: 2. Sign In|User proves identity|at the provider|MFA
+step: 3. Return|Signed token or|assertion comes back|Proof
+step: 4. Session|App validates and|starts a session|Logged In
+take: The signature check is only the first of several checks an app must make.
+desc: Single sign-on lets people use one account to reach many applications, and two standards dominate: SAML and OpenID Connect. They solve similar problems with very different formats and histories. This guide explains the roles of identity provider and application, walks through each login flow, compares XML assertions with JSON web tokens, lists the validation steps that prevent forged or replayed logins, covers logout and account provisioning, and gives practical criteria for choosing one for a new product or connecting a business customer.
+exc: Developers adding a company login button and administrators connecting a new service both meet these acronyms. Understanding what travels through the browser, who signs it and what the application must verify turns confusing configuration screens into a short checklist, and explains most of the errors that appear during setup, from clock skew to mismatched redirect addresses and audience values.
+---
+**Single sign-on** lets an application trust an **identity provider** to authenticate users. **SAML 2.0** sends a **signed XML assertion**, usually through the browser, and is common in older enterprise software. **OpenID Connect (OIDC)** adds identity to **OAuth 2.0** and returns a **signed JSON ID token**, fitting web and mobile apps well. Choose OIDC for new products unless a customer requires SAML. In both, the app must verify signature, **issuer, audience, expiry** and that the response matches its own request.
+## The Cast
+Both standards involve a user, an identity provider that holds accounts and an application that wants to know who the user is. SAML calls the application the service provider. OIDC calls it the relying party or client.
+| Topic | SAML | OIDC |
+| Format | XML assertion | JSON web token |
+| Based on | Its own standard | OAuth 2.0 |
+| Typical use | Enterprise web apps | Web, mobile, APIs |
+| Discovery | Metadata file | Discovery document |
+## The SAML Flow
+The user visits the application, which sends an authentication request and redirects the browser to the identity provider. After sign in, the provider returns a signed response containing an assertion, commonly posted by the browser to the application's assertion consumer service address. The application checks it and creates its own session.
+## The OIDC Code Flow
+The application redirects to the authorization endpoint with a client identifier, redirect address, scopes including openid, a random state and a nonce. The provider signs the user in and returns a short lived code. The application exchanges the code for tokens from its server, and public clients add PKCE. See [[tech:oauth-2-authorization-code-flow-pkce|OAuth with PKCE]].
+## What Is in an ID Token
+The token is a signed structure with claims such as issuer, subject, audience, expiry, issued at and nonce. The subject is the stable identifier for the user at that provider.
+```
+{
+  "iss": "https://login.example.com",
+  "sub": "248289761001",
+  "aud": "my-client-id",
+  "exp": 1893456000,
+  "nonce": "n-0S6_WzA2Mj"
+}
+```
+## Validation That Matters
+Verify the signature with the provider's published keys and an expected algorithm. Confirm issuer, audience, expiry and nonce. For SAML, also check the recipient, the time window, that the response answers your request and that the assertion has not been used before.
+!fig The app redirects, the provider authenticates, proof returns and a session starts.
+## Common Vulnerabilities
+Accepting unsigned or wrongly signed messages, XML signature wrapping in weak SAML libraries, skipping audience checks, trusting email alone as identity and allowing open redirect addresses. Use a maintained library and do not write your own parser.
+## Identify Users Correctly
+Match accounts on the issuer and subject pair rather than email, because addresses change and can be reassigned. Linking accounts by unverified email has led to takeovers.
+## Sessions After Login
+Single sign-on proves identity at one moment. The application then manages its own session with secure cookies and sensible lifetimes. See [[tech:jwt-vs-server-side-sessions|sessions and tokens]].
+## Logout
+Ending one application's session does not necessarily end the provider's, or other applications'. Single logout exists in both standards but is unreliable across browsers. Set session lifetimes on the assumption that logout may not propagate.
+## Provisioning and Removal
+SSO controls login, not account lifecycle. SCIM is a common standard for creating and disabling accounts automatically, so that departed staff lose access.
+## Multi Factor and Passkeys
+The provider can require a second factor or a passkey, strengthening every connected app at once. See [[tech:passkeys-webauthn-fido2|passkey cryptography]].
+## Choosing
+Pick OIDC for new web and mobile applications. Support SAML if business customers ask for it, which is frequent in large organisations. Many identity platforms offer both, so an app can use one internally and accept the other.
+## Debugging Setup Errors
+Redirect mismatch means the registered address differs by even a slash. Audience errors mean the identifiers disagree. Not yet valid or expired messages usually indicate clock drift; synchronise servers with [[tech:ntp-network-time-protocol|network time]]. Invalid signature often follows a certificate rotation.
+## Key and Certificate Rotation
+Providers change signing keys. OIDC clients should fetch keys from the published set and refresh when they see an unknown key identifier. SAML setups often need a new certificate uploaded before the old one expires.
+## A Worked Example
+A startup adds Google style OIDC login for consumers, then a large customer requires SAML. They add SAML through an identity library, map both to the same internal user table keyed on issuer and subject.
+## Common Mistakes
+Storing tokens in insecure places, using the ID token as an API access token and forgetting to disable local passwords for SSO only accounts when policy requires it.
+## Privacy
+Request only the scopes and attributes you need, and tell users what is shared.
+## Testing Checklist
+Try an expired response, a wrong audience and a reused code. Each should fail cleanly.
+## Related Guides
+See [[tech:cors-explained-preflight|cross origin requests]] and [[social:remove-third-party-apps-google-facebook|reviewing connected apps]].
+???
+Is OIDC the same as OAuth? :: OIDC is an identity layer built on OAuth 2.0.
+Is SAML obsolete? :: No, it remains common in enterprises.
+Should I match users by email? :: Prefer issuer and subject.
+Does SSO log me out everywhere? :: Not reliably.
+What is a nonce for? :: To bind a token to one login request and resist replay.
+Why does login fail with a time error? :: Server clocks may differ.
+
+=== tech/database-sharding-vs-replication-vs-partitioning-explained
+title: Sharding vs Replication vs Partitioning: Scaling Databases Explained
+mt: Sharding vs Replication vs Partitioning Explained Simply
+md: Understand how replication, partitioning and sharding differ, what each scales, shard key choices, replication lag, rebalancing and when to wait.
+kw: sharding vs replication, database partitioning explained, shard key choice, replication lag, horizontal scaling database, read replicas, hot partition
+tags: Databases; Scaling; Architecture; Backend; Distributed Systems; Performance
+alt: Four-stage database scaling path from tuning one server to replicas, partitioning and sharding
+badge: DATA SCALING
+t1: Scaling Databases
+t2: Three Techniques
+s1: Replicas copy data, partitions split tables and shards split data across
+s2: servers.
+card: Copies|Replication|Read scaling|Failover|Lag
+card: Split|Partitioning|One server|Range or list|Pruning
+card: Spread|Sharding|Many servers|Shard key|Complexity
+dt: A Sensible Scaling Order
+dsub: Tune first, add replicas, partition large tables and shard last
+step: 1. Tune|Indexes, queries and|hardware|Cheapest
+step: 2. Replicate|Add copies for reads|and failover|More Reads
+step: 3. Partition|Split big tables by|key or date|Faster Scans
+step: 4. Shard|Spread writes across|servers|Scale Out
+take: Sharding solves write and size limits and adds permanent complexity.
+desc: When a database slows under growth, people quickly mention sharding, replication, and partitioning as if they were interchangeable. They solve different problems. This guide explains what each one does, how primary and replica setups handle reads and failover, why replication lag surprises users, how table partitioning speeds maintenance, how sharding spreads writes across servers, how to choose a shard key without creating hotspots, what happens to joins and transactions, how to rebalance, and why many systems should optimise a single database first.
+exc: Picking the wrong scaling technique costs months. This article compares the three with plain examples, shows which bottleneck each one addresses, explains the hidden costs such as cross shard queries and stale reads, and gives a practical order of steps so that a team adds complexity only when measurements show that simpler options are exhausted.
+---
+**Replication** keeps **copies** of the same data on several servers for availability and read scaling. **Partitioning** splits a large table into **pieces** within one database so queries and maintenance touch less data. **Sharding** splits data **across servers**, scaling writes and storage. They can be combined. Start by fixing **queries and indexes**, then add replicas, then partition, and shard only when one primary cannot keep up, choosing a **shard key** that spreads load evenly.
+## Which Problem Do You Have
+Measure before choosing. Is the server limited by processor, memory, disk throughput, connections, write volume or table size?
+| Technique | Helps | Does not help |
+| Replication | Reads, availability | Write volume |
+| Partitioning | Large tables, cleanup | Single server limits |
+| Sharding | Writes, storage | Simplicity |
+## Replication
+One primary accepts writes and streams changes to replicas. Reads can go to replicas, and a replica can be promoted if the primary fails.
+## Synchronous or Asynchronous
+Synchronous replication waits for a replica to confirm before reporting success, protecting data but adding latency. Asynchronous replication is fast but can lose recent writes on failover.
+## Replication Lag
+Replicas trail the primary. A user who saves a profile and reads it from a replica may see the old value. Route reads that must be current to the primary for a short time after writing, or track positions and wait.
+## Partitioning
+A table is divided by range, list or hash. Range by date is common: recent data stays small and old partitions can be dropped quickly. The planner skips partitions that cannot match, called pruning, but only when queries filter on the partition key.
+```
+CREATE TABLE events (
+  id bigint, created_at date, body text
+) PARTITION BY RANGE (created_at);
+```
+This PostgreSQL syntax declares a partitioned table; you then add partitions for each period.
+!fig Tune first, then replicate, partition and shard only when necessary.
+## Sharding
+Data is split among independent database servers, each holding part. The application or a routing layer decides where each row lives using a shard key.
+## Choosing the Shard Key
+Aim for even spread, queries that usually hit one shard and a key that rarely changes. A customer or tenant identifier often works. A timestamp alone sends all new writes to one shard, a classic hotspot.
+## Hash Versus Range
+Hashing spreads evenly but makes range queries hit every shard. Ranges keep related data together but can become unbalanced. Consistent hashing eases adding servers; see [[tech:anycast-bgp-vs-geo-dns|consistent hashing]].
+## Joins and Transactions
+Queries across shards must gather results from several servers, and transactions spanning shards need coordination protocols that are slower and more complex. Design so related data shares a shard.
+## Unique IDs
+Auto increment counters collide across shards. Use identifiers generated to be unique, such as UUIDs or time ordered schemes.
+## Rebalancing
+When one shard grows, data must move while the system runs. Creating many logical shards on few servers early makes later moves easier.
+## Backups and Schema Changes
+Each shard needs backups and migrations. Automation is essential, and partial failures during a change must be handled.
+## Consensus and Failover
+Automatic promotion needs a way to agree who is primary, or two servers may both accept writes. Managed services and consensus systems help; see [[tech:raft-paxos-consensus|quorum protocols]].
+## Cheaper Options First
+Add missing indexes, fix slow queries, cache frequent reads, pool connections, archive old data and use a bigger server. See [[tech:database-b-tree-index|index design]].
+## Distributed Databases
+Some databases shard and replicate automatically. They reduce manual work but have their own constraints on keys and transactions.
+## A Worked Example
+An online store adds two read replicas for catalogue browsing, partitions orders by month and, years later, shards by merchant identifier when write volume outgrows one primary.
+## Common Mistakes
+Sharding too early, choosing a key that creates hotspots, assuming replicas are backups and ignoring lag in application logic.
+## Replicas Are Not Backups
+A mistaken delete replicates immediately. Keep separate point in time backups and test restores.
+## Testing Before Production
+Load test with realistic data distributions, including the largest customer.
+## Related Guides
+See [[tech:database-transaction-isolation-levels|isolation levels]] and [[tech:lsm-trees-rocksdb-compaction|storage engines]].
+???
+Is replication the same as backup? :: No, errors replicate too.
+When should I shard? :: When one primary cannot handle writes or size.
+What is a shard key? :: The value that decides which server holds a row.
+Why do users see stale data? :: Replicas can lag behind the primary.
+Does partitioning need multiple servers? :: No, it works on one.
+What is a hotspot? :: A shard receiving far more load than others.
+
+=== tech/message-queues-kafka-vs-rabbitmq-log-vs-queue-explained
+title: Kafka vs RabbitMQ: Log and Queue Messaging Explained Clearly
+mt: Kafka vs RabbitMQ: Logs and Queues Explained Clearly
+md: Choose between a log like Kafka and a queue broker like RabbitMQ. Learn ordering, delivery guarantees, retries, dead letters and consumer scaling.
+kw: kafka vs rabbitmq, message queue explained, event log vs queue, consumer groups, at least once delivery, dead letter queue, message ordering
+tags: Messaging; Distributed Systems; Backend; Architecture; Kafka; RabbitMQ
+alt: Four-stage message flow from producer to broker to consumer with acknowledgment and retry handling
+badge: MESSAGING
+t1: Kafka vs RabbitMQ
+t2: Log or Queue
+s1: One keeps an ordered history you can replay, the other hands tasks out and
+s2: removes them.
+card: Queue|RabbitMQ|Routing|Acks|Task work
+card: Log|Kafka|Partitions|Offsets|Replay
+card: Safety|Reliability|Idempotent|Retries|Dead letters
+dt: Reliable Message Handling
+dsub: Produce, store, process and acknowledge without losing or doubling work
+step: 1. Produce|Send with confirm|from the broker|Accepted
+step: 2. Store|Queue or partition|keeps it durably|Safe
+step: 3. Consume|Process the message|idempotently|Done Once
+step: 4. Ack|Confirm, retry or|send to dead letter|Settled
+take: Assume a message can arrive twice and make processing safe for that.
+desc: Services that talk through messages can keep working when another part is slow or down, but choosing between a queue broker and a log platform causes confusion. This guide contrasts RabbitMQ style queues with Kafka style logs, explains acknowledgments, offsets, partitions, ordering, consumer groups, delivery guarantees, retries, dead letter handling, back pressure, retention and replay, and shows how to pick based on the work, including when a database table or a simple managed queue is enough.
+exc: The words queue and stream describe different behaviour, and treating one as the other leads to lost or duplicated work. This article uses concrete examples to show how each system stores messages, how consumers track progress, what happens on failure and which design habits keep processing correct, so that the choice follows from your needs rather than from popularity.
+---
+**RabbitMQ** is a **message broker** that routes messages into **queues** and removes them after **acknowledgment**, ideal for distributing tasks. **Kafka** is a **distributed log**: messages are appended to **partitions**, kept for a retention period and consumers track their own **offset**, which allows **replay** and many independent readers. Use queues for work to be done once, logs for event histories and high throughput. In both, design consumers to be **idempotent**.
+## Why Use Messaging
+A producer can hand off work and continue. Spikes are absorbed by the queue and services can be deployed separately. The price is eventual processing and new failure cases.
+| Feature | Queue broker | Log platform |
+| Storage | Until acknowledged | Until retention ends |
+| Reading | Messages delivered | Consumer pulls by offset |
+| Replay | Not normally | Yes |
+| Routing | Rich rules | Topics and partitions |
+## Queues in Practice
+Producers publish to an exchange, which routes to queues by rules. Workers consume, process and acknowledge. If a worker dies before acknowledging, the message is redelivered.
+## Logs in Practice
+A topic is divided into partitions. Each consumer group reads every partition once, and consumers in a group share partitions. Another group reads the same data independently.
+## Ordering
+A queue with one consumer preserves order, but several consumers or redeliveries can reorder work. A log guarantees order only within a partition, so messages that must stay ordered should share a key, which places them in the same partition.
+## Delivery Guarantees
+At most once risks loss. At least once risks duplicates and is common. Exactly once is limited to specific setups and scopes, and end to end it usually depends on idempotent processing.
+!fig Produce with confirmation, store durably, process idempotently and acknowledge.
+## Idempotent Consumers
+Record processed message identifiers, use unique constraints or make operations naturally repeatable. See [[tech:idempotency-keys-exactly-once|idempotency keys]].
+## Publisher Confirms
+Ask the broker to confirm that a message was stored. In log systems, choose how many replicas must acknowledge. Fire and forget can lose data.
+## Retries and Dead Letters
+Retry temporary failures with increasing delays. After a limit, move the message to a dead letter queue or topic for inspection. Alert on its growth, otherwise failures hide.
+## Poison Messages
+A message that always crashes the consumer can stall a partition. Catch errors, record them and move on to the dead letter destination.
+## Back Pressure
+If consumers lag, queues grow. Monitor depth or consumer lag, add consumers within partition limits and slow producers if needed.
+## The Outbox Pattern
+Updating a database and publishing a message are two actions that can fail separately. Write the event into an outbox table in the same transaction, then publish it from there.
+## Schema Changes
+Messages outlive code versions. Add fields compatibly, keep old ones until no consumer needs them and consider a schema registry.
+## Operating Cost
+Running a cluster needs monitoring, disk planning and upgrades. Managed services reduce work at a price.
+## When a Database Is Enough
+Modest volumes can use a jobs table with row locking. It is simple and transactional. Move to a broker when throughput or routing needs outgrow it.
+## A Worked Example
+An online shop uses a queue for sending confirmation emails and a log for order events that analytics, search and billing each read independently.
+## Common Mistakes
+Acknowledging before work finishes, assuming global ordering, ignoring duplicates and leaving dead letters unwatched.
+## Security
+Encrypt connections, authenticate clients and restrict who can publish or consume each queue or topic. Messages often contain personal data.
+## Choosing Quickly
+Task distribution and flexible routing suit a broker. Event streams, replay and heavy throughput suit a log. Either can be used badly without idempotency and monitoring.
+## Related Guides
+See [[tech:raft-paxos-consensus|consensus and quorum]] and [[tech:websockets-vs-server-sent-events|realtime delivery to browsers]].
+???
+Which is faster? :: It depends on workload; logs excel at high throughput streams.
+Can I replay messages in RabbitMQ? :: Not by default once acknowledged.
+Is exactly once possible? :: Only in limited scopes, so design for duplicates.
+What is consumer lag? :: How far a consumer trails the newest message.
+What is a dead letter queue? :: A place for messages that repeatedly fail.
+Do I always need a broker? :: No, a jobs table can be enough.
+
+=== tech/layer-4-vs-layer-7-load-balancing-explained
+title: Layer 4 vs Layer 7 Load Balancing: How Traffic Is Distributed
+mt: Layer 4 vs Layer 7 Load Balancing Explained Clearly
+md: Compare transport and application load balancers: what each can see, algorithms, health checks, TLS termination, sticky sessions and safe rollouts.
+kw: layer 4 vs layer 7 load balancer, load balancing algorithms, health checks, tls termination, sticky sessions, least connections, reverse proxy
+tags: Networking; Load Balancing; Infrastructure; TCP; HTTP; Architecture
+alt: Four-stage load balancing from receiving a connection to choosing a healthy server and forwarding traffic
+badge: TRAFFIC
+t1: L4 vs L7
+t2: Load Balancers
+s1: One forwards connections quickly, the other reads requests and makes
+s2: smarter choices.
+card: L4|Transport|IP and port|Fast|Any protocol
+card: L7|Application|Paths headers|Routing|TLS ends here
+card: Health|Keep Alive|Checks|Draining|Retries
+dt: Choosing a Backend
+dsub: Accept, inspect what the layer allows, pick a healthy server and forward
+step: 1. Accept|Client connects to|the virtual address|Arrives
+step: 2. Inspect|Read ports or full|request details|Context
+step: 3. Select|Apply algorithm to|healthy servers|Choice
+step: 4. Forward|Send and watch|for errors|Served
+take: Health checks decide whether a balancer helps or hides failure.
+desc: A load balancer spreads incoming traffic across several servers so that one failure or a busy machine does not take a service down. The layer it works at decides what it can see and do. This guide compares transport level and application level balancing, covering connection forwarding, request routing, common algorithms, health checks, TLS termination, session affinity, preserving client addresses, timeouts, retries, graceful draining, redundancy of the balancer itself, and how to choose for web apps, APIs, databases and real time services.
+exc: Knowing whether your balancer understands requests or only connections explains many surprises, such as uneven load with long lived connections or a missing client address in logs. This article describes both kinds in plain language, with the settings that matter most during deployments and incidents, and a checklist for making the balancer itself reliable.
+---
+A **layer 4** load balancer chooses a server using **addresses and ports** and forwards the connection without reading its contents, so it is fast and protocol independent. A **layer 7** balancer **reads requests**, routing by host, path, headers or cookies, and can terminate TLS, retry and compress. Choose layer 7 for HTTP services needing routing, and layer 4 for raw TCP, UDP or very high throughput. In both, correct **health checks** and **connection draining** matter most.
+## Layers in Brief
+Layer 4 refers to the transport layer, TCP and UDP. Layer 7 is the application layer, such as HTTP.
+| Ability | Layer 4 | Layer 7 |
+| Sees | IP and port | Full request |
+| Routing by path | No | Yes |
+| TLS termination | Usually passthrough | Common |
+| Overhead | Low | Higher |
+## Connection Versus Request
+A layer 4 balancer assigns each connection once. A layer 7 balancer can assign each request, which spreads work far better when a few long lived connections carry many requests, as with HTTP/2 and gRPC.
+## Algorithms
+Round robin rotates through servers. Least connections picks the least busy. Weighted variants suit unequal machines. Hashing on a client address or key keeps related traffic together. Random choice of two, then the less loaded, works well in large pools.
+## Health Checks
+The balancer probes servers and removes unhealthy ones. A shallow check confirms the process answers; a deeper one confirms dependencies. Too deep a check can remove every server when a shared database slows, turning a problem into an outage.
+## TLS Termination
+Ending TLS at the balancer centralises certificates and offloads work. Encrypt the hop to the backends too if the network is not trusted. See [[tech:acme-protocol-ct-logs|certificate automation]].
+!fig A connection arrives, is inspected, matched to a healthy server and forwarded.
+## Sticky Sessions
+Affinity sends a client to the same server, needed when state lives in memory. It can unbalance load and breaks when that server leaves. Prefer shared session storage. See [[tech:jwt-vs-server-side-sessions|session design]].
+## Preserving the Client Address
+Backends see the balancer's address unless information is passed along, using headers such as X-Forwarded-For at layer 7 or the PROXY protocol at layer 4. Trust these only from your own balancer, since clients can forge headers.
+## Timeouts and Retries
+Set connect, read and idle timeouts deliberately. Retries help with brief faults but can multiply load during an incident, so limit them and only retry safe requests.
+## Draining During Deployments
+Before removing a server, stop sending new traffic and let in progress requests finish. Without draining, users see errors on every release.
+## Canary and Blue Green
+Layer 7 rules can send a small share of traffic to a new version and increase gradually while watching errors.
+## Global Balancing
+DNS and anycast direct users to different regions before a local balancer takes over. See [[tech:anycast-bgp-vs-geo-dns|anycast and geo DNS]].
+## Making the Balancer Reliable
+A single balancer is a single point of failure. Run a redundant pair or use a managed service, and monitor it.
+## Real Time Traffic
+WebSockets and streaming need long idle timeouts and layer 7 support for upgrades.
+## Software Options
+Nginx, HAProxy, Envoy and cloud services are widely used. Choose by the features you need and what your team can operate.
+## A Worked Example
+An API behind a layer 4 balancer shows one server overloaded because gRPC clients keep single long connections. Switching to request level balancing spreads calls evenly.
+## Common Mistakes
+Health checks that always pass, no draining, trusting forwarded headers from anywhere and ignoring idle timeout mismatches that cause random errors.
+## Observability
+Log which backend served each request and track per server latency and errors.
+## Capacity Planning
+Leave headroom so remaining servers can absorb the load when one fails.
+## Related Guides
+See [[tech:tcp-three-way-handshake|connection states]] and [[tech:rate-limiting-algorithms|rate limiting]].
+???
+Which layer should I use for a website? :: Usually layer 7 for routing and TLS.
+Why is one server busier? :: Long lived connections or sticky sessions can unbalance load.
+What is connection draining? :: Letting current requests finish before removal.
+How do backends learn the client address? :: Forwarded headers or the PROXY protocol.
+Can a balancer be a single point of failure? :: Yes, so run it redundantly.
+Are deep health checks better? :: Not always, they can remove everything at once.

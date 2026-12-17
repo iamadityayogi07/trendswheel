@@ -1,0 +1,317 @@
+=== apps/best-free-sms-backup-restore-apps-android
+title: Best Free SMS Backup and Restore Apps for Android: Keep Messages Safe
+mt: Best Free SMS Backup and Restore Apps for Android Phones
+md: Changing phones or wiping one? Back up texts and call logs safely, choose a trustworthy app, encrypt exports and restore without losing messages.
+kw: sms backup and restore app, backup text messages android, restore sms new phone, export messages to file, default sms app restore, call log backup
+tags: Android; Messaging; Backup; Privacy; Phone Migration; Utilities
+alt: Four-stage message backup from choosing a trusted app to exporting, storing securely and restoring on a new phone
+badge: SMS BACKUP
+t1: Back Up Your
+t2: Texts the Safe Way
+s1: Pick a trusted tool, protect the export file and restore with the correct
+s2: default app setting.
+card: Built In|System Options|Cloud backup|Phone transfer|Check scope
+card: Apps|Export Tools|XML or JSON|Schedule|Encryption
+card: Safety|Protect Files|Contains codes|Private storage|Delete copies
+dt: Message Backup Flow
+dsub: Choose, export, secure and restore with a test before erasing anything
+step: 1. Choose|Trusted app with few|permissions|Safer Start
+step: 2. Export|Save messages and call|logs to a file|Copy Made
+step: 3. Secure|Encrypt or store the|file privately|Protected
+step: 4. Restore|Set default app, load|and verify|Confirmed
+take: Backup files can contain one time codes and personal details.
+desc: Text messages hold bank alerts, delivery codes, family conversations, and records you may need for disputes, yet they are easy to lose when a phone breaks. This guide explains built in Android backup, what phone to phone transfer copies, how to choose a free SMS backup app with minimal permissions, export messages and call logs to a file, encrypt and store it safely, restore on a new phone by setting the default messaging app, verify results, and delete copies you no longer need.
+exc: Moving texts is easy to get wrong, because restoring requires settings many people do not expect, and backup files are sensitive. This article compares the routes, shows the order of steps, explains why some apps request the default role temporarily and highlights the privacy risks of uploading your messages to unknown services.
+---
+To back up Android texts for free, first check your **Google or manufacturer backup**, then use a **trusted SMS backup app** to export messages and call logs to a file you control. Store it **encrypted or privately**, because it may contain codes and personal data. To restore, install the app, temporarily set it as the **default messaging app** if asked, load the file, check the messages and switch back. Never upload the file to unknown sites.
+## What Built In Backup Covers
+Android account backup and many makers' transfer tools include messages in some cases, but coverage differs by device and settings. Check the backup list and test a restore before relying on it.
+| Method | Control | Note |
+| Account backup | Low | Restores during setup |
+| Phone to phone transfer | Low | Needs both devices |
+| Export app | High | You hold the file |
+| Manual screenshots | Tiny | Only key messages |
+## Choosing an App
+Prefer well maintained apps with clear privacy policies, local file export, few permissions and no forced account. Open source options in trusted repositories can be inspected. Avoid apps with intrusive adverts that read your messages.
+## Permissions
+Reading SMS and call logs is sensitive. Grant only while using the app and revoke later. Play Store rules restrict which apps may read SMS, so availability changes.
+## Export
+Select messages and call logs, choose a local folder and enable encryption if offered. Name the file with the date. Schedule regular backups if the data matters.
+## Store Safely
+Keep a copy on a computer or encrypted drive. Cloud storage is fine only if the file is encrypted. See [[apps:best-open-source-file-folder-encryption|encryption tools]].
+## Restore on a New Phone
+Install the app, copy the file, choose restore and follow the prompt to set it as default temporarily. When done, return the default to your usual messaging app.
+!fig Choose a trusted tool, export, secure the file and restore with a test.
+## Verify
+Open old threads and check counts, dates and attachments. Some apps do not include pictures or group messages consistently.
+## RCS Messages
+Chat features may not be in SMS exports. Check the messaging app's own backup. See [[how-to:fix-android-rcs-stuck|chat feature setup]].
+## WhatsApp and Other Apps
+Those have their own backup systems. See [[social:whatsapp-passkeys-encrypted-cloud-backups|encrypted chat backup]].
+## Call Logs
+Useful as evidence in disputes. Export along with messages.
+## One Time Codes
+Old codes are harmless, but the file may reveal banks and services you use. Protect it.
+## Legal Records
+If messages are evidence of harassment or fraud, keep the originals and an export, plus screenshots. Do not edit.
+## Switching to iPhone
+Android exports generally cannot restore to iPhone. Use official transfer routes.
+## Deleting Copies
+After success, remove extra files and revoke permissions.
+## A Worked Example
+A user exports before repair, keeps an encrypted copy on a laptop, restores after a factory reset and confirms threads.
+## Common Mistakes
+Leaving the file in downloads unencrypted, not testing restore and forgetting to reset the default app.
+## Which to Choose
+Built in backup for convenience, export app for control, both for important records.
+## Frequency
+Monthly for casual users, weekly for those who rely on texts for work.
+## Family Help
+Do it together and explain where the file lives.
+## Related Guides
+See [[apps:best-open-source-sms-dialer-contacts|private messaging apps]] and [[apps:how-to-transfer-large-files-android-pc|moving files off a phone]].
+???
+Are free SMS backup apps safe? :: Choose well maintained ones with local export and minimal permissions.
+Why make it the default app? :: Android limits who can write messages during restore.
+Can I restore on iPhone? :: Generally not from Android exports.
+Are pictures included? :: Not always, so check the app's settings.
+Should I encrypt the backup? :: Yes, it can contain private data.
+Does account backup include texts? :: It can, depending on the phone and settings.
+
+=== apps/best-free-contacts-cleanup-merge-apps-android
+title: Clean Up Duplicate Contacts for Free: Tools and Methods for Android
+mt: Clean Up Duplicate Contacts for Free on Android Safely
+md: Phonebook full of duplicates? Merge safely with built in tools and free apps, export a backup first, fix sync sources and stop copies coming back for good.
+kw: merge duplicate contacts android, contact cleanup app free, google contacts merge and fix, export vcf backup, sync accounts duplicates, remove duplicate numbers
+tags: Android; Contacts; Productivity; Backup; Sync; Utilities
+alt: Four-stage contact cleanup from exporting a backup to finding duplicates, merging carefully and fixing sync sources
+badge: CONTACT CLEANUP
+t1: Duplicate Contacts?
+t2: Merge Them Safely
+s1: Export first, use suggestion tools carefully and find why the copies keep
+s2: coming back.
+card: Backup|Export First|VCF file|Keep copy|Test open
+card: Merge|Review Suggestions|Same number|Names differ|Manual check
+card: Sources|Stop Repeats|One account|SIM copies|App sync
+dt: Contact Cleanup Flow
+dsub: Back up, review duplicates, merge carefully and choose a single sync home
+step: 1. Export|Save all contacts as|a VCF file|Safety Net
+step: 2. Review|Check suggested|duplicates one by one|Accurate
+step: 3. Merge|Combine entries and|keep the best data|Tidy
+step: 4. Source|Keep one sync account|and disable extras|Stays Clean
+take: Duplicates usually come from several accounts storing the same person.
+desc: A phonebook with three entries for your mother and five for the plumber makes calling and messaging frustrating. This guide shows how to back up contacts first, use built in merge and fix tools in Google Contacts and phone apps, decide which free cleanup apps are trustworthy, handle SIM, WhatsApp, and account copies, standardise phone numbers with country codes, choose a single sync account, remove stale entries, and stop duplicates from returning after you switch phones or sign into new services.
+exc: Merging contacts is simple until it combines two different people who share a name or a family number. This article suggests a careful order, explains where copies originate and shows how to keep one clean source of truth that survives phone changes, with privacy cautions about apps that upload your whole address book.
+---
+To clean up contacts for free, **export a VCF backup**, then use **Google Contacts merge and fix** or your phone's duplicate tool, **reviewing each suggestion**. Choose **one sync account** as the home for contacts, turn off others that import copies and delete SIM duplicates. Use international format with country codes. Be cautious with apps that **upload your contacts**, since that shares other people's data too.
+## Why Duplicates Appear
+Contacts come from the account, the SIM, the device, email accounts and apps. Each may hold the same person.
+| Source | Common effect | Fix |
+| Google account | Main list | Keep |
+| SIM | Basic copies | Import then remove |
+| Work or email account | Parallel list | Decide one home |
+| Apps | Extra entries | Disable sync |
+## Back Up First
+Export from the contacts app or web to a VCF file and keep a copy. Open it to confirm it is not empty.
+## Built In Merge
+Google Contacts shows merge and fix suggestions. Review names and numbers before accepting. Some phones have their own combine function.
+## Manual Merge
+Open two entries, choose join or link, and remove stale fields. Keep the newest number.
+## Free Apps
+If built in tools fall short, choose apps with a clear privacy policy and no forced upload. Check permissions and reviews.
+## Number Format
+Store numbers with plus and country code, so calls work when travelling and messaging apps match correctly.
+!fig Back up, review duplicates, merge and keep one source.
+## Choose a Single Home
+Set new contacts to save to one account. Check the default account in settings.
+## SIM Contacts
+Import them into your account, verify, then delete the SIM copies to avoid doubles.
+## Messaging Apps
+They read from the phonebook. Some show duplicates when numbers differ in format.
+## Work and Personal
+Keep separate if policy requires, but label clearly.
+## Stale Entries
+Delete numbers that no longer work, or mark them old.
+## Family Sharing
+A shared list needs one owner to avoid conflicts.
+## Privacy
+Your contacts include other people's data. Do not give access to apps that do not need it. See [[how-to:android-app-permissions-privacy-checkup|permission checks]].
+## Sync With Computer
+Use account sync or export. Private sync options are described in [[apps:private-calendar-contacts-sync|private sync]].
+## After Merging
+Check favourites and speed dials, since they may point to deleted entries.
+## A Worked Example
+A user finds 1,200 entries for 500 people. Exporting, merging, and disabling one email account's sync leaves a tidy list.
+## Common Mistakes
+Merging everything automatically, keeping SIM copies and never setting a default account.
+## Which to Use
+Built in tools first; specialised app only if needed.
+## Keep It Clean
+Review monthly and save new numbers once.
+## Switching Phones
+Sign in to the same account and wait for sync before importing files, or you create duplicates again.
+## Related Guides
+See [[apps:best-open-source-sms-dialer-contacts|private dialer apps]] and [[apps:how-to-transfer-large-files-android-pc|moving files off a phone]].
+???
+Why do I have duplicate contacts? :: Several accounts or the SIM often store the same person.
+Is merging reversible? :: Restore from your export or account history if needed.
+Should I delete SIM contacts? :: After importing and checking them.
+Are cleanup apps safe? :: Only choose ones that do not upload your list.
+What number format is best? :: Plus, country code and number.
+How do I stop duplicates? :: Use one sync account and disable extras.
+
+=== apps/best-free-offline-language-learning-apps-android
+title: Best Free Offline Language Learning Apps and Methods for Android
+mt: Best Free Offline Language Learning Apps for Android
+md: Learn a language without constant internet. Compare offline flashcards, podcasts, dictionaries and reading tools, then build a study routine that lasts.
+kw: free offline language learning app, learn language without internet, anki language decks, language podcast offline, offline dictionary android, spaced repetition vocabulary
+tags: Language Learning; Education; Offline Apps; Flashcards; Android; Productivity
+alt: Four-stage language study routine from setting goals to reviewing cards, listening, reading and speaking
+badge: LANGUAGE APPS
+t1: Learn Languages
+t2: Offline and Free
+s1: Combine a few good tools and a small daily habit instead of relying on one
+s2: app.
+card: Words|Vocabulary|Anki decks|Spaced review|Own cards
+card: Ears|Listening|Podcasts|Audiobooks|Slow speech
+card: Use|Reading and Talk|Graded texts|Dictionary|Speak aloud
+dt: Offline Study Routine
+dsub: Set a small goal, review words, listen and read, then speak and check
+step: 1. Goal|Choose why and by|when|Direction
+step: 2. Review|Ten minutes of spaced|cards daily|Memory
+step: 3. Input|Listen and read at your|level|Exposure
+step: 4. Output|Speak aloud and write|short notes|Usage
+take: Fifteen minutes daily beats two hours once a week.
+desc: Many language apps need a connection, show adverts, or push subscriptions, yet free tools can support serious study on a commute or in areas with poor signal. This guide covers offline spaced repetition with Anki, podcast and audiobook listening, offline dictionaries and translation, graded reading, note taking, and speaking practice. It explains how to build decks that stick, download resources in advance, judge quality and licences, protect privacy, measure progress, and avoid app hopping.
+exc: No single app teaches everything. This article shows how to combine review, listening, reading and speaking using tools that work without a connection, suggests a realistic routine and explains how to tell whether you are improving, so that effort goes into practice rather than into searching for the perfect application.
+---
+To learn a language offline for free, combine **spaced repetition** (such as **Anki**), **downloaded podcasts or audiobooks**, an **offline dictionary** and **graded reading**, then **speak aloud** daily. Download materials while connected, study fifteen minutes a day and review mistakes weekly. No single app covers everything; a small consistent mix works better. Check the licence of shared decks and be careful with apps that record your voice and upload it.
+## Set a Clear Goal
+Decide whether you want travel phrases, reading ability or an exam. This determines what you study.
+| Goal | Focus | Tool type |
+| Travel | Phrases, listening | Audio and cards |
+| Reading | Vocabulary | Graded texts |
+| Work | Speaking | Practice and notes |
+| Exam | All skills | Past papers |
+## Vocabulary With Anki
+Anki schedules cards so you review just before forgetting. Make your own cards with a sentence and audio. Shared decks vary in quality; check them. The desktop and Android versions are free; check current terms for other platforms. See [[apps:best-spaced-repetition-flashcard|flashcard tools]].
+## Listening
+Download podcasts and audiobooks on Wi-Fi. Start with slow speech, repeat short clips and imitate. See [[apps:offline-audio-podcast|podcast players]].
+## Reading
+Use graded readers and public domain books. Highlight unknown words but do not look up every one. See [[apps:best-android-ebook-tts|offline readers]].
+## Dictionary and Translation
+Offline dictionaries help on the go. Machine translation is useful for gist but can be wrong. See [[apps:best-android-offline-dictionary|offline dictionaries]].
+!fig Set a goal, review cards, take in audio and text, then speak.
+## Speaking
+Read aloud, shadow recordings and describe your day. Record yourself and compare. A patient friend or language partner helps when online.
+## Writing
+Keep a tiny diary of three sentences and correct them later.
+## Grammar
+Use a concise reference. Learn patterns in examples rather than tables alone.
+## Privacy
+Speech features may upload audio. Check permissions and prefer offline where possible. See [[apps:best-offline-ai-android|local AI tools]].
+## Avoid App Hopping
+Choose a small set and use it for a month before judging.
+## Measuring Progress
+Count words known, minutes listened and ability to summarise a clip.
+## Keeping Motivation
+Link study to a daily habit and keep streaks modest.
+## Low Storage
+Download small batches and delete finished audio.
+## A Worked Example
+A commuter reviews cards for ten minutes, listens to a slow podcast on the bus and reads two pages at night. In three months they follow simple dialogues.
+## Common Mistakes
+Huge decks, only tapping quizzes, never speaking and quitting after missing a day.
+## Which to Choose
+Anki for memory, audio for ears, readers for comprehension, speaking for confidence.
+## For Children
+Short sessions, songs and stories work better than drills, with an adult present for new apps.
+## Related Guides
+See [[apps:best-offline-translation|offline translation]] and [[apps:best-android-ebook-tts|readers]].
+???
+Can I learn without internet? :: Yes, if you download materials first.
+Is Anki enough? :: It helps memory, but add listening and speaking.
+How long daily? :: Fifteen consistent minutes is a good start.
+Are machine translations reliable? :: Useful for gist, not for precise meaning.
+Do shared decks vary in quality? :: Yes, so check them.
+How do I practise speaking alone? :: Shadow audio and record yourself.
+
+=== apps/best-free-screen-to-gif-recorder-tools
+title: Best Free Screen to GIF Tools: Record Short Clips for Docs and Chats
+mt: Best Free Screen to GIF Recorder Tools for Docs and Chats
+md: Show a bug or how-to in seconds. Compare free screen to GIF tools such as ScreenToGif, Peek and Gifski, control file size and avoid leaking secrets.
+kw: screen to gif free, screentogif, record gif windows, peek linux gif, gifski convert video, make gif for documentation, reduce gif file size
+tags: Screen Recording; GIF; Documentation; Windows; Linux; Productivity
+alt: Four-stage GIF creation from planning the clip to recording, trimming and optimising before sharing
+badge: GIF TOOLS
+t1: Record Short GIFs
+t2: For Clear Help
+s1: Plan the action, record a small area, trim hard and check for private data
+s2: before sharing.
+card: Windows|Easy Picks|ScreenToGif|ShareX|Built in edit
+card: Linux|Small Tools|Peek|Kooha|Command line
+card: Quality|Smaller Files|Fewer frames|Small area|Gifski
+dt: Clip Creation Flow
+dsub: Plan, record a tight region, edit ruthlessly and export with size in mind
+step: 1. Plan|Write the two or three|steps to show|Focus
+step: 2. Record|Capture only the area|needed|Clean Frame
+step: 3. Edit|Cut pauses and add a|short label|Clear
+step: 4. Check|Hide secrets and|confirm file size|Safe to Share
+take: A ten second clip often explains more than a page of text.
+desc: Short animated clips make bug reports, instructions, and chat answers far clearer than screenshots alone. This guide compares free screen to GIF tools for Windows, macOS, and Linux, including ScreenToGif, ShareX, Peek, Kooha, and Gifski. It covers choosing GIF or video, recording a tight area, trimming and annotating, controlling frame rate and file size, hiding passwords and personal data, accessibility with captions, embedding in documentation, and licensing when the clip includes other people's content.
+exc: GIFs are convenient but large and silent, so choosing the right format matters. This article helps you pick a tool, record with less noise, shrink files without ruining readability and check what appears on screen before sharing, especially in workplaces where one careless frame can expose customer information.
+---
+For Windows, **ScreenToGif** records and edits in one place and **ShareX** adds capture options; Linux users can try **Peek** or **Kooha**; **Gifski** converts video into higher quality GIFs. Record only the area needed, keep clips short, lower the frame rate, trim pauses and **check every frame for passwords and personal data**. For long demonstrations, share a video instead, since it is much smaller.
+## When to Use a GIF
+Short, silent, looping actions. For narration or longer steps, use video.
+| Need | Format | Why |
+| Ten second click path | GIF | Loops in chats |
+| Two minute tutorial | Video | Smaller and pausable |
+| Single state | Screenshot | Simplest |
+| Audio explanation | Video | Sound |
+## ScreenToGif
+Open source Windows tool with a frame editor. Record a region, delete frames and add text. Download from the official source.
+## ShareX
+Flexible capture tool that can record to video or GIF. Powerful menus take practice. See [[apps:free-screenshot-capture|screenshot tools]].
+## Peek and Kooha
+Simple Linux recorders. Wayland support differs, so check your desktop.
+## Gifski
+Produces smooth, good looking GIFs from video frames, at the cost of size if you keep high settings.
+## macOS
+The built in screen recorder creates video; convert with a tool such as Gifski.
+## Recording Tips
+Hide notifications, enlarge cursor, move slowly and pause briefly on important spots.
+!fig Plan the action, record tight, edit hard and check for secrets.
+## Reducing Size
+Crop, lower frames per second to around ten, reduce colours and scale down. Test readability.
+## Annotations
+Add arrows or short captions. Do not cover the interface.
+## Privacy
+Blur names, emails, tokens and tabs. Use a test account. A single frame can expose data, so step through.
+## Accessibility
+Add alt text describing the steps and offer a text version. Avoid fast flashing.
+## Embedding in Docs
+Use a sensible width and a descriptive caption. Large files slow pages.
+## Bug Reports
+Show the action and the result, then add environment details in text.
+## Licensing
+Do not record paid content or others without permission.
+## Performance
+Close heavy programs for smooth capture.
+## A Worked Example
+A support agent records a settings path in eight seconds, crops the panel and shares it, ending a long chat.
+## Common Mistakes
+Recording the whole screen, leaving passwords visible and exporting huge files.
+## Which to Choose
+ScreenToGif on Windows, Peek or Kooha on Linux, Gifski for conversion.
+## Save Your Settings
+A preset makes consistent clips.
+## Related Guides
+See [[apps:screen-recording-obs|video recording]] and [[apps:best-free-image-viewer|image tools]].
+???
+Why are GIFs so large? :: They store many frames without efficient video compression.
+How can I shrink one? :: Crop, lower frame rate and scale down.
+Are GIFs better than video? :: Only for short silent clips.
+Is ScreenToGif free? :: It is open source software.
+How do I hide passwords? :: Use test data and review frames.
+Can GIFs have sound? :: No, use video for audio.

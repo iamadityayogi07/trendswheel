@@ -1,0 +1,206 @@
+=== how-to/fix-google-photos-not-backing-up
+desc+: A monthly check routine is included.
+exc+: A monthly check routine means you notice a stalled backup in weeks, not in years.
+lead+: A monthly check routine further down stops silent failures.
+## A Monthly Check Routine
+Backup failures are silent, so build a small habit. On the first weekend of each month, open the app and read the status line, then open the website on a computer and confirm that photos from the last week appear. Check storage use and note how fast it is growing. Look at the list of backed up folders, since a new camera app or messaging folder may have appeared. This takes five minutes and catches problems while the originals still exist on the phone. If you manage a relative's phone, do it together and write the date on a calendar.
+| Check | What to look for |
+| App status | Complete and recent |
+| Web view | Last week's photos |
+| Storage | Space remaining |
+| Folders | All wanted ones on |
+## When You Change Phones
+Before wiping the old phone, confirm the backup is complete while it is on Wi-Fi and charging. Open the website and check the newest photo's date. Copy videos that were too large to upload to a computer. Sign in on the new phone with the same account and allow the app to show the library; do not assume local copies will transfer by themselves. Keep the old phone for a week, then erase it once you are satisfied.
+## Messaging Media
+Pictures received in chat apps may be saved in separate folders that are off by default. Decide whether you want them, because family photos often arrive that way, while memes can fill storage quickly. If you include a messaging folder, review it now and then. If you exclude it, save the pictures you love to the camera roll or a chosen folder so that they are covered.
+## Understanding Trash and Deletion
+Deleting from the app can also remove the copy in the cloud and, on a synced device, the local file. Items in trash are recoverable for a limited period. Before a big cleanup, export the library or be certain which button you are pressing. People often try to free phone space and accidentally remove the only copy. If you only want to clear the phone, use the option that removes device copies after backup, and verify first.
+## Family Sharing Without Confusion
+Shared albums are convenient but are not a substitute for each person backing up their own library. If one person leaves the album or deletes it, others may lose the view. Save important shared photos to your own library, and ask relatives to do the same. A short explanation at a family gathering can prevent an upsetting loss later, especially for older relatives who assume that seeing a picture means it is safe.
+
+=== how-to/fix-chrome-high-memory-usage-windows
+desc+: A simple before and after measurement proves the fix.
+exc+: A simple before and after measurement shows whether a change truly helped.
+lead+: A before and after measurement further down proves the fix.
+## Measure Before and After
+Open the same set of five pages you use every day. Wait two minutes, then note the total memory in the browser task manager and in Windows. Make one change, restart the browser, reopen the same pages and measure again. A real improvement is visible in numbers, not feelings. Keep a small table so that you can tell which change mattered.
+| Stage | Memory | Note |
+| Baseline | Number | Before changes |
+| Extensions off | Number | Add on cost |
+| Memory saver | Number | Idle tabs |
+| New profile | Number | Profile effect |
+## Pages That Are Simply Heavy
+Video editors, online design tools, large spreadsheets and dashboards with live charts legitimately use a lot of memory. In those cases the goal is to give them room: close other tabs, use a separate window, restart the browser between big jobs and save work often. If a single site grows without limit until it crashes, report it to the site owner with the browser version and the time it took.
+## Startup Surprises
+Some programs install extensions or startup entries that open the browser with extra tabs. Review startup apps in Windows and the on startup setting inside the browser. Remove pages you did not choose. If the browser keeps running in the background after you close it, check the system tray icon and the background apps setting. Each small item adds up on a computer with limited memory.
+## Work and Personal Separation
+Keeping one profile for work with only work tools and another for personal browsing reduces the number of extensions active at once. You can close the profile you are not using, which frees memory immediately. It also reduces the chance that a personal add on reads work pages. This simple separation often helps more than any performance setting and costs nothing.
+## When the Computer Is the Limit
+If memory is eighty percent full with only a few tabs and no unusual programs, the machine may be too small for your work. Check whether memory can be upgraded before buying. Some thin laptops have soldered memory and cannot be expanded. In that case, lighter habits and keeping the browser updated are the practical route until you replace the computer.
+
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+desc+: A log collection step helps support.
+exc+: A short log collection step gives support the facts they need to solve it.
+lead+: A log collection step further down helps if you must contact support.
+## Collecting Logs for Support
+Many games write a crash log in their own folder or in your documents. After a crash, look for recent files with names like log, crash or dump. Copy them elsewhere before restarting the game, since a new session may overwrite them. Record the time of the crash and what you were doing. In Event Viewer, note the application error entry and the faulting module. A support ticket with these items is far more useful than saying the game crashes sometimes.
+| Item | Where |
+| Crash log | Game or documents folder |
+| Event entry | Application log |
+| Driver version | GPU control panel |
+| Specs | System information |
+## A Clean Boot Test
+If crashes persist, start Windows with only essential services using the system configuration tool, hiding Microsoft services before disabling others. Restart and test. If the game runs, enable items in halves until the conflicting one appears. Restore normal startup afterwards. This method finds hidden conflicts from utilities you forgot installing, such as peripheral software or screen recorders, without reinstalling Windows.
+## Laptop Graphics Switching
+Laptops with two graphics chips may run a game on the weaker one. In Windows graphics settings or the driver panel, set the game to the high performance processor. Plug in the charger, since battery modes can reduce performance and cause instability. Update both graphics drivers from the laptop maker, as generic drivers sometimes mismatch the switching system.
+## Stability Testing Without Risk
+If errors mention memory or random different modules, test system memory with the built in diagnostic and monitor temperatures during play. Remove any factory overclock profile in the motherboard setup as a test. A machine that is stable in ordinary work but crashes under load often has heat or power trouble rather than software trouble, and a clean dusty cooler can be enough to fix it.
+## Keeping Games Stable Over Time
+Update drivers deliberately rather than every time a notice appears, keep a note of the version that works, keep free disk space and avoid installing unverified mods. When a game update introduces crashes for many players, wait for a patch and check official forums before making large changes to your system.
+
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+desc+: A sender checklist stops repeat problems.
+exc+: A short checklist for senders stops the same problem from happening again.
+lead+: A checklist for senders further down prevents repeats.
+## A Checklist for Senders
+If people keep reporting damaged files from you, check your own process. Export from the source application rather than renaming a different file. Wait for the save to finish before attaching. Open the exported file once to confirm it displays. For email, keep size within limits or share a link, and avoid sending through apps that recompress documents. When sharing over a chat app, choose the document option rather than a photo option. If you maintain a website, check that downloads serve the correct file type and that login pages are not saved in place of documents.
+| Step | Why |
+| Export from source | Correct format |
+| Open before sending | Catch errors early |
+| Share as document | Avoid recompression |
+| Keep the source | Easy re-export |
+## When Only Some Pages Fail
+A damaged page often fails while others work. Extract the good pages to a new file, then recover the missing content from the original source or a printout. Note which page numbers were lost so that you can request just those. For scanned documents, scanning the missing pages again is usually quicker than repair. Always keep the damaged original until you confirm that the new version is complete.
+## Digital Signatures
+A signed PDF that has been altered or repaired will report that the signature is invalid. Do not treat a repaired copy as legally equivalent. Ask the signer to send the original again. See the signature verification guide for checking authenticity, and keep the untouched file as received in case there is a dispute about what was sent.
+## Protecting Sensitive Documents
+Financial statements, medical reports and identity copies should never be uploaded to a free repair website. Use offline tools on your own machine, and delete temporary copies after recovering. If you must send a damaged private file to a specialist, ask how it will be stored and deleted, and consider removing pages that are not needed for the repair.
+=== how-to/fix-google-photos-not-backing-up
+exc+: It suits Android and iPhone users.
+## When Uploads Stall on One Network
+If backup proceeds at a friend's house but never at home, look at the router. Some routers limit upload speed, block certain traffic or have parental controls that pause large transfers at night. Restart the router, test with a mobile hotspot and check whether the router's own settings include a schedule. A slow upload line can also mean that thousands of photos simply need many nights, so estimate the size of the backlog and your upload speed before concluding it is broken.
+## Large Libraries for the First Time
+A first backup of many years of pictures is a long job. Keep the phone on charge, on Wi-Fi, with the screen settings allowing the app to continue, and be patient. Do not reinstall halfway, which restarts the checking step. Work in stages if your phone struggles: enable the camera folder first, let it finish, then enable other folders. This also shows which folder contains a problem file, because the queue will stall only when you add it.
+## Checking Dates and Organisation
+After a large upload, some pictures may appear with the wrong date because the files carry incorrect information, especially those received from messaging apps. Search by year or by place, correct dates for important events and create a few albums so that they are easy to find. Good organisation makes it obvious when something is missing, which is another way to detect a silent failure early rather than years later when you want to relive a particular day.
+=== how-to/fix-chrome-high-memory-usage-windows
+exc+: No data is deleted.
+## Reading the Numbers Without Confusion
+The browser task manager shows a memory footprint per process, and Windows shows totals that include shared parts, so the figures will not match exactly. What matters is the ranking and the trend. A process that stays steady is normal even if large. One that rises every minute while you do nothing deserves attention. Note the value, wait ten minutes and compare. If several extensions each use a modest amount, together they may exceed any single tab, which explains why a clean profile often feels dramatically faster.
+## Pages That Refuse to Sleep
+Some sites use background activity to show notifications or play media, and memory saver may skip them. Check the list of excluded sites and remove entries you added long ago and forgot. Close pinned tabs you no longer read. A tab for live scores, market prices or chat can refresh all day and consume resources even when hidden. Open it when needed rather than keeping it forever, and you will notice the difference on an older machine.
+## Graphics and Video Pages
+Video calls and playback use graphics memory and processor time. If the computer heats up and the fan runs, lower video quality, close other video tabs and update graphics drivers. For a call, close unrelated tabs first. If the call still stutters, the issue may be the network rather than memory, so test with a wired connection before changing browser settings.
+## When a Crash Page Appears
+An aw snap message often means a tab ran out of memory or a component failed. Reload once, then close other heavy tabs. If it repeats on many sites, run a memory test and check the security software. If only one site fails, clear its stored data and report it to the site owner. Keeping a note of which pages crash helps separate a site fault from a computer fault.
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+desc+: Steps suit most titles.
+exc+: The steps suit most recent and older titles.
+lead+: Work through them in the listed order.
+## Understanding Runtime Libraries
+Games are built with programming tools that depend on small shared libraries. When those libraries are missing or damaged, the game cannot start and names a file in the error. Installing the official redistributable provides the correct set, and repairing it restores files that another program overwrote. Different games need different years of the package, so it is normal to have several installed side by side. Removing old ones to tidy up can break older titles.
+## Laptops and External Monitors
+Crashes that happen only with an external monitor or a particular refresh rate point to the display path. Test with the built in screen, set a standard refresh rate and turn off variable refresh temporarily. Cables and adapters matter too: a weak adapter can cause black screens that look like crashes. Update the dock firmware where one is involved, since it sits between the computer and the screen and is often forgotten.
+## Controller and Audio Devices
+Some crashes occur when a controller or headset connects. Unplug extra devices, test with keyboard and mouse only, then add devices one by one. Virtual audio devices from streaming software can also upset older games. If the problem follows one device, update its driver or choose a different default output before launching the game.
+## A Final Checklist Before Asking for Help
+Confirm that runtimes are repaired, drivers current, files verified, overlays off, clocks at stock and antivirus checked. Then include the exact error, logs and system specification in your request. That list answers the first ten questions a support agent will ask and often reveals the answer while you prepare it.
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+desc+: Steps work offline.
+exc+: Every step can be done offline.
+lead+: All steps can be done offline on your own computer.
+## Understanding Why Files Break
+A PDF keeps a table that tells the reader where each object lives. If a transfer stops early, the end of the file, where that table usually sits, is missing, and the reader cannot find anything. That is why a truncated download produces the same frightening message as real damage, and why downloading again is often the whole solution. Disk errors, sudden power cuts during saving and sync conflicts can also scramble parts of a file.
+## Testing With More Than One Device
+Send a copy to a phone or another computer and open it there. If it works, the original file is fine and your viewer or computer is the problem: update the reader, check memory and remove plug ins. If it fails everywhere, the file itself is faulty and you need a fresh copy or repair. This two device test costs a minute and tells you where to spend your effort.
+## Keeping Good Copies
+For documents that matter, such as contracts, certificates and tax papers, keep the original from the issuer, a second copy on another drive and a cloud copy. Name files clearly with dates. Check once a year that they open. Portals often let you download again, so note where each came from. A simple list of sources turns a damaged file from a crisis into a two minute fetch.
+=== how-to/fix-google-photos-not-backing-up
+desc+: Start today.
+exc+: Start with the account check.
+## If You Use Two Cloud Services
+Many people run a phone maker's cloud beside Google Photos. Running both is fine as a second copy, but it can confuse troubleshooting, because a picture may appear in one gallery and not another. Decide which one is your main backup and note it. Check the other occasionally. Do not assume that because a photo shows in the gallery app it has reached either cloud, since the gallery often displays local files. The reliable test remains viewing from a different device while signed into the same account.
+## Privacy and Sharing Review
+While you are in the settings, review partner sharing, face grouping, location data and who can see shared albums. A backup protects your memories, and it also stores sensitive information about where you have been. Turn off what you do not want, remove old shared links and keep two factor authentication on. If you lend or sell a phone, sign out of the account and reset the device so that nobody inherits your library.
+## Recovery Plan for a Lost Phone
+If the phone is lost tonight, what would you still have. Open the web library now and answer that question honestly. Note the newest date you see. If it is old, fix backup today and copy important local pictures to a computer while the phone is still in your hand. Waiting for a convenient time is how people lose the only copy of a first birthday or a wedding.
+=== how-to/fix-chrome-high-memory-usage-windows
+exc+: Try it on any PC.
+lead+: Allow about fifteen minutes.
+## Keeping Tabs Under Control
+The number of open tabs is often the biggest lever. Before closing many at once, bookmark the group or save it to a reading list so that nothing is lost. Use tab groups for projects and close a group when the project ends. A weekly habit of closing what you no longer read prevents slow build up. Search inside the tab list to find an old page quickly instead of keeping it open in case you need it.
+## Updates and Restarting
+Browsers download updates in the background and apply them on restart, so a browser left running for weeks may miss fixes, including memory leaks already solved. Restart it at least every few days. Save form entries first. Windows also benefits from an occasional restart, which clears leaked memory from other programs that look like browser trouble.
+## Comparing Fairly With Another Browser
+If you consider switching, install the other browser with the same few extensions and open the same pages, then compare memory after ten minutes. A fresh browser with no add ons will always look lighter, which says more about your extensions than about the browser. Choose based on a fair test and on the features you rely on, such as password sync and accessibility tools.
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+exc+: Most fixes are free.
+## Safe Mode and Clean Driver Installation
+When a driver seems badly broken, some users remove it completely before reinstalling, using a dedicated cleanup tool from a trusted source while in safe mode. This is an advanced step: download the correct new driver first, create a restore point and follow the tool's instructions. After reinstalling, apply only the settings you understand. If the crashes continue after a clean driver, the cause lies elsewhere, so do not repeat the process endlessly.
+## Power Settings and Thermal Limits
+Balanced or high performance power modes can affect stability during demanding scenes. On a laptop, use the charger and a performance profile while playing, and make sure the vents are not blocked by a blanket or desk edge. Watch temperatures with a trusted monitoring tool for one session, then close it, since monitoring overlays themselves can cause trouble. Consistently very high temperatures deserve a cleaning and possibly new thermal paste by someone experienced.
+## Writing Down the Working Setup
+Once the game runs, record the driver version, the settings you changed and the runtime packages you repaired. When a later update breaks things, this note gives you a known good state to return to and saves you from trying every fix again from the beginning.
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+exc+: Start with the size.
+## Checking a Folder of Old Files
+If one file failed, others saved at the same time or on the same drive may be affected. Open a few from that folder. If several are damaged, stop writing to that drive, copy what still opens to a safe place and check the drive's health. A pattern of damage points to hardware or a bad synchronisation, not to the documents. Fixing the cause protects the rest of your archive before more files are lost.
+## Scanned and Image Based PDFs
+Scanned documents are pictures inside a PDF. If the structure is damaged, you may still be able to extract the images with a command line tool and rebuild the file. Use a tool that lists embedded images and saves them one by one, then combine them into a new document. Run text recognition afterwards if you need to search it. The result will not be identical, but the content can be preserved.
+## When You Are the Recipient
+Reply politely with the error, the file size you received and which readers you tried. Ask for a fresh export or a link from the original source. Do not forward a damaged file on to others, since that only spreads the confusion. Save the new copy with a clear name and delete the broken one once you have confirmed the replacement opens completely.
+=== how-to/fix-google-photos-not-backing-up
+## Helping Someone Who Is Not Technical
+Explain the idea simply: the phone holds one copy, the cloud holds another, and the picture is safe only when both exist. Show them the status line in the app and agree that a green or complete message is what to look for. Set up the backup together, then check a week later that the newest photos appear on your computer when signed into their account with their permission. Write the steps on a card near their charger.
+## Summing Up
+Check the account, turn on folders, make room, allow background work, unblock the queue, verify elsewhere and keep a second copy. Each step protects the one before it, and together they turn a silent failure into something you would notice within days.
+=== how-to/fix-chrome-high-memory-usage-windows
+exc+: It works.
+## A Sensible Order When Time Is Short
+If you have only five minutes, open the browser task manager, close the largest tab, disable the largest extension and restart the browser. That handles most emergencies. Do the deeper steps later: memory saver, profile test and startup review. A quick rescue keeps your meeting or assignment going, and the thorough pass prevents the same slowdown next week.
+## What Not to Do
+Avoid memory cleaner programs that claim to free RAM. They often force data to disk, which makes the computer slower when you return to it, and some include adverts or worse. Do not disable security features to save memory. Do not delete your whole profile without exporting bookmarks and passwords. Targeted changes based on measurement are safer and give better results.
+## Keeping Notes
+Write down the five items that used the most memory today. Check again in a month. If a new name appears, investigate it early, before it grows into a daily nuisance that you work around by restarting the computer.
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+## Reading Online Advice Carefully
+Forum posts often suggest drastic steps, such as deleting system folders or running unknown repair tools. Prefer advice from the game's developer, the GPU maker or Microsoft. If a fix requires downloading an unfamiliar program or disabling protection permanently, leave it. A careful approach may take longer but avoids turning one broken game into a broken computer. Note the source of any advice you follow so you can undo it if something else stops working.
+## Summing Up
+Read the message, repair official runtimes, update the driver, verify files, remove overlays, check health and collect logs. Working through these in order finds the large majority of launch crashes without reinstalling Windows or the game.
+## A Note for Parents
+If a child is the player, set up the steps once, then explain that asking before downloading anything is the rule. Fake fix videos target young gamers, so a trusted adult should handle any installer. That habit protects the whole household's computer.
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+## Checking Downloads From Portals
+Government, bank and university portals sometimes deliver a file only after a session check. If the session expired, the download may contain an error page with a pdf name. Sign in again, download the file in the same session and avoid right click saving of a link that needs authentication. Where offered, use the portal's own download button. If the portal itself produces a broken file repeatedly, report it, because other users are probably affected too.
+## Summing Up
+Confirm size and type, try other viewers, make a clean copy, use local tools on a duplicate, restore an older version and ask the sender for a fresh export. Most cases end at the second or third step, without any special software at all.
+## Preventing Future Trouble
+When sending important files, confirm receipt and that they open. When receiving them, open each one before archiving. A thirty second check saves a search later.
+=== how-to/fix-chrome-high-memory-usage-windows
+exc+: Simple.
+lead+: No data is lost.
+## Keeping Extensions Honest
+An extension that worked well for years can change after an update or a new owner. If memory use jumps suddenly, look at what updated recently. Read recent reviews in the store and remove anything that now shows adverts or asks for broad new permissions. Keep only the tools you would install again today if you were starting from scratch, which is a useful test to apply twice a year.
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+## Keeping Saved Progress Safe
+Before reinstalling anything, copy your save folder to another drive. Many games keep saves in documents or app data, and some sync to the launcher cloud, but not all. A backup costs a minute and protects weeks of progress. Check that the copy opens or at least has the expected size, then make your changes. If a reinstall replaces settings, restore only the save files and leave old configuration behind if it might be the cause.
+## Knowing When to Stop
+If every step has been tried and only one game crashes while others run well, the fault may be in the game itself. Report it with your logs, check for patches and play something else while you wait. Spending days changing system settings to fix a single title rarely pays off and can create new problems that are harder to trace than the original crash.
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+## Using a Phone to Recover
+If only a phone is available, try the built in viewer, then a well known reader, and save a copy to the device before opening. Some chat apps show a preview that fails while the saved file works. Share the file to a computer when possible, since desktop tools offer more repair options. Do not install unknown converter apps that demand broad storage access for a single document. A trusted reader and a fresh download are safer.
+## A Last Word
+Keep calm, verify first and repair only a copy. That habit protects the only version you have while you work out what went wrong.
+## Keeping a Note of the Source
+When a document matters, note who issued it and how to request it again. A contact name or a portal link saves time when a file fails months later.
+=== how-to/fix-chrome-high-memory-usage-windows
+exc+: Try it today.
+=== how-to/fix-pc-games-crashing-directx-visual-c-errors-windows
+## Sharing What Worked
+Once solved, post the steps and your system details in the game's official forum. The next player with the same error will thank you, and developers can see patterns that help them fix it in a patch. Include the exact message and the single change that resolved it, rather than a long list of everything you tried, so the useful part is easy to find.
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+exc+: It is quick to try.
+## One Habit Worth Adopting
+After saving any important PDF, open it once before closing the application that made it. If it fails, you still have the source and can export again at once. This simple check costs a few seconds and prevents the worst version of this problem, where the only copy turns out to be broken long after the original is gone.
+=== how-to/fix-pdf-wont-open-corrupted-or-damaged
+exc+: Very practical.

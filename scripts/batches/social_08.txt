@@ -1,0 +1,314 @@
+=== social/instagram-story-not-uploading-or-blurry-fix
+title: Instagram Story Not Uploading or Looking Blurry: Fixes That Work
+mt: Instagram Story Not Uploading or Blurry? Fixes That Work
+md: Stories stuck on posting, failing or looking soft? Check network and storage, fix app settings, export the right size and stop repeat upload errors.
+kw: instagram story not uploading, instagram story stuck posting, blurry instagram story, story failed retry, story video size 1080x1920, upload at highest quality instagram
+tags: Instagram; Stories; Upload Problems; Video Quality; Troubleshooting; Creators
+alt: Four-stage story upload fix from checking the connection to cleaning the app, preparing media and posting again
+badge: STORY FIXES
+t1: Story Stuck or
+t2: Blurry? Fix It
+s1: Separate network, app and media faults, then export at the right size
+s2: before posting again.
+card: Network|Connection|Switch Wi-Fi|No VPN|Check outage
+card: App|Clean State|Update|Clear cache|Free space
+card: Media|Right Format|9 by 16|1080 wide|Short clips
+dt: Story Upload Repair Path
+dsub: Test the network, refresh the app, prepare media and repost once
+step: 1. Test|Try another network|and another file|Fault Located
+step: 2. Refresh|Update app and clear|temporary data|App Healthy
+step: 3. Prepare|Vertical 1080 by 1920|without recompression|Sharp Source
+step: 4. Post|Upload once and wait|on a steady link|Published
+take: Test with a plain photo first to learn if the problem is the app or the file.
+desc: A Story that hangs on posting, shows a retry button, or appears blurry after upload is frustrating, especially when an event or product launch cannot wait. This guide separates connection, application, and media problems, shows how to test each one, explains high quality upload settings, gives safe export dimensions and formats for photos and video, covers sticker, music, and link failures, account limits, and server outages, and ends with a posting routine that keeps your Stories sharp without repeatedly reinstalling the app or losing your drafts.
+exc: Most Story problems are simple once you know which layer is at fault. A quick test with a plain photo tells you whether the app can upload at all. From there this article works through network settings, storage and cache, the format of your file and the quality option hidden in settings, with a short checklist for creators and small businesses who post daily and need predictable results.
+---
+If an **Instagram Story will not upload**, switch between Wi-Fi and mobile data, turn off any VPN, free some storage, update the app and post a **plain photo** as a test. If it works, the problem is your file or a sticker. Export video as **vertical 1080 by 1920, MP4**, keep clips short and turn on the option to **upload at highest quality** where available. Blurry results usually come from small or repeatedly compressed media. If nothing uploads, check whether the service has an outage before reinstalling.
+## Find Which Layer Is Failing
+Post a plain camera photo with no stickers or music. If it uploads, the app and network are basically fine. If it fails on two networks, the app or account is the suspect. If only one video fails, the file is the cause. Changing one thing at a time saves effort.
+| Test result | Likely cause | Next step |
+| Plain photo fails | App, network or account | Change network |
+| Photo works, video fails | Format or length | Re export |
+| Works on one network | Connection | Fix that network |
+| Fails for many users | Service outage | Wait |
+## Network Checks
+Weak signal stalls uploads halfway. Move closer to the router or switch to mobile data. Disable VPNs and private DNS temporarily. Data saver settings may block large uploads, so review both the app's data saver and the phone's background data restriction.
+## App and Phone Checks
+Update Instagram from the official store and restart the phone. On Android clear the app cache in settings, which does not sign you out. Free at least a couple of gigabytes, because the app creates temporary files while processing. On iPhone, offload and reinstall if cache problems persist, after noting your login details.
+## Stuck on Posting
+If a Story sits at sending, keep the app open and the screen awake. Force closing may lose the draft. If it shows a retry option, tap it once on a stable connection. Saved drafts help: save your edited Story to the phone before posting when the content is important.
+## Why Stories Look Blurry
+The service compresses uploads. Starting with a small image, a screenshot of a screenshot or a file received through a messaging app gives it little to work with. Photos with fine text suffer most. Export at full vertical resolution and avoid adding a tiny background.
+## Upload Quality Setting
+In the app settings, look for media quality or data usage and enable uploading at the highest quality. Menu names change between versions. It increases data use but reduces softness.
+!fig Test the network, refresh the app, prepare the media and post once.
+## Export Settings
+Use a vertical canvas of 1080 by 1920, keep text away from the very top and bottom where interface elements sit, export video as MP4 with common codecs and avoid unusual frame rates. Long videos are split into segments. Our [[apps:best-free-video-editors|free video editor guide]] lists tools for this.
+## Music, Stickers and Links
+If an upload fails only with a particular song or sticker, remove it. Some features are limited by region or account type. Link stickers require a valid address. Try posting without extras and add them one at a time.
+## Account Limits and Flags
+Many actions in a short time can trigger temporary blocks. If you see an action limit notice, stop and wait, and read [[social:instagram-action-blocked-try-again-later|the action blocked guide]]. Check the account status area for warnings about content.
+## Server Outages
+When many people report trouble simultaneously, wait. Reinstalling during an outage only adds login work. Look for official status updates or reliable outage reports.
+## Business and Creator Posting Tools
+If you schedule Stories through a business tool, check the connection to the page and that the tool is authorised. Posting directly from the phone is a useful test. Revoke old integrations you do not use.
+## A Posting Routine
+Prepare media at home, export once, save to the gallery, check the file plays, post on Wi-Fi and view the result from another account. If it looks soft, fix the source rather than reposting the same file repeatedly.
+## When Reinstalling Is Sensible
+Only after noting your login and two factor method, so you are not locked out. Reinstall from the official store, log in, post a test photo.
+## Protect Your Account While Troubleshooting
+Avoid apps that claim to upload Stories in high definition but ask for your password. They risk account takeover. Use only the official app and known business tools.
+## Sharp Text Tips
+Use large fonts, high contrast and leave margins. Small thin text will blur after compression. Test on a second phone.
+## Video From Other Platforms
+Downloading a clip from another app often adds watermarks and recompression. Edit from your original camera file instead.
+## A Short Summary
+Test plain, change network, refresh app, free space, export vertical, enable high quality and avoid password based tools.
+## If You Still Cannot Post
+Record the error text, app version, phone model and time, then report through the in app help option. A screenshot helps support.
+## Sharing to Other Places
+If you also share the Story to a connected account and that fails, post to Instagram alone first, then share separately.
+## Scheduled Events
+For launches, upload a rehearsal Story to close friends the day before, so you discover problems with time to spare.
+## Related Guides
+See [[social:instagram-reels-upload-stuck|Reels upload fixes]], [[social:instagram-messages-not-sending|DM sending problems]], [[social:instagram-close-friends-story-privacy|Close Friends privacy]] and [[how-to:fix-android-mobile-data-not-working|mobile data fixes]].
+???
+Why is my Story stuck on posting? :: A weak connection, low storage or an app fault is usual.
+Why does it look blurry? :: Small or recompressed source media and compression are common causes.
+What size should I use? :: A vertical canvas of 1080 by 1920 pixels works well.
+Does a VPN affect uploads? :: It can slow or block them, so test with it off.
+Will clearing cache log me out? :: On Android it normally does not.
+Are upload booster apps safe? :: Avoid any that ask for your password.
+
+=== social/telegram-spam-limited-account-cannot-message-fix-appeal
+title: Telegram Says Your Account Is Limited: Why You Cannot Message and What to Do
+mt: Telegram Account Limited? Fix Spam Restrictions Safely
+md: Telegram says you can only message contacts? Learn why spam limits happen, check status with the official bot, appeal calmly and avoid repeat restrictions.
+kw: telegram account limited, telegram cannot send messages, spambot telegram appeal, telegram only mutual contacts, telegram group posting restricted, telegram spam report
+tags: Telegram; Spam Limits; Appeals; Account Restrictions; Messaging; Safety
+alt: Four-stage Telegram restriction recovery from checking status to reviewing behaviour, appealing and posting carefully
+badge: TELEGRAM LIMITS
+t1: Telegram Account
+t2: Limited? Read This
+s1: Check the official status bot, understand the cause, appeal honestly and
+s2: change the habits that triggered it.
+card: Check|Official Status|Verified bot|Read notice|Note expiry
+card: Appeal|Explain Honestly|Short message|No repeats|Wait
+card: Change|Safer Habits|No cold DMs|Ask consent|Slow joining
+dt: Restriction Recovery Flow
+dsub: Confirm the limit, understand why, request review and behave carefully
+step: 1. Check|Ask the official bot|about your status|Facts Known
+step: 2. Review|Think about messages|and groups joined|Cause Found
+step: 3. Appeal|Send one honest and|polite explanation|Request Sent
+step: 4. Adjust|Message only people|who expect you|Fewer Flags
+take: Limits mostly follow reports from strangers who did not expect your message.
+desc: Seeing a notice that you can only message mutual contacts, or finding that your posts vanish from groups, usually means Telegram has applied an anti spam limit. This guide explains what the restriction covers, how to check it with the official status bot, why reports from strangers trigger it, how long it can last, how to write an appeal, how to tell a real notice from a scam bot, what group owners can do, and which habits reduce the chance of being limited again while your account stays usable.
+exc: Restrictions can surprise people who never meant to spam, for example a seller replying to many enquiries or someone who messaged members of a shared group. This article shows how to confirm the limit through official channels, what you can still do while it lasts, how to describe your situation to reviewers without exaggeration and how to run announcements or outreach in ways that respect recipients and are less likely to be reported.
+---
+If Telegram says you are **limited**, check your status with the official **SpamBot** account, which carries a verified mark, and read what it says about the duration. You can usually still chat with **mutual contacts**. If you believe it is a mistake, use the appeal option in that bot and explain briefly and honestly. Do not create new accounts or keep trying to message strangers. Beware of fake bots and people offering to remove limits for money, and never share your login code or two step password.
+## What the Limit Does
+An anti spam restriction commonly stops you from starting chats with people who do not have you as a contact and from posting or inviting in some public groups. Your existing conversations, saved messages and channels you own usually remain. The exact scope can differ, so rely on the text shown to you.
+| Activity | Often still works | Often blocked |
+| Chat with mutual contacts | Yes | No |
+| Message strangers | No | Yes |
+| Post in some public groups | Sometimes | Often |
+| Read channels | Yes | No |
+## Why It Happens
+When recipients press report spam on your message, moderators and automated systems weigh it. Sending the same text to many people, adding members to groups without asking, joining dozens of groups quickly, promoting links and using automation tools all raise the risk. A new account doing these things is especially likely to be flagged.
+## Check Your Status Properly
+Search for the official bot by its exact username and confirm the verification mark. Start it and read the response. It will state whether limits apply and sometimes when they end. Do not trust bots with extra characters or look alike names, and never enter your password into one.
+## How to Appeal
+If the bot offers an option to submit a complaint, choose it and explain in two or three sentences: who you usually message, what may have been reported and that you understand the rules. Do not send many messages. A calm, factual appeal reads better than an angry one.
+!fig Check the status, find the cause, appeal once and change outreach habits.
+## While You Wait
+Continue talking with contacts, post in your own channel and ask people who want to reach you to message first. If someone starts the chat, you can usually reply. Do not test the limit repeatedly.
+## Ask Contacts to Add You
+Where mutual contact matters, a friend can save your number and you save theirs. This allows normal conversation without waiting. Share your username through another channel so that people can find you willingly.
+## Group Owners and Admins
+If members cannot post, check group permissions and slow mode first, since a restriction may be a group setting rather than an account limit. Admins can see member restrictions in the group management area. See our [[social:telegram-business-bots-chat-folders|shared links and folders guide]] for related safety.
+## Sellers and Small Businesses
+Let customers start the chat through a link on your website. Offer a channel for announcements that people subscribe to voluntarily. Avoid copying numbers from groups and messaging them. Get consent and offer a way to stop.
+## Scam Warning Signs
+Messages that claim your account will be deleted unless you verify through a link are a common theft method. Telegram does not ask you to log in on a random site. If you entered a code somewhere, sign out other sessions in settings and change your two step password at once.
+## Secure the Account
+Turn on two step verification, review active sessions and hide your phone number from strangers. If spam was sent without your knowledge, someone else may have access. Follow our [[social:how-to-secure-telegram-account|Telegram security guide]].
+## How Long It Lasts
+Temporary limits can end after a set period, while repeated reports may lead to longer ones. There is no guaranteed way to shorten them. Waiting and behaving carefully is often all that is needed.
+## Avoid Workarounds
+Buying accounts, using automation to evade limits or mass inviting through tools risks a permanent ban of accounts connected to the same number or device.
+## Better Outreach Habits
+Write to people who asked you, personalise each message, keep volume low and stop when someone does not reply. Share value in groups where rules allow promotion, and read those rules first.
+## If You Think Your Account Was Misused
+Ask contacts whether they received odd messages, review connected bots and revoke any authorisations you do not recognise. See [[social:telegram-bot-token-scams|bot token and authorisation scams]].
+## Keeping Records
+Note the date the limit began, the text of the notice and your appeal. It helps you avoid sending duplicate requests and shows patterns if it returns.
+## When to Seek Other Contact
+If your business depends on reaching people, keep an email list and website contact form. A single messaging app should never be your only channel.
+## For Community Organisers
+Invite people with a link they choose to open instead of adding them directly. Explain what they will receive and how often.
+## Worked Example
+A tutor joins a large study group and sends the same advert to forty members. Several report it, and the account is limited. The fix is to stop, appeal honestly, then create a channel, post the link once where rules allow and let students join by choice.
+## A Short Summary
+Confirm the limit with the official bot, appeal once if unfair, wait, secure your account and message only people who expect to hear from you.
+## Related Guides
+Also read [[social:telegram-login-code-not-received|login code recovery]], [[social:telegram-gift-stars-ton-airdrop|gift and airdrop scams]] and [[social:how-to-stop-random-people-adding|stopping unwanted group adds]].
+???
+Why can I only message contacts? :: An anti spam limit is usually applied after reports or unusual activity.
+How do I check the status? :: Use the official verified status bot and read its reply.
+Can I appeal? :: If the bot offers it, send one short and honest explanation.
+How long does a limit last? :: It varies, and repeated reports can extend it.
+Should I create a new account? :: No, that can lead to stronger action.
+Can someone remove it for a fee? :: No genuine service does, so treat offers as scams.
+
+=== social/bulk-delete-or-hide-old-tweets-posts-before-job-search
+title: Clean Up Old Social Posts Before a Job Search: Delete, Hide or Archive Safely
+mt: Clean Up Old Social Posts Before a Job Search Safely
+md: Applying for jobs? Audit old posts, photos, likes and replies, limit who sees them, archive instead of deleting and keep a copy of your data first.
+kw: delete old tweets, clean up social media before job search, limit past facebook posts, archive instagram posts, remove old likes, online reputation audit
+tags: Online Reputation; Job Search; Privacy; Facebook; Instagram; X
+alt: Four-stage social cleanup from exporting data to auditing posts, restricting or deleting and checking search results
+badge: REPUTATION
+t1: Clean Old Posts
+t2: Before Applying
+s1: Back up first, audit what strangers can see, then restrict, archive or
+s2: delete with intent.
+card: Back Up|Keep a Copy|Request export|Save photos|Check files
+card: Audit|See as Public|Logged out view|Search name|Tagged items
+card: Act|Limit or Remove|Audience change|Archive|Delete
+dt: Social Cleanup Workflow
+dsub: Export, review what is public, change visibility and verify from outside
+step: 1. Export|Download your data|before changes|Copy Safe
+step: 2. Audit|View profiles while|logged out|Risks Listed
+step: 3. Adjust|Restrict, archive or|delete items|Exposure Down
+step: 4. Verify|Search your name and|recheck monthly|Stays Clean
+take: Archive when in doubt, because deletion usually cannot be undone.
+desc: Recruiters, clients, and admissions teams often look people up, and an old joke or heated reply can be read without its context. This guide shows how to download a copy of your data, review what strangers see on Facebook, Instagram, X, and LinkedIn, limit past posts, archive photos instead of destroying them, remove likes and tags, handle search results and cached copies, avoid risky bulk deletion tools, and set up privacy defaults so future posts stay where you intended, without pretending to be someone you are not.
+exc: A careful cleanup protects your reputation without erasing your memories. This article sets out a practical order: back up, look at your profiles from outside, decide what to hide, archive or delete, then check search engines. It explains the differences between those three actions, warns about third party apps that ask for full account access and suggests a realistic schedule that takes one or two evenings instead of an endless scroll through years of posts.
+---
+Before a job search, **download your data**, then view your profiles while **logged out** to see what strangers see. Restrict old posts to friends, **archive** photos you may want back, **delete** only what you are sure about and remove tags and public likes that could mislead. Search your full name and check images. Avoid bulk tools that ask for your password. Finally set your default audience to private or friends and review every few months. A tidy, honest profile is the goal, not an empty one.
+## Decide What You Are Protecting
+List what matters: photos of parties, political arguments, complaints about former employers, private family details, your address, school uniforms in children's pictures. Ask whether a stranger could misread each item. This focus stops you from deleting everything out of worry.
+## Back Up First
+Request a data export from each service and store it on your own drive. Exports can take hours or days, so start early. Check that photos and posts open. Our [[social:how-to-download-your-data-from-instagram|data download guide]] lists where to find the option.
+## See Yourself as a Stranger
+Open a private browser window and search your profile. On Facebook, the view as option shows the public view. On Instagram, check whether the account is public. On X, look at replies and likes. Write down anything you would not want a manager to read.
+| Platform | Hide option | Permanent option |
+| Facebook | Limit past posts | Delete |
+| Instagram | Archive | Delete |
+| X | Protect posts | Delete |
+| LinkedIn | Edit visibility | Delete activity |
+## Facebook
+Use the limit past posts control to change public posts to friends in one action. Review tagged photos and remove tags or ask the poster to delete. Hide your friends list and old profile pictures. Our [[social:facebook-profile-lock-audience|audience selector guide]] covers these controls.
+## Instagram
+Archive posts to hide them from your grid while keeping them for yourself. Clean up highlights, remove old comments you wrote and check which accounts you follow if your following list is public. A private account limits new viewers to approved followers.
+## X
+Protecting posts hides them from people who do not follow you. Deleting is permanent. Review replies, which often hold the sharpest wording, and likes, whose visibility rules have changed over time. Check the current settings rather than assuming.
+## LinkedIn
+Employers look here first. Edit your headline, remove stale posts and comments that do not represent you, and decide whether your activity broadcasts to your network. See [[social:linkedin-public-profile-scraping-defense|public profile settings]].
+!fig Back up, audit as a stranger, adjust visibility and verify from outside.
+## Search Engines
+Search your name in quotes, your username and your email. Removing the original post is the first step; the search result may take time to update. Search engines offer removal tools for some outdated or personal information. Sites that copied your post need separate requests.
+## Screenshots and Copies
+Anyone may already have saved something. Cleanup reduces visibility, not history. If something could cause a genuine problem, prepare a short honest explanation instead of hoping nobody saw it.
+## Bulk Deletion Tools
+Many services promise to wipe posts automatically. They require broad account permission, may break platform rules and can trigger locks. If you use one, research it, grant the minimum access and revoke it afterwards. See [[social:remove-third-party-apps-google-facebook|removing app access]].
+## Work in Batches
+Do one platform per session. Start with the most visible: profile photo, bio, pinned posts, then last two years, then older. Stop after an hour to avoid careless deletions.
+## Do Not Over Sanitise
+A profile with nothing on it can look odd. Keep respectful posts about your interests, projects and volunteering. Authentic content helps more than silence.
+## Set Better Defaults
+Change the default audience for new posts, require approval for tags and limit who can comment or message. Turn off location on new posts.
+## Old Accounts
+Forgotten profiles on forums or older networks can surface in search. Log in and delete or anonymise them, or request removal. See [[social:data-broker-opt-out-truecaller|people search removals]].
+## If Something Harmful Remains
+Ask the poster politely, report content that breaks rules and consider legal advice for defamation. Keep evidence.
+## Make It a Habit
+Set a reminder every six months. Ten minutes of checking prevents a long evening before your next interview.
+## A Short Summary
+Export, view as a stranger, limit or archive first, delete sparingly, search your name and set private defaults.
+## Before Students Apply
+Young people applying for admissions can do the same exercise with a parent, focusing on privacy and safety rather than judgement.
+## Related Guides
+See [[social:how-to-protect-your-privacy-on-social-media|social privacy basics]] and [[social:doxxing-osint-defense-checklist|what strangers can find about you]].
+???
+Should I delete or archive? :: Archive when unsure, delete only when certain.
+Can recruiters see private posts? :: Generally not, but copies and screenshots can exist.
+Are bulk delete apps safe? :: They need broad access, so use caution and revoke it later.
+Does deleting remove search results? :: Not instantly, and copies elsewhere may remain.
+Should I remove everything? :: No, a modest honest profile usually looks better.
+How often should I check? :: Every six months and before important applications.
+
+=== social/pig-butchering-investment-romance-scam-warning-signs-recovery
+title: Investment Romance Scams on Social Apps: Warning Signs and What to Do
+mt: Pig Butchering Scam: Warning Signs and What To Do Now
+md: A new online friend wants you to invest? Learn the pig butchering scam pattern, the red flags, how to stop safely, report fast and support a relative.
+kw: pig butchering scam, investment romance scam, crypto trading app scam, wrong number text scam, fake trading platform withdraw, report investment fraud
+tags: Scams; Investment Fraud; Romance Scams; Crypto; Reporting; Family Safety
+alt: Four-stage scam response from spotting warning signs to stopping payments, preserving proof and reporting quickly
+badge: SCAM ALERT
+t1: Investment Romance
+t2: Scams: Red Flags
+s1: Recognise the slow grooming, stop paying, keep the records and report to
+s2: your bank and police quickly.
+card: Spot|Warning Signs|New friend|Guaranteed gains|Withdraw fees
+card: Stop|No More Money|Cut payments|Do not warn them|Save chats
+card: Report|Act Quickly|Bank first|Police portal|Exchange
+dt: Scam Response Path
+dsub: Recognise the pattern, stop paying, record evidence and report without delay
+step: 1. Recognise|Friendly stranger and|easy profit talk|Alarm Raised
+step: 2. Stop|Send nothing, not even|a fee to withdraw|Loss Capped
+step: 3. Record|Chats, addresses and|receipts saved|Proof Ready
+step: 4. Report|Bank, police and the|platform|Trace Started
+take: A fee to unlock your own money is a clear sign of fraud.
+desc: A stranger who becomes a close friend or partner online and then introduces a profitable trading app may be running what is often called a pig butchering scam. This guide explains how the long grooming works, the warning signs in messages, apps, and withdrawals, what to do the moment you suspect it, how to report quickly to banks, police, and exchanges, why paid recovery offers are usually a second fraud, and how to talk to a parent or friend who is being drawn in without pushing them away.
+exc: These schemes succeed because they feel like a relationship before they feel like a financial offer. Victims include educated, careful people. This article describes the stages in plain language, shows the questions that expose a fake platform, sets out a calm action list for the first day and gives families a way to help that protects dignity. It does not promise that money can be recovered, but speed improves the chances.
+---
+If someone you met online is pushing you to **invest**, especially in crypto or a trading app they suggest, **stop sending money**. Do not pay any fee, tax or deposit to withdraw. Save chats, wallet addresses, bank details and screenshots, contact your **bank** immediately to try to hold payments, then report to police or your national cyber portal (in India, call **1930** and use cybercrime.gov.in). Do not tell the scammer you have reported. Ignore anyone offering recovery for a fee. You are not foolish: these operations are professional.
+## How the Pattern Unfolds
+It often starts with a wrong number text, a dating match or a friendly comment. Weeks of warm conversation follow, with photos of an attractive lifestyle. Then comes casual talk of a relative who trades well. You are invited to try a small amount, you see a fake profit and even withdraw a little. Confidence grows, deposits increase and then withdrawals are blocked by new fees.
+| Stage | What you see | Purpose |
+| Contact | Friendly stranger | Start trust |
+| Grooming | Daily affection | Lower guard |
+| Trial | Small profit | Prove it works |
+| Escalation | Bigger deposits | Take more |
+| Block | Fees to withdraw | Final extraction |
+## Red Flags in Messages
+They avoid video calls or keep them very short, move you to a private app, speak of guaranteed returns, ask you to keep it secret and create urgency about a market window. Stories about emergencies that require your money are another variant.
+## Red Flags in the App
+A trading app installed from a link rather than an official store, a website with a slightly odd address, balances that only rise, customer service that asks for extra payments and payments to personal accounts or unfamiliar wallets all point to a fake platform. Real investments do not require you to pay a fee to get your own money.
+## Questions That Expose It
+Is the firm registered with a financial regulator you can check yourself. Can you find the company independently rather than through their link. Why must payment go to a person. Honest offers survive these questions.
+## Stop and Contain
+Make no further payments, even if they threaten that you will lose everything. Do not install any remote access app they suggest. Change passwords on banking and email, and remove any device or app they controlled. See [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|steps after a suspicious link]].
+!fig Spot the pattern, stop payments, save evidence and report to bank and police.
+## Preserve Evidence
+Screenshot the profile, every message, the app screens, transaction receipts, account numbers, wallet addresses and website links. Export the chat if possible. Write a timeline with dates and amounts. Do not delete the conversation out of embarrassment.
+## Report Quickly
+Call your bank and ask whether transfers can be frozen. In India the 1930 helpline exists for fast financial fraud reporting. File a written complaint with the police or cyber cell and include your timeline. Report the profile on the platform where you met, and the exchange if crypto moved. See our [[how-to:report-online-fraud-1930-cybercrime-portal|reporting guide]].
+## What Recovery Really Looks Like
+Sometimes banks freeze funds that have not left, and investigators can trace some flows. Often money moves quickly and is hard to retrieve. Be realistic, keep following up and keep case numbers.
+## Recovery Scams
+After a loss, people appear claiming to be investigators, lawyers or hackers who can get funds back for a fee. They found you because you were targeted. Do not pay upfront.
+## Helping a Loved One
+Avoid ridicule. Ask to see how the platform works together. Say I am worried because these are the signs, and check the company with them. Encourage them to delay the next payment by a day. Offer to sit with them while they call the bank.
+## Emotional Impact
+Losing money and a relationship at once is painful. Shame stops people from seeking help. Speak to someone you trust and consider a counsellor. If you feel unsafe or hopeless, contact emergency services or a crisis line.
+## Protect Your Identity
+If you shared identity documents, watch for new accounts opened in your name, check credit reports where available and tell your bank.
+## Prevention Habits
+Be sceptical of unsolicited messages that turn to money. Never invest on the advice of someone you have not met. Verify firms through official regulator lists. Talk to family before large transfers.
+## A Note for Families
+Agree a rule that any investment above a set amount is discussed first. It protects everyone without judging anyone.
+## If You Are Still Unsure
+Pause for forty eight hours and ask a neutral person. A real opportunity will still exist. A scam will push harder.
+## A Short Summary
+Stop paying, gather proof, call the bank, report, ignore recovery offers and get support.
+## Related Guides
+Read [[social:whatsapp-job-task-part-time-review-scams|task and job scams]], [[social:deepfake-voice-cloning-family-emergency|voice cloning scams]] and [[social:detecting-fake-social-media-accounts|spotting fake accounts]].
+???
+What is pig butchering? :: A slow grooming scam that leads victims into fake investments.
+Should I pay a withdrawal fee? :: No, that is a common final extraction step.
+Can I get money back? :: Sometimes if reported fast, though there is no guarantee.
+Are recovery services genuine? :: Many are scams, especially those asking for upfront payment.
+Should I confront the scammer? :: No, gather evidence and report instead.
+How can I help a relative? :: Stay calm, check the facts together and involve the bank early.

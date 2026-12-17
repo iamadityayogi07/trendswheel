@@ -1,0 +1,212 @@
+=== apps/best-free-sms-backup-restore-apps-android
+desc+: It also includes a practice restore.
+exc+: A practice restore on a spare phone shows whether your file actually works before you need it.
+lead+: A practice restore, described below, proves the file works before you depend on it.
+## Practising a Restore
+A backup is only proven when you restore it. If you have an old phone, copy the file to it, restore without your SIM and check that threads appear. You will learn which settings must change and how long it takes. If you have no spare device, restore a small export containing only a few test messages and confirm they appear. Either way, note the steps and keep them with the file. During a real emergency you will be under pressure, and a written routine prevents mistakes such as leaving the backup app as default or overwriting the good file with an empty export.
+## Scheduling Without Surprises
+Automatic schedules are convenient but can silently fail when permissions are revoked or storage fills. Check once a month that the latest file has today's size and date. Keep a few older copies, so that a corrupted or empty new file does not replace your only good one. Delete the oldest when you have several healthy ones. If the app offers cloud upload, decide whether you accept that, and use encryption with a password you will remember.
+## Handling Sensitive Threads
+Some conversations contain addresses, health details or financial information. Exporting all of them copies that data into a file that may be easier to steal than the phone itself. If you only need certain threads as evidence, export those and leave the rest. Before sharing a file with police or a lawyer, ask what format they prefer and how to send it securely.
+## Old Phones and Storage
+Before recycling an old phone, restore or export anything you need, then perform a factory reset after removing accounts. An old phone left in a drawer with messages intact is a privacy risk, especially if it is later given away. Check the restored copy first, then erase the old device.
+
+=== apps/best-free-contacts-cleanup-merge-apps-android
+desc+: A monthly habit keeps it tidy.
+exc+: A monthly five minute habit keeps the list tidy after the first cleanup.
+lead+: A monthly habit further down keeps the list tidy.
+## A Monthly Five Minute Habit
+Once a month, open merge suggestions and review any new pairs, delete numbers that failed recently, add names to entries that are just numbers and check the default save account. Doing this regularly prevents a huge cleanup later. Put a recurring reminder in your calendar. When someone gives you a new number, update the existing entry rather than creating a new one, and add a note about where you met if the name alone will not help you remember.
+## Deciding Which Data to Keep
+When merging, one entry may hold an old address while another holds the correct birthday. Open both and copy good details into the surviving entry before joining them. For family members with several numbers, label each as mobile, work or old. Remove duplicated emails. Clear labels help when a call or message app asks you to choose which number to use.
+## Business Contacts
+If you keep client numbers, add the company name and a consistent format. Do not mix personal notes that you would not want a colleague to see. If your phone syncs contacts to a work account, understand who can view them. Export a separate list if the business needs one, and follow your organisation's data rules.
+## When a Merge Goes Wrong
+If two different people become one entry, split them if the tool offers unlink, or restore from the export you made before. Account services sometimes keep a recent history of changes that can be undone, so check there first. Act soon, because later changes make restoration harder.
+
+=== apps/best-free-offline-language-learning-apps-android
+desc+: A sample week is included.
+exc+: A sample week shows how to fit the pieces into ordinary days without a timetable.
+lead+: A sample week further down shows how to fit the pieces together.
+## A Sample Week
+Monday: review cards and listen to one short clip twice. Tuesday: review and read two pages, noting five words. Wednesday: review and shadow a dialogue aloud. Thursday: review and write three sentences about your day. Friday: review and listen again to Monday's clip, noticing what is easier. Saturday: a longer session with a film scene or article and a summary in your own words. Sunday: rest or light review. Adjust the days to your life; the point is variety with a steady core of review.
+| Day | Focus | Minutes |
+| Mon | Listening | 15 |
+| Wed | Speaking | 15 |
+| Fri | Re-listen | 15 |
+| Sat | Long input | 30 |
+## Making Cards That Work
+Put one idea on each card. Use a sentence rather than a single word, include audio where you can and add a picture that means something to you. Cards you find hard should be rewritten, not repeated endlessly. Delete cards that no longer matter. A smaller deck you enjoy reviewing beats thousands you avoid.
+## Learning From Mistakes
+Keep a page of errors you repeat. Once a week, pick two and study a short explanation with examples, then make a card. Tracking mistakes turns vague weakness into specific practice and shows progress when they stop appearing.
+## Finding Free Materials
+Libraries, public broadcasters and open education projects offer audio and texts. Check licences before redistributing. Download while on Wi-Fi and organise by level. Avoid sites that ask you to install unknown players to access content.
+
+=== apps/best-free-screen-to-gif-recorder-tools
+desc+: A pre share checklist is included.
+exc+: A short pre share checklist stops private information from slipping into a clip.
+lead+: A pre share checklist further down stops private details slipping out.
+## A Pre Share Checklist
+Play the clip once at normal speed, then step through frame by frame where possible. Look for email addresses, account names, notification popups, bookmarks bars, browser tabs, file paths and tokens in address bars. Check that the file size fits the place you are posting it. Confirm that the first frame makes sense on its own, since some viewers see a still before it plays.
+| Check | Reason |
+| Tabs and bookmarks | Personal interests |
+| Notifications | Private messages |
+| Addresses and keys | Account risk |
+| First frame | Preview clarity |
+## Making Instructions Understandable
+A viewer may not know where to look. Start with a short pause on the initial screen, move the cursor deliberately, highlight clicks and end on the result. Add a number label for multiple steps. Keep the loop point clean so that the repeat does not confuse. Provide the steps in text underneath for those who cannot watch or who want to follow at their own pace.
+## Keeping a Reusable Workflow
+Set the capture size, frame rate and colour limit once and save a preset. Name files by topic and date. Store source recordings if you expect to update the clip when the interface changes, since re recording from scratch is slower than editing. Delete old clips that show outdated screens, as they cause confusion.
+## Choosing Video Instead
+If the clip exceeds about fifteen seconds or the file becomes large, export a short video. Most chat and documentation systems play it inline with controls, and viewers can pause on a step. A silent captioned video often serves instructions better than a long loop.
+=== apps/best-free-sms-backup-restore-apps-android
+desc+: Privacy tips included.
+exc+: It is meant for anyone replacing, repairing or selling a phone who cannot afford to lose a message thread.
+## Understanding What the File Contains
+An exported message file is usually plain structured text, often XML or JSON. Each entry records the other number, the time, the direction and the full message body. Call log exports add duration and whether the call was missed. If pictures are included, they may be stored as long encoded blocks that make the file much larger. Because the format is readable, anyone who gets the file can search it for bank names, addresses and codes. Treat it like a diary. If the app offers password protection, turn it on, and store the password in a password manager. A forgotten password usually means the backup cannot be opened at all.
+## Restoring Without Duplicates
+Restoring onto a phone that already holds some messages can create doubles. Good apps detect identical entries, but not all do. The cleanest approach is to restore soon after setting up the new phone, before the SIM has received much. If duplicates appear, do not delete threads in a hurry. Check whether the app has a duplicate option, or clear the messaging app's data and restore once more from your file. Keep the original file untouched while you experiment.
+## Why Messages Sometimes Go Missing
+Several things cause gaps. The export may have been limited to a date range or selected contacts. The phone may have run out of storage while writing the file. Chat style messages sent over data may be held by a different system from ordinary texts. Some makers store private or hidden messages separately. After exporting, compare the count of conversations shown by the app with what you expect, and open a few very old and very recent threads in the preview before wiping anything.
+## Moving Between Phone Brands
+Messages generally restore across Android brands because the underlying store is common, but the messaging app may display them differently. Group conversations can split into individual threads, and attachment support varies. Check important groups after the move. If you use a manufacturer's transfer tool, run it first and then use your export only to fill what is missing, rather than restoring both and doubling everything.
+## A Short Routine Before Any Reset
+Export messages and call logs, copy the file off the phone, open the folder on the computer and confirm the size is reasonable, then reset. Never reset while the only copy lives on the same phone. This simple order prevents the most painful mistake of all, which is discovering afterwards that the backup was erased along with everything else.
+=== apps/best-free-contacts-cleanup-merge-apps-android
+desc+: Safe steps included.
+exc+: It is meant for anyone whose phone, email account and SIM have each been collecting the same people for years.
+lead+: Work slowly the first time, because a careless automatic merge is harder to undo than a messy list is to tidy.
+## Finding Where Each Copy Lives
+Open a duplicated person and look for the account label shown on the entry or in its details. In Google Contacts you can filter by account or label, and many phone apps let you choose which accounts to display. Turn accounts on one at a time and watch the duplicates appear. This shows the real source. If the second copy comes from an email account you added years ago, the fix is to stop that account syncing contacts, not to merge forever. Write down which accounts you keep before changing anything.
+## Cleaning Up a Very Large List
+With hundreds of entries, work in passes. First remove obvious junk such as entries with no number or email. Second, accept suggestions where both the name and the number match exactly. Third, review partial matches, where the name is similar or a number differs. Last, label what is left, such as family, work and services. Stop after each pass and check that important people still appear. Doing it in stages means that an error affects a small group and is easy to spot.
+## Shared Family Numbers
+Households often share a landline, and two relatives may be listed with it. Automatic merging can join them into one person with two names. Refuse such suggestions. Give each person their own entry, and put the shared number on both with a clear label. Check emergency contacts separately, because a merged or deleted entry there matters more than anywhere else.
+## Names in Different Scripts
+Many people save contacts in more than one language, so the same person appears once in Latin letters and once in another script. Matching tools often miss these. Search by number to find them, choose the form you will actually type when searching, and add the other as a nickname. This keeps voice calling and search working for everyone who uses the phone.
+## After a Restore or New Phone
+Do not import your old VCF file into an account that has already synced. Sign in, wait until the count settles, then compare with the number you recorded. Import only if entries are truly missing, and import into one account. This single habit prevents most of the duplicates that return after a phone change.
+## What a Clean List Gives You
+Caller names appear correctly, messaging apps match people once, and searching takes a second instead of a guess. That is worth an hour, provided you keep the export until you have used the tidy list for a few weeks and found nothing missing.
+=== apps/best-free-offline-language-learning-apps-android
+desc+: Privacy advice is included.
+exc+: It is meant for commuters, students and travellers who want steady progress without a subscription or a constant signal.
+lead+: The aim is a routine that still works on a train, a flight or a weak village connection.
+## Setting Up the Phone Before You Go Offline
+Do the preparation in one sitting on Wi-Fi. Install your chosen apps, sync or import decks, download a week of audio, save dictionary data for your language pair and add a couple of graded books. Then switch on flight mode and open everything once. This test reveals anything that silently needed a connection, such as a voice that streams or a dictionary that only looked up online. Fix it now rather than on the journey.
+## Text to Speech and Pronunciation
+Android can speak many languages using installed voice data, which you can download in the system's speech settings. It is useful for hearing a word when you have no recording, though synthetic voices get rhythm and tone wrong in places. Prefer recordings by real speakers for anything you intend to imitate. For tonal languages this matters greatly, because a flat or wrong tone teaches a habit that is hard to remove later.
+## Choosing Level Appropriate Material
+If you must stop every few words, the material is too hard for enjoyment. Aim for something where you follow the main idea and meet a few new items per page or minute. Easier material read in quantity builds speed and confidence. Keep one harder text for slow study, but do most of your reading and listening at a comfortable level.
+## Writing Systems
+A new alphabet or script deserves its own short daily drill at the start. Practise recognising and writing a handful of characters each day, on paper where possible, and read simple signs or words immediately. Delaying the script and relying on romanised spellings usually slows progress and distorts pronunciation.
+## Grammar Without Overload
+When a pattern confuses you repeatedly, read one short explanation and collect five example sentences. Turn two into cards. Then move on. Trying to master every rule before reading or speaking keeps many learners stuck at the start for months, while exposure makes most common patterns familiar on its own.
+## Knowing When to Get Human Help
+Self study builds vocabulary and comprehension well. Conversation and correction of subtle mistakes usually need a person. When you can handle simple exchanges, find a tutor, a class or an exchange partner for occasional sessions, and bring questions from your mistake page. Even one hour a month can redirect your practice usefully.
+=== apps/best-free-screen-to-gif-recorder-tools
+desc+: Privacy checks are included.
+exc+: It is meant for support staff, developers, teachers and anyone who explains software steps to other people.
+lead+: The sections below also explain when a plain video or a screenshot is the better choice.
+## Choosing the Capture Area and Size
+Decide the final display width before recording. If the clip will appear at six hundred pixels wide in a help article, recording a full large monitor only produces tiny unreadable text after scaling. Resize the application window to a modest size, increase its zoom if it allows and capture just that region. Text stays crisp and the file is smaller from the start, which is better than trying to rescue a huge recording afterwards.
+## Frame Rate and Colour Limits
+A GIF holds at most 256 colours per frame and stores picture changes rather than smooth video. Interfaces with flat colours survive well; photographs and gradients band and grow large. Ten frames a second is usually enough for clicking through menus. Raise it only for motion that needs to look fluid. Reducing colours saves space but watch for washed out highlights, since a highlighted button that vanishes defeats the purpose of the clip.
+## Editing for Clarity
+Delete the frames where you hesitate. Add a slightly longer delay on the frame where the important result appears, so a reader can register it. If there are several steps, a small numbered label on each helps. Avoid flashing effects and rapid zooms. After editing, watch the whole loop once as a stranger would and ask whether they could repeat the action without any other explanation.
+## Sharing in Chats and Ticket Systems
+Some services convert GIFs to video, resize them or refuse large ones. Test by sending the clip to yourself first. If it arrives blurry or static, upload a video instead. For ticket systems, attach the clip and also write the steps as text, so that the information survives if attachments are stripped or expire.
+## Troubleshooting Capture Problems
+A black rectangle usually means the program draws with hardware acceleration or protects its content; try another capture mode, or accept that protected video will not record. On some Linux desktops, permission prompts control screen access, and an older tool may not work under Wayland. Jerky output suggests the computer is busy, so close heavy applications and record a smaller region.
+## Storing and Updating Clips
+Keep clips beside the document that uses them, with names that say what they show and the software version. When the interface changes, you will know which ones to replace. Remove outdated clips promptly, since a clip that shows a button which no longer exists is more confusing than no clip at all.
+=== apps/best-free-sms-backup-restore-apps-android
+exc+: Read it before you erase anything.
+## Helping a Relative Move Phones
+Many people ask a family member to move their messages. Sit together and explain what will be copied. Do not take their backup file home on your own device. Run the export on their phone, restore on the new one while they watch and delete the temporary file afterwards, unless they want to keep it. Show them where the default messaging setting is, so that they can switch it back if something looks different. Ask them to open a few conversations they care about and confirm that they are there before the old phone is reset or passed on.
+## If Restore Fails
+A restore that stops halfway is often caused by low storage, an interrupted screen lock or a damaged file. Free space, keep the screen on, connect the charger and try again. If the app reports that the file is invalid, confirm that the copy completed by comparing its size with the original. Try a different older backup if you kept one. If none works, the old phone, if it still functions, is your best source, so do not wipe it until the new one is verified.
+## Messages as Records
+If you keep texts because of a dispute, loan, job or complaint, export early and again after important exchanges. Note the date you made each file and keep it unmodified. Editing a file destroys its value as a record. A lawyer or official may prefer screenshots with visible numbers and timestamps together with the export, so prepare both while the original phone is still available.
+=== apps/best-free-contacts-cleanup-merge-apps-android
+exc+: Back up first, then merge.
+## Recording What You Changed
+Note the contact count before you start and after each pass. If the number drops far more than expected, stop and restore. Keep the export with the date in its name. A short note such as disabled old email sync will save you from repeating the investigation months later when a new duplicate appears.
+## Checking the Apps That Read Your Contacts
+After tidying, open your phone's privacy settings and see which apps have contact access. Remove access from apps that do not need it. Some apps upload the address book when first opened, so reducing permissions helps protect the people listed in it. This is a natural moment to do the check, since you are already thinking about that data.
+## Printing an Emergency List
+Keep a short printed list of essential numbers, such as close family, doctor and workplace, somewhere safe at home. Phones are lost and accounts get locked. A paper copy has no sync, no duplicates and no password, and it works when everything else fails.
+=== apps/best-free-offline-language-learning-apps-android
+desc+: Start small.
+exc+: Start small today.
+## Protecting Your Study Data
+Back up your decks and notes. Export the flashcard collection regularly, or enable the sync feature if you accept its terms, and keep a copy on a computer. Losing months of cards is discouraging enough that many learners stop altogether. If you use a notebook, photograph pages occasionally. Keep audio and books organised in folders by level, so that you can find material quickly after changing phones.
+## Studying Without Screens
+Not all practice needs the phone. Label objects at home with sticky notes, narrate routine actions silently and repeat overheard phrases. These moments add exposure without adding screen time. They also remind you that the goal is using the language in life, not collecting points in an app. Choose one such habit and attach it to something you already do, like making tea.
+## What Progress Feels Like
+Early progress is quick, then slows. The middle stretch is where most people stop, although comprehension is still improving. Keep a short recording of yourself each month reading the same paragraph. Comparing them shows improvement that day to day practice hides, and it is a useful reason to continue through the slow part.
+=== apps/best-free-screen-to-gif-recorder-tools
+desc+: Keep it short.
+exc+: Keep every clip short.
+## Recording for a Multilingual Audience
+Interface labels differ by language, so a clip recorded in one language may confuse readers who see another. Either record in the language your readers use, or add numbered markers that point to positions and give the label text in each translated version of the page. Avoid burning long sentences into the frames, since they cannot be translated without re recording.
+## A Worked Documentation Example
+A writer needs to show how to export a report. They write the three actions first, resize the window, set ten frames a second and record a twelve second clip. They delete the pause while the file dialog loads, add the numbers one to three and check for an email address in the corner, which they crop out. The final file is small enough for the help article, and the same three steps appear in text below it for anyone who prefers reading.
+## When Not to Use a Clip
+If the information is a single setting, a sharp screenshot with a marker is quicker to read. If it is a long configuration, numbered text with exact menu names is easier to follow and search. Choose the clip for actions where movement itself is the information, such as dragging, a gesture or a brief sequence that words describe badly.
+=== apps/best-free-sms-backup-restore-apps-android
+## Keeping the Habit After the Move
+Once the new phone works, set up the next backup straight away, while the settings are fresh in your mind. Choose where the file goes, how often it runs and who else, if anyone, should know where it is. Then add a reminder a month ahead to check that a recent file exists. Phones are usually lost or broken without warning, and the backup that helps is the one made last week, not the one made during the last upgrade.
+## Summing Up the Order
+Check what your account already saves, choose a trustworthy export tool, create the file, move it off the phone, protect it, restore and verify, then tidy up permissions and spare copies. Each step is short. Skipping the verification is the usual cause of regret, so give it the few minutes it needs.
+=== apps/best-free-contacts-cleanup-merge-apps-android
+## Preventing New Duplicates From Messaging
+When a new person messages you, save them once from the chat and check that the entry goes to your chosen account. Before saving, search the number, since it may already exist under a different name, for example a shop saved by its business name. Adding a second number to an existing entry is better than creating a twin.
+## Handing a Phone to Someone Else
+Before giving away a device, remove your accounts and reset it. Contacts synced to your account stay safe online, while local only entries vanish, so check for those first and move them into the account. If the new owner is a family member who wants some numbers, export just those and send the file, rather than leaving your whole list on the phone.
+## The Short Version
+Export, review, merge in passes, pick one home for new entries and check once a month. That is the whole method, and it works whichever phone or contacts app you use. Keep the first export until a few weeks have passed without a missing number.
+=== apps/best-free-offline-language-learning-apps-android
+## Adjusting When Life Gets Busy
+During exams, travel or illness, cut the routine to five minutes of card review and nothing else. This protects the habit and stops a backlog from becoming overwhelming. When time returns, add listening first, since it is easy to fit around other tasks, then reading and speaking. If a large review pile builds up, lower the daily new card limit to zero until it clears instead of trying to finish it in one evening.
+## Choosing What to Delete
+Remove apps you have not opened in a month and decks that no longer match your goal. A tidy phone makes the next step obvious. The aim is not to own the most resources but to use a few of them often, and to notice after some months that things which once sounded like noise now sound like words.
+=== apps/best-free-screen-to-gif-recorder-tools
+## Accessibility of Animated Content
+Moving images can be hard for people with vestibular or attention difficulties, and a loop beside text can make reading impossible for some. Keep clips short, avoid flashes, and where your platform allows, show a still image that plays only when clicked. Always write alternative text that states what the clip demonstrates, such as opening settings and enabling a named option, and repeat essential steps in the body text. Readers using screen readers, slow connections or printed copies will then get the same information.
+## Keeping Consent in Mind
+Before recording a shared session, tell the participants and get agreement. Chat windows, shared documents and video tiles often show other people's names and words. Crop them out or use a demonstration account. This takes a moment and avoids awkward or unlawful disclosure.
+## Summing Up
+Plan a few actions, record a small area, cut ruthlessly, inspect every frame and pick video when the clip grows long. Those habits produce clips that people can follow the first time, without exposing anything you did not mean to share.
+=== apps/best-free-contacts-cleanup-merge-apps-android
+## When Sync Itself Misbehaves
+If contacts you merged reappear within hours, one device or account is still holding the old copies and pushing them back. Check other phones, tablets and computers signed into the same account, and pause sync on any that have not updated. Then merge once more and let a single device finish syncing before reopening the others. Work email accounts managed by an employer may restore entries from their own directory, which you cannot edit; in that case hide that account from the contacts view instead of fighting it.
+## One Last Verification
+Call or message two or three people from the cleaned list, including one whose entry you merged, to confirm the numbers are correct. A quick test catches an old number that survived in place of the new one, which is the most likely error after a large merge.
+=== apps/best-free-offline-language-learning-apps-android
+desc+: Proven habits.
+exc+: Begin with one tool and one habit.
+## Reviewing Your Setup Each Quarter
+Every three months, spend twenty minutes asking what you actually used, what felt useless and what you want to be able to do next. Replace one weak activity with a better one and keep the rest. Raise the difficulty of reading or audio slightly if it has become easy. Write the answers in a note, because looking back at them shows how far you have come and keeps the next quarter focused on a real aim instead of habit for its own sake.
+## A Gentle Start for This Week
+Pick the language, choose one card deck and one podcast, download them tonight and study for ten minutes tomorrow. Do not install anything else for a fortnight. Small, finished sessions build the confidence that longer plans rarely manage.
+=== apps/best-free-screen-to-gif-recorder-tools
+desc+: Then share.
+exc+: Check before you post.
+Related reading on still captures is in [[apps:free-screenshot-capture|free screenshot tools]], which suit single states better than motion.
+## One Last Habit
+Before posting, open the exported file itself and watch it, not the editor preview. Exporting can change colours, timing or size, and the final file is what readers will see. If something looks off, fix it and export again, then delete the failed attempts so the wrong version is not shared later by mistake.
+=== apps/best-free-offline-language-learning-apps-android
+desc+: Real routines.
+## Learning With Someone Else
+A study partner helps you keep going. Agree on a short weekly check in where each of you says one new thing in the target language and shares a resource that worked. You do not need to be at the same level or online often. A message once a week is enough to make you accountable, and teaching a phrase to someone else fixes it in your own memory far better than rereading it. If no partner is available, write a short weekly summary to yourself and read the old ones now and then.
+=== apps/best-free-screen-to-gif-recorder-tools
+## Keeping Source Files Safe
+If a clip documents an internal system, store the recording and the export where access is controlled, and delete raw captures you no longer need. Raw recordings often show more than the trimmed result, including the moments before you hid a window. Treat them with the same care as any other internal document.
+## Measuring Whether a Clip Helps
+If readers still ask the same question after you add a clip, watch it again with fresh eyes. Perhaps it moves too quickly, starts in the middle or shows a different version of the screen. Ask one person to follow it without help and note where they hesitate. A single round of this feedback usually reveals the fix, such as a longer pause on one frame or a sentence beside the image naming the menu.
+=== apps/best-free-offline-language-learning-apps-android
+desc+: Steady wins.
+=== apps/best-free-screen-to-gif-recorder-tools
+desc+: Stay safe.
+exc+: It takes only a few minutes to learn.

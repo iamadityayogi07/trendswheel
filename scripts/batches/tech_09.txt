@@ -1,0 +1,343 @@
+=== tech/sql-injection-parameterized-queries-explained
+title: SQL Injection Explained: How It Happens and How to Stop It for Good
+mt: SQL Injection Explained and How Parameterized Queries Help
+md: Understand how SQL injection works, why parameterized queries stop it, what they cannot cover, ORM pitfalls, least privilege and how to test safely.
+kw: sql injection explained, parameterized queries, prepared statements, prevent sql injection, orm raw query risk, database least privilege, web security
+tags: Security; Databases; Web Development; SQL; Programming; OWASP
+alt: Four-stage defence from untrusted input to parameter binding, restricted database account and monitoring
+badge: WEB SECURITY
+t1: SQL Injection
+t2: And Its Real Fix
+s1: Keep commands and data separate so that input can never change what the
+s2: query means.
+card: Cause|Mixed Strings|Input glued|into SQL|Meaning changes
+card: Fix|Bind Values|Prepared|Placeholders|Data only
+card: Depth|Limit Damage|Least rights|Logging|Updates
+dt: Defence in Depth
+dsub: Bind parameters, allow list identifiers, limit privileges and watch
+step: 1. Input|Treat every value|from outside as data|Untrusted
+step: 2. Bind|Pass values apart|from the statement|Safe
+step: 3. Restrict|Give the account|only needed rights|Contained
+step: 4. Watch|Log errors and odd|query patterns|Detected
+take: Escaping by hand is fragile, binding parameters is the reliable fix.
+desc: SQL injection has been one of the most damaging web flaws for over two decades, and it still appears in new code. It happens when text from a user is glued into a database command, letting that text change what the command does. This guide shows a simple vulnerable example, explains why parameterized queries solve it, covers the parts parameters cannot protect such as table names and sort order, points out framework and ORM pitfalls, limits damage with least privilege, and describes safe testing.
+exc: One careless line can expose an entire customer table, while the fix usually takes minutes. This article explains the mechanism in plain language, gives correct patterns in several languages, lists the places developers forget, and sets out the extra layers that keep a mistake from becoming a breach, for anyone writing or reviewing database code.
+---
+**SQL injection** happens when **untrusted input** is concatenated into a query, so input can change the query's **meaning**. The fix is **parameterized queries** (prepared statements), where the database receives the command and the values **separately**. For names that cannot be parameters, such as table or column names, use an **allow list**. Add **least privilege** database accounts, safe error handling, updates and testing. Never rely on filtering characters.
+## A Vulnerable Example
+The code builds a query by joining strings:
+```
+query = "SELECT * FROM users WHERE email = '" + email + "'"
+```
+If the email field contains a quote followed by SQL, the database sees new instructions rather than a name. An attacker can change the condition so that it matches every row, and in some setups do far more.
+## Why Parameters Work
+With a parameterized query, the statement is sent with placeholders and values are bound separately. The database parses the command first, so later data cannot alter its structure.
+```
+cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
+```
+The same idea exists in every major language. The placeholder syntax differs, and the library handles the binding.
+| Approach | Safe | Note |
+| String joining | No | Never for input |
+| Manual escaping | Fragile | Easy to miss |
+| Parameters | Yes | Preferred |
+| Stored procedures | Depends | Unsafe if they concatenate |
+## What Parameters Cannot Do
+Placeholders stand for values, not table names, column names, keywords or sort direction. When a user chooses a column to sort by, map their choice to a fixed list of allowed names and reject everything else.
+## Lists and LIKE
+For a list of values, generate the right number of placeholders. In pattern searches, escape wildcard characters if users should not control them.
+!fig Treat input as data, bind it, restrict the account and monitor.
+## ORMs Are Helpful but Not Magic
+Object mappers parameterize normal operations. Raw query methods, string built filters and some order by helpers can reintroduce the flaw. Review any place that accepts a string fragment.
+## Stored Procedures
+A procedure that builds SQL from its arguments and executes it is just as vulnerable. Use parameters inside it too.
+## Second Order Injection
+Data stored safely can become dangerous later when another query concatenates it. Bind values everywhere, including values from your own database.
+## Least Privilege
+The application account should only read and write the tables it needs, never own the database or run administrative commands. Separate accounts for reporting can be read only.
+## Error Messages
+Detailed database errors help attackers. Show users a generic message and log details privately.
+## Input Validation
+Validate types and ranges for data quality and early rejection, but treat it as an extra layer rather than the defence.
+## Web Application Firewalls
+They can block common patterns and buy time, but they miss variants. Fix the code.
+## Testing Your Own Systems
+Use static analysis, dependency updates and tests with unusual characters. Only test systems you own or are authorised to assess.
+## Logging and Detection
+Watch for bursts of database errors, unusual query shapes and large result sets. Alert on them.
+## If You Suspect a Breach
+Preserve logs, restrict access, fix the flaw, rotate credentials and assess what data was exposed. Follow legal notification duties where you operate.
+## Passwords in the Database
+Even with injection fixed, store passwords with a slow salted hash so that a leak is less harmful. See [[tech:argon2id-vs-bcrypt|password hashing]].
+## Secrets and Connections
+Keep database credentials out of source code and use encrypted connections.
+## A Worked Example
+A search page sorts by a column name from the address bar. Parameters cannot bind it, so the developer maps three allowed words to column names and ignores all others.
+## Common Mistakes
+Escaping by hand, trusting hidden form fields, assuming numbers are safe without binding and using one powerful database account everywhere.
+## Code Review Checklist
+Search for string concatenation near query calls, raw ORM methods and dynamic SQL. Require a test for each fix.
+## Related Guides
+See [[tech:cors-explained-preflight|browser security boundaries]] and [[how-to:how-to-spot-phishing-email|phishing awareness]].
+???
+What stops SQL injection? :: Parameterized queries that separate commands from data.
+Is escaping enough? :: It is error prone, so bind parameters instead.
+Are ORMs safe? :: Usually, except raw or string built queries.
+How do I allow sorting by user choice? :: Use an allow list of column names.
+Do firewalls fix it? :: No, they only reduce some risk.
+Why limit database rights? :: So a flaw cannot damage everything.
+
+=== tech/xss-content-security-policy-explained
+title: XSS and Content Security Policy: Protecting Web Pages From Scripts
+mt: XSS and Content Security Policy Explained Clearly Now
+md: How cross site scripting works, the three main types, output encoding, safe DOM APIs, Content Security Policy and cookie flags that reduce impact.
+kw: xss explained, cross site scripting prevention, content security policy, stored reflected dom xss, output encoding, innerhtml risk, httponly cookie
+tags: Security; Web Development; JavaScript; CSP; OWASP; Browsers
+alt: Four-stage defence against cross site scripting from encoding output to safe DOM methods, CSP and cookie flags
+badge: WEB SECURITY
+t1: XSS and CSP
+t2: Protecting Your Pages
+s1: Never let data become code in the browser, then add a policy that limits the
+s2: damage if it does.
+card: Types|Three Forms|Stored|Reflected|DOM based
+card: Code|Safe Output|Encode|textContent|Sanitise HTML
+card: Policy|CSP Layer|Script rules|Nonces|Report
+dt: Layers Against Script Injection
+dsub: Encode, avoid unsafe sinks, apply policy and protect sessions
+step: 1. Encode|Escape data for its|output context|Inert
+step: 2. Sinks|Avoid unsafe HTML|assignment|Safer DOM
+step: 3. CSP|Restrict which|scripts may run|Contained
+step: 4. Cookies|Mark session cookies|HttpOnly|Protected
+take: A policy limits damage, while correct output handling removes the flaw.
+desc: Cross site scripting lets an attacker run their own JavaScript in another person's session on your site, reading data, changing the page, or acting as the user. This guide explains stored, reflected, and DOM based variants, why the right encoding depends on where data is placed, which DOM methods are dangerous, how modern frameworks help and where they do not, how to write a Content Security Policy with nonces, how to roll it out in report only mode, and which cookie settings reduce harm.
+exc: A comment field or a search box can become a doorway if its contents are rendered as code. This article shows the mechanism with small examples, explains context aware encoding, introduces Content Security Policy as a second line of defence and gives a rollout plan that avoids breaking your own site, for developers and site owners alike.
+---
+**Cross site scripting (XSS)** happens when a page treats **user data as code**. Prevent it by **encoding output for its context**, using safe APIs such as **textContent**, **sanitising** any HTML you must allow and letting a framework escape by default. Add a **Content Security Policy** with **nonces or hashes** as a backstop and mark session cookies **HttpOnly, Secure and SameSite**. Input filtering alone is not enough.
+## What an Attacker Gains
+Script running in your origin can read page data, send requests as the user, show fake login forms and alter content. The user sees your real address, so trust is abused.
+## Three Types
+Stored XSS saves malicious content on the server and shows it to others. Reflected XSS bounces it back from a request. DOM based XSS happens entirely in client code that writes untrusted data into the page.
+| Type | Where it lives | Typical source |
+| Stored | Database | Comments, profiles |
+| Reflected | Response | Search parameters |
+| DOM | Browser script | URL fragment, storage |
+## Context Matters
+Data placed in HTML text, an attribute, a script block, a style or a URL needs different handling. An encoder that is safe in text may not be safe inside a script. Template systems that escape automatically cover common cases.
+## Safe and Unsafe Methods
+Prefer methods that treat values as text:
+```
+element.textContent = userName;
+```
+Assigning the same value to innerHTML parses it as markup and may execute code through event attributes. Avoid eval and building script strings.
+## Frameworks
+React, Angular and Vue escape interpolated values. Escape hatches that insert raw HTML, and links with unchecked javascript: URLs, can reintroduce the flaw. Review them.
+!fig Encode output, avoid unsafe sinks, add a policy and protect cookies.
+## When Users Need Formatting
+If rich text is required, sanitise with a well maintained library that keeps an allow list of tags and attributes, and keep it updated. Do not write your own filter.
+## Content Security Policy
+A response header tells the browser which sources of scripts, styles and other content are allowed:
+```
+Content-Security-Policy: script-src 'nonce-RANDOM' 'strict-dynamic'; object-src 'none'; base-uri 'none'
+```
+Generate a fresh unpredictable nonce for each response and put it on your script tags. Avoid unsafe-inline, which undermines the policy.
+## Rolling Out CSP
+Start in report only mode, collect violation reports, fix legitimate ones such as inline handlers and third party tags, then enforce. Changes to third party scripts can surface later, so keep monitoring.
+## Trusted Types
+Supporting browsers can require special objects for dangerous DOM sinks, which catches mistakes at the source.
+## Cookie Flags
+HttpOnly keeps scripts from reading session cookies, Secure limits them to encrypted connections and SameSite restricts cross site sending. These reduce impact; script can still act as the user. See [[tech:jwt-vs-server-side-sessions|session handling]].
+## Third Party Scripts
+Every external script runs with your page's power. Load fewer, pin versions and use integrity hashes where practical.
+## URL Handling
+Validate that user supplied links begin with https or another allowed scheme before placing them in an anchor.
+## Testing
+Use automated scanners on systems you control, review code for dangerous sinks and add tests for special characters.
+## Related Attacks
+Cross site request forgery sends unwanted requests without running script on your page, and needs its own defences such as tokens and SameSite cookies.
+## A Worked Example
+A forum showed profile names with innerHTML. Switching to textContent, adding a sanitiser for signatures and enforcing CSP closes the hole and blocks future slips.
+## Common Mistakes
+Filtering only the word script, trusting data from your own database, allowing inline scripts and forgetting error pages.
+## For Site Owners
+Ask your developers how output is escaped, whether CSP is enforced and how dependencies are updated.
+## Related Guides
+See [[tech:cors-explained-preflight|cross origin rules]] and [[tech:browser-site-isolation-v8-sandbox|browser process isolation]].
+???
+What does XSS let attackers do? :: Run script in your site's context as the victim.
+Is input filtering enough? :: No, encode output for its context.
+What does CSP add? :: A policy limiting which scripts may run.
+Why use textContent? :: It treats data as text, not markup.
+Do HttpOnly cookies stop XSS? :: No, they only stop script reading the cookie.
+How should I deploy CSP? :: Start in report only mode, then enforce.
+
+=== tech/docker-image-layers-multi-stage-builds-explained
+title: Docker Image Layers and Multi-Stage Builds: Smaller, Safer Images
+mt: Docker Image Layers and Multi-Stage Builds Explained
+md: See how image layers and the build cache work, shrink images with multi-stage builds, order instructions well, avoid leaked secrets and rebuild faster.
+kw: docker image layers, multi stage build, reduce docker image size, docker build cache, dockerfile best practices, secrets in image, distroless images
+tags: Docker; Containers; DevOps; Build Tools; Security; Infrastructure
+alt: Four-stage image build from base layer to dependencies, compiled application and a slim final stage
+badge: CONTAINERS
+t1: Image Layers
+t2: Smaller and Safer
+s1: Each instruction can add a layer, and what a layer contains stays in the
+s2: image history.
+card: Layers|Cache Keys|Instructions|Reuse|Order
+card: Stages|Build vs Run|Compile apart|Copy output|Slim base
+card: Safety|No Secrets|Ignore file|Non root|Update base
+dt: A Lean Image Build
+dsub: Cache dependencies, compile in one stage and ship only the result
+step: 1. Base|Choose a small,|maintained image|Foundation
+step: 2. Deps|Install from lock|files first|Cached
+step: 3. Build|Compile in a builder|stage|Artifacts
+step: 4. Ship|Copy output into a|slim stage|Lean
+take: Deleting a file in a later layer does not remove it from the image.
+desc: A container image that should be a few dozen megabytes often grows to gigabytes, takes ages to rebuild, and sometimes carries passwords inside it. Understanding layers explains all three. This guide describes how each instruction creates a layer, how the build cache decides what to reuse, why instruction order matters, how multi-stage builds separate compilation from runtime, how to choose a base image, keep secrets out, use an ignore file, run as a non root user, and keep images patched and verified.
+exc: Small images start faster, cost less to store and offer attackers fewer tools. This article walks through an example build that improves step by step, explains the cache rules that make rebuilds fast or slow and highlights the mistakes that leave secrets or compilers inside production images, with checks you can run yourself.
+---
+A container image is a stack of **read only layers**, each produced by build instructions. The **build cache** reuses a layer when its inputs are unchanged, so copy **dependency files before source code**. A **multi-stage build** compiles in one stage and copies only the result into a **small runtime image**. Never put **secrets** in any layer, use a **.dockerignore** file, run as a **non root** user and rebuild regularly with updated base images.
+## How Layers Work
+Instructions such as RUN and COPY change the filesystem and record the difference. The image is the stack, plus metadata. A running container adds a thin writable layer on top.
+## Why Deleting Does Not Shrink
+If one layer adds a large file and a later one removes it, the file still exists in the earlier layer and is downloaded. Combine download, use and clean up in a single RUN, or use stages.
+| Choice | Effect on size | Effect on risk |
+| Full OS base | Larger | More tools inside |
+| Slim base | Smaller | Fewer tools |
+| Distroless | Very small | No shell |
+| Scratch | Minimal | Static binaries only |
+## The Cache
+The builder compares instructions and, for COPY, file contents. Once a step changes, all later steps rebuild. Put rarely changing steps first.
+```
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+```
+Dependencies reinstall only when the lock files change, not on every source edit.
+## Multi-Stage Builds
+Use a builder stage with compilers, then a runtime stage:
+```
+FROM golang:1.23 AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /app .
+FROM gcr.io/distroless/static-debian12
+COPY --from=build /app /app
+ENTRYPOINT ["/app"]
+```
+The final image contains the binary and little else. Check current tags before copying.
+!fig Start small, cache dependencies, build apart and copy only what runs.
+## Choosing a Base
+Prefer official or well maintained images and pin a version. Alpine is small but uses a different C library, which can affect some programs.
+## The Ignore File
+List version control folders, local environment files, build outputs and dependencies, so they are not sent to the builder or copied by accident.
+## Secrets
+Values passed as arguments or environment variables in the build can remain in history. Use build secret mounts, and inject runtime secrets when the container starts.
+## Non Root Users
+Create and switch to an unprivileged user. It limits damage if the application is compromised.
+## Updating
+An image is a snapshot. Rebuild on a schedule, pull newer bases and scan for known vulnerabilities.
+## Signing and Provenance
+Sign images and verify them at deployment. See [[tech:digital-signatures-code-signing|code signing]].
+## Inspecting an Image
+Commands show history and sizes of each layer, revealing the biggest contributors. Open source viewers help explore contents.
+## Isolation Reminder
+Containers share the host kernel, so image hygiene matters along with runtime restrictions. See [[tech:linux-cgroups-v2-namespaces|namespaces and cgroups]].
+## Disk Use on the Host
+Old layers and caches accumulate. Prune them carefully. See [[how-to:fix-docker-disk-full|freeing Docker space]].
+## A Worked Example
+A service image of 1.2 gigabytes drops to under 40 megabytes by moving compilation to a builder stage and using a small runtime base, and rebuilds take seconds.
+## Common Mistakes
+Copying everything before installing dependencies, leaving package caches, running as root and using the latest tag without pinning.
+## Health and Signals
+Run the application as the main process so that stop signals reach it and it can shut down cleanly.
+## Reproducibility
+Pin dependencies with lock files and record the base image digest for important releases.
+## Related Guides
+See [[tech:content-addressable-storage-merkle|content addressed storage]] and [[apps:docker-alternatives|container tool choices]].
+???
+What is an image layer? :: A recorded set of filesystem changes from a build step.
+Why is my image so large? :: Build tools and leftovers often stay in layers.
+What do multi-stage builds do? :: They ship only the output of the build.
+Can deleted files be recovered? :: From earlier layers, yes.
+Where should secrets go? :: Inject them at runtime or use build secret mounts.
+Why pin versions? :: So builds are repeatable and updates deliberate.
+
+=== tech/object-storage-vs-block-vs-file-storage-explained
+title: Object Storage vs Block vs File Storage: Which One Fits Your Data
+mt: Object vs Block vs File Storage Explained for Beginners
+md: Compare object, block and file storage by access method, performance, consistency, cost and backups, with examples for apps, databases and media.
+kw: object storage vs block storage, file storage nas, s3 explained, when to use object storage, cloud storage types, database disk, presigned url
+tags: Storage; Cloud; Architecture; Infrastructure; Databases; Backup
+alt: Four-stage choice of storage from describing the data to access pattern, performance needs and durability plan
+badge: STORAGE TYPES
+t1: Object, Block, File
+t2: Which Fits
+s1: Pick by how the data is read and written, not by which name sounds more
+s2: modern.
+card: Block|Raw Disks|Databases|Low latency|One host
+card: File|Shared Folders|NFS SMB|Many users|Hierarchy
+card: Object|Buckets|HTTP API|Huge scale|Metadata
+dt: Choosing Storage
+dsub: Describe data, match the access method and plan durability and cost
+step: 1. Describe|Size, change rate and|who reads it|Profile
+step: 2. Access|Disk, shared folder|or web API|Method
+step: 3. Perform|Latency and IOPS or|bulk throughput|Fit
+step: 4. Protect|Copies, versions and|restore tests|Safety
+take: Databases want block storage, while large unchanging files suit objects.
+desc: Cloud providers and storage appliances offer three broad kinds of storage, and choosing the wrong one causes slow applications, surprising bills, or painful redesigns. This guide compares block, file, and object storage by how applications access them, what performance to expect, how consistency and editing differ, how sharing works, and what backups and durability mean for each. It gives practical choices for databases, shared office files, user uploads, media, logs, and archives, plus security settings that prevent public data leaks.
+exc: Storage choice shapes how an application behaves for years. This article explains each model with everyday analogies and concrete use cases, discusses costs beyond the headline price per gigabyte, such as requests and data transfer, and highlights the configuration mistakes that expose private files, so you can decide with clear trade offs.
+---
+**Block storage** looks like a raw disk that a server formats, best for **databases** and operating systems. **File storage** provides shared folders over protocols such as **NFS** or **SMB**, best for teams and legacy applications. **Object storage** keeps files as objects in **buckets** accessed over **HTTP**, best for **uploads, media, backups and logs**. Object storage scales enormously but is not meant for in place edits. Plan **backups and access controls** for all three.
+## The Three Models
+Each presents data differently to software.
+| Type | Access | Typical use |
+| Block | Disk device | Databases, boot |
+| File | Path over network | Shared folders |
+| Object | Key over API | Media, backups |
+## Block Storage
+A volume attaches to a server, which creates a file system. Updates to small parts are efficient and latency is low. Usually one server writes to it at a time unless cluster aware software is used.
+## File Storage
+A server exports a directory tree that many clients mount. It suits tools that expect ordinary files and locking. Latency depends on the network, and many tiny operations can be slow.
+## Object Storage
+Each object has a key, data and metadata. You upload, download or replace the whole object. There is no true folder, only key prefixes. Services such as Amazon S3 and compatible systems use this model.
+## Editing Differences
+Appending a line to a log file is cheap on a disk and awkward with objects, which are replaced whole, although some services offer append or multipart features.
+## Consistency
+Modern major services offer strong read after write consistency for objects, but check your provider and tool. Listing behaviour and replication between regions may lag.
+!fig Describe the data, match the access method, check performance and protect it.
+## Performance
+Block storage is judged by operations per second and latency. Object storage is judged by throughput and parallel requests. Choose by the workload.
+## Cost
+Price per gigabyte is only part. Requests, data transferred out, minimum storage periods and retrieval fees for cold tiers add up. Estimate your pattern.
+## Durability and Availability
+Providers quote very high durability through redundancy, but durability does not protect against your own deletion. See [[tech:erasure-coding-reed-solomon|redundancy maths]].
+## Versioning and Locking
+Object versioning keeps old copies; object lock can prevent changes for a period, useful against ransomware.
+## Access Control
+Public buckets have leaked many datasets. Block public access by default and grant narrowly. Use short lived signed URLs to let users upload or download one object.
+## Encryption
+Enable encryption at rest and in transit and manage keys carefully.
+## For Web Applications
+Store uploads in object storage, keep their references in the database and serve them through a content delivery network. See [[tech:http-caching-headers-cache-control|caching headers]].
+## For Databases
+Use block storage with appropriate performance and back up with database aware tools.
+## For Office Teams
+A network file share or sync service fits. See [[apps:best-self-hosted-cloud|self hosted file options]].
+## Lifecycle Rules
+Automatically move old objects to cheaper tiers or delete them after a set period.
+## Backups
+Follow the three two one idea: several copies, different media, one off site, and test restores. See [[how-to:follow-3-2-1-encrypted-backup|backup steps]].
+## A Worked Example
+A photo app puts its database on a fast block volume, originals in object storage, thumbnails behind a CDN and weekly copies in another region.
+## Common Mistakes
+Running a database over a slow network share, storing millions of tiny files on a shared folder and leaving buckets public.
+## Migrating Between Types
+Moving from disk files to objects usually requires changes to code that expects paths. Plan and test.
+## Related Guides
+See [[tech:apfs-vs-ntfs-vs-ext4|file system design]] and [[tech:smr-vs-cmr-hdd|hard drive recording types]].
+???
+Which storage suits a database? :: Block storage.
+Can I edit an object in place? :: Generally you replace the whole object.
+Is object storage a backup? :: Not alone, you still need separate copies.
+What is a presigned URL? :: A time limited link for one operation.
+Why did my bill grow? :: Requests and data transfer can cost more than space.
+How do I avoid leaks? :: Block public access and grant minimal permissions.

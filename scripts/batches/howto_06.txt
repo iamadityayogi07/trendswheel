@@ -1,0 +1,318 @@
+=== how-to/recover-unsaved-or-overwritten-word-excel-files-windows
+title: Recover an Unsaved or Overwritten Word or Excel File on Windows
+mt: Recover Unsaved or Overwritten Word and Excel Files
+md: Closed Word or Excel without saving, or overwrote a good file? Try AutoRecover, version history, temp files and backups in order before giving up.
+kw: recover unsaved word document, recover excel file not saved, autorecover location, overwritten file previous version, onedrive version history, asd xlsb temp files
+tags: Microsoft Office; File Recovery; Windows; OneDrive; Backup; Troubleshooting
+alt: Four-stage document recovery flow from checking recovery panes to version history, temp files and prevention
+badge: FILE RECOVERY
+t1: Unsaved File?
+t2: Get It Back
+s1: Stop saving over things, then check AutoRecover, version history and temp
+s2: folders in order.
+card: First|Do No Harm|Stop editing|Do not reboot|Copy folders
+card: Look|Likely Places|Recovery pane|Version history|Temp files
+card: Protect|Next Time|AutoSave|Cloud folder|File History
+dt: Document Recovery Order
+dsub: Search built in recovery first, then older versions, then leftover files
+step: 1. Pause|Avoid new saves in|the same folder|Data Safe
+step: 2. Recover|Open unsaved items in|the Office menu|Quick Win
+step: 3. Versions|Restore an earlier copy|from history|Old State
+step: 4. Search|Look for temp and|recovery files|Last Resort
+take: The sooner you look, the better the odds of finding a usable copy.
+desc: You closed Word without saving, clicked Don't Save by mistake, or replaced a finished spreadsheet with an empty one. Before rebuilding hours of work, several Windows and Microsoft Office features may still hold a copy. This guide shows where to find AutoRecover files, how to use Manage Workbook and Manage Document, restore previous versions from OneDrive or File History, search temporary files safely, what to do on a Mac, when data recovery software makes sense, and which settings protect your documents so the next mistake costs a minute instead of a day.
+exc: Losing a document feels final, but Office and Windows often keep fragments you can use. This article gives an ordered search so you do not overwrite the very files you need, explains which features require a cloud folder or prior setup, offers exact menu paths and commands, sets realistic expectations when nothing remains and finishes with a short prevention setup that takes only a few minutes.
+---
+To recover an unsaved Office file, **stop saving**, reopen Word or Excel and check the **Document Recovery** pane, then go to **File, Info, Manage Document (or Manage Workbook), Recover Unsaved**. For an overwritten file, open **Version History** if it is in OneDrive or SharePoint, or right click the folder and choose **Restore previous versions** if File History is on. Finally search for **.asd, .wbk, .xlsb and ~$ temporary files**. Recovery is not guaranteed, but the order matters, so avoid writing new files to the same drive.
+## Do Not Make It Worse
+Do not save anything else under the same name, do not run cleanup tools and do not restart if Office is still open with a recovery prompt. Cleaners delete temporary files that may be your only copy. If the loss was on a USB stick or an external disk, stop using that disk.
+## Where to Look First
+| Situation | Best source | Requirement |
+| Closed without saving | Recover Unsaved | AutoRecover was on |
+| Crash or power cut | Recovery pane | AutoRecover was on |
+| Overwrote a file | Version history | Cloud folder or File History |
+| Deleted the file | Recycle Bin | Not emptied |
+## Office Recovery Pane
+Open the program again. If it crashed, a pane lists recovered files. Open each and check the timestamp, then save with a new name. Do not close the pane without saving the right one.
+## Recover Unsaved Documents
+In Word, use File, Info, Manage Document, Recover Unsaved Documents. In Excel the menu says Manage Workbook. This folder holds drafts that were never saved and some AutoRecover copies. They are removed after a while, so act soon.
+## AutoRecover Folder
+Open File, Options, Save and note the AutoRecover file location. Paste that path into File Explorer. Turn on hidden items. Look for .asd files for Word and .xlsb files for Excel. Copy them elsewhere before opening.
+!fig Pause, check the recovery pane, restore versions and search leftover files.
+## OneDrive and SharePoint Versions
+If the file lived in a synced cloud folder, right click it and choose Version history, or open it in the web app and select the file name. Restore or download an earlier version. Keeping a copy of the current one first avoids another loss.
+## Windows Previous Versions
+With File History or restore points configured, right click the file or folder, Properties, Previous Versions. If the list is empty, nothing was captured. See [[how-to:follow-3-2-1-encrypted-backup|the 3-2-1 backup guide]] to avoid this next time.
+## Temporary Files
+Windows temp folders sometimes keep working copies. Press Windows plus R, type %temp% and sort by date. Look for files starting with a tilde or named with the document. In PowerShell you can search:
+```
+Get-ChildItem $env:TEMP, $env:APPDATA -Recurse -Include *.asd,*.wbk,*.tmp,*.xlsb -ErrorAction SilentlyContinue |
+  Sort-Object LastWriteTime -Descending | Select-Object -First 30 FullName, LastWriteTime
+```
+## Opening a Damaged File
+If a recovered file will not open, choose Open, select it, then use Open and Repair from the arrow beside the Open button. Or insert the file as text into a new document using Insert, Object, Text from File.
+## Email and Chat Copies
+Check sent email, Teams or WhatsApp attachments, print history and collaborators. A copy sent yesterday is often the fastest route.
+## When to Use Recovery Software
+If you deleted a saved file and emptied the bin, undelete tools may find it, especially on a hard disk. On solid state drives with TRIM, recovery is much less likely. Install the tool on another drive. See [[how-to:recover-accidentally-deleted-files|deleted file recovery]].
+## On a Mac
+Office for Mac also offers AutoRecovery and version history for cloud files. Time Machine can restore earlier copies if it was set up.
+## Turn On Protection
+Enable AutoSave for cloud files, set AutoRecover to every few minutes, turn on File History and save important work to two places.
+## Version Naming Habit
+For big projects, save dated copies such as report-2026-12-17. It costs nothing and beats any recovery tool.
+## A Worked Example
+A student overwrites a thesis with an empty file. Version history in the cloud folder shows yesterday's copy at 9 pm. They download it as a new file and lose only an hour.
+## What Not to Trust
+Do not upload confidential files to unknown online repair sites. Use offline tools or your own copy.
+## If Nothing Turns Up
+Rebuild from memory while it is fresh, using outlines, notes and messages. Then set up protection before continuing.
+## A Short Summary
+Stop saving, check the pane, recover unsaved, version history, temp files, other copies, prevention.
+## Related Guides
+Also see [[how-to:follow-3-2-1-encrypted-backup|backup strategy]], [[how-to:fix-onedrive-not-syncing|OneDrive sync fixes]] and [[how-to:compress-pdf-without-losing-quality|compressing PDFs offline]].
+???
+Where are AutoRecover files? :: See File, Options, Save for the folder path.
+Can I recover after clicking Don't Save? :: Sometimes, through Recover Unsaved Documents.
+How do I get an older version? :: Use version history for cloud files or File History.
+Do cleaners delete recovery files? :: Yes, they can, so avoid them until you recover.
+Is recovery software useful on SSDs? :: Often limited because of TRIM.
+How can I prevent this? :: Turn on AutoSave, AutoRecover and backups.
+
+=== how-to/fix-usb-ports-not-working-windows-11
+title: USB Ports Not Working on Windows 11: Fix Dead or Unrecognised Devices
+mt: USB Ports Not Working on Windows 11? Fix Them Step by Step
+md: Mouse, drive or phone ignored by your PC? Test ports and cables, reset USB controllers, update drivers, check power settings and spot hardware damage.
+kw: usb ports not working windows 11, usb device not recognized, usb controller reset, device manager usb, usb selective suspend, front panel usb not working
+tags: Windows 11; USB; Drivers; Hardware; Troubleshooting; Power Management
+alt: Four-stage USB troubleshooting from testing hardware to resetting controllers, adjusting power and checking firmware
+badge: USB FIXES
+t1: USB Ports Dead?
+t2: Diagnose Fast
+s1: Isolate device, cable and port before touching drivers, then reset the
+s2: controllers and power settings.
+card: Isolate|Swap Tests|Other device|Other port|Other cable
+card: Reset|Windows Side|Uninstall hubs|Restart|Update
+card: Check|Deeper Causes|Selective suspend|BIOS|Physical damage
+dt: USB Fault Isolation
+dsub: Rule out hardware, reset software, adjust power and then inspect firmware
+step: 1. Swap|Try a second device,|port and cable|Fault Located
+step: 2. Reset|Reinstall USB|controllers|Driver Fresh
+step: 3. Power|Disable selective|suspend for testing|Stable Power
+step: 4. Firmware|Check BIOS settings|and updates|Root Fixed
+take: If every port is dead in Windows but works in BIOS, suspect drivers.
+desc: A mouse that will not light up, a drive that never appears, or a phone that only charges can all point to a USB problem on Windows 11. This guide explains how to isolate the faulty part, read Device Manager error codes, reset controllers and hubs, install chipset drivers, turn off selective suspend for testing, check front panel connections and BIOS settings, recognise damaged ports, and know when data on a drive needs special care, so you fix the real cause without reinstalling Windows.
+exc: Most USB complaints come down to one of five causes: the device, the cable, the port, the driver or power management. Testing them in order saves time and avoids needless repairs. This article walks through each test with menu paths and commands, explains what yellow warning signs mean and shows the point where a technician or a replacement part is the sensible choice.
+---
+If a **USB port is not working on Windows 11**, try another device and cable, then another port, and restart the PC fully. Open **Device Manager**, expand **Universal Serial Bus controllers**, uninstall devices with warnings and reboot so Windows reinstalls them. Install your maker's **chipset driver**, disable **USB selective suspend** in power options as a test, and check **BIOS** USB settings. If a port fails even before Windows loads, the hardware is likely damaged.
+## Start With Simple Swaps
+Test a known good mouse or drive. Use a different cable, since charging only cables carry no data. Try rear ports on a desktop. Avoid unpowered hubs for drives. A full restart, not sleep, clears stuck controllers. Fast startup can preserve problems, so shut down with Shift held.
+| Result | Likely cause |
+| Device fails everywhere | Faulty device or cable |
+| One port fails | Port or front panel |
+| All ports fail | Driver, power or board |
+| Works after restart only | Power management |
+## Read Device Manager
+Right click Start, open Device Manager. Look for yellow triangles, unknown devices or errors. Code 43 means the device reported a problem, code 10 means it could not start and code 28 means drivers are missing. See [[how-to:fix-windows-usb-device-descriptor-request-failed|the descriptor failed guide]] for that message.
+## Reset Controllers and Hubs
+In the controllers list, right click each root hub and host controller, choose uninstall, then restart. Windows reinstalls them. Use a built in keyboard or remote access if your only input is USB.
+## Scan for Hardware Changes
+Use Action, Scan for hardware changes after connecting. Note whether anything appears or a sound plays.
+## Chipset and Firmware Drivers
+Download chipset and USB drivers from your laptop or motherboard maker's official page. Generic driver updater programs often install the wrong packages. Run Windows Update including optional updates.
+## Power Management
+Open Control Panel, Power Options, change plan settings, advanced, USB settings and set selective suspend to disabled for testing. In Device Manager, open a hub's Power Management tab and clear the option to turn off the device to save power.
+!fig Swap parts, reset controllers, test power settings and check firmware.
+## Command Line Checks
+```
+powercfg /requests
+pnputil /enum-devices /class USB
+sfc /scannow
+```
+The first shows what keeps the system awake, the second lists USB devices and the third checks system files.
+## Drives That Appear Without Letters
+Open Disk Management. If a drive is listed without a letter, assign one. If it shows RAW or not initialised, stop and recover data before formatting. See [[how-to:fix-corrupted-usb-flash-drive|corrupted drive repair]].
+## Phones Not Detected
+Unlock the phone and choose file transfer mode. Use a data cable. See [[how-to:fix-android-usb-file-transfer|phone file transfer fixes]].
+## Front Panel Ports
+On desktops, front ports connect to the board by a cable that can loosen. If rear ports work, check the header with power off and unplugged.
+## BIOS Settings
+Check that USB controllers are enabled and legacy support is appropriate. Update firmware only with stable power.
+## Physical Damage
+Bent pins, loose plugs, liquid residue or burnt smell mean stop. Do not force plugs. A technician can replace a port.
+## Power Surges
+A short from a damaged device can disable a port until a full power off. Unplug the PC for a few minutes, remove the battery if possible.
+## Security Note
+Unknown USB devices can be malicious. Do not plug in found drives.
+## Thunderbolt and USB4
+Some ports support extra features that need drivers or approval software. Check your manufacturer's tools.
+## A Worked Example
+A laptop loses an external mouse after sleep. Turning off selective suspend and updating the chipset driver ends the drops.
+## A Short Summary
+Swap, restart, Device Manager, reset, drivers, power, BIOS, hardware.
+## Related Guides
+See [[how-to:check-used-laptop-battery-ssd|used laptop checks]], [[how-to:fix-windows-11-external-hard-drive-keeps-disconnecting|drive disconnects]] and [[how-to:fix-windows-11-bluetooth-missing|missing Bluetooth toggle]].
+???
+Why is my USB device not recognised? :: Faulty cables, drivers or power saving are common causes.
+Does a restart help? :: A full shutdown often clears a stuck controller.
+What does code 43 mean? :: The device or driver reported a failure.
+Should I uninstall USB controllers? :: It is a safe reset if you have another way to control the PC.
+Can a port be damaged? :: Yes, if it fails even outside Windows.
+Do driver updater apps help? :: Prefer the maker's official drivers.
+
+=== how-to/remove-browser-hijacker-search-engine-changes-chrome-edge
+title: Search Engine Keeps Changing? Remove a Browser Hijacker From Chrome and Edge
+mt: Remove a Browser Hijacker: Search Engine Keeps Changing
+md: Unwanted search engine, new tabs or popups? Remove rogue extensions, policies, scheduled tasks and apps behind a browser hijacker, then reset safely.
+kw: browser hijacker removal, search engine keeps changing, chrome managed by your organization, unwanted extension, remove adware windows, edge redirect virus
+tags: Browser Security; Adware; Chrome; Edge; Malware Removal; Windows
+alt: Four-stage hijacker removal from removing apps to clearing extensions, policies and scheduled tasks
+badge: HIJACKER REMOVAL
+t1: Search Keeps
+t2: Changing? Clean Up
+s1: Remove the installer, the extension and whatever restores it, then reset
+s2: the browser.
+card: Find|Suspects|Recent installs|Extensions|Notifications
+card: Remove|Persistence|Policies|Tasks|Startup items
+card: Reset|Clean State|Search engine|Sync data|Passwords
+dt: Hijacker Cleanup Order
+dsub: Uninstall, strip extensions, delete persistence and reset the browser
+step: 1. Uninstall|Remove unknown apps by|install date|Source Gone
+step: 2. Extensions|Delete anything you|did not add|Browser Clean
+step: 3. Persistence|Check tasks, startup|and policies|No Return
+step: 4. Reset|Restore settings and|scan the system|Verified
+take: If it comes back, something on the computer is putting it back.
+desc: A search page you never chose, new tabs that open adverts, or a message saying your browser is managed by an organisation usually points to a hijacker installed with other software. This guide shows how to find and remove the responsible programs, clear unwanted extensions, check scheduled tasks and startup entries, look at browser policies safely, stop notification spam, reset the browser without losing bookmarks, scan with reputable tools, and change passwords if the hijacker could have watched what you typed.
+exc: Removing an extension is not enough when another program quietly reinstalls it. This article follows the chain from the visible symptom back to its source and gives safe steps for Windows users of Chrome, Edge and other Chromium browsers. It also explains how to recognise fake cleaning tools, what a managed browser message means on a home computer and how to keep the problem from returning.
+---
+To remove a **browser hijacker**, uninstall unfamiliar programs sorted by **install date**, delete unwanted **extensions**, and check **Task Scheduler**, **startup apps** and browser **policies** for entries that restore them. Then reset the browser's search engine and settings, revoke **site notification** permissions, run a scan with Windows Security, and reboot. If the computer belongs to work or school, ask IT first. Change important passwords from a clean device if you suspect spying.
+## Recognise the Symptoms
+Redirects to odd search pages, changed home page, extra toolbars, pop ups on every site and settings that revert after you fix them. A home computer showing managed by your organisation without a reason is suspicious.
+| Symptom | Likely source |
+| Popups from a site | Notification permission |
+| Search changes back | Extension or task |
+| Managed message | Policy entry |
+| Ads in other apps | Adware program |
+## Uninstall the Installer
+Open Settings, Apps, Installed apps and sort by install date. Remove items you do not recognise, especially ones added when symptoms began. Search the name before removing system tools. Free downloads bundled from untrusted sites are common sources.
+## Remove Extensions
+Type chrome://extensions or edge://extensions. Remove anything you did not install or no longer need. If the remove button is greyed out, a policy installed it.
+## Check Policies
+Visit chrome://policy or edge://policy. Note any entries you did not expect, such as forced extensions or search providers. On a personal PC these are often set in the registry by unwanted software. Back up before editing, and if unsure, ask a knowledgeable person.
+```
+reg query "HKCU\Software\Policies\Google\Chrome" /s
+reg query "HKLM\SOFTWARE\Policies\Google\Chrome" /s
+```
+## Scheduled Tasks and Startup
+Open Task Scheduler and look for tasks running scripts from user folders or odd names. In Task Manager, check Startup apps. Disable suspicious ones and note their file path. See [[how-to:what-to-do-if-you-clicked-suspicious-phishing-link|suspicious link response]] if something ran unexpectedly.
+!fig Remove the program, the extension and the persistence, then reset.
+## Shortcuts and Proxy
+Right click the browser shortcut, Properties and check nothing is added after the program path. In Windows network settings, check no proxy is configured that you did not set. Review the hosts file only if you know what you are doing.
+## Notification Spam
+Go to the browser's site settings, notifications and remove unknown sites. Many annoying alerts are just permissions granted by a trick button.
+## Reset the Browser
+Use settings, reset to defaults. Bookmarks and passwords usually remain, but extensions are disabled. Re add only trusted ones.
+## Scan the System
+Run a full scan with Windows Security, then an offline scan if something keeps returning. A reputable second opinion scanner can help. Avoid popups that claim to clean your PC.
+## Sync Can Bring It Back
+If sync is on, a bad extension on another device may return. Clean all devices or reset sync data after cleaning.
+## Passwords and Accounts
+If the hijacker had broad permissions, change important passwords from a clean device, enable two factor and review sessions. See [[how-to:migrate-chrome-edge-passwords-to-bitwarden|moving passwords to a manager]].
+## Prevention
+Install software from official sources, choose custom installation and decline extras, review extension permissions and remove unused ones.
+## When to Reinstall Windows
+If tasks keep reappearing and scans fail, back up files and reinstall from official media. Scan backups before restoring programs.
+## A Worked Example
+A user downloads a free converter and then sees a new search engine. Removing the program and a scheduled task that reinstalled the extension ends it.
+## For Family Computers
+Use standard accounts for children and others, so installs need approval.
+## A Short Summary
+Uninstall, extensions, policy, tasks, shortcuts, reset, scan, passwords.
+## Related Guides
+Read [[how-to:spot-phishing-email-avoid-scams|spotting phishing]], [[how-to:stop-iphone-safari-popups|popup and calendar spam on iPhone]] and [[apps:hardened-desktop-browsers|privacy focused browsers]].
+???
+Why does my search engine keep changing? :: An extension, program or policy is restoring it.
+What does managed by your organisation mean at home? :: A policy is set, possibly by unwanted software.
+Does resetting delete bookmarks? :: Usually not, though extensions are turned off.
+Can it steal passwords? :: Some can read pages, so change important ones.
+Are free cleaner tools safe? :: Only use well known ones from official sites.
+Why does it return after removal? :: A task, service or sync may be reinstalling it.
+
+=== how-to/fix-laptop-plugged-in-not-charging-windows
+title: Laptop Plugged In but Not Charging: Diagnose Charger, Battery and Windows
+mt: Laptop Plugged In Not Charging? Fix It Step by Step
+md: Windows says plugged in, not charging? Check charger wattage, ports, charge limit settings, battery driver and health before buying a new battery.
+kw: laptop plugged in not charging, windows battery not charging, usb c laptop charger wattage, battery charge limit, powercfg batteryreport, laptop battery health
+tags: Laptop; Battery; Charging; Windows; Hardware; Troubleshooting
+alt: Four-stage laptop charging diagnosis from checking the charger to settings, drivers and battery health
+badge: CHARGING FIX
+t1: Plugged In but
+t2: Not Charging?
+s1: Separate a deliberate charge limit from a weak charger, driver fault or
+s2: worn battery.
+card: Charger|Power Source|Correct wattage|Cable|Wall socket
+card: Settings|Vendor Tools|Charge limit|Conservation mode|Updates
+card: Health|Battery State|Report|Cycle count|Swelling
+dt: Charging Diagnosis Path
+dsub: Check the source, the limit settings, the driver and then the battery
+step: 1. Source|Confirm charger and|cable ratings|Power Verified
+step: 2. Limit|Look for a charge cap|in maker software|Setting Found
+step: 3. Driver|Reinstall battery|driver and reboot|Refresh Done
+step: 4. Health|Read the battery|report|Verdict Clear
+take: A charge limit at 80 percent can look like a fault when it is a feature.
+desc: A laptop that says plugged in but not charging may be protecting its battery, drawing too little power from a weak charger, confused by a driver, or nursing a worn cell. This guide explains how to check charger wattage and USB-C limits, find manufacturer charge caps, reset the battery driver, run the Windows battery report, recognise swelling and overheating, update firmware carefully, and decide when a replacement battery or port repair is justified, so you do not spend money on the wrong part.
+exc: The same message can mean four very different things. This article helps you tell them apart with quick observations, a built in report and a few safe resets. It covers common brand settings that stop charging early on purpose, the limits of USB power delivery, signs that the battery has become a safety risk and the information a repair shop will want to see.
+---
+If your **laptop is plugged in but not charging**, check the **charger wattage and cable**, try another socket, and look in your maker's software for a **charge limit** or conservation mode. Then shut down fully, unplug, hold the power button for a few seconds and restart. Reinstall the **Microsoft ACPI battery** driver if needed and run **powercfg /batteryreport** to check health. A swollen or hot battery must not be charged: stop using it and get service.
+## Read What Windows Shows
+Hover over the battery icon. Charged to a percentage with limit on is normal. Not charging at 0 to 50 percent suggests a problem. Note whether it charges when powered off.
+| Observation | Likely cause |
+| Stops at 60 to 80 | Charge limit |
+| Charges only off | Weak charger or load |
+| Never charges | Charger, port or battery |
+| Drops quickly | Worn battery |
+## Check the Charger
+Use the original or one with equal or higher wattage and correct voltage. USB-C chargers negotiate power; a low wattage phone charger may run the laptop without charging it. Inspect the cable and tip. See [[how-to:verify-usb-c-charger-cable|charger and cable wattage checks]].
+## Charge Limit Settings
+Lenovo, Dell, Asus, HP and others offer settings that hold charge around 80 percent to extend life. Look in the vendor utility or firmware setup. Turn it off if you need a full charge for travel.
+## Power Reset
+Shut down, unplug the charger, remove an external battery if the design allows, hold the power button for fifteen to thirty seconds, then reconnect. Follow your maker's advice for built in batteries.
+## Battery Driver
+In Device Manager, expand Batteries, uninstall Microsoft ACPI-Compliant Control Method Battery, then restart. Windows reinstalls it.
+## Battery Report
+```
+powercfg /batteryreport /output "%USERPROFILE%\Desktop\battery.html"
+```
+Compare design capacity with full charge capacity. A large gap means wear. Cycle count shows use.
+!fig Check the charger, look for a limit, refresh the driver and read battery health.
+## Update Firmware and Chipset
+Install BIOS updates from the maker with the charger connected and battery sufficient. Read instructions and do not interrupt.
+## Heat
+Many laptops pause charging when hot. Clean vents and use a hard surface. See [[how-to:clean-laptop-keyboard-cooling-fans|cleaning guide]].
+## Ports and Damage
+A loose barrel jack or damaged USB-C port interrupts power. Wiggling that changes the indicator suggests repair.
+## Docks and Monitors
+Some docks supply limited power. Connect the charger directly to test.
+## Safety Signs
+Swelling, a lifted trackpad, smell or unusual heat means stop charging and have the battery replaced. Do not puncture or press it.
+## Calibration Myths
+Running a modern battery to zero repeatedly does not restore capacity. Occasional full cycles may help the reading only.
+## Replacing the Battery
+Use the maker's part or a reputable supplier. Cheap cells risk fire. Recycle the old one at a collection point.
+## Keeping It Healthy
+Avoid constant heat, use the charge limit on a desk, keep firmware updated.
+## A Worked Example
+A user sees 80 percent stuck. The vendor app has conservation mode on. Turning it off charges to full.
+## For Repair Shops
+Bring the charger, the battery report and notes on when it began.
+## A Short Summary
+Charger, limit, reset, driver, report, heat, port, battery.
+## Related Guides
+See [[how-to:check-used-laptop-battery-ssd|battery and SSD health checks]], [[how-to:reduce-laptop-fan-noise|fan noise and power limits]] and [[how-to:stop-windows-11-sleep-battery-drain|sleep drain fixes]].
+???
+Why does it stop at 80 percent? :: A charge limit feature is likely enabled.
+Can a phone charger power my laptop? :: Some can run it slowly but may not charge it.
+How do I check battery health? :: Run powercfg with the battery report option.
+Is a swollen battery dangerous? :: Yes, stop using it and have it replaced.
+Should I drain to zero to calibrate? :: Not routinely on modern batteries.
+Will a driver reinstall help? :: It can fix a confused status reading.

@@ -1,0 +1,253 @@
+=== how-to/fix-printer-shows-offline-windows-11
+title: Printer Shows Offline on Windows 11: Get It Printing Again
+mt: Printer Offline on Windows 11? Fix It and Keep It Online
+md: Windows says your printer is offline? Check power and network, clear the queue, set a fixed address, fix the port and driver, then stop it returning.
+kw: printer offline windows 11, wireless printer keeps going offline, printer static ip, clear print queue, printer port wsd, restart print spooler
+tags: Printers; Windows 11; Networking; Drivers; Troubleshooting; Home Office
+alt: Four-stage offline printer repair from checking the device to clearing the queue, fixing the port and reserving an address
+badge: PRINTER OFFLINE
+t1: Printer Offline?
+t2: Bring It Back
+s1: Confirm the printer is reachable, clear stuck jobs and point Windows at a
+s2: stable address.
+card: Device|Printer Side|Power and paper|Wi-Fi status|Error panel
+card: Computer|Windows Side|Queue|Spooler|Default choice
+card: Network|Stay Found|Fixed address|Port setting|Same network
+dt: Offline Printer Recovery
+dsub: Check the printer, clear Windows, fix the port and stop the address changing
+step: 1. Device|Confirm it is ready|and on the network|Hardware Ready
+step: 2. Queue|Cancel stuck jobs and|restart the spooler|Queue Clean
+step: 3. Port|Point the port at the|printer's address|Path Correct
+step: 4. Reserve|Give it a fixed IP in|the router|Stays Online
+take: A changing IP address is a common reason a wireless printer drops off.
+desc: A printer that shows offline while sitting ready on the desk usually means Windows cannot reach it, not that it is broken. This guide explains how to check the printer panel and network, print a configuration page, clear stuck jobs, restart the print spooler, choose the correct default printer, replace a fragile discovery port with a direct IP port, reserve an address in the router, reinstall the maker's driver, check firewall and sleep settings, and test with a phone, so printing works and keeps working.
+exc: Most offline messages come from a stuck queue, a sleeping printer or an address that changed after a router restart. This article works from the printer outward to the computer and network, explains each setting in plain words and finishes with a few habits that stop the problem from returning every few weeks, including a way to tell whether the printer or the computer is at fault.
+---
+If a **printer shows offline on Windows 11**, turn it on and check its panel for errors, confirm it joined the **same Wi-Fi**, and **print a configuration page** to find its **IP address**. Clear the queue, restart the **Print Spooler** service, set it as default and, in printer properties, use a **Standard TCP/IP port** pointing at that address. Reserve the address in the router, update the maker's driver and test from a phone to see which side is failing.
+## Start at the Printer
+Look for paper jams, low ink, open covers or a sleeping screen. Turn it off for a minute. Print a network status or configuration report from its menu.
+| What you see | Meaning |
+| Error on panel | Fix hardware first |
+| No Wi-Fi on report | Rejoin network |
+| Address changed | Reserve it |
+| Works from phone | Windows side fault |
+## Same Network
+The computer and printer must reach each other. Guest networks often block devices from seeing each other. Some routers separate 2.4 and 5 GHz in ways that matter.
+## Clear the Queue
+Open the printer and cancel all jobs. If they will not clear, restart the spooler:
+```
+net stop spooler
+del /Q /F %systemroot%\System32\spool\PRINTERS\*
+net start spooler
+```
+Run as administrator. This deletes pending jobs. See [[how-to:fix-windows-print-spooler-keeps-stopping|spooler crash fixes]].
+## Default and Offline Mode
+In the queue menu, turn off use printer offline if checked. Set the correct device as default and turn off automatic default switching.
+## Fix the Port
+In printer properties, ports, a WSD port can lose track of the device. Add a Standard TCP/IP port using the printer's address and select it.
+!fig Check the printer, clear the queue, correct the port and reserve the address.
+## Reserve the Address
+In the router, find the DHCP reservation option and tie the address to the printer's hardware address. It will then receive the same one after restarts. See [[how-to:open-router-admin-page|router admin access]].
+## Driver
+Download the current driver from the maker. Remove the old printer and driver first if problems persist.
+## Firewall and Security Software
+Allow printing through private networks. Test briefly with third party security paused.
+## Sleep Settings
+Some printers turn off Wi-Fi in deep sleep. Extend the sleep timer or disable auto power off.
+## USB Printers
+Try another cable and port, avoid long or unpowered hubs and check Device Manager. See [[how-to:fix-usb-ports-not-working-windows-11|USB port fixes]].
+## Shared Printers
+If printing through another PC, that computer must be awake. See [[how-to:fix-windows-shared-network-printer-error|shared printer errors]].
+## Test From Elsewhere
+Print from a phone using the maker's app. If it works, focus on Windows.
+## Windows Troubleshooter
+Run the printer troubleshooter and note any fixes it applies.
+## After Updates
+Updates can replace drivers. Recheck the port and default.
+## Secure the Printer
+Change default admin passwords and keep firmware current, since network printers can be targets.
+## A Worked Example
+A home printer goes offline every Monday. The router restarts overnight and assigns a new address. A reservation ends the cycle.
+## A Short Summary
+Panel, network, queue, default, port, reserve, driver.
+## Printing From Linux or Mac
+Use the printer's address with standard protocols; many work without extra drivers.
+## Old Printers
+Very old models may lack current drivers. Check the maker before buying supplies.
+## Keep a Card
+Write the printer's address and Wi-Fi name near it.
+## Related Guides
+Read [[how-to:fix-windows-11-wifi-connected-no-internet|network fixes]], [[how-to:secure-home-wifi-router-guest-iot|guest network setup]] and [[how-to:fix-second-monitor-not-detected|other device detection]].
+???
+Why is my printer offline when it is on? :: Windows may not reach its address or the queue is stuck.
+How do I find the printer's IP? :: Print a configuration or network status page.
+What is a WSD port? :: An automatic discovery port that can lose the device.
+Should I reserve the address? :: Yes, it keeps the address from changing.
+Will clearing the spooler delete jobs? :: Yes, pending jobs are removed.
+Why does it work from my phone only? :: The fault is likely on the Windows computer.
+
+=== how-to/fix-file-explorer-slow-not-responding-windows-11
+title: File Explorer Slow or Not Responding on Windows 11: Practical Speed Fixes
+mt: File Explorer Slow or Frozen? Windows 11 Speed Fixes
+md: Folders take ages to open or Explorer freezes? Clear history, fix thumbnails, remove shell extensions, check drives and repair system files safely.
+kw: file explorer slow windows 11, explorer not responding, folder takes forever to load, clear explorer history, shell extensions, rebuild thumbnail cache
+tags: Windows 11; File Explorer; Performance; Troubleshooting; Storage; Shell Extensions
+alt: Four-stage Explorer speed repair from restarting and clearing history to removing extensions and checking the drive
+badge: EXPLORER FIXES
+t1: File Explorer
+t2: Slow or Frozen?
+s1: Separate a single bad folder from a system wide problem, then clean, test
+s2: and repair.
+card: Quick|First Steps|Restart shell|Clear history|Update
+card: Clean|Add Ons|Extensions|Context menu|Preview pane
+card: Deep|Underlying|Drive health|System files|Indexing
+dt: Explorer Performance Path
+dsub: Find whether one folder, one add on or the whole system is slow
+step: 1. Scope|Is one folder slow or|every folder|Area Found
+step: 2. Refresh|Restart Explorer and|clear history|Quick Win
+step: 3. Isolate|Disable extra shell|extensions|Culprit Out
+step: 4. Repair|Check drive and system|files|Root Fixed
+take: One slow network or cloud folder can freeze the whole window.
+desc: Waiting for folders to open, watching a green bar crawl, or seeing File Explorer stop responding makes everyday work miserable. This guide shows how to find whether one folder, a network drive, or the whole system is responsible, restart Explorer, clear history, change folder options, rebuild thumbnails, disable slow shell extensions and preview handlers, check drive health and free space, repair system files, review indexing, and test a clean boot, so you can fix the cause without resetting the computer.
+exc: Explorer often waits on something else, such as an unreachable network share, a cloud placeholder or an add on in the right click menu. This article helps you identify which, applies quick improvements first and then deeper repair commands, and explains what each change does so you can undo it later if it does not help.
+---
+If **File Explorer is slow or not responding**, restart **Windows Explorer** from Task Manager, then **clear its history** in folder options and set it to open **This PC**. Disconnect unreachable **network drives**, turn off the **preview pane**, rebuild **thumbnails** and disable extra **shell extensions**. Check **drive health and free space**, then run **DISM and SFC**. If only one folder is slow, change its folder type to general items.
+## Find the Scope
+Open different folders. If only Downloads or one network share drags, focus there. If everything is slow, look at the system.
+| Symptom | Likely cause |
+| One folder slow | Many media files or type setting |
+| Network drive hang | Unreachable share |
+| Right click delay | Shell extension |
+| Everything slow | Drive or system |
+## Restart Explorer
+In Task Manager, select Windows Explorer and restart. This clears a stuck shell without rebooting.
+## Clear History and Change the Start Page
+In folder options, clear file explorer history and choose open to This PC. Turn off showing frequently used folders if it loads slow locations.
+## Folder Type
+Right click the slow folder, properties, customise, set optimise to general items. Folders with many pictures or videos generate previews.
+## Thumbnails
+Run Disk Cleanup and clear thumbnail cache, or disable thumbnails temporarily in folder options.
+## Network and Cloud Items
+Disconnect dead mapped drives. Cloud placeholders may need to download on view; choose always keep on device for important folders.
+!fig Scope the problem, refresh Explorer, remove add ons and repair the system.
+## Shell Extensions
+Third party tools add menu entries that run whenever you right click. Uninstall ones you do not use, or use a trusted viewer to disable them and test. See [[how-to:fix-windows-11-right-click-slow|context menu delays]].
+## Preview and Details Panes
+Turn off with view menu options. Large documents can slow preview handlers.
+## Drive Health and Space
+Keep free space and check health. See [[how-to:check-ssd-hard-drive-failing|drive health checks]] and [[how-to:free-up-c-drive-winsxs|freeing C drive space]].
+## System Files
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+Run in an administrator terminal.
+## Indexing and Search
+Rebuild the index if search hangs. See [[how-to:fix-windows-11-search-not-working|search repair]].
+## Antivirus
+Scanning large folders can slow browsing. Check quarantine and exclusions carefully.
+## Clean Boot
+Disable non Microsoft services to find a conflict, then enable them in halves.
+## Updates and Drivers
+Update Windows and storage drivers from the maker.
+## New User Profile
+If only one user is slow, test a new profile.
+## A Worked Example
+Downloads takes a minute to open. The folder is optimised for pictures with thousands of files. Setting it to general items fixes it.
+## A Short Summary
+Scope, restart, history, folder type, extensions, health, repair.
+## Keep Folders Tidy
+Move old files to dated subfolders so each view holds fewer items.
+## Very Large Folders
+Sort by name and avoid thumbnail views for tens of thousands of items.
+## Back Up Before Deep Changes
+Create a restore point.
+## Related Guides
+See [[how-to:clean-hidden-junk-duplicate|cleaning duplicates]] and [[how-to:fix-windows-11-taskbar-start-menu|shell crash repairs]].
+???
+Why is only one folder slow? :: Its view type or large number of files is often the reason.
+Does clearing history delete files? :: No, it removes recent and frequent lists.
+Can cloud folders cause delays? :: Yes, placeholders may download on access.
+What are shell extensions? :: Add ons that extend the right click menu and previews.
+Is a reset of Windows needed? :: Rarely, try these steps first.
+Do SFC and DISM delete data? :: No, they repair system files.
+
+=== how-to/test-ram-memory-errors-random-crashes-windows
+title: Random Crashes and Blue Screens: How to Test Your RAM for Errors
+mt: How to Test RAM for Errors When Your PC Keeps Crashing
+md: Random blue screens or freezes? Test memory with Windows Memory Diagnostic and MemTest86, check XMP settings and isolate the faulty module safely.
+kw: test ram for errors, memtest86 how to, windows memory diagnostic, random blue screen ram, xmp unstable, faulty memory module
+tags: Memory; Hardware; Blue Screen; Diagnostics; Windows; Stability
+alt: Four-stage memory diagnosis from running the built in test to a bootable tester, settings reset and module isolation
+badge: MEMORY TEST
+t1: Random Crashes?
+t2: Test Your RAM
+s1: Run a proper memory test at stock settings and isolate the faulty stick
+s2: before buying new parts.
+card: Signs|Symptoms|Blue screens|Freezes|Corrupt files
+card: Test|Tools|Built in check|Bootable tester|Several passes
+card: Isolate|Pinpoint|One stick|Each slot|Stock speed
+dt: Memory Fault Isolation
+dsub: Test at stock speed, confirm errors and find which module or slot is at fault
+step: 1. Quick|Run the built in|memory diagnostic|First Look
+step: 2. Deep|Boot a tester and|run several passes|Errors Found
+step: 3. Stock|Disable overclock and|XMP, then retest|Setting Judged
+step: 4. Isolate|Test one module at a|time|Bad Part Known
+take: Any memory error is too many, so act on the first one.
+desc: Random blue screens, freezes, application crashes, and corrupted files can come from faulty or unstable memory. This guide explains how to run Windows Memory Diagnostic, create a bootable MemTest86 drive, read results, reset XMP and overclock settings, reseat modules safely, test one stick at a time to isolate a bad module or slot, rule out drivers and storage, understand warranty options, and protect your files while you test, so you replace the right part instead of guessing.
+exc: Memory faults are intermittent and hard to spot, which makes a structured test valuable. This article covers quick and thorough methods, shows how settings such as XMP can cause errors on healthy sticks, explains what a failed pass means and how to narrow it down, and warns about the precautions needed before opening a computer.
+---
+To test **RAM for errors**, run **Windows Memory Diagnostic** for a first check, then boot **MemTest86** from a USB drive and complete several passes. Turn off **XMP or overclock** and retest. If errors appear, test **one module at a time** in the same slot, then move the good one through slots. Any error means the configuration is not stable. Back up first, and replace or claim warranty on a confirmed bad stick.
+## When to Suspect Memory
+Blue screens with different codes, crashes during heavy work, installer failures and unexplained file corruption. Drivers and drives cause similar symptoms, so test to be sure.
+| Symptom | Also check |
+| Varied blue screens | Drivers and RAM |
+| Crash on load | GPU and power |
+| Corrupt archives | Storage and RAM |
+| Freezes when warm | Cooling |
+## Back Up First
+Unstable memory can corrupt files. Copy important data. See [[how-to:follow-3-2-1-encrypted-backup|backup basics]].
+## Built In Test
+Search for Windows Memory Diagnostic, restart now and check for results in Event Viewer under system logs. It is quick but not exhaustive.
+## Bootable Tester
+Download MemTest86 from the official site, write it to a USB drive with its own tool or a multiboot drive and boot from it. See [[how-to:verify-usb-bootable-iso|bootable USB guide]].
+## How Long
+Run at least a few full passes; overnight is better for intermittent faults. Note the time and any addresses.
+!fig Test, reset settings, retest and isolate the faulty module.
+## XMP and Overclocks
+Performance profiles push memory beyond base speeds. Disable them in firmware and test again. Errors only with XMP mean instability rather than necessarily a defect.
+## Reseating
+Power off, unplug, discharge by pressing the button, and touch bare metal to reduce static. Reseat firmly until clips click. Some laptops have soldered memory.
+## Isolate the Module
+Test one stick in the recommended slot. If it passes, try the other. If a good stick fails in one slot, the slot or board may be faulty.
+## Mixed Kits
+Different sticks can clash. Matched kits reduce trouble.
+## Firmware
+Update BIOS from the maker, which can improve memory compatibility.
+## Other Causes
+Check drive health, temperatures and drivers. See [[how-to:check-ssd-hard-drive-failing|drive checks]] and [[how-to:fix-windows-11-kernel-security-check-failure|kernel errors]].
+## Event Logs
+Look at minidump files and crash codes, which hint at direction.
+## Warranty
+Many modules have long warranties. Keep proof of purchase and send test screenshots.
+## Buying Replacements
+Match type, speed and voltage with the board's supported list. See [[how-to:upgrade-laptop-ram|upgrading memory]].
+## A Worked Example
+A PC crashes weekly. With XMP on, errors appear; at stock, none. A firmware update later makes the profile stable.
+## A Short Summary
+Back up, test, stock, reseat, isolate, replace.
+## Do Not Ignore Errors
+One error can corrupt data silently.
+## Laptops
+Soldered memory needs board repair or replacement; ask a technician.
+## Record Results
+Keep screenshots and notes by date.
+## Related Guides
+See [[how-to:fix-dpc-watchdog-violation|watchdog errors]] and [[how-to:fix-pc-games-crashing|game crash fixes]].
+???
+Is Windows Memory Diagnostic enough? :: It is a quick screen, so follow with a longer test.
+How many passes should I run? :: Several, ideally overnight.
+Do errors with XMP mean bad RAM? :: Not always, the profile may be unstable.
+Can one error be ignored? :: No, treat it as a problem.
+How do I find the bad stick? :: Test modules one at a time.
+Does heat affect memory? :: It can contribute to instability.

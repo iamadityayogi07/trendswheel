@@ -1,0 +1,195 @@
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+desc+: A folder clean up plan is included.
+exc+: A short folder clean up plan shows how to keep names consistent after the first run.
+lead+: A clean up plan further down keeps names consistent afterwards.
+## Keeping Names Consistent After the First Run
+A rename is a one time effort unless new files arrive with messy names again. Decide where new files land, such as an inbox folder, and process that folder on a fixed day. Save your rule set in the tool if it allows profiles, so that the same pattern applies each time. For photos, run the rename immediately after copying from the camera, before editing programs start referring to the files. For scanned documents, type a short subject when scanning and add the date automatically later. Write the scheme in a small text file inside the top folder, so that anyone else using it follows the same rule.
+## Choosing Separators and Characters
+Some characters are not allowed in file names on one system and are allowed on another. Avoid slashes, colons, question marks, asterisks, quotes and angle brackets, and avoid names that differ only in capital letters, because a move to another system can collide them. Keep names reasonably short, since very long paths cause errors when folders are nested deeply or copied to external drives formatted for older systems. Underscores separate fields clearly, while hyphens separate words within a field, which makes it easier to split names later with a script.
+## Recovering From a Bad Rename
+If something went wrong and there is no undo, do not rename again blindly. Compare the new folder with your copy. If the copy is intact, delete the changed folder and start over with a corrected rule. If you renamed the only copy, sort by modification date, which renaming usually does not change, and match files against metadata such as photo capture time. Some tools save a log of old and new names that can be used to reverse the operation, so look for it before doing anything else.
+## Using Renamers for Media Libraries
+Music and video libraries often have tags as well as names. Editing names alone may leave a media server confused about which film is which. Tag first with a dedicated music or video tool, then rename from the tags. For shows, a consistent season and episode format helps servers match artwork. Keep the original download folder separate from the organised library, so that the rename never breaks a transfer that is still running and you always have the source to copy again.
+## A Note for Teams
+Shared drives benefit from an agreed scheme. Write it in one page, give three real examples and ask people to use it for new files only at first. Renaming old shared files can break links in documents and emails, so announce any large change in advance and pick a quiet time. A small agreed convention saves more time than any tool.
+
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+desc+: A recovery plan is included too.
+exc+: A short recovery plan covers what to do if the system fails to start afterwards.
+lead+: A recovery plan further down covers a failed boot.
+## If the Computer Will Not Boot Afterwards
+Stay calm and do not run more partition changes. Boot your Windows installation media or a live Linux USB and check that the partitions are listed with the expected sizes. Use the startup repair option in Windows recovery to rebuild boot files. If the table looks damaged, stop writing to the disk and make an image before attempting repair, so that a failed fix can be undone. A backup made before the change allows you to restore the whole disk instead of guessing. Keep the recovery media ready before you begin, not after something has gone wrong.
+## Planning Space for Updates
+Operating systems need free room for updates, temporary files and hibernation. When you shrink the system volume to add a data partition, leave a comfortable margin, not the minimum the tool allows. A system drive with only a few gigabytes free fails updates and slows down. Estimate the growth of programs over the next two years, and place large media and game libraries on a separate data partition so that reinstalling the system does not require copying them again.
+## Partition Types and Alignment
+Modern tools align partitions to suit solid state drives automatically. Very old disks or manual commands can create misaligned partitions that run slowly. Stick with current versions of your tool and avoid copying partition tables from old disks. For removable drives shared between systems, choose a file system all of them read, and note that some Windows features cannot use certain formats.
+## Using Tools Without Admin Surprises
+Partition programs require administrator or root rights, which means they can erase anything. Close other programs, disconnect external drives you do not intend to touch and read the disk size before acting, because two identical looking disks are a common source of disaster. A photograph of the layout before you begin helps you compare afterwards and gives a technician a useful reference if you need one.
+## Deciding Not To Resize
+Sometimes the safest answer is to leave the layout alone. If you only need space, move downloads and videos to an external disk, enable storage cleanup and uninstall unused programs. Adding a second drive in a desktop is often easier and safer than squeezing partitions. Weigh the benefit against the time and risk before pressing apply.
+
+=== apps/best-free-code-editors-vs-code-alternatives
+desc+: A one week trial plan is included.
+exc+: A one week trial plan helps you decide without switching tools every other day.
+lead+: A one week trial plan further down helps you decide.
+## A One Week Trial Plan
+On day one install the editor with no extensions and open a real project. On day two add only the language support you need. On day three learn five shortcuts: open file, search across files, rename symbol, toggle terminal and go to definition. On day four try debugging a small bug. On day five use version control features. At the end, note what slowed you down. A week of real use tells more than a feature list, and if two editors feel equal, keep the one that uses fewer resources on your computer.
+## Shortcuts Worth Learning Early
+Multiple cursors edit repeated lines, a command palette finds any action, and fuzzy file search saves minutes each hour. Learn to move by words and lines without the mouse. Practise deliberately for ten minutes a day. These skills transfer between most editors, so time spent is not wasted if you change tools. Print a small card with the five you use most and keep it beside the keyboard until you no longer look at it.
+## Formatting and Linting
+Automatic formatting stops arguments about spaces and lets review focus on behaviour. Choose a formatter that your team or project already uses and put its settings file in the repository, so that different editors produce identical results. A linter catches mistakes while you type. Do not enable every rule at once; start with the recommended set and add stricter rules when the code base is ready.
+## Working Offline and on Limited Data
+Students with slow or metered connections should download extensions once, keep documentation available offline where possible and turn off automatic cloud features that transfer code or telemetry. A lighter editor uses less data for updates. Some documentation browsers bundle references for many languages, which keeps learning possible during outages.
+## Keeping the Setup Portable
+Store your settings and snippets in a private repository or a sync folder, without secrets such as tokens. When you change computers, clone it and be working within minutes. Keep a short note listing the extensions you actually rely on. Reinstalling only those prevents the slow accumulation that makes editors sluggish after a year of experiments.
+
+=== apps/best-free-medication-reminder-apps-android-offline
+desc+: A paper backup template is included.
+exc+: A paper backup template keeps the essential information available even when the phone is not.
+lead+: A paper backup template further down covers phone failure.
+## A Paper Backup Template
+Write one card with the person's name, emergency contact, allergies, each medicine with strength, dose and time, and the prescribing clinic. Keep it in a wallet and on the fridge. Update it whenever something changes and date it. In an emergency, responders and relatives can use it immediately, even if the phone is locked, flat or lost.
+| Medicine | Strength | Time | Notes |
+| Example one | From label | Morning | With food |
+| Example two | From label | Night | As prescribed |
+| Allergies | Listed | | |
+| Contact | Name and number | | |
+## Reviewing the Log With Your Clinician
+Bring the export or show the screen at appointments. Explain any skipped doses honestly, including side effects or cost concerns. Doctors can often adjust timing or switch medicines when they know the real pattern. A month of records is more useful than memory, especially when several medicines overlap. Ask whether any can be taken together to simplify the schedule.
+## Caring From a Distance
+Some apps let a family member see whether doses were taken. Use such sharing only with consent, and discuss what you will do if a dose is missed, so that it becomes a kind check rather than surveillance. A brief evening call can achieve the same with less data sharing.
+## When the Phone Changes
+Before replacing a phone, export the data or note the schedule. After restoring, verify each reminder, because alarms may not transfer. Grant permissions again, then test. It takes ten minutes and prevents a silent gap on the first day with a new device.
+## Reducing Notification Fatigue
+If alarms arrive for everything, people start ignoring them. Keep medicine alerts distinct in tone, silence unrelated notifications at dose times and remove reminders for medicines you have stopped, after confirming with your clinician that they are finished. A short, clear set of alarms is trusted more and missed less.
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+desc+: It suits everyone.
+exc+: The advice suits students, offices and photographers.
+lead+: The steps below work for a handful of files or many thousands.
+## Comparing the Preview Features
+The preview is where mistakes are caught, so look at how each tool shows it. A good preview lists the old name beside the new one, highlights duplicates or illegal characters and lets you untick individual files. Some tools show only the first few results, which hides problems further down the list. Scroll to the end before applying, sort the list by new name and look for unexpected gaps in numbering. Spend an extra minute on this step, because it is far cheaper than repairing hundreds of files. If the preview looks surprising, clear the rules and rebuild them one at a time, checking after each, so that you learn what every setting does.
+## Working With Numbering and Sorting
+Numbering depends on the order in which files are processed. Sort by date, size or name before adding counters, and confirm that the order in the preview matches your expectation. Padding with zeros keeps file managers from listing file ten before file two. Choose a width that covers the largest number you expect, for example three digits for up to nine hundred and ninety nine items. When combining several sources, include a prefix for each source so that two sets of counters do not collide.
+## Cleaning Up Downloaded Files
+Downloads often carry long strings of codes, website names or duplicate markers such as a number in brackets. Search and replace can strip common prefixes, and a regular expression can remove trailing copy markers. Check that removing text does not make two different files share a name. It is safer to leave a distinct number than to lose track of which version is which. After cleaning, move items into dated folders so that the download folder starts fresh.
+## Automating Regular Jobs
+If you rename the same kind of files each week, save the rules as a profile or write a small script with a preview flag. Put the script beside the folder with a comment explaining what it does. Run it with the preview first every time, even when you trust it, since a new batch may contain unexpected names. Automation saves time only when you can see what it will do before it does it.
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+desc+: It suits beginners.
+exc+: It is written for careful beginners and experienced users alike.
+lead+: Read the whole section for your task before starting.
+## Reading the Layout Like a Map
+Open your partition tool and write down each block in order with its size, file system and label. The order matters because free space can only join a neighbour. A diagram on paper makes it obvious whether your goal requires a simple shrink, a move or a new drive. Note which partition holds the boot loader and which is the recovery area, since altering these carelessly prevents the system from starting. If you cannot identify a partition, leave it alone until you find out what it does, because many small hidden partitions exist for good reasons.
+## Creating a Bootable Rescue Drive First
+Before any change, create a rescue USB drive with your operating system's installation media or a live Linux image and confirm that the computer can boot from it. Test it once while everything still works. Firmware settings such as boot order and secure boot may need adjustment, and discovering that during an emergency is stressful. Keep the drive labelled and in a known place. See the multiboot guide for one drive that holds several images.
+## Working With External Drives
+External disks are a good place to practise, because a mistake there does not stop your computer. Partition a spare USB disk, format it with a file system that all your devices read and copy files to confirm it works. Label volumes clearly. Eject safely afterwards. Once comfortable, apply the same steps to an internal drive with a backup in place. Never practise on the only copy of anything.
+## Dealing With Errors Reported by the Tool
+If a tool refuses to proceed, read the message rather than forcing it. Common causes include file system errors, a mounted volume, locked files or insufficient permissions. Fix the reported cause, run a check and retry. Forcing options past warnings is how partitions get corrupted. If a message refers to bad sectors, stop and image the disk, since a failing drive should be replaced rather than reorganised.
+=== apps/best-free-code-editors-vs-code-alternatives
+desc+: Updated for today.
+exc+: It is useful for students, hobbyists and professional teams.
+lead+: Start with your project rather than with a feature list.
+## Matching Editors to Common Tasks
+Web developers often want live previews, language servers for JavaScript and CSS and integrated terminals. Python learners need clear error messages, virtual environment support and a simple debugger. System administrators editing configuration files over a remote connection may prefer a terminal editor that is already installed on servers. Writers of documentation value good markdown preview and spell checking. Listing your three most frequent tasks and testing each candidate on them gives a much clearer answer than reading benchmarks, which rarely reflect your files.
+## Resource Use and Large Projects
+Indexing large repositories uses memory and processor time. Exclude folders such as dependencies and build output from search and file watching. If an editor stays slow, open only the subfolder you are working in. Lighter tools handle very large files, such as logs, more gracefully than full environments. Some users keep two editors: a full one for projects and a tiny one for quick looks.
+## Collaboration and Teaching
+Pair programming features and live share extensions help teaching, but they expose your workspace to others. Share only the project you intend, remove secrets from open files and end the session when finished. For classrooms, agree on one editor and one extension set, so that instructions match what students see. This reduces the time lost to differences in menus and shortcuts.
+## Protecting Secrets
+Editors can display environment files and keys. Keep secrets out of repositories, add them to ignore lists and use a password manager or environment variables. Be careful with extensions that sync settings or send code to services. Read what an assistant feature uploads before enabling it on private code.
+=== apps/best-free-medication-reminder-apps-android-offline
+desc+: Practical tips included.
+exc+: The advice is practical for patients, families and carers.
+lead+: Set it up once, test it and check it again after every phone update.
+## Choosing a Simple Interface
+Older users often abandon apps with many screens. Look for a large confirm button, readable text and a clear list of today's doses. Turn off points, streaks and tips that add noise. Ask the person to complete a test reminder themselves while you watch, because what seems obvious to you may not be obvious to them. If they struggle, a talking alarm clock or a pill organiser with printed times can be more effective than any software, and there is no shame in choosing the simpler tool.
+## Managing Several Carers
+When more than one family member helps, agree who changes the schedule and how changes are communicated. A shared paper chart on the fridge avoids two people giving the same dose. Note the time next to each entry. If a home nurse visits, show them the list and ask them to confirm it matches the current prescriptions, since old entries can linger after a doctor changes treatment.
+## Handling As Needed Medicines
+Some medicines are taken only when symptoms appear and have limits on how often. Record each dose with the time so that the limit is respected, and ask your pharmacist for the maximum and the minimum gap. An app can show the last time taken at a glance, which helps avoid repeating too soon. Seek medical advice if you need them more often than usual.
+## Storage and Expiry
+While setting up reminders, check expiry dates and storage instructions on the packaging. Some medicines need a fridge or protection from heat. Add a calendar entry to review expiry every few months and return unused medicines to a pharmacy for safe disposal rather than throwing them in household waste.
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+desc+: Start small.
+exc+: Start on a test folder.
+## One Last Habit
+Keep a small test folder with copies of awkward names, such as spaces, accents, very long titles and duplicates. Run new rules on it first. If the results look right there, they are far more likely to behave on your real files, and you can discover a surprising behaviour without risk. Delete the test copies when you are satisfied and keep the folder structure for next time.
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+desc+: Very practical.
+exc+: Take it slowly.
+## A Short Checklist Before You Press Apply
+Backup verified, recovery key saved, charger connected, correct disk selected, pending operations read twice, rescue drive ready and enough time set aside. If any answer is no, stop and fix that first. It is far better to postpone a change by a day than to rebuild a system from nothing. Once the operation finishes, write down what you did with the date, so that you or a technician can understand the layout later without guessing.
+## Keeping Learning Low Risk
+Virtual machines are a safe place to try partition tools. Create a virtual disk, install a system and practise resizing. Mistakes cost only the virtual disk. After a few attempts the screens become familiar and the real operation feels far less intimidating.
+=== apps/best-free-code-editors-vs-code-alternatives
+desc+: Keep it simple.
+exc+: Keep your choice simple.
+## Keeping Editors Updated
+Updates fix security problems and bugs. Let the editor update itself or use your package manager, and read release notes when something changes behaviour. Extensions update separately, so review them occasionally and remove any that stopped being maintained. An abandoned extension can become a security risk or break after an editor update, and it is often easier to replace it early than to debug it under deadline pressure.
+## A Final Word for Beginners
+Do not spend weeks comparing themes. Write code. Choose one editor, learn a few shortcuts and return to this guide after your first real project, when you know what actually annoys you. Your own frustration is a better guide than any list.
+## Recording What You Change
+Keep a short changelog of settings you altered and why. When a behaviour surprises you months later, you can find the cause without resetting everything.
+=== apps/best-free-medication-reminder-apps-android-offline
+desc+: Check weekly.
+exc+: Check it each week.
+## A Weekly Two Minute Review
+Once a week, open the log, confirm that the upcoming schedule matches current prescriptions, check remaining tablet counts and test that sound is on. Remove any medicine that has been stopped by a clinician. Small weekly checks prevent the slow drift where an app holds outdated information and gives a false sense of security, which is worse than having no reminder at all.
+## Telling Others Where the Information Lives
+Make sure a partner or carer knows which app holds the schedule and where the paper card is kept. In an emergency this knowledge saves precious minutes and prevents guesswork about what has already been taken today.
+## A Note on Alarms and Sleep
+If doses fall during sleeping hours, ask your clinician whether the timing can move. An alarm that wakes a whole household every night is likely to be switched off, which defeats the purpose.
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+desc+: Today.
+exc+: Every time.
+If a result ever surprises you, stop, restore from your copy and rebuild the rule more slowly.
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+## Documenting the Result
+After a successful change, take a screenshot of the new layout and keep it with your backup notes. Record the tool and version used. If you need to repeat the job on another computer, or if something behaves oddly after an update, this record shows what the disk looked like when everything worked. It also helps anyone assisting you to understand the machine quickly and safely.
+## When To Ask For Help
+If the data is irreplaceable and the operation is unfamiliar, pay a technician or ask an experienced friend to watch. The cost is small beside the loss of years of photographs or a project. Bring your backup, the notes and a clear description of the goal. Good helpers will check the backup before they touch anything, and you should be wary of anyone who does not.
+=== apps/best-free-code-editors-vs-code-alternatives
+exc+: Test before you commit to one.
+## Editors on Shared and School Computers
+On shared machines you may not be able to install software. Portable editions, browser based editors or a pre installed tool can fill the gap. Save work to your own storage or a repository, sign out of accounts and remove credentials when finished. Never leave a signed in session with access to private code on a public computer, because the next user can see it.
+## Learning the Terminal Alongside
+Whichever editor you choose, learn a few terminal commands. Navigating folders, running your program and using version control from the command line are skills that travel between tools and computers. They also help when the graphical features fail or when you work on a remote server without a desktop. Ten minutes of practice a day is enough.
+## Measuring Comfort Honestly
+After a month, ask whether you spend more time writing code or adjusting the editor. If it is the latter, strip back to defaults and add only what you miss.
+=== apps/best-free-medication-reminder-apps-android-offline
+exc+: It is kind to share.
+## Keeping the Routine Tied to Daily Habits
+Link doses to things that already happen, such as breakfast or brushing teeth, then set the reminder to the same time. The habit and the alarm support each other, so a missed beep does not mean a missed tablet. Place the organiser where the habit occurs, out of reach of children. Review the arrangement whenever the daily routine changes, for example during holidays or a new shift pattern.
+## What To Tell the Pharmacist
+Bring the list from the app, including supplements and over the counter remedies. Pharmacists can spot duplicates and timing problems that no app will. Ask whether any medicine should be taken apart from others or from food, then update the notes. This short visit can be the most useful step in the whole setup, and it is free in many places.
+## Keeping Expectations Clear
+The reminder helps you remember; it does not decide whether a medicine is right for you.
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+That order keeps every original recoverable.
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+Ask before you act, not after.
+=== apps/best-free-code-editors-vs-code-alternatives
+exc+: Simple.
+## Making a Fair Comparison
+Install candidates on the same machine, open the same project and note startup time, search speed and memory after ten minutes of work. Record whether the features you need worked out of the box or required extensions. A short table of results prevents the impression of whichever editor you opened last from deciding the matter. Repeat the test after a few months if your projects change, since a tool that was slow with one code base may be fine with another.
+## Looking After Your Work
+Commit changes often, push to a remote you control and keep backups of configuration. An editor crash or a lost laptop should cost minutes of work, not days.
+=== apps/best-free-medication-reminder-apps-android-offline
+## After a Hospital Visit
+Medicines often change after an appointment or stay. Before leaving, ask for an updated list, then edit the app the same day and remove old entries. Compare the new list with the old one and ask about anything that looks duplicated. Keeping yesterday's schedule running by accident is a real risk, so make updating the reminder part of coming home, along with filling new prescriptions and updating the paper card.
+## A Final Word
+Reliability is the whole point. A plain alarm that always rings is better than a beautiful app that sometimes does not, so test it, check it and keep a paper backup.
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+Start today.
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+Plan first.
+=== apps/best-free-medication-reminder-apps-android-offline
+## Sharing the Plan With Family
+Tell one trusted person where the list is kept, what the alarms mean and what to do if a dose is missed. If you are ever unwell, they can help without searching through your phone, and they will know which clinician to call.
+## Keeping It Current
+Put the date of the last check at the top of the paper card, so anyone reading it knows how recent the information is.
+=== apps/best-free-bulk-file-renamer-tools-windows-mac-linux
+Then enjoy a tidy, searchable folder that stays that way.
+=== apps/best-free-disk-partition-manager-tools-windows-linux
+Then proceed calmly, one change at a time.

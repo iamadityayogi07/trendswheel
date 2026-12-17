@@ -1,0 +1,337 @@
+=== tech/vlan-802-1q-network-segmentation-explained
+title: How 802.1Q VLAN Tagging Works: Trunks, Access Ports and Native VLANs
+mt: How 802.1Q VLAN Tagging Works: Trunk and Access Ports
+md: Learn how VLANs split one physical network, how 802.1Q tags, trunk and access ports work, and how to isolate IoT and guest devices safely at home.
+kw: vlan explained, 802.1q tagging, trunk port access port, segment iot network, guest wifi vlan, inter vlan routing firewall, managed switch setup
+tags: Networking; VLAN; Home Network; Security; Infrastructure; Wi-Fi
+alt: Four-stage segmentation from planning groups to tagging ports, routing between them and applying firewall rules
+badge: NETWORKING
+t1: VLANs Explained
+t2: Segment Your Network
+s1: One switch can carry several separate networks, joined only where your
+s2: router allows.
+card: Tags|802.1Q|VLAN ID|Four bytes|Trunk links
+card: Ports|Access Trunk|Untagged|Tagged|Native
+card: Rules|Firewall|Deny first|Allow needed|Log
+dt: Segmenting a Network
+dsub: Plan groups, tag ports, route between them and control traffic
+step: 1. Plan|Group devices by|trust level|Design
+step: 2. Tag|Set access and trunk|ports|Separated
+step: 3. Route|Give each VLAN its|own subnet|Connected
+step: 4. Filter|Allow only needed|traffic|Secured
+take: A VLAN without firewall rules separates less than you think.
+desc: A single home or office network lets a cheap smart bulb talk to the laptop holding your tax records. Virtual LANs split one physical network into separate logical ones, so that devices with different trust levels cannot reach each other unless you permit it. This guide explains 802.1Q tagging, access and trunk ports, native VLANs, the role of the router and firewall, how to carry VLANs over Wi-Fi with multiple network names, a practical plan for guests and IoT devices, troubleshooting, and common mistakes.
+exc: Segmentation is one of the most useful security steps for a home or small office, yet port settings and tags confuse many first attempts. This article builds the idea from a single switch outward, gives a sample layout you can adapt, explains which discovery features break across segments and how to test that the isolation really works.
+---
+A **VLAN** is a **logical network** carried on shared hardware. **802.1Q** adds a **tag with a VLAN ID** to Ethernet frames so switches keep groups apart. **Access ports** connect normal devices to one VLAN, and **trunk ports** carry several tagged VLANs between switches, routers and access points. Devices in different VLANs communicate only through a **router or firewall**, where you write the rules. To isolate IoT and guests you need **tag aware switches, router and access point**.
+## Why Segment
+By default everything on one network can attempt to connect to everything else. Segmentation limits what a compromised device can reach and keeps broadcast traffic local.
+## What the Tag Contains
+The 802.1Q tag inserts four bytes into the frame, including a twelve bit VLAN identifier, which allows just over four thousand numbered networks, and priority bits.
+| Term | Meaning | Used for |
+| Access port | One untagged VLAN | PCs, printers |
+| Trunk port | Many tagged VLANs | Switch links, APs |
+| Native VLAN | Untagged on a trunk | Legacy traffic |
+| VLAN ID | Number of the network | Separation |
+## Access and Trunk Ports
+An end device usually knows nothing about VLANs. The switch assigns its port to a VLAN, adds the tag internally and removes it on the way out. A trunk keeps tags so the far device can tell networks apart.
+## Native VLAN
+Untagged frames on a trunk belong to the native VLAN. Mismatched native settings on two ends cause leaks or lost connectivity, so set them deliberately.
+## The Router Is Where Policy Lives
+Each VLAN needs its own IP subnet and, usually, DHCP. The router connects them. If it forwards everything, you have organised your network but not secured it. See [[tech:dhcp-dora-process|how addresses are assigned]].
+## A Sample Home Plan
+Use one VLAN for trusted computers and phones, one for smart home devices, one for guests and optionally one for management of network gear.
+!fig Plan by trust, tag the ports, route the subnets and filter between them.
+## Firewall Rules
+Start by denying traffic from guest and IoT networks to the trusted network. Allow the trusted network to reach IoT devices if you need control. Allow return traffic. Block access from untrusted networks to the router's admin page.
+## Wi-Fi and Multiple SSIDs
+Access points that support VLANs can map each network name to a VLAN. A guest network on a basic router may already isolate clients; check what it really blocks.
+## Discovery Problems
+Casting, printing and smart home discovery often use local multicast that does not cross VLANs. A reflector or relay can forward only the needed discovery. See [[tech:mdns-bonjour-zeroconf|discovery protocols]].
+## IPv6
+If your network uses IPv6, apply equivalent rules for it, or devices may bypass filtering over it. See [[tech:ipv6-slaac-vs-dhcpv6|IPv6 addressing]].
+## Hardware Needed
+An unmanaged switch cannot assign VLANs. A managed or smart switch, a router that supports multiple subnets and compatible access points are needed.
+## Setting It Up Safely
+Change one port at a time, keep a wired connection to the management interface and export the configuration before editing. Keep a way to reset the device if you lock yourself out.
+## Testing Isolation
+From a guest device, try to reach a printer or computer on the trusted network and the router admin page. Both should fail. Then check that internet access works.
+## VLANs Are Not Encryption
+Traffic is separated, not encrypted. Use encrypted protocols for sensitive data.
+## Attacks to Know
+Poorly configured ports can allow hopping between VLANs. Disable unused ports, avoid automatic trunk negotiation and change default native VLAN choices where the hardware allows.
+## A Worked Example
+A family puts cameras and plugs on their own VLAN. A vulnerable camera can reach the internet for updates but cannot see the family laptops.
+## Common Mistakes
+Allow all rules between networks, forgetting the management network, mismatched trunk settings and testing only internet access.
+## Small Office Variation
+Add separate networks for staff, visitors, payment devices and servers, and document each.
+## Related Guides
+See [[how-to:how-to-secure-home-wifi-router-guest-iot|the step by step home router isolation guide]] and [[tech:wpa3-sae-vs-wpa2|Wi-Fi security]].
+???
+What is a VLAN? :: A separate logical network on shared hardware.
+Do I need a special switch? :: Yes, a managed or smart switch.
+Can VLANs talk to each other? :: Through a router, subject to firewall rules.
+Is a guest network the same? :: It may use similar isolation, but check what it blocks.
+Why did my speaker disappear? :: Discovery multicast does not cross VLANs by default.
+Does a VLAN encrypt data? :: No, it only separates traffic.
+
+=== tech/event-loop-async-await-explained
+title: The Event Loop and Async/Await: Concurrency Without Extra Threads
+mt: Event Loop and Async Await Explained for Developers
+md: Understand the event loop, promises and await, microtasks, blocking work, concurrency versus parallelism and how to avoid the most common async bugs.
+kw: event loop explained, async await javascript python, microtask queue, non blocking io, promise all concurrency, blocking the event loop, worker threads
+tags: Programming; Concurrency; JavaScript; Python; Backend; Performance
+alt: Four-stage event loop cycle from running code to awaiting input and output, queuing callbacks and resuming
+badge: CONCURRENCY
+t1: Event Loop
+t2: Async and Await
+s1: One thread can juggle thousands of waiting tasks, as long as none of them
+s2: hogs it.
+card: Loop|Scheduler|Run task|Check queues|Repeat
+card: Await|Yield Point|Pause function|Resume later|No block
+card: Limits|CPU Work|Blocks all|Use workers|Offload
+dt: One Turn of the Loop
+dsub: Run code, start waiting work, collect completions and resume
+step: 1. Run|Execute code until it|finishes or awaits|Active
+step: 2. Start|Hand slow work to|the system|Waiting
+step: 3. Queue|Completed work adds|a callback|Ready
+step: 4. Resume|Loop runs the next|task in order|Continue
+take: Async helps waiting, not heavy computation.
+desc: A web server written in one thread can handle thousands of connections at once, which seems impossible until you understand the event loop. Async and await let a function pause while it waits for a network reply or file and let other work proceed. This guide explains the loop, callbacks, promises or coroutines, microtasks, the difference between concurrency and parallelism, what blocking the loop means, how to run requests together safely, handle errors and timeouts, limit concurrency, and offload heavy computation.
+exc: Much confusion about asynchronous code comes from assuming await makes things faster or runs on another thread. This article shows what actually happens, gives small examples in JavaScript and Python, and lists the bugs that appear most often, such as forgotten awaits, accidental serial requests and a single slow function that freezes an entire service.
+---
+An **event loop** runs one piece of code at a time and picks up the next **ready task** when the current one finishes or **awaits**. **Async/await** pauses a function at a waiting point without blocking the thread, so other work runs meanwhile. This suits **input and output**, not heavy computation, which **blocks the loop** and should move to **worker threads or processes**. Run independent requests **together**, set **timeouts** and handle errors.
+## Concurrency Is Not Parallelism
+Concurrency means managing several tasks whose lifetimes overlap. Parallelism means executing simultaneously on multiple cores. A single loop gives concurrency only.
+| Work type | Best approach | Why |
+| Network calls | Async | Mostly waiting |
+| File reads | Async or threads | Waiting |
+| Image processing | Workers | Uses the processor |
+| Many small requests | Async with limits | Efficient |
+## How the Loop Works
+The runtime keeps queues of tasks. It runs one to completion, then handles queued work, including completed timers and network events delivered by the operating system. Nothing interrupts a running function.
+## Microtasks in JavaScript
+Promise continuations go into a microtask queue that is emptied before the next macrotask such as a timer. This explains ordering:
+```
+setTimeout(() => console.log('timer'), 0);
+Promise.resolve().then(() => console.log('promise'));
+console.log('sync');
+```
+The output is sync, promise, timer.
+## What Await Does
+Await pauses the current async function and returns control to the loop. When the awaited operation completes, the function resumes from that line.
+## Accidental Serial Work
+Awaiting inside a loop runs requests one after another. If they are independent, start them together and wait for all:
+```
+const results = await Promise.all(urls.map(u => fetch(u)));
+```
+Python offers a similar gather function.
+!fig Run code, start waiting work, queue completions and resume.
+## Limiting Concurrency
+Starting thousands of requests at once can exhaust sockets or overwhelm a server. Process in batches or use a semaphore.
+## Error Handling
+Wrap awaits in try and catch. A rejected promise that nobody handles may crash the process or hide failures. With Promise.all, one failure rejects the group; other options report each result.
+## Timeouts and Cancellation
+Every network call should have a time limit. Cancellation support, such as abort signals or task cancellation, stops work that no longer matters.
+## Blocking the Loop
+A large synchronous computation, a huge JSON parse or a blocking library call stops every other request. Measure loop delay and move such work to worker threads or a job queue. See [[tech:message-queues-kafka-vs-rabbitmq|queues]].
+## Python Specifics
+asyncio runs coroutines on a loop. A blocking call inside a coroutine freezes it; use an async library or run it in a thread executor.
+## Operating System Support
+Efficient waiting relies on system interfaces that report readiness or completion. See [[tech:io-uring-linux-async|Linux async input and output]].
+## Threads and Goroutines
+Other languages use lightweight threads scheduled by the runtime, with different trade offs, including the need to protect shared data.
+## Shared State
+Even in one thread, state can change between awaits. Do not assume a value read before a pause is still true after it.
+## Debugging
+Name tasks, log start and end with identifiers and use runtime tools that warn about slow callbacks.
+## A Worked Example
+An API awaits three services in sequence, taking the sum of their times. Running them together cuts the response to roughly the slowest one.
+## Common Mistakes
+Forgetting await, mixing callbacks and promises carelessly, unlimited fan out, no timeouts and doing heavy work on the loop.
+## Choosing Async
+It shines for services with much waiting. For simple scripts, synchronous code may be clearer.
+## Testing
+Use fake timers and test cancellation and failure paths, not only success.
+## Related Guides
+See [[tech:websockets-vs-server-sent-events|long lived connections]] and [[tech:idempotency-keys-exactly-once|safe retries]].
+???
+Does await create a new thread? :: No, it pauses the function and frees the loop.
+Why is my service frozen? :: Something is blocking the event loop.
+How do I run requests in parallel? :: Start them together and wait for all.
+Is async faster for CPU work? :: No, use workers or processes.
+What runs first, promise or timer? :: Promise callbacks run before the next timer.
+Should every call have a timeout? :: Yes, to avoid waiting forever.
+
+=== tech/gpu-graphics-rendering-pipeline-explained
+title: How a GPU Draws a Frame: The Graphics Rendering Pipeline Explained
+mt: GPU Rendering Pipeline Explained: How Frames Are Drawn
+md: Follow a frame from 3D vertices to pixels: vertex shaders, rasterisation, fragment shading, depth testing and why games hit CPU or GPU limits today.
+kw: graphics rendering pipeline, how gpu renders, vertex fragment shader, rasterization explained, draw calls bottleneck, tile based rendering mobile, depth testing
+tags: GPU; Graphics; Hardware; Gaming; Rendering; Computer Science
+alt: Four-stage rendering pipeline from vertex processing to rasterisation, pixel shading and output
+badge: GRAPHICS
+t1: Rendering Pipeline
+t2: Vertices to Pixels
+s1: Every frame is thousands of small jobs, repeated many times a second on
+s2: parallel hardware.
+card: Geometry|Vertices|Transform|Vertex shader|Triangles
+card: Pixels|Raster|Fragments|Shading|Textures
+card: Output|Tests Blend|Depth|Alpha|Display
+dt: From Scene to Screen
+dsub: Prepare commands, transform geometry, fill pixels and present the image
+step: 1. Submit|CPU sends draw|commands|Commands
+step: 2. Geometry|Vertices are moved|into screen space|Shapes
+step: 3. Raster|Triangles become|fragments|Coverage
+step: 4. Shade|Colour, depth and|blend to output|Image
+take: Frame time is set by the slowest stage, not by the average.
+desc: A game showing sixty frames a second must build each image in under seventeen milliseconds. The graphics pipeline is the sequence that turns a 3D scene into those pixels, and knowing it explains stutter, resolution costs, and why settings matter. This guide follows the path from the CPU issuing draw calls through vertex processing, primitive assembly, rasterisation, fragment shading, depth and blending tests, and presentation, then covers tile based mobile GPUs, compute shaders, ray tracing, bottleneck diagnosis, and practical tuning.
+exc: Graphics settings menus are easier to use when you know which stage each option affects. This article describes the pipeline in plain language, shows how to tell whether the processor or graphics chip limits performance and explains why resolution, shadows, anti aliasing and texture quality have such different costs on the same machine.
+---
+A GPU draws a frame through a **pipeline**: the **CPU** submits **draw calls**, **vertex shaders** position points, triangles are **rasterised** into **fragments**, **fragment shaders** compute colour, and **depth tests and blending** produce the final image shown on screen. Performance is limited by the **slowest stage**. Lowering **resolution** mostly helps the pixel stages; reducing **object count and draw calls** helps a processor bound game.
+## The Time Budget
+At 60 frames per second each frame has about 16.7 milliseconds; at 120 it is about 8.3. Every stage must fit.
+| Stage | Works on | Affected by |
+| CPU submit | Objects | Draw calls |
+| Vertex | Points | Model detail |
+| Fragment | Pixels | Resolution, effects |
+| Output | Frame buffer | Blending, MSAA |
+## The CPU Side
+The processor runs game logic, decides what is visible and prepares commands. Many tiny separate objects create overhead. Batching and instancing draw many copies with fewer commands.
+## Vertex Processing
+Each vertex has a position and attributes. A vertex shader applies matrix transforms that move it from model space to the screen. See [[tech:npu-vs-gpu-vs-tpu|matrix hardware]].
+## Primitive Assembly and Clipping
+Vertices form triangles. Parts outside the view are clipped, and back facing triangles may be culled.
+## Rasterisation
+The hardware determines which pixels each triangle covers and produces fragments with interpolated values such as texture coordinates.
+## Fragment Shading
+A program runs for each fragment to sample textures and compute lighting. It is often the heaviest stage at high resolution.
+```
+void main() {
+  color = texture(albedo, uv) * light;
+}
+```
+This simplified shader multiplies a texture colour by light.
+!fig Commands are submitted, geometry transformed, triangles filled and pixels shaded.
+## Depth and Stencil Tests
+A depth buffer records the nearest surface at each pixel so hidden fragments are discarded. Early depth testing can skip shading work.
+## Overdraw
+Shading the same pixel repeatedly, common with transparency and particles, wastes time.
+## Blending and Anti Aliasing
+Transparent surfaces blend with what is behind. Anti aliasing smooths edges at a cost that varies by method.
+## Tile Based Mobile GPUs
+Many phone GPUs split the screen into tiles and process each using fast on chip memory, saving bandwidth and power. See [[tech:mobile-gpu-hardware-ray-tracing|mobile graphics]].
+## Deferred Shading
+Some engines store surface data first and light later, so lighting cost depends on visible pixels rather than objects, at the price of memory.
+## Ray Tracing
+Hardware can trace rays for reflections and shadows, often combined with raster graphics. It is costly and usually paired with denoising and upscaling.
+## Upscaling
+Rendering fewer pixels and reconstructing a larger image raises frame rates. See [[tech:dlss-frame-generation-vs-fsr|frame generation and upscaling]].
+## Finding the Bottleneck
+Lower resolution greatly. If frame rate barely changes, the CPU is likely the limit. If it rises a lot, the GPU pixel stages were. Profiling tools confirm.
+## Frame Pacing
+Uneven frame times feel worse than a slightly lower steady rate. See [[tech:variable-refresh-rate-vrr|variable refresh displays]].
+## Memory
+Textures and buffers must fit in graphics memory; overflow causes stutter.
+## Thermal Limits
+Phones and laptops throttle when hot, lowering performance over time.
+## A Worked Example
+A laptop drops frames in a crowded city. Lowering shadows and object distance helps more than lowering resolution, because the processor was limiting.
+## Common Mistakes
+Blaming the graphics card for a processor limit, maxing every setting and ignoring frame time graphs.
+## Settings by Stage
+Resolution and effects affect pixels; view distance and crowd density affect the processor; texture quality affects memory.
+## Related Guides
+See [[tech:unified-memory-architecture|shared memory design]] and [[tech:vapor-chamber-cooling|cooling and throttling]].
+???
+What is rasterisation? :: Converting triangles into pixel fragments.
+Why does resolution cost so much? :: It multiplies the pixels that must be shaded.
+How do I know if I am CPU bound? :: Lowering resolution barely changes frame rate.
+What is a draw call? :: A command telling the GPU to draw something.
+What does a depth buffer do? :: It keeps track of the nearest surface per pixel.
+Why do phones throttle? :: Heat forces the chip to lower speed.
+
+=== tech/race-conditions-deadlocks-explained
+title: Race Conditions and Deadlocks Explained With Practical Fixes
+mt: Race Conditions and Deadlocks Explained With Fixes
+md: Understand race conditions and deadlocks, see simple examples, use locks, atomics and transactions correctly and debug concurrency bugs methodically.
+kw: race condition explained, deadlock four conditions, mutex lock ordering, atomic operations, thread safety, database deadlock retry, debug concurrency bugs
+tags: Programming; Concurrency; Operating Systems; Debugging; Databases; Computer Science
+alt: Four-stage concurrency safety from identifying shared state to protecting it, ordering locks and testing
+badge: CONCURRENCY
+t1: Races and Deadlocks
+t2: And How to Fix
+s1: Shared state plus timing equals bugs that appear rarely and vanish when you
+s2: look.
+card: Race|Lost Update|Read change|write|Overlap
+card: Lock|Protect|Mutex|Atomic|Transaction
+card: Stuck|Deadlock|Circular wait|Ordering|Timeouts
+dt: Making Shared State Safe
+dsub: Find sharing, protect it, order locks and test under load
+step: 1. Find|List data touched by|more than one worker|Shared
+step: 2. Protect|Lock, atomic or|transaction|Safe
+step: 3. Order|Always acquire locks|in one sequence|No Cycle
+step: 4. Test|Stress, sanitisers and|logs|Confidence
+take: The best fix is often not sharing the data at all.
+desc: A bug that appears once a week, disappears when you add logging, and never shows up on your laptop is often a concurrency problem. Race conditions happen when the result depends on timing between operations on shared data, and deadlocks happen when tasks wait on each other forever. This guide shows both with small examples, explains locks, atomic operations, transactions, and message passing, describes the conditions required for deadlock and how to break them, and gives practical debugging and testing methods.
+exc: These bugs are hard because they depend on timing, so ordinary tests pass while production fails. This article explains how lost updates and circular waits arise, which tools prevent each, what databases do when transactions deadlock and how to reproduce intermittent failures instead of guessing, with patterns you can apply in most languages.
+---
+A **race condition** occurs when the outcome depends on the **timing** of concurrent operations on **shared data**, such as two threads incrementing one counter. Fix it with a **lock, an atomic operation or a transaction**, or by not sharing state. A **deadlock** occurs when tasks each hold a resource and wait for another in a **circle**. Prevent it by **acquiring locks in a consistent order**, keeping critical sections short, using **timeouts** and retrying database transactions.
+## A Lost Update
+Incrementing looks like one step but is three: read, add, write. Two workers can read the same value and both write the same result, losing one increment.
+```
+count = count + 1
+```
+Run from many threads without protection, the total ends lower than expected.
+## Locks
+A mutex lets only one holder into a section at a time. Everyone touching the shared data must use the same lock.
+| Tool | Good for | Limit |
+| Mutex | Several steps together | Can deadlock |
+| Atomic | One value | Not multiple |
+| Transaction | Database rows | Retry on conflict |
+| Message passing | Avoiding sharing | Design change |
+## Atomic Operations
+Processors provide operations that complete without interruption, such as atomic increment and compare and swap. They suit counters and flags, not invariants spanning several values.
+## Check Then Act
+Checking that a file does not exist and then creating it leaves a gap where another process can act. Use operations that check and create together.
+## Database Races
+Two requests read a balance and both approve a withdrawal. Use a transaction with a suitable isolation level, a row lock or a conditional update. See [[tech:database-transaction-isolation-levels|isolation levels]].
+## What Makes a Deadlock
+Four conditions together: exclusive resources, holding while waiting, no forced release and a circular wait. Break any one.
+!fig Find shared data, protect it, order the locks and test under load.
+## Lock Ordering
+If every code path takes lock A before lock B, a cycle cannot form. Document the order.
+## Timeouts and Try Lock
+Acquiring with a time limit lets a task back off and retry, turning a freeze into a recoverable event.
+## Keep Critical Sections Small
+Do not perform network calls or file access while holding a lock.
+## Database Deadlocks
+Databases detect cycles and abort one transaction with an error. Catch it and retry with a short random delay, keeping transactions brief and touching rows in a consistent order.
+## Async Code
+Single threaded async code still has races between awaits, when another task changes state. See [[tech:event-loop-async-await|the event loop]].
+## Distributed Systems
+Across machines, locks need leases and fencing tokens, since a paused process may believe it still holds a lock. See [[tech:raft-paxos-consensus|consensus]].
+## Avoid Sharing
+Give each worker its own data and combine results, or use queues so one owner changes a value. Immutable data cannot race.
+## Finding Bugs
+Use race detectors and thread sanitisers, run tests repeatedly, add stress and random delays and capture thread dumps when a program hangs.
+## Reading a Thread Dump
+Look for threads blocked on locks held by each other. The cycle is visible in the stacks.
+## A Worked Example
+A transfer locks the sender then the receiver. Two opposite transfers deadlock. Locking accounts in order of their identifiers removes the cycle.
+## Common Mistakes
+Protecting writes but not reads, using different locks for the same data, assuming rare means harmless and fixing with sleeps.
+## Design Guidance
+Prefer high level concurrency tools from your standard library over hand built signalling.
+## Code Review Questions
+What data is shared, who protects it, what order are locks taken and what happens on timeout.
+## Related Guides
+See [[tech:io-uring-linux-async|asynchronous kernel interfaces]] and [[tech:linux-eevdf-vs-cfs|scheduling behaviour]].
+???
+What is a race condition? :: A bug where the result depends on timing.
+How do I prevent deadlock? :: Keep a consistent lock order and use timeouts.
+Are atomics enough? :: Only for single values or simple operations.
+Why does logging hide the bug? :: It changes timing.
+Can async code race? :: Yes, state can change between awaits.
+What should I do on a database deadlock? :: Retry the transaction with a short delay.

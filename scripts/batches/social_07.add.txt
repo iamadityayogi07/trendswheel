@@ -1,0 +1,155 @@
+=== social/instagram-suspicious-login-attempt-loop-cant-log-in-fix
+desc+: A traveller example and a support checklist are included.
+exc+: A worked example of a traveller's lockout and a short list of details to gather before contacting support make the process far less stressful.
+lead+: A traveller's example and a support checklist further down show how these steps work in practice.
+## A Worked Example: Locked Out While Travelling
+A photographer lands in another country, opens Instagram on hotel Wi-Fi with a VPN running and is told the attempt is suspicious. They request a code three times, then switch to a borrowed laptop and try again. Each of these choices adds more unfamiliar signals. The better path is to stop, switch off the VPN, use the phone that has held the account for two years, connect through mobile data with a local or roaming SIM, confirm the clock updated automatically and wait a couple of hours. The code then goes to an email they can open, and the challenge clears. Afterwards they add an authenticator app, which does not depend on receiving a text abroad, and save backup codes in their password manager before the next trip.
+## Details to Gather Before Contacting Support
+Support and recovery forms work better with precise information. Write down the username and any earlier usernames, the email addresses and phone numbers ever linked, the month and year the account was created, the usual device model, the city where you normally log in and the exact wording of the error. Keep screenshots of the challenge screen and of any security email you received. If the account is for a business, include the website that links to it and the name of the Page connected. You will not need all of this every time, but having it ready avoids repeated back and forth when a form asks for something you must search for.
+## Shared and Family Devices
+A tablet used by several people can log in to many accounts, which increases checks for everyone. Keep one account per person where possible, log out on shared devices and avoid storing passwords in a shared browser. If a child or relative uses your phone, note that their attempts with the wrong password can trigger a challenge on your account. A separate user profile on the device keeps activity apart and reduces surprises.
+## When to Treat It as a Hack
+The warning can be a real alarm. Signs include posts or messages you did not send, a changed email or username, new followers you did not add and notices about logins from unfamiliar places. In that case speed matters more than caution: use the security email's link to undo changes if it is genuine, confirm through the app, change the password from a clean device and remove all other sessions. Then tell your followers to ignore any messages sent during that window and check the accounts connected to the same email, starting with the email account itself.
+## Keeping Calm About Timelines
+Automated checks and manual reviews do not always reply quickly. Set a reminder to check again in a day, avoid sending many forms and keep your notes. Many people regain access once they return to a familiar setup and stop hammering the login button. Patience is part of the fix, not a sign that nothing is happening.
+
+=== social/facebook-two-factor-code-not-received-fix-recovery-options
+desc+: A worked example and a recovery sheet template show how to prepare before the next emergency.
+exc+: A worked example and a short recovery sheet template help you prepare well before the next emergency happens.
+lead+: A worked example and a recovery sheet further down show how to prepare before the next lockout.
+## A Worked Example: A Changed Number
+A shop owner switches carriers and keeps a new number, forgetting that Facebook still sends codes to the old one, which the previous carrier has already released. On the next login no code arrives. They first check the screen and notice the last digits belong to the old line. Because their tablet at the shop is still signed in, they open it, go to security settings and add the new number and an authenticator app, then generate backup codes. The phone login then succeeds. Had the tablet been logged out, the route would have been the identity process, which can take longer. The lesson is to update numbers in every important account before cancelling the old line, ideally from a list kept for that purpose.
+## A Recovery Sheet
+Keep one page, stored separately from your phone, with these entries: account email, recovery email, phone numbers linked, which two factor methods are enabled, where backup codes are kept, names of other admins for any Pages and the date the sheet was last checked. Never write the password itself. A family member or business partner should know where the sheet is kept but not necessarily what it contains. Review it twice a year and after changing phones.
+| Item | Example entry |
+| Primary factor | Authenticator app |
+| Backup codes | Printed, home folder |
+| Other admin | Business partner |
+| Last checked | Month and year |
+## Why SMS Is the Weakest Link
+Text messages depend on the carrier, the signal, the SIM and the phone's filters, and numbers can be taken over through SIM swap fraud. An authenticator app generates codes on the device, and a hardware security key resists phishing. Use SMS only as a fallback if you use it at all, and never read a code aloud to a caller, even one who claims to work for the platform or your bank.
+## For Page and Group Owners
+If you manage communities, make sure at least one other person has admin rights before you experience a lockout. Members can be left without moderation for days while a single owner waits for a review. A second admin with their own two factor setup keeps the community safe and lets you recover without panic.
+## Common Mistakes
+Requesting many codes in a row, entering an old code after a newer one was sent, installing apps that claim to fix login problems and uploading identification to lookalike sites are the usual errors. Slow down, read the address bar, use only the official app or website and wait between attempts. If something asks for money, stop.
+
+=== social/facebook-page-admin-access-lost-recover-business-page
+desc+: A worked case and an access register template help you prevent the problem returning.
+exc+: A worked case and a simple access register template help you prevent the problem from returning to your business.
+lead+: A worked case and an access register further down show how to stop it happening again.
+## A Worked Case: The Departed Marketing Hire
+A restaurant discovers that its Page, built three years earlier by a marketing hire, can no longer be edited by anyone who still works there. The owner searches email and finds no removal notice, because access was never given to them in the first place. They write to the former employee, who agrees to add the owner but no longer remembers the password to that profile. The owner then gathers the business registration, a utility bill, the domain email and two years of advert invoices paid from the company card, and opens a case through business support. While waiting, they update the website and printed menus to show the correct contact details. When access is restored, they create a portfolio owned by the company, add the owner and manager as admins with two factor authentication and give the new agency partner access only.
+## An Access Register
+Record every business account in one sheet: the service, the asset, who holds full control, who has limited access, which email recovers it and the date of the last review. Include domain registrar, website hosting, email, social Pages, ad accounts and payment services. When someone joins, add them with the least access needed. When someone leaves, work down the sheet and remove them everywhere the same day. This single habit prevents most of these disputes, costs nothing and takes a few minutes each quarter.
+| Asset | Full control | Recovery email |
+| Page | Two staff | Company inbox |
+| Ad account | Owner | Company inbox |
+| Domain | Owner | Company inbox |
+| Agency access | Partner only | Agency |
+## Working With Agencies
+Ask agencies to use partner access from their own business account rather than your password or their personal profile as sole admin. Write into the contract that assets belong to you, that access will be returned at the end and that no new accounts will be created in their name for your brand. Check the list after the project ends, since lingering access is common and forgotten.
+## Communicating During the Outage
+Customers may message the Page and receive no answer, or receive a reply from a stranger. Pin a notice on your website, put a phone number on your other profiles and tell staff what to say if asked. Keep a short, consistent message and update it when the situation changes. Silence invites rumours and gives scammers space to pose as you.
+## What Support Cannot Do
+Support cannot settle a commercial dispute between partners, and it will not act on claims it cannot verify. If two people both claim ownership of a brand, the paperwork and any contract decide. Gather it early, and consider legal advice where the stakes are high.
+
+=== social/meta-ad-account-disabled-appeal-payment-policy-guide
+desc+: A worked example and a prelaunch checklist show how to avoid the same flag next time.
+exc+: A worked example and a simple prelaunch checklist show how to avoid tripping the same flag again.
+lead+: A worked example and a prelaunch checklist further down help you avoid the same flag next time.
+## A Worked Example: A Supplement Seller
+A small seller of herbal tea runs an advert promising weight loss in ten days with a before and after photograph. The account is restricted. The seller opens the quality page, reads that the policy concerns health claims and body imagery, removes the photo and rewrites the text to describe ingredients and taste. They also add a disclaimer and remove the same claim from the product page, then request review with a two sentence explanation of each change. The review succeeds on the second business day. Had they merely resubmitted the same creative, or opened a new account, the decision would likely have been repeated and the portfolio put at greater risk.
+## A Prelaunch Checklist
+Before publishing, read the advert aloud and ask whether every claim can be proven. Check that images show the product honestly, that the landing page loads fast on mobile and matches the offer, that price and terms are visible, that no text addresses a viewer's personal characteristics and that the billing method is current. Have a second person review it. Keep a dated copy of the approved version so that you can show later what was run.
+| Check | Question |
+| Claim | Can we prove it |
+| Image | Is it honest and allowed |
+| Page | Does it match the ad |
+| Billing | Is the card valid |
+## Spending Limits and New Accounts
+New accounts often have low spending limits and more scrutiny. Increase budgets gradually and avoid sudden large changes, many edits at once or logins from several countries in one day. Verify the business early rather than waiting until a flag forces it, because verification can take time.
+## Communicating With Your Team
+If several people create ads, write the rules on one page and agree who approves. Note previous rejections and their reasons so the same mistake is not repeated. A shared record also helps if you need to show reviewers that you act on feedback, and it prevents new staff from learning rules by breaking them.
+## Keeping Expectations Realistic
+No appeal template guarantees success. The aim is to remove the genuine problem, state clearly what changed and give reviewers what they need. If the outcome stays negative, protect cash flow by moving budget to email, search or local marketing while you decide whether further escalation is worth the effort.
+=== social/instagram-suspicious-login-attempt-loop-cant-log-in-fix
+## Checking Your Email Account First
+Recovery codes and security notices go to your email, so an attacker who controls the inbox can undo everything you fix. Before anything else, open the email account on a trusted device, change its password if it was reused elsewhere, turn on two factor authentication and look for forwarding rules or filters you did not create. A filter that silently deletes messages from the service is a classic sign of intrusion and explains why a code seems never to arrive. Also review recovery phone and address on the email account. Once the inbox is secure, request a fresh code. This step takes five minutes and frequently resolves cases that looked like an app fault.
+## Questions to Ask Yourself
+Has anyone else had your password? Did you recently install a follower tracker or a tool that asked you to sign in with your Instagram details? Did you reuse the same password on a site that had a breach? A yes to any of these suggests that the challenge is protecting you, and that changing passwords everywhere the same one was used is the next job. Services that promise more followers or show who viewed your profile often capture logins, and removing them is part of the cure.
+=== social/facebook-two-factor-code-not-received-fix-recovery-options
+exc+: Plan ahead.
+## Testing Delivery Properly
+Separate the problem into two questions: can this phone receive text messages at all, and can it receive messages from automated senders. Ask a friend to text you, which answers the first. Then request a code from another service that uses short codes, such as a bank, which answers the second. If personal texts arrive but automated ones do not, contact your carrier and ask whether premium or short code messaging is blocked, or whether a spam protection feature is filtering them. Check the messaging app's blocked and spam folders, including any separate folder for business senders. If neither arrives, the fault is the line or the handset, not Facebook.
+## Travelling Abroad
+Roaming can delay or drop messages, and a local SIM means your home number is not receiving at all. Before travelling, set up an authenticator app and print backup codes, and keep the home SIM active if you depend on it for anything. An eSIM can hold the home number while a local data plan is used. Test a login before leaving so you discover problems while you can still solve them.
+=== social/facebook-page-admin-access-lost-recover-business-page
+## When the Holder Is Unreachable
+Sometimes the person has left the country, changed numbers or died. Record the attempts you made to contact them. Gather everything that ties the Page to the business, including screenshots of old posts showing your premises, receipts for adverts and website links that point to the Page. Explain the situation factually in the case. If the holder has died, the family may be able to help, and platforms have processes for deceased account holders that involve documentation. Be patient, since these cases need human review and are not solved by repeated submissions.
+## Protecting Followers From Confusion
+Do not rush to create a duplicate Page with the same name, which splits your audience and can look like impersonation. If a temporary Page is unavoidable, label it clearly as a temporary official channel on your website, and plan how to merge or retire it later. Keep a list of the followers' most common questions and answer them on your site during the outage.
+## A Quarterly Check
+Put a recurring reminder to review roles, remove unused access, confirm that both admins can still sign in and test that two factor codes work. Ten minutes four times a year costs far less than a single week without your main customer channel.
+=== social/meta-ad-account-disabled-appeal-payment-policy-guide
+## Special Ad Categories
+Advertising about housing, employment, credit or social and political issues has extra rules on targeting and may require authorisation or disclaimers. Running such content as ordinary promotion can trigger restrictions even when the wording is honest. Before launching anything in these areas, read the category requirements and complete any identity or location confirmation in advance. Businesses that only occasionally touch these topics, such as a recruiter posting one vacancy, are the ones most often caught out.
+## Third Party Tools and Automation
+Schedulers, bulk creators and growth services that connect to your ad account can create many campaigns quickly, which looks unusual and can also break rules without your knowledge. Review which apps have access, remove those you do not use and give new tools limited permission first. If a restriction follows a new integration, disconnect it and mention that in your review request.
+## Protecting Cash Flow
+A restriction can arrive during a sale period. Keep a short contingency plan: an email list, search listings, partnerships and in store promotion. Avoid relying on one channel for all revenue. When the account is restored, restart at a modest budget, watch delivery and rejected ads for a few days and increase gradually rather than returning immediately to the previous spend.
+=== social/instagram-suspicious-login-attempt-loop-cant-log-in-fix
+## If You Manage More Than One Account
+Switching quickly between several profiles from one phone, or logging a client account in from many places, can set off checks on all of them. Give each account its own unique password, keep a record of which email belongs to which and avoid sharing logins with freelancers by message. Where business tools allow delegated access, use that instead of passing around a password. When a collaborator finishes, remove their access and change the password. This keeps one person's risky behaviour from locking out everyone who depends on the account, and it gives you a clear answer when the platform asks who was signing in.
+## A Short Summary
+Stop retrying, return to the device and network the account knows, fix the app and clock, complete the offered check and then secure the account with two factor authentication and saved backup codes. Those six steps solve most loops, and the rest are solved by patience and the official recovery form.
+=== social/facebook-two-factor-code-not-received-fix-recovery-options
+## Security Keys and Passkeys
+A physical security key or a passkey stored on your phone or password manager does not rely on text delivery at all. Keys work by proving possession of a device and are resistant to fake websites, because they only respond to the genuine address. Consider adding one if your account controls a business, a community or years of memories. Buy from a reputable maker, register two keys where possible and keep the spare somewhere safe. Check which methods are offered in the security settings, since options change over time and by region, and always retain backup codes even after adding stronger factors.
+## Helping an Older Relative
+Sit with them and set up one backup method together, then print the codes and keep them with important papers. Explain that nobody should ever ask for the code by phone. Note your own number as a helper. A ten minute visit prevents a long and upsetting recovery later, especially when the person relies on the platform to see family photographs.
+## A Short Summary
+Check delivery, then fall back to a device, backup code or authenticator, then use official identity recovery, and finally rebuild with more than one method and test it while you are still signed in.
+=== social/facebook-page-admin-access-lost-recover-business-page
+## Audit Before Trouble
+Even if everything works today, spend a quarter of an hour checking who has access. Open the Page's access list and the business portfolio's people and partners. Remove names you cannot explain, confirm that the company email is on each admin account and turn on the requirement for two factor authentication. Look at connected apps and scheduled tools that can post. Write down the result and date it. Many owners find an old agency, a former intern or an unused integration during this first audit, each of which is a door someone else could open.
+## A Short Summary
+Find out who holds control, ask them politely, gather proof, use official support, protect your money and customers, then rebuild roles with two trusted admins so it does not happen again.
+=== social/meta-ad-account-disabled-appeal-payment-policy-guide
+## Reading Rejections Without Panic
+A single rejected advert is different from a restricted account. Edit or replace that advert, read the named policy and move on. Repeated rejections in a short time raise the risk of a wider restriction, so pause and understand the pattern before submitting more. Compare rejected and approved versions and note the difference. If an automated decision seems plainly wrong, request a review once with a clear explanation rather than editing the same advert many times in the hope that one version passes.
+## Keeping Your Records
+Store invoices, receipts, approved creatives and any correspondence in dated folders. If a charge appears that you do not recognise, these records support a dispute with your bank. They also help an accountant and make it easier to show a reviewer that the business is real and consistent.
+## A Short Summary
+Read the reason, fix it completely, send one factual review request, wait, protect your assets and budget and keep your next campaigns conservative until the account is stable.
+=== social/instagram-suspicious-login-attempt-loop-cant-log-in-fix
+## Keeping Notes for Next Time
+Write down which step worked and keep it with your recovery codes. If the challenge returns months later, you will not have to rediscover it under pressure, and a relative helping you can follow the same order without guessing or trying risky shortcuts.
+=== social/facebook-two-factor-code-not-received-fix-recovery-options
+## Questions Before You Submit Identity Documents
+Before uploading anything, confirm the address bar shows the genuine site or that you are inside the official app. Check that the form asks only for what recovery needs, and cover details that are not requested if the instructions allow it. Make sure the photo is sharp, uncropped and free of glare, with your name readable. A rejected image costs days. Note the date you submitted and where the reply will arrive, then check that inbox including spam. Do not send the same document to anyone who messages you afterwards claiming to handle your case, even if they quote details that sound official. Real reviews do not move to private chat apps.
+## When You Regain Access
+Spend ten minutes on a full check. Review active sessions and sign out unfamiliar ones, read the security alerts list, confirm that the email and phone are yours, remove apps you do not recognise and look at recent posts and messages for anything sent while you were locked out. If a stranger posted or messaged on your behalf, delete it and tell your friends plainly what happened.
+=== social/facebook-page-admin-access-lost-recover-business-page
+## Small Teams and Solo Owners
+A one person business still needs a second route. Ask a trusted relative or accountant to be a backup admin with two factor authentication, and explain exactly what they may and may not do. Write their role in your register. If you are the only admin and lose your phone or account, that backup is the difference between a ten minute fix and weeks of waiting. Review the arrangement once a year, and remove them if circumstances change.
+## Signs of Trouble to Watch
+Unexpected posts, new adverts, messages sent to customers that nobody wrote, a changed Page name or an email about a new admin all need immediate attention. Act the same day, because hijackers often move quickly to remove legitimate owners once they are inside. Turn on alerts for logins and role changes where available, and make sure those alerts go to an inbox someone reads.
+## Keeping the Evidence Ready
+Save screenshots of the Page and its settings while access is healthy. They show what the Page looked like and who managed it, which helps if anyone later disputes your history.
+=== social/meta-ad-account-disabled-appeal-payment-policy-guide
+## Questions to Ask Your Agency
+If an agency runs your adverts, ask who owns the ad account, pixel and billing, who received the restriction notice and what was running at that time. Request the exact creative and landing page. Agree who writes the appeal and who has access to the case. An agency should not move your spend to a different account to hide the problem. If the account is theirs rather than yours, you may lose history and audiences when the relationship ends, which is a good reason to set up the account in your own business portfolio and grant them access.
+## Data and Tracking
+Restrictions can also arise from data collection that breaks rules, such as sending sensitive information through a tracking pixel. Review what your website sends, remove fields that include health, financial or identity details and make sure your privacy notice explains the tracking. Ask a developer to check the events if you are unsure. Fixing this protects customers as well as the account.
+## Planning the Next Launch
+Start with one modest campaign, check rejections after a day, confirm spend and billing and keep a log of results. Add a second campaign only when the first is stable. Slow expansion costs a few days and avoids another sudden stop during your busiest period.
+=== social/facebook-two-factor-code-not-received-fix-recovery-options
+Keep that record until you are certain nothing else was changed, then review the recovery sheet and correct anything that proved out of date during this episode.
+=== social/facebook-page-admin-access-lost-recover-business-page
+## After the Dust Settles
+Hold a short review with everyone involved. What made the loss possible, what delayed the recovery and which document was hardest to find? Fix those three things while memory is fresh. Put the business registration, domain proof and admin register in one shared, protected folder, note the case numbers you received and schedule the first quarterly check. Turning one bad week into a written routine is the most reliable protection a small business can have against the same disruption returning next year.
+=== social/meta-ad-account-disabled-appeal-payment-policy-guide
+## When You Need Outside Help
+Consider help from a qualified marketing or legal adviser when the account carries significant spend, the reason is unclear after careful reading or a commercial dispute is involved. Ask what they will actually do, what it costs and whether they use official channels only. Be suspicious of anyone who guarantees reinstatement, asks for your password or wants payment to a personal account. A good adviser reviews your creatives and pages, finds the likely cause and helps you write clearly, and leaves the decision to the platform. Keep control of your own logins throughout, and remove any temporary access once the work is finished.
+## Learning From the Episode
+Write down the reason, the fix and the outcome, and add the lesson to your prelaunch checklist. The next person who creates an advert will avoid the same mistake without needing to live through a restriction first.

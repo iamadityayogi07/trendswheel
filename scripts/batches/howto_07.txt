@@ -1,0 +1,311 @@
+=== how-to/fix-gmail-not-receiving-emails
+title: Gmail Not Receiving Emails: Filters, Storage, Forwarding and Sync Fixes
+mt: Gmail Not Receiving Emails? Check These Causes in Order
+md: Missing emails in Gmail? Check spam, filters, blocked senders, full storage, forwarding and sync, then test delivery and fix sender side problems.
+kw: gmail not receiving emails, gmail missing messages, gmail storage full, gmail filters deleting mail, gmail sync android, forwarding pop imap settings
+tags: Gmail; Email; Google Account; Storage; Sync; Troubleshooting
+alt: Four-stage missing email diagnosis from searching all mail to checking rules, storage and the sender
+badge: EMAIL RESCUE
+t1: Gmail Not Getting
+t2: Your Emails?
+s1: Search everywhere first, then check rules, storage, sync and finally the
+s2: sender's delivery.
+card: Search|Find It First|All Mail|Spam and Trash|Tabs
+card: Rules|Silent Movers|Filters|Blocked list|Forwarding
+card: Limits|Capacity and Sync|Storage|App sync|Sender bounce
+dt: Missing Mail Diagnosis
+dsub: Look for the message, check what moves it, then test the delivery path
+step: 1. Search|Use search across|all folders|Maybe Found
+step: 2. Rules|Review filters and|blocked addresses|Cause Seen
+step: 3. Space|Check account storage|and app sync|Flow Restored
+step: 4. Sender|Ask for bounce text|and send a test|Path Tested
+take: A full Google account can stop incoming mail entirely.
+desc: When an expected invoice, one time code, or job reply never appears, the message may be hidden, redirected, rejected, or never sent. This guide shows how to search every folder, check tabs, spam, filters, blocked addresses, forwarding, and POP settings, free Google account storage, repair sync on phones, test delivery from another account, read bounce messages, and help the sender fix authentication problems, so you can find lost mail or prove where it stopped and act on the right cause.
+exc: Missing email is usually a rule, a full inbox or a problem on the sending side rather than a mystery. This article gives a search and settings checklist in the order that finds most cases quickly, explains what each setting does, covers the difference between the website and the phone app and ends with the information to give a sender or a domain administrator when the problem is not on your end.
+---
+If **Gmail is not receiving emails**, search **in:anywhere** plus the sender's address, check **Spam, Trash, All Mail** and the category tabs, then review **filters**, **blocked addresses**, **forwarding** and **storage** in settings. Turn on **sync** for the account on your phone and test with a message from another address. If the sender gets a **bounce**, ask for the full error text. A full account or a filter that deletes mail are the most common silent causes.
+## Search Everything First
+In the search box use in:anywhere from:name@example.com. This includes spam and trash. Also try a word from the subject. Archived messages sit in All Mail, not the inbox.
+| Where | Why mail lands there | How to check |
+| Spam | Filtering | Mark not spam |
+| Trash | Filter or accident | Restore |
+| Promotions tab | Category | Drag to Primary |
+| All Mail | Archived | Search |
+## Filters That Move or Delete
+Open settings, see all settings, Filters and Blocked Addresses. Look for filters that skip the inbox, delete or mark as read. Attackers sometimes add filters that hide security alerts. Remove any you did not create.
+## Blocked Senders
+The same page lists blocked addresses. Unblock if the sender appears. Their past mail may be in spam.
+## Forwarding and POP
+Under Forwarding and POP/IMAP, check whether mail is forwarded elsewhere and whether forwarded copies are deleted. A forward you did not set is a sign of compromise. See [[how-to:someone-is-using-my-email|securing your email]].
+## Storage
+Google storage is shared by mail, Drive and photos. When full, new messages can bounce. Check the storage page and delete large attachments, then empty trash. Our [[how-to:free-up-google-account-storage|storage cleanup guide]] helps.
+!fig Search widely, check rules, free space and test delivery from outside.
+## Sync on Phones
+In the app, open settings for the account and enable sync. Check the days of mail to sync, clear app storage if stuck and allow background data. On iPhone, check mail account settings and fetch frequency.
+## Test Delivery
+Send a message from a different provider to yourself. If it arrives, the path works and the issue is the sender or a specific rule.
+## Bounce Messages
+Ask the sender whether they received an error. Words like quota exceeded, rejected or authentication failed tell you the cause. Forward the text, not a summary.
+## Sender Authentication
+Business senders without correct SPF, DKIM and DMARC records may be rejected or filtered. Their administrator can check. See [[how-to:set-up-custom-domain-email|domain email setup]].
+## Account Security Check
+Open the Google security checkup: recent devices, recovery info, connected apps. Change your password and add two step verification if anything looks odd.
+## Third Party Apps
+Email clients using POP may remove mail from the server. Check settings on every device.
+## Codes That Never Arrive
+One time passwords can be delayed by the sending service. Check spam, wait a minute, request again once and confirm the address typed.
+## Aliases and Plus Addresses
+Mail sent to name+shop@gmail.com arrives in the same inbox. A filter may target it. Domain aliases should be configured correctly.
+## When Google Has a Problem
+Check the Workspace status page if you use a business account. Outages are rare but possible.
+## For Work Accounts
+An admin may quarantine messages. Ask IT and give the sender, time and subject.
+## A Worked Example
+A freelancer misses client mail. Search shows it in trash; a filter deletes anything containing the word invoice. Removing the filter fixes it.
+## Preventing It
+Keep storage below the limit, review filters every few months and add important senders to contacts.
+## A Short Summary
+Search, filters, blocks, forwarding, storage, sync, sender.
+## Retrieving Deleted Mail
+Trash keeps items for a limited time, so restore quickly. Some accounts have recovery options after deletion, but do not rely on them.
+## Related Guides
+See [[how-to:fix-outlook-not-receiving-emails|Outlook sync fixes]], [[how-to:verify-email-headers-spf-dkim|reading email headers]] and [[how-to:still-getting-emails-after-unsubscribing|unwanted email after unsubscribing]].
+???
+Where do missing emails go? :: Often spam, trash, a tab or a filter destination.
+Can a full inbox block mail? :: Yes, shared Google storage limits can cause bounces.
+How do I find filters? :: Settings, then Filters and Blocked Addresses.
+Why does the phone show fewer messages? :: Sync settings or the days limit may be narrow.
+What should the sender do? :: Share the bounce message and check their domain records.
+Is forwarding a risk? :: Unknown forwarding suggests your account was accessed.
+
+=== how-to/reset-forgotten-windows-11-password-local-microsoft-account
+title: Forgot Your Windows 11 Password: Legitimate Ways to Get Back In
+mt: Forgot Windows 11 Password? Legitimate Recovery Steps
+md: Locked out of your own Windows 11 PC? Recover a Microsoft or local account using official options, security questions, another admin or a safe reset.
+kw: forgot windows 11 password, reset microsoft account password, windows local account recovery, windows password reset disk, locked out of pc, bitlocker recovery key
+tags: Windows 11; Passwords; Account Recovery; Microsoft Account; Security; BitLocker
+alt: Four-stage Windows password recovery from identifying account type to official reset, other admin and clean reinstall
+badge: LOCKED OUT
+t1: Forgot Windows
+t2: Password? Recover
+s1: Identify the account type, use official recovery and protect your files
+s2: before any reset.
+card: Identify|Account Type|Microsoft|Local|PIN or password
+card: Recover|Official Paths|Online reset|Security questions|Admin account
+card: Last|Data First|Backup plan|Recovery key|Reinstall
+dt: Windows Sign In Recovery
+dsub: Find the account type, recover officially and protect data before resetting
+step: 1. Identify|Email sign in or a|local user name|Path Chosen
+step: 2. Recover|Reset online or use|security questions|Access Back
+step: 3. Helper|Another administrator|can reset a local one|Door Opened
+step: 4. Reset|Only after securing|files and keys|Fresh Start
+take: Save your BitLocker recovery key before any reset.
+desc: Being locked out of your own computer is stressful, especially with work or family photos inside. This guide explains how to tell a Microsoft account from a local account, reset a password online from another device, use a PIN, security questions, or a password reset disk, ask another administrator to help, deal with BitLocker recovery prompts, and decide on a reset or reinstall only after protecting your files. It covers only your own or authorised machines and warns against risky bypass tools.
+exc: The right recovery method depends on the type of account, and choosing wrongly wastes time. This article walks through each official route with the screen wording to look for, explains why disk encryption matters during recovery, shows how to prepare for next time and describes what a reputable repair shop can and cannot do, including the proof of ownership they should ask for before helping.
+---
+If you **forgot your Windows 11 password**, check whether you sign in with a **Microsoft account** (email) or a **local account** (user name). For Microsoft, reset the password at the official account page from another device, then connect the PC to the internet. For a local account, use **security questions**, a **password reset disk** or another **administrator**. Keep your **BitLocker recovery key** handy. Only reset Windows after securing files. Use these steps only on computers you own or are authorised to access.
+## Identify the Account
+On the sign in screen, an email address suggests a Microsoft account. A plain name suggests local. A PIN is separate from the password and tied to the device.
+| Account type | Recovery route | Needs |
+| Microsoft | Online reset | Recovery email or phone |
+| Local | Security questions | Answers set earlier |
+| Local | Another admin | Admin sign in |
+| Any | Reset PC | Backup first |
+## PIN Problems
+If only the PIN fails, choose sign in options and use the password, or choose forgot PIN and follow the prompts. See [[how-to:fix-windows-hello-pin-not-available|Hello PIN fixes]].
+## Microsoft Account Reset
+On a phone or another computer, open the official account recovery page by typing the address. Verify with your recovery email or phone. After resetting, connect the locked PC to the network so it learns the new password. Use the lock screen's network icon.
+## Local Account Options
+After a wrong password, a reset link may appear for security questions on recent versions. If you created a password reset disk, insert it and follow the wizard.
+## Another Administrator
+If a second admin account exists, sign in and change the password through Settings, Accounts, or Computer Management. Note that resetting another user's password can lose access to encrypted files tied to it.
+## BitLocker
+Recovery screens may ask for a 48 digit key. Find it in your Microsoft account, a printout or your organisation. Without it, encrypted data cannot be read. See [[how-to:decrypt-bitlocker-drive-recover-lost-recovery-key|recovery key locations]].
+!fig Identify the account, recover officially, use a second admin or reset safely.
+## Work and School Computers
+These are managed. Contact IT. Do not attempt changes.
+## Why Avoid Bypass Tools
+Boot tools that change passwords can damage encrypted files, may carry malware and are inappropriate on machines that are not yours. They also fail on many Microsoft accounts.
+## Resetting Windows
+From the sign in screen, hold Shift and choose Restart to reach recovery options. Reset this PC can keep files or remove everything. Read the warnings. Keeping files does not keep apps.
+## Back Up Before Reset
+If possible, remove the drive and copy files with another computer, subject to encryption. A technician can help. Verify that the recovery key is available.
+## Proof of Ownership
+A reputable shop asks for identification or purchase proof. Be wary of anyone willing to unlock without questions.
+## Prevent Next Time
+Add recovery email and phone, save the recovery key in two places, set up a second admin for family emergencies and use a password manager. See [[how-to:set-up-passkeys|passkeys]] for easier sign in.
+## Children and Elderly Users
+Set up family accounts so a parent can help. Keep a written recovery note in a safe place.
+## A Worked Example
+Someone forgets a local password and cannot answer questions. A second admin account created for this purpose resets it in a minute.
+## After You Get In
+Change the password, review sign in options, test recovery and remove unknown accounts.
+## A Short Summary
+Identify, official reset, second admin, keys, backup, reset.
+## Why Questions Matter
+Security answers should be memorable but not public. Treat them like passwords.
+## If You Are Selling the PC
+Sign out, remove the device from your account and reset with full erase so the buyer starts clean.
+## Related Guides
+Also read [[how-to:fix-windows-11-automatic-repair-loop|repair loop fixes]], [[how-to:migrate-chrome-edge-passwords-to-bitwarden|password manager migration]] and [[how-to:follow-3-2-1-encrypted-backup|backup basics]].
+???
+How do I know which account type I have? :: An email address usually means a Microsoft account.
+Can I reset a Microsoft password from my phone? :: Yes, on the official account recovery page.
+What if I have no security answers? :: Use another administrator or consider a reset after backup.
+Will a reset delete files? :: It can, so read the options and back up first.
+Do I need the BitLocker key? :: Yes, if the drive is encrypted and prompts for it.
+Are password bypass tools safe? :: Avoid them, and never use them on others' computers.
+
+=== how-to/fix-android-fingerprint-sensor-not-working
+title: Fingerprint Sensor Not Working on Android: Recalibrate, Clean and Repair
+mt: Android Fingerprint Sensor Not Working? Fix It Safely
+md: Fingerprint unlock failing on your Android phone? Clean the sensor, re-enrol fingers, check screen protectors, test safe mode and protect your access.
+kw: android fingerprint not working, in display fingerprint sensor, screen protector fingerprint, re-register fingerprint, fingerprint unlock failed, biometric lock android
+tags: Android; Biometrics; Fingerprint; Hardware; Security; Troubleshooting
+alt: Four-stage fingerprint fix from cleaning the sensor to re-enrolling, testing software and seeking repair
+badge: BIOMETRICS
+t1: Fingerprint Not
+t2: Unlocking Android?
+s1: Keep your PIN, clean the reader, re-enrol carefully and rule out apps
+s2: before repair.
+card: Surface|Clean and Fit|Dry finger|Sensor|Protector
+card: Enrol|Fresh Data|Delete old|Add twice|Natural angle
+card: System|Software Check|Updates|Safe mode|Reset option
+dt: Fingerprint Repair Order
+dsub: Clean the surface, re-enrol, test software and only then consider hardware
+step: 1. Clean|Wipe sensor and dry|your finger|Read Better
+step: 2. Enrol|Delete old prints and|add new ones|Fresh Match
+step: 3. Test|Update, restart and try|safe mode|Cause Found
+step: 4. Repair|Take to service if it|still fails|Hardware Fix
+take: Always remember your PIN, since biometrics are a shortcut, not the key.
+desc: A fingerprint reader that suddenly rejects your finger can be caused by dry skin, a scratched screen protector, a recent update, or a failing part. This guide shows how to clean the sensor, adjust enrolment for wet or worn fingers, choose protectors that work with in display readers, re-register prints, check for software conflicts in safe mode, understand why a PIN is still required, protect banking apps, and decide when to seek authorised repair without losing data.
+exc: Most failures are fixable at home once you know which kind of sensor your phone uses. Side and rear sensors behave differently from optical or ultrasonic sensors under the display. This article explains the differences, walks through the fixes in order, includes advice for people whose fingerprints are hard to read and tells you what a repair centre should check before replacing parts.
+---
+If the **Android fingerprint sensor is not working**, unlock with your **PIN**, clean the sensor or screen, dry your finger and remove any thick or damaged **screen protector**. Then go to security settings, delete the saved prints and **enrol again**, adding the same finger twice from natural angles. Restart, update the phone and test in **safe mode** to rule out apps. If it still fails, or the sensor option has vanished, contact authorised service.
+## Know Your Sensor
+Side button and rear sensors are physical pads. Under display sensors are optical or ultrasonic and see through the screen. The fix for each differs.
+| Sensor type | Common trouble | First action |
+| Side button | Dirt, angle | Clean, re-enrol |
+| Rear pad | Smudges | Wipe |
+| Optical in display | Protector, light | Change protector |
+| Ultrasonic | Thick protector | Use approved film |
+## Clean and Dry
+Use a soft cloth, slightly damp if needed, then dry. Grease and moisture confuse readers. Washing and drying hands helps.
+## Screen Protectors
+Some tempered glass lowers accuracy on under display readers. Check maker advice. After fitting a new one, enrol again, because the reading changes. Some phones offer a screen protector sensitivity option.
+## Re-enrol Properly
+Delete old prints. Add the finger you use most, covering centre and edges, holding and lifting as the prompts ask. Enrol the same finger twice and add the other hand. Try the way you naturally hold the phone.
+## Dry or Worn Fingers
+Manual work, age or skin conditions make prints faint. Moisturise a while before enrolling, enrol in the condition you usually have and use the PIN or face unlock if reading stays unreliable.
+!fig Clean, re-enrol, test software and only then look at hardware.
+## Software Checks
+Install system updates, restart, and clear cache partition if your maker offers it. Boot safe mode to disable third party apps. If it works there, an app such as a screen overlay or lock utility is interfering. See [[how-to:android-safe-mode-explained|safe mode]].
+## Apps That Lock Other Apps
+App lockers and launchers can conflict. Remove them and test.
+## Biometric Option Missing
+If security settings show no fingerprint option, the hardware may not be detected or a work policy disables it. Check the device admin apps.
+## After Water or Drop
+Stop relying on biometrics and get service. Water damage can corrode later.
+## Banking Apps
+After re-enrolment many banking apps ask you to sign in again, a deliberate safety measure.
+## Privacy
+Fingerprint templates are stored in secure hardware on the phone. Still use a strong PIN. If you face coercion risk, learn lockdown mode, described in [[how-to:enable-android-lockdown-mode|lockdown mode]].
+## Factory Reset
+A reset rarely fixes hardware and erases data. Back up first and try other steps.
+## Repair
+Screen replacement on in display models may need sensor calibration, so use authorised service or a shop experienced with it.
+## A Worked Example
+A new thick protector stops unlocking. Removing it and enrolling again restores reliability; an approved film is applied later.
+## A Short Summary
+PIN, clean, protector, re-enrol, safe mode, service.
+## Other Biometrics
+Face unlock may be less secure on some phones. Choose based on your risk.
+## Keep a Spare Method
+Set a long PIN or password you remember and a screen lock timeout that suits you.
+## Children and Shared Phones
+Remove prints you did not add, and check who has one registered.
+## Related Guides
+See [[how-to:fix-android-touch-screen-unresponsive|touch screen fixes]], [[how-to:lock-individual-apps-fingerprint|locking apps]] and [[how-to:android-app-permissions-privacy-checkup|permission checkup]].
+???
+Why did it stop after a new protector? :: The film may block the under display reader.
+Should I register the finger twice? :: It often improves recognition.
+Why do I still need a PIN? :: The system requires it after restart and for security.
+Can wet fingers cause failures? :: Yes, dry hands first.
+Will a reset fix hardware? :: No, it mainly clears software problems.
+Are prints sent to the cloud? :: Normally they stay in secure hardware on the device.
+
+=== how-to/fix-iphone-not-charging-or-charging-slowly
+title: iPhone Not Charging or Charging Slowly: Port, Cable and Settings Fixes
+mt: iPhone Not Charging or Slow? Practical Fixes That Work
+md: iPhone stuck at the same percentage or charging very slowly? Check the adapter, cable, port, heat and charging settings before paying for a repair.
+kw: iphone not charging, iphone slow charging, iphone charging port clean, optimised battery charging, 80 percent limit iphone, iphone charging on hold temperature
+tags: iPhone; Charging; Battery; Hardware; iOS; Troubleshooting
+alt: Four-stage iPhone charging fix from testing power parts to cleaning, checking heat and settings and seeking service
+badge: IPHONE POWER
+t1: iPhone Not
+t2: Charging Properly?
+s1: Test the adapter and cable, clean the port with care and check heat and
+s2: battery settings.
+card: Power|Parts|Certified cable|Good adapter|Wall socket
+card: Port|Care|Lint check|Dry it|No metal
+card: Settings|Software|Charge limit|Temperature|Updates
+dt: iPhone Charging Checklist
+dsub: Verify power parts, inspect the port, check heat and settings, then service
+step: 1. Parts|Try another certified|cable and adapter|Supply Checked
+step: 2. Port|Inspect with light and|remove lint gently|Contact Good
+step: 3. Settings|Review limits and|optimised charging|Feature Known
+step: 4. Service|Seek help if damaged,|wet or swelling|Safe Repair
+take: A charge that pauses at 80 percent is often a deliberate battery feature.
+desc: If your iPhone will not charge, takes hours to gain a few percent, or stops at 80 percent, the cause may be a weak adapter, a damaged cable, lint in the port, heat, or a battery setting. This guide explains how to test each part, clean the port safely, handle liquid detection warnings, understand optimised charging and charge limits, check battery health, fix software problems with a forced restart, and know when authorised service is the right step.
+exc: Charging problems usually have a simple physical cause, and a few careful checks can save a repair bill. This article covers wired and wireless charging, the newer charge limit options, temperature pauses, safe cleaning methods that avoid damaging pins and the signs that a battery or port needs professional attention, with advice on backing up before any service visit.
+---
+If your **iPhone is not charging** or charging slowly, try a different **certified cable and adapter** plugged into a wall socket, check the port for **lint**, keep the phone cool and look at **Settings, Battery** for charge limits or optimised charging. Restart the phone and update iOS. If you see a liquid warning, stop wired charging and let it dry. Swelling, heat or damage means service at an authorised repairer.
+## Test the Power Source
+Computer ports and old adapters supply little power. Use a wall adapter with suitable wattage and a certified cable. Try a different socket. Fast charging needs a compatible adapter and cable.
+| Symptom | Likely cause | Try |
+| Very slow | Low power source | Wall adapter |
+| Connects and drops | Cable or port | New cable |
+| Stops at 80 | Battery feature | Check settings |
+| Pauses when warm | Temperature | Cool down |
+## Inspect the Port
+Shine a light inside. Pocket lint packs down and stops the plug seating. Power off and use a soft brush or a wooden or plastic pick very gently. Never use metal or liquid. See [[how-to:safely-clean-smartphone-speaker|safe cleaning tips]].
+## Liquid Detection
+If an alert says liquid was detected, unplug, tap gently with the connector facing down and leave it to air dry. Do not use heat or rice. Wireless charging may still be possible if the phone is dry outside, but follow the on screen advice.
+## Heat and Cold
+Charging slows or pauses outside comfortable temperatures. Remove thick cases, avoid sunlight and stop heavy games. Our [[how-to:fix-iphone-charging-on-hold|temperature warning guide]] explains further.
+## Battery Settings
+Newer phones let you set a limit and use optimised charging that waits at 80 percent until near your usual time. Turn these off if you need full charge now.
+!fig Verify power parts, clean the port, review settings and service if needed.
+## Software Glitches
+Force restart using your model's button sequence, then update iOS. An app draining power can make charging seem slow; check battery usage.
+## Battery Health
+View maximum capacity and peak performance messages in settings. Lower capacity means shorter life, though charging should still work.
+## Wireless Charging
+Centre the phone, remove metal plates and thick cases, and use a compliant charger. Alignment affects speed.
+## Accessories
+Cheap adapters without protection can damage the phone. Unbranded cables may not be recognised.
+## Cars and Power Banks
+Car USB ports often supply little. Use a proper car adapter. Check the power bank is charged.
+## When to Seek Service
+Loose plug, bent pins, burning smell, swelling, persistent failure with good parts. Do not open the phone.
+## Before Service
+Back up to iCloud or a computer. See [[how-to:backup-iphone-to-external-ssd|backups]].
+## A Worked Example
+A phone only charges when the cable is held. A light shows packed lint; careful removal fixes it.
+## Protect the Battery
+Avoid extreme heat, use charge limit if you stay plugged in and update software.
+## A Short Summary
+Parts, port, liquid, heat, settings, restart, service.
+## Charging While Using
+Heavy use during charging adds heat. Put the phone aside to speed it.
+## What Not to Do
+Do not use a hair dryer, metal tools or forced plugs.
+## Related Guides
+Also read [[how-to:fix-iphone-battery-draining-overnight|overnight drain]], [[how-to:check-iphone-battery-cycle-count|cycle count]] and [[how-to:fix-iphone-stuck-on-apple-logo|boot problems]].
+???
+Why does it stop at 80 percent? :: A charge limit or optimised charging is likely on.
+Can lint stop charging? :: Yes, it prevents the plug from seating.
+Is it safe to use rice when wet? :: No, air drying is better and rice can leave debris.
+Why is it charging slowly? :: A weak adapter or port and heat are usual causes.
+Do I need a branded cable? :: Use certified accessories for reliability and safety.
+When should I see a technician? :: For damage, swelling, smell or repeated failure.
