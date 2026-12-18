@@ -1,0 +1,298 @@
+=== social/whatsapp-wedding-invitation-apk-rto-challan-fake-app-scam-phone-hacked-recovery
+title: WhatsApp Wedding Invitation APK and Fake Challan Scam: How It Hacks Your Phone and What to Do
+mt: WhatsApp Wedding Invitation APK Scam: Remove and Recover
+md: A WhatsApp wedding invitation or RTO challan APK can take over your phone. Learn how the scam works, how to remove it and secure UPI, SMS and contacts.
+kw: whatsapp apk scam, wedding invitation apk, rto challan apk, fake apk virus android, whatsapp hacked apk, remove malware android, upi fraud apk
+tags: WhatsApp; APK Scam; Android Malware; UPI Fraud; Phishing; Recovery
+alt: Four-stage APK scam from a WhatsApp message to sideloaded app, permission abuse and account takeover with recovery steps
+badge: APK SCAM
+t1: Fake Invitation
+t2: and Challan APK
+s1: A file that looks like an invitation installs spyware that reads SMS and
+s2: forwards itself to contacts.
+card: Bait|Fake File|Invitation|Challan|Offer
+card: Install|Permissions|SMS|Notifications|Accessibility
+card: Damage|Takeover|OTP theft|UPI|Spread
+dt: How the Scam Works
+dsub: A message tricks you into installing an app that steals codes and spreads
+step: 1. Bait|Message from a known|number with an APK|Trust
+step: 2. Install|You allow unknown|apps and permissions|Access
+step: 3. Steal|App reads SMS and|forwards OTPs|Takeover
+step: 4. Spread|It messages your|contacts the same file|Chain
+take: A real invitation or challan never needs an app installed from a chat file.
+desc: A WhatsApp message arrives from a contact with a file called wedding invitation, RTO challan, KYC update or bank reward ending in APK. Opening it installs a malicious app that asks for SMS, notification and accessibility access, then reads one time passwords, drains accounts, and forwards itself to your contacts. This guide explains how the scam works, the warning signs, how to remove the app safely, what to do about bank and UPI accounts, how to secure WhatsApp and Google accounts, how to report it, and how to avoid the next one.
+exc: These attacks spread because the message comes from someone you trust. This article shows exactly what the fake file does, how to tell that a phone is infected, the order of steps to contain the damage within the first hour, how to remove the app in safe mode, which accounts to secure and how to report to the cybercrime helpline and your bank, plus habits that keep the next fake file from working.
+---
+A **WhatsApp APK scam** sends a file such as **wedding invitation.apk** or **RTO challan.apk**. Installing it requires allowing **unknown sources**, then the app asks for **SMS, notification and accessibility permissions**, which let it read **OTPs** and act on your screen. It may forward itself to all contacts. If you installed one, **turn on airplane mode, call your bank, freeze UPI, remove the app in safe mode, change passwords from another device** and report at **cybercrime.gov.in or 1930**.
+## Why It Works
+The message arrives from a friend whose phone is already infected, so it looks personal. The name suggests urgency: a wedding, a traffic fine, a bank notice. People tap without thinking, and Android prompts to install from this source feel routine.
+| Bait | Claim |
+| Wedding invitation | Card for a ceremony |
+| RTO or traffic challan | Fine to pay |
+| KYC or bank update | Account will be blocked |
+| Gift or reward | Free cash or points |
+## What the App Does
+After installation it asks to be default SMS app or requests permission to read messages. It then forwards OTPs and bank messages to the attacker, hides itself, may show a fake screen and sends the same file to your contacts. With accessibility access it can tap buttons and approve actions on your behalf.
+## Warning Signs
+A file ending in APK, not a PDF or image. A message from a contact who never sends invitations. Prompts to enable install from unknown sources. Apps with generic names such as Invitation or Challan that lack an icon. After installation: battery drain, unknown messages sent, SMS missing, bank alerts for transactions you did not make, and the phone feeling slow.
+!fig Bait file, install and permissions, theft of codes and spread to contacts.
+## First Hour Actions
+Turn on airplane mode, or switch off mobile data and Wi-Fi, to stop transmission. From another phone call your bank and block cards, internet banking and UPI. Change passwords for email and social accounts using a clean device. Note the time and any transactions. Do not delete evidence yet if you intend to file a report, but contain damage first.
+## Removing the App
+Reboot into safe mode, which disables third party apps. Open Settings, Apps and look for unfamiliar apps or ones installed recently, especially named Invitation, Challan, KYC or similar. Before uninstalling, open Special app access, Device admin apps, and Accessibility, and revoke anything unfamiliar. Then uninstall. Run a scan with a reputable security tool. If the app resists removal or the phone behaves oddly, back up photos and contacts only and perform a factory reset, then restore from the cloud without reinstalling unknown apps. See [[how-to:how-to-revoke-abusive-accessibility-service-permissions-android|revoking accessibility abuse]].
+## Securing Money
+Call your bank's emergency number and ask to block cards and online access. Contact the UPI app support to disable the account on the app. Change UPI PIN after the phone is clean. Check statements for transactions. Report fraud quickly to the helpline 1930 and on the national cybercrime portal, because early reports improve the chance of freezing funds.
+## Securing Accounts
+From a clean device change the password of your Google account, email, social media and banking apps. Sign out of all sessions and enable two step verification, preferably with an authenticator or security key, not SMS. Check Google account recovery options for unknown numbers. See [[how-to:google-account-security-checklist-2026|Google account security]].
+## Securing WhatsApp
+Check Linked devices and log out unknown ones. Enable two step verification with a PIN. If your account was taken, re register with your SIM and see [[social:recover-hijacked-whatsapp-account-stolen-verification-code|account recovery steps]]. Warn your contacts that the file you sent was not from you, so they delete it.
+## Warning Your Contacts
+Send a short message from a clean phone or a group stating that anyone who received an APK should not open it, and should delete it. Those who did install must follow the same cleanup. Contacting family members first protects the most vulnerable.
+## Reporting
+File a complaint at the national cybercrime portal and call 1930 in India. Keep screenshots of messages, the file name, the sender's number, and bank transaction details. Visit the local cyber police with these records. Tell your telecom operator if SIM related fraud is suspected.
+## How to Avoid Installing
+Never install an app from a file received in chat. Real invitations are images, PDFs or links to known sites. Android's setting to install unknown apps should stay off for chat apps and browsers. Use Play Protect, and keep the phone updated. If unsure, ask the sender by phone.
+## Verifying Challans
+Check traffic fines only on the official government portal by typing the address yourself, or in a trusted digital locker app. The state transport office does not send an app by chat. A real challan notice has a number that you can check online.
+## Protecting Elderly Relatives
+Set up their phones with Play Protect on, unknown app installation off, and a simple rule: never open files that end in APK. Install a call and message filtering feature. Check in after any festival season or wedding season when such scams spike. See [[how-to:how-to-enable-whatsapp-gpay-upi-screen-share-fraud-protections-india|UPI protections]].
+## UPI Limits and Alerts
+Lower daily limits in your UPI app, turn on transaction alerts by email and push, and avoid keeping large balances in accounts linked to the phone. Use a separate account for daily spending.
+## iPhone Users
+iPhones do not install APK files, so this specific scam does not work, but similar phishing links and fake apps through enterprise profiles exist. Do not install profiles or apps from links.
+## A Worked Example
+A user taps a wedding invitation file from an uncle's number. Within minutes, two bank SMS messages disappear and a UPI transaction occurs. They switch on airplane mode, call the bank from a relative's phone, block UPI, boot in safe mode, remove the app, reset passwords and report the case. The uncle's phone, also infected, is cleaned the same day.
+## Common Mistakes
+Waiting to see what happens, deleting the file only, reusing passwords on the infected phone, ignoring contacts, trusting a reply from the attacker and paying a recovery agent.
+## Related Guides
+See [[social:whatsapp-job-task-part-time-review-scams-telegram-prepaid-fraud|task scams]] and [[how-to:how-to-spot-phishing-email-avoid-scams|spotting phishing]].
+???
+What is an APK scam? :: A malicious Android app delivered as a file through chat.
+Can iPhones get this? :: Not APK files, but other phishing exists.
+What should I do first? :: Go offline and call your bank from another phone.
+Will deleting the file fix it? :: Not if the app is already installed.
+Where do I report? :: The national cybercrime portal and the 1930 helpline.
+How do I stop it spreading? :: Warn contacts and delete the file everywhere.
+
+=== social/instagram-follower-count-dropping-suddenly-purge-bots-deactivated-accounts-explained
+title: Instagram Followers Dropping Suddenly: Bot Purges, Deactivated Accounts and What You Can Do
+mt: Instagram Followers Dropping Suddenly: Causes and Fixes
+md: Why your Instagram follower count fell overnight: bot purges, deactivated accounts and glitches explained, plus how to check, grow safely and avoid risky apps.
+kw: instagram followers dropping, instagram follower count decrease, instagram bot purge, followers lost overnight, instagram glitch followers, remove fake followers
+tags: Instagram; Followers; Bot Purge; Account Health; Growth; Analytics
+alt: Four-stage Instagram follower drop diagnosis from checking insights to bots, deactivations and account actions
+badge: FOLLOWER DROP
+t1: Followers Dropping
+t2: Suddenly
+s1: A sudden fall usually means removed fake accounts, deactivations or a
+s2: reporting glitch, not a penalty.
+card: Check|Insights|Date|Size|Pattern
+card: Cause|Purge|Bots|Deactivated|Glitch
+card: Act|Clean Up|Remove apps|Secure|Grow
+dt: Investigating a Drop
+dsub: Look at the pattern, find the cause and protect the account
+step: 1. Measure|Check the date and|size of the drop|Insights
+step: 2. Explain|Bots, deactivated|or glitch|Cause
+step: 3. Secure|Revoke apps and|reset password|Safe
+step: 4. Grow|Post for real people|not for numbers|Healthy
+take: Most follower drops are accounts that were already fake or inactive, and the count was inflated before.
+desc: Seeing your Instagram follower count fall by dozens or thousands overnight is alarming, but the explanation is often harmless. This guide explains platform clean ups of fake and inactive accounts, users who deactivate or are banned, accounts that unfollow in bulk, reporting glitches, hacked or flagged profiles, and how follow for follow and third party growth apps cause losses. It shows how to read insights, check who left, secure the account, remove risky apps, and grow real followers without triggering restrictions.
+exc: A drop can mean nothing or a warning. This article helps you tell the difference by looking at the size, the timing and the pattern of the change, explains why purges hit accounts that bought followers or used growth tricks, lists the checks for security and restrictions, and provides a plan for growing an audience that does not disappear the next time the platform cleans house.
+---
+A sudden **Instagram follower drop** is most often caused by **removal of fake, inactive or spam accounts**, by **users deactivating** or being banned, or by a **temporary count glitch**. Check **Insights** for the date and size, review recent changes such as **third party apps**, and secure the account with a **new password and two step verification**. If you bought followers or used growth tools, expect further losses. Grow with **real content, collaboration and consistency**.
+## Typical Causes
+| Cause | Pattern |
+| Bot purge | Large, sudden, across many accounts |
+| Deactivated accounts | Small steady loss |
+| Mass unfollowers | Linked to a post or controversy |
+| Glitch | Count recovers within days |
+| Account issue | Other warnings appear |
+## Bot and Inactive Account Clean Ups
+The platform periodically removes spam and automated accounts. If a share of your followers were bots, such as from giveaways, follow for follow groups or purchased packages, your count falls. It is a loss of numbers, not of real audience.
+## Deactivation and Bans
+Users who deactivate temporarily vanish from your count and may return. Banned accounts disappear permanently. Teenagers' accounts being restricted or removed can also change numbers.
+## Mass Unfollow After Content Changes
+A controversial post, a change of niche or aggressive promotion can lead real people to unfollow. Compare the date of the drop with what you posted. Insights show follows and unfollows over time for professional accounts.
+!fig Measure the drop, find the cause, secure the account and grow naturally.
+## Glitches and Delays
+Counts sometimes show wrong numbers for hours or days. Refresh the app, log out and in, update it and wait a day. If the number on another device differs, it is a display problem. See [[social:instagram-shadowban-mechanics-algorithm-recovery-guide|shadowban myths]].
+## Account Security
+If followers vanish together with unfamiliar posts, changed details or login alerts, the account may be compromised. Change the password, enable two step verification and review login activity. If locked out, see [[social:recover-hacked-instagram-account-email-phone-changed-video-selfie|recovering a hacked account]] and [[social:instagram-suspicious-login-attempt-loop-cant-log-in-fix|login loops]].
+## Third Party Apps
+Apps that promise followers or show who viewed your profile often require your login. They may follow and unfollow in bulk, which violates rules and triggers action blocks, or steal credentials. Revoke access in Settings, Accounts Center, Apps and websites, and change your password. See [[social:instagram-action-blocked-try-again-later-follow-like-limit-fix|action block fixes]].
+## Purchased Followers
+Bought followers are bots or inactive accounts, and are removed over time. They hurt engagement rate and credibility. Brands check engagement and audience quality, so purchased numbers can cost deals. Stop buying, accept the correction and focus on real people.
+## Checking Who Left
+Instagram does not list unfollowers. For small accounts you can compare lists manually using the data download tool. Do not use third party apps for this. The download your information feature lists followers at a time, which you can compare with an older copy. See [[social:how-to-download-your-data-from-instagram-facebook-google|downloading your data]].
+## Engagement Rate After a Purge
+Counting after clean up, engagement rate often improves, because fake accounts do not interact. Track likes and comments per post relative to followers. A healthy small audience beats a large inactive one for reach and sales.
+## Reporting Issues
+If the drop is large and unexplained, check the status page, update the app, and use Report a problem in settings with screenshots and dates. Creators with professional accounts can contact support channels. Response times vary.
+## Growing Safely
+Post consistently in a clear niche, use Reels and carousels that answer questions, reply to comments, collaborate with similar creators, use relevant search words in captions and profile text, and share across other platforms. Avoid follow unfollow tactics and engagement pods.
+## Audience Quality Checks
+Look at the countries and ages in Insights. Large shares of followers from unexpected places may indicate bought or bot followers. Remove suspicious followers manually where it matters, or block them. Keep the profile private only if it suits your goals.
+## Protecting Teen and Brand Accounts
+Use Teen settings and Family Center. Brands should keep a security policy: admins with two step verification, a role list, and a recovery contact. See [[social:instagram-teen-accounts-dms-link-prefetch-ip-leak-defense|teen account safety]].
+## Mental Health and Metrics
+Follower counts fluctuate. Focus on whether your content helps people. Do not delete the account in panic. Take a break from checking numbers.
+## A Worked Example
+A creator with 12,300 followers sees a drop to 9,800 overnight. Insights show the audience was 30 percent from countries unrelated to the content. The creator had joined a follow for follow group a year earlier. After revoking an app, changing the password and posting regular Reels, the count stabilises and engagement per post rises from 1.8 to 4.2 percent.
+## Common Mistakes
+Buying followers to replace losses, installing unfollower trackers, panicking and posting irrelevant content, ignoring security and blaming a shadowban without evidence.
+## Related Guides
+See [[social:instagram-account-disabled-suspended-appeal-guide-community-standards|account suspensions]] and [[social:report-fake-account-impersonating-you-instagram-facebook-x-linkedin|reporting fake accounts]].
+???
+Why did I lose followers overnight? :: Fake or inactive accounts were probably removed.
+Is it a shadowban? :: Rarely, check other signs first.
+Can I see who unfollowed? :: Not directly, avoid third party apps.
+Will the count come back? :: Only if it was a display glitch or temporary deactivation.
+Should I buy followers? :: No, they will be removed and hurt engagement.
+How do I grow safely? :: Post consistent, useful content and engage with real people.
+
+=== social/instagram-reels-music-not-available-copyright-business-account-commercial-library-fix
+title: Instagram Reels Music Not Available or Muted: Business Account Library Limits and Fixes
+mt: Instagram Reels Music Not Available: Causes and Fixes
+md: Fix Instagram Reels audio that is unavailable or muted: business account music limits, region rules, copyright claims, original audio and safe alternatives.
+kw: instagram music not available, reels audio unavailable, instagram business account music, copyright muted reel, commercial music library, original audio instagram
+tags: Instagram; Reels; Music; Copyright; Business Account; Creator Tools
+alt: Four-stage Instagram music fix from checking account type to region, copyright status and audio alternatives
+badge: REELS MUSIC
+t1: Reels Music
+t2: Not Available
+s1: Account type, region, copyright claims and app versions decide which songs
+s2: you can use.
+card: Account|Type|Business|Creator|Personal
+card: Rules|Library|Region|Licence|Claim
+card: Fix|Options|Original|Library|Switch
+dt: Why Music Disappears
+dsub: Check account type, region, claims and alternatives
+step: 1. Account|Business accounts get|a limited library|Type
+step: 2. Region|Song availability|varies by country|Region
+step: 3. Claim|Rights holders can|mute or remove audio|Copyright
+step: 4. Switch|Use library tracks or|original audio|Safe
+take: A song missing from the picker is a licensing limit, not a bug you can fix with settings alone.
+desc: Many creators find that music is not available in Instagram Reels, shows a grey item, plays muted, or vanishes from a published video. This guide explains how the music library differs between personal, creator, and business accounts, why region and licensing rules matter, how copyright claims mute audio, what the commercial music library offers, how to use original audio and trending sounds safely, how to fix app and cache problems, and what to do when a Reel is muted after publishing, including appeals and alternatives.
+exc: Music rules are a licensing issue, which makes errors confusing. This article explains what each account type can use, how to switch to a creator account if it fits, how to check song availability by region, what to do when a claim mutes your Reel, how to replace audio without losing the video and how to avoid future problems with safe sounds and original recordings.
+---
+**Music is unavailable in Reels** mostly because of **account type**, **region** or **licensing**. Business accounts can usually use only the **commercial music library**, while **creator and personal accounts** have a wider choice. Rights holders can **mute or limit** audio after publishing. Check **app updates and region**, try the **Audio** search with different tracks, **switch account type** if suitable, use **original audio** and replace muted audio with **library sounds**.
+## Why It Happens
+Platforms license music from labels and publishers under conditions that differ by country, account type and use. Business use is treated as promotion, which needs different licences. If a track is not licensed for you, it shows as unavailable.
+| Account | Music access |
+| Personal | Broad library for personal use |
+| Creator | Broad library, some limits for ads |
+| Business | Commercial library only |
+## Business Accounts
+Business accounts see a smaller library of royalty cleared tracks intended for brands. Trending popular songs often do not appear. If you are an individual who chose a business profile for contact buttons, you may be able to switch to creator, which keeps insights but has wider music access. Check how the change affects shopping and ads features first.
+## Switching Account Type
+Open Settings, Account type and tools, and choose Switch to creator account. This does not lose followers. Some features such as certain ad tools differ, and a brand that earns from promotion should read the terms. If you manage a company profile, follow your legal advice about licences.
+!fig Check account type, region, rights claims and choose alternative audio.
+## Region Limits
+A song may be licensed in one country but not another. Travelling, using a VPN or changing the account region can change availability. Make sure the app's region and the SIM or account country settings are correct. A VPN can cause mismatches that remove tracks.
+## App Version and Cache
+Update the app, restart the phone and clear the cache on Android. Log out and in. If you use a modified app or an old version, features may be missing. Test on another device to check whether the issue is local.
+## Copyright Claims After Publishing
+Rights holders can claim content with their music. Outcomes include muting the audio, blocking in certain countries, showing ads or limiting reach. You may see a notification in Account status. Review the claim, and if you believe it is wrong, you can dispute it. See [[social:youtube-shorts-creator-content-id-copyright-strike-defense-guide|copyright strike handling]] for the same logic on another platform.
+## Replacing Muted Audio
+Open the Reel, choose to edit, and select a new audio track from the library, adjusting the volume. If editing options are limited, download the video, remove the audio in an editor, add a licensed track and upload again as a new Reel. Keep the original captions and tags.
+## Using Original Audio
+Record your own voice, ambient sound or music you composed. Original audio is yours and can be reused by others if enabled. Avoid including copyrighted songs playing in the background, since automated systems can still detect them.
+## Royalty Free and Licensed Music
+Use tracks from libraries with clear licences for social media, such as paid services or open licences. Keep proof of licence. Platform libraries are the simplest option for Instagram, since they are already cleared for the app. For other platforms, check separately.
+## Trending Audio
+Trending sounds are often available only to personal and creator accounts. For brands, the commercial library includes sounds that mimic trends. Check whether a sound is saved and available in your region before building a campaign around it.
+## Missing Search Results
+If a song appears in a friend's picker but not yours, compare account types and regions. Search by artist and title spelling. Some tracks only appear when scrolling through a category. Save tracks you like when you see them, so they remain in the saved list.
+## Stories and Posts
+Music in Stories and feed posts follows similar rules. Some tracks allow only a short snippet. Check the length limit and the account type.
+## Monetisation and Ads
+Promoting a Reel with copyrighted music through ads can be blocked. Use cleared music or original audio for boosted content. Check that the boost is allowed after an edit.
+## Appeals and Disputes
+If your own original work is claimed, dispute it and provide proof such as project files. Be accurate, since false claims have consequences. Wait for the decision before reposting.
+## A Worked Example
+A shop owner's business account cannot find a trending song. Switching to creator is not suitable because of ad tools, so they use a track from the commercial library with a similar tempo and record their own voiceover. The Reel publishes without muting and performs normally.
+## Common Mistakes
+Using a VPN, ignoring account type, adding music from another app and reposting, repeatedly uploading a muted Reel, and assuming that crediting the artist avoids a claim.
+## Related Guides
+See [[social:instagram-reels-upload-stuck-failed-low-quality-fix|upload problems]] and [[social:instagram-collab-posts-remix-download-permissions-copyright-control|remix permissions]].
+???
+Why is music missing on my business account? :: Business accounts have a smaller commercial library.
+Can I switch to a creator account? :: Yes, but check which features change.
+Why was my Reel muted? :: A rights holder claim limited the audio.
+Does a VPN affect music? :: It can change which tracks are available.
+Is crediting the artist enough? :: No, you need a licence or library audio.
+What is safest? :: Original audio or library tracks.
+
+=== social/linkedin-connection-request-limit-weekly-invitation-limit-reached-fix
+title: LinkedIn Weekly Invitation Limit Reached: Why It Happens and How to Keep Connecting Safely
+mt: LinkedIn Weekly Invitation Limit Reached: Causes and Fixes
+md: LinkedIn says weekly invitation limit reached? Learn the limits, why acceptance rates matter, how to withdraw pending requests and keep connecting safely.
+kw: linkedin invitation limit, linkedin weekly limit reached, linkedin connection request limit, withdraw invitations linkedin, linkedin acceptance rate, linkedin restricted
+tags: LinkedIn; Connection Requests; Networking; Account Limits; Professional Growth; Account Health
+alt: Four-stage LinkedIn limit resolution from checking pending invitations to withdrawing, personalising and following safe volumes
+badge: LINKEDIN LIMIT
+t1: Weekly Invitation
+t2: Limit Reached
+s1: LinkedIn limits how many requests you can send, and low acceptance makes the
+s2: limit tighter.
+card: Limit|Weekly Cap|Pending|Acceptance|Notes
+card: Fix|Withdraw|Old requests|Wait|Follow
+card: Grow|Safe Habits|Personalise|Relevant|Pace
+dt: Staying Under the Limit
+dsub: Clear old requests, personalise and pace your outreach
+step: 1. Check|Message says weekly|limit reached|Limit
+step: 2. Clean|Withdraw old pending|invitations|Withdraw
+step: 3. Wait|Allow the week to|reset|Reset
+step: 4. Pace|Send relevant, small|batches|Safe
+take: Quality and relevance keep both the acceptance rate and the weekly allowance healthy.
+desc: LinkedIn limits how many connection requests an account may send each week, and shows a message when you reach the cap or when your invitations are being ignored. This guide explains the typical limits, how pending requests and low acceptance affect them, why notes and automated tools can lead to restrictions, how to withdraw old invitations, how to follow and message people without connecting, how to use InMail, events and groups, what to do after a warning, and how to build a network that grows without risking your account.
+exc: Job seekers, recruiters and sales professionals all hit the invitation limit. This article explains how it works, what behaviour reduces your allowance, how to clear pending invitations safely, which alternatives exist for reaching people and a pacing plan that keeps your account in good standing while still expanding a relevant professional network.
+---
+LinkedIn limits **connection requests** to about **100 per week** for many accounts, and may lower it if **acceptance is low** or users report you. When the **weekly limit** message appears, **withdraw old pending invitations** from **My Network, Manage, Sent**, wait for the week to reset and send **fewer, personalised requests** to relevant people. Do not use **automation tools**, which risk restriction. Use **follow, events, groups and InMail** as alternatives.
+## How the Limit Works
+The cap is rolling and varies by account age, activity and standing. New accounts and accounts with many ignored or reported invitations have lower limits. The limit exists to reduce spam. Premium plans add InMail credits but do not remove the invitation limit.
+| Factor | Effect |
+| Low acceptance | Lowers limit |
+| Many pending | Signals poor targeting |
+| Reports of I do not know this person | Risk of restriction |
+| Personalised, relevant requests | Healthy acceptance |
+## Pending Invitations
+Old, unanswered requests count against your standing. Open My Network, Manage, Sent, and withdraw requests older than a few weeks. Withdrawn invitations cannot be resent for a period, so choose carefully.
+## Notes and Personalisation
+Free accounts have a limited number of personalised notes per month. Use them for people who do not know you. A short note that states who you are and why you want to connect works best. Avoid pitching in the first message.
+!fig Read the notice, withdraw old requests, wait for the reset and pace outreach.
+## Why Acceptance Matters
+People who ignore or click I do not know this person send negative signals. Targeting those with shared interests, workplaces or mutual contacts raises acceptance. Quality beats volume.
+## Automation Tools
+Browser extensions and bots that send mass requests breach the rules and are a common reason for restrictions. If you used one, remove it, change your password and review account health. See [[social:linkedin-account-restricted-appeal-identity-verification-fix|restriction appeals]].
+## Alternatives to Connecting
+Follow people to see their posts without a request, comment thoughtfully on their content, join groups and events, send messages to people you share a group with, use InMail if you have credits and ask for introductions from mutual connections. Many professionals respond better to this approach.
+## Reaching Recruiters
+Use the Open to Work feature, apply through job posts, and message recruiters through InMail or recruiter related features only when relevant. See [[social:linkedin-stealth-job-search-open-to-work-privacy-guide|open to work privacy]].
+## After a Warning
+If you receive a warning that you may be restricted, stop sending requests for a week, withdraw pending ones, and review your habits. Do not appeal repeatedly or create a second account. If restricted, follow the steps for identity verification and appeal.
+## Account Hygiene
+Keep a complete profile with a real photo and accurate details. Do not misrepresent roles. Use two step verification. Review connected apps. A credible profile receives more acceptances. Learn about profile exposure in [[social:linkedin-public-profile-scraping-defense-privacy-lockdown|privacy lockdown]].
+## Pace and Timing
+Spread requests across days. Send ten to twenty a day at most, not a hundred at once. Wait for responses before sending more. Track acceptance rate and aim for above thirty percent.
+## Quality Lists
+Build target lists by role, location and company. Engage with their content before connecting. Check mutual connections. Avoid people who accept anyone, since a network of strangers has little value.
+## Messages After Connecting
+Thank them, share something relevant and ask a specific, easy question. Do not paste a sales pitch. If they do not reply, leave it. Respect opt outs.
+## International and Language
+Use the person's language when appropriate. Cultural norms differ on directness. A brief, respectful note works everywhere.
+## Phishing Awareness
+Fake recruiters and profiles use connection requests to deliver scams. Do not run code tests from unknown repos. Check profiles for age, activity and company pages. See [[social:linkedin-phishing-fake-recruiter-malware-coding-test-repos-defense|fake recruiter defences]].
+## A Worked Example
+A job seeker sends 100 requests with no note and gets a 12 percent acceptance rate. LinkedIn shows the limit message. They withdraw old requests, follow target people, comment on their posts and send fifteen personalised requests per week to mutual connections. Acceptance rises to 42 percent and the limit message disappears.
+## Common Mistakes
+Using bots, sending to strangers with no note, resending withdrawn invitations, pitching immediately, ignoring pending requests and creating extra accounts.
+## Related Guides
+See [[social:linkedin-profile-views-networking-algorithm-data-export-audit|profile views and the algorithm]] and [[social:recover-hacked-linkedin-account-email-changed|account recovery]].
+???
+How many requests can I send? :: About 100 per week, depending on account standing.
+Does Premium remove the limit? :: No, it adds InMail but not unlimited invitations.
+Should I withdraw old requests? :: Yes, those older than a few weeks.
+Are bots allowed? :: No, they can lead to restrictions.
+How do I reach someone without connecting? :: Follow, comment, use groups, events or InMail.
+What is a good acceptance rate? :: Above about thirty percent.

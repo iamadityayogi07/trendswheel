@@ -1,0 +1,379 @@
+=== how-to/how-to-fix-keyboard-typing-wrong-characters-windows-11-language-layout-shift-alt-shortcut
+title: How to Fix Keyboard Typing Wrong Characters on Windows 11: Language Layout, Alt Shift Shortcut and Stuck Keys
+mt: Fix Keyboard Typing Wrong Characters on Windows 11 Layouts
+md: Keyboard typing symbols instead of letters? Fix wrong language layouts, the Alt Shift shortcut, Num Lock, Fn lock, stuck keys and drivers on Windows 11.
+kw: keyboard typing wrong characters, keyboard typing symbols instead of letters, windows 11 keyboard layout wrong, alt shift language switch, fn lock num lock, @ and double quote swapped
+tags: Keyboard; Windows 11; Language Layout; Troubleshooting; Input; Productivity
+alt: Four-stage keyboard fix from checking the language layout to shortcuts, Num Lock and Fn lock, and drivers
+badge: KEYBOARD FIX
+t1: Fix Keyboard Typing
+t2: Wrong Characters
+s1: Check the language layout, shortcut keys and lock keys before you replace
+s2: the keyboard.
+card: Layout|Check|Language|US or UK|Switch
+card: Lock Keys|Num and Fn|Toggle|Test|Light
+card: Driver|Reinstall|Device|Update|Test
+dt: Fixing Wrong Characters
+dsub: Check layout, shortcuts, lock keys and drivers
+step: 1. Layout|Confirm the language and|keyboard layout|ENG US
+step: 2. Shortcut|Disable the accidental|Alt Shift switch|Hotkey
+step: 3. Locks|Toggle Num Lock and|Fn lock|Keys
+step: 4. Driver|Reinstall the keyboard|device|Driver
+take: A keyboard that types the wrong symbol is almost always set to the wrong layout, not broken.
+desc: When pressing a key produces a different character, such as the at sign and double quote swapping places, numbers appearing instead of letters, or symbols replacing digits, the hardware is usually fine. This guide explains how to check the Windows 11 language and keyboard layout, remove accidental layouts, disable the Alt Shift or Windows Space shortcut, turn off Num Lock and Fn lock, clear stuck or sticky keys, reinstall keyboard drivers, test in Safe Mode, and check remote desktop and gaming software that remap keys.
+exc: A keyboard that suddenly types strange characters can make passwords and work impossible. This article lists the likely causes in order, shows the exact settings to check on Windows 11, explains why laptop number pads and function keys cause surprises, covers driver and software conflicts and tells you when a physical fault is really to blame.
+---
+If your keyboard types the **wrong characters** on Windows 11, open **Settings, Time and language, Language and region** and check that the **keyboard layout** matches your hardware, for example **English United Kingdom** versus **English United States**. Remove extra layouts, turn off the **Alt plus Shift** and **Windows plus Space** switching shortcuts if they trigger by accident, toggle **Num Lock** and **Fn lock**, and reinstall the **keyboard driver** in Device Manager. Test in another app and on the sign in screen.
+## Typical Symptoms and Causes
+The symptom tells you where to look. The at sign and double quote swap places: a UK versus US layout mismatch. Letters turn into numbers on a laptop: Num Lock or the Fn function is active. Symbols appear when you press digits: Shift is stuck or the layout is wrong. Accented letters appear: an international layout is active.
+| Symptom | Likely cause |
+| At sign and quote swapped | UK and US layouts mixed |
+| Letters become digits | Num Lock or Fn mode |
+| Shift behaviour stuck | Sticky Keys on |
+| Odd letters in one app | App level remapping |
+## Check the Layout First
+Open Settings, Time and language, Language and region, select your language and press the three dots, then Language options. Under Keyboards you will see the layouts that are installed. Remove any you do not use and add the one that matches the printed keys. Also look at the language switcher in the taskbar, which shows a code such as ENG US or ENG UK. Click it to choose the right one.
+## Stop Accidental Layout Switching
+Windows lets you switch layouts with Alt plus Shift or the Windows key plus Space. Pressing them by accident changes the layout in the middle of typing. Open Settings, Time and language, Typing, Advanced keyboard settings, Input language hot keys and choose none for the switch, or use only the Windows Space shortcut. Test by pressing the combination to confirm that nothing changes.
+!fig Confirm the layout, stop accidental switching, fix lock keys and reinstall drivers.
+## Num Lock and Fn Lock on Laptops
+Many laptops embed a number pad in the letter keys, so with Num Lock on, keys such as J and K type numbers. Press the Num Lock key or its Fn combination to turn it off. Some laptops also invert function keys, so pressing F5 gives a media function and you need Fn for F5. Toggle Fn lock using the Escape key with a padlock symbol, or change the setting in the firmware or the manufacturer app.
+## Sticky Keys and Filter Keys
+Pressing Shift five times opens Sticky Keys, which changes how combinations work. Filter Keys ignores brief or repeated presses. Open Settings, Accessibility, Keyboard and turn off Sticky Keys, Filter Keys and Toggle Keys unless you need them. Turn off the shortcut that starts them, because it can trigger when you press Shift repeatedly.
+## Stuck or Dirty Keys
+Crumbs and sticky spills can hold a key down. Switch off the computer, turn the keyboard over and gently tap it, then clean with compressed air. For a laptop, check the problem keys with the on screen keyboard, which highlights keys as they are pressed. If a key is shown as pressed with no touch, it is stuck. See [[how-to:how-to-clean-laptop-keyboard-cooling-fans-thermal-paste-checklist|laptop cleaning steps]] and [[how-to:how-to-fix-mechanical-keyboard-key-chatter-double-typing-debounce|key chatter fixes]].
+## Test in Safe Conditions
+Open Notepad and type each row of keys. Then test on the sign in screen, where third party software does not run. If the keyboard works correctly there, an app or utility in Windows is changing keys. Start Windows in Safe Mode to test again.
+## Remapping Software and Gaming Tools
+Programs that remap keys, such as keyboard managers, macro tools and accessibility utilities, can change what keys type. Check the tray area, close them and test. Gaming keyboards have their own software with profiles stored on the keyboard, so reset the profile to default. Remote desktop clients can send the wrong layout from the local computer, so check layout settings on both ends.
+## Reinstall the Keyboard Driver
+Open Device Manager, expand Keyboards, right click the keyboard and choose Uninstall device, then restart. Windows reinstalls a standard driver. For laptops, install the latest chipset and keyboard drivers from the manufacturer. See [[how-to:fix-usb-ports-not-working-windows-11|USB port fixes]] if an external keyboard is not detected at all.
+## Bluetooth and Wireless Keyboards
+Low batteries and interference cause missed or repeated keys. Replace batteries, move the receiver closer using a short extension cable and remove other wireless devices nearby. Re pair Bluetooth keyboards. Check that you are not connected to two computers at once, since some keyboards switch devices with a key combination.
+## Language Packs and Input Methods
+Typing in languages such as Hindi, Arabic or Chinese uses input methods that convert keys into characters. If you added a language by accident, remove it. For Indian languages, check whether you use a phonetic layout or a traditional one. Use the on screen keyboard to see key positions.
+## Passwords and Sign In Problems
+If you cannot enter your password because of the wrong layout, use the language switcher on the sign in screen and the eye icon to reveal the typed text. Choose the correct layout before typing. After you fix the layout, set the default input method in the settings so that it persists.
+## Physical Hardware Faults
+If specific keys never work, a membrane may be damaged. Try an external keyboard to confirm. On laptops, use a replacement keyboard under warranty, or a USB keyboard as a stopgap. Liquid spills need professional cleaning.
+## Fix on Phones and Tablets
+Keyboard problems on phones usually come from the language settings or third party keyboard apps. See [[how-to:how-to-fix-android-keyboard-lag-voice-typing-offline-language-pack|Android keyboard fixes]]. Switch to the default keyboard to test.
+## A Worked Example
+A user finds that pressing double quote produces the at sign. The language bar shows ENG US while the keyboard is a UK model. They switch the layout to English United Kingdom, remove the US layout and disable Alt Shift switching, and the keys type correctly again.
+## Common Mistakes
+Replacing a good keyboard, ignoring the language switcher, leaving extra layouts installed and forgetting Fn lock.
+## Related Guides
+See [[how-to:fix-microphone-not-working-windows-11|microphone fixes]] and [[how-to:fix-print-screen-snipping-tool-not-working-windows-11-screenshots-not-saving|screenshot shortcut fixes]].
+???
+Why does my keyboard type the wrong symbols? :: The layout does not match the hardware.
+How do I stop Alt Shift changing the language? :: Disable the input language hot key in Advanced keyboard settings.
+Why do letters turn into numbers? :: Num Lock or Fn mode is active.
+Can drivers cause this? :: Sometimes, so reinstall the keyboard device.
+Is my keyboard broken? :: Probably not, test on the sign in screen.
+How do I test keys? :: Use the on screen keyboard or Notepad.
+
+=== how-to/how-to-fix-screen-share-black-screen-zoom-teams-google-meet-hardware-acceleration-gpu
+title: How to Fix Screen Share Showing a Black Screen on Zoom, Teams and Google Meet: Hardware Acceleration and GPU Fixes
+mt: Fix Screen Share Black Screen on Zoom, Teams and Google Meet
+md: Sharing your screen shows black for others? Fix hardware acceleration, dual GPU settings, protected windows and browser or Mac capture permissions.
+kw: screen share black screen, zoom share screen black, teams screen share black, google meet black screen presenting, hardware acceleration, dual gpu, capture permission
+tags: Screen Sharing; Zoom; Microsoft Teams; Google Meet; Troubleshooting; GPU
+alt: Four-stage screen share fix from choosing the right capture mode to hardware acceleration, GPU choice and permissions
+badge: SCREEN SHARE FIX
+t1: Fix Black Screen
+t2: When Sharing
+s1: Change the capture mode, switch off hardware acceleration and set the right
+s2: GPU for the app.
+card: Capture Mode|Window|Screen|Tab|Portion
+card: Hardware Accel|Turn off|App setting|Browser|Restart
+card: GPU Choice|Set|Integrated|Dedicated|Graphics
+dt: Fixing a Black Share
+dsub: Pick a capture mode, change acceleration and set the graphics device
+step: 1. Mode|Share the full screen or|a browser tab|Capture
+step: 2. Accel|Turn off hardware|acceleration|Setting
+step: 3. GPU|Run the app on the same|graphics chip|Graphics
+step: 4. Access|Allow screen recording|permission|Allow
+take: A black shared screen usually means the capture method cannot read the graphics chip that draws the window.
+desc: Few things are more embarrassing than sharing your screen and having everyone see a black rectangle. The usual causes are hardware acceleration clashing with the capture method, laptops with two graphics chips, protected content, or missing screen recording permission on Mac. This guide explains how to switch between sharing a window, full screen, or browser tab, turn off hardware acceleration in Zoom, Teams, Chrome and Edge, set graphics preferences on Windows, grant permissions on macOS, update drivers, and test before a meeting.
+exc: A black share wastes meeting time and confidence. This article gives a quick fix you can try during a call, then explains each deeper cause in order, with menu paths for Zoom, Microsoft Teams and Google Meet on Windows and macOS, how dual graphics laptops cause the problem, and a short checklist to test sharing before an important presentation.
+---
+If your **shared screen is black**, first **share the entire screen instead of one window**, or share a **browser tab with audio**. Then **turn off hardware acceleration** in the meeting app and the browser, set the app to use the **same graphics processor** as the display in **Windows graphics settings**, and on a Mac allow **Screen Recording** in **System Settings, Privacy and Security**. Update graphics drivers and restart the meeting app. Protected video content may stay black by design.
+## Why Sharing Goes Black
+Meeting apps capture what the graphics processor draws. On laptops with an integrated and a dedicated chip, the window may be drawn by one while the capture reads the other. Hardware acceleration in browsers can also draw to a surface that the capture API cannot read. Protected content, such as streaming video, is blocked on purpose.
+| Cause | Fix |
+| Window capture fails | Share the whole screen |
+| Acceleration clash | Turn it off |
+| Dual GPU | Set the same GPU |
+| Mac permission | Allow screen recording |
+| Protected video | Use screen share with audio only if allowed |
+## Quick Fix During a Call
+Stop sharing and start again, choosing Screen or Desktop instead of a window. If you present from a browser, share the tab instead of the window. If you use a presentation app, try presenter view on a second monitor. Close extra tabs and heavy apps to reduce memory pressure.
+## Turn Off Hardware Acceleration in Zoom
+Open Zoom settings, choose Share screen, then Advanced, and untick options such as GPU acceleration for screen share, or turn on the setting to use the legacy capture method. Restart Zoom and test with a friend or the test meeting.
+## Turn Off Hardware Acceleration in Teams
+Teams offers a setting under the three dot menu, then Settings, General, to disable GPU hardware acceleration. Restart the app. Check updates too.
+!fig Change capture mode, switch off acceleration, set the GPU and allow access.
+## Google Meet and Browsers
+In Chrome or Edge, open settings, search for hardware acceleration and switch off Use graphics acceleration when available, then restart the browser. Check that the browser has permission to capture the screen. Choose the Chrome tab option when you want to share video with sound. See [[how-to:how-to-fix-chrome-aw-snap-status-access-violation-out-of-memory-crashes|Chrome crash fixes]].
+## Set the Graphics Preference on Windows
+Open Settings, System, Display, Graphics, and add the meeting app or browser. Choose Options and set power saving or high performance, then test both. The goal is for the app to use the same graphics chip that drives the screen. Some laptops use the integrated chip for the display, so choose power saving for the app.
+## Update Graphics Drivers
+Install the latest drivers from the laptop manufacturer or the chip vendor. After the update, restart the computer. If the problem began after an update, roll back the driver in Device Manager.
+## macOS Permissions
+Open System Settings, Privacy and Security, Screen Recording, and enable the meeting app or browser. After enabling, quit and reopen it. If the app is not listed, start a share once, so macOS prompts. Remove duplicates and add the app again if needed.
+## Protected Content and DRM
+Streaming services block capture on purpose. If you need to show a video, share a file you own. Some browsers show black only for the protected video while the rest is visible. Use the platform's own share features where permitted.
+## Multiple Monitors and Scaling
+Mixed resolution monitors and display scaling can confuse capture. Set the same scaling on both, or share the primary display. Disconnect the extra screen to test. Windows with unusual scaling may appear blank. Use a standard scale such as one hundred percent for presenting.
+## Remote Desktop and Virtual Machines
+Capture inside remote sessions often fails. Share from the machine you are physically at, or use the host's screen share. In virtual machines, install guest tools and enable graphics acceleration in the hypervisor, or share the host screen.
+## Antivirus and Privacy Tools
+Some security software blocks screen capture. Check its logs or temporarily add an exception. Privacy tools that hide windows from capture should be turned off.
+## Test Before Meetings
+Join a test meeting with a second device, share the screen and your slides, play a short video with sound and check the audio. Keep a PDF copy of your slides ready to share as a file if sharing fails. See [[apps:best-markdown-presentation-apps-marp-slidev-reveal-js-slides-from-text|Markdown slide tools]] for light decks.
+## Audio Not Shared
+If viewers hear no sound from your video, enable the share computer sound option before sharing. In browsers, tick share tab audio. Check that the correct output device is selected.
+## A Worked Example
+A presenter on a laptop with two graphics chips shares a window and everyone sees black. They share the full screen, then turn off hardware acceleration in Zoom, set Zoom to power saving in Windows graphics settings and update the display driver. Sharing works for the next meeting.
+## Common Mistakes
+Sharing a window when the full screen would work, forgetting the Mac permission, ignoring dual graphics and skipping a test.
+## Related Guides
+See [[how-to:how-to-fix-discord-zoom-google-meet-audio-echo-mic-cutting-out-windows-mac|meeting audio fixes]] and [[how-to:how-to-fix-second-monitor-not-detected-windows-11|second monitor fixes]].
+???
+Why is my shared screen black? :: Capture cannot read the graphics surface or permission is missing.
+Should I disable hardware acceleration? :: Try it when sharing fails.
+Why does it work on one monitor? :: Display scaling or graphics routing may differ.
+Do I need a Mac permission? :: Yes, Screen Recording must be allowed.
+Why is a video black? :: Protected content blocks capture.
+How do I test? :: Join a test meeting with a second device.
+
+=== how-to/how-to-add-page-numbers-and-table-of-contents-in-word-skip-first-page-sections-update
+title: How to Add Page Numbers and a Table of Contents in Word: Skip the First Page, Use Sections and Update Automatically
+mt: How to Add Page Numbers and Table of Contents in Word
+md: Add page numbers and an automatic table of contents in Word: skip the cover page, restart numbering by section and fix numbers that will not update.
+kw: add page numbers in word, table of contents word, skip first page numbering, different page number sections, update table of contents, heading styles word
+tags: Microsoft Word; Page Numbers; Table of Contents; Heading Styles; Documents; Productivity
+alt: Four-stage Word document layout from heading styles to table of contents, sections and page numbers
+badge: WORD GUIDE
+t1: Word Page Numbers
+t2: and Contents
+s1: Use heading styles, sections and fields so numbers and the table of contents
+s2: stay correct.
+card: Headings|Apply|Styles|Levels|Outline
+card: Contents|Insert|Automatic|Update|Links
+card: Numbers|Sections|Skip cover|Restart|Format
+dt: Building a Clean Document
+dsub: Style headings, insert contents, add numbering and update fields
+step: 1. Style|Apply Heading 1 and 2|styles to titles|Headings
+step: 2. Contents|Insert an automatic|table of contents|Insert
+step: 3. Numbers|Add page numbers and|skip the cover|Sections
+step: 4. Update|Refresh fields before|printing|F9
+take: Heading styles and section breaks do the work, so never type numbers or contents by hand.
+desc: A report with a cover page, contents, and numbered pages looks professional, but Word makes it harder than it should be. This guide shows how to apply heading styles, insert an automatic table of contents, add page numbers in the header or footer, skip numbering on the first page, restart numbering after the contents, use roman numerals for front matter, create sections, and update fields. It also fixes common problems such as numbers that will not update, contents showing the wrong pages, and missing headings.
+exc: Most Word layout problems come from manual formatting. This article explains the few features that matter, shows exact menu paths for page numbers and contents, covers different numbering for the cover, front matter and body, explains how to update and troubleshoot the table of contents and offers a checklist to finish a thesis or report before printing or exporting to PDF.
+---
+To build a clean Word document, apply **Heading 1 and Heading 2 styles** to your titles, then choose **References, Table of Contents** to insert an **automatic table of contents**. Add page numbers with **Insert, Page Number**, tick **Different First Page** to skip the cover and use **section breaks** to restart numbering. Press **F9** or choose **Update Field** to refresh the contents after edits. Never type numbers by hand.
+## Why Styles Matter
+The contents list is built from heading styles. If you make titles look like headings by increasing the font size, Word cannot find them. Styles also keep fonts consistent and allow the navigation pane to show your outline.
+| Feature | Use |
+| Heading 1 | Chapter titles |
+| Heading 2 | Sections |
+| Heading 3 | Sub sections |
+| Title style | Document title, not in contents |
+## Apply Heading Styles
+Click in a title, open the Home tab and pick Heading 1 from the gallery. Do the same for section titles with Heading 2. Change the look by right clicking the style and choosing Modify, so every heading updates. Open the View tab and turn on the Navigation Pane to check the structure.
+## Insert an Automatic Table of Contents
+Place the cursor on the page where the contents should appear, open References, choose Table of Contents and pick an automatic style. Word lists headings with page numbers and links. To include more levels, choose Custom Table of Contents and set the number of levels.
+!fig Style headings, insert the contents, add numbers and update fields.
+## Add Page Numbers
+Open Insert, choose Page Number and choose a position such as bottom centre. Word adds a field in the footer. Double click the footer to edit and format it. Use the Header and Footer tab for options.
+## Skip the Number on the First Page
+Double click the footer of the first page, tick Different First Page on the Header and Footer tab and leave the first page footer empty. The numbering continues, so the second page shows two. To make the second page show one, use Format Page Numbers and start at zero.
+## Use Sections for the Cover and Front Matter
+Place the cursor at the end of the cover, open Layout, Breaks, and choose Next Page under Section Breaks. Repeat after the contents. Each section can have its own numbering. Click in the footer of the second section and turn off Link to Previous, so changes do not affect earlier sections.
+## Roman Numerals for the Contents Pages
+In the contents section footer, open Page Number, Format Page Numbers and choose roman numerals, starting at i. In the body section, choose Arabic numbers and start at 1. This is common for theses and reports.
+## Page Number Formats
+Add text such as Page and of using fields. Insert the page number field and the number of pages field. Right align or centre them according to your style guide.
+## Update the Table of Contents
+After editing, click in the contents and press F9, or right click and choose Update Field, then Update entire table. This refreshes both the titles and page numbers. Before printing or exporting, select the whole document with Ctrl and A and press F9 to update every field.
+## Contents Show Wrong Pages
+Page numbers change when content moves. Update the field. If numbers are still wrong, check section breaks and hidden page breaks, and make sure that page number restart settings are right.
+## Headings Missing From the Contents
+Check that the text uses a heading style and not manual bold. If a heading style is applied but missing, check the levels in the custom contents dialog. Hidden text and headings inside text boxes or tables may not appear.
+## Page Numbers Not Updating
+Make sure they are inserted as fields, not typed. Click the number and look for a grey field background. If you typed a number, delete it and insert a field. Use Print Preview to check.
+## Links and PDF Export
+The contents entries are clickable links. When you export to PDF using Save As, choose the option to create bookmarks from headings. Check the PDF navigation pane and the page numbers. See [[how-to:how-to-compress-pdf-without-losing-quality-offline-windows-mac-linux|reducing PDF size]] if the file is too large.
+## Lists of Figures and Tables
+Add captions to figures and tables using Insert Caption, then insert a table of figures from the References tab. This builds a list like the contents.
+## Templates and Consistency
+Save your styles and layout as a template so every report looks the same. Share templates with a team. Keep the template simple.
+## Troubleshooting Strange Behaviour
+If page numbers restart at odd places, there may be extra section breaks. Turn on Show Formatting Marks to see them. If the footer appears on the wrong pages, check link to previous options. If the document is long, work on one section at a time, and keep a backup. See [[how-to:how-to-fix-excel-formula-showing-as-text-not-calculating-result-cell-format-show-formulas|spreadsheet formula fixes]] for related Office troubleshooting.
+## A Worked Example
+A student writes a thesis with a cover, contents and four chapters. They apply Heading 1 to chapters, insert an automatic contents, place section breaks after the cover and contents, number the contents in roman numerals and chapters in Arabic from one, then update all fields before exporting to PDF.
+## Common Mistakes
+Typing contents by hand, using bold text instead of styles, forgetting to update fields, leaving link to previous on and adding extra page breaks.
+## Related Guides
+See [[how-to:fix-pdf-wont-open-corrupted-or-damaged|opening damaged PDFs]] and [[apps:best-free-presentation-software-powerpoint-alternatives|other Office alternatives]].
+???
+How do I skip the first page number? :: Tick Different First Page in the footer options.
+Why will my contents not update? :: Right click it and choose Update Field.
+Can I use roman numerals? :: Yes, format page numbers in a section.
+Why are headings missing? :: They may not use heading styles.
+How do I restart numbering? :: Insert a section break and set the start number.
+Should I type page numbers? :: No, always use fields.
+
+=== how-to/how-to-use-xlookup-remove-duplicates-excel-replace-vlookup-fast-lookup-guide
+title: How to Use XLOOKUP and Remove Duplicates in Excel: Replace VLOOKUP and Clean Lists Fast
+mt: How to Use XLOOKUP and Remove Duplicates in Excel Fast
+md: Use XLOOKUP to replace VLOOKUP, handle missing values and exact matches, and remove duplicates safely with the Remove Duplicates tool and UNIQUE.
+kw: xlookup excel, xlookup vs vlookup, remove duplicates excel, unique function excel, xlookup not found, lookup multiple columns, clean lists excel
+tags: Excel; XLOOKUP; Remove Duplicates; Formulas; Data Cleaning; Productivity
+alt: Four-stage Excel lookup workflow from clean data to XLOOKUP, handling missing values and removing duplicates
+badge: EXCEL LOOKUPS
+t1: XLOOKUP and Remove
+t2: Duplicates in Excel
+s1: Look up values with XLOOKUP, handle missing results and clean duplicate rows
+s2: without losing data.
+card: XLOOKUP|Find|Any column|Exact match|Not found text
+card: Duplicates|Remove|Tool|UNIQUE|Highlight
+card: Clean Data|Trim|Spaces|Types|Tables
+dt: Lookups and Clean Lists
+dsub: Clean data, look up values and remove duplicates carefully
+step: 1. Clean|Trim spaces and fix|data types|Tidy
+step: 2. Lookup|Use XLOOKUP with an|exact match|Find
+step: 3. Handle|Show a message when no|match exists|Missing
+step: 4. Dedupe|Remove or list unique|values|Unique
+take: XLOOKUP is simpler and safer than VLOOKUP, and duplicates should be reviewed before they are deleted.
+desc: Looking up values in another table and cleaning duplicate rows are two of the most common Excel jobs, and newer functions make them easier. This guide explains how XLOOKUP works, how it differs from VLOOKUP, how to return several columns, handle not found results, search from the bottom, use wildcards, and combine criteria. It also shows how to remove duplicates with the built in tool, highlight them first, list unique values with UNIQUE, and avoid deleting rows you need, with examples and fixes for errors.
+exc: VLOOKUP breaks when columns move, and manual duplicate removal often deletes the wrong rows. This article teaches XLOOKUP step by step with clear examples, explains common errors, shows safe ways to find and remove duplicates and gives a checklist for cleaning data before you build reports, pivot tables or mail merges.
+---
+**XLOOKUP** finds a value in one column and returns a result from another, with the formula **XLOOKUP(lookup value, lookup array, return array, if not found)**. It defaults to an **exact match**, works left or right and can return **several columns**. To **remove duplicates**, use **Data, Remove Duplicates**, or list values with the **UNIQUE** function. **Highlight duplicates first** and keep a backup, so that you do not delete rows you need.
+## What XLOOKUP Does
+It searches a range for a value and returns the matching item from another range. Unlike VLOOKUP, you do not count columns, and it can look to the left.
+| Feature | VLOOKUP | XLOOKUP |
+| Look left | No | Yes |
+| Default match | Approximate | Exact |
+| Not found text | Needs IFERROR | Built in |
+| Return many columns | Hard | Easy |
+## Basic Syntax
+Type equals XLOOKUP, then the value, the column to search, the column to return and an optional message for missing values. For example, look up an employee number in column A and return the name from column B. Use absolute references with dollar signs when you copy the formula.
+## Handle Not Found
+Add the fourth argument, such as Not found, so the cell shows text instead of the #N/A error. Use an empty string for a blank result. This prevents errors from breaking sums and charts.
+!fig Clean data, look up values, handle missing results and remove duplicates.
+## Return Several Columns
+Give the return array more than one column, and the result spills into neighbouring cells. Make sure the cells to the right are empty, or you will see a spill error. This replaces several VLOOKUP formulas.
+## Search From the Bottom
+Set the search mode argument to minus one to find the last match, which helps with logs and price lists where the newest entry sits at the bottom.
+## Wildcards and Partial Matches
+Set the match mode to wildcard to use the question mark and asterisk. For example, find any entry that begins with a prefix. Use this carefully, since broad patterns may match several rows and Excel returns the first.
+## Look Up With Two Criteria
+Combine conditions by joining columns inside the formula, or use a helper column with a combined key. In modern Excel you can multiply conditions inside the lookup array. A helper column is easier to audit.
+## Common Errors
+#N/A means not found, often due to extra spaces or numbers stored as text. #VALUE! means the arrays are different sizes. #SPILL! means something blocks the result area. See [[how-to:how-to-fix-excel-formula-showing-as-text-not-calculating-result-cell-format-show-formulas|fixing text formatted cells]] when formulas do not calculate.
+## Clean Data Before Lookups
+Use TRIM to remove spaces, convert text numbers to real numbers and make sure that both tables use the same format. Convert ranges to tables so formulas expand automatically. Remove blank rows.
+## Highlight Duplicates
+Select the column, open Home, Conditional Formatting, Highlight Cells Rules, Duplicate Values. Review the highlighted entries and decide whether they are true duplicates. Two customers can share a name but not an email.
+## Remove Duplicates With the Tool
+Select the table, open Data, Remove Duplicates, tick the columns that define a duplicate and press OK. Excel keeps the first occurrence and deletes the rest. Work on a copy of the sheet, since the action cannot be undone after saving.
+## Use UNIQUE to List Values
+Type equals UNIQUE with a range to get a list of distinct values that updates when data changes. Use it to build lists for dropdowns and summaries. Combine with SORT to order the results.
+## Count Duplicates
+Use COUNTIF to see how many times each value appears. A helper column with a count above one flags duplicates. Filter by it and review.
+## Compare Two Lists
+Use XLOOKUP or COUNTIF to see which entries of list A exist in list B. Flag missing ones and fix them. This is handy for attendance, inventory and email lists.
+## Compatibility
+XLOOKUP and UNIQUE exist in recent versions of Excel for Microsoft 365 and newer perpetual versions. Older versions need VLOOKUP or INDEX and MATCH. Check before sharing files.
+## Performance
+On very large sheets, use exact matches, limit ranges to the data, and use tables. Avoid whole column references when you copy formulas thousands of times.
+## A Worked Example
+An office clerk matches invoice numbers against a payment list with XLOOKUP, shows Unpaid when no match is found, highlights duplicate invoice numbers, reviews them and removes true duplicates from a copy before building a pivot table.
+## Common Mistakes
+Skipping data cleaning, deleting duplicates without review, using approximate match by mistake and ignoring spill errors.
+## Related Guides
+See [[apps:best-free-personal-accounting-bookkeeping-apps-gnucash-akaunting-beancount|bookkeeping apps]] and [[how-to:how-to-add-page-numbers-and-table-of-contents-in-word-skip-first-page-sections-update|Word layout guide]].
+???
+What does XLOOKUP replace? :: VLOOKUP and HLOOKUP in most cases.
+How do I avoid #N/A? :: Use the if not found argument.
+Does Remove Duplicates keep the first row? :: Yes.
+How do I list unique values? :: Use the UNIQUE function.
+Why is my lookup failing? :: Check spaces and number formats.
+Does it work in older Excel? :: Not in versions that lack the function.
+
+=== how-to/how-to-fix-driver-irql-not-less-or-equal-bsod-windows-11-find-faulty-driver-minidump
+title: How to Fix DRIVER_IRQL_NOT_LESS_OR_EQUAL Blue Screen on Windows 11: Find the Faulty Driver With Minidumps
+mt: Fix DRIVER_IRQL_NOT_LESS_OR_EQUAL BSOD on Windows 11
+md: Fix the DRIVER_IRQL_NOT_LESS_OR_EQUAL blue screen on Windows 11: read the named driver, analyse minidumps, update or roll back drivers and test RAM.
+kw: driver_irql_not_less_or_equal, bsod windows 11, blue screen driver irql, minidump analysis, ndis.sys, netwtw, rtkvhd, whocrashed, memory test
+tags: BSOD; Windows 11; Drivers; Minidump; Troubleshooting; Memory Test
+alt: Four-stage blue screen fix from reading the stop code to finding the driver, updating or rolling back and testing memory
+badge: BSOD FIX
+t1: Fix DRIVER IRQL
+t2: Blue Screen Error
+s1: Read the driver named on the screen, update or roll it back and test memory
+s2: if the crashes continue.
+card: Stop Code|Read|Driver file|Time|Dump
+card: Driver|Update|Roll back|Remove|Clean
+card: Memory|Test|RAM|Disk|System files
+dt: Diagnosing the Crash
+dsub: Read the code, find the driver, change it and test hardware
+step: 1. Read|Note the file named on|the blue screen|Name
+step: 2. Analyse|Open the minidump to|confirm the driver|Dump
+step: 3. Fix|Update, roll back or|remove the driver|Driver
+step: 4. Test|Check RAM and system|files|Hardware
+take: The stop code means a driver touched memory it should not, so the named file points to the culprit.
+desc: A blue screen with the stop code DRIVER_IRQL_NOT_LESS_OR_EQUAL means a driver tried to access memory at the wrong interrupt level, which usually points to a faulty or outdated driver, bad memory, or security software conflicts. This guide shows how to read the file name on the screen, find the crash dump, analyse it with free tools, update or roll back network, graphics, and audio drivers, remove problem software, check system files and disks, run a memory test, and know when hardware needs repair.
+exc: This crash can look random, but it leaves clues. This article explains what the stop code means in plain language, shows how to identify the driver from the screen and minidump files, gives a safe order of fixes from driver changes to memory tests, explains Safe Mode and recovery options and tells you when to suspect hardware or ask for repair.
+---
+**DRIVER_IRQL_NOT_LESS_OR_EQUAL** means a **driver accessed memory at an invalid level**. Note the **file name shown on the blue screen**, such as a network or graphics driver, then **update or roll back** that driver in Device Manager. Remove recently installed software and drivers, run **sfc and DISM**, check the disk, and run **Windows Memory Diagnostic**. Use **minidump analysis** to confirm the driver. If crashes continue with different files, suspect **RAM or overclocking**.
+## What the Stop Code Means
+Windows runs code at different priority levels. When a driver tries to touch memory that is not available at its current level, the system halts to protect data and shows the blue screen. The fault lies in the driver or in memory that corrupts it.
+| Clue | Meaning |
+| File named .sys | Driver likely at fault |
+| Different files each time | Memory or hardware |
+| After an update | Driver or software conflict |
+## Read the Blue Screen
+Take a photo of the screen, noting the stop code and any file name after what failed. Common names include network drivers, graphics drivers, audio and antivirus drivers. Search the file name to see which device it belongs to.
+## Find Crash Dump Files
+Windows saves a small dump in the minidump folder under the Windows directory, if dumps are enabled. Open System properties, Advanced, Startup and Recovery and confirm that a small memory dump is selected. Copy the dump files to a safe folder.
+!fig Read the stop code, analyse the dump, change the driver and test hardware.
+## Analyse the Dump
+Use a free crash analyser tool that reads minidumps and names the likely driver. For deeper analysis, the Windows debugging tools can show the call stack. Look for repeated driver names across crashes.
+## Update or Roll Back the Driver
+Open Device Manager, find the device, right click and choose Properties, then Driver. If the crashes began after an update, choose Roll Back Driver. Otherwise, download the latest from the manufacturer's site and install it. Avoid driver update utilities that bundle unknown software.
+## Network Drivers
+Network adapters are frequent culprits. Install the driver from the laptop or motherboard maker, and disable power saving on the adapter. Check VPN and virtual network software, which add their own drivers. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]].
+## Graphics and Audio Drivers
+Use a clean install of the graphics driver, and remove old versions. For audio, install the maker's driver instead of the generic one. See [[how-to:how-to-fix-no-sound-audio-device-missing-windows-11-realtek-drivers|audio driver fixes]].
+## Remove Recent Software
+Uninstall programs installed just before the crashes, especially antivirus, VPN, virtual drives, tuning tools and overlays. Use a clean boot to see if a service is responsible.
+## Start in Safe Mode
+If Windows crashes at startup, use the recovery options to enter Safe Mode with a minimal set of drivers. Remove or roll back the driver there. See [[how-to:how-to-fix-windows-11-automatic-repair-loop-startup-repair|Automatic Repair loop fixes]].
+## Check System Files and the Disk
+Open the terminal as administrator and run sfc with the scannow option, then the DISM restore health command, and restart. Run the disk check on the system drive. These repair damaged files that may cause crashes.
+## Test the Memory
+Run Windows Memory Diagnostic from the start menu and restart for a thorough test, or use a bootable memory tester for several passes. Any error means faulty RAM or a bad slot. Reseat the modules, test one at a time and replace faulty sticks.
+## Undo Overclocking
+Reset the firmware to default settings, including memory profiles and overclocks. Unstable memory speeds cause random drivers to crash. Update the firmware if a newer version is available.
+## BIOS and Chipset Updates
+Install the latest chipset drivers and firmware from the maker. Updates fix compatibility bugs. Note changes you make and test after each.
+## When Hardware Is Responsible
+If crashes continue after clean driver installs and memory tests pass, test with another drive, power supply or graphics card where possible. Overheating can cause crashes, so see [[how-to:how-to-clean-laptop-keyboard-cooling-fans-thermal-paste-checklist|cleaning and cooling steps]]. Seek repair under warranty if needed.
+## Reinstall Windows as a Last Step
+Back up data and use the reset option to keep files, or do a clean install. Install drivers one at a time and test. If crashes return with a fresh system, suspect hardware.
+## A Worked Example
+A laptop crashes with a network driver named on screen. The user rolls back the driver, disables adapter power saving and runs a memory test, which passes. The crashes stop, and a later update from the laptop maker keeps it stable.
+## Common Mistakes
+Ignoring the file name, using driver booster tools, skipping memory tests and installing several drivers at once.
+## Related Guides
+See [[how-to:how-to-fix-dpc-watchdog-violation-bsod-windows-11|DPC watchdog violation]] and [[how-to:fix-android-system-ui-not-responding-freeze|similar freezes on phones]].
+???
+What causes this blue screen? :: A driver accessing memory at the wrong level.
+How do I find the driver? :: Read the file name on the screen or analyse the minidump.
+Should I update or roll back? :: Roll back if crashes began after an update, otherwise update.
+Could RAM be at fault? :: Yes, run a memory test.
+Can I fix it in Safe Mode? :: Yes, remove the driver there.
+Will a reset help? :: Sometimes, but test hardware first.

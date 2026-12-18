@@ -1,0 +1,116 @@
+=== tech/wifi-beamforming-mu-mimo-ofdma-explained
+exc+: It also covers a short plan for testing a change properly, so your next router or placement decision rests on measurements.
+lead+: Read the sections below before buying anything.
+## Reading a Link Rate
+Your phone or laptop shows a link rate, the speed negotiated with the access point, and it changes constantly. It depends on the modulation, channel width and number of streams. A link rate of 866 megabits per second on a two stream 80 MHz connection is typical for a good Wi-Fi 5 link, while Wi-Fi 6 can reach 1,201 megabits per second with the same width. Real throughput is lower, often around half, because of protocol overhead and sharing the channel. If the link rate is low, for example below 150 megabits, you are likely too far away, on a congested channel or using the crowded 2.4 GHz band. Checking this number in the network settings or an analyser app is a faster diagnosis than running speed tests blindly.
+## Bands and Which Devices Should Use Them
+The 2.4 GHz band travels further and passes through walls better, but it has fewer channels and many neighbours, plus interference from microwaves and Bluetooth devices. The 5 GHz band is faster with more channels and shorter range. The 6 GHz band, available with Wi-Fi 6E and 7, is the cleanest, with wide channels, though range is shortest. Put fixed, high bandwidth devices such as televisions and laptops on 5 or 6 GHz, and leave simple sensors on 2.4 GHz. Some routers merge the bands under one name, which is convenient but can leave a device stuck on the slow band; use separate names if a specific device keeps choosing badly.
+## Why Beamforming Needs Sounding
+For a router to steer a signal, it must know how the radio waves reach each device. It sends a special sounding frame, the device measures and reports back, and the router computes the settings. This takes airtime, so the benefit must outweigh the cost. For stationary devices the information remains valid, while for fast moving ones it is outdated quickly. This is why beamforming gives clear gains at medium distance and static devices, and smaller gains for phones in motion.
+## Practical Limits of MU-MIMO
+Even with support on both sides, MU-MIMO needs several clients to be sending or receiving large amounts of data at once. Typical home use is bursty: a browser loads a page and goes idle. The gain therefore shows up in busy homes with simultaneous streams, such as two televisions and a game download. Devices with a single antenna can join groups but use fewer streams. The router must also decide how to group clients, which is difficult, so the real benefit is often modest compared with the marketing claims.
+## Upload, Latency and Game Traffic
+Wi-Fi 6 improved scheduled uplink, which helps video calls and cloud backup while others use the network. OFDMA reduces the delay for small packets, which matters for gaming and voice. Target wake time lets compatible devices sleep between scheduled transmissions, improving battery life for phones and sensors. These changes are easy to miss in speed tests but show up in smoother calls and lower battery drain on devices that support them.
+## Choosing Equipment by Need
+For a small flat, a single good Wi-Fi 6 router in a central place is usually enough. For a larger house with thick walls, a mesh or wired access points give more benefit than any radio feature. For dense offices, controller managed access points with planned channels and power levels matter most. Compare reviews that measure latency and multi client throughput, not only peak speed. Check that firmware updates are provided for several years.
+## Testing a Change Properly
+Before changing anything, run a speed test and a ping test to a nearby server in three rooms and record the figures. Make one change, such as moving the router, switching a channel width or turning on a feature, and repeat at the same times of day. If you change several settings at once you will not know which helped. Keep notes, and revert changes that gave no clear improvement, so that your configuration stays simple.
+=== tech/hypervisors-virtualization-vt-x-type1-type2-explained
+exc+: It also gives a short checklist for sizing a first virtual machine sensibly, so that your host stays responsive while the guest runs.
+lead+: Settings and failure modes are explained below.
+## Sizing a Virtual Machine Sensibly
+A common mistake is giving a guest half the host's memory and all its processors. Leave at least a quarter of the memory and a core or two for the host, since it needs resources to manage the guest. For a general desktop guest, two virtual processors and four to eight gigabytes of memory are enough. For servers and build tasks, size by measurement: run the workload, watch memory use inside and outside the guest and adjust. Dynamic memory features can help, but may cause surprises in applications that assume fixed memory. Keep the disk on fast storage, ideally a solid state drive, since disk latency is the most common bottleneck in slow guests.
+## Snapshots, Clones and Backups
+A snapshot saves a point in time so you can roll back after a risky change. It is not a backup: if the underlying disk fails or the snapshot chain is damaged, everything is lost. Delete snapshots once you are satisfied, because each layer adds overhead. Clones create copies for testing, and templates let you spin up consistent machines quickly. For backups, use the hypervisor's export or a backup tool that quiesces the guest, and store copies off the host. See [[how-to:how-to-follow-3-2-1-encrypted-backup-strategy|a 3-2-1 backup plan]].
+## Live Migration and High Availability
+Data centres move running virtual machines between hosts with little interruption by copying memory pages while the guest runs and switching over at the end. This lets operators update hardware without downtime. High availability restarts guests on another host if one fails. Both need shared or replicated storage and compatible processors. Home labs can use simplified versions, though the planning is similar: where does the disk live, and what happens when a host disappears.
+## GPU and Graphics in Guests
+Graphics are the hardest part to virtualise. Emulated adapters work for simple desktops but are slow. Passthrough gives a guest a real card, but the host loses it and the setup can be fiddly. Some cards support splitting into virtual functions, and some hypervisors offer paravirtual graphics with partial acceleration. If gaming or machine learning in a guest matters, check your hardware and software support before investing time.
+## Licences and Legal Notes
+Operating systems and applications have rules about running in virtual machines. Desktop operating systems may need their own licence key for each guest, and some software is licensed per physical core regardless of virtualisation. Free hypervisors have terms about commercial use and extension packs. Read the terms before using a guest for work, and keep records of which licence belongs to which machine.
+## Troubleshooting a Machine That Will Not Start
+Read the error text. A message about hardware acceleration usually means the firmware setting is off or another hypervisor holds the extensions. A complaint about memory means the host cannot allocate it, so reduce the guest size or close programs. A black screen at boot can mean a mismatch between firmware type, such as legacy and modern boot, and how the guest was installed. Use the hypervisor's log files, which usually list the exact cause. Recreate the machine with the right firmware mode if the installation is new.
+=== tech/nfc-contactless-payments-tokenization-emv-explained
+exc+: It then lists the habits that actually reduce risk, in order of importance.
+lead+: Limits and safety habits are covered further down.
+## Terminals, Acquirers and Networks
+Behind the tap sits a chain of businesses. The merchant's terminal sends the payment data to an acquirer, who forwards it through the card network to your bank, the issuer. The issuer approves or declines and the answer returns along the same path within a second or two. Each party sees only part of the information. The terminal never learns your real card number when a wallet token is used, and the merchant receives a confirmation rather than your account details. This split is why a breach at one shop affects less than it once did.
+## Offline and Online Authorisation
+Small contactless payments can sometimes be approved offline by the chip within preset risk limits, with the terminal batch sending the record later. Larger ones go online for the issuer's decision. Transit gates often use offline logic for speed, then settle later, which explains why a balance on a bus pass may update after your trip. Banks combine these approaches with real time risk scoring.
+## Cardholder Verification
+For payments above the limit, the terminal asks for a PIN, or the wallet asks for a biometric, which counts as strong verification. On phones, the unlock method is checked locally and never leaves the device. This is why a lost phone with a strong lock is safer than a lost card with no PIN needed under the limit. Set a reasonably short automatic lock time and a screen lock method that is hard to observe over your shoulder.
+## Common Scams Around Tap Payments
+Criminals may bump a contactless terminal against a wallet in a crowd, but the amount is limited and you receive an alert, which is why notifications matter. More common is tricking victims into approving a request, for example paying a fake fee or accepting a request to pay on a marketplace. Never approve prompts you did not start, and be cautious when a buyer asks you to scan or tap to receive money, because receiving never requires a PIN. If you realise you were deceived, contact your bank at once and report to the local cybercrime service.
+## Security Differences Between Wallets
+Some phone wallets keep payment keys in a hardware secure element, while others use software protected by the operating system and a trusted execution environment. Both are designed to prevent apps from reading the keys. Keep the phone updated, avoid rooting or modifying it and install apps only from trusted stores, because compromised devices undermine the protections. Payment apps also check for such modifications and may refuse to work on them.
+## Travel and Foreign Terminals
+Tap payments work widely, but limits and rules differ by country. Notify your bank if you travel, keep a second payment method and watch the exchange rate options offered at the terminal. Declining the terminal's own conversion often gives a better rate than accepting it. Keep your card in a separate place from your phone in case one is lost.
+## Business Owners and Tap to Pay on Phones
+Small merchants can accept contactless payments on a smartphone without extra hardware, using software based acceptance. The security model includes certification, tamper detection and encryption of card data from the moment it is read. Choose a provider that follows the card network rules, keep the device updated and never store card details yourself. Fees, settlement times and dispute handling vary, so compare them before choosing.
+=== tech/qr-code-structure-error-correction-reed-solomon-explained
+exc+: It then offers a short pre scan checklist for ordinary users.
+lead+: A short checklist for scanning safely closes the guide.
+## How the Bits Are Laid Out
+Data modules are placed in a zigzag pattern of two column strips, starting at the bottom right and moving upward, then downward, skipping the areas reserved for finder patterns, timing lines and format information. The message begins with a mode indicator that says whether the data is numeric, alphanumeric, bytes or kanji, then a character count, then the data itself, a terminator and padding. Numeric mode is the most compact, packing three digits into ten bits, which is why long numbers fit in small codes. Byte mode stores each character in eight bits and suits URLs with mixed case.
+## Why Short URLs Make Better Codes
+Every extra character adds modules, making the code denser. A shorter link produces a lower version with larger modules, which scan faster and from further away. If you own the domain, a short redirect path such as a few letters is good practice. Remember that a short link service becomes a dependency: if it shuts down or changes, every printed code breaks. For permanent items, use your own domain and keep it renewed.
+## Micro QR and Other Formats
+Micro QR codes are smaller variants with a single finder pattern for tiny spaces, but hold little data. Data Matrix codes are used on small components, and linear barcodes remain best for retail checkouts. Choose the format your scanners support. For public use on phones, standard QR is the safe choice because every camera reads it.
+## Printing and Placement
+Print at a resolution that keeps module edges sharp, avoid stretching the image and do not compress it heavily, since artefacts add errors. On packaging, keep codes away from folds and seams. On screens, make sure brightness is sufficient and the code is not scaled by the browser to blur edges. Put an instruction beside it, such as scan with your phone camera, and a printed fallback address for people who cannot scan.
+## Accessibility
+Not everyone can aim a camera easily. Provide the link as text, an NFC tag or a short phone number where appropriate. Keep contrast high for low vision, and place the code at a reachable height on posters and signs. Mention what happens after scanning, so that users know what to expect before they open a link.
+## Checklist for Scanning Safely
+Look at the surrounding context: does the sticker sit on top of another, on a surface that anyone can reach? Read the address your phone displays and check the domain spelling. Be suspicious of urgent messages, prizes and payment requests. Do not install apps from codes unless you trust the source. For parking, restaurants and payments, prefer official apps or websites typed by hand. If something feels wrong, report the sticker to the venue so that they can remove it.
+=== tech/wifi-beamforming-mu-mimo-ofdma-explained
+exc+: Real home examples are included.
+## Roaming Between Access Points
+Mesh and multi access point setups rely on devices deciding when to move to a closer unit. Many devices cling to a weak signal, so the best placement keeps coverage overlapping but not excessive. Standards for fast roaming help, and some systems nudge clients to switch.
+=== tech/hypervisors-virtualization-vt-x-type1-type2-explained
+exc+: Safe settings are listed as well.
+## Time, Clipboard and Shared Folders
+Guest tools provide clock synchronisation, copy and paste, dynamic screen resizing and shared folders. They are convenient, but each one is also a channel between guest and host. For an untrusted guest, leave shared folders and clipboard integration off, use a snapshot and keep the network isolated. For a trusted development machine, enabling them saves time. Choose deliberately, and remember that disabling them later is easy while recovering from a compromise is not.
+## Performance Expectations
+CPU bound work runs near native speed. Disk input and output and graphics are where overhead appears, followed by networking with emulated adapters. If a virtual machine feels slow, look first at disk type, memory pressure and driver choice before blaming the hypervisor. A guest on an SSD with paravirtual drivers often feels indistinguishable from a physical machine for office tasks, development and server duties alike.
+=== tech/nfc-contactless-payments-tokenization-emv-explained
+exc+: It also explains how banks limit losses when a phone is stolen or a transaction looks wrong.
+## What the Terminal Display Tells You
+The reader shows the amount before you tap, and a good habit is to read it every time. If a figure looks wrong, cancel before tapping. Keep receipts or digital confirmation for large purchases. After the tap, many wallets show a confirmation and the merchant's name, which lets you notice mistakes immediately rather than days later on a statement.
+## Disputing a Charge
+If you see a transaction you did not make, contact your bank at once using the number on the card or app, not a number from a message. Explain when you last used the card, freeze or replace it and ask about a written dispute. Keep screenshots and details. Many banks credit disputed amounts temporarily while investigating, but timelines vary by country and product.
+## Children and Shared Devices
+Do not leave a phone with an unlocked wallet in the hands of a child who might tap by accident. Use separate profiles where available, set per transaction limits in your banking app and review activity weekly. For teenagers, supervised cards with spending controls are safer than sharing yours.
+=== tech/qr-code-structure-error-correction-reed-solomon-explained
+desc+: Simple tests included.
+exc+: It also describes how to test your own codes on several phones before printing.
+lead+: Practical tests follow.
+## Testing Before You Print
+Make a sample at the final size and scan it from the distance people will use, in poor light, at an angle and on at least two different phones, one older. Try with the code partly covered by a finger to see how much redundancy remains. Confirm that the link works on mobile data, not only office Wi-Fi, and that the landing page loads quickly and reads well on a small screen. Only then send it to the printer, and keep the original file with the settings used, in case you need to reprint.
+## Tracking and Privacy
+Dynamic codes can record time, rough location and device type for each scan. If you run them, tell people what you collect, and keep analytics minimal. As a scanner, remember that landing pages may set cookies or ask for permissions, so decline what you do not need.
+## Replacing a Printed Code
+If a printed code points to a service that is shutting down, put a new code sticker beside the old one with a note, or redirect the old address if you control it. This is simpler than reprinting signs, and prevents visitors from landing on an expired page. For critical uses, such as safety instructions, include the essential information in text as well.
+=== tech/wifi-beamforming-mu-mimo-ofdma-explained
+exc+: Real examples follow.
+## Interference From Neighbours and Appliances
+In flats, dozens of networks share the same channels. Use an analyser app to see which channels are busy and pick the quietest, or let the router choose automatically at start up. Microwave ovens, baby monitors and cordless phones can disturb 2.4 GHz, so moving the router away from the kitchen helps. Reducing transmit power on a router in a small home can also reduce overlap with neighbours.
+=== tech/hypervisors-virtualization-vt-x-type1-type2-explained
+exc+: A starter checklist is included.
+## Choosing Between Hypervisors at Home
+For occasional Windows or Linux guests on a laptop, a type 2 desktop tool is simplest. For a small home lab with always on services, a type 1 platform on a spare machine gives better uptime and clearer separation. Keep notes of each guest's purpose, resources and backup schedule, so the lab stays manageable as it grows beyond the first two machines.
+=== tech/nfc-contactless-payments-tokenization-emv-explained
+exc+: Habits are ranked.
+=== tech/qr-code-structure-error-correction-reed-solomon-explained
+exc+: Tests are described.
+=== tech/nfc-contactless-payments-tokenization-emv-explained
+## Transit Cards and Closed Loop Systems
+Public transport cards often use older, simpler security than bank cards, with stored value held on the card itself. Losing one can mean losing the balance unless it is registered. Check whether your card can be blocked and refunded, and top up modest amounts. Phone based transit passes inside wallets usually add device protection and remote suspension, which is a good reason to prefer them where available.
+## What Happens When the Network Is Down
+If a terminal cannot reach the bank, the merchant may fall back to offline limits, ask for a chip and PIN, or decline. Keep a second method on hand. Failed taps that charge twice are usually duplicate authorisations that drop off within days, but if both settle, ask the merchant and your bank to reverse one. Keeping the receipt makes this much quicker.
+## Keeping Your Wallet Tidy
+Remove cards you no longer use, review which devices have your card tokens, and check your bank app's list of linked wallets. Old tokens on a sold or lost watch should be deleted. Set transaction alerts to every purchase, even small ones, at least for the first months, so that patterns of misuse are visible quickly.
+=== tech/qr-code-structure-error-correction-reed-solomon-explained
+## Building a QR Code by Hand: A Mental Model
+To see how little magic there is, imagine encoding a short text. The encoder chooses a mode, counts the characters and converts them to bits. It adds padding to fill the exact capacity of the chosen version, then splits the bytes into blocks and appends the Reed-Solomon bytes for each. Blocks are interleaved so that a scratch destroys small pieces of many blocks rather than all of one, which is easier to repair. The bits are then drawn into the grid around the fixed patterns, a mask is chosen and the format information is written twice for safety. A scanner simply reverses these steps. Knowing the order explains why partial damage in the corner patterns is serious, while damage in the data area is tolerated.
+## Common Reasons a Scan Fails
+Reflections on glossy paper, a curved bottle surface that distorts the grid, a blurry camera lens, a code displayed with an animated or low refresh screen, very low contrast ink, a missing quiet zone, content that is too dense and printing that smears the modules. Try rotating the phone, moving back a little to let the camera focus and cleaning the lens. If a code is yours, regenerate it at a lower version with shorter content and a higher module size.

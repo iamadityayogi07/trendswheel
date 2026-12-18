@@ -1,0 +1,302 @@
+=== apps/best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration
+title: Best Free 3D Printing Slicer Apps: Cura, PrusaSlicer and OrcaSlicer Compared With Calibration Tips
+mt: Best Free 3D Printing Slicers: Cura, PrusaSlicer, Orca
+md: Compare Cura, PrusaSlicer, OrcaSlicer and Bambu Studio: profiles, supports, calibration tests and the settings that fix stringing, warping and weak parts.
+kw: best 3d printing slicer, cura vs prusaslicer, orcaslicer calibration, slicer settings, stringing fix, bambu studio, free slicer software
+tags: 3D Printing; Slicers; Cura; PrusaSlicer; OrcaSlicer; Calibration
+alt: Four-stage 3D print workflow from model to slicer profile, G-code preview and calibrated printing
+badge: SLICERS
+t1: Best Free 3D
+t2: Printing Slicers
+s1: A slicer turns a model into printer instructions, and good settings matter
+s2: more than the brand.
+card: Cura|Easy Start|Marketplace|Big profiles|Plugins
+card: PrusaSlicer|Precise|Paint-on tools|Variable layer|Clean UI
+card: OrcaSlicer|Tuning|Calibration|Multi brand|Flow tests
+dt: From Model to Print
+dsub: Choose a profile, preview the layers and calibrate before big jobs
+step: 1. Model|Import and orient|the part|STL
+step: 2. Profile|Pick printer, filament|and quality|Settings
+step: 3. Preview|Check layers, supports|and time|G-code
+step: 4. Tune|Run calibration prints|and save profiles|Reliable
+take: A calibrated profile in any good slicer beats default settings in the fanciest one.
+desc: A slicer converts a 3D model into layers and movements your printer can follow, and the choice of software and settings decides whether a print succeeds. This guide compares the free slicers Cura, PrusaSlicer, OrcaSlicer, and Bambu Studio on interface, profiles, supports, variable layer height, seam control, plugins and calibration tools. It explains layer height, infill, walls, retraction, temperature, cooling, and flow, shows calibration prints, and gives fixes for stringing, warping, poor adhesion, and weak or rough parts.
+exc: Beginners often change settings at random when prints fail. This article explains what each important setting does, how the main free slicers differ, how to choose one for your printer, how to run simple calibration tests in a sensible order and how to save and reuse profiles, so you can solve problems with evidence instead of trial and error.
+---
+A **slicer** cuts a 3D model into **layers** and writes **G-code** for the printer. **Cura** is the easiest to start with and has a large profile library, **PrusaSlicer** offers precise controls and paint-on supports and seams, and **OrcaSlicer** adds built-in **calibration tests** and works with many brands. All are **free**. Start with the **manufacturer profile**, then calibrate **temperature, flow, retraction and cooling** with test prints and save the results as your own profile.
+## What a Slicer Does
+It positions the model, builds walls, infill and top layers, plans travel moves, adds supports and brims, and outputs G-code with temperatures, speeds and extrusion amounts. The printer firmware follows these instructions.
+| Slicer | Strength | Best for |
+| Cura | Simple, many profiles | Beginners |
+| PrusaSlicer | Precision tools | Tinkerers |
+| OrcaSlicer | Calibration, multi brand | Tuning |
+| Bambu Studio | Tight printer integration | Bambu printers |
+## Cura
+Cura offers a clean interface with recommended and custom modes, a large marketplace of plugins and profiles for hundreds of printers. Tree supports save material. Some advanced options hide in custom mode. It is stable and widely documented, which helps when you search for answers.
+## PrusaSlicer
+PrusaSlicer provides variable layer height, paint-on supports and seams, modifier meshes, multi material support and good previews. It works with many printers beyond Prusa through profile import. The interface shows simple, advanced and expert modes. See [[apps:best-free-3d-cad-print-modeling-apps-blender-freecad-openscad|3D modelling apps]] for creating the parts you slice.
+## OrcaSlicer and Bambu Studio
+OrcaSlicer builds on Bambu Studio and PrusaSlicer with a built-in calibration menu for temperature towers, flow rate, pressure advance, retraction and maximum volumetric speed, and it supports many brands. Bambu Studio is the natural choice for Bambu printers with cloud and local connectivity.
+!fig Orient the model, choose a profile, preview the layers and calibrate.
+## Basic Settings Explained
+Layer height balances detail and time: 0.2 mm is common, 0.12 mm gives finer surfaces. Walls give strength: two to four perimeters. Infill gives interior support: 10 to 20 percent for display parts, more for functional ones, with gyroid or cubic patterns. Top and bottom layers close surfaces. Print speed affects quality, and cooling affects overhangs.
+## Orientation and Supports
+Orient parts so the strongest direction follows the layers, and minimise overhangs. Supports hold overhangs steeper than about 45 degrees. Tree supports use less material and leave fewer marks. Support interface layers improve surfaces. Bridges can print without support up to a few centimetres with good cooling.
+## Adhesion
+Clean the bed with isopropyl alcohol, level or run auto bed levelling and set the first layer height and speed. Use a brim for small or tall parts. Adhesive helpers such as glue stick or a textured sheet suit certain filaments. Raise bed temperature for warping materials.
+## Calibration Order
+First check mechanics and levelling. Then dry the filament, since moist filament causes stringing and bubbles. Calibrate temperature with a tower, flow rate with a single wall cube, retraction with a stringing test, pressure advance for sharp corners and cooling with an overhang test. Save each result in a profile named by filament brand and colour.
+## Fixing Common Problems
+Stringing: lower temperature, increase retraction distance modestly, dry filament, enable wipe. Warping: increase bed temperature, use brim, avoid drafts, enclose for ABS. Layer shifts: check belts, current and speed. Under extrusion: check nozzle, temperature and flow. Rough top surfaces: raise top layers, ironing or slower top speed. Elephant foot: lower first layer flow or compensate in settings. Weak parts: more walls, better orientation, higher temperature for layer bonding.
+## Materials in Brief
+PLA is easy and low warp. PETG is tougher with stringing issues. ABS and ASA need enclosures and ventilation. TPU needs slow speeds and direct drive. Nylon and carbon filled materials need dry storage and hardened nozzles. Follow the manufacturer's temperature ranges and use the filament profile as a base.
+## Speed and Acceleration
+Faster is not always better. Limits come from the hotend's melting capacity, called maximum volumetric flow, and from printer vibration. Test with a volumetric speed test and keep acceleration moderate for quality. Input shaping on supported firmware reduces ringing.
+## G-code Preview and Checks
+Use the layer slider to inspect the first layer, bridges, supports and seam. Check estimated time and filament use. Look for travel moves that cross walls, which cause marks. Adjust seam position and wipe. Keep fire safety in mind for unattended prints, and consider a webcam and remote monitoring for long jobs.
+## Profiles and Version Control
+Export profiles and keep backups. Name them clearly with printer, nozzle, filament and quality. Duplicate before experimenting. When you update a slicer, check that profiles migrate. Share profiles with communities carefully.
+## Firmware and Hardware Notes
+Klipper, Marlin and manufacturer firmware differ in features such as pressure advance and input shaping. Match the slicer's firmware flavour. Use quality nozzles and check the extruder gear. Hardware faults cannot be fixed by settings.
+## Safety
+Never leave printers unattended for long jobs without thermal runaway protection and a smoke detector. Ventilate when printing ABS or resins. Keep children and pets away from hot parts.
+## Choosing One
+Pick Cura if you want an easy start and many ready profiles. Pick PrusaSlicer if you like precise control and clear previews. Pick OrcaSlicer if you want calibration tools and multi brand support. Try two, print the same model and compare.
+## A Worked Example
+A user sees stringing with PETG. They dry the filament, run a temperature tower in Orca, lower temperature by 10 degrees, set retraction by a retraction test and enable wipe on retract. Stringing disappears and the profile is saved.
+## Common Mistakes
+Changing many settings at once, skipping filament drying, using the wrong firmware flavour, trusting default profiles blindly and printing large parts before calibrating.
+## Related Guides
+See [[apps:best-free-3d-cad-print-modeling-apps-blender-freecad-openscad|CAD for printing]] and [[apps:best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda|designing circuit boards]].
+???
+Which slicer is best for beginners? :: Cura, for its simple interface and many profiles.
+Is OrcaSlicer free? :: Yes, it is open source.
+Why does my print string? :: Wet filament, high temperature or poor retraction.
+Do I need to calibrate? :: Yes, calibration improves reliability and quality.
+What infill should I use? :: 10 to 20 percent for display parts and more for strength.
+Can slicers control the printer? :: Some send jobs directly, others export G-code.
+
+=== apps/best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda
+title: Best Free Electronics Design Apps: KiCad, LibrePCB and EasyEDA for Schematics and PCBs
+mt: Best Free Circuit and PCB Design Apps: KiCad, LibrePCB
+md: Design circuits and PCBs for free: compare KiCad, LibrePCB, EasyEDA and Fritzing, follow the schematic to Gerber workflow and avoid footprint mistakes.
+kw: best free pcb design software, kicad vs easyeda, librepcb, circuit simulator free, gerber files, schematic capture, electronics design apps
+tags: Electronics; PCB Design; KiCad; LibrePCB; EasyEDA; Hobby Hardware
+alt: Four-stage PCB workflow from schematic to footprints, board layout and Gerber export for manufacturing
+badge: PCB DESIGN
+t1: Best Free PCB
+t2: Design Apps
+s1: Draw the schematic, assign footprints, route the board and send Gerbers to
+s2: a fabricator.
+card: KiCad|Full Suite|Schematic|PCB|3D view
+card: LibrePCB|Simple|Clean libraries|Easy start|Cross platform
+card: EasyEDA|In Browser|Parts link|Quick orders|Cloud
+dt: From Idea to Board
+dsub: Schematic, footprints, layout, checks and fabrication files
+step: 1. Draw|Place parts and wires|in a schematic|ERC
+step: 2. Assign|Pick footprints for|every part|Footprint
+step: 3. Route|Place parts, route|traces and zones|DRC
+step: 4. Export|Gerbers, drill and|BOM for a fab|Order
+take: Electrical and design rule checks catch most mistakes before you pay for boards.
+desc: Designing your own circuit board used to need expensive software, but free tools now cover the whole workflow. This guide compares KiCad, LibrePCB, EasyEDA, and Fritzing for schematic capture, footprints, routing, 3D viewing, simulation and manufacturing output. It walks through the process from schematic to Gerber files, explains electrical and design rule checks, trace width and clearance basics, power and ground planes, decoupling capacitors, library management, and ordering from board houses, and lists beginner mistakes that waste money.
+exc: Many first boards fail because of wrong footprints, missing checks or poor power routing. This article explains the workflow in order, helps you pick the right tool for your skill and project, gives practical design rules for hobby boards, covers simulation and verification and shows what to send to a manufacturer so the first order arrives right.
+---
+**KiCad** is the most capable free tool, covering **schematic, PCB layout, 3D view and Gerber export**. **LibrePCB** has a simpler library model, and **EasyEDA** runs in a browser with direct links to a board and parts supplier. The process is **schematic, assign footprints, place and route, run ERC and DRC, export Gerbers, drill files and a BOM**. Use **proper trace widths, decoupling capacitors and a ground plane**, and verify **footprints against datasheets** before ordering.
+## The Workflow
+Draw a schematic of the circuit. Run electrical rule checks. Assign a footprint to each part. Update the PCB from the schematic. Place parts and route traces. Add zones and silkscreen. Run design rule checks. Export manufacturing files. Review them in a viewer. Order.
+| Tool | Strength | Consider |
+| KiCad | Complete, large community | Steeper learning curve |
+| LibrePCB | Easy libraries | Fewer advanced features |
+| EasyEDA | Browser, fast ordering | Cloud dependence |
+| Fritzing | Breadboard view | Limited for complex boards |
+## KiCad
+KiCad offers Eeschema for schematics, Pcbnew for layout, a 3D viewer, a footprint editor, an interactive router, a simulator through ngspice and scripting. Libraries are large but quality varies, so check parts. It is open source and runs on Windows, macOS and Linux.
+## LibrePCB
+LibrePCB separates symbols, packages and components clearly, which beginners find tidy. Its project format is simple and suits small boards. Features grow with releases.
+!fig Draw, assign footprints, route and run checks, then export fabrication files.
+## EasyEDA
+EasyEDA works in a browser or a desktop client, with a large parts library linked to an assembly service. It is convenient for quick boards and assembly. The trade off is reliance on a particular ecosystem and cloud storage. Export your design files to keep control.
+## Fritzing and Breadboard Tools
+Fritzing shows breadboard layouts, helpful for teaching, but it is less suited to complicated boards. Use it for documentation. For circuit exploration, a simulator such as ngspice, Falstad's browser tool or LTspice can test behaviour before building. See [[apps:best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration|3D printing apps]] for enclosures.
+## Choosing Components and Footprints
+Choose parts with available datasheets and stock. For hobby work, prefer through hole or larger surface mount packages such as 0805 resistors. Verify each footprint against the datasheet drawing, print it at full size and place the real part on the paper before ordering. Wrong pin spacing is the most common error.
+## Power, Ground and Decoupling
+Place a 100 nF capacitor close to each integrated circuit power pin, with short traces to ground. Use a ground plane on a two layer board for return paths and noise control. Route power with wider traces. Keep sensitive analogue lines away from switching signals.
+## Trace Width and Clearance
+For low current signals 0.2 to 0.3 mm traces work. For power, calculate width for the current and temperature rise, or use a calculator, and err on the wide side. Respect the manufacturer's minimum trace, spacing and drill sizes, often 0.15 mm for budget services.
+## Rule Checks
+Electrical rule checks find unconnected pins and conflicting outputs. Design rule checks find clearance violations, short circuits and unrouted nets. Do not ignore warnings without understanding them. Check the board outline and mounting holes.
+## Manufacturing Files
+Export Gerber layers, drill files, and a pick and place file if assembly is needed. Add a bill of materials with part numbers. Open the Gerbers in a viewer to confirm outlines, silkscreen and layer order. Choose board thickness, finish and colour per the fab's guidelines.
+## Ordering and Lead Times
+Compare services for price, delivery and minimum quantities. Order a small batch first. Keep the design files under version control. Mark the revision on the silkscreen.
+## Testing the Board
+Inspect for shorts with a multimeter before powering. Power with a current limited supply. Test sections step by step. Keep notes of changes for the next revision.
+## Learning Resources
+Follow tutorials for the tool you choose, study open hardware boards and read datasheets. Join forums where designers review layouts. Reviews catch mistakes you cannot see.
+## Safety and Standards
+Mains voltage designs need clearances, creepage distances and certification. Do not experiment with mains without training. Use isolated supplies and fuses.
+## A Worked Example
+A hobbyist designs a small sensor board in KiCad. They check the footprint of a regulator against the datasheet, add decoupling capacitors, run DRC, export Gerbers and order five boards. The board works on the first try, apart from a mislabelled silkscreen, fixed in revision two.
+## Common Mistakes
+Trusting library footprints blindly, ignoring DRC warnings, thin power traces, no decoupling, skipping a Gerber review and forgetting mounting holes.
+## Related Guides
+See [[tech:cmos-image-sensor-2-layer-transistor-pixel-physics|how sensors work]] and [[tech:digital-signatures-code-signing-explained|signing firmware]].
+???
+Which free PCB tool should I learn? :: KiCad for the widest features, LibrePCB for simplicity.
+What are Gerber files? :: The standard layer files that fabricators use to make boards.
+Do I need a simulator? :: It helps for analogue circuits, but is optional.
+How wide should traces be? :: Wider for current, and never below the fab's minimum.
+Why use decoupling capacitors? :: They supply quick bursts of current and reduce noise.
+Can I order assembled boards? :: Yes, many services offer assembly with a BOM.
+
+=== apps/best-open-source-stock-portfolio-tracker-apps-ghostfolio-portfolio-performance-wealthfolio
+title: Best Open Source Portfolio Tracker Apps: Ghostfolio, Portfolio Performance and Wealthfolio for Investors
+mt: Best Open Source Portfolio Trackers: Ghostfolio and More
+md: Track stocks, mutual funds and ETFs privately: compare Ghostfolio, Portfolio Performance and Wealthfolio, and learn XIRR versus CAGR, imports and data.
+kw: best portfolio tracker app, ghostfolio, portfolio performance, xirr calculator, open source investment tracker, mutual fund tracker india, wealthfolio
+tags: Portfolio Tracker; Investing; Open Source; Privacy; XIRR; Personal Finance
+alt: Four-stage portfolio tracking from importing transactions to price data, performance metrics and allocation reports
+badge: PORTFOLIO APPS
+t1: Open Source
+t2: Portfolio Trackers
+s1: Import your transactions, add price data and read true returns without
+s2: sharing your holdings.
+card: Ghostfolio|Self Hosted|Web app|Allocation|Multi asset
+card: Portfolio Perf|Desktop|TWR and IRR|Imports|Dividends
+card: Wealthfolio|Local First|Simple|Private|Cross platform
+dt: Tracking Your Investments
+dsub: Record transactions, update prices and compare real returns
+step: 1. Record|Enter or import|buys, sells, dividends|Data
+step: 2. Prices|Connect a price source|or add manually|Quotes
+step: 3. Measure|Read XIRR, TWR and|allocation|Returns
+step: 4. Review|Rebalance and note|taxes and fees|Plan
+take: Tracking locally keeps your holdings private, and the right return metric avoids misleading numbers.
+desc: Broker apps show balances, but they rarely give a clear, combined view of returns across accounts, and some share data with third parties. This guide compares open source portfolio trackers Ghostfolio, Portfolio Performance, and Wealthfolio on imports, price data, dividends, currencies, and privacy. It explains the difference between CAGR, XIRR, and time weighted return, how to record SIPs and mutual funds, how to handle splits and fees, what data sources exist, and how to back up your records. This is information, not investment advice.
+exc: Knowing whether your investments actually beat inflation or a simple index fund needs correct measurements. This article explains the metrics in plain terms, helps you choose between a self hosted web app and a desktop tool, shows how to import transactions from brokers and statements, covers privacy and backup practices and warns about common data entry mistakes.
+---
+**Portfolio trackers** combine your transactions to show **allocation, dividends and returns**. **Ghostfolio** is a self hostable web app, **Portfolio Performance** is a powerful desktop tool with **true time weighted and internal rate of return**, and **Wealthfolio** is a simple local first app. Use **XIRR** for personal returns when you invest at different times, **record every buy, sell, dividend and fee**, and **back up** the data file. This is not investment advice.
+## Why Use a Tracker
+Brokers show each account separately and may not include old holdings or other platforms. A tracker combines everything, shows what you own across accounts, and keeps your history if you change broker. Open source tools let you store data on your own device.
+| Tool | Type | Strength |
+| Ghostfolio | Self hosted web | Dashboard, multi asset |
+| Portfolio Performance | Desktop | Deep return metrics, imports |
+| Wealthfolio | Local app | Simplicity, privacy |
+## Understanding Return Metrics
+CAGR measures growth between two points and ignores timing of cash flows. XIRR, the internal rate of return for irregular flows, reflects when you added or withdrew money, which suits SIPs. Time weighted return removes the effect of deposits and withdrawals, showing the performance of the investments themselves. Use XIRR for your experience and time weighted return to compare with an index.
+## Ghostfolio
+Ghostfolio runs in Docker or as a hosted service, tracks stocks, ETFs, cryptocurrencies and other assets, shows allocation by asset class, region and currency, and has performance charts and risk views. Self hosting needs a server and updates. See [[apps:best-free-self-hosted-team-chat-apps|self hosting basics]] for the kind of setup involved.
+!fig Record transactions, add prices, read returns and review allocation.
+## Portfolio Performance
+This Java based desktop app handles securities, accounts, dividends, taxes and fees, imports from many brokers, and reports with several return measures. It stores data in a local file. The interface is dense but powerful. Updates are regular and community support is strong.
+## Wealthfolio
+Wealthfolio is a newer desktop app with a clean interface, local storage and import tools. It suits users who want a simple view of accounts, holdings and performance without complexity.
+## Price Data Sources
+Trackers fetch prices from free providers, which may limit requests or lag, and some assets lack data. You can add prices manually. For Indian mutual funds, use net asset value data from the fund house's feed or sources that publish NAV files. Check currency conversion and split adjustments.
+## Importing Transactions
+Export statements from your broker as CSV or PDF where possible and use import tools or templates. For Indian mutual funds, consolidated account statements from registrars list all folios. Verify totals after import, since formats vary and errors creep in.
+## SIPs and Regular Investments
+Record each instalment with its date, units and price. XIRR handles the schedule. If statements show only amounts, use the NAV on the transaction date. Small mistakes in dates can change XIRR noticeably for short periods.
+## Dividends, Splits and Fees
+Record dividends as income and, if reinvested, as buys. Apply splits and bonus issues so that historic prices align. Include brokerage, taxes and exit loads, since ignoring them overstates returns.
+## Taxes
+Tax rules differ by country and holding period. Keep records of purchase dates and prices for capital gains. Some tools report realised gains, but verify with official statements or a professional. See [[apps:best-open-source-invoice-freelance-billing-apps-invoiceninja-crater-solidinvoice|invoicing and records for self employed people]].
+## Privacy and Security
+Avoid apps that ask for broker logins. Prefer manual or file based imports. Store data files in an encrypted folder and back them up. For self hosting, secure the server with a strong password and updates, and use a private network. See [[apps:best-open-source-file-folder-encryption-apps-cryptomator-veracrypt-picocrypt|file encryption tools]].
+## Asset Allocation and Rebalancing
+Set target percentages for equities, bonds and cash. Review quarterly or annually. Rebalance by directing new money to underweight areas before selling. Avoid frequent changes driven by news.
+## Spreadsheets as an Alternative
+A spreadsheet with transaction rows, an XIRR formula and a price lookup can handle small portfolios. It gives full control but needs care with splits and currency. Trackers save time as holdings grow.
+## Crypto and Other Assets
+Some tools support crypto and gold. Record exchange fees and transfers carefully. Be cautious with software that asks for exchange API keys, and use read only keys.
+## Reviewing Results Honestly
+Compare returns with a low cost index over the same period, after fees and taxes. Do not chase short term numbers. Diversification and cost control matter more than clever tracking.
+## A Worked Example
+An investor with three brokers and several SIPs imports statements into Portfolio Performance, finds that their XIRR is lower than the headline fund returns because of late instalments and exit loads, and adjusts their plan to automatic monthly SIPs with lower cost funds.
+## Common Mistakes
+Using CAGR for irregular flows, forgetting dividends and fees, sharing broker credentials, not backing up and treating tracker numbers as advice.
+## Related Guides
+See [[apps:best-budget-finance-apps-android-actual-budget-firefly|budgeting apps]] and [[apps:best-budget-expense-tracker-apps-india-no-sms-permission|expense trackers]].
+???
+What is XIRR? :: The annual return that accounts for the dates of each cash flow.
+Is Ghostfolio free? :: Yes, it is open source, with optional hosted plans.
+Can I track mutual funds? :: Yes, with imports or manual NAV entries.
+Do trackers need my broker password? :: Prefer tools that do not.
+Why do my returns differ from my broker? :: Metrics and included costs differ.
+Is this financial advice? :: No, it is information about tools.
+
+=== apps/best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives
+title: Best Free Math Apps for Graphing, Geometry and Algebra: GeoGebra, Desmos Alternatives and wxMaxima
+mt: Best Free Math Apps: GeoGebra, Graphing and Algebra Tools
+md: Free math apps for students and teachers: GeoGebra, Desmos, wxMaxima, Graph and SageMath compared for graphing, algebra, offline use and exports.
+kw: best free math apps, geogebra, desmos alternatives, wxmaxima, graphing calculator free, symbolic algebra, offline math software
+tags: Math Apps; Graphing; GeoGebra; Algebra; Education; Open Source
+alt: Four-stage math tool choice from graphing and geometry to algebra systems, offline use and exporting figures
+badge: MATH APPS
+t1: Best Free Math
+t2: Graphing Apps
+s1: Pick a graphing, geometry or algebra tool by task, and keep an offline
+s2: option for exams.
+card: GeoGebra|All Round|Graphs|Geometry|Spreadsheet
+card: Desmos|Fast Graphs|Sliders|Browser|Teaching
+card: wxMaxima|Algebra|Symbolic|Calculus|Offline
+dt: Choosing a Math Tool
+dsub: Match the task, check offline access and export figures
+step: 1. Task|Graph, construct or|solve symbolically|Need
+step: 2. Pick|Choose the app that|fits the task|Tool
+step: 3. Check|Offline use and exam|rules|Access
+step: 4. Export|Save figures for|reports and slides|Output
+take: Graphing, geometry and symbolic algebra are different jobs, and one free tool rarely does all three well.
+desc: Students and teachers can now do most mathematics work with free software, but each app has a different focus. This guide compares GeoGebra, Desmos, the open source Graph, wxMaxima, SageMath, and Octave for plotting functions, dynamic geometry, symbolic algebra, calculus, statistics, and matrices. It explains sliders and parameters, constructing figures, solving equations step by step, working offline, using apps in exams, exporting images and LaTeX, and avoiding apps that hide answers without teaching.
+exc: Choosing between math apps is easier when you know what each does best. This article groups the tools by task, shows which ones work offline and on phones, explains how to build interactive graphs for teaching, suggests tools for university level algebra and numerical work and gives tips for checking answers properly instead of copying them.
+---
+For **graphing and geometry**, use **GeoGebra** or **Desmos**. For **symbolic algebra and calculus**, use **wxMaxima** or **SageMath**. For **matrices and numerical work**, use **Octave**. **Graph** is a lightweight open source function plotter for Windows. Check **offline availability** and **exam rules** before relying on an app. Export figures as **images or LaTeX** for reports. Use **step by step solvers** to learn, not only to copy answers.
+## Three Kinds of Math Software
+Graphing tools plot functions and data. Dynamic geometry tools let you construct and drag figures. Computer algebra systems manipulate expressions symbolically, solving equations, differentiating and integrating exactly. Numerical tools compute with floating point numbers for large calculations.
+| Task | Good free choice |
+| Plot functions | Desmos, GeoGebra, Graph |
+| Geometry constructions | GeoGebra |
+| Symbolic algebra | wxMaxima, SageMath |
+| Matrices, numerics | Octave, SageMath |
+## GeoGebra
+GeoGebra combines graphing, geometry, a spreadsheet, a computer algebra system and 3D graphing. It runs in browsers and on phones and has classic desktop versions that work offline. Teachers share ready made activities. It is free for non commercial use.
+## Desmos
+Desmos is a fast browser and mobile graphing calculator with sliders, tables, regression and good visuals. It is easy for students and widely used in teaching. It is free but not open source and needs internet in the browser, though the mobile apps work offline.
+!fig Choose by task, confirm offline access, then export figures.
+## Graph for Windows
+Graph is a small open source program that plots functions, parametric curves and data, with tangents and area calculations. It is lightweight and works offline on older computers.
+## wxMaxima and Maxima
+Maxima is a mature computer algebra system, and wxMaxima gives it a notebook style interface. It handles algebra, calculus, differential equations and series, and exports to LaTeX. It is excellent for checking hand calculations. Syntax needs learning.
+## SageMath
+SageMath combines many open source libraries under a Python based interface for algebra, number theory, graph theory and more. It is powerful for university work and runs locally or through a browser service. Installation can be large.
+## Octave for Numerical Work
+GNU Octave offers a MATLAB like environment for matrices, plotting and numerical methods. It is a good free choice for engineering courses. Python with NumPy and plotting libraries is another route; see [[apps:best-free-code-editors-vs-code-alternatives|code editors that suit Python work]].
+## Mobile Options
+Phones can run GeoGebra and Desmos. Camera based solvers can read printed equations but may give wrong results and hide steps. Use apps that show reasoning. Some paid tools gate steps behind subscriptions.
+## Using Math Apps in Exams
+Many exams ban apps or allow only approved calculators. Check the rules and practise with the permitted device. Do not rely on a tool that requires internet in a test.
+## Interactive Teaching
+Use sliders to show how changing a parameter alters a graph. Build constructions where students drag points to discover properties. Share links or files so students can explore. Keep tasks short and ask for predictions before showing results.
+## Exporting Figures
+Export graphs as PNG or SVG for slides and documents. For LaTeX, GeoGebra and Maxima can produce code. Use consistent colours and labels. Keep the original files so you can edit later. For documents, see [[apps:best-free-music-notation-apps-musescore-lilypond-sheet-music|another export focused workflow]].
+## Learning With Steps
+Use solvers after attempting a problem yourself. Compare each step, understand why it works and redo a similar problem. Teachers can ask students to explain steps in words.
+## Statistics and Data
+For basic statistics, spreadsheets and GeoGebra's tools are enough. For more, use R or Python. Check assumptions rather than only reading output.
+## Accessibility
+Desmos and GeoGebra offer audio traces and keyboard navigation for graphs in some versions. Check accessibility features if needed. Use high contrast colours.
+## Privacy and Accounts
+Online tools may need accounts for saving. Schools may manage accounts. Check data policies for students. Use offline versions where privacy is a concern.
+## A Worked Example
+A student plots a quadratic with sliders for a, b and c in Desmos to see how the vertex changes, checks the algebra with wxMaxima, exports an image into a report and uses the offline GeoGebra app when the school Wi-Fi fails.
+## Common Mistakes
+Copying answers without understanding, using unapproved apps in exams, ignoring offline needs, relying on a camera solver and losing files by not saving locally.
+## Related Guides
+See [[tech:transformer-self-attention-queries-keys-values-multi-head-explained|the maths behind attention]] and [[apps:best-spaced-repetition-flashcard-apps-anki-remnote-mochi-study|flashcards for formulas]].
+???
+Which app is best for geometry? :: GeoGebra.
+Is Desmos open source? :: No, but it is free to use.
+Can I use these offline? :: GeoGebra classic, Graph, wxMaxima and Octave work offline.
+Which app solves equations symbolically? :: wxMaxima and SageMath.
+Can I use them in exams? :: Only if the exam rules allow.
+How do I export graphs? :: Save as PNG or SVG, or export code where supported.

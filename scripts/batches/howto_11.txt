@@ -1,0 +1,369 @@
+=== how-to/how-to-e-verify-income-tax-return-itr-aadhaar-otp-net-banking-evc-not-working-fix
+title: How to E-Verify Income Tax Return (ITR) in India: Aadhaar OTP, Net Banking and EVC Not Working Fixes
+mt: How to E-Verify ITR in India: Aadhaar OTP, EVC, Net Banking
+md: E-verify your ITR in time: use Aadhaar OTP, net banking or bank EVC, fix OTP not received and mobile mismatch errors, and check the verification status.
+kw: how to e-verify itr, itr e-verification aadhaar otp not received, evc income tax, e-verify return net banking, itr-v verification, income tax return verified status
+tags: Income Tax; ITR; E-Verify; Aadhaar OTP; EVC; India Finance
+alt: Four-stage ITR verification from filing to choosing a method, entering the code and confirming status
+badge: ITR E-VERIFY
+t1: How to E-Verify
+t2: Your ITR in India
+s1: A return is not complete until it is verified, so pick the quickest method
+s2: and confirm the status.
+card: Aadhaar OTP|Fastest|Linked mobile|One code|Instant
+card: Net Banking|Via bank|Login|Redirect|Pre validated
+card: Bank EVC|Code|ATM or app|SMS|Pre validated
+dt: Verifying Your Return
+dsub: File, choose a verification method, confirm and check status
+step: 1. File|Submit the return on|the e-filing portal|Filed
+step: 2. Choose|Pick Aadhaar OTP, bank|or EVC method|Method
+step: 3. Verify|Enter the code within|the allowed time|Code
+step: 4. Confirm|Check status shows|e-verified|Status
+take: An unverified return is treated as not filed, so verify within the permitted time after filing.
+desc: Filing an income tax return is only half the job, because a return that is not verified is treated as not filed. This guide explains how to e-verify your ITR in India using Aadhaar OTP, net banking, a bank account EVC, a demat account EVC, or a digital signature, with the exact steps on the e-filing portal. It also covers fixes when the OTP does not arrive, the mobile number is not linked, the portal times out, or the status stays pending, and what to do after the deadline.
+exc: Many taxpayers file on time and then forget the verification step. This article shows every e-verification route in order of speed, explains the usual reasons why a code does not arrive, what the time limit means and how to condone a delay, and how to check that your return has really been verified and processed.
+---
+After you file your return, you must **e-verify it on the income tax e-filing portal** within the **time limit that applies to your filing date**. The fastest route is an **Aadhaar OTP** sent to the mobile number linked to Aadhaar. Other options are **net banking**, an **EVC from a bank or demat account** and a **digital signature**. If the code does not arrive, **update the mobile number**, **try another method** or **send a signed ITR-V** by post. Then check that the status reads **e-verified**.
+## Why Verification Matters
+The department treats a return as valid only after you verify it. Without verification, refunds are not processed and the return can be treated as not filed, which may bring penalties and loss of carry forward benefits. Verify as soon as you file, and keep the acknowledgement.
+## Methods at a Glance
+| Method | Needs | Speed |
+| Aadhaar OTP | Mobile linked to Aadhaar | Instant |
+| Net banking | Bank account with the facility | Minutes |
+| Bank account EVC | Pre validated bank account | Minutes |
+| Demat account EVC | Pre validated demat | Minutes |
+| Digital signature | Registered certificate | Minutes |
+| Signed ITR-V by post | Printed form | Weeks |
+## Verify With Aadhaar OTP
+Log in to the e-filing portal, open the pending actions or e-file menu, choose e-verify return and select Aadhaar OTP. Tick the consent box, generate the OTP and enter it within the time shown. The code goes to the mobile number linked to Aadhaar, not necessarily the one on your portal profile. See [[how-to:how-to-download-aadhaar-virtual-id-masked-aadhaar-lock-biometrics-safe|Aadhaar security settings]] before changing anything, because a biometric lock does not block OTPs but a wrong number does.
+!fig File, pick a method, enter the code and confirm the status.
+## Verify Through Net Banking
+Choose the net banking option, select your bank from the list, log in on the bank's own page and follow the link back to the portal. This works for banks that support the facility and does not need your phone number to match. Never enter bank details anywhere except the bank's real website.
+## Verify With a Bank Account EVC
+First pre validate your bank account on the portal. Then choose the option to generate an EVC through the bank account, and the code is sent to the mobile number and email registered with the bank. Some banks also let you generate it from an ATM. Enter the ten digit code on the portal within the stated time.
+## Verify With a Demat Account EVC
+If your demat account is pre validated, you can generate a code through it, sent to the number registered with the depository. This is a handy backup when the Aadhaar number is not linked to a working mobile.
+## Digital Signature
+Taxpayers with a registered digital signature certificate can verify using the utility and the token. This is common for companies and professionals.
+## Time Limit
+The permitted period runs from the date of filing, and rules have been changed over the years, so confirm the current period on the portal's help pages. Verify early and do not wait for the last day, when the portal is slow.
+## OTP Not Received
+Check the mobile number linked to Aadhaar by looking at the last digits shown on the portal. If it is old, update it at an Aadhaar centre. Check that your phone has signal and that the message is not filtered into a blocked folder, and wait a minute before requesting again, since repeated requests can lock the option for a while. Try net banking or bank EVC instead. See [[how-to:how-to-check-registered-sim-cards-on-your-aadhaar-tafcop|checking numbers registered on your Aadhaar]].
+## Name or Date of Birth Mismatch
+Aadhaar details must match the PAN profile. If the portal shows a mismatch, correct either record, then try again. Use a verification method that does not depend on Aadhaar in the meantime.
+## Portal Timeouts and Errors
+Heavy traffic near deadlines causes slow pages. Use a desktop browser, clear cache, avoid multiple tabs and try early in the morning. Do not click the submit button repeatedly. If a session expires, log in again and reopen the pending verification.
+## Sending a Signed ITR-V
+Download the ITR-V acknowledgement, print it, sign it in blue ink and send it by ordinary or speed post to the Centralised Processing Centre in Bengaluru within the allowed period. Keep the postal receipt. This is slow, so use it only if online methods fail.
+## After the Deadline
+If you miss the time limit, you can request condonation of delay on the portal with a reason. Acceptance depends on the department. Respond to any notices promptly. See [[how-to:how-to-enable-whatsapp-gpay-upi-screen-share-fraud-protections-india|staying safe from payment scams]] because fake tax messages are common around deadlines.
+## Checking the Status
+Open the portal, go to e-file, then income tax returns, then view filed returns, and look for e-verified and the processing state. Processing and any refund follow, usually within weeks. Keep the acknowledgement number and the date.
+## Common Scams Around Tax Season
+The department does not ask for card numbers, passwords or OTPs over phone calls. Messages with links claiming a refund is waiting are usually fake. Visit the portal by typing the address yourself, and report suspicious messages.
+## A Worked Example
+A salaried user files on the last day, finds the Aadhaar OTP never arrives because the linked number is lost, uses net banking from their salary account, sees e-verified on the portal within minutes and saves the acknowledgement.
+## Common Mistakes
+Waiting for the last day, assuming filing alone is enough, using unofficial websites, repeated OTP requests and ignoring the status page.
+## Related Guides
+See [[how-to:fix-pdf-wont-open-corrupted-or-damaged|opening damaged PDFs]] and [[apps:best-free-personal-accounting-bookkeeping-apps-gnucash-akaunting-beancount|keeping records for tax]].
+???
+How long do I have to e-verify? :: Check the current period on the portal, it runs from the filing date.
+Is Aadhaar OTP the only option? :: No, net banking and EVC also work.
+What if the OTP never arrives? :: Update the linked mobile or use another method.
+Can I verify by post? :: Yes, send a signed ITR-V to the processing centre.
+Does verification cost money? :: No, it is free.
+How do I know it worked? :: The status shows e-verified.
+
+=== how-to/how-to-fix-uan-epf-passbook-not-showing-kyc-pending-member-id-not-linked-epfo-portal
+title: How to Fix UAN and EPF Passbook Not Showing: KYC Pending, Member ID Not Linked and Login Errors on the EPFO Portal
+mt: Fix EPF Passbook Not Showing: UAN KYC Pending, Member ID
+md: Fix EPF passbook problems: activate your UAN, complete KYC, link old member IDs, resolve login and captcha errors and read contributions correctly.
+kw: epf passbook not showing, uan activation, epfo kyc pending, member id not linked, uan login error, epf contribution not credited, passbook download
+tags: EPFO; UAN; EPF Passbook; KYC; Provident Fund; India Finance
+alt: Four-stage EPF passbook fix from activating the UAN to completing KYC, linking member IDs and downloading the passbook
+badge: EPF PASSBOOK
+t1: Fix EPF Passbook
+t2: and UAN Problems
+s1: Activate the UAN, complete KYC and link member IDs so the passbook shows
+s2: every contribution.
+card: UAN Active|Activate|Mobile OTP|Password|Login
+card: KYC|Complete|Aadhaar|Bank|PAN
+card: Member IDs|Link|Old jobs|Merge|Transfer
+dt: Getting Your Passbook Back
+dsub: Activate, verify KYC, link old IDs and download the passbook
+step: 1. Activate|Register your UAN with|a mobile OTP|UAN
+step: 2. KYC|Add and verify Aadhaar|PAN and bank|KYC
+step: 3. Link|Check every member ID|is linked|IDs
+step: 4. Download|Open the passbook and|check entries|Passbook
+take: A passbook appears only after the UAN is active and each member ID is linked and has contributions credited.
+desc: Many employees cannot see their provident fund passbook, because the Universal Account Number is not activated, the KYC is pending, the member ID is not linked, or the employer has not yet filed contributions. This guide explains how to activate the UAN, log in to the member portal, fix captcha and password errors, complete Aadhaar, PAN and bank KYC, link old member IDs, understand why a passbook says no records, and read employer and employee shares, with steps to escalate unresolved problems.
+exc: Provident fund records matter at every job change and withdrawal. This article shows how to activate and log in, finish KYC so that transfers and claims work, link earlier accounts, understand why a passbook is empty or delayed, interpret the entries correctly and raise a complaint when your employer or the portal does not fix an issue.
+---
+The **EPF passbook** shows only when your **UAN is activated**, your **member ID is linked** and the employer has **credited contributions**. Activate on the **member portal** with the **mobile number registered with your employer**, complete **KYC** with **Aadhaar, PAN and bank details**, link **old member IDs**, and check the **passbook** after a few days. If entries are missing, **ask the employer to file** the monthly return and raise a **grievance**.
+## What the UAN Is
+The Universal Account Number is a permanent twelve digit number that stays with you across jobs. Each employer gives a member ID linked to it. The passbook collects contributions from all of them once linked.
+| Item | Meaning |
+| UAN | Lifetime account number |
+| Member ID | One per employer |
+| KYC | Verified identity and bank details |
+| Passbook | Statement of contributions |
+## Activate the UAN
+On the member portal, choose to activate your UAN, enter the UAN, the Aadhaar or PAN details if asked, your name, date of birth and the mobile number, request the OTP and set a password. The mobile number must be one the system holds, typically given by your employer. If it does not match, ask the employer to correct it.
+## Login Errors
+Wrong password, wrong captcha and a locked account are common. Type the captcha exactly, clear the browser cache, avoid autofill and reset the password with the forgot option. Use a desktop browser, and try early in the day. If the portal says the UAN is not activated, repeat activation.
+!fig Activate the UAN, finish KYC, link member IDs and read the passbook.
+## Complete KYC
+Under the manage menu, open KYC and add Aadhaar, PAN, bank account and other details, then save. The employer must approve them in many cases. Status shows pending until approved. Make sure the name and date of birth match your documents.
+## Why the Passbook Says No Records
+The passbook appears after the first contributions are credited, which can take one to two months after joining. If your employer has not deposited contributions, nothing shows. Check your salary slip for deductions and ask the employer for the challan or return details.
+## Member ID Not Linked
+If you changed jobs, an old member ID may not be linked to your UAN. Ask the old employer to link it, or raise a grievance. Without linking, you cannot see or transfer the old balance. The new employer should not create a new UAN, since duplicate numbers cause problems.
+## Contributions Not Credited
+Check the passbook after the monthly due date. If a month is missing, ask the employer for the payment proof. Employers must file returns and deposit both shares. Persistent default can be reported through the grievance system.
+## Reading the Passbook
+Entries show the wage month, employee share, employer share and pension share. Interest is credited annually. A balance transfer appears as a separate entry. See [[how-to:how-to-e-verify-income-tax-return-itr-aadhaar-otp-net-banking-evc-not-working-fix|e-verifying returns]] for related tax filing steps involving interest income.
+## Aadhaar and Mobile Problems
+If OTPs do not arrive, check that the mobile number in the portal is current. To change it, use the option available in your profile with an OTP on the old number, or ask your employer. Keep the number active for claims. See [[how-to:how-to-check-registered-sim-cards-on-your-aadhaar-tafcop|checking numbers linked to Aadhaar]].
+## Transfers and Withdrawals
+Complete KYC before attempting a claim. Online transfer requests need your previous and current member IDs. Approval is by the employer or the office, and the status is shown on the portal. Withdrawal rules depend on service, age and purpose, so read the current guidance before applying.
+## Using the Umang App and Mobile Options
+Some services are available in the government's mobile services app. You may view the passbook there with your UAN. Download only from official stores.
+## Escalating Problems
+Use the grievance section of the portal, note the registration number and follow up. Also contact the regional office listed on the site. Keep copies of salary slips and screenshots.
+## Staying Safe
+Never share OTPs or your password. The organisation does not ask for bank details over unsolicited calls. Beware of agents promising quick withdrawals for a fee.
+## A Worked Example
+A person who changed jobs finds an empty passbook, activates the UAN with the number provided by the new employer, completes KYC, asks the old employer to link the earlier member ID and sees the full history after a week.
+## Common Mistakes
+Using the wrong mobile number, creating a second UAN, ignoring KYC status, assuming credits are instant and sharing OTPs.
+## Related Guides
+See [[how-to:fix-pdf-wont-open-corrupted-or-damaged|opening damaged PDFs]] and [[how-to:how-to-enable-whatsapp-gpay-upi-screen-share-fraud-protections-india|payment scam protections]].
+???
+What is a UAN? :: A permanent account number for your provident fund across jobs.
+Why is my passbook empty? :: The UAN may be inactive or contributions may not be credited yet.
+Who approves KYC? :: Often the employer, then the office.
+Can I have two UANs? :: No, use one and merge duplicates.
+How do I link an old member ID? :: Ask the old employer or raise a grievance.
+When is interest credited? :: Annually.
+
+=== how-to/how-to-fix-fastag-kyc-pending-blacklisted-low-balance-wrong-deduction-toll-plaza
+title: How to Fix FASTag Problems: KYC Pending, Blacklisted Tag, Low Balance and Wrong Toll Deductions
+mt: Fix FASTag Problems: KYC Pending, Blacklist, Wrong Deduction
+md: Fix FASTag errors at toll plazas: complete KYC, clear blacklist and low balance flags, dispute a wrong deduction and replace a damaged tag safely.
+kw: fastag kyc pending, fastag blacklisted, fastag wrong deduction refund, fastag low balance, fastag not scanning, fastag complaint, toll plaza fastag
+tags: FASTag; KYC; Toll Plaza; Highway; Payments; India Travel
+alt: Four-stage FASTag fix from checking status to completing KYC, recharging and disputing wrong deductions
+badge: FASTAG FIX
+t1: Fix FASTag KYC,
+t2: Blacklist and Charges
+s1: Check status, complete KYC, recharge and dispute wrong deductions with the
+s2: issuer.
+card: KYC|Complete|ID proof|Vehicle|Photos
+card: Status|Check|Blacklist|Low balance|Hotlist
+card: Dispute|Raise|Toll proof|Issuer|NPCI
+dt: Fixing a FASTag
+dsub: Check status, finish KYC, recharge and dispute errors
+step: 1. Check|See balance and tag|status in the app|Status
+step: 2. KYC|Complete documents and|vehicle details|Verified
+step: 3. Recharge|Add balance above the|minimum|Balance
+step: 4. Dispute|Raise a complaint for|wrong charges|Refund
+take: Most blocked tags come from pending KYC, low balance or a tag fitted to the wrong vehicle.
+desc: A blocked FASTag at a toll plaza causes delays and extra charges, but most problems have simple causes. This guide explains how to check your tag status, complete KYC, clear a blacklist or low balance flag, fix a tag that does not scan, handle a tag fitted to the wrong vehicle, and dispute wrong or double deductions with the issuing bank and the payments authority. It also covers recharge methods, minimum balance rules, annual passes where available, and steps to take when you are stuck in the lane.
+exc: FASTag trouble usually appears at the worst time, in a queue at a toll plaza. This article explains why tags get blacklisted or flagged, how to complete KYC from home, what to do when the scanner fails, how to raise and track a complaint for wrong deductions and how to prevent repeats with simple checks before a trip.
+---
+A **blacklisted or hotlisted FASTag** usually means **KYC is pending**, the **balance is below the minimum**, or the tag is **linked to a different vehicle**. Check the status in the **issuer's app or website**, **complete KYC**, **recharge**, and make sure the tag is **stuck properly inside the windscreen**. For a **wrong deduction**, collect the toll receipt message and **raise a complaint with the issuing bank**, then escalate if there is no reply.
+## Why FASTags Get Blocked
+Common causes include incomplete KYC, balance below the threshold set by the issuer, tag fitted to another car, damaged tag, duplicate tags on one vehicle and an unpaid dues flag.
+| Cause | Fix |
+| KYC pending | Upload documents |
+| Low balance | Recharge above the minimum |
+| Wrong vehicle | Replace or relink |
+| Damaged tag | Order a new one |
+| Duplicate tag | Close one |
+## Check Status First
+Open the issuer's app or site, log in with the mobile number used at purchase and look at the tag status, balance and KYC. You can also check through the national highways app. Note the tag ID and vehicle number.
+## Complete KYC
+Upload an identity proof, address proof where required and the vehicle registration certificate, along with a photo of the vehicle if asked. Names must match documents. KYC verification can take a day or two. Pending KYC may lead to deactivation.
+## Recharge Properly
+Add balance through the app, UPI or net banking, and keep it above the minimum your issuer sets. After recharge, wait a few minutes for the status to update. Auto recharge links to a bank account and prevents low balance blocks, but check the limits. See [[how-to:how-to-enable-whatsapp-gpay-upi-screen-share-fraud-protections-india|UPI safety settings]] before linking accounts.
+!fig Check status, complete KYC, recharge and dispute wrong charges.
+## Tag Not Scanning
+Make sure the tag sticks to the inside of the windscreen near the mirror, not behind tint or on the dashboard. Clean the area. Peel and re stick is not possible, since the tag breaks if removed, so order a replacement. Check that the barcode is not scratched.
+## Wrong Vehicle Class
+If the toll charged is for a larger vehicle class, the tag may be registered under the wrong class. Update the vehicle details with the issuer. Keep your registration papers handy.
+## Stuck in the Lane
+If the tag is declined, you may pay by other means, though a penalty can apply in some cases. Ask the staff for a receipt and the reason shown on the screen. Do not argue in the lane, as it holds up others. Take a photo of the screen if allowed.
+## Wrong or Double Deduction
+Note the transaction message, the toll plaza name, time and amount. Raise a dispute in the issuer's app or call the helpline. Provide proof such as screenshots. If it is not solved, escalate to the bank's nodal officer and then the payments authority. Keep reference numbers.
+## Annual Passes and Plans
+Some schemes allow a yearly pass for private vehicles at set toll plazas. Check eligibility, price and rules before buying. Do not buy from unofficial links.
+## Replacing a Tag
+If the tag is damaged or the car is sold, close the old tag and request a new one. Do not reuse tags between vehicles. Update details when you buy a new vehicle. Cancel the old tag to avoid dues.
+## Multiple Tags
+Having two tags on a vehicle causes conflicts. Close the extra one. Make sure that the windscreen has only the active tag.
+## Refunds and Closing
+After closing a tag, the balance is refunded to the account used, subject to the issuer's process. Check any pending charges. Keep closing confirmation.
+## Pre Trip Checklist
+Check balance, KYC status, tag condition and that your phone has the issuer's app. Keep a small cash reserve and your registration papers. Check recent messages for deductions.
+## Scams and Safety
+Fake FASTag helplines and links appear on search results. Use only the issuer's official app and numbers. Never share OTPs or card details with callers. See [[social:whatsapp-wedding-invitation-apk-rto-challan-fake-app-scam-phone-hacked-recovery|fake challan scams]].
+## A Worked Example
+A driver sees a hotlisted tag at a toll plaza, pays in cash, checks the app and finds KYC pending. They upload documents, recharge, see the status turn active the next day and avoid problems on the return trip.
+## Common Mistakes
+Ignoring KYC reminders, letting the balance fall low, fitting a tag to a second car, buying from unknown sellers and calling unofficial numbers.
+## Related Guides
+See [[how-to:how-to-check-registered-sim-cards-on-your-aadhaar-tafcop|checking linked numbers]] and [[apps:best-offline-vector-map-apps-android-osmand-organic-maps|offline maps for road trips]].
+???
+Why is my FASTag blacklisted? :: Usually KYC, balance or vehicle mismatch.
+How do I check my balance? :: Use the issuer's app or site.
+Can I move a tag to another car? :: No, request a new tag.
+How do I dispute a deduction? :: Raise a complaint with proof.
+How long does KYC take? :: Often a day or two.
+Is cash accepted if it fails? :: Usually yes, but extra charges may apply.
+
+=== how-to/how-to-fix-excel-formula-showing-as-text-not-calculating-result-cell-format-show-formulas
+title: How to Fix Excel Formula Showing as Text Instead of the Result: Cell Format, Show Formulas and Calculation Mode
+mt: Fix Excel Formula Showing as Text Instead of Result
+md: Excel shows the formula, not the answer? Fix text formatted cells, Show Formulas mode, manual calculation, stray apostrophes and imported numbers.
+kw: excel formula showing as text, excel formula not calculating, show formulas excel, excel manual calculation, excel number stored as text, excel apostrophe formula
+tags: Excel; Formulas; Spreadsheets; Troubleshooting; Microsoft Office; Productivity
+alt: Four-stage Excel formula fix from checking cell format and Show Formulas to calculation mode and converting text
+badge: EXCEL FIX
+t1: Fix Excel Formulas
+t2: Showing as Text
+s1: Check cell format, Show Formulas and calculation mode, then convert text to
+s2: real numbers.
+card: Cell Format|Text|Change|General|Re enter
+card: Show Formulas|Ctrl and `|Toggle|View|Off
+card: Calculation|Manual|Automatic|F9|Options
+dt: Why Excel Shows the Formula
+dsub: Check format, view mode and calculation settings
+step: 1. Format|Change from Text to|General|Format
+step: 2. View|Turn off Show|Formulas|Toggle
+step: 3. Calc|Set calculation to|Automatic|Mode
+step: 4. Clean|Remove spaces and|apostrophes|Data
+take: A formula shows as text when the cell is formatted as text, or when Excel is set to display formulas.
+desc: When Excel displays the formula itself instead of its result, the cause is usually one of a handful of settings. This guide explains how to fix cells formatted as text, turn off Show Formulas mode, set calculation to automatic, remove a leading apostrophe or space, correct numbers stored as text from imports, avoid broken references, and use helper functions to clean data. It includes shortcuts, menu paths, examples, and a checklist to stop the problem from returning in shared workbooks.
+exc: Seeing a formula where an answer should be is frustrating, but the fix takes a minute once you know the cause. This article lists the causes in order of likelihood, gives exact menu paths and keyboard shortcuts, explains why imported numbers behave like text and offers habits that prevent the problem in future workbooks.
+---
+If Excel shows **the formula instead of the result**, first check whether the cell is **formatted as Text**. Change it to **General**, then press **F2 and Enter** to re enter the formula. Also press **Ctrl plus the grave accent key** to toggle **Show Formulas**, set **Calculation Options to Automatic** and remove any **leading apostrophe or space** before the equals sign. For numbers that will not add up, **convert text to numbers**.
+## The Main Causes
+| Symptom | Likely cause |
+| Formula text in the cell | Cell format is Text |
+| All formulas visible | Show Formulas is on |
+| Results do not update | Manual calculation |
+| Starts with apostrophe | Typed as text |
+| Numbers left aligned | Stored as text |
+## Fix Text Formatted Cells
+Select the cells, open the Home tab and in the Number group choose General. Changing the format does not recalculate by itself, so click into the cell, press F2 and press Enter. For many cells, use Find and Replace: replace the equals sign with an equals sign to force re entry. Or use Text to Columns, choose Finish, and Excel converts them.
+## Turn Off Show Formulas
+Press Ctrl and the grave accent key, found above Tab, or open the Formulas tab and click Show Formulas. This mode shows all formulas and widens columns. Toggling it again restores results.
+!fig Fix the format, view mode, calculation setting and cleaned data.
+## Set Calculation to Automatic
+Open Formulas, then Calculation Options, and choose Automatic. In manual mode, results update only when you press F9. Workbooks opened from others can switch the whole application to manual, so check each time. If you work with heavy models, you may leave it manual deliberately, but remember to recalculate.
+## Leading Apostrophe or Space
+A leading apostrophe tells Excel to treat the entry as text, and a space before the equals sign does the same. Click the cell and look at the formula bar. Delete the apostrophe or space. Copying from web pages and documents can add hidden characters.
+## Numbers Stored as Text
+Imported data often holds numbers as text, which are left aligned with a green triangle. Fix by selecting the cells, clicking the warning icon and choosing Convert to Number, or multiply the range by one using Paste Special. The VALUE function converts individual cells. Use TRIM to remove spaces and CLEAN for hidden characters.
+## Dates That Will Not Sort
+Dates imported as text will not sort or calculate. Convert them with Text to Columns using the date option, or use DATEVALUE. Check regional settings, because day and month order matters.
+## Formulas Beginning With a Plus or Minus
+Excel accepts them but may treat entries differently when the cell is text. Always begin with an equals sign. Check that the cell is not set to Text.
+## Circular References and Errors
+If Excel shows zero or a warning about circular references, a formula refers to its own cell. Open Formulas, Error Checking, and trace the loop. Errors such as #NAME? mean misspelled functions, #REF! means deleted cells and #VALUE! means wrong data types.
+## Different Separators
+In some regions, formulas use semicolons instead of commas. If a pasted formula shows as text or errors, check regional settings and the list separator. Use the function wizard to insert arguments correctly.
+## Shared and Protected Workbooks
+Protected sheets may prevent changes to format. Unprotect the sheet if you have permission. Files opened in Protected View do not recalculate until you enable editing.
+## Google Sheets and Other Tools
+Pasting from Sheets can bring text. Check formats after pasting. In Sheets, use Format, Number, Automatic, and ensure that formulas begin with an equals sign.
+## Prevent the Problem
+Format columns before typing, use tables for imported data, paste as values when you want results only and avoid typing apostrophes. Keep a checklist for imported files. Train colleagues who share workbooks.
+## Recovering a Corrupt Workbook
+If formulas vanish or the file will not open properly, try opening it with the repair option. Keep backups. See [[how-to:fix-pdf-wont-open-corrupted-or-damaged|repairing damaged files]] for general principles, and [[how-to:how-to-fix-onedrive-not-syncing-windows-11|OneDrive sync fixes]] if the workbook lives in a synced folder.
+## A Worked Example
+A finance clerk imports a bank statement and finds the totals show formulas. They change the column format to General, run Text to Columns to convert text numbers, set calculation to automatic and the totals appear.
+## Common Mistakes
+Changing the format but not re entering the formula, forgetting manual mode, leaving hidden spaces and mixing separators.
+## Related Guides
+See [[apps:best-free-scientific-data-plotting-graphing-apps-labplot-veusz-gnuplot|plotting data]] and [[apps:best-free-personal-accounting-bookkeeping-apps-gnucash-akaunting-beancount|bookkeeping apps]].
+???
+Why does Excel show my formula? :: The cell is formatted as Text or Show Formulas is on.
+How do I switch Show Formulas? :: Press Ctrl and the grave accent key.
+Why do results not update? :: Calculation may be set to manual.
+How do I convert text to numbers? :: Use the warning icon, Text to Columns or VALUE.
+What does the apostrophe do? :: It forces text entry.
+Does this happen in Google Sheets? :: Rarely, but formats can still cause it.
+
+=== how-to/how-to-fix-print-screen-snipping-tool-not-working-windows-11-screenshots-not-saving
+title: How to Fix Print Screen and Snipping Tool Not Working on Windows 11: Screenshots Not Saving or Not Copying
+mt: Fix Print Screen and Snipping Tool Not Working on Windows 11
+md: Fix screenshots on Windows 11: repair Print Screen and Win Shift S, reset the Snipping Tool, check OneDrive save folders and use a backup method.
+kw: print screen not working windows 11, snipping tool not working, win shift s not working, screenshots not saving, screenshot folder missing, clipboard history, snip and sketch
+tags: Windows 11; Screenshots; Snipping Tool; Print Screen; Troubleshooting; Productivity
+alt: Four-stage screenshot fix from testing shortcuts to resetting the Snipping Tool, checking save folders and clipboard
+badge: SCREENSHOT FIX
+t1: Fix Print Screen and
+t2: Snipping Tool
+s1: Test the shortcuts, reset the app, check where files are saved and use a
+s2: backup method.
+card: Shortcuts|Test|PrtScn|Win Shift S|Fn lock
+card: Snipping Tool|Reset|Repair|Update|Settings
+card: Save Folder|Check|Pictures|OneDrive|Clipboard
+dt: Fixing Screenshots
+dsub: Test keys, reset the tool, check folders and clipboard
+step: 1. Keys|Test PrtScn and the|Win Shift S shortcut|Test
+step: 2. Reset|Repair or reset the|Snipping Tool app|App
+step: 3. Folder|Check Screenshots and|OneDrive folders|Saved
+step: 4. Backup|Use another method|if still failing|Plan B
+take: Most screenshot failures come from keyboard function keys, a stuck app or a changed save location.
+desc: Pressing Print Screen and seeing nothing happen is a common Windows 11 annoyance, and the cause is rarely a broken keyboard. This guide explains how to test the Print Screen and Windows Shift S shortcuts, fix function key and laptop settings, repair or reset the Snipping Tool, check the Screenshots folder and OneDrive backup, fix a full or restricted clipboard, update drivers and apps, and use backup methods such as the Game Bar or a third party tool when the built in options fail.
+exc: Screenshots fail for simple reasons, such as a function lock key, a changed save folder or a stuck background process. This article walks through the checks in order, shows how to reset the Snipping Tool without losing settings that matter, explains where files are saved and gives dependable alternatives so you can capture the screen immediately.
+---
+If **Print Screen** or **Win plus Shift plus S** does nothing, test the **keys with Fn lock off**, check **Settings, Accessibility, Keyboard** for the Print Screen option, **restart the Snipping Tool** and **repair or reset it** under **Installed apps**. Look for saved images in **Pictures, Screenshots**, including **OneDrive**, and check that the **clipboard** is working. If it still fails, use **Game Bar capture** or a **third party tool**.
+## How Screenshots Work on Windows 11
+Print Screen copies the whole screen to the clipboard, or opens the snipping overlay if that option is on. Windows plus Print Screen saves a full screenshot file. Windows plus Shift plus S opens snipping modes and copies the result.
+| Shortcut | Result |
+| PrtScn | Copies screen or opens snipping |
+| Win + PrtScn | Saves a file |
+| Win + Shift + S | Snip to clipboard |
+| Alt + PrtScn | Copies active window |
+## Check the Keyboard First
+On laptops, Print Screen may share a key with another function and need the Fn key. Toggle Fn lock and try again. Test the key in another app. External keyboards may have a different key map. Try another keyboard if needed.
+## Enable the Print Screen Setting
+Open Settings, Accessibility, Keyboard and find the option to use the Print Screen button to open screen capture. Turn it on or off and test. This switch decides whether the key opens the snipping overlay.
+!fig Test keys, reset the app, check folders and use a backup method.
+## Restart and Repair the Snipping Tool
+Close it in Task Manager, then open it again. Open Settings, Apps, Installed apps, find Snipping Tool, open Advanced options and choose Repair. If that fails, choose Reset, which clears app data. Update it in the Microsoft Store. See [[how-to:how-to-fix-microsoft-store-not-downloading-apps-stuck-pending-windows-11|Store download fixes]] if updates stick.
+## Check Where Screenshots Are Saved
+Look in Pictures, then Screenshots. If OneDrive backup of folders is on, check the OneDrive Pictures folder. In Snipping Tool settings, check the save location and whether automatic saving is on. If the folder was deleted, create a new one named Screenshots under Pictures.
+## Clipboard Problems
+If snips do not paste, test copy and paste of text. Turn on clipboard history with Windows plus V. Restart the Windows Explorer process if the clipboard seems stuck. Close remote desktop sessions, which can take control of the clipboard.
+## Conflicts With Other Software
+Other screenshot tools, cloud storage clients and gaming overlays can claim the same shortcut. Close them one by one to find the cause, and change their shortcuts. Some security programs block screen capture in protected windows, which show black images.
+## Black Screenshots
+Videos and some apps use protected content that appears black. This is a protection feature. Capture a different window, or use the app's own export. For games, use their built in capture.
+## Update and System Checks
+Install pending Windows updates, since bugs are often fixed. Run the system file checker if shortcuts fail across the system. Update keyboard drivers. See [[how-to:fix-file-explorer-slow-not-responding-windows-11|File Explorer fixes]] if folders do not open.
+## Use Game Bar as a Backup
+Press Windows plus Alt plus Print Screen to capture the active window using the Game Bar, if enabled in settings. Videos record with Windows plus Alt plus R. Files go to the Videos folder under Captures.
+## Third Party Tools
+Free open source capture tools offer shortcuts, editing and automatic saving. Install only from the official site, and check that they do not conflict with Windows shortcuts.
+## Phones and Remote Sessions
+In remote sessions, the host may handle the screenshot key. Use the remote client's tools. On a phone, use its own capture method, such as power and volume buttons.
+## Workflows for Documentation
+Create a dedicated folder for work screenshots, name them with dates and use an annotation tool. Keep sensitive data out of images by blurring it. See [[apps:best-open-source-raster-image-editors-photoshop-alternatives-gimp-krita-photopea|image editors for annotation]].
+## A Worked Example
+A user presses Print Screen and nothing happens. They find that Fn lock is on, toggle it, enable the setting for the snipping overlay, reset the Snipping Tool and find that earlier screenshots were saved in a OneDrive folder they had never opened.
+## Common Mistakes
+Forgetting the Fn key, looking in the wrong folder, ignoring OneDrive folders and running several capture tools at once.
+## Related Guides
+See [[how-to:fix-microphone-not-working-windows-11|microphone fixes]] and [[how-to:how-to-fix-onedrive-not-syncing-windows-11|OneDrive sync fixes]].
+???
+Why does Print Screen do nothing? :: The Fn key, a setting or a conflicting app may be the cause.
+Where are screenshots saved? :: Pictures, Screenshots, or a OneDrive folder.
+How do I reset the Snipping Tool? :: Use Advanced options in Installed apps.
+Why are screenshots black? :: Protected content blocks capture.
+Can I use another shortcut? :: Yes, with the Game Bar or other tools.
+What does Win Shift S do? :: It opens the snip overlay and copies the result.

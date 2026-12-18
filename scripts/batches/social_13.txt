@@ -1,0 +1,289 @@
+=== social/telegram-stuck-connecting-waiting-for-network-proxy-mtproto-fix
+title: Telegram Stuck on Connecting or Waiting for Network: Proxy, DNS and Firewall Fixes
+mt: Telegram Stuck on Connecting or Waiting for Network Fix
+md: Fix Telegram stuck on Connecting or Waiting for network: check data, DNS, VPN and battery limits, set an MTProto proxy and handle blocked networks.
+kw: telegram connecting, telegram waiting for network, telegram proxy, mtproto proxy, telegram not working, telegram vpn, telegram blocked network
+tags: Telegram; Connection Problems; Proxy; Troubleshooting; Android; iPhone
+alt: Four-stage Telegram connection fix from checking the network to DNS and VPN, proxy settings and app limits
+badge: TELEGRAM CONNECT
+t1: Telegram Stuck
+t2: Connecting
+s1: Network blocks, DNS, VPNs and battery limits can stop the app from reaching
+s2: its servers.
+card: Basics|Network|Data|Wi-Fi|Airplane
+card: Path|DNS and VPN|Resolver|Tunnel|Firewall
+card: Bypass|Proxy|MTProto|SOCKS5|Trusted
+dt: Reconnecting Telegram
+dsub: Test the network, change path settings and use a proxy if blocked
+step: 1. Test|Check data, Wi-Fi and|another app|Basics
+step: 2. Path|Toggle VPN and test|another network|Route
+step: 3. Proxy|Add an MTProto proxy|from a trusted source|Bypass
+step: 4. App|Update, unrestrict and|clear cache|Stable
+take: The message usually means the network path to Telegram is blocked or slow, not that your account has a problem.
+desc: When Telegram shows Connecting or Waiting for network, the app cannot reach its servers, even if other apps work. This guide explains the common causes: poor mobile data or Wi-Fi, router and DNS problems, VPN conflicts, school, office, or national filtering, battery and data saver restrictions, old app versions, and wrong date settings. It shows tests that isolate the cause, how to use a built in proxy safely, why untrusted proxies are a privacy risk, and how to fix the problem on Android, iPhone, and desktop.
+exc: Connection errors are frustrating because the cause can sit anywhere between your phone and the server. This article gives a short sequence of tests that narrows it down, practical fixes for networks and phone settings, a careful explanation of proxies including the privacy trade offs, and clear advice on which settings to avoid, so you can reconnect without installing risky tools.
+---
+If **Telegram is stuck on Connecting or Waiting for network**, test another app and another network first. Then **turn VPN off or on**, restart the router, set **automatic date and time**, allow **background data and unrestricted battery** and update the app. If your network filters Telegram, add a **proxy** in **Settings, Data and Storage, Proxy Settings**, preferably **MTProto from a source you trust**. Remember that a proxy sees your connection metadata, so avoid random public ones.
+## What the Message Means
+Telegram uses its own protocol over several ports and data centres. Connecting means the app is trying to establish a session. Waiting for network means it believes there is no usable connection. Both point to the path, not to your login.
+| Symptom | Likely cause |
+| Only Telegram fails | Filtering, proxy, app setting |
+| All apps slow | Network issue |
+| Works on mobile data only | Wi-Fi or router problem |
+| Works with VPN | Blocked on the network |
+## Basic Checks
+Open a web page and a video to test speed. Toggle airplane mode. Switch between Wi-Fi and mobile data. Restart the phone. Check if the date and time are automatic. Update Telegram. Many cases end here.
+## Router and DNS
+Restart the router and modem. Change the DNS on the phone or router to a reliable public resolver, or use private DNS on Android with a trusted provider. Some DNS servers block or misresolve certain domains. See [[tech:dns-over-https-doh-vs-dot-vs-dnscrypt-isp-snooping-explained|encrypted DNS options]].
+!fig Test the network, check VPN and DNS, add a proxy if needed and tune the app.
+## VPN and Firewall Conflicts
+A VPN may block or slow Telegram, or may be the thing that makes it work. Test both ways. Some VPN apps need split tunnelling settings. Corporate firewalls and security apps may block ports. On a computer, check that the firewall allows the Telegram app.
+## Filtered Networks
+Schools, offices, hotels and some regions block messaging services. If Telegram works on mobile data but not on that Wi-Fi, the network filters it. Ask the administrator if it is allowed. Do not try to bypass rules that apply to you in a workplace without permission.
+## Using a Proxy
+Open Settings, Data and Storage, Proxy Settings, then Add Proxy. Choose MTProto or SOCKS5 and enter the server, port and secret provided by a source you trust. Enable Use Proxy. The app can switch between proxies. An MTProto proxy forwards your encrypted traffic, so it cannot read messages, but it can see that you connect, when and how much. Free public proxies can be unreliable and some may log or tamper with connection data.
+## Safer Proxy Practices
+Prefer a proxy from your organisation, a friend you trust or a service with a clear policy. Do not enter your phone number or password on a website to receive proxies. Remove proxies you no longer need. If a link asks you to install an app to use a proxy, do not. See [[social:how-to-secure-telegram-account-against-hackers|securing your Telegram account]].
+## Battery and Data Restrictions
+On Android, set Telegram to unrestricted battery, allow background data and disable data saver for it. Remove it from any sleeping apps list. On iPhone, enable Background App Refresh and Mobile Data for Telegram and disable Low Power Mode for testing.
+## Clear Cache and Update
+In Telegram, open Settings, Data and Storage, Storage Usage and clear cache. Update from the official store. If a beta or modified client is installed, switch to the official one. Modified clients can contain malware.
+## Desktop App
+On Windows or Mac, check proxy settings in the app and in the system. Disable VPN as a test. Reinstall the app from the official site. On corporate machines ask IT. Check that the date and time are correct.
+## Slow Connection but Not Disconnected
+If messages load slowly, change the data centre route by switching networks. Try connecting after clearing cache. Large groups with media can slow loading, so limit auto download in settings.
+## Account Related Causes
+If the app connects but you cannot log in, see [[social:telegram-login-code-not-received-fix-recovery|login code problems]]. If your account is limited, see [[social:telegram-spam-limited-account-cannot-message-fix-appeal|limit and appeal guide]]. Connection messages alone do not indicate a ban.
+## IPv6 and Dual Stack Issues
+Some networks advertise IPv6 but route it badly. Disabling IPv6 on a router or testing another network can fix stalls. Report to the provider if the problem is persistent.
+## Time and Certificates
+A wrong clock can break encrypted connections. Set the time zone and automatic time. Restart. This is a surprisingly common cause after travel or battery removal.
+## A Worked Example
+A student's Telegram says Waiting for network on hostel Wi-Fi but works on mobile data. The hostel filters the service. The student uses mobile data for messages, avoids bypass tools that break the hostel's rules, and asks the administrator about an allowed route for group study.
+## Common Mistakes
+Downloading unknown proxy apps, using public proxies for sensitive chats, reinstalling before checking the network, forgetting date settings and assuming the account was banned.
+## Related Guides
+See [[social:telegram-secret-chats-vs-cloud-chats-mtproto-encryption|encryption model]] and [[social:how-to-secure-telegram-secret-chats-mtproto-encryption-guide|secret chats]].
+???
+Why does Telegram say Connecting? :: The app cannot reach its servers through your network path.
+Is my account banned? :: Usually not, connection messages point to network issues.
+Is a proxy safe? :: It cannot read messages but can see connection metadata, so use trusted ones.
+Should I use a VPN? :: Test both ways, depending on your network.
+Does the date matter? :: Yes, set automatic date and time.
+How do I add a proxy? :: Settings, Data and Storage, Proxy Settings.
+
+=== social/snapchat-streak-lost-restore-streak-fix-snapstreak-rules-explained
+title: Snapchat Streak Lost or Reset to Zero: How to Restore It and Avoid Future Losses
+mt: Snapchat Streak Lost or Reset: Restore and Prevent It
+md: Lost a Snapchat streak? Learn the 24 hour rule, why streaks vanish despite sending snaps, how to request a restore and how to avoid future resets.
+kw: snapchat streak lost, restore snapchat streak, snapchat streak reset, snapstreak rules, snapchat streak not counting, snapchat streak restore
+tags: Snapchat; Streaks; Troubleshooting; Account Help; Restore; Social Habits
+alt: Four-stage Snapchat streak recovery from checking rules to support request, restore options and prevention habits
+badge: SNAP STREAK
+t1: Snapchat Streak
+t2: Lost or Reset
+s1: A streak needs a snap both ways within 24 hours, and bugs or the wrong
+s2: snap type can break it.
+card: Rule|24 Hours|Both ways|Snap not chat|Counter
+card: Lose|Why It Resets|Missed day|Bug|Hourglass
+card: Restore|Options|Support|Restore tool|Prevent
+dt: Saving a Streak
+dsub: Understand the rule, request a restore and protect the next streak
+step: 1. Check|Both sent a Snap in|24 hours|Rule
+step: 2. Screenshot|Save proof of the|streak count|Proof
+step: 3. Request|Use Snapchat Support|or restore option|Ask
+step: 4. Prevent|Send early, not at|the last minute|Habit
+take: Only photo or video snaps count, and both people must send within every twenty four hour window.
+desc: Losing a Snapchat streak can feel disproportionate, but it often happens because of simple rules or a bug. This guide explains how streaks are counted, why chats and saved messages do not count, what the hourglass emoji means, how time zones, delays and offline sending affect the counter, how to submit a streak restore request to Snapchat Support with the right details, what the paid restore option offers where available, and habits that keep streaks healthy without making you anxious.
+exc: Streak problems usually come from misunderstanding what counts, from delayed snaps or from app glitches. This article lists each rule, explains why a streak may disappear even when you both sent snaps, shows what information to include in a support request, covers alternatives when restoration is not possible and gives practical, low stress habits for keeping streaks going.
+---
+A **Snapchat streak** counts consecutive days when **both people send each other a Snap**, a photo or video, within **24 hours** of the last one. **Text chats, voice notes and stories do not count.** The **hourglass emoji** warns that time is almost up. If a streak resets despite sending, take **screenshots**, open **Snapchat Support** and submit a **streak restore request** with both usernames and counts. Some regions offer a **paid restore** option. Update the app and send snaps earlier in the day.
+## The Streak Rules
+A streak starts when both people send snaps to each other on consecutive days. The counter increases by one for each day that both exchange snaps. If either person misses the window, the streak resets to zero.
+| What counts | What does not |
+| Photo snap sent directly | Text chat |
+| Video snap sent directly | Voice note |
+| Snap to the friend in a group chat? No | Story posts |
+| Replies as snaps | Snap sent to Spotlight |
+## The Hourglass and the 24 Hour Window
+Your streak shows a fire emoji and a number. When it nears expiry, an hourglass appears. The window runs from the time of the last exchange, not midnight. Time zones do not matter because it is measured in elapsed hours.
+## Why a Streak Resets Even Though You Sent
+Snaps that fail to send, stay pending when the phone is offline, are sent to a group rather than the person or are sent as chat do not count. A snap sent just before the deadline may be delayed. App bugs or server errors can also reset counters. If you used a modified client, the system may not register it.
+!fig Understand the rule, gather proof, ask support and build better habits.
+## Gather Proof
+Take screenshots of the chat showing the streak number before it was lost, if you have any, and of the snaps exchanged with times. Note the usernames and dates. Ask your friend for a screenshot too.
+## Requesting a Restore
+Open Snapchat Support at the official help site, choose Snapchat Support, then the streak related option, or contact support from the app via Settings, Support. Provide both usernames, the streak count before loss, the date and time of the last snaps and the issue. Be polite and concise. Replies may take days, and approval depends on evidence.
+## Streak Restore Feature
+In some regions Snapchat offers a one time restore option, sometimes as a paid feature within the app when a streak ends. Availability varies. Use only official in app purchases and avoid third party sites that claim to restore streaks. Never share your password.
+## What If They Say No
+Streak restore is not guaranteed. You can start a new streak, and the friendship is unaffected. Consider whether the number matters more than the conversation. Agree with your friend on a gentle plan, such as sending snaps in the morning.
+## Preventing Losses
+Send your snap early in the day, set reminders, avoid sending in the last hour, make sure you have a connection before sending and confirm that the snap shows Delivered. Use the hourglass as a trigger. For travel, keep data on or warn your friend. Do not hand your account to others to keep streaks, which risks security.
+## Streaks and Mental Health
+Streak pressure affects some young people, creating stress and obligations. Teens may feel they cannot stop. Talk about it openly and agree that missing a day is acceptable. Parents can use Family Center to see who a teen talks to. See [[social:snapchat-family-center-ghost-trail-bitmoji-ad-targeting-privacy|Family Center settings]].
+## Account Safety
+Do not give your login to anyone to maintain a streak or to use a streak service. This is a common way accounts get stolen. If your account was accessed by others, follow [[social:recover-hacked-snapchat-account-locked-guide|recovery steps]]. Use two step verification.
+## App Problems
+Update Snapchat, clear cache in settings, restart the phone and log out and in. If snaps fail to send, check connectivity, storage and permissions. See [[social:snapchat-cant-log-in-something-went-wrong-error-fix|login errors]].
+## Streaks With Groups
+Streaks are one to one. Group chats do not create streaks. If you send to a group only, no streak counts for individuals.
+## Ghost Mode and Privacy
+Ghost mode hides your location, not your snaps, and has no effect on streaks. See [[social:snapchat-ghost-mode-location-map-privacy-telemetry|location privacy]].
+## A Worked Example
+Two friends lose a 300 day streak after one of them travels with no data. They screenshot their chat, submit a request with the date and time, and get a restore. They then agree to send snaps in the morning and to warn each other before trips.
+## Common Mistakes
+Sending text, sending late, ignoring the hourglass, using third party restore sites, sharing passwords and waiting weeks to ask support.
+## Related Guides
+See [[social:snapchat-my-ai-location-memories-cloud-privacy-lockdown|privacy lockdown]] and [[social:youtube-kids-supervised-accounts-watch-history-algorithm-guardrails|supervised accounts on other platforms]].
+???
+Do chats count for streaks? :: No, only photo or video snaps sent directly.
+What is the hourglass? :: A warning that the streak is about to expire.
+Can support restore a streak? :: Sometimes, with evidence.
+Do group snaps count? :: No, streaks are one to one.
+Is streak restore paid? :: In some regions it is an in app purchase.
+Is it safe to use restore websites? :: No, they often steal accounts.
+
+=== social/x-twitter-search-suggestion-ban-reply-deboosting-explained-check-and-recover
+title: X (Twitter) Search Suggestion Ban and Reply Deboosting: How to Check and Recover
+mt: X Search Suggestion Ban and Reply Deboosting: Check Fix
+md: Understand X search suggestion bans, reply deboosting and ghost bans: how to test visibility, why accounts get limited and how to appeal or recover.
+kw: x search suggestion ban, twitter shadowban, reply deboosting, ghost ban, x visibility check, x account limited, twitter reach drop
+tags: X; Twitter; Shadowban; Reach; Account Health; Moderation
+alt: Four-stage X visibility check from testing search and replies to finding causes, adjusting behaviour and appeals
+badge: X VISIBILITY
+t1: X Search Ban
+t2: and Deboosting
+s1: Reduced visibility is rarely a ban, so test it and fix behaviours that
+s2: trigger it.
+card: Test|Visibility|Search|Replies|Logged out
+card: Cause|Triggers|Spam|Reports|Links
+card: Fix|Recover|Edit|Pause|Appeal
+dt: Checking Visibility
+dsub: Test search and replies, find causes and rebuild trust
+step: 1. Test|Search your handle and|replies logged out|Check
+step: 2. Review|Find spammy or|reported behaviour|Cause
+step: 3. Adjust|Delete, pause and|clean settings|Fix
+step: 4. Appeal|Use the form if|labelled|Request
+take: Visibility limits are signals that your content or behaviour looked risky, and most fade after you change it.
+desc: People often say they have been shadowbanned on X when posts stop getting views, replies are hidden, or the account no longer appears in search suggestions. This guide explains what the terms mean, how to test whether your handle appears in search and suggestions, how to check replies logged out, what behaviours trigger limits such as spam, mass mentions, link patterns, rapid follows, and reports, how deboosting differs from a ban, what to change, how to use the appeals form for labelled accounts, and how to recover reach over time.
+exc: Most rumours about shadowbans are wrong, and many tools for checking them are unreliable. This article gives simple manual tests, explains common causes without conspiracy theories, lists changes that restore normal visibility, shows when and how to appeal and warns about scams that promise to remove a ban for money.
+---
+An **X search suggestion ban** means your profile does not appear when people type your name in the search box, while a **reply deboost** hides your replies behind a **show more replies** link. Test by **searching your handle logged out**, viewing a thread from a **private window** and asking a friend. Causes include **spam like behaviour, reports, mass mentions, repeated links and new account activity**. Reduce risky behaviour, **delete flagged posts**, wait, and use the **appeal form** only if the account is labelled.
+## Terms Explained
+Shadowban is a loose word for any reduced visibility without a notice. Search suggestion ban: the account is not suggested. Search ban: posts do not appear in search results. Ghost ban: replies are hidden from others. Reply deboosting: replies rank low. Official enforcement notices differ and appear in your account status.
+| Term | What users see |
+| Suggestion ban | Name not in autocomplete |
+| Search ban | Posts missing from search |
+| Reply deboost | Replies hidden |
+| Suspension | Account locked |
+## Testing Without Tools
+Log out or use a private window and search your handle and a unique phrase from a recent post. Check whether your profile and posts show. Open one of your replies from a private window and see if it is visible without clicking more replies. Ask a friend who does not follow you. Third party checker websites are unreliable and may ask for your login. Do not give it.
+!fig Test, review behaviour, adjust and appeal where eligible.
+## Why Visibility Drops
+New accounts, quick bursts of follows and unfollows, many replies with the same text, repeated links to the same site, hashtags stuffing, mentions of many accounts at once, reports from users, posts with sensitive content, using automation or buying engagement all lower trust. Posting about contested topics can trigger reports. Fake or mismatched profile details also matter.
+## Distinguish Normal Fluctuation
+Reach changes with time of day, topic, algorithm adjustments and the size of your audience. A single weak post is not a ban. Compare several posts across weeks. Look at impressions in analytics for patterns.
+## Account Status and Notices
+In Settings, Your account, check for notices, and see Account status if available. If a post is labelled as limited, you may see an appeal option. Without a label there is nothing to appeal, and repeated forms do not help.
+## What to Change
+Stop mass mentions and copy paste replies. Slow down following and liking. Delete spammy or deceptive posts. Remove automation tools and revoke app access in Settings, Security, Connected apps. Reduce link repetition. Use varied content and engage thoughtfully. Add a clear profile photo and bio. Use two factor authentication.
+## Appeals
+If your account is labelled or restricted, use the Help Center form to submit an appeal, explaining that you believe an error occurred, and wait. Keep the text short and factual. Do not submit many forms or open multiple accounts, which can extend the problem. See [[social:reddit-account-suspended-appeal-guide-ban-evasion|how appeals on other platforms work]] for similar principles.
+## Premium and Visibility
+Paid subscriptions may affect reply ranking or features, but do not guarantee reach or remove limits for rule breaking. Evaluate benefits against cost.
+## Reports and Harassment
+Coordinated reports can limit an account. Block and mute abusers, use filters and document harassment. If you suspect a campaign, contact support with evidence. See [[social:stop-abusive-comments-and-dm-requests-instagram-hidden-words|filtering abuse]] for the same tactic on Instagram.
+## Scams Around Bans
+Websites and people claim to remove shadowbans for a fee or ask for login details. They are scams. Never pay, never share a password or verification code. See [[social:youtube-handle-squatting-impersonation-phishing-comment-scams|impersonation and comment scams]].
+## Recovery Timeline
+Limits that come from automated detection often lift after days or weeks of normal behaviour. Keep posting useful content, avoid the triggers and be patient. If nothing changes after a month, review security and consider whether reach is simply low.
+## Security Check
+Make sure the account is not compromised, since spam from hacked accounts causes limits. Check sessions, email, phone, connected apps and reset the password. See [[social:facebook-two-factor-code-not-received-fix-recovery-options|two factor recovery]] when codes fail.
+## Content Strategy After Recovery
+Write original posts, ask questions, reply to relevant conversations with value, share media with context and post consistently without bursts. Use fewer hashtags. Track which posts earn replies and follows.
+## A Worked Example
+A user's replies are hidden after posting the same promotional link under fifty tweets. A logged out test confirms it. They delete the repeated replies, stop the campaign, post original threads and the visibility returns within two weeks.
+## Common Mistakes
+Using sketchy checkers, paying for fixes, spamming appeals, repeating the same behaviour and assuming a political motive without evidence.
+## Related Guides
+See [[social:tiktok-videos-getting-zero-views-causes-and-fixes|low views on TikTok]] and [[social:reddit-shadowban-detection-anti-fingerprinting-audit-guide|Reddit shadowban checks]].
+???
+What is a search suggestion ban? :: Your name does not appear in search autocomplete.
+Can I check without a tool? :: Yes, search while logged out.
+What triggers limits? :: Spam like posting, reports, automation and repeated links.
+Do I need to appeal? :: Only if the account is labelled.
+Will paying remove it? :: No, those offers are scams.
+How long does recovery take? :: Often days to weeks after behaviour changes.
+
+=== social/threads-delete-account-without-deleting-instagram-deactivate-data-download
+title: How to Delete Threads Without Deleting Instagram: Deactivate, Delete Posts and Keep Your Data
+mt: How to Delete Threads Without Deleting Instagram Account
+md: Remove Threads without losing Instagram: understand deactivate versus delete, download your data first and learn what happens to posts and followers.
+kw: delete threads account, deactivate threads, threads without instagram, delete threads keep instagram, threads data download, threads privacy
+tags: Threads; Instagram; Account Deletion; Privacy; Data Export; Meta
+alt: Four-stage Threads removal from data download to deactivation or deletion, with Instagram preserved
+badge: THREADS EXIT
+t1: Delete Threads
+t2: Keep Instagram
+s1: You can deactivate or delete Threads separately, with limits tied to how
+s2: the account was created.
+card: Backup|Download|Posts|Replies|Followers
+card: Choose|Deactivate|Hide|Reversible|Keep IG
+card: Delete|Permanent|Wait period|Check link|Federation
+dt: Leaving Threads Safely
+dsub: Save your data, pick deactivate or delete and verify Instagram
+step: 1. Save|Download your Threads|information|Backup
+step: 2. Choose|Deactivate or delete|permanently|Option
+step: 3. Confirm|Check Instagram stays|active|Safe
+step: 4. Clean|Review linked data|and sharing|Privacy
+take: Deactivation hides Threads and is reversible, while deletion is permanent and has account linking limits.
+desc: Threads is tied to an Instagram login, which makes many people worry that leaving it means losing Instagram. This guide explains the difference between deactivating and deleting a Threads profile, what happens to posts, replies, likes, and followers, how to download your data first, how to delete individual posts in bulk, how federation affects content that was shared with other servers, what to check about linked data sharing between apps, and what to do if the delete option is missing or limited.
+exc: Deleting a social profile should never be a surprise. This article walks through each choice, explains how Threads and Instagram share account data, shows the exact menu paths, lists what stays after deletion, covers privacy settings that reduce cross app sharing and describes how to return later if you change your mind.
+---
+To leave Threads without losing Instagram, first **download your Threads information**, then in Threads open **Settings, Account, Deactivate or delete profile**. Choose **Deactivate Threads profile** to hide it and keep it reversible, or **Delete Threads profile** to remove posts permanently. The Instagram account stays active, though **deleting Threads removes only that profile**. If the option is missing, update the app, and check whether Threads is linked in **Accounts Center**. Review **cross app data sharing** after leaving.
+## How Threads and Instagram Connect
+Threads uses your Instagram account for login and identity. Your username, bio and followers can carry over at signup. They are separate profiles, with separate posts, but they share account infrastructure through Accounts Center.
+| Action | Effect |
+| Deactivate Threads | Hides profile and posts, reversible |
+| Delete Threads | Removes Threads data permanently |
+| Delete Instagram | May affect Threads access |
+| Unlink in Accounts Center | Stops cross app features |
+## Step One: Download Your Data
+Open Threads, Settings, Account, Your information and permissions, Download your information. Select Threads and a date range and format, such as JSON or HTML, and request the file. Download it when ready and store it safely. This keeps posts and replies you may want. See [[social:how-to-download-your-data-from-instagram-facebook-google|data download tips]].
+## Deactivate or Delete
+Deactivation hides your profile, threads, replies and likes from other people. It can be reversed by logging in again. Deleting removes them permanently, usually after a short waiting period during which logging in cancels deletion.
+!fig Save data, choose deactivate or delete, confirm Instagram and review sharing.
+## Menu Path
+In the Threads app, go to your profile, tap the menu icon, then Account, then Deactivate or delete profile. Choose the option, enter your password if asked, and confirm. If you cannot see it, update the app, or use the Instagram settings path through Accounts Center.
+## What Happens to Posts
+Deactivation hides them. Deletion removes them from your profile and from feeds, though copies may remain in reposts, quotes and screenshots. Other people's replies to your posts may stay on their profiles with the content unavailable.
+## Bulk Delete Without Leaving
+If you want a clean profile but not a full exit, delete posts individually, or use the archive feature for older posts where available. Some creators set the profile to private so that only approved followers see posts. For long histories, the interface can be slow, so work in batches.
+## Followers and Following
+Your followers and following lists disappear with the profile. If you return, you may need to rebuild. Instagram followers are not affected.
+## Federation Effects
+When fediverse sharing is on, posts may be copied to other servers. Deleting on Threads sends a delete request, but other servers may or may not honour it. Turn off sharing before leaving if you want fewer copies. See [[social:threads-fediverse-activitypub-federation-privacy-guide|federation privacy guide]].
+## Cross App Data and Tracking
+Even without Threads, Instagram and Facebook may share data for ads through Accounts Center. Review your settings and limit sharing. See [[social:instagram-threads-cross-posting-tracking-session-sharing-audit|cross posting and session sharing]] and [[social:how-to-stop-instagram-tracking-across-other-apps-web|stopping cross app tracking]].
+## If You Delete Instagram
+Deleting your Instagram account affects Threads, because Threads depends on it. If you want to keep Instagram and remove Threads, never choose Delete Instagram. For full removal, see [[social:how-to-permanently-delete-facebook-and-instagram-account-2026|permanent account deletion]].
+## Troubleshooting Missing Options
+The delete option may not appear if the app is outdated, if you are in a region with different rules or if the account is restricted. Try the web or the Instagram app settings. Check that you are logged into the right account. Contact support if it still fails.
+## Returning Later
+After deactivation you can log in again to restore. After deletion within the waiting period, logging in may cancel deletion. After full deletion you must create a new profile and cannot restore content.
+## Privacy Alternatives to Leaving
+Switch to private, restrict replies and mentions, hide likes, mute words and limit who can quote you. You can stay with fewer exposures. Check the activity status.
+## A Worked Example
+A user wants to leave Threads but keep Instagram for family photos. They download Threads data, switch off fediverse sharing, delete the profile and confirm Instagram still works. They then lower cross app data sharing in Accounts Center.
+## Common Mistakes
+Deleting Instagram by mistake, skipping the data download, leaving fediverse sharing on, assuming copies vanish instantly and not checking linked apps.
+## Related Guides
+See [[social:instagram-broadcast-channels-subscriber-privacy-audit|channels privacy]] and [[social:facebook-profile-lock-audience-selector-retroactive-post-limit-guide|audience controls]].
+???
+Can I delete Threads and keep Instagram? :: Yes, delete only the Threads profile.
+What is the difference between deactivate and delete? :: Deactivation hides and is reversible, deletion is permanent.
+Will I lose my data? :: Download it first to keep a copy.
+Do copies stay online? :: Some copies in reposts or other servers may remain.
+What if I cannot find the option? :: Update the app and use Accounts Center.
+Can I return? :: Deactivated profiles can return, deleted ones cannot.

@@ -1,0 +1,113 @@
+=== social/whatsapp-single-grey-tick-message-not-delivered-causes-fix
+desc+: A calm checklist for judging whether a block is likely is included.
+exc+: A calm checklist for judging whether a block is likely is included, without invasive tests or myths.
+lead+: Clear checks for both phones follow.
+## Reading Last Seen, Online and Profile Photo Clues
+Each of these signals can be hidden by privacy settings, so none proves a block alone. A contact who set last seen to nobody never shows it. A profile photo can be limited to contacts only, and if you are not saved in their contacts you would not see it. Taken together, a missing last seen, an old frozen profile photo and a message stuck on one tick for several days is suggestive, but still not proof. Treat it as a reason to contact the person by another route, not as a verdict. If the relationship matters, a phone call or a message from a mutual friend clears it up in a minute and avoids the awkwardness of guessing wrong.
+## Why Delivery Can Fail After a Phone Change
+When a number moves to a new device, the old device stops receiving. If the new owner has not yet verified, or if the person installed WhatsApp but never completed setup, messages queue on the server. They can also stay on one tick if the person switched to a different SIM, changed country settings or lost access to the number. If you know the person changed phones, ask whether registration is finished. Sometimes the number was recycled by the carrier after a long inactivity, which means another person may eventually receive the account setup, so avoid sending sensitive information to a number you are unsure about.
+## International Travel and Roaming
+Travellers often switch off mobile data to avoid roaming costs and rely on Wi-Fi. When they leave a Wi-Fi area, WhatsApp stops receiving, and your messages show one tick until they connect again. Airlines and remote areas create long gaps. A message stuck for a day during a trip is therefore normal. Ask them to enable roaming or an eSIM data pass if the message is urgent, and use a call or SMS for time critical needs.
+## Dual SIM, Work Profiles and Second Spaces
+Phones with dual SIM and second space features can run separate WhatsApp instances. If notifications and background data are allowed for the main instance but not for the clone, delivery works in one and fails in the other. The same applies to work profiles managed by an employer, where policies may block background activity. When a person has two installations, confirm which number they actually use and make sure both are set to unrestricted battery. See [[how-to:how-to-run-two-whatsapp-accounts-on-one-phone-dual-messenger|running two accounts safely]].
+## When to Worry About Your Own Account
+If every contact shows one tick for hours, and web pages load slowly or not at all, your connection is the issue. If web pages load fine but WhatsApp will not send, check whether WhatsApp shows a banner about connecting, update the app, clear the cache, and look at the status page of the service for outages. If you see a message about your account being restricted, follow the instructions in the app and avoid sending bulk messages. Using unofficial modified apps is a common reason for restrictions and should be removed.
+## What to Do for Urgent Messages
+Do not rely on a single messaging app for urgent or time critical information. Call the person, send an SMS, or ask someone nearby to check. For work, use an email or a ticketing system with delivery records. Keep important documents in a shared storage link, because chat attachments can be lost in transfer problems.
+=== social/whatsapp-calls-no-sound-not-ringing-voice-video-call-fix
+desc+: Tests with a friend and a hardware check are included.
+exc+: A simple test with a friend and a quick hardware check help you tell software faults from a broken microphone.
+lead+: Tests for each cause follow in order.
+## Step by Step on Android
+Open Settings, Apps, WhatsApp, Notifications, then Calls. Turn the channel on, set Importance to Urgent or High, allow sound and vibration, and choose a ringtone. Return and open Permissions to allow Microphone, Camera, Nearby devices if you use Bluetooth headsets and Phone for call integration. Open Battery and choose Unrestricted. Under Mobile data and Wi-Fi allow Background data and Unrestricted data usage. In the quick settings panel confirm that Do Not Disturb is off or that WhatsApp is on the allowed list. Finally restart the phone and test with a friend. Many manufacturers add their own Auto start and Sleeping apps lists, so also remove WhatsApp from any sleeping list.
+## Step by Step on iPhone
+Open Settings, Notifications, WhatsApp. Turn on Allow Notifications, Sounds and Badges, and set the alert style to Banners. Open Settings, WhatsApp and make sure Microphone, Camera, Background App Refresh and Mobile Data are enabled. Check Focus modes and silent switches, and see whether a Focus filter hides calls. If calls arrive on a paired watch only, check the watch notification settings. In WhatsApp, open Settings, Notifications and check the call ringtone. Update iOS and the app, restart the phone and test again.
+## Echo, Delay and Robotic Voice
+Delay and robot sounds indicate packet loss or a busy network. Move away from walls, avoid streaming on the same network, and ask the other person to do the same. If your router supports it, prioritise voice traffic or use the five gigahertz band, which is faster though shorter in range. Restart the router. For persistent issues, test with another messaging app: if that is fine, the cause may be a WhatsApp setting, but if it also stutters, the network is at fault.
+## Working With Headsets
+Wired headsets can have dirty connectors and the phone may switch to a headset microphone that is not working. Unplug and retry. For Bluetooth, forget and re pair the device, because profiles for calls differ from music profiles. Some earbuds connect for audio but not for the microphone until you switch to the call profile. Charge the earbuds, update their firmware and avoid connecting two devices at once.
+## Hardware Checks for the Microphone
+Record a voice memo with the built in recorder and play it back. If it is silent or quiet, the microphone is blocked or damaged. Check the small hole at the bottom edge of the phone, clean it with a soft dry brush and remove cases that cover it. Test the speaker with a video. Phones with several microphones for noise cancellation may have one blocked. If hardware seems at fault, a service visit is needed, but first test in safe mode on Android to rule out an app conflict.
+## Privacy and Safety Notes
+Call settings let you hide your IP address by relaying calls through WhatsApp servers, at the cost of slightly lower quality. Turn it on if you call people you do not know well. Silence unknown callers to cut spam, but check missed calls regularly. Never share a verification code that a caller asks for.
+=== social/whatsapp-web-desktop-qr-code-not-scanning-linking-failed-logged-out-fix
+desc+: Security steps for removing unknown sessions are included.
+exc+: A safety review for removing unknown sessions rounds out the guide.
+lead+: Steps for phone, computer and network follow in a sensible order.
+## Step by Step From the Phone
+Open WhatsApp, then the three dot menu on Android or Settings on iPhone, and choose Linked devices. Tap Link a device and unlock the phone if asked. Point the camera at the code. If asked to allow the camera, accept. When the connection is made, keep both screens on until chats appear. If you see Could not link device, close the screen and start again after refreshing the web page, because the code changes every few moments. If the problem repeats, log out of all linked devices and start fresh, then restart the phone.
+## Step by Step From the Computer
+Visit the official address, not a link from a message, and check that the page uses a secure connection. Let the QR code load fully. If it shows a loading wheel, press the key combination for a hard refresh, disable extensions in a private window and try again. Make sure JavaScript is on and that cookies are allowed for the site. If you use the desktop app, update it, or remove it and download the latest version from the official store, which handles updates better than installers from random sites.
+## Phone Number Linking Details
+Choose the option to link with the phone number, enter the number of the account that is on your phone, and then type the code shown on the computer into the phone notification. This method is useful for people who are on the same device, such as those using a tablet that cannot scan its own screen. The code expires quickly, so enter it promptly. Be careful that you are on the official site, because fake pages can request the same code to take over an account.
+## Why Chats Are Missing After Linking
+After linking, the computer shows recent chats first and loads older history over time. Media older than a few weeks may not load. Some chats appear empty until the phone syncs. If it seems stuck, keep the phone unlocked, on Wi-Fi and plugged in. Do not log out during the sync, because it may restart the process. If messages are still missing after a few hours, unlink and link again.
+## Troubleshooting Persistent Logouts
+Repeated logouts often mean that browser privacy features delete site data on exit, that an extension clears cookies, or that the computer's date drifts. Add an exception for the site in your privacy tool. On the phone, keep WhatsApp updated and allow background activity, since the phone must connect at least every few weeks. If the account shows a security notification, change your two step verification PIN and review linked devices. Use one browser profile for WhatsApp, rather than switching between profiles.
+## Using WhatsApp Safely on Work Computers
+Employers may monitor browsers and block access. Messages seen on a work computer may be visible to administrators and screen capture software. Keep personal chats on your own phone. If you must use a shared machine, log out from the phone in Linked devices after the session, and clear the browser data. Consider using a separate browser profile that is wiped when closed.
+=== social/whatsapp-storage-full-clean-media-forwarded-files-free-space-guide
+desc+: A monthly routine and Android and iPhone differences are included.
+exc+: A monthly five minute routine and the differences between Android and iPhone are included at the end.
+lead+: Android and iPhone differences are explained below.
+## Exporting and Archiving What You Want to Keep
+Before deleting a chat's media, decide what has lasting value. For family photos, open the media gallery inside the chat, select the items and save them to the phone gallery, then let your cloud photo service back them up. For documents such as tickets and invoices, save them to a files app or a dedicated folder in cloud storage with clear names. For whole conversations that matter, use Export chat with or without media to produce a file you can store on a computer. Check that exported files open before you delete originals, and record where you stored them so you can find them later.
+## Understanding What Backups Include
+Cloud backups can include media if you choose. Large video backups consume cloud storage as well as phone storage, so many people exclude videos from the backup. Remember that deleting media on the phone removes it from the next backup, so backups are not a long term archive. For an archive, keep separate copies. If your cloud quota is full, backups fail silently, which leads to nasty surprises when you change phones.
+## Dealing With Heavy Group Habits
+Some groups circulate dozens of videos a day. Options include muting, leaving, turning off automatic download only for that group via media visibility settings, asking admins to restrict forwarding, and encouraging link sharing. In family groups, a gentle request to use a shared album instead of posting every image works better than complaining. Keep an eye on communities with several sub groups, which can multiply the cost.
+## Using the Phone's Own Storage Tools
+Both platforms have storage managers that show app size, cache and data. On Android, Files or Settings, Storage can suggest removing large or duplicate files, and shows the app's cache, which is safe to clear. On iPhone, Settings, General, iPhone Storage lists WhatsApp with its documents and data size and recommendations. Reinstalling the app to clear space is a drastic option that requires a good backup and a working restore, so use it last.
+## When Space Still Runs Out
+If WhatsApp is no longer the problem, look at photos and videos, downloads, offline maps and streaming apps. Check for duplicate files, large game data and old backups of the phone itself. Move media to cloud storage or an external drive, and uninstall apps that you have not opened for months. If the phone has a memory card slot, use it for media but remember that WhatsApp data itself is typically kept on internal storage.
+## Preventing Future Growth
+Keep automatic download to a minimum, review Manage storage monthly, mute noisy groups, turn off save to camera roll for most chats, and use cloud links for large files. If you send big videos yourself, compress them first. Keep your phone below about eighty percent full so the system has room to work.
+=== social/whatsapp-single-grey-tick-message-not-delivered-causes-fix
+exc+: Fixes for both Android and iPhone are listed in order.
+## Quick Reference Checklist
+Confirm the clock icon is not shown, meaning the message left your phone. Open a web page to confirm your data works. Check other chats for two ticks. Wait a few hours and look again. Ask through another channel. Update the app. Check background data and battery limits on your phone and suggest the same to them. Only after all that, consider that a block is possible, and respect the person's choice if so.
+=== social/whatsapp-calls-no-sound-not-ringing-voice-video-call-fix
+exc+: Both Android and iPhone steps are given, with brand specific hints for battery managers.
+lead+: Settings for Android and iPhone are given step by step.
+## Brand Specific Battery Managers
+Some Android brands add their own power managers on top of the system ones. Look for settings called App launch, Auto start, Protected apps, Sleeping apps, Background activity or Adaptive battery, and make sure WhatsApp is allowed to run in the background and is not in a sleeping list. These controls are the most common reason that calls ring late or not at all on certain phones, even when every standard setting looks correct. After changing them, restart the phone and ask a friend to call twice, once with the screen on and once after the phone has been idle for an hour, because the second test shows whether the battery manager still freezes the app.
+## Emergency and Priority Contacts
+If you rely on certain people reaching you, add them as favourites or priority contacts in your Do Not Disturb exceptions. Those people can then ring through even in silent mode. Check the exceptions after every major system update, since updates sometimes reset them. For critical calls, also share your regular phone number, because carrier calls use a different path and do not depend on internet access or app settings.
+=== social/whatsapp-web-desktop-qr-code-not-scanning-linking-failed-logged-out-fix
+exc+: Fixes for browsers, desktop apps and networks are listed with a clear order of checks.
+lead+: Clear checks for browser, app and network follow in order.
+## Accessibility and Alternative Ways to Link
+If you cannot scan because of a damaged camera or a disability, linking with the phone number removes the need to aim at the screen. You can also zoom the browser to make the code larger or use a second device to display it. For a broken phone camera, use the number method on the same phone by opening the web page on a computer and the code entry on the phone. Screen readers can read the eight character code if you copy it. If none of these work, contact support through the app's Help menu with a clear description of the problem and your phone model.
+## Keeping Your Linked Sessions Tidy
+Review linked devices monthly, log out those you no longer use and keep the number of linked devices small. Each session is a way into your chats if the computer is compromised. Use a screen lock on the computer, install updates, and avoid browser extensions that request access to every site. A short routine reduces risk far more than any technical setting.
+=== social/whatsapp-storage-full-clean-media-forwarded-files-free-space-guide
+exc+: Differences between Android and iPhone are explained, together with a check that space was really recovered.
+lead+: Differences between Android and iPhone are noted along the way.
+## Checking That Space Was Recovered
+After cleaning, open the phone's storage screen and compare the WhatsApp figure with the earlier one. If the number has not changed, restart the phone, wait a few minutes and check again. On Android, also empty the gallery trash and the downloads folder, since deleted items sometimes wait there for thirty days. On iPhone, remember that Recently Deleted in Photos keeps items for thirty days. If the figure is still high after all of this, clear the app cache in settings on Android, or consider the backup and reinstall route on iPhone after verifying that your backup is complete and can be restored on this phone.
+## Protecting Sensitive Media
+Photos of documents, identity cards and payment receipts often sit in chats for years. Delete them after use, and store necessary copies in an encrypted vault or a password manager. Avoid sending identity documents over chat unless necessary, and use view once for sensitive photos when appropriate. Lost phones then expose less. See [[social:whatsapp-view-once-screenshot-blocking-security-physics|view once limits]] for the real protection it offers.
+=== social/whatsapp-single-grey-tick-message-not-delivered-causes-fix
+exc+: Simple checks on your own phone come first, before anything about the other person.
+## When the Recipient Is a Business or Bot Number
+Business accounts and automated numbers can show one tick for long periods if the provider has paused delivery or the number is not active. Customer support lines often reply only in office hours. If a business message stays on one tick, check the official website for another contact route and avoid sending personal information until you have confirmed that the number is genuine.
+=== social/whatsapp-calls-no-sound-not-ringing-voice-video-call-fix
+## Group Calls and Large Meetings
+Group calls need more bandwidth because every participant sends and receives streams. Limit video to people who need it, ask participants to mute when not speaking, and join from a stable network. If one person causes echo, ask them to use headphones. Group calls show who is connected, so you can see who dropped. For more than a handful of people, a dedicated meeting tool is usually more reliable.
+=== social/whatsapp-web-desktop-qr-code-not-scanning-linking-failed-logged-out-fix
+## Quick Checklist
+Official site only, large code, high brightness, correct time on both devices, phone online, latest versions, no VPN or extensions, fewer than the limit of linked devices, and a restart if scanning freezes. If you complete the list and still fail, try the phone number method and another browser, then contact support.
+## Understanding Privacy of Linked Sessions
+A linked device receives your messages, and it can send messages as you. It does not see your phone's other apps, but anyone with the computer can read chats while the session is open. End to end encryption protects messages in transit, but not on an unlocked computer. Lock your screen and log out when away.
+=== social/whatsapp-storage-full-clean-media-forwarded-files-free-space-guide
+## Quick Checklist
+Back up, open Manage storage, delete forwarded and large files, review top chats, switch auto download to Wi-Fi photos only, turn off save to camera roll where not needed, empty trash folders and restart. Then check the storage screen again, and set a monthly reminder to repeat.
+=== social/whatsapp-web-desktop-qr-code-not-scanning-linking-failed-logged-out-fix
+exc+: Camera and number based linking are both covered.
+## When Nothing Works
+If every method fails, update the operating system of both devices, remove and reinstall WhatsApp after a verified backup, and try a different network. Check whether a security app on the phone blocks the camera or overlays the screen, which can stop scanning. Contact support with screenshots of the error and the time it happened.
+=== social/whatsapp-storage-full-clean-media-forwarded-files-free-space-guide
+## Teaching Family and Group Members
+Talk to the biggest senders. Suggest sending a link to a shared album, ask them not to forward chain videos and show them how to turn off automatic downloads on their own phones. Older relatives often do not know that each forward uses storage on every recipient's device. A short explanation tends to reduce volume more than any app setting. Offer to help set up their phone once, so you do not have to repeat it.
+## Common Warning Signs
+Slow chat opening, failed backups, repeated storage warnings, the gallery refusing to save photos and apps crashing on updates are all signs that storage is almost gone. Act early, keep at least ten percent free, and avoid running with an almost full phone, which can corrupt databases and cause data loss.

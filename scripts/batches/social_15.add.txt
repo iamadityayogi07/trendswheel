@@ -1,0 +1,130 @@
+=== social/facebook-this-content-isnt-available-right-now-link-privacy-blocked-deleted-fix
+desc+: Tests that separate each cause and fixes for your own posts are included.
+exc+: It also gives a three account test, fixes for links you share yourself and advice on when to stop trying.
+lead+: Tests that separate each cause follow.
+## The Three Account Test in Detail
+Ask a friend who is connected to the owner to open the link and tell you what they see. Then ask someone unconnected to try. Finally try yourself in a private window. If the friend sees the content and others do not, the audience is limited to friends. If nobody sees it and the owner confirms it exists, the owner may have restricted a region or age group, or the post was removed by Facebook for policy reasons. If everyone but you sees it, you are blocked or restricted. Note the results with times. This simple test gives more reliable answers than guessing, and you do not need any special tools.
+## Fixing Links You Shared Yourself
+If you posted something and your friends say it is unavailable, open the post, tap the audience selector and check who can see it. For photos in albums, check the album's audience. For posts in groups, only group members can see them, and members must be allowed in. For pages, check that the page is published and not restricted by age or country. If you shared a link to an event, check whether the event is private. Test again with a friend after each change. If you want broad reach, choose Public, and think carefully about what you share.
+## Deleted Content and Memories
+When content is deleted by the owner it cannot be restored by anyone else. If you need a photo you were tagged in, ask the owner. If you want to keep something, save it at the time rather than relying on a link. The Download your information tool exports your own posts, but not other people's. Do not use third party tools that claim to bring back deleted posts. They are scams or violate privacy.
+## Restricted Accounts and Deactivated Profiles
+When someone deactivates their account, their posts, comments and profile disappear until they return. Links to their content show the unavailable message. Comments under others' posts may still show their name as unavailable. If a person was disabled for policy violations, the effect is the same. You cannot tell which case you face, and you should not try to find out through other people's accounts.
+## Mobile App Versus Desktop Issues
+Sometimes the mobile app shows the message while the browser does not. This happens when the app uses a cached version of a page, when you are signed in to a different account than you expect or when the app version is old. Check which account is active by opening the profile menu. Log out and in, clear the cache and update. On a computer, open the link in the browser where you are signed in. If you manage a page, check that you are viewing as the correct identity, since pages and profiles have different access.
+## Safe Behaviour When You Cannot See Something
+Respect that the person may have reasons for restricting access. Do not try to bypass blocks with new accounts. If you need to contact them for important reasons, use another channel or a mutual contact. If the content is about you and you think it should be visible, politely ask. If you suspect harassment, report it with screenshots instead of trying to dig for hidden content.
+=== social/messenger-cant-send-messages-stuck-sending-waiting-for-network-fix
+desc+: Fixes for Android, iPhone and the browser are included.
+exc+: It also gives separate steps for Android, iPhone and the browser, and explains encrypted chat PIN prompts.
+lead+: Steps for Android, iPhone and the browser follow.
+## Android Steps in Order
+Open Settings, Apps, Messenger and check Mobile data and Wi-Fi: allow Background data and Unrestricted data usage. Under Battery choose Unrestricted. Under Permissions allow Notifications. Clear cache from Storage. Update the app in the store. Restart the phone. If you use Messenger inside the Facebook app, apply the same settings to both. Disable any data saver or battery saver while testing. If the app still fails, uninstall and reinstall, then sign in. Remember that unsent drafts will be lost, and encrypted chats may ask to restore from your PIN.
+## iPhone Steps in Order
+Open Settings, Messenger, and enable Mobile Data and Background App Refresh. Turn off Low Data Mode for your current network under Cellular Options or Wi-Fi details. Update the app in the App Store. Restart the phone. If problems persist, offload the app, which keeps data, then reinstall. Check Screen Time restrictions that might limit the app. If you use a VPN or content filter profile, disable it for testing. Check iOS date and time. Sign out and in again only if you know your credentials.
+## Browser Steps
+Open messenger.com and sign in. If messages send, use the browser while you fix the app. If not, try another browser or clear site data. Disable extensions that modify pages. If you see a request to enter a PIN for secure storage, follow the prompt. If you cannot sign in, use the account recovery steps. Make sure your account is not restricted by checking the notifications on facebook.com.
+## Problems After Switching Phones
+New devices need to restore chats. For standard chats, history syncs from servers. For end to end encrypted chats, you need your PIN or a trusted device approval. If you did not set one, old encrypted messages may not be recoverable. Keep your PIN somewhere safe, but not in plain text in your notes. If you changed phone numbers, update them in Accounts Center so that verification codes reach you.
+## Delivered but Not Seen
+If a message shows as delivered but the other person says they did not see it, they may have notifications off, the message may be in requests or the chat may be muted. Ask them to open the app. For business pages, messages may arrive in a separate inbox. Check the Meta Business Suite if you manage a page. Avoid repeated messages that look like spam.
+## What to Do if Nothing Works
+Check for an outage on a status or news site. Try again later. Collect a screenshot of the error, your app version, device model and the time. Use the Report a problem option by shaking the phone, or the Help centre on the web. In the meantime, use another channel for urgent contact. Keep the app updated, since fixes often arrive within days of a widespread bug.
+=== social/youtube-age-restricted-video-made-for-kids-setting-appeal-fix-creator-guide
+desc+: Appeal wording and upload checklists are included.
+exc+: It also gives sample appeal wording and an upload checklist so every video starts with the right audience setting.
+lead+: Appeal wording and an upload checklist follow.
+## Sample Wording for an Appeal
+Keep it short and factual: This video is an educational tutorial for adult learners on installing home networking equipment. It does not target children, and it contains no violence or adult themes. Cartoon images appear only as examples of file formats. Please review the age restriction and the audience setting. Mention the timestamp of any scene that may have been misread and explain its context. Avoid emotional language and do not argue about policy in general. Reviews are done by trained people and automated systems, so clarity helps. After sending, wait for the result before editing again, unless you decide to remove content.
+## How YouTube Decides
+Systems check titles, descriptions, thumbnails, visuals and audio. Humans review flagged content. Age restriction can follow viewer reports or classification. Audience setting uses your declaration and also the platform's own detection. Content with characters popular with children, toys or kids songs triggers the made for kids classification. Educational content that is not directed at children, such as a science lecture, should be labelled not for kids, even if children might enjoy it.
+## Upload Checklist
+Before publishing, set the audience, choose the right category, write a title and description that match the content, avoid child directed thumbnails if the video is for adults, check for strong language or violent scenes and add context for sensitive topics. Decide whether to enable comments. After upload, review the Restrictions column and fix issues early. For channels with mixed content, consider separate channels or playlists for children and adult audiences, so that defaults are simple.
+## Handling Channel Defaults
+Under Settings, Upload defaults, check the default audience. If your channel is mostly for adults, choose not made for kids and review individual uploads. If your channel is for children, choose made for kids by default and avoid adult topics. Mixed channels should set the audience each time, and keep a record of decisions. Wrong defaults cause repeated mistakes across many videos. Review them every few months.
+## Regulatory Background
+Child privacy laws in several countries require platforms and creators to protect children's data. Incorrect labels can lead to penalties for creators in some cases. YouTube provides guidance, but it is your responsibility to label correctly. If you are unsure, read the official audience guidance, and consider legal advice if your channel is commercial and your content could be seen as directed at children.
+## After Fixing the Label
+Give time for the system to apply changes. Check that comments return, that personalised ads resume where allowed and that notifications work. Share the video again if it lost momentum, but do not spam. Review analytics to see if reach recovers. If it does not, check whether another issue such as copyright or a community guideline notice limits the video. See [[social:youtube-ad-tracking-brand-accounts-sponsor-privacy-isolation|ads and sponsorship privacy]].
+=== social/facebook-friend-request-limit-cant-add-friends-temporarily-blocked-fix
+desc+: A recovery plan and safer growth options are included.
+exc+: It also gives a week by week recovery plan and safer ways to grow a community, brand or business audience.
+lead+: A week by week recovery plan follows.
+## A Recovery Plan Week by Week
+Week one: cancel old requests, stop sending any new ones, change your password, check login sessions and read any notices. Use Facebook normally by reading, commenting and posting. Week two: if the block has ended, send no more than two or three requests per day to people you know well. Accept incoming requests only from people you recognise. Week three: increase gradually to five a day if they are accepted. Join communities you care about and interact with posts. Week four: review your profile, update photos and information, and see whether acceptance is high. If you get another block, pause for longer and reduce volume.
+## How Facebook Judges Behaviour
+Facebook compares your actions with typical patterns. People normally send a few requests to people they know. Sending many to strangers, joining groups and adding all members quickly, or repeating the same pattern day after day looks like spam. Reports from recipients weigh heavily. A high rate of ignored or declined requests signals that you are not connected to those people. Quality matters more than quantity.
+## Using Groups and Pages Properly
+Groups are better for community building. Invite people with a link and let them join. Post useful content and moderate. Pages allow unlimited followers and let you run ads and use analytics. If you manage a business, use a Page for customers and a profile for friends and family. Link them through posts. Do not add all customers as friends, because that triggers limits and mixes private and professional life.
+## Privacy When You Have Many Friends
+A large friend list exposes your posts and photos to many people. Review audiences, use friend lists to separate groups and restrict old posts. See [[social:facebook-shadow-profile-off-meta-tracking-purge-guide|tracking and data controls]]. Remove people you do not know. Beware of friends of friends who are scammers. A smaller, real network is safer than a huge one.
+## Scams Around Friend Requests
+Cloned accounts of your real friends ask you to accept and then ask for money or share phishing links. Check whether you are already friends with the real person. Message the real person on another channel. Report and block the clone. If someone clones your profile, tell your friends and report the account. Never share verification codes with people who contact you through Facebook.
+## When the Block Lasts Too Long
+If a restriction lasts beyond the period stated, or if you cannot do other basic actions, check Support Inbox and the Help centre. Use the review option once. If your account is also logged out or asks for verification, follow the instructions. Do not create new accounts to evade, since that may cause permanent action. Keep identity documents ready in case the system asks to verify who you are.
+=== social/facebook-this-content-isnt-available-right-now-link-privacy-blocked-deleted-fix
+exc+: A quick reference table explains what each possible test result means, so you can decide in minutes.
+## Quick Reference Table of Results
+If a link fails for everyone, assume deletion or a platform removal. If it works only for friends of the owner, the audience is set to friends. If it works for everyone except you, a block or restriction applies to your account. If it works in the browser but not in the app, clear the cache and update. If it works while logged out but not when logged in, your account may be restricted or the owner blocked you. If the link arrived in a chat and fails everywhere, it may have been expired or malformed. Keep this list in mind and you can identify most causes within five minutes.
+## Business Pages and Ad Links
+Marketers often see this message when a post link is shared before a page is published, or after a page changes its country restrictions. Ads that point to deleted posts also fail. Check the page visibility settings, run a test from a clean browser and from another country if you serve international audiences. If you run ads, review the ad preview and the destination links. Keep a log of campaigns and the links used, so that broken links are replaced quickly. Customers who meet the message may assume the business has closed.
+## Recovering Your Own Content
+If your own post disappeared, check Activity log to see if it was removed or archived. Check Support Inbox for policy notices. If the content was removed in error, request a review. If you deleted it by mistake, check Recently deleted, where items stay for a limited time, and restore them. Download your information regularly so you have copies of photos and posts.
+=== social/messenger-cant-send-messages-stuck-sending-waiting-for-network-fix
+exc+: Group chat limits and business page inboxes are covered too.
+lead+: Group chat limits and business inboxes are covered below.
+## Preventing Future Sending Problems
+Keep the app updated, leave a few gigabytes of free storage, avoid battery savers that freeze the app, set up your encrypted chat PIN and write it down in a safe place, keep your password manager updated and review login activity monthly. When travelling, check that roaming or local data works before relying on messaging. Avoid installing modified versions of Messenger, which break encryption and may get your account blocked. If you manage a business page, use official tools for messaging customers and respect response time expectations.
+## Spam Detection and Message Content
+Messages that contain many links, repeated text sent to many people or phrases common in scams may be blocked automatically. If a message fails only when it contains a link, try sending the text first and the link later, or use a shorter link from a trusted source. Avoid chain messages and mass forwards. If your account has been flagged as spam, you may see that messages are limited. Slow down, follow the platform's community standards and wait for the restriction to lift.
+## Using Secure Features Safely
+Disappearing messages, chat locks and secret conversations are available in some versions. These add privacy but can also confuse recovery after a device change. Keep in mind that deleted messages cannot be recovered by support. Do not share your PIN or codes. If a person asks you to move the conversation to another app for a payment, treat it as suspicious.
+=== social/youtube-age-restricted-video-made-for-kids-setting-appeal-fix-creator-guide
+exc+: Common mistakes with defaults are listed.
+lead+: Common mistakes with channel defaults are listed below.
+## Educational, Documentary and Artistic Context
+Content that touches on sensitive topics may remain unrestricted when it has clear educational, documentary, scientific or artistic value and is presented responsibly. Add context in the title, the description and the first seconds of the video, for example a short note that the video discusses historical events for educational purposes. Avoid shock thumbnails and clickbait, which can push reviewers to restrict content. Provide sources in the description. Context does not guarantee approval, but it helps reviewers understand your purpose.
+## Frequent Questions From Creators
+Can I change a video from made for kids later? Yes, edit the audience setting, though YouTube may still override it. Does age restriction affect the whole channel? Not normally, but repeated problems may affect channel standing. Can viewers watch age restricted videos without an account? No, they must sign in and meet the age requirement. Are Shorts treated differently? The same rules apply. Will a label change delete comments? Turning on made for kids removes existing comments for that video, so be careful.
+## Monetisation and Advertisers
+Advertisers prefer content suitable for all audiences. Age restricted content may earn limited ads, and made for kids content cannot use personalised ads. If your channel depends on ad revenue, think about topics and presentation. Diversify with memberships, sponsorships and merchandise that suit your audience. Keep records of messages from reviewers in case of disputes, and plan a content mix that stays within guidelines.
+=== social/facebook-friend-request-limit-cant-add-friends-temporarily-blocked-fix
+exc+: Group tactics and cloned profile scams are covered too.
+lead+: Group tactics and cloned profiles are covered below.
+## Understanding Pending Requests and Acceptance
+Your acceptance rate is a hidden signal. Imagine you send one hundred requests and only ten are accepted. The system may conclude that you contact people who do not know you. Cancel unanswered requests after a couple of weeks, so the ratio improves. Send requests to people you have talked to, met or worked with, and consider messaging them first to say who you are. For community or business contacts, a follow is less intrusive and does not count the same way.
+## Special Situations
+Rebuilding after a hack or deleted account: add old friends gradually and tell them that you are back. Changing jobs or moving cities: add new colleagues slowly after meeting them. Large events: use an event page and group instead of adding attendees. Students: join class groups and add classmates you know. Public figures: use a page and a public profile with follow, not a flood of friend requests.
+## Account Health Checklist
+Complete profile with a real name and photo. Verified phone and email. Two factor authentication on. Few reports. Normal activity patterns. No third party apps with broad permissions. Updated app. Review Settings, Security and login monthly. Check Apps and websites and remove anything you do not use.
+## Alternatives When You Hit the 5,000 Limit
+Switch your profile to professional mode to allow unlimited followers, move your public content to a Page, or remove inactive friends. Use lists and audience settings to keep personal posts private. When you remove friends, you can still follow them. Plan the transition and tell your audience where to find you. Keep your friends for people you really know.
+=== social/messenger-cant-send-messages-stuck-sending-waiting-for-network-fix
+exc+: A short checklist and tips on late deliveries are included for quick reference.
+## Quick Checklist
+Connection tested on two networks. VPN off. Background data and battery unrestricted. App updated. Cache cleared. Browser version tested. Date and time automatic. Storage free. Chat PIN ready. No pending security notices on facebook.com. If every item passes and the problem remains for all chats, report it with screenshots, and use another messaging channel until it is fixed.
+## Why Messages Sometimes Send Late
+When a phone regains a weak connection, queued messages may send in bursts. Messenger retries automatically, and a message may show as sending for minutes. If the signal is very poor, move to a better spot. Avoid sending the same message several times, which creates duplicates. If a message fails and you delete it, the person will not see it. Wait for a clear failure state, then retry once.
+=== social/youtube-age-restricted-video-made-for-kids-setting-appeal-fix-creator-guide
+exc+: Channel defaults and bulk editing steps are explained for larger libraries.
+## Step by Step: Changing Audience on Many Videos
+Open Studio, Content, tick the videos you want to change, choose Edit, then Audience, and select the correct option. Confirm. For large libraries, filter by restrictions to find the affected videos first. Process in batches so you can check results. After the change, review a sample to make sure that comments and features behaved as expected. Keep a note of videos that YouTube overrides, and consider appeals for those that you can justify. For future uploads, change your upload default so you do not repeat the work.
+=== social/facebook-friend-request-limit-cant-add-friends-temporarily-blocked-fix
+exc+: Simple routines for outreach and what to avoid during a block are given.
+## What Not to Do During a Block
+Do not try to bypass the restriction by using a second account, a different device or a VPN, because those look like evasion. Do not post complaints that repeat the same text across groups. Do not buy accounts or friends. Do not give your password to services that claim to lift blocks. Use the time to improve your profile, create content and strengthen your security. Most restrictions end by themselves when your behaviour looks normal again, and patient users recover fastest.
+## Examples of Good Outreach
+Send a request after meeting someone, with a short message saying where you met. Use a Page for your shop and invite customers to like it. Run a group for your neighbourhood, and approve members carefully. Share a public post and ask people to follow you. For old classmates, connect through a school group first. These natural approaches build trust and reduce reports, and they build a more useful network than a mass of cold contacts.
+=== social/messenger-cant-send-messages-stuck-sending-waiting-for-network-fix
+## Getting Help From the Recipient
+Ask the other person to check their message requests, spam folder and notification settings. If they changed phone number or account, they may be using a new profile. If they deactivated the account, messages will not deliver. Share a screenshot of the failure with them so they understand what you see.
+=== social/youtube-age-restricted-video-made-for-kids-setting-appeal-fix-creator-guide
+## Monitoring After Changes
+Check the video's analytics after a week. Compare impressions and watch time before and after the label change. Look at comments and engagement. If numbers remain low, the cause may be the topic or title, not the label. Update the thumbnail and description with clear, honest language. Add the video to a relevant playlist and share it with your community. Keep a short log of changes so you can learn which actions work for your channel.
+## Preparing for Policy Changes
+Rules on child safety and advertising change over time. Subscribe to the official creator updates, read emails from YouTube and check the Help centre when new rules appear. Review your older videos periodically and fix labels that no longer fit. A calm, regular review keeps your channel safe and avoids surprises in revenue and reach.
+=== social/facebook-friend-request-limit-cant-add-friends-temporarily-blocked-fix
+## Quick Summary
+Cancel old requests, pause, secure the account, wait out the block, then send only a few requests a day to people you know. Use Follow, Pages and groups for reach. Keep your profile complete and honest, and avoid tools that automate adding friends. If a restriction seems wrong, request one review and be patient.
+## Explaining a Block to Friends and Customers
+If friends notice you cannot accept or send requests, tell them that Facebook is limiting your account for a while and give them another way to reach you, such as a phone number, a Page or email. For customers, post a notice on your Page with contact options. Keeping communication open reduces frustration and protects your reputation while the limit lasts.

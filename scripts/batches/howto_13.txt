@@ -1,0 +1,373 @@
+=== how-to/how-to-fix-chrome-err-connection-reset-err-ssl-protocol-error-windows-11-antivirus-proxy-fix
+title: How to Fix Chrome ERR_CONNECTION_RESET and ERR_SSL_PROTOCOL_ERROR on Windows 11: Proxy, Antivirus, Date and QUIC Fixes
+mt: Fix Chrome ERR_CONNECTION_RESET and ERR_SSL_PROTOCOL_ERROR
+md: Fix Chrome ERR_CONNECTION_RESET and ERR_SSL_PROTOCOL_ERROR: check the date, proxy, antivirus HTTPS scanning, VPN, QUIC and DNS, then reset the network stack.
+kw: err_connection_reset, err_ssl_protocol_error, chrome connection was reset, ssl protocol error fix, disable quic chrome, proxy settings windows, antivirus https scanning
+tags: Chrome; ERR_CONNECTION_RESET; ERR_SSL_PROTOCOL_ERROR; Networking; Windows 11; Troubleshooting
+alt: Four-stage browser connection fix from checking the date and proxy to antivirus scanning, QUIC and network reset
+badge: CHROME ERRORS
+t1: Fix Chrome Connection
+t2: Reset and SSL Errors
+s1: Check the clock, proxy, antivirus scanning and QUIC, then reset the network
+s2: stack.
+card: Date and Proxy|Check|Clock|Proxy|VPN
+card: Antivirus|Disable|HTTPS scan|Web shield|Test
+card: Network|Reset|DNS|Winsock|QUIC
+dt: Fixing Connection Resets
+dsub: Check basics, security software, browser features and network reset
+step: 1. Basics|Fix the date and turn|off proxy and VPN|Clock
+step: 2. Security|Pause HTTPS scanning|in antivirus|Scan
+step: 3. Browser|Disable QUIC and clear|data|Chrome
+step: 4. Network|Flush DNS and reset|Winsock|Reset
+take: These errors mean the secure connection was cut off by something between you and the site, often a proxy or security tool.
+desc: ERR_CONNECTION_RESET and ERR_SSL_PROTOCOL_ERROR appear when Chrome cannot complete a secure connection, and the cause is often local rather than the website. This guide explains how to check the date and time, turn off proxy settings, pause VPNs and antivirus HTTPS scanning, disable the QUIC protocol, clear browsing data and extensions, switch DNS servers, flush the DNS cache, reset Winsock, check router and MTU problems, test other devices to separate site faults from local ones, and read certificate details.
+exc: A reset connection is frustrating because Chrome gives little detail. This article explains what each error means, helps you decide whether the problem is the site, your network or your computer, then lists fixes in a sensible order with menu paths and commands, so you can restore secure browsing without reinstalling anything.
+---
+**ERR_CONNECTION_RESET** means the connection was cut off, and **ERR_SSL_PROTOCOL_ERROR** means the secure handshake failed. Check that the **date and time are correct**, **turn off any proxy**, **pause VPN and antivirus HTTPS scanning**, **disable the QUIC protocol** in Chrome flags, **clear browsing data**, **change DNS** and run **netsh winsock reset**. Test the site on another device or network to see whether the fault is yours or the website's.
+## What the Errors Mean
+A reset means something closed the connection abruptly: the server, a firewall, a proxy, your antivirus or your router. A protocol error means the secure handshake could not complete, often because of a wrong clock, a blocked protocol or interference. See [[tech:tls-handshake-certificate-chain-session-resumption-explained|how the TLS handshake works]] for the details.
+| Error | Typical cause |
+| ERR_CONNECTION_RESET | Proxy, firewall, antivirus, router |
+| ERR_SSL_PROTOCOL_ERROR | Wrong date, scanning, QUIC |
+| Only one site fails | Site or certificate fault |
+## Decide Whether It Is the Site
+Open the site on your phone using mobile data and in another browser. If it fails everywhere, the site may be down. If it works elsewhere, the problem is on your computer or network. This saves a lot of time.
+## Check the Date and Time
+A wrong clock breaks certificates. Open Settings, Time and language, Date and time, turn on automatic time and sync now, and check the time zone. Then reload.
+## Turn Off Proxy Settings
+Open Settings, Network and internet, Proxy, and turn off automatic detection and any manual proxy unless your workplace requires one. Malware sometimes sets proxies. If you use a proxy for work, ask the administrator.
+!fig Check the clock and proxy, pause scanning, disable QUIC and reset the network.
+## VPN and Security Software
+Disconnect the VPN and try again. Open your antivirus settings and look for HTTPS scanning, web shield or SSL inspection, and pause it. Security tools that intercept encrypted traffic can break connections. If pausing fixes it, update the tool or add the site to exceptions. Do not leave protection off.
+## Disable QUIC in Chrome
+Open chrome://flags, search for QUIC and set Experimental QUIC protocol to Disabled, then relaunch. QUIC runs over UDP and some networks and firewalls block or break it. If disabling helps, your network is interfering.
+## Clear Browsing Data and Test Extensions
+Open the clear data page, choose cached images and cookies and clear them. Open an incognito window, which disables most extensions, and test. If the site works there, disable extensions one by one. Ad blockers and security extensions are common culprits. See [[how-to:how-to-fix-chrome-aw-snap-status-access-violation-out-of-memory-crashes|Chrome crash fixes]].
+## Change DNS Servers
+Open the network adapter properties, choose Internet Protocol Version 4 and enter DNS servers from a reputable public provider, or use automatic settings if you changed them. Flush the cache afterwards. See [[how-to:how-to-fix-dns-probe-finished-nxdomain-chrome|DNS fixes]] for more detail.
+## Flush DNS and Reset Winsock
+Open the terminal as administrator and run ipconfig with flushdns, then netsh winsock reset, then netsh int ip reset, and restart. These commands clear cached records and repair network settings that malware or software may have damaged.
+## Router and Network Problems
+Restart the router. Try another network such as a phone hotspot. If it works there, the router, the provider or a filter is the cause. Check parental controls and DNS filtering on the router, and update its firmware. An MTU mismatch can break secure connections, so ask your provider about the correct value if problems persist.
+## Check the Hosts File
+Open the hosts file in the drivers folder and look for lines that point the site to a wrong address. Remove suspicious entries. Malware or old test settings may have left them.
+## Check for Malware
+Run a full scan with a trusted security tool and an on demand scanner. Reset Chrome settings from the advanced section if you see unwanted changes. See [[how-to:how-to-detect-hidden-spy-apps-parental-trackers-android|spyware checks on phones]] for the mobile side.
+## Certificate Details
+Click the warning area and view the certificate. Look at the issuer and dates. If the certificate is expired or issued for a different site, the website needs fixing. Do not bypass warnings on banking or login pages.
+## Business and School Networks
+Managed networks use filters and inspection that may reset connections to certain sites. Ask the administrator for an exception. Do not install unknown certificates or bypass rules.
+## Reinstall or Reset Chrome
+Reset settings to default in Chrome's advanced section. If problems continue, uninstall and install the latest version, keeping your profile backed up through your account.
+## A Worked Example
+A user sees ERR_SSL_PROTOCOL_ERROR on every site after installing antivirus software. They pause HTTPS scanning, the pages load, so they update the antivirus and enable its Chrome extension instead of scanning, and the errors disappear.
+## Common Mistakes
+Ignoring the clock, leaving a proxy enabled, disabling protection permanently and clicking through certificate warnings.
+## Related Guides
+See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]] and [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|MTU and slow Wi-Fi]].
+???
+What does ERR_CONNECTION_RESET mean? :: The connection was closed abruptly by something on the path.
+Is my computer infected? :: Not necessarily, but scan to be sure.
+Should I disable QUIC? :: Try it, since some networks break it.
+Why does it work on mobile data? :: Your router or provider may be interfering.
+Can the date cause SSL errors? :: Yes, a wrong clock breaks certificates.
+Is it safe to proceed past warnings? :: Not on login or payment pages.
+
+=== how-to/how-to-fix-android-insufficient-storage-available-error-play-store-install-failed-clear-cache
+title: How to Fix Android Insufficient Storage Available Error When Space Is Free: Play Store Install and Update Failures
+mt: Fix Android Insufficient Storage Error When Space Is Free
+md: Android says insufficient storage but space is free? Clear Play Store and system cache, remove app leftovers and fix cache partition and SD card issues.
+kw: insufficient storage available android, play store insufficient storage, app not installing storage error, clear cache android, move apps to sd card, android storage full but free space, download manager cache
+tags: Android; Storage; Play Store; Insufficient Storage; Troubleshooting; Cache
+alt: Four-stage Android storage fix from checking real free space to clearing Play Store data, removing leftovers and reducing system cache
+badge: ANDROID STORAGE
+t1: Fix Insufficient
+t2: Storage on Android
+s1: Free real space, clear Play Store data and remove leftovers when the error
+s2: appears with space free.
+card: Real Space|Check|Settings|Big files|Cache
+card: Play Store|Clear|Cache|Data|Updates
+card: Leftovers|Remove|Old APKs|Failed files|Media
+dt: Fixing the Storage Error
+dsub: Check space, clear the store, remove leftovers and reboot
+step: 1. Check|See real free space and|large files|Space
+step: 2. Clear|Clear Play Store and|download data|Cache
+step: 3. Remove|Delete old installers|and partial files|Leftovers
+step: 4. Reboot|Restart and retry the|install|Retry
+take: The error often appears because installs need extra temporary space, or because the store's cache is corrupted.
+desc: The insufficient storage available error can appear even when Settings shows gigabytes free, because installing an app needs temporary space for the download, the unpacked files, and the old version. Corrupted Play Store data, failed partial downloads, and a crowded system partition also trigger it. This guide shows how to check real free space, clear Play Store, Download Manager, and Google Play services cache, uninstall updates, remove app leftovers, free space safely, handle SD cards, use the Files tool, and know when a factory reset is not needed.
+exc: This error confuses people because the numbers do not match. This article explains why Android needs more space than the app size, gives a stepwise cleaning order that does not delete your photos, shows how to clear store related data safely, covers SD card and internal storage issues and lists final options when nothing else works.
+---
+When Android says **insufficient storage available** with space free, open **Settings, Apps, Google Play Store, Storage** and **clear cache and data**, do the same for **Download Manager** and **Google Play services**, free at least **two to three times the app size**, delete **old installers and partial downloads**, and **restart**. If the error continues, **uninstall updates** of the Play Store and reinstall them. Move media to cloud or a computer.
+## Why the Error Appears With Free Space
+An installation needs room for the download, the extracted files and the existing version during the update, so it may need two or three times the size of the app. The system also keeps reserve space. Corrupted cache and partial files can also confuse the check.
+| Cause | Fix |
+| Less than needed temporary space | Free more space |
+| Corrupted store data | Clear Play Store data |
+| Failed partial downloads | Delete leftovers |
+| Full cache partition | Clear system cache |
+## Check Real Free Space
+Open Settings, Storage and look at the numbers. Aim for several gigabytes free before installing large apps or games. If it shows less than you expect, tap the categories to see what uses space. See [[how-to:how-to-clear-system-storage-other-cache-android|clearing system storage and cache]] for details.
+## Clear Play Store Data
+Open Settings, Apps, Google Play Store, Storage and cache, and choose Clear cache first. If the error continues, choose Clear storage or Clear data. You will need to sign in again if prompted, but your apps remain. Repeat for Google Play services and Download Manager, which may be hidden under system apps.
+!fig Check space, clear store data, remove leftovers and reboot.
+## Uninstall Play Store Updates
+In the Play Store app info, open the three dot menu and choose Uninstall updates, then open the store again to let it update. This replaces a corrupted version. Restart the phone afterwards.
+## Remove Old Installers and Partial Files
+Open the Files app and look at Downloads for old installers, large videos and duplicate files. Delete unused ones. Also search for files with extensions that indicate unfinished downloads. Empty the recycle bin or trash in the Files app and gallery, which may hold deleted items for days.
+## Free Space Quickly and Safely
+Back up photos to cloud storage or a computer, then remove them from the phone. Clear messaging app media, such as WhatsApp videos and status files. See [[social:whatsapp-storage-full-clean-media-forwarded-files-free-space-guide|WhatsApp storage cleanup]]. Uninstall apps you do not use. Use the built in storage cleaner for cache and junk, but avoid unknown cleaner apps.
+## Clear App Caches
+Cache is safe to remove. In Settings, Apps, choose the largest apps by size and clear cache. For browsers and social media, caches can reach several gigabytes. Do not clear data for apps with unsynced content.
+## SD Card and Adoptable Storage
+If apps install to an SD card, a faulty card can cause errors. Check that the card is mounted and healthy. Some phones can move apps to the card, but not all apps support it. Format a bad card only after backing up. See [[how-to:how-to-fix-sd-card-raw-filesystem-write-protected-without-formatting|SD card problems]].
+## Clear the Cache Partition
+On some phones, boot into recovery and choose Wipe cache partition. This clears system cache without deleting your data. Steps vary by maker, so check your model. Newer phones do not offer this option.
+## Check Account and Date Settings
+A wrong date and a stuck account sync can break store operations. Set automatic date and time and make sure your Google account is signed in. Remove and add the account again if needed, after backing up data.
+## Update and Restart
+Install system updates, since bugs in storage handling are fixed regularly. Restart the phone to release locked files. Try installing in safe mode if you suspect a third party app interferes.
+## App Specific Issues
+Large games need extra download data after installation. Make sure there is space for both. Some apps cannot move to external storage. If an update fails, uninstall the app, restart and install again, if you have backed up its data.
+## When Storage Is Really Failing
+If the phone is old and the storage seems to shrink, flash memory may be wearing out. Back up everything and consider replacing the device. Run the manufacturer's diagnostics if available.
+## Factory Reset as a Last Resort
+Only after backup and after trying everything else, reset the phone. Restore apps from your account and check space afterwards. Most cases do not need this step. See [[how-to:how-to-fix-android-bootloop-without-data-loss-recovery-fastboot|boot problems]] if the phone behaves oddly after changes.
+## A Worked Example
+A user sees the error while updating a game with seven gigabytes free. They clear Play Store cache and data, delete a large video folder and old installers, free ten gigabytes in total and restart. The update completes.
+## Common Mistakes
+Trusting the free space number alone, installing cleaner apps from unknown sources, wiping data for important apps and ignoring SD card errors.
+## Related Guides
+See [[how-to:how-to-fix-google-play-store-download-pending-error-android|Play Store pending fixes]] and [[how-to:how-to-fix-android-apps-keep-crashing-webview-update|app crash fixes]].
+???
+Why does it say insufficient storage with free space? :: Installs need temporary space and cache may be corrupted.
+Will clearing Play Store data delete my apps? :: No, it resets the store only.
+How much space do I need? :: Two to three times the app size is a safe rule.
+Can an SD card cause it? :: Yes, a faulty card can.
+Should I use cleaner apps? :: Prefer the built in tools.
+Do I need a factory reset? :: Rarely.
+
+=== how-to/how-to-fix-iphone-cannot-verify-server-identity-email-certificate-mail-ios
+title: How to Fix iPhone Cannot Verify Server Identity: Mail Certificate Warning, Wrong Date and Account Settings
+mt: Fix iPhone Cannot Verify Server Identity Mail Certificate Error
+md: Fix the iPhone Cannot Verify Server Identity message in Mail: check the date, correct server settings, review the certificate and re add the account.
+kw: cannot verify server identity iphone, iphone mail certificate error, ios mail ssl error, email server certificate warning, imap smtp settings iphone, trust certificate ios
+tags: iPhone; iOS; Mail; Certificates; Email Settings; Troubleshooting
+alt: Four-stage iPhone mail fix from checking date and network to server names, certificates and re adding the account
+badge: IPHONE MAIL
+t1: Fix Cannot Verify
+t2: Server Identity
+s1: Check the date and network, correct server settings and handle the
+s2: certificate safely.
+card: Basics|Check|Date|Network|Update
+card: Settings|Verify|Server name|SSL|Ports
+card: Certificate|Review|Trust|Issuer|Expiry
+dt: Fixing the Warning
+dsub: Check basics, correct server names, review the certificate and re add
+step: 1. Basics|Fix date and test on|cellular data|Clock
+step: 2. Server|Use the exact mail|server names|Names
+step: 3. Review|Check the certificate|details|Cert
+step: 4. Re add|Remove and add the|account again|Account
+take: The warning means the server certificate does not match the name your phone expects, so check names and dates first.
+desc: The message Cannot Verify Server Identity appears in the Mail app when the certificate presented by your email server does not match the server name, has expired, is not trusted, or is intercepted by a network filter. This guide explains how to check the date and time, test on cellular data, correct incoming and outgoing server names, ports, and SSL settings, review certificate details, decide whether to trust a certificate, remove and add the account, update iOS, and contact your provider or administrator when the server itself is at fault.
+exc: Tapping Continue on a certificate warning can expose your email to interception, so it deserves care. This article explains what the message means, how to find out whether the problem is your phone, your network or the mail server, how to correct settings safely and when it is appropriate to trust a certificate, with steps for personal and company accounts.
+---
+**Cannot Verify Server Identity** means the **mail server's certificate** does not match the **server name**, has **expired** or is **not trusted**. Check that the **date and time are automatic**, test on **cellular data** to see whether Wi-Fi is interfering, confirm the **exact incoming and outgoing server names and ports**, and **remove and re add the account**. Only choose **Details and Trust** if you know the server, since trusting an unknown certificate can expose your mail.
+## What the Warning Means
+When Mail connects, the server presents a certificate that proves its identity. If the name on it differs from the server you typed, if it is expired or if it was issued by an unknown authority, iOS warns you. See [[tech:tls-handshake-certificate-chain-session-resumption-explained|how certificates are checked]] for the background.
+| Reason | Fix |
+| Wrong server name | Correct the setting |
+| Expired certificate | Provider must renew |
+| Wrong date on phone | Set automatic time |
+| Network interception | Try cellular data |
+## Check the Date and Network
+Open Settings, General, Date and Time and turn on Set Automatically. Then test Mail on cellular data with Wi-Fi off. If the warning disappears, your Wi-Fi network, router filter or captive portal is interfering. Try another network.
+## Verify Server Names
+Open Settings, Mail, Accounts, select the account, then the account name and Advanced or the server settings. Compare the incoming and outgoing server names with those given by your provider. A common mistake is using a generic name such as mail followed by your domain while the certificate is issued for the hosting company's server name. Use the exact names the provider lists.
+!fig Check the clock, confirm server names, review the certificate and re add the account.
+## Ports and SSL Settings
+Typical secure settings use IMAP on port 993 with SSL and SMTP on port 465 or 587 with the right security type. Use the values from your provider. Wrong port and security combinations cause failures.
+## View the Certificate
+When the warning appears, tap Details to see the certificate. Check the name, issuer and expiry date. If the name does not match your provider's server, do not trust it. If the certificate is expired, contact the provider rather than trusting it.
+## When Trusting Is Acceptable
+For a company mail server with a private certificate, the administrator may tell you to trust it or to install a profile. For personal accounts at large providers, you should not need to trust anything manually. If you trust a certificate by mistake, remove the account and add it again.
+## Remove and Add the Account
+Go to Settings, Mail, Accounts, tap the account and choose Delete Account, which removes the copy from the phone but not the mailbox on the server. Restart the iPhone, then add the account again using automatic setup or manual settings. See [[how-to:fix-imessage-facetime-activation-waiting-error-iphone|activation and account fixes]] for related account problems.
+## Update iOS
+Install the latest iOS update, since certificate stores and Mail fixes arrive with updates. Check Settings, General, Software Update. Restart afterwards.
+## Wi-Fi Filters and Public Networks
+Public Wi-Fi may intercept secure connections or require a login page. Open a browser and sign in to the network. Avoid checking email on untrusted networks. A VPN may help, but some VPNs also break certificates, so test both ways.
+## Antivirus and Content Filters
+Some security apps and profiles inspect traffic. Remove configuration profiles you do not recognise in Settings, General, VPN and Device Management. Work profiles may add certificates by design.
+## Server Side Problems
+If many users see the warning, the server certificate may have expired or been misconfigured. Test the server from a computer using a mail client, or ask the provider. Company administrators must renew and install the chain correctly.
+## Exchange and Microsoft 365 Accounts
+For work accounts, use autodiscover settings, and do not type server names manually unless told. If the warning appears, contact the administrator, since the certificate may be missing intermediates.
+## Custom Domain Email
+If you host email with your own domain, use the server name from the hosting provider and make sure the certificate covers it. A certificate for your website may not cover the mail server name.
+## Keep Mail Safe
+Use app specific passwords or two factor authentication where available. Do not click links in unexpected emails. See [[how-to:how-to-enable-whatsapp-gpay-upi-screen-share-fraud-protections-india|safety settings for payments]] and similar scams.
+## A Worked Example
+A user sets up email for a custom domain and sees the warning. The certificate lists the hosting company's server name. They change the server name in Mail to match, the warning disappears and the account syncs.
+## Common Mistakes
+Tapping Continue without reading the details, trusting unknown certificates, using the wrong server name and ignoring the date settings.
+## Related Guides
+See [[how-to:how-to-fix-outlook-keeps-asking-for-password-repeatedly-modern-authentication-credential-manager|Outlook password prompts]] and [[tech:email-delivery-smtp-imap-mx-records-explained|how email delivery works]].
+???
+What does cannot verify server identity mean? :: The server certificate did not pass checks.
+Should I tap Continue? :: Only if you know and trust the server.
+Why does it only happen on Wi-Fi? :: The network may intercept connections.
+Will deleting the account delete my email? :: No, the mailbox stays on the server.
+Can a wrong date cause it? :: Yes.
+Who can fix an expired certificate? :: The mail provider or administrator.
+
+=== how-to/how-to-fix-windows-11-default-apps-reset-class-not-registered-error-file-associations
+title: How to Fix Windows 11 Default Apps Resetting and the Class Not Registered Error: File Associations and Repair
+mt: Fix Windows 11 Default Apps Reset and Class Not Registered
+md: Fix Windows 11 default apps that reset, files opening in the wrong program and the Class Not Registered error with repairs and re registration steps.
+kw: class not registered windows 11, default apps keep resetting, file associations windows 11, open with wrong program, re register apps, set default browser windows 11, dism sfc
+tags: Windows 11; Default Apps; File Associations; Class Not Registered; Troubleshooting; Settings
+alt: Four-stage default apps fix from setting file types to repairing apps, re registering components and repairing Windows
+badge: DEFAULT APPS
+t1: Fix Default Apps and
+t2: Class Not Registered
+s1: Set file types properly, repair the app and re register Windows components
+s2: when errors appear.
+card: File Types|Set|Per type|Browser|PDF
+card: Repair|App|Reset|Reinstall|Update
+card: Register|Re register|PowerShell|SFC|DISM
+dt: Fixing Default Apps
+dsub: Set associations, repair the app, re register and repair Windows
+step: 1. Set|Choose the default app for|each file type|Defaults
+step: 2. Repair|Repair or reset the app|in Settings|Repair
+step: 3. Register|Re register Windows apps|with PowerShell|Fix
+step: 4. Repair|Run SFC and DISM|Windows|System
+take: Windows 11 sets defaults per file type and link type, and errors arise when an app's registration is broken.
+desc: Windows 11 asks you to choose defaults one file type at a time, and apps can lose their registrations after updates, causing files to open in the wrong program or showing the Class Not Registered error. This guide explains how to set the default browser, PDF viewer, and media players, change defaults by file extension and link type, repair or reset apps, reinstall broken programs, re register built in apps with PowerShell, fix the registry safely, run SFC and DISM, create a new user profile, and prevent apps from resetting your choices.
+exc: Default app problems waste time because the setting changes in different places. This article explains how Windows 11 stores choices, shows where to set browsers and file types, then works through repairs for the Class Not Registered error, from simple app resets to system file checks, with cautions for registry edits and backups.
+---
+In Windows 11 open **Settings, Apps, Default apps**, search for the app or the **file type**, and set it for each extension or link type. If you see **Class Not Registered**, **repair or reset the app** in **Installed apps**, **re register Windows apps** with PowerShell, run **sfc** and **DISM**, and reinstall the program. Create a **new user profile** to test, and avoid registry edits unless you have a backup.
+## How Defaults Work
+Windows stores a default app for each file extension and each link type, such as HTTP and HTTPS. Apps can ask to be default, but Windows may require you to confirm each type. Updates and installers can reset choices.
+| Item | Where to set |
+| Browser | Default apps, browser name |
+| PDF | Per file type .pdf |
+| Music and video | Per extension |
+| Mail links | Link type MAILTO |
+## Set a Default Browser
+Open Settings, Apps, Default apps, choose your browser and use the Set default button. In some versions you must change several types such as HTTP, HTTPS, HTML and PDF. Make sure the browser is up to date.
+## Set Defaults by File Type
+Type the extension, such as pdf or mp4, in the search box at the top of Default apps, and choose the program. For a single file, right click, choose Open with, then Choose another app and select Always. If the program is missing, browse for its executable.
+!fig Set file types, repair the app, re register components and repair Windows.
+## Defaults Keep Resetting
+Updates, installers and cleaning tools can reset choices. Check that the app is installed for your user and not only for another account. Disable optimisation tools that reset defaults. After a major update, check your choices again. Some organisations apply policies that force defaults, so ask your administrator.
+## Class Not Registered Error
+This message means that an app tries to use a component that is missing or not registered. It appears with Explorer, the Settings app, browsers and Office. Causes include corrupt app files, incomplete updates, damaged registry entries and removed components.
+## Repair or Reset the App
+Open Settings, Apps, Installed apps, find the app, choose Advanced options and select Repair. If that fails, select Reset, which deletes app data. For classic programs, use Modify or Change in Control Panel and select repair. Reinstall the program afterwards if needed.
+## Re register Built In Apps
+Open PowerShell as administrator and run the command that re registers all app packages for the current user, which restores missing registrations for Store apps. Wait until it finishes and restart. This often fixes errors in Settings, Photos and the Start menu. Be careful to copy the command exactly, and avoid scripts from unknown sources.
+## Run System File Checks
+Open the terminal as administrator, run sfc with the scannow option and then the DISM command with restore health. Restart. These tools replace damaged system files and repair the component store. See [[how-to:how-to-fix-driver-irql-not-less-or-equal-bsod-windows-11-find-faulty-driver-minidump|crash troubleshooting steps]] for related repair tools.
+## Fix a Specific Component
+If the error mentions Explorer or the Photos app, reinstall that app from the Store. For web components, update Edge WebView. For Office, run the online repair. For media players, reinstall codecs from the official source.
+## Check for Updates
+Install pending Windows updates, which fix registration bugs. Check the Microsoft Store for app updates. Restart.
+## Create a New User Profile
+If a new account works, your profile is damaged. Move your files to the new profile, or repair the old one by removing broken settings. Keep backups. See [[how-to:fix-file-explorer-slow-not-responding-windows-11|File Explorer fixes]].
+## Registry and Policy Checks
+Advanced users can inspect file association keys, but mistakes can harm Windows. Export keys before changes. Check group policy if the computer is managed. Do not download registry files from unknown sites.
+## Third Party Defaults Tools
+Small utilities can set defaults, but they may change more than you want. Use the built in settings first.
+## Restore Windows
+If the problem started after a recent change, use System Restore to go back to a point before it. As a last step, use the reset option and keep files, then reinstall apps.
+## A Worked Example
+A user finds that PDFs open in the browser instead of their reader and Settings shows Class Not Registered. They set the reader for the PDF type, repair the app, re register apps with PowerShell and run SFC and DISM. The error stops and the choice stays.
+## Common Mistakes
+Setting only the browser type, ignoring file types, copying random registry files and skipping backups.
+## Related Guides
+See [[how-to:fix-pdf-wont-open-corrupted-or-damaged|PDF fixes]] and [[how-to:how-to-fix-microsoft-store-not-downloading-apps-stuck-pending-windows-11|Microsoft Store fixes]].
+???
+Why do my default apps reset? :: Updates, installers or policies can change them.
+What does Class Not Registered mean? :: A component is missing or not registered.
+Should I edit the registry? :: Only with a backup and need.
+Will resetting an app delete my files? :: It deletes app data, not your documents.
+Can a new user profile help? :: Yes, as a test or fix.
+Do I need to reinstall Windows? :: Rarely.
+
+=== how-to/how-to-fix-outlook-keeps-asking-for-password-repeatedly-modern-authentication-credential-manager
+title: How to Fix Outlook Keeps Asking for Password: Modern Authentication, Credential Manager and Profile Repair
+mt: Fix Outlook Keeps Asking for Password Repeatedly Fixes
+md: Outlook keeps asking for your password? Clear Credential Manager entries, fix modern sign in, check multi factor settings and repair the profile.
+kw: outlook keeps asking for password, outlook password prompt loop, credential manager outlook, modern authentication outlook, outlook profile repair, microsoft 365 sign in, outlook app password
+tags: Outlook; Microsoft 365; Credential Manager; Authentication; Email; Troubleshooting
+alt: Four-stage Outlook password fix from clearing saved credentials to modern authentication, profile repair and updates
+badge: OUTLOOK FIX
+t1: Fix Outlook Password
+t2: Prompt Loop
+s1: Clear saved credentials, enable modern sign in and repair the profile to stop
+s2: the repeated prompts.
+card: Credentials|Clear|Manager|Old entries|Sign in
+card: Sign In|Modern|MFA|Tokens|Office
+card: Profile|Repair|New|Cache|Update
+dt: Stopping the Prompts
+dsub: Clear credentials, check sign in settings, repair the profile and update
+step: 1. Clear|Remove saved Outlook and|Office credentials|Manager
+step: 2. Sign in|Sign out of Office and|sign in again|Tokens
+step: 3. Profile|Repair or create a new|mail profile|Profile
+step: 4. Update|Update Office and|Windows|Latest
+take: Repeated prompts usually come from stale saved credentials or a broken sign in token, not a wrong password.
+desc: Outlook asking for a password again and again is usually caused by old saved credentials, a broken sign in token, multi factor authentication settings, or a damaged mail profile. This guide explains how to remove entries from Windows Credential Manager, sign out of Office accounts, check modern authentication and app passwords, repair or recreate the Outlook profile, clear the cache, check the clock and network, review antivirus interference, update Office, and when to contact the administrator for Microsoft 365 and Exchange accounts.
+exc: Constant password prompts interrupt work and can lock accounts. This article shows the likely causes in order, with exact steps for Windows, explains how modern sign in and multi factor authentication work with Outlook, covers personal and work accounts and tells you what to check with your administrator when the problem is on the server side.
+---
+If **Outlook keeps asking for your password**, close Outlook, open **Credential Manager, Windows Credentials** and **remove entries for Outlook, Office and your email address**. Then **sign out of all Office apps**, restart and sign in again. Check that **modern authentication** is on, that the **date and time are correct**, **repair the Outlook profile** and **update Office**. For work accounts, ask your administrator to check **multi factor and conditional access settings**.
+## Why It Happens
+Outlook stores tokens and passwords. When they become stale after a password change, a policy change or an update, Outlook cannot refresh them and prompts repeatedly. Damaged profiles and mismatched settings also cause loops.
+| Cause | Fix |
+| Old saved credentials | Remove from Credential Manager |
+| Stale token | Sign out and in |
+| Wrong server settings | Correct the account |
+| Damaged profile | Repair or recreate |
+| Policy block | Ask administrator |
+## Clear Credential Manager
+Close Outlook. Open the Start menu and type Credential Manager, then choose Windows Credentials. Look for entries that include Outlook, Office, MicrosoftOffice or your email address, expand each and choose Remove. Restart the computer and open Outlook. Sign in when prompted and tick the option to remember.
+!fig Clear credentials, sign in again, repair the profile and update Office.
+## Sign Out of Office Accounts
+Open any Office app, go to File, Account and choose Sign out. Also remove work or school accounts from Settings, Accounts, Access work or school if they are not needed. Restart and sign in again.
+## Check the Date, Time and Network
+A wrong clock breaks tokens. Turn on automatic time. Test on another network, since proxies and firewalls can block the sign in endpoint. Disconnect VPNs and test.
+## Modern Authentication and Multi Factor
+Microsoft 365 uses modern sign in with tokens and may require multi factor verification. Older Outlook versions may need modern authentication enabled by registry setting or updates, but current versions use it by default. If your account uses multi factor, approve the prompt on your phone. For some mail accounts such as other providers, you may need an app password generated in the account security settings.
+## Check Account Settings
+Open File, Account Settings, and review the account. For Exchange or Microsoft 365, settings are automatic. For IMAP and POP accounts, confirm the server names, ports and encryption with the provider. Re enter the password, and check that the account is not locked after repeated failures.
+## Repair the Outlook Profile
+Open the Control Panel, Mail, Show Profiles. Create a new profile, add the account and choose it as default. Compare behaviour. If the new profile works, copy your data files if needed. See [[how-to:how-to-fix-outlook-not-receiving-emails-sync-stuck|Outlook sync fixes]].
+## Clear the Cache and Offline Files
+Remove the cached copy by turning off cached Exchange mode or deleting the offline file after backing up. Outlook rebuilds it. This can take time for large mailboxes.
+## Disable Problem Add Ins
+Start Outlook in safe mode and see if the prompts stop. Disable add ins one by one under File, Options, Add ins. Remove tools that interfere with sign in.
+## Update and Repair Office
+Open File, Office Account, Update Options and update now. Then run an online repair from the installed apps list. Updates fix known sign in bugs.
+## Antivirus and Firewall
+Some security software blocks sign in endpoints. Check logs and add exceptions. Do not turn off protection permanently.
+## Shared Mailboxes and Delegates
+Shared mailboxes may prompt for credentials if permissions or auto mapping are wrong. Ask the owner or administrator to check permissions. Remove and re add the shared mailbox.
+## Password Changes and Account Locks
+After changing your password, update saved credentials on all devices. Old devices with the previous password can lock the account through repeated attempts. Update or remove them.
+## Server Side Policies
+Conditional access, device compliance and legacy authentication blocks cause prompts. Administrators can check sign in logs for the reason. Provide the time of the failure and your account name.
+## Phones and Other Devices
+Check your phone's mail app and other devices for old passwords. Fix them to prevent lockouts that affect Outlook. See [[how-to:how-to-fix-iphone-cannot-verify-server-identity-email-certificate-mail-ios|iPhone mail certificate fixes]].
+## A Worked Example
+After changing a password, a user sees Outlook asking again and again. They remove Office credentials in Credential Manager, sign out of Office, restart, sign in with multi factor approval and update Office. The prompts stop.
+## Common Mistakes
+Only retyping the password, leaving old devices with the old password, ignoring the clock and skipping updates.
+## Related Guides
+See [[how-to:how-to-fix-onedrive-not-syncing-windows-11|OneDrive sync fixes]] and [[how-to:fix-pdf-wont-open-corrupted-or-damaged|attachment problems]].
+???
+Why does Outlook keep asking for a password? :: Saved credentials or tokens are stale or blocked.
+Where is Credential Manager? :: In the Control Panel or by searching the Start menu.
+Do I need an app password? :: Only for some non Microsoft providers.
+Will a new profile delete my mail? :: No, mail stays on the server.
+Can the clock cause it? :: Yes.
+Who can see sign in logs? :: Your administrator.

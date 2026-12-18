@@ -1,0 +1,330 @@
+=== tech/tls-handshake-certificate-chain-session-resumption-explained
+title: How TLS Works: Handshake, Certificate Chain and Session Resumption
+mt: How TLS Works: Handshake, Certificates and Resumption
+md: See what happens when a browser opens HTTPS: the TLS 1.3 handshake, key exchange, certificate chain checks, session resumption and common errors explained.
+kw: how tls works, tls 1.3 handshake, certificate chain, session resumption, https explained, ssl certificate error, forward secrecy
+tags: TLS; HTTPS; Cryptography; Certificates; Web Security; Networking
+alt: Four-stage TLS connection from client hello to key exchange, certificate verification and encrypted application data
+badge: TLS BASICS
+t1: How TLS Works
+t2: From Hello to Data
+s1: A handshake agrees on keys and proves the server identity before any page
+s2: data is sent.
+card: Hello|Negotiate|Versions|Cipher suite|Key share
+card: Proof|Certificate|Chain to root|Name match|Dates valid
+card: Keys|Session|Forward secrecy|Ticket|Resume fast
+dt: A TLS 1.3 Connection
+dsub: Hello, key exchange, certificate proof and encrypted traffic
+step: 1. Hello|Client offers versions|and key share|Offer
+step: 2. Reply|Server picks suite and|sends its share|Shared Key
+step: 3. Prove|Certificate and signature|identify the server|Trusted
+step: 4. Data|Both sides encrypt|application traffic|Private
+take: Encryption protects the traffic, and the certificate tells you who is on the other end.
+desc: The padlock in a browser hides a short, carefully designed conversation that happens before any page loads. This guide explains how a TLS 1.3 handshake agrees on keys using ephemeral Diffie-Hellman, how the server proves its identity with a certificate chain, what the browser checks about names, dates, and revocation, why forward secrecy protects old traffic, how session tickets and zero round trip resumption speed up repeat visits, and how to read the errors you see when something goes wrong. Commands for inspecting a live connection are included.
+exc: Most people only meet TLS when a certificate warning appears or a site refuses to load. This article walks through the handshake step by step, explains each check a browser makes, shows how to inspect a real connection from the command line and gives a practical list of causes for the most common certificate errors, so you can tell a harmless clock problem from a genuine interception attempt.
+---
+When a browser opens an **HTTPS** page, it runs a **TLS handshake** before sending any data. In **TLS 1.3** the client sends supported versions, ciphers and a **key share**; the server replies with its own share, a **certificate chain** and a signature proving it holds the private key. Both sides derive **fresh session keys**, so even a stolen server key cannot decrypt old traffic, which is called **forward secrecy**. Repeat visits can **resume** the session using a ticket. Errors usually come from names, dates, missing intermediates or untrusted roots.
+## What TLS Promises
+TLS gives three things: confidentiality, so eavesdroppers cannot read the traffic, integrity, so changes are detected, and authentication of the server, so you know which site you reached. It does not tell you whether the site is honest, only that the connection really goes to the holder of that name.
+| Property | How it is achieved |
+| Confidentiality | Symmetric encryption with session keys |
+| Integrity | Authenticated encryption tags |
+| Server identity | Certificate and signature |
+| Forward secrecy | Ephemeral key exchange |
+## Step One: Client Hello
+The browser sends the highest TLS version it supports, a list of cipher suites, a random value, the name of the site it wants (Server Name Indication) and a key share for its preferred key exchange group. Sending the share immediately is what lets TLS 1.3 finish in one round trip instead of two.
+## Step Two: Server Hello
+The server selects a version and cipher suite and returns its own key share. At this point both sides can compute the same shared secret without it ever crossing the network. Everything after this message is encrypted, including the certificate, which is one reason 1.3 leaks less than older versions. See [[tech:quic-ech-encrypted-client-hello|encrypted client hello]] for how the site name itself can be hidden.
+## The Key Exchange
+Each side generates a temporary key pair for this connection only. Using elliptic curve Diffie-Hellman, they combine their own private value with the other's public value and reach the same secret. Because the keys are discarded afterwards, recording the traffic and stealing the server's long term key later does not reveal it. Newer hybrid groups add a post quantum component; see [[tech:post-quantum-tls-ml-kem|post quantum TLS]].
+!fig Hello and key shares, server reply, certificate proof and encrypted data.
+## The Certificate Chain
+The server sends its own certificate plus any intermediate certificates. Each is signed by the one above it, up to a root that your device already trusts. The browser verifies every signature, checks that each certificate is within its validity dates and that intermediates are allowed to issue certificates. A server that forgets to send an intermediate often works on one device and fails on another, because some clients cache or fetch missing intermediates.
+## Name Matching
+The certificate lists the names it covers, as subject alternative names. The browser compares them with the address you typed. A certificate for the bare domain does not cover a subdomain unless it is listed or a wildcard is used, and a wildcard covers only one label. Mismatch errors usually mean you reached a different host than intended, or a site was set up behind the wrong certificate.
+## Proof of Possession
+A certificate is public, so anyone could copy it. The server therefore signs a hash of the handshake transcript with its private key. Only the real owner can produce that signature, which is what binds the connection to the certificate.
+## Revocation and Transparency
+Browsers also care whether a certificate has been revoked or issued without the owner's knowledge. Stapled OCSP responses, short lifetimes and Certificate Transparency logs help here. The mechanisms are explained in [[tech:acme-protocol-ct-logs-ocsp-stapling|certificate automation and transparency]].
+## Session Resumption
+After the first connection the server can send a ticket, an encrypted bundle containing what is needed to restore the session. On the next visit the client presents it and skips the certificate exchange, saving time and processing. Tickets should rotate regularly, because a stolen ticket key weakens the protection for the sessions it covers.
+## Zero Round Trip Data
+TLS 1.3 allows a client to send early data along with a resumed connection. It is fast but can be replayed by an attacker, so servers should accept it only for requests that are safe to repeat, such as simple reads. Many deployments leave it off for anything that changes state.
+## Cipher Suites in 1.3
+TLS 1.3 removed weak options. The remaining suites use authenticated encryption such as AES in Galois counter mode or ChaCha20 with Poly1305. There is no negotiation of insecure key exchange, and legacy features such as compression and renegotiation are gone.
+## Inspecting a Connection
+You can see the negotiated details with OpenSSL:
+```
+openssl s_client -connect example.com:443 -servername example.com -showcerts
+```
+Look for the protocol version, the cipher, the chain and the verification result at the end. Add `-tls1_2` or `-tls1_3` to test a specific version.
+## Reading Common Errors
+A date error means the certificate expired or your device clock is wrong; correct the clock first. An untrusted issuer means the chain does not reach a root you trust, which can be a missing intermediate, a private authority or interception by a proxy. A name mismatch means the address and certificate disagree. A handshake failure often means no shared version or cipher, for example an old client facing a modern server.
+## Interception on Company Networks
+Some organisations install their own root certificate on managed devices so a proxy can inspect traffic. That is visible in the certificate details, where the issuer is the company. On a personal device, an unexpected issuer for a major site is a reason to stop and investigate. Never click through a warning on a banking page.
+## HSTS and Downgrades
+A site can send a header telling browsers to use HTTPS only for a period of time, which blocks downgrade attempts and stops users from bypassing warnings. See [[tech:http-caching-headers-cache-control|response headers]] for how such headers are delivered and cached.
+## TLS Is Not Only for the Web
+Email servers, databases, messaging apps and APIs all use it, sometimes with client certificates so that both sides prove identity. Mutual authentication is common between internal services.
+## Performance Notes
+Handshake cost is modest on modern hardware. Gains come from keeping connections open, using HTTP/2 or HTTP/3, enabling resumption and terminating TLS close to the user. See [[tech:http2-vs-http3-hpack-qpack|HTTP versions]].
+## A Worked Example
+A user sees a certificate error only on a hotel network. The date is correct and the name matches, but the issuer is the hotel's gateway. The portal was intercepting connections before login. Signing in to the portal first, then reloading, restores the normal certificate.
+## Common Mistakes
+Serving only the leaf certificate, letting certificates expire, supporting very old versions, ignoring name coverage for subdomains and disabling verification in code to silence an error.
+## Checklist for Site Owners
+Send the full chain, automate renewal, support TLS 1.2 and 1.3 only, enable HSTS once you are sure, monitor expiry dates and test from outside your own network.
+## Related Guides
+See [[tech:digital-signatures-code-signing-explained|digital signatures]] and [[how-to:fix-your-connection-is-not-private|fixing a connection is not private warning]].
+???
+Is TLS the same as SSL? :: TLS replaced SSL, and the old name survives in everyday speech.
+Why does a certificate need a chain? :: Devices trust roots, and intermediates link the site to one of them.
+What is forward secrecy? :: Session keys are temporary, so stolen long term keys cannot decrypt old traffic.
+Why do I get a date error? :: The certificate expired or your device clock is wrong.
+Is zero round trip data safe? :: Only for requests that can be repeated harmlessly.
+Can the padlock prove a site is honest? :: No, it proves the connection goes to the named site.
+
+=== tech/cdn-edge-caching-origin-shield-cache-keys-explained
+title: How a CDN Works: Edge Caching, Cache Keys and Origin Shield Explained
+mt: How a CDN Works: Edge Caching, Cache Keys and Shield
+md: Learn how content delivery networks route users to nearby servers, decide what to cache, build cache keys, purge safely and cut load on your origin.
+kw: how cdn works, edge caching, cache key, origin shield, cache hit ratio, purge cdn cache, cloudflare cdn explained
+tags: CDN; Caching; Performance; Web Infrastructure; Networking; Cloudflare
+alt: Four-stage CDN request from user to nearest edge, cache lookup, origin fetch through a shield and cached response
+badge: CDN
+t1: How a CDN Works
+t2: Edge Caching
+s1: Nearby servers answer repeat requests so the origin only handles what is
+s2: new or private.
+card: Route|Nearest Edge|Anycast|DNS|Low latency
+card: Cache|Hit or Miss|Cache key|TTL|Vary
+card: Origin|Protect It|Shield|Collapse|Purge
+dt: A Cached Request
+dsub: The edge checks its cache, asks the origin on a miss and stores the answer
+step: 1. Route|User reaches the|closest edge|Fast Path
+step: 2. Lookup|Edge builds a key and|checks its cache|Hit or Miss
+step: 3. Fetch|On a miss, ask a shield|or the origin|Fresh Copy
+step: 4. Store|Keep it for its TTL|and serve the next|Cached
+take: A CDN only helps for content that can safely be shared between visitors.
+desc: A content delivery network puts copies of your files on servers close to visitors, which cuts delay and protects your origin from traffic spikes. This guide explains how users are routed to the nearest edge, how a cache key decides whether two requests match, how cache control headers and TTLs set lifetimes, what a hit ratio tells you, how origin shields and request collapsing reduce load, how to purge and version assets safely, what must never be cached, and how to troubleshoot stale pages or low hit rates.
+exc: Turning on a CDN rarely gives the improvement people expect until the cache rules are right. This article explains the moving parts in plain terms, shows which headers and settings control behaviour, explains the mistakes that cause stale content or leaked private pages and gives a checklist for measuring whether your CDN is actually serving most traffic from the edge.
+---
+A **CDN** places **edge servers** near visitors. A request reaches the closest edge, which builds a **cache key** from the URL and chosen headers. On a **hit** it answers immediately; on a **miss** it fetches from the **origin**, often through an **origin shield**, and stores the response for its **TTL**. Cache static files aggressively with versioned names, never cache private or personalised pages by accident, and watch your **hit ratio** to see whether it works.
+## Why Use One
+Distance adds delay, and every request to a single server uses its processor, bandwidth and database. A CDN answers many requests without touching the origin, absorbs traffic spikes and often adds security features such as filtering and TLS termination.
+| Benefit | How |
+| Lower latency | Nearby servers |
+| Less origin load | Cache hits |
+| Spike tolerance | Shared capacity |
+| Security | Filtering at the edge |
+## Routing to the Edge
+Users are directed to a close location by DNS answers that depend on where the resolver is, or by anycast, where many locations advertise the same address and network routing picks one. See [[tech:anycast-bgp-vs-geo-dns|anycast and geo DNS]] for the details and trade offs.
+## What Can Be Cached
+Images, scripts, styles, fonts, video segments and downloads are ideal. HTML pages can be cached when they are the same for everyone, for example a public article. Pages that depend on a login, a cart or a personal cookie must not be shared unless the cache key includes that difference.
+## The Cache Key
+Two requests share a cached answer only if their keys match. By default the key is the host and path with the query string. Adding headers, cookies or device types to the key creates separate copies. Too many variants fragment the cache; too few risk serving the wrong version. Ignore tracking parameters, which would otherwise make every link unique.
+## Headers That Control Lifetime
+The origin tells caches how long to keep content using Cache-Control values such as max-age, s-maxage for shared caches, public, private and no-store. The mechanics are explained in [[tech:http-caching-headers-cache-control|HTTP caching headers]]. Private and no-store must be honoured for anything personal.
+!fig Route to the edge, build the key, fetch on a miss and store the response.
+## Versioned File Names
+The safest way to cache for a long time is to change the file name whenever content changes, for example by adding a hash. Browsers and edges can then keep the old file for a year without risk, and new pages simply point to the new name. This avoids most purge problems.
+## Stale While Revalidate
+Some caches can serve a slightly old copy while fetching a fresh one in the background. Users get speed and the origin gets a gentle load. It suits content where a few seconds of staleness do not matter.
+## Origin Shield and Collapsing
+Without a shield, every edge location that misses asks your origin separately. A shield is a designated upper cache that other edges ask first, so the origin sees one request. Request collapsing makes simultaneous misses for the same object wait for one fetch. Together they prevent a stampede when popular content expires.
+## Purging
+When something must change at once, you can purge by URL, tag or whole site. Purging everything makes the origin absorb a flood, so prefer targeted purges and versioned files. Confirm that browsers are not also holding the old copy for a long time.
+## Compression and Formats
+Edges can compress text with Brotli or gzip and convert images to efficient formats for browsers that support them. Make sure the cache key accounts for variants, otherwise one client's format is sent to another.
+## Cookies and Authorization
+A response that sets a cookie is often treated as uncacheable by default, and requests with authorization headers usually bypass the cache. Check what your site sends on public pages, since a stray analytics cookie can silently disable caching.
+## Measuring Hit Ratio
+Your CDN dashboard shows hits, misses and bypasses. A low ratio points to short lifetimes, query strings that vary, cookies on public pages or content that is genuinely unique. Look at the largest misses by bytes rather than count to find what matters.
+## Debugging Headers
+Most CDNs add a header showing cache status and age. Check it with curl:
+```
+curl -sI https://example.com/logo.png | grep -i -E "cache|age|etag"
+```
+Request the same URL twice and see whether the second response reports a hit and a growing age.
+## Dynamic Content at the Edge
+Edge functions can assemble pages, rewrite requests or call APIs close to the user. They move logic nearer but introduce new places for bugs. See [[tech:cloudflare-workers-edge-compute|edge compute]].
+## Failure Behaviour
+If the origin is down, some CDNs can serve stale content for a while. Configure this deliberately, and make sure error pages are not cached for long, or a short outage becomes a long one.
+## Security Considerations
+Lock the origin so it accepts traffic only from the CDN, otherwise attackers can bypass protections. Use secret headers or private connections. Review what is cached, since a mistaken rule can expose private data to others.
+## A Worked Example
+A news site sees heavy origin load every time a story trends. Moving images and scripts to versioned names with a one year lifetime, caching article HTML for one minute with stale while revalidate and enabling a shield cuts origin requests by about ninety percent in that scenario.
+## Common Mistakes
+Caching personalised pages, ignoring query strings, purging everything at every deploy, forgetting the origin lock and measuring only latency rather than hit ratio.
+## Choosing a Provider
+Compare locations near your users, pricing for bandwidth and requests, purge speed, logging and features such as image handling. Test with real traffic before committing.
+## Related Guides
+See [[tech:layer-4-vs-layer-7-load-balancing-explained|load balancing]] and [[tech:rate-limiting-algorithms-token-bucket|rate limiting]].
+???
+Can a CDN cache HTML? :: Yes, when the page is the same for every visitor.
+What is a cache key? :: The values that decide whether two requests share a stored response.
+Why is my hit ratio low? :: Short lifetimes, varying query strings or cookies on public pages.
+What does an origin shield do? :: It lets edges ask one upper cache so the origin sees fewer requests.
+How do I update a cached file? :: Rename it with a version or purge it by URL.
+Should logged in pages be cached? :: Not unless the key separates each user.
+
+=== tech/email-delivery-smtp-imap-mx-records-explained
+title: How Email Delivery Works: SMTP, IMAP, MX Records and Why Mail Bounces
+mt: How Email Works: SMTP, IMAP, MX Records and Bounces
+md: Follow a message from send to inbox: SMTP relays, MX lookups, IMAP versus POP, queues, bounce codes and the checks that decide spam or delivery today.
+kw: how email works, smtp imap pop3, mx records, email bounce codes, mail server queue, email deliverability, 550 error meaning
+tags: Email; SMTP; DNS; Deliverability; Networking; Internet Protocols
+alt: Four-stage email path from sender to outgoing server, MX lookup, receiving server checks and mailbox access
+badge: EMAIL
+t1: How Email Is
+t2: Delivered
+s1: Several servers pass a message along using DNS records, with checks that
+s2: decide inbox or spam.
+card: Send|SMTP|Submission|Relay|Queue
+card: Find|DNS MX|Priority|Fallback|Lookup
+card: Read|IMAP POP|Folders|Sync|Download
+dt: A Message's Journey
+dsub: Submit, look up the MX record, relay and store in a mailbox
+step: 1. Submit|Client hands mail to|the outgoing server|Queued
+step: 2. Lookup|Server finds the MX|record for the domain|Target
+step: 3. Relay|SMTP delivers and the|receiver checks it|Accepted
+step: 4. Read|IMAP or webmail|shows the message|Inbox
+take: Delivery is a chain of servers and checks, and a bounce message names the broken link.
+desc: Email feels instant, yet each message crosses several servers that follow decades-old rules. This guide explains the role of mail clients, submission servers, relays, and receiving servers, how DNS MX records tell senders where to deliver, how SMTP conversations work, why IMAP and POP3 differ, what queues and retries do, how to read bounce codes such as 550 and 421, which authentication checks affect spam placement, and how to test a mail setup from the command line when messages go missing.
+exc: When mail disappears, a clear mental map saves hours. This article separates sending, routing, receiving and reading, shows what each step looks like in logs and headers, translates the most common error codes into likely causes and lists the first checks to make whether you run a company domain, a small website or just wonder why one message never arrived.
+---
+To send an email, your client gives the message to an **outgoing SMTP server**, which looks up the recipient domain's **MX record** in DNS and connects to the **receiving mail server**. The receiver runs checks (SPF, DKIM, DMARC and reputation), then stores the message in a mailbox that you read with **IMAP** or webmail. Failed deliveries produce a **bounce** with a status code: **4xx** means try later, **5xx** means permanent rejection. Read the code and the text beside it first.
+## The Players
+A mail user agent is your app or webmail. A submission server accepts your message after you sign in. A transfer agent relays between servers. A delivery agent places mail in a mailbox. Small providers combine these roles; large ones separate them.
+| Role | Example job |
+| Client | Compose and read |
+| Submission | Accept after login |
+| Relay | Pass to the next server |
+| Mailbox store | Keep messages |
+## MX Records
+The domain part of an address is looked up for MX records, which list mail servers with priorities. Lower numbers are tried first. If none exist, senders may fall back to the domain's address record. A wrong or missing MX is the most common reason a new domain receives nothing.
+```
+dig MX example.com +short
+```
+The command lists the servers and priorities for a domain.
+## The SMTP Conversation
+Servers talk in text commands: greeting, sender, recipient, data and quit. The receiver can refuse at the recipient stage, for example for an unknown mailbox, which is cheaper than accepting then bouncing. Ports differ: 25 for server to server transfer, 587 for authenticated submission with STARTTLS and 465 for implicit TLS.
+!fig Submit, look up MX, relay over SMTP and read through IMAP.
+## Queues and Retries
+If the receiver is busy or unreachable, the sending server queues the message and retries for hours or days. Temporary failures with 4xx codes are expected. After the retry period, the sender gives up and returns a failure notice. Greylisting deliberately delays first contact to filter simple spammers.
+## IMAP, POP3 and Webmail
+IMAP keeps messages on the server and synchronises folders and read status across devices. POP3 downloads mail to one device and often removes it from the server. Webmail uses the provider's own interface over the same stores. For multiple devices, IMAP is almost always the right choice.
+## Reading Bounce Codes
+Enhanced status codes have three parts. A leading 5 is permanent and 4 is temporary. Common examples: 550 5.1.1 means the mailbox does not exist, 552 means storage full or message too large, 554 often means rejected as spam or policy, and 421 means the server is busy or rate limiting you. The text after the code usually names the reason, such as a blocklist or failed authentication.
+## Authentication Checks
+Receivers verify that the sending server is allowed for the domain, that the message carries a valid signature and that the From domain aligns with both. Missing or wrong records lead to spam folders or rejection. Learn to read them in [[how-to:how-to-verify-email-headers-spf-dkim|email header checks]].
+## Reputation
+Even with correct records, a sending address that has a history of spam, a new domain or sudden large volumes can be throttled. Warm up new senders gradually, keep lists clean and handle complaints and unsubscribes promptly.
+## Message Size and Attachments
+Servers limit message size, and attachments grow by about a third when encoded. Share large files by link instead. A rejection for size comes back as a permanent error and wastes time on retries.
+## Encryption in Transit
+STARTTLS upgrades a connection to encryption if both sides support it, but an attacker can strip it unless the receiver enforces TLS. Mechanisms such as MTA-STS let domains require encrypted delivery. Encryption between servers does not hide content from the providers themselves.
+## Forwarding and Aliases
+Forwarding can break authentication because the forwarding server is not listed for the original domain. Modern setups sign and rewrite carefully. If forwarded messages vanish, test with a direct address.
+## Debugging a Missing Message
+Check the sender's sent folder and outbound queue, look for a bounce, ask the recipient to search spam and quarantine, inspect the full headers of a similar delivered message and test the domain's DNS records. Mail logs show each step with timestamps and codes.
+## Testing by Hand
+For your own server, you can speak SMTP with a tool such as openssl or telnet to see the greeting and responses, but never use this to send unwanted mail. Many providers also publish diagnostic tools that check records and blocklists.
+## Mailing Lists and Bulk Mail
+Newsletters need consent, an easy unsubscribe and list hygiene. Sending from a separate subdomain protects your main domain's reputation. See [[apps:best-free-self-hosted-team-chat-apps|self hosted communication tools]] for related options.
+## Phishing Awareness
+Because email is built on trust between servers, forged senders are common. Look at the actual address, be cautious with urgent requests and use a second channel to confirm payments. See [[how-to:how-to-spot-phishing-email-avoid-scams|spotting phishing email]].
+## A Worked Example
+A new small business domain receives no mail. Querying MX shows no records because the web host's default had been removed. Adding the provider's MX entries with correct priorities fixes delivery within minutes of DNS propagation.
+## Common Mistakes
+Using several conflicting SPF records, forgetting the reverse DNS of a sending server, sending from a free provider's address through another service and ignoring bounces.
+## Related Guides
+See [[tech:dhcp-dora-process-ip-address-lease-renewal|how devices get addresses]] and [[tech:dns-over-https-doh-vs-dot|DNS privacy]].
+???
+What is an MX record? :: A DNS entry that names the mail servers for a domain.
+What does 550 mean? :: A permanent rejection, often an unknown mailbox or policy block.
+IMAP or POP3? :: IMAP for several devices, POP3 for single device downloads.
+Why was my mail delayed? :: The receiver may have returned a temporary error and the sender retried.
+Which port should clients use? :: 587 or 465 with a login.
+Does TLS protect email end to end? :: No, it protects each hop between servers.
+
+=== tech/http-cookies-samesite-secure-httponly-explained
+title: HTTP Cookies Explained: SameSite, Secure, HttpOnly and Third-Party Rules
+mt: HTTP Cookies Explained: SameSite, Secure and HttpOnly
+md: How browser cookies work and what Secure, HttpOnly, SameSite, Domain and expiry do, why third party cookies are limited and how to debug cookie problems.
+kw: http cookies explained, samesite cookie, httponly secure flag, third party cookies, session cookie, cookie attributes, csrf cookie protection
+tags: Cookies; Web Security; Browsers; HTTP; Privacy; Sessions
+alt: Four-stage cookie lifecycle from Set-Cookie header to browser storage, automatic sending and attribute checks
+badge: COOKIES
+t1: How Cookies Work
+t2: Flags That Matter
+s1: A cookie is a small value the browser sends back automatically, and its
+s2: attributes control where and when.
+card: Safety|Flags|Secure|HttpOnly|Prefixes
+card: Scope|Where Sent|Domain|Path|SameSite
+card: Life|Expiry|Session|Max-Age|Delete
+dt: A Cookie's Life
+dsub: The server sets it, the browser stores it and sends it back under rules
+step: 1. Set|Server sends a|Set-Cookie header|Stored
+step: 2. Match|Browser checks domain,|path and site|Eligible
+step: 3. Send|Cookie header added|to the request|Identified
+step: 4. Expire|Removed after its|lifetime or logout|Gone
+take: Attributes decide who can read a cookie and which requests may carry it.
+desc: Cookies keep you signed in, remember preferences, and also power tracking, so their rules matter for both usability and privacy. This guide explains how a Set-Cookie header creates a stored value, how the browser decides when to send it back, what Secure, HttpOnly, SameSite, Domain, Path, and expiry attributes do, how session cookies differ from persistent ones, why third party cookies are being restricted, how cookie prefixes add protection, and how to inspect and debug cookies when logins loop, carts empty, or embedded content fails.
+exc: Many login bugs and security reports come down to one misconfigured attribute. This article explains each setting with short header examples, shows how cross site requests interact with SameSite, covers the privacy changes affecting third party cookies and gives a practical checklist for securing session cookies in your own application or understanding what a site does on yours.
+---
+A **cookie** is set by a server with a **Set-Cookie** header, stored by the browser and attached to later requests that match its **Domain, Path and SameSite** rules. Mark session cookies **Secure** so they travel only over HTTPS, **HttpOnly** so scripts cannot read them, and **SameSite=Lax or Strict** to limit cross site sending. Use short lifetimes for sensitive sessions. **Third party cookies** are restricted in most browsers, so embedded logins and tracking need other approaches.
+## How a Cookie Is Created
+```
+Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600
+```
+The browser stores the name, value and attributes. On later matching requests it adds `Cookie: session=abc123`. The server never sees the attributes, only name and value.
+## Session and Persistent Cookies
+A cookie without Expires or Max-Age lasts until the browser session ends, though modern browsers may restore sessions. One with an expiry date is persistent. Choose lifetimes by risk: banking sessions short, preferences long.
+| Attribute | Effect |
+| Secure | Sent over HTTPS only |
+| HttpOnly | Hidden from JavaScript |
+| SameSite | Limits cross site sending |
+| Domain | Which hosts receive it |
+| Path | Which paths receive it |
+| Max-Age | Lifetime in seconds |
+## Secure
+A Secure cookie is never sent over plain HTTP. Without it, an attacker on the same network could capture a session cookie from an unencrypted request. Combine with HSTS so browsers never try HTTP at all. See [[tech:tls-handshake-certificate-chain|how TLS works]].
+## HttpOnly
+Scripts cannot read an HttpOnly cookie through document.cookie, which limits the damage of cross site scripting because an injected script cannot simply steal the session value. It does not stop the script from making requests as the user. See [[tech:xss-content-security-policy-explained|XSS and content security policy]].
+## SameSite
+SameSite controls whether a cookie is sent on requests started from another site. Strict sends only for same site navigation. Lax also allows top level navigations with safe methods, such as clicking a link, and is the default in modern browsers. None allows all cross site use but requires Secure. Correct SameSite settings blunt most cross site request forgery attacks, though anti forgery tokens remain good practice.
+!fig The server sets the cookie, the browser stores it, matches rules, sends it and expires it.
+## Domain and Path
+If Domain is omitted, the cookie goes only to the exact host that set it. Setting Domain to a parent makes it available to all subdomains, which widens exposure: a vulnerable subdomain could read or overwrite it. Prefer host only cookies for sessions. Path limits are not a security boundary, since other paths on the same site can still access it through scripts or frames.
+## Cookie Prefixes
+Names beginning with __Host- must be Secure, have Path set to the root and have no Domain attribute, so they cannot be set by a sibling subdomain. __Secure- requires only the Secure attribute. Prefixes make some attacks impossible because browsers refuse non conforming cookies.
+## Same Site Versus Same Origin
+Site means the registrable domain, such as example.com, while origin includes scheme, host and port. Two subdomains are same site but different origins. This difference explains why some requests count as cross site and others do not, and why cookie behaviour can differ from cross origin request rules. See [[tech:cors-explained-preflight-requests|CORS explained]].
+## Third Party Cookies
+A cookie set by a domain other than the one in the address bar is third party. Browsers have blocked or partitioned them to reduce tracking. Partitioned cookies are keyed to the top level site, so an embedded service sees a separate cookie on each site. Authentication in an embedded widget may need storage access prompts or redirects instead.
+## Cookies and Sessions
+A session cookie normally holds an identifier that points to server side data, or a signed token. See [[tech:jwt-vs-server-side-sessions|JWT versus server sessions]]. Regenerate the identifier at sign in to prevent fixation, and invalidate it on logout on the server, not only by deleting the cookie.
+## Size and Count Limits
+Browsers cap each cookie at around four kilobytes and limit the number per domain. Large cookies are sent on every request, slowing pages and sometimes exceeding server header limits, which produces mysterious errors such as 400 or 431 responses. Keep cookies small and store bulk data server side.
+## Consent and Privacy
+Cookies used for analytics and advertising often need consent under privacy laws, while strictly necessary ones such as login do not. Tell users what you set, avoid fingerprint workarounds and review third party scripts, since each can set its own cookies.
+## Inspecting Cookies
+Open developer tools and look at the application or storage panel to see names, values, domain, path, expiry and flags. In the network panel, the request headers show what was sent, and the response headers show what was set. A cookie that appears with a warning icon was rejected, often because of SameSite or Secure.
+## Debugging a Login Loop
+If you sign in and are sent back to the login page, the cookie probably was not stored or not sent. Check that Secure cookies are not being set over HTTP in development, that Domain matches, that SameSite is not blocking a cross site redirect and that the browser is not blocking third party storage in an embedded flow. Clock skew can also expire a cookie instantly.
+## Deleting a Cookie
+To remove one, send a Set-Cookie with the same name, domain and path and an expiry in the past. A mismatch in those fields leaves the old one in place.
+## A Worked Example
+A shop's cart empties when customers return from the payment provider. The session cookie was SameSite=Strict, so it was not sent when the provider redirected back by a cross site POST. Using Lax for the session and keeping an anti forgery token on forms fixes it without weakening protection.
+## Common Mistakes
+Omitting Secure on HTTPS sites, setting Domain to the parent for convenience, storing sensitive data directly in cookies, long lived sessions without rotation and forgetting that attributes differ across browsers.
+## Related Guides
+See [[social:how-to-hide-whatsapp-online-status|privacy settings in social apps]] and [[tech:oauth-2-authorization-code-flow-pkce-explained|OAuth login flows]].
+???
+What does HttpOnly do? :: It stops scripts from reading the cookie.
+Is SameSite Lax enough? :: It blocks many forgery attacks, but tokens are still good practice.
+What is a third party cookie? :: One set by a domain different from the site in the address bar.
+Why does my login loop? :: The session cookie may not be stored or sent because of attributes.
+How big can a cookie be? :: About four kilobytes in most browsers.
+How do I delete a cookie? :: Send it again with the same scope and a past expiry.

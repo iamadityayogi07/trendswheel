@@ -1,0 +1,301 @@
+=== apps/best-free-sip-softphone-voip-apps-linphone-zoiper-jami-setup-nat-codecs
+title: Best Free SIP Softphone and VoIP Apps: Linphone, Zoiper and Jami Setup, NAT and Codec Guide
+mt: Best Free SIP Softphone Apps: Linphone, Zoiper and Jami
+md: Set up a free SIP softphone: compare Linphone, Zoiper and Jami, configure accounts, codecs and NAT, secure calls with TLS and SRTP and fix one way audio.
+kw: best sip softphone, linphone setup, zoiper, jami, voip app free, one way audio fix, sip tls srtp
+tags: VoIP; SIP; Softphones; Linphone; Jami; Calls
+alt: Four-stage SIP call setup from registration to INVITE, media negotiation and encrypted audio
+badge: SIP SOFTPHONES
+t1: Best Free SIP
+t2: Softphone Apps
+s1: A softphone registers with a SIP provider, negotiates audio and encrypts
+s2: calls with TLS and SRTP.
+card: Linphone|Open Source|SIP|Video|Encryption
+card: Zoiper|Easy Setup|Wizard|Codecs|Mobile
+card: Jami|Peer to Peer|No server|Private|Cross platform
+dt: Making a SIP Call
+dsub: Register, dial, agree on audio and stream it securely
+step: 1. Register|App logs in to the|SIP server|Account
+step: 2. Invite|Dial and exchange|call details|SIP
+step: 3. Negotiate|Pick codecs and|media paths|SDP
+step: 4. Stream|Encrypted audio|over RTP|SRTP
+take: Most one way audio and dropped call problems come from NAT settings, not from the app.
+desc: Voice over IP lets you make calls over the internet using SIP accounts from a provider, a company system or your own server. This guide compares the free softphones Linphone, Zoiper, and Jami, and explains registration, usernames, domains and ports, codecs such as Opus and G.711, how NAT traversal works with STUN, ICE and TURN, how TLS and SRTP encrypt signalling and audio, how to fix one way audio, echo, and missed incoming calls on phones, and how to choose a provider or self hosted option.
+exc: SIP looks complicated, but a few settings explain almost every problem. This article walks through account setup, shows what each field means, explains codecs and bandwidth, covers network address translation in plain language, gives a troubleshooting order for audio and registration faults and compares apps by platform, privacy and features so you can pick one confidently.
+---
+A **SIP softphone** logs in to a **SIP server** with a username, password and domain, then places calls using **SIP signalling** and **RTP audio**. **Linphone** is open source with TLS and SRTP, **Zoiper** offers easy wizards and codecs, and **Jami** works peer to peer with no central server. Use **Opus or G.711**, enable **TLS and SRTP**, set **STUN or ICE** for NAT, and fix **one way audio** by checking firewall, NAT and codec settings. Allow background operation on phones for incoming calls.
+## How SIP Works
+SIP is the signalling protocol that sets up calls. It sends messages such as REGISTER, INVITE and BYE. The audio travels separately over RTP, with details agreed through SDP. Servers, called registrars and proxies, route calls.
+| Part | Job |
+| REGISTER | Tell the server where you are |
+| INVITE | Start a call |
+| SDP | Agree codecs and addresses |
+| RTP | Carry audio |
+## Choosing an App
+Linphone is open source, cross platform and supports video, messaging and encryption. Zoiper has a polished interface and a setup wizard, with a paid tier for extras. Jami uses distributed technology to connect users directly with end to end encryption and no account server. See [[apps:best-free-open-source-video-conferencing-apps-jitsi-meet-alternatives|video conferencing alternatives]] for group calls.
+## Getting an Account
+Options include a VoIP provider offering numbers and SIP credentials, a company PBX, or a self hosted system such as Asterisk or FreePBX. You will need a username, password, domain or server, port and transport. Free accounts exist but quality varies. Check privacy policies and emergency calling support, which many VoIP services do not provide reliably.
+!fig Register, invite, negotiate codecs and stream encrypted audio.
+## Setting Up Linphone
+Open the app, choose Use a SIP account, and enter username, password and domain. Set the transport to TLS if the provider supports it and enable media encryption SRTP. Under audio, enable Opus and G.711 and disable codecs you do not need. In network settings enable ICE and set a STUN server. Test by calling a test number or another account.
+## Setting Up Zoiper
+Use the wizard, enter the same details, and let it detect the transport. Choose codecs, and enable the feature to keep the app running for push notifications if supported. Free versions may limit codecs or features.
+## Jami
+Install Jami, create an account and share the identifier or a name. Calls go directly between devices through a distributed network, with encryption. It is simple and private but depends on both parties using Jami and on network conditions.
+## Codecs and Bandwidth
+Opus adapts to conditions and sounds excellent at 24 to 40 kbit/s. G.711 is simple, uses about 64 kbit/s and works with almost everything. G.729 is compressed but may need a licence. Prefer Opus when available, with G.711 as fallback.
+## NAT Traversal
+Most devices sit behind NAT, which hides private addresses. SIP and RTP may carry private addresses that servers cannot reach, causing one way or no audio. STUN discovers your public address. ICE tests possible paths. TURN relays media when direct paths fail. Enable these in the app, and if you run a server, set the external address correctly.
+## Encryption
+TLS protects signalling and SRTP protects audio. Enable both when supported, and check that certificates are valid. Without them, anyone on the path can see call details. For private calls, consider an end to end encrypted system. See [[tech:tls-handshake-certificate-chain-session-resumption-explained|how TLS works]].
+## Fixing One Way Audio
+One way audio usually points to NAT or firewall. Enable STUN or ICE, set keep alive, use the same codecs on both sides, open the RTP port range on a firewall you control, and disable SIP ALG on routers, which often rewrites packets wrongly. Test on mobile data to see whether the issue is the network.
+## Registration Failures
+Check username, password and domain. Try another port or transport. Confirm that the server is reachable. Wrong time and blocked ports also cause failures. Read the log for the error code, such as 401 for authentication or 408 for timeouts.
+## Incoming Calls on Phones
+Phones sleep to save battery, which can block incoming calls. Use apps and providers that support push notifications. Allow background activity and unrestricted battery. See [[social:whatsapp-calls-no-sound-not-ringing-voice-video-call-fix|call alert settings]] for the phone side settings.
+## Echo and Quality
+Echo comes from speakers feeding the microphone. Use headsets, lower speaker volume and enable echo cancellation. Poor quality indicates packet loss or jitter. Use wired connections, avoid congested Wi-Fi and consider quality of service settings on routers.
+## Self Hosting
+Asterisk, FreePBX and others let you run your own phone system for a home or small office. It needs maintenance, firewall hardening and security updates, since exposed servers attract attacks. Use strong passwords, restrict countries and use fail2ban. See [[tech:rate-limiting-algorithms-token-bucket|rate limiting ideas]].
+## Security Risks
+Toll fraud lets attackers use your account to place expensive calls. Use strong credentials, limit international calling and set spending caps. Do not expose SIP to the internet without protection.
+## Emergency Calls
+Many VoIP services cannot route emergency calls with correct location. Keep a mobile phone for emergencies.
+## A Worked Example
+A user installs Linphone, registers with a provider via TLS, hears silence from the other side, enables ICE and STUN, disables SIP ALG on the router and gets clear audio. They set Opus first and G.711 second.
+## Common Mistakes
+Leaving SIP ALG on, using unencrypted transport, exposing a server, forgetting background settings and relying on VoIP for emergencies.
+## Related Guides
+See [[tech:email-delivery-smtp-imap-mx-records-explained|how other internet services find each other]] and [[tech:cidr-subnetting-ip-address-planning-vlsm-explained|address planning for office networks]].
+???
+Which free SIP app is best? :: Linphone for open source features, Zoiper for easy setup, Jami for peer to peer.
+Why do I get one way audio? :: Usually NAT or firewall settings.
+Should I use TLS and SRTP? :: Yes, when your provider supports them.
+What is the best codec? :: Opus, with G.711 as a fallback.
+Can I use VoIP for emergencies? :: Do not rely on it.
+Can I self host? :: Yes, with Asterisk or FreePBX, but secure it carefully.
+
+=== apps/best-local-ai-image-generation-apps-comfyui-invokeai-fooocus-gpu-requirements
+title: Best Local AI Image Generation Apps: ComfyUI, InvokeAI and Fooocus With GPU and VRAM Requirements
+mt: Best Local AI Image Generation Apps: ComfyUI, InvokeAI
+md: Run AI image generators offline: compare ComfyUI, InvokeAI and Fooocus, see VRAM needs, model formats, safe model sources, upscaling and licence caveats.
+kw: local ai image generation, comfyui, invokeai, fooocus, stable diffusion vram, safetensors models, offline image generator
+tags: AI Images; Stable Diffusion; ComfyUI; InvokeAI; Fooocus; Local AI
+alt: Four-stage local image generation from model choice to prompt, sampler settings, GPU compute and refinement
+badge: LOCAL AI IMAGES
+t1: Local AI Image
+t2: Generation Apps
+s1: Run diffusion models on your own GPU, with control over models, privacy and
+s2: cost.
+card: ComfyUI|Node Workflows|Flexible|Fast|Advanced
+card: InvokeAI|Polished|Canvas|Layers|Studio feel
+card: Fooocus|Simple|Few settings|Good defaults|Quick start
+dt: Generating an Image Locally
+dsub: Pick a model, write a prompt, sample on the GPU and refine
+step: 1. Model|Choose a checkpoint|that fits your VRAM|Safetensors
+step: 2. Prompt|Describe the image|and what to avoid|Text
+step: 3. Sample|GPU denoises noise|into an image|Steps
+step: 4. Refine|Upscale, inpaint and|fix details|Final
+take: A local setup trades convenience for privacy, control and no per image fees, and VRAM sets what you can run.
+desc: Running image generators on your own computer keeps prompts and outputs private and avoids per image fees, but it needs the right hardware and care with models. This guide compares ComfyUI, InvokeAI, and Fooocus, explains GPU and VRAM requirements, model formats such as safetensors, checkpoints, LoRA, and VAEs, how samplers, steps and guidance scale affect results, how to use inpainting and upscaling, why model licences and safe sources matter, how to avoid malware in downloaded files, and what to try on low memory machines.
+exc: Local image generation is more approachable than it looks, but hardware and model choices cause most frustration. This article explains what each app is best for, how much video memory you need for common models, how to install safely, how settings change results, what to do with low VRAM or no GPU, and what to know about licences, consent and responsible use.
+---
+**ComfyUI** is a node based, flexible and fast tool, **InvokeAI** offers a polished canvas and layers, and **Fooocus** is the easiest with few settings. All run **diffusion models** locally. Plan for **at least 8 GB of VRAM** for common models, more for larger ones, and use **safetensors files from trusted sources**. Tune **steps, sampler and guidance**, refine with **inpainting and upscaling**, and check **model licences** before commercial use.
+## Why Run It Locally
+Local use keeps prompts and images on your machine, works offline, removes subscription costs and lets you use custom models and fine tunes. The cost is hardware, setup time and responsibility for safe and lawful use.
+| Factor | Local | Online service |
+| Privacy | High | Depends on provider |
+| Cost per image | Electricity | Credits or subscription |
+| Setup | Required | None |
+| Control | High | Limited |
+## Hardware Basics
+A recent NVIDIA graphics card with 8 GB of VRAM runs many models at normal sizes. 12 to 24 GB helps with larger models, higher resolution and several add ons. AMD and Apple silicon work with supported builds and may be slower. CPU only generation is possible but very slow. Use plenty of system memory and fast storage. See [[tech:pcie-5-vs-pcie-4-lanes-directstorage-gpu-nvme-bottlenecks|storage and GPU bottlenecks]].
+## ComfyUI
+ComfyUI shows the generation process as connected nodes for loading models, prompts, samplers and decoders. It is memory efficient, supports many models and community extensions and lets you save and share workflows. The graph looks daunting at first, but it teaches how generation works.
+!fig Choose a model, write a prompt, sample on the GPU and refine.
+## InvokeAI
+InvokeAI has a unified canvas for generating, inpainting and compositing, with layers, a gallery and model management. It targets creators who want a studio interface and offers a more guided experience.
+## Fooocus
+Fooocus hides most settings and picks sensible defaults, so you type a prompt and press generate. It is ideal for beginners and quick results. Advanced users may outgrow it, but it is a good place to start.
+## Model Types
+A checkpoint is the main model. LoRAs are small add ons for styles or subjects. VAEs affect colour and detail decoding. Embeddings add concepts. Use the safetensors format, which cannot execute code, rather than old pickle based files. Keep models in organised folders.
+## Safe Sources and Licences
+Download from reputable repositories, check reviews, hashes and the author. Pickle files can contain malicious code, so avoid them. Read the licence: some models restrict commercial use, require attribution or forbid certain content. Respect the rights of artists and the privacy of people. Do not create deceptive images of real people.
+## Prompts and Settings
+Describe subject, style, lighting and composition. Use negative prompts for things to avoid. Steps of 20 to 30 suit many samplers. Guidance scale around 5 to 8 balances adherence and creativity. Resolution should match the model's training size, with upscaling afterwards. Seeds make results repeatable.
+## Inpainting and Upscaling
+Inpainting regenerates a masked area to fix hands, faces or objects. Upscaling increases resolution using models that add detail. Do a draft at low resolution, choose the best, then refine. This saves time.
+## Low VRAM Tips
+Use smaller models, lower resolution, half precision, tiled VAE and memory saving options. Close other apps using the GPU. Generate small and upscale. Cloud rental is an alternative for occasional heavy tasks.
+## Installing Safely
+Use official releases, create a virtual environment, keep the installation folder separate and avoid running as administrator. Update dependencies carefully. Keep a list of working versions.
+## Storage and Organisation
+Models are large, from 2 to 10 GB each. Use an SSD and clean unused ones. Keep a spreadsheet of models, licences and sources. Back up your own workflows and prompts.
+## Ethical Use
+Do not generate content that harms others, violates consent or breaks laws. Label AI images where appropriate. Check platform rules before posting. Respect copyright and personal data.
+## Quality Problems
+Distorted hands or faces: use better models, inpainting and prompts. Blur: higher steps or upscale. Odd colours: change VAE. Repeated patterns: change seed or sampler.
+## Alternatives
+Online services need no hardware but record prompts. Mobile apps run small models offline. See [[apps:best-local-ai-llm-apps-android-run-models-offline|local language model apps]] for text generation.
+## A Worked Example
+A user with an 8 GB card installs Fooocus, generates drafts at standard size, switches to ComfyUI to build a repeatable workflow with a LoRA and upscaler and stores models on an SSD. They check licences before using images in a shop.
+## Common Mistakes
+Using unsafe model files, running out of VRAM at high resolution, ignoring licences, and expecting perfect hands without inpainting.
+## Related Guides
+See [[tech:transformer-self-attention-queries-keys-values-multi-head-explained|how transformers work]] and [[apps:best-open-source-raster-image-editors-photoshop-alternatives-gimp-krita-photopea|image editors for finishing]].
+???
+How much VRAM do I need? :: About 8 GB for common models, more for large ones.
+Which app is easiest? :: Fooocus.
+Which is most flexible? :: ComfyUI.
+Are downloaded models safe? :: Use safetensors from trusted sources.
+Can I use images commercially? :: Check each model's licence.
+Can I run without a GPU? :: Yes, but it is slow.
+
+=== apps/best-free-personal-accounting-bookkeeping-apps-gnucash-akaunting-beancount
+title: Best Free Personal and Small Business Accounting Apps: GnuCash, Akaunting and Beancount for Double Entry Books
+mt: Best Free Accounting Apps: GnuCash, Akaunting, Beancount
+md: Keep proper books for free: compare GnuCash, Akaunting and Beancount, learn double entry basics, chart of accounts, reconciliation, GST notes and backup habits.
+kw: best free accounting software, gnucash, akaunting, beancount, double entry bookkeeping, bank reconciliation, small business bookkeeping
+tags: Accounting; Bookkeeping; GnuCash; Akaunting; Beancount; Personal Finance
+alt: Four-stage bookkeeping from recording transactions to double entry accounts, reconciliation and reports
+badge: ACCOUNTING APPS
+t1: Free Accounting
+t2: Apps Compared
+s1: Double entry books show where money came from and went, and reconciliation
+s2: keeps them true.
+card: GnuCash|Desktop|Double entry|Reports|Import
+card: Akaunting|Web|Invoices|Taxes|Multi user
+card: Beancount|Text Based|Plain text|Scripts|Audit
+dt: Keeping Books
+dsub: Record, categorise, reconcile and report
+step: 1. Record|Enter or import|transactions|Ledger
+step: 2. Categorise|Assign each to an|account|Accounts
+step: 3. Reconcile|Match to the bank|statement|Balanced
+step: 4. Report|Profit, balance and|cash flow|Reports
+take: Reconciling to the bank statement every month is the habit that keeps books trustworthy.
+desc: Good bookkeeping turns a pile of bank entries into a clear picture of income, spending, assets, and debts, and free software can do it properly. This guide compares GnuCash, Akaunting, and Beancount, and explains double entry accounting, a sensible chart of accounts, importing bank statements, reconciliation, recording loans, credit cards, and invoices, tax categories including GST considerations, closing a period, backups, and how personal finance and small business needs differ. It helps you choose an approach you will keep up.
+exc: Many people track spending but never reconcile, so their numbers cannot be trusted. This article explains the key accounting ideas in plain language, compares three different free tools by style and audience, shows a starter chart of accounts, describes a monthly routine and warns about the most common mistakes, with notes on when to hire an accountant.
+---
+**Double entry accounting** records every transaction as a **debit and a credit**, so the books always balance. **GnuCash** is a desktop app for personal and small business use, **Akaunting** is a web app with invoicing and multi user features, and **Beancount** keeps books in **plain text files** that suit programmers. Create a **chart of accounts**, **import bank statements**, categorise, **reconcile monthly** with the statement and **back up** your files. Talk to an accountant about tax rules.
+## Why Double Entry
+Each transaction moves value between accounts. Buying groceries with a card reduces a bank or liability account and increases an expense account. Because debits equal credits, errors show up as imbalances. The method also gives balance sheets and profit statements.
+| Account type | Examples |
+| Assets | Bank, cash, investments |
+| Liabilities | Credit card, loan |
+| Income | Salary, sales |
+| Expenses | Rent, food, tools |
+| Equity | Opening balances |
+## GnuCash
+GnuCash is free, runs on Windows, macOS and Linux and handles multiple accounts, scheduled transactions, loans, stock accounts and reports. It imports OFX, QIF and CSV files. The interface is functional rather than pretty, and learning takes a day.
+## Akaunting
+Akaunting is a web based application for small businesses, with invoices, bills, clients, vendors, taxes and multi user access. You can self host the open source version or use a hosted plan. Apps add features at a cost. See [[apps:best-open-source-invoice-freelance-billing-apps-invoiceninja-crater-solidinvoice|invoicing apps]] for related tools.
+## Beancount
+Beancount stores transactions in text files, checked by a program that verifies balance. You can version control the ledger with Git, script reports and import from statements with custom code. It suits technical users who value transparency.
+!fig Record, categorise, reconcile and report each month.
+## A Starter Chart of Accounts
+Assets: bank accounts, wallet, investments. Liabilities: credit cards, loans. Income: salary, interest, sales. Expenses: housing, food, transport, utilities, health, education, subscriptions, taxes and fees. For a business add accounts receivable, accounts payable, inventory and tax payable accounts. Keep it simple at first and split accounts only when needed.
+## Importing Statements
+Download statements as CSV, OFX or QIF. Import them and map descriptions to accounts. Rules can learn that a merchant always belongs to a category. Review imports, because duplicates and misclassification occur. Avoid giving apps your bank login.
+## Reconciliation
+Compare the book balance of each account with the bank statement. Mark transactions that appear on the statement as cleared. Differences point to missing or wrong entries. Do this monthly. Reconciled books are reliable for taxes and decisions.
+## Credit Cards and Loans
+Record card purchases as expenses against a liability account, then record payments as transfers from the bank. For loans, split each payment between principal and interest. Scheduled transactions help with regular payments.
+## Invoices and GST
+Small businesses should record sales, tax collected and tax paid separately so that returns are easy. In India, GST rules involve registration thresholds, rates, input credit and filing schedules. Use the official portal and an accountant for filings. Keep invoices for the required period.
+## Budgets and Reports
+Compare budgets with actuals. The profit and loss report shows income minus expenses. The balance sheet shows assets, liabilities and equity. A cash flow view shows money in and out. Review monthly.
+## Closing a Period
+At year end, check reconciliations, record adjustments such as depreciation, archive the year and carry balances forward. Keep copies of statements and receipts for the legal period.
+## Backups and Security
+Back up files to an encrypted external drive and an encrypted cloud folder. Protect with a strong password. Keep an offline copy at year end. Use two factor authentication for hosted tools. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## Spreadsheets Versus Accounting Software
+Spreadsheets work for simple budgets but make reconciliation, scaling and audit trails harder. Accounting software enforces balance and gives reports. Move when you have more than a few accounts or business needs.
+## When to Hire an Accountant
+For registrations, taxes, payroll, audits and complex transactions, a qualified accountant is worth the fee. Bring clean books and reconciled statements to save time and cost.
+## A Worked Example
+A freelancer sets up GnuCash with bank, card, income and expense accounts, imports a year of statements, reconciles monthly and exports reports for the accountant. The tax filing takes a day instead of a week.
+## Common Mistakes
+Never reconciling, mixing personal and business money, deleting transactions instead of correcting them, skipping backups and ignoring receipts.
+## Related Guides
+See [[apps:best-budget-finance-apps-android-actual-budget-firefly|budget apps]] and [[apps:best-open-source-stock-portfolio-tracker-apps-ghostfolio-portfolio-performance-wealthfolio|portfolio trackers]].
+???
+What is double entry? :: Each transaction has equal debits and credits.
+Which app suits beginners? :: GnuCash for personal use, Akaunting for small business.
+Why reconcile? :: To make sure the books match the bank.
+Can I use Git with accounts? :: Yes, with Beancount's text files.
+Do I still need an accountant? :: For taxes and complex cases, yes.
+How often should I back up? :: After each session and at month end.
+
+=== apps/best-open-source-small-business-crm-apps-twenty-espocrm-suitecrm-selfhost
+title: Best Open Source CRM Apps for Small Business: Twenty, EspoCRM and SuiteCRM Compared for Self Hosting
+mt: Best Open Source CRM Apps: Twenty, EspoCRM, SuiteCRM
+md: Choose a free CRM for a small business: compare Twenty, EspoCRM and SuiteCRM on pipelines, email, automation, self hosting effort, data import and privacy.
+kw: best open source crm, twenty crm, espocrm, suitecrm, self hosted crm, sales pipeline, crm data import
+tags: CRM; Small Business; Open Source; Self Hosting; Sales; Customer Data
+alt: Four-stage CRM workflow from lead capture to pipeline stages, follow up automation and reporting
+badge: OPEN SOURCE CRM
+t1: Open Source CRM
+t2: for Small Business
+s1: Track leads, deals and follow ups in one place, while keeping customer data
+s2: under your control.
+card: Twenty|Modern|Clean UI|API|Custom objects
+card: EspoCRM|Balanced|Workflows|Email|Light
+card: SuiteCRM|Feature Rich|Sales|Cases|Reports
+dt: A Simple CRM Process
+dsub: Capture leads, move deals through stages, follow up and measure
+step: 1. Capture|Forms and imports add|leads|Leads
+step: 2. Qualify|Score and assign|contacts|Owner
+step: 3. Progress|Move deals through|pipeline stages|Deals
+step: 4. Review|Track wins, losses|and follow ups|Reports
+take: A CRM only works when the team uses it daily, so choose the simplest tool that fits your process.
+desc: A customer relationship management system keeps contacts, deals, emails, tasks, and notes in one place, so nothing falls through the cracks. This guide compares open source CRMs Twenty, EspoCRM, and SuiteCRM on usability, pipelines, automation, email integration, reports, APIs, and self hosting effort. It explains how to define a sales process, import data cleanly, protect customer information, comply with privacy rules, choose between self hosted and cloud, and avoid the usual failure: building a complicated system nobody uses.
+exc: Small businesses often use spreadsheets until deals get lost. This article helps you decide when to move to a CRM, compares three open source options by effort and features, shows how to design pipeline stages and data fields, covers import and privacy, and gives an adoption plan that keeps the team using the tool every day.
+---
+A **CRM** stores **contacts, companies, deals, tasks and emails** and shows each deal's **pipeline stage**. **Twenty** is a modern and clean option, **EspoCRM** is balanced and light with workflows, and **SuiteCRM** is feature rich for larger sales and support processes. Define your **sales stages**, import data from a **clean CSV**, connect **email**, set **follow up tasks** and protect data with **backups and access controls**. Choose **self hosting** only if you can maintain servers.
+## Do You Need a CRM
+If you track fewer than a dozen active deals, a spreadsheet may do. When follow ups slip, several people share leads or you need history and reports, a CRM helps.
+| Need | Fit |
+| Few leads, one person | Spreadsheet |
+| Team, many deals | CRM |
+| Support cases | CRM with case module |
+## Twenty
+Twenty is a newer open source CRM with a modern interface, custom objects, a good API and an approachable design. It suits teams who like flexible data models. Check feature maturity and community support.
+## EspoCRM
+EspoCRM covers leads, accounts, opportunities, cases, calendar and workflows with a light footprint and a clear admin interface. It is easier to host than larger systems, and extensions add features.
+## SuiteCRM
+SuiteCRM descends from a well known commercial product and offers sales, marketing, support and reporting, plus many extensions. It can be heavier to set up and customise.
+!fig Capture leads, qualify, move deals and review results.
+## Design Your Sales Process First
+List the stages from new lead to won or lost: contacted, qualified, proposal, negotiation, closed. Define what must happen to move a deal. Decide required fields such as source, value and next step. Avoid too many stages.
+## Importing Data
+Clean your spreadsheet: remove duplicates, standardise names, phone formats and countries. Map columns to CRM fields. Import a small batch first and review. Keep the original file.
+## Email and Calendar Integration
+Connect mailboxes through IMAP or supported integrations so conversations attach to contacts. Use templates for common messages. Respect privacy and consent rules. See [[tech:email-delivery-smtp-imap-mx-records-explained|how email delivery works]].
+## Automation
+Create rules that assign leads, send reminders and create tasks when a deal reaches a stage. Start with a few. Too much automation confuses people.
+## Self Hosting or Cloud
+Self hosting needs a server, a database, backups, updates and security. Hosted plans reduce effort. Weigh costs and privacy. See [[apps:best-self-hosted-kanban-project-management-apps-vikunja-planka-plane|self hosted project tools]] for similar setups.
+## Security and Privacy
+Customer data is sensitive. Use strong passwords, two factor authentication, roles and permissions, HTTPS and encrypted backups. Follow data protection laws: collect only what you need, keep records of consent and delete data on request. In India, follow the applicable data protection rules.
+## Reporting
+Track pipeline value, conversion rates between stages, average deal size and time to close. Review weekly. Use the numbers to improve, not to blame.
+## Adoption
+Train the team, start with one process, and make the CRM the single place for customer notes. Lead by using it yourself. Remove fields nobody uses.
+## Integrations
+Connect forms on your website, accounting tools and chat systems through APIs or automation tools. Keep integrations simple and documented.
+## Migration Between CRMs
+Export data regularly as CSV so that you can move. Avoid heavy customisation that locks you in.
+## A Worked Example
+A small training company moves from spreadsheets to EspoCRM, defines five stages, imports 800 contacts, adds a web form and weekly follow up tasks. Missed follow ups fall and the owner sees pipeline value on one screen.
+## Common Mistakes
+Too many fields, unclear stages, poor data quality, no backups, giving everyone admin rights and not training staff.
+## Related Guides
+See [[apps:best-self-hosted-forms-survey-booking-apps-cal-com-heyform|booking and forms]] and [[apps:best-open-source-invoice-freelance-billing-apps-invoiceninja-crater-solidinvoice|invoice tools]].
+???
+Do I need a CRM? :: When follow ups slip or several people share leads.
+Which CRM is easiest to host? :: EspoCRM is relatively light.
+Is Twenty production ready? :: Check current features and community, and test with your data.
+How do I import data? :: Clean a CSV and map columns.
+Is self hosting safe? :: Only with updates, backups and strong security.
+How do I get my team to use it? :: Start simple and make it the single source of truth.

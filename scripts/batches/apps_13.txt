@@ -1,0 +1,299 @@
+=== apps/best-static-site-generator-apps-hugo-astro-eleventy-jekyll-blog-docs
+title: Best Static Site Generators for Blogs and Docs: Hugo, Astro, Eleventy and Jekyll Compared
+mt: Best Static Site Generators: Hugo, Astro, Eleventy, Jekyll
+md: Pick a static site generator for a fast blog or docs site: compare Hugo, Astro, Eleventy and Jekyll on speed, themes, content workflow, hosting and SEO basics.
+kw: best static site generator, hugo vs astro, eleventy, jekyll, static blog free hosting, markdown website, jamstack
+tags: Static Sites; Hugo; Astro; Eleventy; Jekyll; Web Publishing
+alt: Four-stage static site workflow from markdown content to templates, build step and deployment to a CDN
+badge: STATIC SITES
+t1: Best Static Site
+t2: Generators
+s1: Write in Markdown, build to plain HTML and host it almost anywhere, fast and
+s2: cheaply.
+card: Hugo|Fastest Builds|Single binary|Themes|Large sites
+card: Astro|Modern|Islands|Components|Content
+card: Eleventy|Flexible|Simple JS|Templates|Minimal
+dt: From Markdown to Live Site
+dsub: Write content, build static files and publish to a CDN
+step: 1. Write|Markdown with front|matter|Content
+step: 2. Template|Layouts and partials|shape pages|Theme
+step: 3. Build|Generator outputs|plain HTML|Static
+step: 4. Deploy|Push to a CDN or|static host|Live
+take: A static site is just files, which makes it fast, cheap and hard to hack.
+desc: Static site generators turn Markdown and templates into plain HTML files that load quickly, cost almost nothing to host and have few security risks. This guide compares Hugo, Astro, Eleventy, and Jekyll on build speed, learning curve, templating, themes, content collections, image handling, and plugins. It explains front matter, taxonomies, RSS feeds, sitemaps, canonical URLs, and basic technical SEO, how to deploy to free hosts or a CDN, how to add search and comments without servers, and how to pick the right tool for a blog, documentation, or portfolio.
+exc: The best generator is the one you will actually keep using. This article explains what each tool is good at, shows the structure of a typical project, covers the SEO and performance basics every static site needs, compares hosting and deployment options and gives a decision guide so you can start a site that is fast, maintainable and easy to move later.
+---
+A **static site generator** builds **plain HTML files** from **Markdown content and templates**. **Hugo** is a very fast single binary, **Astro** offers modern components with minimal JavaScript, **Eleventy** is simple and flexible, and **Jekyll** is the classic with deep GitHub Pages roots. Choose by **language comfort and site size**, write **front matter**, generate an **RSS feed and sitemap**, set **canonical URLs and clean titles**, and deploy to a **CDN or static host** with a **git push**.
+## Why Static
+Pages are built once, not on every visit, so servers do little work. Static files cache well on a CDN, load quickly, rarely break and have a small attack surface. They suit blogs, documentation, portfolios and marketing sites. See [[tech:cdn-edge-caching-origin-shield-cache-keys-explained|how CDNs cache static files]].
+| Tool | Language | Strength |
+| Hugo | Go | Build speed, single binary |
+| Astro | JavaScript | Components, content collections |
+| Eleventy | JavaScript | Simplicity, flexibility |
+| Jekyll | Ruby | GitHub Pages, long history |
+## Hugo
+Hugo builds thousands of pages in seconds, ships as one executable and has a rich theme ecosystem, taxonomies, shortcodes and image processing. Its Go templates take learning. It suits large blogs and documentation.
+## Astro
+Astro builds content sites with components from several frameworks and ships almost no JavaScript by default, adding interactivity where needed. Content collections validate front matter. It is a good choice if you like modern tooling.
+## Eleventy
+Eleventy offers many template languages, a small core and total freedom over structure. It has few opinions, so you assemble the setup you like. It is great for developers who want control without a heavy framework.
+## Jekyll
+Jekyll pioneered the category, is supported by GitHub Pages and has many themes, but needs a Ruby setup and builds more slowly on big sites. It remains a solid choice for simple blogs.
+!fig Write content, apply templates, build static files and deploy.
+## Project Structure
+A typical project has a content folder with Markdown files, a layouts folder, static assets, a configuration file and a build output folder that you do not edit. Each Markdown file starts with front matter such as title, date, description, tags and slug. Keep image sizes small and use modern formats.
+## SEO Basics
+Give each page a unique title and meta description, a clean URL, one H1, a canonical link, structured data where it fits, a sitemap and an RSS feed. Make internal links between related posts. Use descriptive image alt text. Check that pages are fast on mobile. See [[apps:best-markdown-knowledge-base-apps-android-obsidian-logseq|Markdown note apps]] for writing in plain text.
+## Images and Performance
+Resize images at build time, serve modern formats, set width and height to avoid layout shifts and lazy load below the fold. Use a system font stack or load few fonts. Avoid heavy scripts. Test with performance tools and aim for fast loading on slow phones.
+## Hosting Options
+Free or cheap hosts serve static files from a CDN, build on each git push and provide HTTPS. You can also use object storage with a CDN. For India, check latency and bandwidth limits. See [[tech:cheapest-way-to-host-blog-in-india-2026|hosting a blog cheaply]] and [[tech:free-hosting-options-for-blogs-tested|free hosting options]].
+## Deployment Workflow
+Store the site in a Git repository. Connect it to a host or a build service. On each push, the service installs dependencies, runs the build command and publishes the output folder. Use preview builds for branches. Keep secrets out of the repository.
+## Dynamic Features Without Servers
+Add search with a client side index, comments with a hosted or self hosted service, forms through form handling services, and newsletters through email providers. Serverless functions can handle small tasks. Keep each add on optional and light.
+## Content Management for Non Developers
+Headless editing tools provide a friendly editor that commits to Git. Markdown editors and note apps can also write content. Decide how editors will preview and publish before choosing a tool.
+## Migrating From WordPress
+Export posts, convert them to Markdown, move images, set up redirects for old URLs and check internal links. Keep the same URL structure where possible to protect search rankings. Test the new site before switching DNS.
+## Maintenance
+Update the generator occasionally, pin versions in the lockfile, run link checks and rebuild after changes. Backups are easy since the source is in Git.
+## Choosing One
+Pick Hugo for very large sites and speed. Pick Astro for component driven sites. Pick Eleventy for custom structures with simple JavaScript. Pick Jekyll for simplicity on GitHub Pages. Try each with a sample page.
+## A Worked Example
+A freelancer builds a portfolio with Astro, writes projects as Markdown files, generates responsive images, deploys to a free host through GitHub and sets a custom domain. Pages load in under a second and cost nothing to run.
+## Common Mistakes
+Heavy themes with many scripts, missing canonical tags, changing URLs without redirects, large images and forgetting to test mobile.
+## Related Guides
+See [[tech:http-caching-headers-cache-control-etag-stale-while-revalidate-explained|caching headers]] and [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|Git clients]].
+???
+Which static site generator is fastest? :: Hugo, especially on large sites.
+Which is easiest to start? :: Eleventy or Jekyll for simple sites, Astro for modern ones.
+Can static sites have comments? :: Yes, through external services.
+Is hosting free? :: Many hosts offer free plans for static sites.
+How do I keep SEO when moving? :: Preserve URLs or add redirects.
+Do I need a CDN? :: Most static hosts include one.
+
+=== apps/best-free-sdr-ham-radio-apps-sdrpp-cubicsdr-fldigi-rtl-sdr-setup
+title: Best Free SDR and Ham Radio Apps: SDR++, CubicSDR and fldigi With RTL-SDR Setup Guide
+mt: Best Free SDR and Ham Radio Apps: SDR++, CubicSDR, fldigi
+md: Start with software defined radio: set up an RTL-SDR dongle, compare SDR++, CubicSDR and fldigi, and learn antennas, gain settings and the legal basics.
+kw: best sdr software, rtl-sdr setup, sdr++, cubicsdr, fldigi, ham radio apps, adsb tracking
+tags: SDR; Ham Radio; RTL-SDR; Radio; Hobby Electronics; Signals
+alt: Four-stage SDR chain from antenna and dongle to tuner software, demodulation and decoded audio or data
+badge: SDR APPS
+t1: Best Free SDR
+t2: and Ham Radio Apps
+s1: A cheap USB dongle and free software turn a computer into a wideband radio
+s2: receiver.
+card: SDR++|Modern|Fast UI|Plugins|Recording
+card: CubicSDR|Simple|Easy tuning|Demod modes|Cross platform
+card: fldigi|Digital Modes|PSK|RTTY|Transmit
+dt: From Antenna to Audio
+dsub: Capture radio waves, tune, demodulate and decode
+step: 1. Antenna|Pick a suitable|antenna and place it|Signal
+step: 2. Dongle|SDR digitises a slice|of spectrum|IQ data
+step: 3. Tune|Software shows the|spectrum and demodulates|Audio
+step: 4. Decode|Decode data modes|and log what you hear|Data
+take: Antenna placement and gain settings improve results more than any software choice.
+desc: Software defined radio lets a small USB receiver and a computer listen to a wide range of radio signals, from FM broadcasts and aircraft transponders to weather satellites and amateur radio. This guide explains how an RTL-SDR dongle works, how to install drivers, compares SDR++, CubicSDR, SDRangel, and fldigi, shows how to set gain, sample rate, and frequency, describes antennas and placement, explains decoding aircraft and weather data, covers licensing and legal rules, and gives practical troubleshooting for noise, overload, and missing signals.
+exc: SDR is a rewarding hobby that costs little to start. This article walks through hardware, drivers and software in order, explains the settings that matter most, introduces popular listening projects, describes the legal boundaries on receiving and transmitting and offers troubleshooting steps for the most common problems, such as a blank spectrum, strong interference and poor reception.
+---
+A **software defined radio** digitises a slice of the radio spectrum and lets software tune and decode it. An **RTL-SDR dongle** costs little and covers roughly **24 MHz to 1.7 GHz**. **SDR++** and **CubicSDR** are easy receivers, and **fldigi** decodes amateur **digital modes**. Install the **driver**, connect a proper **antenna**, set **sample rate and gain**, then tune. Listening is mostly legal, but **transmitting needs a licence** and **privacy laws** may limit decoding some signals.
+## What SDR Is
+Traditional radios use fixed circuits. An SDR samples radio waves as digital data, called IQ samples, so software performs filtering and demodulation. This flexibility lets one device receive many types of signal.
+| Part | Role |
+| Antenna | Captures signals |
+| Dongle | Converts to digital IQ |
+| Software | Tunes, filters, decodes |
+| Computer | Runs the software |
+## Hardware
+An RTL-SDR v3 or similar dongle includes a bias tee and better stability. A telescopic dipole antenna with different lengths handles common bands. For specific uses, such as aircraft at 1090 MHz, a dedicated antenna works better. Use a short, good quality cable, and a powered USB hub if the dongle misbehaves.
+## Drivers and Setup
+On Windows, install a driver replacement tool to bind the dongle to the generic driver. On Linux, install the RTL-SDR packages and add udev rules. On macOS, install through a package manager. Test with a basic utility to confirm detection before using larger software.
+!fig Antenna, dongle, tuning software and decoder.
+## SDR++
+SDR++ has a clean, fast interface with waterfall display, many demodulators, recording and plugins, and runs on Windows, Linux and macOS. It is a great first choice.
+## CubicSDR
+CubicSDR is simple, with easy point and click tuning, multiple demodulators and a modest footprint. It is helpful for learning but less actively developed.
+## SDRangel and Others
+SDRangel offers many advanced features and decoders for experienced users. Other tools decode specific signals such as aircraft or weather satellites. Choose by purpose.
+## fldigi for Digital Modes
+fldigi decodes and encodes amateur digital modes such as PSK31, RTTY and others using a sound card. Pair it with an SDR through a virtual audio cable for receiving. Transmitting requires an amateur licence and proper hardware.
+## Settings That Matter
+Set a sample rate around 2.4 MS/s for the RTL-SDR. Adjust gain: too high overloads and creates false signals, too low loses weak ones. Use a frequency correction for older dongles. Narrow the filter width to the signal. Use squelch for voice.
+## Antennas and Placement
+Place the antenna outdoors or near a window, as high as possible and away from computers and chargers that create noise. Use a ground plane for better performance. Match antenna length to the wavelength. For FM broadcasts a small antenna suffices, for aircraft use a quarter wave at 1090 MHz.
+## Popular Projects
+Listen to FM and air band. Track aircraft with ADS-B and plot them on a map. Receive weather satellite images. Monitor amateur repeaters. Decode pager or sensor signals with legal restrictions in mind. Learn about the radio spectrum through the waterfall.
+## Legal and Ethical Rules
+Receiving public broadcasts is generally allowed, but rules vary. In some countries, listening to certain services or decoding private communications is restricted. Never use received information in harmful ways. Transmitting requires a licence in most countries, such as an amateur radio licence, and the equipment must follow rules. In India, amateur radio requires an exam and licence from the authority. Check local laws.
+## Troubleshooting
+Blank spectrum: check driver, USB port and device selection. Spurious signals: lower gain, add a filter, move away from noise. Drift: let the dongle warm up and correct frequency. Dropped samples: use a USB 2.0 port or reduce the sample rate. Weak signals: improve the antenna.
+## Learning Resources
+Join local clubs and online communities, read beginner guides and try a licence course if you want to transmit. Clubs lend equipment and advice.
+## Safety
+Keep antennas away from power lines. Use a surge arrestor for outdoor antennas. Do not climb in bad weather. Follow electrical safety rules.
+## Combining With Other Hobbies
+SDR pairs well with electronics and mapping. See [[apps:best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda|PCB design]] for building filters or amplifiers, and [[apps:best-offline-vector-map-apps-android-osmand-organic-maps|offline maps]] for field trips.
+## A Worked Example
+A beginner installs SDR++, connects an RTL-SDR with a telescopic antenna at a window, tunes to the FM band, then to the air band and hears an airport tower. They add an ADS-B decoder and see aircraft on a map after moving the antenna outdoors.
+## Common Mistakes
+Maxing out gain, using a poor antenna, ignoring driver conflicts, expecting to receive everything and misunderstanding legal limits.
+## Related Guides
+See [[tech:wifi-beamforming-mu-mimo-ofdma-explained|how Wi-Fi uses radio]] and [[tech:nfc-contactless-payments-tokenization-emv-explained|short range radio payments]].
+???
+What is an RTL-SDR? :: A low cost USB receiver that provides raw radio samples to software.
+Which app should I start with? :: SDR++.
+Do I need a licence to listen? :: Usually not, but local laws vary.
+Can I transmit? :: Only with the proper licence and equipment.
+Why is my spectrum noisy? :: Gain, antenna placement or local interference.
+What can I receive? :: Broadcasts, aircraft, weather satellites and amateur signals.
+
+=== apps/best-free-chess-apps-lichess-stockfish-en-croissant-scid-training-analysis
+title: Best Free Chess Apps: Lichess, Stockfish GUIs, En Croissant and Scid for Training and Analysis
+mt: Best Free Chess Apps: Lichess, Stockfish, En Croissant
+md: Improve at chess for free: compare Lichess, En Croissant and Scid, learn to review games with Stockfish, train tactics and build a simple opening repertoire.
+kw: best free chess app, lichess, stockfish analysis, en croissant, scid, chess training, opening repertoire
+tags: Chess; Lichess; Stockfish; Game Analysis; Training; Open Source
+alt: Four-stage chess improvement from playing games to engine analysis, tactics training and repertoire building
+badge: CHESS APPS
+t1: Best Free Chess
+t2: Apps
+s1: Play, analyse your games, train tactics and build openings with free tools
+s2: and open engines.
+card: Lichess|Play and Learn|Free|No ads|Puzzles
+card: En Croissant|Desktop|Stockfish|Databases|Repertoire
+card: Scid|Database|Large archives|Stats|Training
+dt: A Chess Improvement Loop
+dsub: Play, review with an engine, train tactics and update your openings
+step: 1. Play|Games with a|reasonable time control|Games
+step: 2. Review|Analyse with an engine|and your own notes|Mistakes
+step: 3. Train|Drill tactics and|endgames|Puzzles
+step: 4. Prepare|Build and update an|opening repertoire|Repertoire
+take: Improvement comes from reviewing your own mistakes, not from an engine telling you the best move.
+desc: Free chess software now rivals paid services, and its quality is high. This guide compares Lichess for playing, puzzles, studies, and analysis, desktop tools such as En Croissant and Scid for databases and engine work, and the Stockfish engine used behind many of them. It explains how to review a game properly, how to read evaluation bars and accuracy scores, how to use puzzles and endgame drills, how to build an opening repertoire, how to avoid cheating, and a weekly training plan for different levels.
+exc: Many players run an engine and copy its suggestions without learning. This article shows how to use free tools to find recurring mistakes, understand why a move is better, train tactics efficiently, prepare openings in a manageable way and keep a healthy routine, while respecting fair play rules online.
+---
+**Lichess** is a free, ad free site for playing, **puzzles, studies and analysis**. **En Croissant** and **Scid** are free desktop tools for **databases and engine analysis** using **Stockfish**. Improve by **playing slower games**, **reviewing each loss** to find the **first real mistake**, **training tactics daily**, learning **basic endgames** and building a **small opening repertoire**. Engines are for checking, not for playing your games. Never use engine help in rated games.
+## What You Need
+You need a place to play, a way to review, a training source and a record of what you learn. Free tools cover all four.
+| Need | Free tool |
+| Play games | Lichess |
+| Analyse with engine | Lichess, En Croissant, Scid |
+| Tactics | Lichess puzzles |
+| Openings and databases | En Croissant, Scid, Lichess |
+## Lichess
+Lichess offers online games from bullet to classical, correspondence chess, a puzzle trainer with themes, interactive lessons, studies for sharing analysis, tournaments and a cloud engine. It is open source, ad free and supported by donations. Create a free account and play slower games for learning.
+## Stockfish and Engines
+Stockfish is a very strong open source engine. It evaluates positions as numbers, such as plus one meaning about a pawn advantage, and suggests lines. Evaluations help find tactical errors, but they do not explain plans. Use them as a guide for questions.
+!fig Play, review, train tactics and prepare openings.
+## En Croissant
+En Croissant is a modern desktop app for analysing games, managing databases and building repertoires, with engine support and a clean interface. It works offline and can import games from online accounts.
+## Scid
+Scid is a long established database tool with powerful search, statistics and opening trees. It suits players who want to study large collections of games.
+## Reviewing a Game
+Play through the game yourself first and note where you were unsure. Then run the engine and find the first move where the evaluation changed significantly. Ask why the better move works and what you missed: a tactic, a threat or a plan. Write one lesson per game, such as check checks, captures and threats before every move. Revisit patterns monthly.
+## Accuracy and Evaluation Bars
+Accuracy percentages summarise the quality of moves, but they depend on the position, and short games or forced lines can distort them. Evaluation bars show the engine's opinion, which may flip in sharp positions. Focus on critical moments, not totals.
+## Tactics Training
+Do puzzles daily, starting with themes such as forks, pins, skewers and back rank mates. Solve calmly, aiming for accuracy before speed. Repeat missed puzzles. Pattern recognition from many examples is the biggest source of improvement for most club players.
+## Endgames
+Learn basic king and pawn endgames, rook endgames and key positions, such as opposition and Lucena. Endgame knowledge saves half points and teaches piece activity. Use interactive lessons and practise against the computer from set positions.
+## Openings
+Choose a simple repertoire with a few reliable openings for white and responses to e4 and d4 as black. Learn ideas and plans, not only moves. Use a database to see what opponents play, and update your notes after each loss. Do not memorise deep lines too early.
+## Time Controls
+Slower games, 15 minutes or longer, give time to think and are better for learning than constant blitz. Mix a few quick games for fun. Use increments to avoid panic.
+## Fair Play
+Using engines in rated games is cheating and leads to bans. Do not look at analysis boards during games. Report suspected cheaters through the site. Enjoy the game as a contest of human skill.
+## Online Safety
+Use a strong password and two factor authentication. Be careful with chat from strangers. For children, use supervised accounts. See [[social:kids-social-media-safety-age-limits-parental-controls-instagram-youtube-snapchat-whatsapp-guide|family safety guidance]].
+## Study Plan
+Weekly for an improving beginner: four slower games, review two, thirty minutes of puzzles on most days, one endgame lesson and a short opening review. Keep a notebook of lessons. Adjust to your time.
+## Mobile Use
+The Lichess app supports play, puzzles and analysis. Good for commutes. Offline apps with engines exist for analysis without internet.
+## A Worked Example
+A club player reviews their last ten losses in En Croissant, discovers that six involved missing a simple fork, focuses on tactics for a month and wins more games. The notebook of lessons becomes a pre game checklist.
+## Common Mistakes
+Blindly following the engine, playing only blitz, memorising openings without understanding, skipping reviews and tilt after losses.
+## Related Guides
+See [[apps:best-spaced-repetition-flashcard-apps-anki-remnote-mochi-study|spaced repetition for studying patterns]] and [[apps:best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives|other learning tools]].
+???
+Is Lichess really free? :: Yes, with no ads and donation funding.
+What is Stockfish? :: A strong open source chess engine.
+How should I use an engine? :: To check your analysis after a game.
+Which time control is best for learning? :: 15 minutes or slower.
+Can I train offline? :: Yes, with desktop tools.
+Is engine help allowed in games? :: No, not in rated games.
+
+=== apps/best-free-reverse-engineering-disassembler-apps-ghidra-cutter-rizin-malware-analysis-basics
+title: Best Free Reverse Engineering Apps: Ghidra, Cutter and Rizin for Disassembly and Safe Malware Analysis Basics
+mt: Best Free Reverse Engineering Apps: Ghidra, Cutter, Rizin
+md: Learn reverse engineering with free tools: compare Ghidra, Cutter and Rizin, read decompiled code, set up a safe lab and follow the legal and ethical rules.
+kw: ghidra tutorial, cutter rizin, reverse engineering tools, disassembler free, malware analysis lab, decompiler, binary analysis
+tags: Reverse Engineering; Ghidra; Cutter; Rizin; Binary Analysis; Security
+alt: Four-stage reverse engineering from loading a binary to disassembly, decompilation, annotation and safe testing
+badge: REVERSE ENGINEERING
+t1: Free Reverse
+t2: Engineering Apps
+s1: Disassemblers and decompilers turn a binary back into readable code so you
+s2: can understand it.
+card: Ghidra|Full Suite|Decompiler|Scripting|Teams
+card: Cutter|Friendly GUI|Rizin|Graphs|Plugins
+card: Rizin|Command Line|Fast|Scriptable|Analysis
+dt: Reading a Binary
+dsub: Load, analyse, read functions, rename and test in a safe lab
+step: 1. Load|Open the binary and|run auto analysis|Import
+step: 2. Read|Browse functions and|strings|Disassembly
+step: 3. Decompile|View pseudo code and|rename symbols|C like
+step: 4. Test|Confirm behaviour in|an isolated lab|Safe
+take: Always analyse unknown binaries in an isolated machine, and respect the law and licences.
+desc: Reverse engineering means understanding how compiled software works without its source code, and it is used for security research, malware analysis, interoperability, and learning. This guide compares the free tools Ghidra, Cutter, and Rizin, explains disassembly, decompilation, control flow graphs, strings, imports and symbols, shows how to set up a safe virtual lab with snapshots and no network, describes beginner exercises such as crackme challenges, and sets out legal and ethical boundaries, including licences, research rules and responsible disclosure.
+exc: Reverse engineering looks daunting, but you can begin with small programs and a clear method. This article introduces the tools, shows a simple workflow for reading a binary, describes safe lab practices that protect your computer, suggests legal practice targets and explains the ethical and legal lines you must respect before analysing someone else's software.
+---
+A **disassembler** shows the machine instructions of a program, and a **decompiler** turns them into C like code. **Ghidra** is a free, powerful suite from the NSA with a decompiler and scripting, **Cutter** is a friendly GUI built on **Rizin**, and **Rizin** is a fast command line framework. Start with **crackme practice programs**, use a **virtual machine with snapshots and no network**, read **strings, imports and functions**, rename what you learn, and respect **laws, licences and responsible disclosure**.
+## Why People Reverse Engineer
+Security researchers analyse malware and find vulnerabilities. Developers study file formats and interoperate with old systems. Students learn how compilers and processors work. Game modders and archivists recover lost knowledge. Each has legal and ethical boundaries.
+| Goal | Example |
+| Security | Analyse suspicious files |
+| Interoperability | Understand a format |
+| Learning | Solve crackme exercises |
+| Maintenance | Recover lost source |
+## Ghidra
+Ghidra loads many executable formats and processor types, runs auto analysis, shows a listing, function graph and a decompiler, supports scripting in Java and Python, and allows shared projects. Install Java, unpack and run. Its decompiler makes assembly much easier to follow.
+## Cutter and Rizin
+Cutter provides a graphical front end with a disassembly view, graph view, decompiler integration and hex view. Rizin offers command line power with scripting. They suit users who like lightweight tools or automation.
+!fig Load, analyse, decompile and test in an isolated lab.
+## Reading Assembly Basics
+Learn registers, the stack, calling conventions, jumps and comparisons. Recognise common patterns such as function prologues, loops and string comparisons. Learn x86 first, then ARM for mobile devices. Use a cheat sheet and write small programs, compile them and read the output to see the mapping from source to assembly. See [[tech:how-compilers-work-lexer-parser-ast-optimizer-code-generation-explained|how compilers generate code]].
+## A Simple Workflow
+Check the file type and hashes. Look at strings for messages and file names. Check imported functions for hints such as network or file access. Find the entry point and main function. Follow the logic around interesting strings. Rename variables and functions as you learn. Add comments. Save your project.
+## Dynamic Analysis
+A debugger runs the program step by step and lets you inspect memory. Use it in a lab to verify what you think the code does. Set breakpoints at interesting functions. Be careful: running malware can harm the system.
+## Setting Up a Safe Lab
+Use a virtual machine with snapshots. Disable shared folders, clipboard sharing and network, or use an isolated host only network. Take a snapshot before analysis and revert afterwards. Keep tools updated. Never analyse unknown binaries on your main computer. See [[tech:hypervisors-virtualization-vt-x-type1-type2-explained|how virtualisation isolates guests]].
+## Practice Targets
+Crackme challenges are small programs written for learners. CTF competitions offer binary exercises. Open source programs compiled with debug symbols allow you to compare source and assembly. Start with easy ones and write solutions.
+## Hex Editors and Helpers
+A hex editor helps inspect file structure. Tools identify packers and compilers. Signature databases detect libraries. Online sandboxes run suspicious files safely and report behaviour, but upload only files that you may share.
+## Malware Analysis Care
+Treat every unknown file as dangerous. Do not run it outside a lab. Use hashes to check reputation. Do not share live malware carelessly. Follow your organisation's procedures.
+## Legal and Ethical Rules
+Laws on reverse engineering vary. Many software licences forbid it. Some jurisdictions allow it for interoperability or security research under conditions. Never use it to pirate software, break copy protection for others or attack systems. If you find a vulnerability, report it responsibly to the vendor. Get written permission for work on systems you do not own.
+## Learning Path
+Learn C and basic assembly, practise with simple programs, read tutorials for the tool, solve crackmes weekly, study common vulnerability types and join communities. Patience matters more than talent.
+## Automation
+Scripts can rename functions, find patterns and extract data. Ghidra scripts and Rizin commands speed repeated tasks. Keep notes and share scripts responsibly.
+## A Worked Example
+A learner downloads a crackme, loads it into Ghidra, finds a string comparison near the success message, follows it back to a function that checks a serial, renames the variables and understands the algorithm. They write the solution and the lessons in a notebook.
+## Common Mistakes
+Running unknown files on the main PC, ignoring licences, skipping fundamentals, relying only on decompiler output and not saving the project.
+## Related Guides
+See [[tech:digital-signatures-code-signing-explained|code signing]] and [[tech:regex-redos-catastrophic-backtracking-explained-how-to-prevent|safe pattern handling]].
+???
+What is the difference between a disassembler and decompiler? :: One shows machine instructions, the other produces C like code.
+Which tool is best for beginners? :: Ghidra for features, Cutter for a friendlier interface.
+Is reverse engineering legal? :: It depends on your country, licence and purpose.
+Do I need a lab? :: Yes, for any unknown binary.
+Where can I practise? :: Crackmes and CTF challenges.
+Should I rely on the decompiler? :: Use it as a guide and verify with assembly.

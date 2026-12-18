@@ -1,0 +1,296 @@
+=== social/facebook-this-content-isnt-available-right-now-link-privacy-blocked-deleted-fix
+title: Facebook This Content Isn't Available Right Now: Causes, Fixes and What the Message Really Means
+mt: Facebook This Content Isn't Available Right Now: Fixes
+md: Facebook says this content isn't available? Learn the real reasons: privacy changes, blocks, deleted posts, restricted audiences and app bugs, plus fixes.
+kw: facebook content isn't available right now, facebook link not working, facebook post deleted or private, facebook blocked me, facebook audience restriction, facebook error fix
+tags: Facebook; Error Messages; Privacy; Blocked Users; Troubleshooting; Links
+alt: Four-stage Facebook content check from testing the link to privacy, blocking, deletion and app problems
+badge: FACEBOOK ERROR
+t1: Content Isn't
+t2: Available Right Now
+s1: The message hides several causes, from deleted posts to privacy limits,
+s2: blocks and app glitches.
+card: Owner|Changed|Deleted|Privacy|Audience
+card: You|Restricted|Blocked|Age|Region
+card: App|Glitch|Cache|Login|Update
+dt: Diagnosing the Message
+dsub: Test the link, then work through owner, you and app causes
+step: 1. Test|Open the link on web|and another account|Compare
+step: 2. Owner|Post deleted, private|or audience limited|Source
+step: 3. You|Blocked, age or|region limits|Access
+step: 4. App|Clear cache, update|and re login|Fix
+take: The message is deliberately vague, so compare how the link behaves for different accounts and devices.
+desc: Facebook shows This content isn't available right now when a post, photo, profile, group, or link cannot be displayed, and the message rarely tells you why. This guide explains the common causes: the owner deleted the item or changed its audience, you were blocked, the account was deactivated or restricted, age or region limits apply, the group is private, the link is broken, or the app has a cache problem. It lists tests that separate each case, how to ask for access, and fixes for your own posts.
+exc: The same message covers many situations, which makes guessing frustrating. This article helps you test systematically using another browser, another account and a trusted friend, explains what each result means, shows fixes for your own shared links and pages and describes when to stop trying because the content has genuinely gone or is meant to be hidden from you.
+---
+**This content isn't available right now** usually means the **owner deleted the content or changed its audience**, **blocked you**, the **account is deactivated or restricted**, or **you do not meet age or region rules**. If it fails only in the app, **clear cache, update and log in again**. Test the link in a **private browser window**, with a **second account** and with a friend. If it works for them, the problem is **your access**. If it works nowhere, it was **removed or hidden**.
+## What Facebook Is Telling You
+The message appears when the system cannot show an object to you, for privacy or technical reasons. It purposely avoids revealing whether you were blocked or the content was removed. That protects users, but confuses visitors.
+| Result of test | Likely meaning |
+| Fails for everyone | Deleted or very restricted |
+| Works for others, not you | Blocked or audience limit |
+| Works in browser, not app | App glitch |
+| Works logged out | Your account is limited |
+## Test With a Private Window
+Open the link in a private or incognito window while logged out. Public posts may show. If it asks you to log in, that is normal. Then log in and test. Compare with a friend who is connected to the owner.
+## The Owner Changed Something
+The owner may have deleted the post, changed it from public to friends, removed you from the audience, switched the page to unpublished or deactivated the account. A shared link then stops working for people outside the new audience.
+!fig Test the link, compare accounts, check blocks and age rules and fix the app.
+## You Were Blocked or Restricted
+If the profile or post disappears for you but exists for others, you may be blocked. Search for the person's name. If they do not appear, a block is possible, though deactivation looks the same. Do not try workarounds that breach their privacy.
+## Group and Page Content
+Content in private or hidden groups needs membership. If you left, were removed or the group closed, the posts vanish for you. Pages can restrict content by age or country. See [[social:facebook-groups-anonymous-posting-admin-audit-log-identity-limits|group admin controls]] and [[social:facebook-page-admin-access-lost-recover-business-page|page access problems]].
+## Age and Region Limits
+Some pages, ads and posts are limited by age or country due to local law or settings. A VPN may change what you can see. Check your birth date in the account and your location settings.
+## Marketplace Listings
+Listings disappear when sold, removed or flagged. If Marketplace itself is restricted for you, see [[social:facebook-marketplace-access-restricted-fix-appeal-guide|Marketplace restrictions]].
+## When You Shared the Link
+If people tell you that your shared link is unavailable, check the original post's audience and make it public if you intend wide sharing. For pages, confirm that the page is published. If you shared a photo from a private album, change the album audience.
+## App and Cache Problems
+Update Facebook, restart the phone, clear the cache on Android, log out and in. Try the browser. If the message occurs for many items, the app may be failing. Check your connection and the time on your device.
+## Account Issues
+If every link shows the message and you cannot see profiles, your account may be restricted or in checkpoint. Open Facebook in a browser and look for notices. See [[social:facebook-two-factor-code-not-received-fix-recovery-options|verification problems]] and [[social:recover-hacked-facebook-account-unknown-email-added-checkpoint|hacked account recovery]].
+## Privacy Settings of Your Own
+Review who can see your posts, who can tag you and who can find you. See [[social:facebook-profile-lock-audience-selector-retroactive-post-limit-guide|audience controls]]. Limit past posts if you want a quieter profile.
+## Dead Links in Messages
+Old links in chats may point to deleted content. Ask the sender for a fresh link or a screenshot. Beware of messages that contain a link claiming you must log in to see a video, which is a common phishing trick.
+## Phishing Warning
+A fake page that looks like the unavailable message can ask you to log in. Check the address bar for the real domain. Never enter your password after clicking a link in a message. Use the app or type the address.
+## Video and Live Content
+Videos can be removed for copyright or policy reasons, and live streams may end. If a video you uploaded is flagged, check Support Inbox for notices. Videos not playing for other reasons are covered in [[social:facebook-videos-not-playing-or-buffering-fix|video playback fixes]].
+## When to Contact Support
+If you own the content and it is unavailable to everyone, use Support Inbox and Help to report the issue. Provide the link and screenshots. For content you do not own, you can only ask the owner.
+## A Worked Example
+A user clicks a friend's photo link and sees the message. A private window shows nothing. A second account that is friends with the owner sees the photo, so the audience settings exclude the first user. The friend adjusts the audience and the problem is solved.
+## Common Mistakes
+Assuming a ban, creating fake accounts to look, clicking suspicious logins, ignoring the app update and expecting support to restore someone else's post.
+## Related Guides
+See [[social:facebook-location-history-background-geofencing-purge-guide|location privacy]].
+???
+Does this message mean I am blocked? :: Not always, it can also mean deleted or restricted content.
+How do I test it? :: Use a private window and a second account.
+Why does it work for others? :: The audience may exclude you.
+Can app problems cause it? :: Yes, clear the cache and update.
+Should I log in from a message link? :: No, avoid phishing.
+Who can fix it? :: The owner of the content.
+
+=== social/messenger-cant-send-messages-stuck-sending-waiting-for-network-fix
+title: Messenger Can't Send Messages: Stuck on Sending, Waiting for Network or Message Failed
+mt: Messenger Can't Send Messages: Sending, Network Fixes
+md: Fix Messenger messages stuck on sending, not delivered or waiting for network: check connection, updates, cache, restrictions, blocks and encryption setup.
+kw: messenger not sending messages, messenger waiting for network, messenger message failed, messenger stuck sending, messenger cache, messenger blocked
+tags: Messenger; Facebook; Message Delivery; Troubleshooting; Android; iPhone
+alt: Four-stage Messenger send failure fix from network checks to app updates, cache, account restrictions and encryption
+badge: MESSENGER SEND
+t1: Messenger Not
+t2: Sending Messages
+s1: Network, app state, restrictions and encrypted chat setup can all stop a
+s2: message from leaving.
+card: Network|Connection|Wi-Fi|Data|VPN
+card: App|State|Update|Cache|Restart
+card: Account|Limits|Spam|Block|Encryption
+dt: Getting Messages Out
+dsub: Check the network, refresh the app and look at account limits
+step: 1. Network|Test Wi-Fi and mobile|data|Online
+step: 2. App|Update, clear cache|and restart|Fresh
+step: 3. Account|Check limits and blocks|and security|Allowed
+step: 4. Encrypt|Restore chat keys if|prompted|Secure
+take: A message that will not send is usually a connection or app state problem, not a block.
+desc: When Messenger messages stay on sending, fail with a red exclamation mark, or show waiting for network, the cause may be your connection, an outdated or corrupted app, background restrictions, a temporary account limit, or an issue with end to end encrypted chats and secure storage. This guide explains each case with step by step fixes for Android and iPhone, how to tell a block from a technical issue, what to do after a password change, how to restore chat history prompts, and when to use the web version as a workaround.
+exc: Messenger problems range from poor Wi-Fi to account restrictions. This article gives a short diagnostic sequence, shows how to handle failures that appear in only one chat, explains the new encrypted chat features that sometimes need a PIN, describes the effect of spam limits and blocks, and lists safe ways to keep conversations working without risky third party apps.
+---
+If **Messenger will not send**, check **mobile data and Wi-Fi**, turn off **VPN**, enable **background data**, **update** the app, **clear cache** or reinstall, and test **messenger.com** or Facebook in a browser. If only one chat fails, the person may have **blocked you** or **restricted** the chat. If you see a **PIN or restore prompt**, complete the **secure storage** setup. Temporary **spam limits** can also stop sending, so wait before retrying.
+## Reading the Symptoms
+A clock or spinning wheel means it is trying. A red exclamation mark means it failed. Waiting for network means the app sees no usable connection. One chat failing while others work points to a chat or contact problem.
+| Symptom | Likely cause |
+| Waiting for network | Connection or background limits |
+| Red exclamation | Failed send, retry |
+| Only one person | Block, restriction, deleted account |
+| Everything fails | App or account issue |
+## Check the Connection
+Open a web page. Toggle airplane mode. Switch between Wi-Fi and mobile data. Disable VPN. Restart the router. If you are on a workplace or school network, messaging may be filtered. A weak signal also causes failures.
+## Background Data and Battery
+On Android, allow background data and unrestricted battery for Messenger. On iPhone, enable Background App Refresh and Mobile Data. Data saver settings can block the app. See [[social:whatsapp-notifications-not-working-delayed-fix-android-iphone|notification and background fixes]].
+!fig Check connection, refresh the app, check restrictions and handle encrypted chat setup.
+## Update and Clear Cache
+Update Messenger from the official store. On Android, open App info, Storage, Clear cache. On iPhone, offload and reinstall if needed. If you log out, make sure you know your password and have two factor access. Back up media you want to keep.
+## Use the Web Version
+Open messenger.com or the Facebook web chat. If messages send there, the app is the problem. If not, the account or network is. Use this as a temporary workaround.
+## One Chat Only
+If a single conversation fails, the person may have blocked you, deleted the account or turned off messages. Messages to blocked users do not deliver. You may see them as sent but never delivered. Do not create alternate accounts to circumvent a block. See [[social:what-happens-when-you-block-someone-on-whatsapp-vs-instagram|what blocking looks like]].
+## Message Requests and Limits
+Messages to people who are not friends go to requests, and sending many in a short time can trigger limits. If you see a warning that you cannot send messages for a while, wait. Avoid bulk messaging or links. See [[social:instagram-messages-not-sending-dm-failed-fix-guide|similar Instagram limits]].
+## Encrypted Chats and PIN
+Messenger rolled out end to end encryption, which may ask you to set up a PIN or to restore chats on a new device. If you see a restore prompt, complete it. If you forgot the PIN, you may reset it and lose old encrypted history. Back up the PIN safely. See [[social:whatsapp-end-to-end-encryption-key-verification-guide|how encryption verification works]].
+## After a Password Change
+Changing your password may log out other sessions and require reauthentication. Log in again, confirm any security prompts and review login alerts. If you suspect compromise, see [[social:recover-hacked-facebook-account-unknown-email-added-checkpoint|account recovery]].
+## Account Restrictions
+If Facebook flagged unusual activity, you may be asked to confirm identity or may be limited temporarily. Check notifications and Support Inbox in the browser. Follow the steps and avoid repeated attempts.
+## Date, Time and Storage
+Wrong date and time can break secure connections. Set automatic time. Low storage on the phone prevents saving messages. Free some space.
+## Group Chats
+In groups, you may be removed or the group may be at its limits. Check that you are still a member. Ask an admin. For large groups, performance issues are common.
+## Media and Large Files
+Photos and videos may fail if too large or if the connection is poor. Try smaller files or send a link to cloud storage.
+## Messenger Lite and Desktop
+Messenger Lite can help on weak phones. On a computer, use the browser or desktop app and check the same causes. Make sure extensions do not block scripts.
+## Security Reminders
+Never use apps that promise to see deleted messages or read receipts. They steal logins. Use two factor authentication and check login alerts. Do not click login links in messages. See [[social:remove-third-party-apps-google-facebook-instagram-login|revoking third party app access]].
+## A Worked Example
+A user sees waiting for network in Messenger only on mobile data. Background data was restricted by a data saver. After allowing unrestricted data usage, messages send. On Wi-Fi it had always worked.
+## Common Mistakes
+Reinstalling before checking data restrictions, assuming a block, using unofficial clients, forgetting the encrypted PIN and spamming retries.
+## Related Guides
+See [[social:facebook-videos-not-playing-or-buffering-fix|video problems]] and [[social:facebook-shadow-profile-off-meta-tracking-purge-guide|tracking controls]].
+???
+Why does Messenger say waiting for network? :: The app cannot detect a usable connection or is restricted in the background.
+Does a failed message mean I am blocked? :: Not necessarily, test other chats.
+Can I use the browser? :: Yes, it is a good test and workaround.
+What if I forgot the encrypted chat PIN? :: You may reset it but lose old encrypted history.
+Do spam limits exist? :: Yes, temporary limits can stop sending.
+Should I reinstall? :: Only after checking settings and backing up.
+
+=== social/youtube-age-restricted-video-made-for-kids-setting-appeal-fix-creator-guide
+title: YouTube Age Restriction and Made for Kids Settings: How to Fix Wrong Labels and Appeal
+mt: YouTube Age Restricted or Made for Kids Wrong: Fix and Appeal
+md: YouTube video age restricted or marked made for kids by mistake? Learn what each label does, how to change or appeal it and how it affects ads and reach.
+kw: youtube age restricted, made for kids youtube, coppa youtube, appeal age restriction, youtube kids setting wrong, limited ads, youtube audience setting
+tags: YouTube; Age Restriction; Made for Kids; Creator Tools; Appeals; Monetisation
+alt: Four-stage YouTube label fix from checking audience setting to understanding effects, editing and appeal
+badge: YOUTUBE LABELS
+t1: Age Restricted or
+t2: Made for Kids
+s1: Wrong audience labels remove comments, ads or reach, and many can be changed
+s2: or appealed.
+card: Audience|Setting|Made for kids|Not for kids|Required
+card: Age|Restriction|18+|Sign in|Limited ads
+card: Fix|Edit and Appeal|Studio|Review|Evidence
+dt: Fixing a Wrong Label
+dsub: Find the label, understand its effects, edit or appeal
+step: 1. Find|Check Audience and|Age restriction in Studio|Label
+step: 2. Learn|See what changes for|comments and ads|Effects
+step: 3. Edit|Change the setting if|it is yours to set|Correct
+step: 4. Appeal|Request a review with|clear reasons|Review
+take: Audience and age labels change comments, ads, features and reach, so correct them early.
+desc: YouTube asks every creator to say whether a video is made for kids, and may also age restrict content automatically or after review. A wrong label can disable comments, notifications and personalised ads, or hide a video from signed out viewers, which hurts reach and income. This guide explains the legal reasons behind the audience setting, what each label changes, how to check it in YouTube Studio, how to edit and appeal an age restriction, how to set the audience for whole channels, and how to avoid mistakes in future uploads.
+exc: Labels on YouTube can look minor, but they change how a video works. This article explains what made for kids and age restricted mean, how to find and change them, how to write an appeal that gets reviewed, what to expect after changes, and how to plan your uploads so that you set the right audience from the start without risking penalties.
+---
+**Made for kids** is a legal audience setting that disables **comments, notifications, personalised ads and some features**. **Age restricted** videos require viewers to be **signed in and over eighteen** and may have **limited or no ads**. Check both in **YouTube Studio, Content, select the video, Audience** and **Age restriction**. If a label is wrong, **edit the audience** or **request a review** with a clear explanation. Set the audience for each upload, and review default channel settings.
+## Why the Audience Setting Exists
+Child privacy laws require platforms to limit data collection on content directed at children. YouTube therefore asks creators to declare it. Creators who fail to set it correctly can face enforcement. The setting is not about whether children could watch, but whether the video is directed at them or primarily aimed at them.
+| Label | Main effects |
+| Made for kids | No comments, limited features, non personalised ads |
+| Not made for kids | Full features |
+| Age restricted | Sign in and age verification, limited ads |
+## What Counts as Made for Kids
+Content aimed at young children, such as cartoons, nursery rhymes, toys, children's songs and games for kids, is generally made for kids. Content for general audiences, adult themes or teens is not. Mixed content needs judgement. YouTube may override your choice if its systems detect child directed content.
+## Checking the Audience Setting
+Open YouTube Studio, Content, choose the video, scroll to Audience and read the selection. For a channel default, open Settings, Channel, Advanced settings. Check the Restrictions column in the Content list for notices.
+!fig Find the label, learn its effects, edit it and appeal if needed.
+## Effects of Made for Kids
+Comments are turned off, notifications are limited, personalised ads are not shown, and features like cards, end screens and community posts are restricted. Revenue may be lower. Videos may also be recommended differently. Do not set it only to avoid moderation.
+## Age Restriction Effects
+Viewers must be signed in and meet the age. Embedding on other sites is restricted. Ads are limited or removed. Recommendations may be reduced. Reasons include violence, adult themes, dangerous acts or language. Context such as educational or documentary content can matter.
+## Changing the Audience Setting
+Edit the video, choose Audience and select the correct option. If YouTube set it, you may need to appeal. Changes can take time to apply. For channels with many uploads, update defaults and bulk edit settings.
+## Appealing an Age Restriction
+In Studio, Content, find the video, open the Restrictions column and choose Request review. Explain why the content is suitable, its educational or news value and what steps you took. Keep it short and factual. A reviewer checks the video, and the result usually arrives within days.
+## If a Review Fails
+Edit the video to remove problematic segments, or add context in the title and description. Upload a new version if appropriate. Do not repeatedly appeal the same video. See [[social:youtube-monetization-rejected-reused-content-appeal-guide|monetisation appeal guidance]].
+## Impact on Comments and Community
+For made for kids videos, comments are disabled by law, so moderation tools do not apply. For other videos, check the comment filters. See [[social:youtube-comments-not-showing-held-for-review-hidden-deleted-fix|missing comments]].
+## Impact on Ads and Revenue
+Non personalised ads typically earn less. Age restricted videos may carry limited ads. If revenue drops after a label change, check the earnings report and the video monetisation status.
+## For Viewers and Parents
+Age restricted content requires signing in. Parents should use supervised experiences and YouTube Kids for younger children. See [[social:youtube-kids-supervised-accounts-watch-history-algorithm-guardrails|supervised accounts]].
+## Shorts and Live
+Audience settings apply to Shorts and live streams too. Check them before going live. Live chat may be limited for some labels.
+## Mistakes to Avoid
+Setting made for kids for convenience, ignoring defaults, using child directed thumbnails on adult content, and misleading titles that suggest children's content.
+## Recovery From Reach Drops
+After a label change, give the video time. Share it, update the title if needed and check the analytics. See [[social:youtube-video-stuck-processing-or-low-quality-upload-fix|upload fixes]].
+## A Worked Example
+A creator uploads a coding tutorial that mentions cartoons. The video is marked made for kids and comments vanish. The creator edits the setting to not made for kids and explains in an appeal that the content is for adult learners. Comments return and the video is recommended normally.
+## Common Mistakes
+Guessing the setting, appealing without explanation, deleting and reuploading to evade review, ignoring channel defaults and assuming that cartoon visuals make content for kids.
+## Related Guides
+See [[social:youtube-shorts-creator-content-id-copyright-strike-defense-guide|Shorts copyright]] and [[social:youtube-community-guidelines-shadow-filtering-comments-creator-opsec|community guidelines]].
+???
+What does made for kids do? :: It disables comments and personalised ads, among other limits.
+Can I change it? :: Yes, in Studio under Audience.
+How do I appeal an age restriction? :: Use Request review in the Content list.
+Does age restriction block embedding? :: Yes, it limits embedding.
+Will revenue drop? :: Often, due to limited ads.
+Should I label cartoons as kids content? :: Only if directed at children.
+
+=== social/facebook-friend-request-limit-cant-add-friends-temporarily-blocked-fix
+title: Facebook Friend Request Limit: Why You Cannot Add Friends or Are Temporarily Blocked
+mt: Facebook Friend Request Limit: Cannot Add Friends Fix
+md: Facebook says you can't add friends or send requests? Learn the limits, why you were temporarily blocked, how to recover and grow your network safely.
+kw: facebook friend request limit, cant send friend request, facebook temporarily blocked friends, facebook add friend not working, facebook 5000 friends, facebook spam restrictions
+tags: Facebook; Friend Requests; Account Limits; Temporary Block; Troubleshooting; Spam Rules
+alt: Four-stage Facebook friend request recovery from reading the notice to waiting, cleaning behaviour and safe growth
+badge: FRIEND LIMIT
+t1: Friend Request
+t2: Limit Reached
+s1: Too many requests, low acceptance or risky behaviour lead to a temporary
+s2: block that fades with time.
+card: Cause|Limits|Volume|Ignored|Reports
+card: Block|Temporary|Days|Weeks|Notice
+card: Safe|Growth|Known|Mutual|Pace
+dt: Recovering the Ability to Add
+dsub: Read the notice, stop sending, wait and rebuild trust
+step: 1. Read|Check the notice and|its duration|Notice
+step: 2. Stop|Pause requests and|cancel pending ones|Pause
+step: 3. Wait|Let the block expire|and secure account|Reset
+step: 4. Grow|Send fewer requests to|people you know|Safe
+take: Friend request blocks are temporary signals, and the fix is fewer, better targeted requests.
+desc: Facebook limits how many friend requests an account can send, and when many go unanswered or are reported, it may block you from adding friends for days or longer. This guide explains the typical limits, the 5,000 friend cap, how pending requests and reports affect your standing, how to see and cancel requests, what messages such as you can't add friends right now mean, how security checks relate, how to avoid repeated restrictions, and safer ways to build a network for business or community.
+exc: Many users run into friend request blocks after joining a group, rebuilding a profile or running a business page. This article explains what triggers them, what to do during the block, how to cancel old requests, how to use following and pages instead, and how to ask for a review if the restriction seems wrong, without using risky tools.
+---
+If Facebook says **you can't add friends right now**, you have probably sent **too many requests too quickly**, had many **ignored or reported**, or the account looked **suspicious**. Open **Friends, Sent requests**, **cancel old ones**, stop sending for several days, confirm **security settings** and wait for the restriction to end. A profile has a cap of **5,000 friends**. Use **Follow, groups and Pages** to reach more people, and send requests mainly to people you **know or share mutual friends** with.
+## How Limits Work
+Facebook does not publish exact numbers. Limits depend on account age, history, acceptance rate and recent behaviour. New accounts and those that send requests in bursts are limited faster.
+| Signal | Effect |
+| Many requests in a short time | Temporary block |
+| Few accepted | Lower allowance |
+| Reports of I do not know this person | Longer restriction |
+| Complete profile and mutual friends | Healthier standing |
+## The Notice You See
+Messages vary: You can't add friends right now, You are temporarily blocked from sending friend requests, or your account has been restricted. Duration may be shown. Tap for details and use the review option if offered.
+## Cancel Pending Requests
+Open Friends, Sent requests, and cancel those older than a few weeks or to people who did not respond. Fewer pending requests improve standing. Do not resend immediately.
+!fig Read the notice, cancel old requests, wait and grow with care.
+## Security Checks
+Unusual login locations, new devices and password resets can trigger limits. Review Security and login, log out of unknown sessions, change your password and enable two factor authentication. See [[social:facebook-two-factor-code-not-received-fix-recovery-options|two factor code problems]].
+## Reasons People Get Blocked
+Joining many groups and adding members quickly, mass adding strangers, using automation or browser extensions, using a fake looking profile, copying friend lists, adding people after a name search, or aggressive sales messages. Even honest use after a long break can look strange.
+## The 5,000 Friend Limit
+Profiles can have 5,000 friends. After that, new people can follow you, but you cannot add more friends. Creators and businesses should use Pages or enable professional mode on a profile to gain followers without limits.
+## Using Follow Instead
+Turn on the follow option in privacy settings, so people can see your public posts without a request. Post helpful content publicly, and let people come to you. See [[social:facebook-profile-lock-audience-selector-retroactive-post-limit-guide|profile lock and audience settings]].
+## Business Growth Alternatives
+Create a Page, run a group, host events, use Messenger broadcasts within the rules and collaborate with partners. Use ads where appropriate. Do not use a personal profile as a business tool at scale.
+## Reducing Risk of Repeat Blocks
+Send requests to people you know, ideally with mutual friends. Limit new requests to a few per day. Complete your profile with a real photo and details. Interact with posts and join communities in a natural way. Avoid copy paste messages.
+## If You Think It Is an Error
+Use the review option in the notice, and explain briefly. Avoid appealing many times. Keep your account secure and active. See [[social:report-fake-account-impersonating-you-instagram-facebook-x-linkedin|reports of fake accounts]] if someone impersonates you.
+## Group and Marketplace Effects
+Restrictions may also limit joining groups or using Marketplace. See [[social:facebook-marketplace-access-restricted-fix-appeal-guide|Marketplace restrictions]].
+## Teen Accounts
+Teen accounts have additional protections on who can contact them. Parents should review settings. Do not allow strangers.
+## Fake Friend Requests
+Beware of cloned profiles that send you requests. Check the account age and mutual friends before accepting. Report impersonators. Never send money to a friend request that asks for urgent help. See [[social:facebook-marketplace-scams-upi-qr-verification-safety-audit|scam patterns]].
+## A Worked Example
+A shop owner adds two hundred customers in a day from a phone list and is blocked. They cancel requests, wait a week, create a Page, invite customers with a link and add friends only when they know them. The block does not return.
+## Common Mistakes
+Using bots, sending requests to every group member, repeated appeals, ignoring security and treating the profile as a business page.
+## Related Guides
+See [[social:how-to-permanently-delete-facebook-and-instagram-account-2026|account deletion]] and [[social:how-to-download-your-data-from-instagram-facebook-google|data download]].
+???
+Why can't I add friends? :: You likely sent too many requests or were flagged by security checks.
+How long does the block last? :: Often days, sometimes longer.
+How many friends can I have? :: Up to 5,000 on a profile.
+How do I cancel requests? :: Friends, then Sent requests.
+Can I grow without friends? :: Yes, with Follow, Pages and groups.
+Should I use tools to add people? :: No, they risk restrictions.

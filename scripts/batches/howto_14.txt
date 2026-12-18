@@ -1,0 +1,392 @@
+=== how-to/how-to-fix-android-phone-restarting-randomly-reboot-loop-battery-overheating-safe-mode
+title: How to Fix Android Phone Restarting Randomly: Safe Mode, Battery, Overheating and Software Causes
+mt: Fix Android Phone Restarting Randomly: Safe Mode and Battery
+md: Android restarting by itself? Test in Safe Mode, find faulty apps, check battery health and heat, free storage and know when to reset or repair it.
+kw: android phone restarting randomly, android keeps rebooting, phone restarts by itself, safe mode android, battery swelling, overheating restart, factory reset android
+tags: Android; Random Restarts; Safe Mode; Battery Health; Troubleshooting; Phone Repair
+alt: Four-stage Android restart fix from safe mode testing to app removal, battery and heat checks and software repair
+badge: ANDROID REBOOTS
+t1: Fix Android Phone
+t2: Restarting By Itself
+s1: Test in Safe Mode, remove faulty apps, check the battery and heat and update
+s2: the software.
+card: Safe Mode|Test|Apps off|Compare|Remove
+card: Battery|Check|Health|Swelling|Charger
+card: Software|Update|Storage|Reset|Backup
+dt: Stopping Random Restarts
+dsub: Test safe mode, check hardware, update software and reset if needed
+step: 1. Test|Boot into Safe Mode and|compare|Safe Mode
+step: 2. Remove|Uninstall recent or|suspect apps|Apps
+step: 3. Check|Battery, heat and|storage|Hardware
+step: 4. Reset|Update, then reset after|backup|Software
+take: If the phone is stable in Safe Mode, an app is the cause, and if not, suspect battery, heat or system software.
+desc: A phone that restarts by itself is annoying and may signal an app bug, an overheating chip, a worn or swollen battery, a full storage drive, or a faulty system update. This guide explains how to use Safe Mode to separate app problems from system and hardware ones, find and remove problem apps, check battery health and charging accessories, cool the phone, free storage, update or roll back software, clear cache partitions, back up data, reset safely, and recognise signs that need a repair shop.
+exc: Random reboots have several different causes, and guessing wastes days. This article gives a clear order of tests, explains how to read the pattern of restarts, shows how to use Safe Mode and storage checks, covers battery and heat safety warnings and tells you when to back up and reset or take the phone to a service centre.
+---
+If your **Android phone restarts randomly**, boot into **Safe Mode** by holding the power button, then long pressing **Power off** and tapping **OK**. If it stays stable, an **app** is responsible, so **uninstall recent apps**. If it still restarts, check **battery health**, **overheating**, **free storage**, and **system updates**. **Back up your data** before a **factory reset**. A **swollen battery** or restarts with a hot phone need professional repair.
+## Notice the Pattern First
+When does it restart? While charging, during games, on mobile data, only at night or after an update? Patterns point to causes. Note the date, time and what you were doing for several restarts.
+| Pattern | Likely cause |
+| After app install | App bug |
+| While gaming or charging | Heat or battery |
+| Random with low storage | Full storage |
+| After update | Software bug |
+## Test in Safe Mode
+Safe Mode disables third party apps. Press and hold the power button, then press and hold Power off until you see Safe Mode, and confirm. Use the phone normally for a day. If it does not restart, an app is the cause. Exit Safe Mode by restarting.
+## Remove Problem Apps
+Uninstall apps installed just before the problem started, especially cleaners, launchers, battery savers and modified apps. Check Settings, Apps and sort by recent. Uninstall one at a time and test. Update apps that you keep.
+!fig Test in Safe Mode, remove apps, check hardware and update or reset.
+## Check Battery Health
+Old batteries cannot deliver peak current, and the phone may shut down or restart under load, especially in the cold. Look at the battery section of the settings or the maker's diagnostic app. Signs of a failing battery include fast drain, sudden percentage drops and heat. See [[how-to:how-to-calibrate-android-battery-after-major-os-update|battery calibration tips]].
+## Swollen Batteries Are Dangerous
+If the back cover lifts, the screen bulges or the phone rocks on a table, stop using and charging it and take it to a service centre. Do not puncture or press it.
+## Overheating
+Heat triggers protective restarts. Remove the case while charging, avoid direct sun, close heavy apps and avoid gaming while charging. See [[how-to:fix-android-phone-overheating-while-charging-gaming|overheating fixes]].
+## Charger and Cable
+A faulty charger or cable can cause resets. Use the original or a certified one. Test another cable. Check the port for lint or moisture. See [[how-to:how-to-fix-android-phone-not-charging-usb-c-port-moisture-lint|charging port fixes]].
+## Free Up Storage
+Very low storage can make system processes crash. Keep several gigabytes free. See [[how-to:how-to-clear-system-storage-other-cache-android|clearing system storage]].
+## Update or Roll Back Software
+Install pending system and app updates, since bugs are fixed often. If restarts began after an update, check the maker's forums, because a fix may follow. Do not flash unofficial software unless you accept the risks.
+## Clear the Cache Partition
+On some phones, boot into recovery and wipe the cache partition, which keeps your data. Steps differ by brand, and newer phones may not offer it.
+## SIM, SD Card and Accessories
+A faulty SD card or SIM tray can cause restarts. Remove the card and SIM, and test. Disconnect accessories such as cases with batteries and cheap earphones.
+## Check for Malware
+Install apps only from official stores. Scan with a trusted security app and review device administrator and accessibility permissions. See [[how-to:how-to-detect-hidden-spy-apps-parental-trackers-android|hidden spy app checks]].
+## Back Up Before a Reset
+Back up photos, contacts and chats to your account or a computer. Note your two factor codes. Remove the account lock only if needed, but keep your Google account details.
+## Factory Reset
+Open Settings, System, Reset options and erase all data. Set the phone up as new first and test for a few days before restoring apps. If restarts stop, restore apps gradually.
+## Hardware Faults
+If restarts continue after a clean set up, the motherboard, memory or battery may be at fault. Contact the maker or a trusted repair shop, and use warranty if valid. See [[how-to:how-to-fix-android-bootloop-without-data-loss-recovery-fastboot|boot loop recovery]] if the phone never finishes starting.
+## Water Damage
+Moisture can cause restarts days later. If the phone was wet, power it off, dry it and have it checked. Do not use rice as a cure.
+## A Worked Example
+A user finds their phone restarts during games. Safe Mode shows no restarts, so they uninstall a recently installed game booster, update the system, keep the phone cool and the problem stops.
+## Common Mistakes
+Ignoring the pattern, keeping a swollen battery, using cheap chargers and resetting before backing up.
+## Related Guides
+See [[how-to:how-to-fix-android-apps-keep-crashing-webview-update|app crash fixes]] and [[how-to:fix-android-system-ui-not-responding-freeze|system UI freeze fixes]].
+???
+Why does my phone restart by itself? :: Apps, heat, battery, storage or software faults.
+How do I use Safe Mode? :: Long press Power off and confirm.
+Is a swollen battery dangerous? :: Yes, stop using it.
+Should I factory reset? :: Only after backups and other tests.
+Can a charger cause restarts? :: Yes.
+When should I visit a repair shop? :: If restarts continue after a clean setup.
+
+=== how-to/how-to-fix-smartwatch-fitness-band-not-syncing-with-phone-bluetooth-android-iphone
+title: How to Fix Smartwatch and Fitness Band Not Syncing With Your Phone: Bluetooth, Permissions and Battery Settings
+mt: Fix Smartwatch and Fitness Band Not Syncing With Your Phone
+md: Smartwatch or band not syncing? Fix Bluetooth pairing, background and battery limits, app permissions, firmware and reset steps on Android and iPhone.
+kw: smartwatch not syncing, fitness band not syncing, bluetooth watch disconnected, watch app background permission, battery optimization wearable, reset smartwatch, firmware update band
+tags: Smartwatch; Fitness Band; Bluetooth; Sync; Android; iPhone
+alt: Four-stage smartwatch fix from Bluetooth and permissions to battery restrictions, app cache and re pairing
+badge: WATCH SYNC FIX
+t1: Fix Smartwatch and
+t2: Band Not Syncing
+s1: Check Bluetooth, allow background use, update the app and firmware and re pair
+s2: if needed.
+card: Bluetooth|Check|On|Range|Nearby
+card: Permissions|Allow|Background|Location|Battery
+card: Re pair|Reset|Forget|Update|Pair
+dt: Fixing Sync Problems
+dsub: Check Bluetooth, permissions, battery settings and re pair
+step: 1. Link|Confirm Bluetooth and|the connection|Connected
+step: 2. Allow|Permissions and no|battery restriction|Access
+step: 3. Update|App and watch|firmware|Latest
+step: 4. Re pair|Forget the device and|pair again|Reset
+take: Most sync failures come from background restrictions or a stale pairing, not a broken watch.
+desc: When a smartwatch or fitness band stops syncing steps, sleep, heart rate, or notifications, the cause is usually a weak Bluetooth link, an app that is not allowed to run in the background, a battery saver, missing permissions, or an outdated app or firmware. This guide explains how to check Bluetooth, grant permissions on Android and iPhone, disable battery optimisation for the companion app, sync time and settings, clear app cache, update firmware, forget and re pair the device, and reset the watch while keeping data.
+exc: Wearables rely on a quiet background connection that phones love to shut down. This article explains why syncing fails, shows exact settings on Android and iPhone, covers notification and data problems, explains how to update safely and reset without losing history and helps you decide when the battery or hardware is at fault.
+---
+If your **smartwatch or band is not syncing**, make sure **Bluetooth is on** and the watch shows **connected**, open the **companion app** and pull to sync, allow **background activity, nearby devices and location permissions**, set **battery use to unrestricted**, update the **app and firmware**, then **forget the device and pair it again**. Restart the phone and watch, and keep them within a few metres while pairing.
+## Why Syncing Fails
+Wearables connect through Bluetooth Low Energy and depend on the phone letting the app run in the background. Aggressive battery management, missing permissions and old firmware break the link.
+| Cause | Fix |
+| Bluetooth off or weak | Toggle and move closer |
+| App killed in background | Allow background use |
+| Missing permissions | Grant nearby devices access |
+| Old firmware | Update |
+| Corrupt pairing | Forget and pair again |
+## Check the Basics
+Turn Bluetooth off and on, restart both devices and keep them close. Check that the watch battery has charge, since low power modes stop syncing. Make sure Do Not Disturb or airplane mode is off.
+## Open the App and Sync
+Open the companion app and pull down to refresh, or tap sync. Check the device status. If it says disconnected, tap connect. Look for messages about permissions.
+!fig Check the link, allow background use, update and re pair.
+## Android Permissions
+Open Settings, Apps, the companion app, Permissions, and allow Nearby devices, Location if requested, Notifications and Physical activity. Under Battery, choose Unrestricted. Under Mobile data, allow background data.
+## Android Battery Optimisation
+Brands add their own battery managers that close apps. Add the app to the protected or auto start list, and lock it in recent apps if your phone allows. See [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-fix|delayed notification fixes]].
+## iPhone Settings
+Open Settings, Bluetooth, and confirm the watch appears. In the app's settings, allow Bluetooth, Background App Refresh, Notifications and Motion and Fitness. Turn off Low Power Mode while testing.
+## Location and Health Permissions
+Some apps need location for route tracking and Bluetooth scanning on older Android versions. Allow it while using the app, and allow health data access if you use a health platform.
+## Time and Region
+Wrong time or time zone on the phone or watch can stop syncing. Set automatic time. Keep the app language and region consistent.
+## Clear App Cache
+On Android, open the app info, Storage, and clear cache. Clear data only if you have synced your data to the cloud, as it signs you out.
+## Update App and Firmware
+Update the companion app and the watch firmware through the app. Keep the battery above half. Do not interrupt updates.
+## Forget and Re Pair
+Remove the watch in the app and in the phone's Bluetooth list. Restart both. Reset the watch to pairing mode and add it as a new device. Do this near the phone, with other Bluetooth devices off.
+## Notifications Not Arriving
+Check notification access in the app, enable the apps you want mirrored and make sure the phone is not in silent or focus mode. Restart the notification service by toggling access.
+## Data Missing or Delayed
+Steps and sleep sync after the watch uploads to the app, then to the cloud. Delays are normal. Force a sync, and check that the account is signed in. Keep the app open for a minute.
+## Interference and Range
+Crowded wireless spaces, metal cases and body shadowing reduce the connection. Move away from routers and other devices. Keep the phone on the same side of your body.
+## Reset the Watch
+If nothing works, back up data to the cloud, reset the watch from its settings and set it up again. Check that history restores.
+## Third Party and Health Platforms
+Syncing between several apps can fail if permissions are off. Reconnect the link between the companion app and the health platform and grant access.
+## Hardware Problems
+If the watch drops the connection even next to the phone, or the battery drains fast, the battery or Bluetooth chip may be failing. Contact support, and check warranty. See [[how-to:how-to-fix-bluetooth-audio-stutter-delay-android-developer-codecs|Bluetooth stutter fixes]].
+## A Worked Example
+A fitness band stops syncing after a phone update. The user finds that nearby devices permission was reset, grants it, sets battery to unrestricted, updates the band firmware and syncs successfully.
+## Common Mistakes
+Leaving battery saver on, forgetting permissions, not updating firmware and clearing data without cloud backup.
+## Related Guides
+See [[how-to:how-to-fix-iphone-battery-draining-overnight-background-refresh-5g-standby|iPhone background refresh]] and [[how-to:how-to-connect-controller-ps5-dualsense-xbox-android-iphone-pc-zero-lag|Bluetooth pairing tips]].
+???
+Why does my watch not sync? :: Bluetooth, permissions or battery restrictions block it.
+Do I need location permission? :: Some apps need it for Bluetooth scanning.
+Will I lose data if I reset? :: Not if it is synced to the cloud.
+How do I re pair? :: Forget the device in the app and phone, then add it again.
+Does Low Power Mode matter? :: Yes, it can stop background sync.
+Can firmware updates help? :: Often.
+
+=== how-to/how-to-fix-steam-slow-download-speed-disk-write-error-content-file-locked-download-region
+title: How to Fix Steam Slow Download Speed and Disk Write Error: Download Region, Cache, Drive and Network Fixes
+mt: Fix Steam Slow Download Speed and Disk Write Error on PC
+md: Steam downloading slowly or showing a disk write error? Change region, clear the cache, repair library folders and check the drive and antivirus.
+kw: steam slow download, steam disk write error, steam content file locked, change download region steam, clear download cache steam, repair library folder, steam stuck at 0 bytes
+tags: Steam; Gaming; Download Speed; Disk Write Error; Windows; Troubleshooting
+alt: Four-stage Steam download fix from region and cache to library folder repair, drive checks and network settings
+badge: STEAM FIX
+t1: Fix Steam Slow Downloads
+t2: and Disk Write Error
+s1: Change region, clear cache, repair the library and check the drive and network.
+s2:
+card: Region|Change|Download|Server|Limit
+card: Library|Repair|Folder|Verify|Move
+card: Drive|Check|Space|Errors|Permissions
+dt: Fixing Steam Downloads
+dsub: Pick a region, clear cache, repair the library and test the drive
+step: 1. Region|Choose a nearby server|and remove limits|Region
+step: 2. Cache|Clear the download|cache|Cache
+step: 3. Repair|Repair the library|folder and verify|Files
+step: 4. Drive|Check disk space and|health|Drive
+take: Slow downloads are usually region, network or drive problems, and disk write errors point to the drive or antivirus.
+desc: A slow Steam download or a disk write error can make a large game take hours or fail repeatedly. The causes include the wrong download region, a bandwidth limit, a full or failing drive, corrupted cache, antivirus locking files, a damaged library folder, or Wi-Fi problems. This guide explains how to change the download region, clear the cache, remove limits, repair the Steam library, verify game files, run a disk check, adjust antivirus exclusions, switch DNS, use Ethernet, and move the library to another drive.
+exc: Steam errors look scary, but each message points to a cause. This article explains why downloads slow down, how to test your network and drive, step by step repair of the library folder and cache, how to deal with the disk write error and content file locked message and when a failing drive or router is to blame.
+---
+If **Steam downloads slowly**, open **Settings, Downloads** and choose a **nearby download region**, **clear the download cache** and remove any **bandwidth limit**. For a **disk write error**, make sure the drive has **free space**, **repair the library folder** in **Storage settings**, **verify game files**, add Steam to your **antivirus exclusions** and run a **disk check**. Use **Ethernet** where possible and restart the router.
+## Slow Downloads Versus Disk Errors
+A slow download is usually network or server related. A disk write error is local, since Steam cannot save data to the drive. Content file locked means another program holds files open.
+| Message | Likely cause |
+| Slow speed | Region, Wi-Fi, limits |
+| Disk write error | Drive, permissions, antivirus |
+| Content file locked | Security software |
+| Stuck at zero bytes | Cache or region |
+## Check Your Real Speed
+Test your internet speed. Remember that Steam shows megabytes per second, while providers advertise megabits. Divide by eight. If the speed is lower than your plan, fix the network.
+## Change the Download Region
+Open Steam, Settings, Downloads and change Download Region to a nearby city, or try another. Some regions are crowded. Check the Download restrictions section for limits.
+!fig Change region, clear cache, repair the library and check the drive.
+## Clear the Download Cache
+In Settings, Downloads, press Clear Download Cache. You will need to sign in again. This fixes stuck or corrupt queues.
+## Remove Bandwidth Limits and Schedules
+In Downloads, untick limit bandwidth and check that auto throttle options are off. Remove download during gameplay limits when not needed.
+## Check Wi-Fi and Use Ethernet
+Wi-Fi interference slows downloads. Use a cable, move closer to the router or use the five gigahertz band. Restart the router. See [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|slow Wi-Fi fixes]].
+## Pause Other Traffic
+Other devices streaming or syncing consume bandwidth. Pause them, and close cloud sync and updates on the computer.
+## Change DNS
+Using a faster DNS server can help. Set it in the adapter settings. See [[how-to:how-to-fix-dns-probe-finished-nxdomain-chrome|DNS fixes]].
+## Fix the Disk Write Error
+Check that the drive has free space, at least the size of the game plus extra. Run the disk check on the drive. Make sure the folder is not read only and that your Windows account has full permissions on the Steam library.
+## Repair the Library Folder
+Open Steam, Settings, Storage, click the three dots next to the drive and choose Repair Folder. Then right click the game, choose Properties, Installed files and Verify integrity.
+## Antivirus and Content File Locked
+Security software can lock files being written. Add the Steam folder and the library to exclusions, or pause real time scanning briefly. Do not remove protection permanently. Close other programs that scan game folders.
+## Move the Library
+If a drive is failing, create a new library folder on another drive and move the game using the Move install folder option. Check the drive's health first.
+## Run Steam as Administrator
+Right click the Steam shortcut and run it as administrator once to test. If that fixes the error, check folder permissions.
+## Delete Partial Files
+If a game is stuck, close Steam, open the library folder, remove the partial download data for that game, and restart the download. You may need to verify afterwards.
+## Check the Drive Health
+Use the manufacturer tool or built in checks to view health. Replace failing drives. SSDs that are nearly full can slow down writes.
+## Reinstall Steam Safely
+Back up the library folder, then reinstall Steam without deleting the games folder, and point it to the existing library.
+## A Worked Example
+A player gets a disk write error on a large game. Steam's library repair fixes the folder, the antivirus exclusion stops locking and the download completes at full speed after switching to Ethernet and a nearer region.
+## Common Mistakes
+Confusing megabits and megabytes, ignoring a full drive, leaving bandwidth limits on and blaming Steam when the router is the problem.
+## Related Guides
+See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]] and [[how-to:how-to-connect-controller-ps5-dualsense-xbox-android-iphone-pc-zero-lag|controller setup]].
+???
+Why is Steam so slow? :: Region, Wi-Fi, limits or a busy server.
+What causes disk write error? :: Drive, permissions or antivirus problems.
+Does clearing the cache delete games? :: No.
+Should I use Ethernet? :: Yes if possible.
+How do I repair a library? :: Use Storage settings.
+Why is the speed in megabytes? :: Steam shows megabytes per second.
+
+=== how-to/how-to-fix-microsoft-teams-not-loading-blank-white-screen-sign-in-loop-clear-cache
+title: How to Fix Microsoft Teams Not Loading, Blank or White Screen and Sign In Loop: Cache, Credentials and Reinstall
+mt: Fix Microsoft Teams Not Loading, Blank Screen and Sign In Loop
+md: Teams stuck on a white screen or sign in loop? Clear the cache, remove saved credentials, check the network, repair or reset the app and reinstall.
+kw: microsoft teams not loading, teams blank white screen, teams sign in loop, clear teams cache, new teams reset, teams credential manager, teams webview2
+tags: Microsoft Teams; Blank Screen; Sign In; Cache; Windows; Troubleshooting
+alt: Four-stage Teams fix from quitting fully to clearing cache, removing credentials and resetting or reinstalling
+badge: TEAMS FIX
+t1: Fix Teams Blank Screen
+t2: and Sign In Loop
+s1: Quit fully, clear the cache and credentials, repair the app and reinstall if
+s2: needed.
+card: Quit|Close|Tray|Task Manager|Restart
+card: Cache|Clear|Folder|Credentials|Sign in
+card: Reset|Repair|App|Reinstall|Update
+dt: Getting Teams Back
+dsub: Quit fully, clear data, repair or reset and reinstall
+step: 1. Quit|Close Teams from the|tray and Task Manager|Close
+step: 2. Clear|Remove cache and saved|credentials|Cache
+step: 3. Reset|Repair or reset the app|in Settings|Repair
+step: 4. Reinstall|Install the latest version|Clean|Install
+take: A blank Teams window is nearly always bad cache, stale credentials or a missing web component.
+desc: When Microsoft Teams opens to a blank or white screen, hangs on loading, or keeps returning to the sign in page, the cause is usually corrupted cache, stale credentials, a damaged WebView component, network filtering, or an outdated app. This guide explains how to quit Teams completely, clear the cache for the new and classic versions, remove saved credentials, check date and network, repair or reset the app, update WebView2, check proxy and VPN, sign in on the web as a test, reinstall cleanly, and contact administrators.
+exc: A Teams window that will not load can block a whole workday. This article gives a quick fix for the first few minutes, then deeper repairs in order, with the exact settings for new and classic Teams on Windows, explains how to tell if the problem is your account or your device and what to send your administrator if it continues.
+---
+If **Teams shows a blank or white screen**, **quit it completely** from the tray and Task Manager, then **clear the Teams cache**, remove **Teams and Office entries from Credential Manager**, and reopen. If it still fails, open **Settings, Apps, Installed apps, Microsoft Teams, Advanced options** and choose **Repair** then **Reset**. Check **date and time**, **proxy and VPN** and test **Teams on the web** before you **reinstall**.
+## Why Teams Goes Blank
+Teams uses a web engine and stores lots of cache and tokens. If these files are corrupted, or the engine is missing or outdated, the interface cannot draw. Network filters can also block loading.
+| Symptom | Likely cause |
+| White screen | Cache or WebView |
+| Sign in loop | Stale credentials |
+| Stuck on loading | Network or policy |
+| Works on web only | Local app issue |
+## Quit Teams Completely
+Right click the Teams icon in the tray and choose Quit. Open Task Manager and end any remaining Teams processes. Reopen after a minute.
+## Test Teams on the Web
+Sign in at the web version using a browser. If it works, your account is fine and the desktop app is the problem. If the web fails too, check your network and ask the administrator about your licence.
+!fig Quit fully, clear data, repair or reset and reinstall.
+## Clear the Cache for New Teams
+Open Settings, Apps, Installed apps, Microsoft Teams, Advanced options, then Terminate and Reset. This clears the app's data. Open Teams and sign in.
+## Clear the Cache for Classic Teams
+Quit Teams, open the app data folder for Teams and delete the contents of the cache folders such as Cache, blob storage, databases, GPUCache, IndexedDB, Local Storage and tmp. Do not delete the whole program folder. Restart Teams.
+## Remove Saved Credentials
+Open Credential Manager, Windows Credentials and remove entries for Teams, Microsoft Office and your account. See [[how-to:how-to-fix-outlook-keeps-asking-for-password-repeatedly-modern-authentication-credential-manager|Outlook sign in fixes]] for similar steps.
+## Check Date, Time and Network
+Set automatic time. Test another network, and disconnect VPNs. Check that firewalls allow Teams endpoints. Corporate networks may require proxy settings.
+## Update WebView2
+Teams relies on the Edge WebView2 runtime. Update Edge or install the runtime from the official site. Restart.
+## Repair and Reset Office Components
+Run the Office online repair if you use Teams with Office. Also install pending Windows updates.
+## Disable GPU Acceleration
+In classic Teams, disable GPU hardware acceleration in the settings, if you can open them, or start Teams with the setting turned off. This helps with white windows after driver updates. See [[how-to:how-to-fix-screen-share-black-screen-zoom-teams-google-meet-hardware-acceleration-gpu|screen share fixes]].
+## Multiple Accounts and Tenants
+Signing in with several work and personal accounts can confuse Teams. Sign out of all, remove extra accounts from Settings, Accounts, Access work or school and sign in with one account.
+## Antivirus and Policies
+Some security tools block Teams components. Add exclusions as advised by your administrator. Managed devices may have policies that stop updates.
+## Reinstall Teams
+Uninstall Teams and the Teams Machine wide installer if present, restart, and install the latest from the official source. Sign in again.
+## Corrupted User Profile
+If a new Windows user works, your profile may be damaged. Move files to a new profile if needed.
+## What to Tell Your Administrator
+Provide your account name, the time of the failure, the version of Teams, the error message or code, and what you tried. Administrators can check licences, sign in logs and policies.
+## Stay Productive Meanwhile
+Use the web version or the mobile app to join meetings. Share the meeting link with a colleague.
+## A Worked Example
+A user finds Teams opens to a white window after an update. They quit fully, reset the app from Installed apps, clear credentials, update WebView2 and sign in again. The interface loads and meetings work.
+## Common Mistakes
+Closing the window but not quitting, deleting the wrong folders, ignoring WebView2 and not testing the web version.
+## Related Guides
+See [[how-to:fix-microphone-not-working-windows-11|microphone fixes]] and [[how-to:how-to-fix-discord-zoom-google-meet-audio-echo-mic-cutting-out-windows-mac|meeting audio fixes]].
+???
+Why is Teams blank? :: Cache, credentials or the web engine may be corrupted.
+Will resetting Teams delete my chats? :: No, chats live in the cloud.
+How do I clear credentials? :: Use Credential Manager.
+Does it work in the browser? :: Test it, that separates app and account problems.
+What is WebView2? :: The web component Teams uses.
+Should I reinstall? :: After cache and repair steps fail.
+
+=== how-to/how-to-fix-zip-file-cannot-be-opened-unexpected-end-of-archive-corrupt-download-repair
+title: How to Fix ZIP File Cannot Be Opened: Unexpected End of Archive, Corrupt Download and Repair Methods
+mt: Fix ZIP File Cannot Be Opened: Unexpected End of Archive
+md: ZIP says unexpected end of archive or invalid? Re download, verify the hash, test with 7-Zip, repair the archive and extract the readable files safely.
+kw: zip file cannot be opened, unexpected end of archive, corrupt zip file repair, 7-zip test archive, zip download incomplete, windows extract error, verify file hash
+tags: ZIP Files; Archives; 7-Zip; Corrupt Download; Windows; File Repair
+alt: Four-stage ZIP fix from checking the download to testing with 7-Zip, repairing and extracting what is readable
+badge: ZIP FIX
+t1: Fix ZIP Cannot Be
+t2: Opened Errors
+s1: Re download, verify the hash, test with 7-Zip and recover whatever files are
+s2: readable.
+card: Download|Redo|Hash|Wired|Retry
+card: Test|7-Zip|Test|Open|Errors
+card: Repair|Fix|Extract|Partial|Rebuild
+dt: Fixing a Broken Archive
+dsub: Re download, verify, test and repair or extract partially
+step: 1. Re download|Download again over a|stable network|Fresh
+step: 2. Verify|Compare the hash with the|source|Hash
+step: 3. Test|Open with 7-Zip and run|test archive|Test
+step: 4. Repair|Repair or extract the|readable parts|Recover
+take: Unexpected end of archive means the file is incomplete or damaged, so a fresh download usually fixes it.
+desc: Seeing unexpected end of archive, the compressed folder is invalid, or the archive is corrupt means that a ZIP file is incomplete, damaged during transfer, created by a faulty program, or too large for the tool you used. This guide explains how to re download safely, verify the hash, test the archive with 7-Zip, use repair options, extract partial contents, deal with multi part archives, fix long path and permission errors, avoid antivirus interference, check the drive for errors, and prevent corruption when you create and share archives.
+exc: A broken archive can hold important files, and it is often fixable. This article explains why ZIP files fail, gives a clear order of checks from re downloading to partial extraction, shows how to use free tools to test and repair archives, covers multi part files and large downloads and gives habits that prevent damaged archives in future.
+---
+**Unexpected end of archive** means the ZIP file is **incomplete or damaged**. **Download it again** on a stable connection, compare its **SHA-256 hash** with the one published, then **open it with 7-Zip** and use **Test archive**. If the test fails, try the **repair option** in a tool such as WinRAR, or **extract the readable files**. For **multi part** archives, make sure **all parts are present**. Check the **drive** and **antivirus** if corruption repeats.
+## What Goes Wrong
+ZIP files fail when downloads are cut off, when transfers corrupt bytes, when a program writes an incomplete file or when storage develops errors. A missing central directory at the end causes the unexpected end message.
+| Cause | Fix |
+| Incomplete download | Download again |
+| Corrupted transfer | Verify hash |
+| Multi part missing | Get every part |
+| Disk errors | Check the drive |
+## Re Download Properly
+Use a stable connection, avoid sleep mode, and use a download manager for large files. If the site offers a mirror or torrent, try it. Compare the file size with the one listed.
+## Verify the Hash
+Publishers often list a SHA-256 value. Compute yours with a tool, or the built in command line utility, and compare. A mismatch confirms damage. See [[apps:best-free-hex-editor-binary-viewer-apps-imhex-hxd-wxhexeditor|hex editor tools]] that can compute hashes.
+!fig Re download, verify, test and repair or extract.
+## Test With 7-Zip
+Install 7-Zip from its official site, right click the archive and choose Test archive, or open it and see the errors listed. It shows which files are damaged. The built in Windows extractor is less forgiving.
+## Extract What You Can
+Open the archive in 7-Zip and extract individual files that read correctly. Damage often affects only the last files. Ignore errors for others.
+## Repair Options
+Some tools include a repair command that rebuilds the directory and recovers files. Use it on a copy. Success depends on the damage.
+## Multi Part and Split Archives
+For files named with part numbers, place all parts in one folder and open the first. Missing a part breaks the whole set. Download any missing part again.
+## Very Large ZIPs and Limits
+Older tools struggle with archives over four gigabytes that use the extended format. Use a modern extractor. File names longer than the path limit can fail to extract, so move the archive to a short folder such as the drive root.
+## Antivirus and Quarantine
+Security tools can block or delete parts of archives. Check quarantine and add the download folder to exclusions only if the source is trusted. Scan the file separately.
+## Check the Drive
+Run a disk check on the drive and test the file on another drive. Bad sectors corrupt files. Avoid downloading to failing USB sticks. See [[how-to:how-to-archive-family-old-hdd-cd-dvd-photos-bitrot-checksums-par2|bit rot and repair data]].
+## Network Problems
+Unstable Wi-Fi corrupts large downloads. Use Ethernet where possible. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]].
+## Email and Chat Attachments
+Chat apps and email can compress or cut files. Ask for the file again, or share with a cloud link. Send large archives with checksums.
+## Passwords and Encryption
+A wrong password gives errors that look like corruption. Check the password and character case. Some encryption methods need newer tools.
+## Mobile Phones
+On phones, use a trusted file manager that supports ZIP, and ensure that there is enough free space to extract.
+## Creating Safe Archives
+Use reliable software, close files before zipping, test the archive after creating, and include a hash. Avoid zipping directly to unstable drives.
+## Backup Strategy
+Keep original files until the archive is tested. Store archives on healthy media and verify them periodically.
+## A Worked Example
+A user sees unexpected end of archive on a large download. The hash does not match, so they download again on a cable connection. The hash matches and the archive opens with no errors.
+## Common Mistakes
+Using only the built in extractor, ignoring hashes, extracting to deep folders and deleting originals before testing.
+## Related Guides
+See [[how-to:fix-pdf-wont-open-corrupted-or-damaged|damaged PDF fixes]] and [[how-to:how-to-compress-pdf-without-losing-quality-offline-windows-mac-linux|compressing files]].
+???
+What does unexpected end of archive mean? :: The file is incomplete or damaged.
+Can I repair a ZIP? :: Sometimes, using repair tools or partial extraction.
+Why does the hash matter? :: It proves the file matches the original.
+Is 7-Zip safe? :: Yes, from the official site.
+Can antivirus break archives? :: It can quarantine parts.
+How do I prevent corruption? :: Test archives after creating them.

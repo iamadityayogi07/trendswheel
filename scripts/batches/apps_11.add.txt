@@ -1,0 +1,121 @@
+=== apps/best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration
+desc+: A calibration order and fixes for common print faults are included.
+exc+: A step by step calibration order and a fault finding table for stringing, warping and weak parts are included.
+lead+: A calibration order and fault fixes follow.
+## A Practical Calibration Walkthrough
+Start with a clean, level bed and dry filament. Print a single wall cube to set flow: measure the wall thickness with calipers at several points, compare with the slicer's line width and adjust the flow ratio until the measurement matches. Next print a temperature tower and pick the temperature that gives the best layer bonding and surface with acceptable bridging. Then print a retraction test with several towers at increasing distance and choose the lowest setting that stops strings. For printers with linear or pressure advance, run the calibration pattern and choose the value that gives sharp corners without gaps. Finally print an overhang test to adjust cooling. Save each result in the filament profile and write the date and spool brand in the profile name. Repeat for each new filament type, because brands differ.
+## Reading a Faulty Print
+Fine hairs between parts point to stringing. A rough surface with gaps points to under extrusion or a partial clog. A glossy, ridged surface and bulging corners suggest over extrusion. Waves after sharp corners are ringing from vibration. First layers that do not stick point to levelling, nozzle height or a dirty plate. Layers that shift suddenly show loose belts or a crash. Holes in top layers show too few top layers or too low infill. Keep a log with photos of each failure and the change that fixed it, so that you build a personal troubleshooting guide.
+## Settings That Change Strength
+Print strength depends on wall count, layer bonding, orientation and infill pattern. Increase walls from two to four before raising infill. Print hotter within the filament range for better layer bonds, and slow the outer walls slightly. Orient parts so loads act along the layer lines instead of across them. For parts with screws, add extra walls around holes and consider heat set inserts. Use gyroscopic patterns such as gyroid for even strength in all directions. Annealing certain materials can add heat resistance but may shrink parts.
+## Saving Time Without Losing Quality
+Use larger layer heights for hidden or functional parts, 0.28 mm for a quick draft and 0.12 mm for detailed figures. Variable layer height lets one print mix both. Use adaptive infill and lower infill percentages with more walls. Disable unnecessary supports by changing orientation. Batch several parts on one plate to cut warm up time, but keep spacing to avoid collisions. Print a small test piece before committing to a ten hour print so a bad setting costs minutes and not a day.
+## Keeping Your Slicer Safe and Updated
+Download slicers from official websites or repositories. Updates add printer profiles and bug fixes but occasionally change defaults, so read the notes, keep a backup of your profiles and test with a small part after updating. Beware of cracked or modified versions that might include malware. Keep firmware updated on the printer too, and compare the slicer's version of start and end G-code with your printer's instructions.
+=== apps/best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda
+desc+: A beginner's design checklist and common mistakes are included.
+exc+: A beginner's pre order checklist and a list of the mistakes that waste the most money are included.
+lead+: A pre order checklist follows.
+## A Pre Order Checklist for Your First Board
+Check the schematic against the datasheet pin by pin. Confirm each footprint against a one to one printout. Run ERC and DRC with no unexplained warnings. Verify connector orientation and pin one marking. Check that power and ground reach every part. Make sure decoupling capacitors sit close to power pins. Review the silkscreen for readable labels and polarity marks. Add test points for key signals. Include mounting holes and a board outline with rounded corners. Check the Gerbers in a viewer and compare the layer stack. Confirm the BOM numbers match what is in stock. Order a small batch and keep a spare part for rework.
+## Understanding Two Layer Board Layout
+On a two layer board, one side usually carries most signals and the other a ground pour, with vias connecting them. Place connectors and mounting holes first, then the main chips, then support parts near the pins they serve. Route critical signals first, then power. Avoid sharp trace angles, use 45 degree bends or curves. Keep return paths short by placing vias near signal changes. For clocks and fast signals, keep traces short and away from other lines. Fill zones last and rerun the checks.
+## Simulation and Prototyping Before Layout
+Simulate analogue parts to check bias points and filters. Use a breadboard for prototypes that do not involve high frequency or high current. Test code on development boards before designing a custom one. Modules such as microcontroller boards can be soldered onto your PCB as castellated parts to reduce risk and cost. Break the design into sections, test each, then combine.
+## Soldering and Assembly Basics
+Choose parts you can solder. Through hole parts and larger surface mount sizes suit hand soldering with a temperature controlled iron, flux and fine solder. For small packages use hot air or a stencil and reflow plate. Many services offer assembly for a fee. Protect against static discharge, ventilate fumes and wear eye protection. Inspect joints under magnification.
+## Open Hardware and Licences
+Share your design under an open licence if you want others to learn from it, and respect the licences of libraries and reference designs you use. Keep a README with the project description, schematic PDF, BOM and assembly notes. Tag releases in a version control system so you can match physical boards to design versions. Good documentation makes your own future repairs much easier.
+## Choosing a Fabricator
+Compare price, minimum order, lead time and shipping for your country, plus customs duties. Check capabilities such as minimum trace width, via size and number of layers. Read reviews and see sample photos. For India, factor in delivery times and import charges, and consider local fabricators for urgent prototypes. Use the manufacturer's online preview to check your Gerbers before payment.
+=== apps/best-open-source-stock-portfolio-tracker-apps-ghostfolio-portfolio-performance-wealthfolio
+desc+: Metrics, imports, privacy and backup steps are included.
+exc+: It also explains metrics in plain language and gives import, privacy and backup steps that keep your records safe.
+lead+: Metrics, imports and privacy steps follow.
+## A Worked XIRR Example
+Suppose you invest 10,000 on 1 January, 10,000 on 1 July and your holdings are worth 21,500 on 31 December. CAGR on the total invested would suggest a growth of 7.5 percent on 20,000, but the first deposit worked for a full year and the second for half a year. XIRR weights each cash flow by its time and gives a figure near 10.6 percent, which better reflects reality. Spreadsheet functions can compute it with a list of dates and amounts, and trackers do the same automatically. When two portfolios have different deposit patterns, XIRR is the fairer way to compare your own results, while time weighted return compares the investments themselves.
+## Setting Up Portfolio Performance Step by Step
+Download the app from the official site and create a new portfolio file. Add a securities account and a deposit account for cash. Create securities with their ticker or ISIN and choose a price feed. Import transactions from your broker's CSV using the import wizard, mapping columns for date, type, quantity, price and fees. Check the account balance against your statement. Add dividends as separate transactions. Open Reports and choose Performance to see time weighted and IRR figures, and Statement of assets for allocation. Save the file and store a copy in an encrypted backup location.
+## Setting Up Ghostfolio
+Install through Docker with a database and a cache, set environment variables such as access tokens and secrets, and start the services behind a reverse proxy with HTTPS. Create an account, add accounts and activities, and connect a data provider. Keep the server updated and back up the database regularly. If you do not want to run servers, a local desktop app may be a better fit. Treat the machine as sensitive since it contains your financial picture.
+## Handling Indian Mutual Funds
+Consolidated statements from registrars list every folio with transaction details. Some tools import these files or you can convert them to CSV. Record direct and regular plans separately because expense ratios differ. For SIPs, make sure that stamp duty and exit load entries are included. Track the NAV from the fund house or AMFI data. Remember that equity and debt funds have different tax rules, so tag funds by type to help with tax calculations later.
+## Mistakes That Distort Results
+Missing early transactions makes returns look better or worse than they are. Entering prices in the wrong currency, ignoring splits, double counting reinvested dividends, mixing up transfer in kind and purchase or forgetting to record fees all change the answer. After import, compare total invested and current value with your broker's statement. If they differ, hunt down the missing record. A single wrong date in a large purchase can shift the XIRR by several percentage points.
+## Choosing a Tool in Practice
+If you want deep metrics and run Windows, Mac or Linux, choose Portfolio Performance. If you like web dashboards and are comfortable with servers, choose Ghostfolio. If you want a clean local app for a modest portfolio, try Wealthfolio. Try your actual data in each for an hour. Pick the one that you will update monthly, because an accurate tracker that you use beats a perfect one that you abandon.
+=== apps/best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives
+desc+: Classroom ideas and study habits are included.
+exc+: It also gives classroom ideas, study habits and a short plan for using these tools without relying on them blindly.
+lead+: Classroom ideas and study habits follow.
+## Building Your First GeoGebra Construction
+Open GeoGebra Classic and choose the geometry view. Draw two points A and B, then a circle with centre A through B. Add a point C on the circle and the line segment AC. Show the angle at C and drag it to see how it changes. Add a slider for the radius using the input bar and watch the circle respond. This type of construction teaches that properties hold under movement, which static drawings cannot show. Save the file, export the picture and write a short note on what you observed. Students remember properties they discovered more than those they were told.
+## Plotting With Sliders in Desmos
+Type y = a x^2 + b x + c and press the prompts to create sliders for a, b and c. Move each slider and watch the parabola change. Add a point for the vertex using the formula and display its coordinates. Add a table to enter data and a regression line to fit it. Use folders to organise graphs and share the link with students. Ask them to predict what happens before moving a slider, then check. This fast cycle of prediction and test builds intuition for functions in a way that static homework cannot.
+## Checking Algebra With wxMaxima
+Type an expression and press Shift Enter to evaluate it. Use factor, expand, solve, diff and integrate to check hand work. For example, solve(x^2 - 5*x + 6 = 0, x) returns the roots. Use the plot2d command for graphs and tex output for typesetting. Keep notebooks as a record. When the result differs from yours, work out where your steps diverged. The program is only a checker, and the learning is in finding the difference between your method and the correct one.
+## Study Habits With Math Software
+Attempt problems on paper first. Use the software to verify and to explore variations. Keep a notebook of mistakes and what caused them. Use graphs to make sense of results: does the answer fit the picture? Practise without tools before exams. Teachers can design tasks that require explanation, not only answers, so that tools support thinking instead of replacing it.
+## Choosing for Different Levels
+School algebra and coordinate geometry suit Desmos and GeoGebra. Calculus and differential equations suit GeoGebra CAS, wxMaxima and SageMath. Linear algebra and numerical methods suit Octave and Python. Statistics suits spreadsheets, R and GeoGebra's probability tools. Pick a small set and learn it well, rather than collecting many tools.
+## Low Cost Setup for Schools
+Computers in schools can run Graph, GeoGebra Classic and wxMaxima without licences, and tablets can run Desmos and GeoGebra. Teachers can share files through a school drive and use projector friendly colours. Keep offline copies of installers so lessons run when the network fails. Check that software versions match across machines to avoid confusion.
+=== apps/best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration
+desc+: Vector drawing tools help with logos and templates.
+exc+: Simple workflows for logos, templates and enclosures are covered as well.
+lead+: Workflows for logos and templates are covered as well.
+## Preparing Models for Slicing
+Many downloaded models contain errors such as holes, flipped faces or thin walls that slicers cannot print. Use repair tools built into the slicer or a mesh repair program, check that wall thickness is at least two nozzle widths and scale the model correctly in millimetres. For logos and flat designs, draw the shape in a vector editor such as [[apps:best-open-source-vector-graphics-diagram-apps-excalidraw-inkscape-drawio|Inkscape and similar tools]], export as SVG and extrude it in a modelling program. For functional parts, add tolerances of about 0.2 mm for sliding fits and test small sections first. Split large models into pieces that fit your bed and design joints such as pins and slots so they align when glued. Orient flat faces to the bed for the strongest, cleanest surfaces.
+## Multi Colour and Multi Material Printing
+Modern slicers support colour changes by pausing at layers, using multiple extruders or automatic systems that switch filaments. Painting colours on a model in the slicer assigns each region to a filament and generates tower purges. Colour changes waste filament in purge towers, so plan colours to reduce the number of changes. Check that materials bond together. For single extruder printers, manual colour changes at specific layers give striking two colour prints without any special hardware.
+=== apps/best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda
+desc+: Version control and testing advice is included.
+exc+: Version control, firmware pairing and bring up testing advice is included for hobby projects.
+lead+: Version control and bring up testing advice follows.
+## Version Control for Hardware Projects
+Keep the project folder in a Git repository. KiCad stores files as text, so you can track changes, though diffs of layouts are hard to read. Commit after each working milestone and tag every release you send to fabrication. Store generated Gerbers in a releases folder or attach them to the repository's release page. Use [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|a Git client]] if you prefer a graphical view. Write down in the README which changes each revision made, such as a swapped pin or a larger footprint, so that you remember what the boards you hold in your hand contain.
+## Pairing the Board With Firmware
+If the board has a microcontroller, plan the programming connector and the debug pins at design time. Add a reset button, a status LED and a serial header for logs. Choose pin assignments that support the peripherals you need, checking the datasheet for pins with special functions. Write firmware in a good editor; see [[apps:best-free-code-editors-vs-code-alternatives|free code editors]] for choices. Test each peripheral in isolation using a development board before the custom board arrives, which reduces surprises.
+## Bring Up Testing Step by Step
+When the board arrives, inspect it for solder bridges and missing parts. Measure resistance between power and ground to catch shorts. Power it from a bench supply set to a low current limit and watch for heat and current draw. Check each voltage rail. Program the microcontroller and blink an LED. Test communication interfaces one by one. Keep a log of each test and what you measured. If something fails, compare with the schematic and look for swapped nets or wrong footprints, and consider cuts and jumper wires as temporary fixes before the next revision.
+## Common Design Errors to Learn From
+Pin one rotated on a footprint, reversed LEDs, missing pull up resistors on communication lines, no protection on USB ports, connectors mirrored for the wrong side, regulators that need larger capacitors than provided and traces placed under components that heat up. Each mistake teaches something, and a list of past errors in your notes becomes a valuable checklist for future boards. Share your layouts with an online community to catch problems early.
+=== apps/best-open-source-stock-portfolio-tracker-apps-ghostfolio-portfolio-performance-wealthfolio
+desc+: Backup advice and common errors are included.
+exc+: It also explains common data errors and how to back up and encrypt your tracking file.
+lead+: Backup advice and common errors follow.
+## Backing Up Portfolio Data
+Your tracker file is a record of years of decisions, so back it up. Copy it to an encrypted folder and to a second location, such as an external drive. Keep a dated copy each quarter. If you use a self hosted database, schedule automatic dumps. Test restoring a backup occasionally. Do not email the file or store it in an unprotected cloud folder. Use a strong password for the encrypted container and record it in a password manager.
+## Using Tracker Data to Make Better Decisions
+Look at costs first: total fees and fund expense ratios over time. Next, check concentration, such as the share of your portfolio in a single stock or sector. Compare actual allocation with your target. Review how much you invested each month, since consistent contributions matter more than market timing. Avoid reacting to daily changes; review quarterly. Use the tracker to plan contributions and rebalancing, not to chase hot ideas. Write down your investment policy in a few lines, including what would make you sell, and refer back when markets move.
+## Benchmarks and Fair Comparisons
+Pick a benchmark that matches your holdings, such as a broad market index for equity funds. Compare returns over the same dates using total return including dividends. Account for currency effects if holdings are foreign. A portfolio that beat the index in a rising market may have taken more risk, so look at volatility and drawdowns too. Be honest about luck and skill, and remember that past performance does not predict the future.
+## Tools That Complement Trackers
+Spreadsheet calculations help you test scenarios such as increasing monthly contributions. Budgeting apps show how much you can invest regularly. Reminders help you review allocations once or twice a year. A simple notes file can store reasons for each investment. Together these habits do more for long term results than a complicated dashboard.
+=== apps/best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives
+desc+: Setup tips and offline installers are mentioned.
+exc+: Offline installers, accessibility options and ways to check answers carefully are mentioned along the way.
+lead+: Offline setup and accessibility options follow below.
+## Installing and Keeping Tools Offline
+Download installers from official sites and store them with a note of the version number. For GeoGebra Classic, choose the offline installer, which runs without a browser. Install wxMaxima through your system's package manager or the Windows installer, and Octave from its official download. Keep a USB drive with portable versions for computers that restrict installation. Check licences for classroom use, since some tools require permission for commercial settings. Test everything with the network disabled before an exam or a workshop.
+## Working With Data and Statistics
+Import a CSV file into GeoGebra's spreadsheet view to compute mean, median and standard deviation and draw histograms and box plots. Fit linear and nonlinear models and examine residuals. In Octave, load data with a single command and plot with a few lines. Learn to question your results by plotting before computing and by checking units and ranges. If the output looks odd, test with simple data where you know the answer. Always keep a copy of raw data separate from edited data.
+## Math for Programming and Machine Learning
+Linear algebra, probability and calculus underlie many computing fields. Use SageMath or Octave to experiment with matrices, eigenvalues and transformations. Plot loss functions and gradients in Desmos to understand optimisation. Check derivatives symbolically before coding them. This habit connects the maths to practice and reduces mistakes in code.
+## Choosing Resources to Learn
+Free textbooks, lecture videos and problem sets accompany most of these tools. Pick one resource, follow it systematically and use the software to explore. Join a study group or forum to ask questions. Teachers can contribute activities to shared libraries. Keep notes of your favourite commands and tricks, since each program has syntax that is easy to forget.
+=== apps/best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration
+exc+: Safety is covered too.
+=== apps/best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda
+exc+: Costs are covered.
+## Budgeting a First Board Order
+A small two layer board in a handful of copies costs little, but shipping, customs and assembly can multiply the price. Plan for two revisions. Buy a few spare components, including the hard to find ones, and a socket for expensive chips so that you can swap them. Keep a record of what each order cost and what you learned. Cheaper orders encourage experimentation, while careful checks save the most money overall.
+=== apps/best-open-source-stock-portfolio-tracker-apps-ghostfolio-portfolio-performance-wealthfolio
+lead+: Setup steps and backup advice follow.
+=== apps/best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives
+desc+: Classroom ideas are included.
+lead+: Classroom ideas and offline installs are covered too.
+## A Short Weekly Practice Plan
+Spend ten minutes a day on one tool. Monday: plot three functions and describe their shapes. Tuesday: construct a triangle and test properties by dragging points. Wednesday: solve three equations by hand, then check them symbolically. Thursday: fit a line to a small data set and interpret the slope. Friday: explain one concept in your own words using a graph. At the weekend review mistakes and save your best files. After a month you will be comfortable with the main features of each tool and will know which one to reach for first.
+## Common Questions From Students
+Is it cheating to use these apps? Not when allowed, and not when you use them to check work and explore. Which one is best for homework? Whichever your teacher accepts and you understand. Do I need to pay? No, the tools above are free for learning. Can I trust the output? Usually, but check for domain errors and rounding, and remember that a program answers exactly what you typed. If the answer looks strange, re read the question and your input.

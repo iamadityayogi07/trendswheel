@@ -1,0 +1,299 @@
+=== apps/best-free-scientific-data-plotting-graphing-apps-labplot-veusz-gnuplot
+title: Best Free Scientific Data Plotting Apps: LabPlot, Veusz, gnuplot and Matplotlib for Publication Quality Graphs
+mt: Best Free Scientific Plotting Apps: LabPlot, Veusz, gnuplot
+md: Make publication quality graphs for free: compare LabPlot, Veusz, gnuplot and Matplotlib, and learn curve fitting, error bars, log axes and export formats.
+kw: best free plotting software, labplot, veusz, gnuplot tutorial, origin alternative, curve fitting free, publication quality graphs
+tags: Data Plotting; LabPlot; Veusz; gnuplot; Scientific Software; Graphs
+alt: Four-stage plotting workflow from importing data to choosing a plot, fitting a curve and exporting a vector figure
+badge: DATA PLOTTING
+t1: Free Scientific
+t2: Plotting Apps
+s1: Import data, fit curves, add error bars and export clean vector figures for
+s2: reports and papers.
+card: LabPlot|GUI|Origin like|Fits|Spreadsheet
+card: Veusz|Publication|WYSIWYG|Python|Vector export
+card: gnuplot|Scriptable|Fast|Batch|Reproducible
+dt: From Data to Figure
+dsub: Import, plot, fit, label and export as vector graphics
+step: 1. Import|Load CSV or text|columns|Data
+step: 2. Plot|Pick plot type and|axes scale|Graph
+step: 3. Fit|Fit a model and show|error bars|Model
+step: 4. Export|Save as SVG or PDF|for papers|Vector
+take: A reproducible script or saved project makes figures easy to fix when the data changes.
+desc: Students and researchers often need clean graphs with error bars, fitted curves, log axes, and consistent fonts, without paying for expensive software. This guide compares LabPlot, Veusz, gnuplot, and Matplotlib for importing data, plotting, curve fitting, error bars, multiple axes, annotation, and exporting vector graphics for papers and theses. It explains how to choose between graphical and script based tools, how to keep plots reproducible, common mistakes such as misleading axes, and how to prepare figures that stay readable when printed small.
+exc: A good figure explains the result at a glance, and free tools can make it. This article compares four popular plotting programs, shows what each does best, walks through a repeatable workflow from raw data to exported figure, covers curve fitting and uncertainty, explains file formats and resolution and warns about design mistakes that confuse readers or reviewers.
+---
+**LabPlot** offers a graphical, Origin like workflow with spreadsheets and curve fitting, **Veusz** produces **publication quality figures** with a visual editor and Python scripting, **gnuplot** is a **fast, scriptable plotter** for batch work, and **Matplotlib** provides full control in Python. Import **CSV data**, choose the right plot, add **error bars**, **fit models** and export **SVG or PDF vector files**. Keep **scripts or project files** so figures can be regenerated, and label **axes with units**.
+## Choosing a Tool
+Pick a graphical tool if you like clicking and seeing results. Pick a script tool if you need repeatability, batch jobs or version control.
+| Tool | Style | Best for |
+| LabPlot | GUI | Interactive analysis, fits |
+| Veusz | GUI plus Python | Polished figures |
+| gnuplot | Script | Quick plots, batch |
+| Matplotlib | Python | Custom and complex figures |
+## LabPlot
+LabPlot has a project explorer, spreadsheets, live data sources, many plot types, curve fitting, smoothing, integration, differentiation and export. It suits people moving from commercial data analysis programs. It runs on Windows, Linux and macOS.
+## Veusz
+Veusz gives precise control over axes, fonts, and layouts through a point and click interface, saving documents as text so they can be edited and scripted. Figures export as vector formats suitable for journals.
+## gnuplot
+gnuplot reads data files and plots with short commands. It handles two and three dimensional plots, fits with the fit command, and outputs to many formats. It is excellent for quick looks and for automating figures from simulations.
+!fig Import data, choose a plot, fit a model and export a vector figure.
+## Matplotlib
+Matplotlib in Python gives complete control and integrates with NumPy and pandas. It has a learning curve but handles nearly any figure. Use style files for consistent looks across a paper. Pair it with notebooks for analysis and plotting together. See [[apps:best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives|math apps for exploring functions]] before plotting final data.
+## Preparing Your Data
+Keep raw data untouched. Store processed data in separate files. Use plain text formats such as CSV, with clear headers and units. Check for outliers and missing values before plotting. Record how the data was produced.
+## Plot Types
+Use line plots for trends, scatter plots for relationships, bar charts for categories, histograms for distributions, box plots for comparing groups and heat maps for matrices. Avoid three dimensional effects that distort values. Choose the type that makes the comparison easy.
+## Axes, Scales and Units
+Label each axis with the quantity and unit. Use logarithmic scales for data spanning orders of magnitude and state it clearly. Start bar chart axes at zero. Use consistent ranges in panels that readers will compare. Avoid truncated axes that exaggerate differences.
+## Error Bars and Uncertainty
+Show uncertainty with error bars representing standard deviation, standard error or confidence intervals, and say which in the caption. Do not hide scatter by showing only means. For small samples, plot individual points.
+## Curve Fitting
+Choose a model based on theory, fit it, and report parameters with uncertainties. Check residuals for patterns that indicate a poor fit. Do not overfit with too many parameters. Show the fitted curve and data together. LabPlot and gnuplot include fitting tools, and SciPy does this in Python.
+## Colours and Accessibility
+Use colour blind friendly palettes and vary line styles and markers so that figures work in greyscale. Keep contrast high. Avoid red and green only. Use direct labels where possible.
+## Fonts and Sizes
+Match figure fonts to your document, and use sizes readable after scaling to column width. Avoid tiny tick labels. Set line widths so lines stay visible when printed small.
+## Exporting
+Use vector formats such as SVG, PDF or EPS for line art and keep raster formats like PNG for dense images at 300 dpi or higher. Check journal requirements. Embed fonts. Keep original files for edits. See [[apps:best-open-source-vector-graphics-diagram-apps-excalidraw-inkscape-drawio|vector editors for final touch ups]].
+## Reproducibility
+Store scripts or project files with the data in a repository. Record software versions. Use a single script that rebuilds all figures from raw data, so corrections need one command. See [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|Git clients]] for tracking changes.
+## Live and Large Data
+LabPlot can plot live data from serial devices and files. For very large data sets, use downsampling or tools that handle millions of points. Avoid plotting more points than pixels.
+## Common Figure Mistakes
+Misleading axes, unlabelled units, too many colours, chart junk, inconsistent scales, unreadable fonts, missing error bars and screenshots instead of vector exports.
+## A Worked Example
+A student imports lab measurements into LabPlot, fits an exponential decay, plots it with error bars on a log axis, exports an SVG, tweaks fonts in Veusz and saves the project. When new data arrives, they rerun the steps in minutes.
+## Related Guides
+See [[apps:best-open-source-stock-portfolio-tracker-apps-ghostfolio-portfolio-performance-wealthfolio|measuring returns]] and [[tech:observability-logs-metrics-traces-opentelemetry-slo-explained|plotting system metrics]].
+???
+Which tool is closest to Origin? :: LabPlot.
+Which is best for scripting? :: gnuplot or Matplotlib.
+Which format should I export? :: Vector formats like SVG or PDF for line plots.
+How do I show uncertainty? :: Error bars with the type stated in the caption.
+Can I fit curves? :: Yes, in LabPlot, gnuplot and with SciPy.
+How do I make plots colour blind safe? :: Use distinct markers and safe palettes.
+
+=== apps/best-free-offline-kids-learning-apps-gcompris-tux-paint-scratch-no-ads
+title: Best Free Offline Kids Learning Apps Without Ads: GCompris, Tux Paint, Scratch and More
+mt: Best Free Offline Kids Learning Apps With No Ads: GCompris
+md: Safe, ad free learning apps for kids that work offline: GCompris, Tux Paint, Scratch and Kolibri compared by age, skills, setup, privacy and screen time tips.
+kw: best kids learning apps offline, gcompris, tux paint, scratch, kolibri, ad free kids apps, screen time tips
+tags: Kids Apps; Education; GCompris; Scratch; Offline; Parental Control
+alt: Four-stage kids app choice from age and skill to offline setup, privacy check and screen time plan
+badge: KIDS LEARNING
+t1: Free Offline Kids
+t2: Learning Apps
+s1: Ad free, offline apps teach reading, maths, art and coding without tracking
+s2: your child.
+card: GCompris|Ages 2 to 10|Many games|Offline|No ads
+card: Tux Paint|Art|Simple|Stamps|Safe
+card: Scratch|Coding|Blocks|Stories|Community
+dt: Choosing Safe Kids Apps
+dsub: Match age and skill, install offline and check privacy and time
+step: 1. Match|Pick apps for age|and interests|Fit
+step: 2. Install|Download once and use|offline|Offline
+step: 3. Check|Permissions, ads and|data use|Privacy
+step: 4. Plan|Set time and play|together|Balance
+take: The safest kids app has no ads, no accounts, no chat and works offline.
+desc: Many free kids apps are filled with ads, in app purchases, and data collection, which makes them poor learning tools. This guide compares open and ad free options such as GCompris, Tux Paint, Scratch, Kolibri, and Khan Academy Kids style offline resources, and explains which ages and skills each suits, how to install them for offline use on tablets and computers, what permissions to deny, how to set screen time with parental controls, and how to join in so that learning goes beyond tapping.
+exc: Parents want apps that teach without nagging, tracking or surprise bills. This article lists dependable free options by age and subject, shows how to check privacy and permissions quickly, explains how to set up offline use for travel and low connectivity, offers screen time routines that work and gives ideas for learning away from the screen.
+---
+**GCompris** offers over a hundred activities for ages two to ten, **Tux Paint** is a safe drawing program, **Scratch** teaches **block based coding** and **Kolibri** provides **offline lessons** for schools and homes. Choose apps with **no ads, no in app purchases, no chat and no account**, install them **offline**, deny extra **permissions**, set **screen time limits** and **play together** when you can. Use the kid profile and parental controls on the device.
+## What Makes a Kids App Good
+A good app has clear learning goals, appropriate difficulty, no manipulative rewards, no ads and no tracking. Avoid apps that push purchases, display videos from unknown sources or open chat with strangers.
+| Check | Why |
+| Ads | Distract and may be unsuitable |
+| In app purchases | Cause surprise bills |
+| Accounts and chat | Privacy and safety risk |
+| Offline use | Works without internet |
+## GCompris
+GCompris is an open source suite with activities for letters, numbers, shapes, music, geography, science and simple computer skills. It works on Android, Windows, macOS and Linux, and offers most activities for free. It suits ages two to ten.
+## Tux Paint
+Tux Paint is a simple drawing program with stamps, magic effects and a gentle interface. It lets young children be creative without ads or links to the internet. Available on major computers.
+## Scratch
+Scratch lets children snap blocks together to build games and stories. It teaches logic, sequencing and creativity. The online site has a community with safety rules, and an offline editor is available. Guide younger children and set the sharing options carefully.
+!fig Match age, install offline, check privacy and plan screen time.
+## Kolibri and Offline Libraries
+Kolibri hosts lessons and videos from educational partners that you can download and use without internet, even sharing from a computer to tablets on a local network. It is useful for rural areas and schools.
+## Reading and Languages
+Use free libraries of picture books and public domain stories, and open text to speech tools for support. Keep reading on paper too. For Indian languages, look for apps that include them and check their quality.
+## Maths and Logic
+Games that explore patterns, number sense and puzzles work well. Combine apps with real objects like blocks and cards. Praise effort.
+## Privacy and Permissions
+Deny contacts, location, microphone and camera unless required. Turn off ad personalisation. Read the app's privacy statement. On Android use a kid profile, on iPhone use Screen Time. See [[social:kids-social-media-safety-age-limits-parental-controls-instagram-youtube-snapchat-whatsapp-guide|children's social media safety]] for older children.
+## Offline Setup
+Download apps and content over Wi-Fi at home, then put the device in airplane mode to test. Copy installers to a USB drive for reuse. Keep a list of apps and updates.
+## Screen Time Routine
+Set daily limits suited to age, keep devices out of bedrooms at night, and plan screen free meals. Use a visual timer. Let children choose from a short list of approved apps. Balance with outdoor play.
+## Playing Together
+Sit with your child, ask questions about what they are doing and extend ideas offline, such as drawing what they built. Co playing improves learning more than passive use.
+## Older Children
+Introduce typing tutors, coding with Scratch, maths practice and creative tools. Teach safe internet habits and respect for others. For older children, see [[apps:best-free-chess-apps-lichess-stockfish-en-croissant-scid-training-analysis|chess apps]] for strategy and focus.
+## Special Needs and Accessibility
+Many apps allow adjustable difficulty, large buttons and audio support. Try them with your child and consult teachers or therapists for advice.
+## Shared Devices
+Create separate profiles, remove other apps from view and lock settings with a passcode. Avoid logging into personal accounts on kids' devices.
+## A Worked Example
+A parent installs GCompris and Tux Paint on an old tablet, turns on a kids profile, blocks the browser and sets an hour a day. The child learns letters and draws, and the family shares the artwork on the fridge.
+## Common Mistakes
+Giving a personal phone with open accounts, trusting apps labelled for kids without checking, leaving purchases enabled and using screens as the only babysitter.
+## Related Guides
+See [[apps:best-privacy-dns-parental-control-dashboard-apps-nextdns-controld-adguard-home|DNS based parental controls]] and [[apps:best-free-math-graphing-geometry-calculator-apps-geogebra-desmos-wxmaxima-alternatives|math tools for older students]].
+???
+Which app is best for toddlers? :: Tux Paint and simple GCompris activities.
+Are these apps really ad free? :: Yes, they are open source projects without ads.
+Can kids use them offline? :: Yes, after installation.
+Is Scratch safe? :: Yes with supervision and careful sharing settings.
+How much screen time is right? :: It depends on age, aim for limits and balance.
+Do I need to pay? :: The basics are free.
+
+=== apps/best-self-hosted-newsletter-apps-listmonk-ghost-mailtrain-sending-deliverability
+title: Best Self Hosted Newsletter Apps: Listmonk, Ghost and Mailtrain With Sending and Deliverability Setup
+mt: Best Self Hosted Newsletter Apps: Listmonk, Ghost, Mailtrain
+md: Run your own newsletter: compare Listmonk, Ghost and Mailtrain, set up SMTP sending, SPF, DKIM and DMARC, manage subscribers legally and avoid the spam folder.
+kw: self hosted newsletter, listmonk setup, ghost newsletter, mailtrain, spf dkim dmarc, email deliverability, newsletter software free
+tags: Newsletter; Listmonk; Ghost; Email Marketing; Self Hosting; Deliverability
+alt: Four-stage newsletter delivery from subscriber list to sending service, authentication records and inbox placement
+badge: NEWSLETTER APPS
+t1: Self Hosted
+t2: Newsletter Apps
+s1: Own your list, send through a trusted SMTP service and authenticate your
+s2: domain to reach inboxes.
+card: Listmonk|Fast|Single binary|Lists|Templates
+card: Ghost|Publishing|Memberships|Posts|Email
+card: Mailtrain|Classic|Campaigns|Segments|Open source
+dt: How a Newsletter Reaches the Inbox
+dsub: Collect consent, send via SMTP, authenticate and monitor
+step: 1. Collect|Subscribers opt in|with consent|List
+step: 2. Send|Use a trusted SMTP|service|SMTP
+step: 3. Authenticate|SPF, DKIM and DMARC|on your domain|DNS
+step: 4. Monitor|Track bounces and|complaints|Health
+take: Deliverability depends more on authentication and list hygiene than on the app you choose.
+desc: Sending newsletters from your own software gives control over your list and costs, but reaching the inbox needs more than installing an app. This guide compares Listmonk, Ghost, and Mailtrain, explains how to connect an SMTP service, set SPF, DKIM, and DMARC records, warm up a new domain, manage double opt in, unsubscribe, and bounces, follow consent rules, build clean templates, and measure results, so you can run a reliable newsletter without paying per subscriber.
+exc: Self hosting looks cheap until emails land in spam. This article shows how each app works, how to connect a reliable sending service, what DNS records to publish, how to build and clean a list legally, how to write messages that avoid filters and how to track the signals that tell you whether your emails are being delivered.
+---
+**Listmonk** is a fast, single binary newsletter and mailing list manager, **Ghost** is a publishing platform with built in memberships and email, and **Mailtrain** is an open source campaign tool. Connect a trusted **SMTP service**, publish **SPF, DKIM and DMARC records**, use **double opt in**, include an **unsubscribe link**, warm up volume slowly and watch **bounces and complaints**. Self hosting the app does not mean self hosting the mail server.
+## App Versus Mail Server
+A newsletter app builds and queues messages. A mail server or relay delivers them to inboxes. Most people use the app on their server and send through an SMTP relay service, because new servers often have poor reputation. See [[tech:email-delivery-smtp-imap-mx-records-explained|how email delivery works]].
+| Part | Job |
+| App | Lists, templates, campaigns |
+| SMTP relay | Delivers messages |
+| DNS records | Prove you are legitimate |
+## Listmonk
+Listmonk runs as a small program with a database, offers lists, segments, templates, campaigns, analytics, an API and import tools. It is fast and efficient and suits developers and small organisations.
+## Ghost
+Ghost combines a publishing platform with memberships, paid subscriptions and email newsletters, so posts can be emailed to subscribers. It suits writers who want a website and newsletter together.
+## Mailtrain
+Mailtrain is an older open source application with campaigns, segments and automations. It is useful but check its maintenance status before choosing.
+!fig Collect consent, send through SMTP, authenticate and monitor.
+## SMTP Relay Services
+Choose a service with good reputation, clear pricing, bounce handling and support. Create credentials and enter them in the app. Check daily and hourly limits. Self hosted mail servers need careful setup of reverse DNS, IP reputation and security. For beginners, a relay is simpler.
+## SPF, DKIM and DMARC
+SPF lists servers allowed to send for your domain. DKIM adds a cryptographic signature to messages. DMARC tells receivers what to do when checks fail and sends reports. Publish all three in DNS, send a test to a mailbox checker and read the headers for pass results. Start DMARC with a monitoring policy, then tighten.
+## Warming Up
+New domains and senders should start with small volumes to engaged subscribers and grow over several weeks. Sudden large sends look like spam.
+## Consent and Law
+Send only to people who agreed. Use double opt in where possible, keep records of consent, include your identity and address and make unsubscribing easy. Follow applicable laws and the provider's rules. Do not buy lists.
+## List Hygiene
+Remove hard bounces immediately. Suppress addresses after repeated soft bounces. Remove inactive subscribers after a long time. Do not mail complaint addresses again. A smaller engaged list performs better than a big stale one.
+## Writing Messages That Land
+Use a clear subject without tricks, a recognisable sender name, a balanced mix of text and images, working links and a plain text version. Avoid all capital letters, excessive punctuation and URL shorteners. Test on several mail clients.
+## Templates and Design
+Keep templates simple, responsive and light. Use alt text and avoid heavy images. Test dark mode. Inline critical styles since email clients strip some CSS.
+## Tracking and Privacy
+Open and click tracking helps measure engagement but raises privacy concerns, and mail privacy features reduce its accuracy. Tell subscribers what you track. Focus on clicks and replies. See [[tech:http-cookies-samesite-secure-httponly-explained|cookies and tracking basics]].
+## Hosting and Backups
+Run the app on a small server with HTTPS, back up the database daily and update regularly. Protect admin access with strong passwords and two factor authentication. See [[apps:best-open-source-small-business-crm-apps-twenty-espocrm-suitecrm-selfhost|CRM tools]] for connecting customer data.
+## Cost Comparison
+Hosted newsletter services charge per subscriber. Self hosting costs a server and sending fees, which are often cheaper at scale, but takes your time. Compare for your list size.
+## Troubleshooting Spam Folder Delivery
+Check authentication results, domain reputation, blocklists, content and complaint rates. Send to seed accounts at major providers. Reduce volume, clean the list and fix failures. Ask engaged readers to reply or mark as not spam.
+## A Worked Example
+A writer installs Listmonk, connects an SMTP relay, publishes SPF, DKIM and DMARC records, imports 800 consenting subscribers and sends weekly at a modest volume. Open rates are stable and complaints stay near zero.
+## Common Mistakes
+Skipping authentication, mailing purchased lists, ignoring bounces, sudden large sends, no unsubscribe link and no backups.
+## Related Guides
+See [[apps:best-static-site-generator-apps-hugo-astro-eleventy-jekyll-blog-docs|static sites for your archive]] and [[tech:cidr-subnetting-ip-address-planning-vlsm-explained|networking basics]].
+???
+Do I need my own mail server? :: No, most people use an SMTP relay.
+What are SPF, DKIM and DMARC? :: DNS based checks that prove your emails are legitimate.
+Which app is fastest? :: Listmonk.
+Do I need double opt in? :: It is strongly recommended and required in some places.
+Why do emails go to spam? :: Poor authentication, reputation or content.
+How do I avoid spam folders? :: Authenticate, warm up and keep the list clean.
+
+=== apps/best-free-hex-editor-binary-viewer-apps-imhex-hxd-wxhexeditor
+title: Best Free Hex Editor Apps: ImHex, HxD and wxHexEditor for Inspecting Files, Patterns and Disks
+mt: Best Free Hex Editor Apps: ImHex, HxD and wxHexEditor
+md: Inspect any file byte by byte: compare ImHex, HxD and wxHexEditor, learn patterns, checksums and diffing, and avoid risky edits to files and disks.
+kw: best hex editor, imhex, hxd, wxhexeditor, binary file viewer, file signatures, hex diff
+tags: Hex Editors; ImHex; HxD; Binary Files; File Formats; Data Recovery
+alt: Four-stage binary inspection from opening a file to reading hex, applying a pattern and comparing or editing safely
+badge: HEX EDITORS
+t1: Best Free Hex
+t2: Editor Apps
+s1: See the raw bytes of files and disks, parse them with patterns and edit
+s2: safely.
+card: ImHex|Advanced|Patterns|Bookmarks|Diff
+card: HxD|Windows|Fast|Disk editing|Simple
+card: wxHexEditor|Large Files|Linux|Devices|Huge sizes
+dt: Reading Raw Bytes
+dsub: Open a copy, read the structure, compare and edit carefully
+step: 1. Copy|Work on a copy of|the file|Safe
+step: 2. Read|View bytes, text and|data types|Hex
+step: 3. Parse|Apply a pattern to|label fields|Structure
+step: 4. Compare|Diff versions and|check hashes|Verify
+take: Always work on a copy, because one wrong byte can corrupt a file permanently.
+desc: A hex editor shows the raw bytes of any file or disk, which helps with debugging file formats, recovering data, studying malware, checking downloads, and modding. This guide compares ImHex, HxD, and wxHexEditor, explains hexadecimal, endianness, and file signatures, shows how to read headers, search for patterns, compare two files, calculate checksums, edit disks and memory carefully, and use pattern languages to turn bytes into labelled structures, with safety rules to avoid corrupting important data.
+exc: Hex editors look intimidating but are simple once you know a few ideas. This article explains bytes, hex and endianness in plain terms, compares three popular free tools, walks through common tasks such as reading a header or finding a string, covers diffing and checksums and sets out safe habits for editing files and disks.
+---
+A **hex editor** shows every **byte** of a file as hexadecimal numbers beside text. **ImHex** is an advanced tool with a pattern language and diffing, **HxD** is a fast Windows editor with disk and memory access, and **wxHexEditor** handles very large files and devices on Linux. Always **edit a copy**, learn **file signatures** and **endianness**, use **checksums** to verify files and use **patterns** to label structures. Raw disk editing can destroy data, so take a backup first.
+## Bytes, Hex and Text
+A byte holds a value from 0 to 255, written in hex as 00 to FF. Text encodings map numbers to characters. A hex editor shows both views side by side.
+| View | Shows |
+| Hex | Byte values |
+| ASCII | Printable characters |
+| Data inspector | Integers, floats, dates |
+## ImHex
+ImHex offers a pattern language to describe file structures, a data inspector, bookmarks, hash calculation, disassembly, diffing and a rich interface. It suits reverse engineering and format analysis.
+## HxD
+HxD is a fast, simple Windows tool that edits files, disks and memory, with search, checksum and comparison features. It is great for everyday use.
+## wxHexEditor
+wxHexEditor handles files and devices of huge size, which helps with disk images and recovery tasks on Linux.
+!fig Open a copy, read bytes, apply a pattern and compare versions.
+## File Signatures
+Many formats start with magic numbers, such as the bytes for PNG, PDF and ZIP files. Checking the signature tells you what a file really is, even if the extension is wrong. Learn a few common ones.
+## Endianness
+Multi byte numbers can be stored with the least significant byte first, called little endian, or last, called big endian. The data inspector shows both interpretations. Choose the one that gives sensible values. See [[tech:qr-code-structure-error-correction-reed-solomon-explained|data encoding in QR codes]] for another bit level view.
+## Reading a Header
+Open a known file, such as a bitmap, and read its header fields: signature, size, width and height. Compare with a documentation table. This builds the skill to analyse unknown formats.
+## Pattern Language
+In ImHex, write a structure that describes the fields, apply it and the editor labels and colours the bytes. This turns trial and error into a documented format description you can share and reuse.
+## Searching
+Search for text strings, hex sequences and values. Use wildcards. Search for known markers to find sections in large files.
+## Comparing Files
+Diff two versions to see what changed, for example between two builds of a program or two saves of a document. Use this to find small differences or confirm that a copy is identical.
+## Checksums and Hashes
+Compute hashes such as SHA-256 and compare with published values to verify downloads. Checksums detect corruption. Use strong hashes for security checks.
+## Editing Safely
+Make a backup copy. Use overwrite mode, not insert, unless you intend to change file size, since insertion shifts later bytes and breaks offsets. Update checksums and length fields if required. Test the edited file.
+## Disks and Recovery
+Hex editors can read raw disks and partitions to find lost data or study file systems. Use read only mode. Do not write to a disk you are trying to recover. See [[how-to:how-to-fix-sd-card-raw-filesystem-write-protected-without-formatting|SD card recovery basics]].
+## Reverse Engineering and Modding
+Edit game saves or find strings in programs. Respect licences and laws. See [[apps:best-free-reverse-engineering-disassembler-apps-ghidra-cutter-rizin-malware-analysis-basics|reverse engineering tools]] for deeper analysis.
+## Memory Viewing
+Some editors can view process memory, useful for debugging. Use carefully, and never tamper with online games or protected software.
+## A Worked Example
+A user receives a file with the wrong extension, opens it in ImHex, sees the ZIP signature, renames it and opens it normally. They verify a download hash and compare two versions of a configuration file to find a one byte difference.
+## Common Mistakes
+Editing the original, using insert mode, ignoring endianness, writing to a disk being recovered and trusting extensions over signatures.
+## Related Guides
+See [[tech:inverted-index-bm25-how-search-engines-rank-results-explained|how data structures are indexed]] and [[apps:best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda|firmware and hardware work]].
+???
+What is a hex editor? :: A tool that shows and edits the raw bytes of files.
+Which one should I use? :: HxD for simplicity on Windows, ImHex for advanced work.
+What is endianness? :: The order in which bytes of a number are stored.
+How do I verify a download? :: Compute its hash and compare with the published value.
+Can I recover files with it? :: Sometimes, using read only access to disks.
+Is it safe to edit files? :: Yes if you edit a copy.

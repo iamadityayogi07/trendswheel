@@ -1,0 +1,102 @@
+=== tech/tls-handshake-certificate-chain-session-resumption-explained
+desc+: A short troubleshooting order for the most common warnings is included as well.
+exc+: A short troubleshooting order is included for the warnings that most often appear on home and office networks.
+## Choosing Versions and Ciphers as a Site Owner
+Modern guidance is simple: enable TLS 1.3 and keep TLS 1.2 for older clients, and disable everything earlier. For 1.2, prefer suites with ephemeral key exchange and authenticated encryption, and drop those based on static RSA key exchange, which lacks forward secrecy. Mozilla publishes configuration generators with intermediate and modern profiles for common servers, which are a better starting point than copying an old blog post. After changing settings, test from outside your network with an online scanner and with the OpenSSL command above, and keep a note of which old clients, such as very old phones or embedded devices, you chose to leave behind.
+## Certificates for Different Needs
+Domain validated certificates prove control of a name and are issued automatically in minutes, which suits almost every website. Organisation and extended validation add checks on the company, but browsers no longer show them prominently, so most sites gain little. Wildcard certificates cover many subdomains with one key, which is convenient and means a leak affects all of them. Internal services can use a private authority, as long as every client is configured to trust it. Whatever you choose, store private keys with strict permissions, never commit them to a repository and rotate them if a server is compromised.
+## Mutual TLS Between Services
+In service to service traffic, the client also presents a certificate, and the server verifies it against an allowed authority. This gives strong identity for each workload without passwords. The difficulty is operational: issuing short lived certificates automatically, distributing the authority, and rotating before expiry. Service meshes and internal certificate authorities handle this for many teams. If you build it yourself, monitor expiry as seriously as for public sites, because an expired internal certificate can stop every service from talking to the others at once.
+## Diagnosing a Failure Step by Step
+First, confirm the clock on the client. Second, try another network, such as a mobile hotspot, to rule out interception. Third, run the OpenSSL command and read the verification line, which names the exact problem. Fourth, compare the certificate's names and dates with expectations. Fifth, check whether the chain served includes intermediates. Sixth, test other protocol versions to see whether negotiation is the issue. Writing the result of each step in a note makes it easy to hand over to the site owner or a support team, who can then act without repeating your tests.
+## Privacy Details Worth Knowing
+Even with TLS, observers can see which IP address you contact and, unless encrypted client hello is in use, often the site name. Traffic sizes and timing can hint at what you do. TLS protects content, not metadata. Combined with encrypted DNS and good habits, it narrows what others learn, but it is not anonymity. See [[tech:dns-over-https-doh-vs-dot|encrypted DNS]] for the lookup side of that picture.
+=== tech/cdn-edge-caching-origin-shield-cache-keys-explained
+desc+: A checklist for measuring real hit rates is included.
+exc+: It ends with a checklist for proving the CDN is working instead of assuming it is.
+lead+: The sections below show how to configure and measure it.
+## Designing Cache Rules by Content Type
+Treat each class of content separately. Versioned assets get a very long lifetime and the immutable directive. Public HTML gets seconds or minutes with background refresh. API responses that are identical for everyone can be cached briefly, while personal ones are bypassed. Media files benefit from range request support so that seeking in a video does not refetch the whole file. Write the rules in one place, document why each exists and review them whenever the application adds a new kind of page. Rules that live only in a dashboard click history become impossible to audit.
+## Handling Query Strings and Marketing Tags
+Campaign links add parameters such as source and medium that do not change the page. If they are part of the cache key, each campaign creates a separate copy and the hit ratio drops. Configure the CDN to ignore known tracking parameters, or to include only an allow list of parameters that do change content, such as page number. Be careful with parameters that appear to be tracking but actually select content, since ignoring them would serve the wrong page.
+## Large Files and Video
+Downloads and streaming segments dominate bandwidth. Chunked delivery lets the edge cache pieces independently, and long lifetimes work because segments never change. Check that your CDN supports byte range requests and that the origin responds correctly with partial content. For live streams, short lifetimes and a shield keep the origin from being hit by thousands of viewers requesting the newest segment at the same moment.
+## Costs and Bills
+Providers charge for bandwidth, requests and sometimes extra features. A higher hit ratio lowers origin egress charges and often the total. Look at the cost of cache misses, which pay twice, once between origin and edge, and once to the user. Compressing text and serving smaller image formats reduce bytes on both legs. Set budget alerts, since a misconfigured loop or a sudden viral download can multiply a bill quickly.
+## Testing Before You Switch
+Test with a staging hostname first. Request a page from several regions using a monitoring service, verify the headers, confirm that logged in pages bypass the cache, check that error pages are not cached for long and try a deliberate purge. Roll out gradually by pointing a small share of traffic through the CDN and watching error rates. Keep the ability to switch DNS back to the origin quickly, and rehearse it once so that everyone knows the steps if something goes wrong.
+=== tech/email-delivery-smtp-imap-mx-records-explained
+desc+: A debugging order for missing messages is included.
+exc+: It also gives a debugging order that finds most missing message problems within minutes.
+lead+: The sections below follow one message all the way.
+## Reading Message Headers
+Every server that handles a message adds a Received line at the top, so reading from the bottom up shows the path and timing. Large gaps between lines reveal where delays happened. The authentication results header summarises SPF, DKIM and DMARC outcomes as the receiver saw them. When a message lands in spam, compare these results with a normal delivered message from the same sender. Look for the connecting address and its reverse name, since mismatches between the greeting name, the reverse name and the sending domain are a common spam signal.
+## Setting Up Records for Your Own Domain
+For a domain that sends mail, publish an SPF record listing the services allowed to send, enable DKIM signing at each service and add a DMARC policy beginning with monitoring mode, then tighten it once reports show that legitimate mail passes. Keep exactly one SPF record, since multiple records invalidate each other, and remember the limit on DNS lookups inside SPF. Reverse DNS for any server you run should match its sending name. Test with a message to an external mailbox and review the headers before you start sending in volume.
+## Handling Bounces Properly
+If you run a list, process bounces automatically. Remove addresses that return permanent errors immediately, and pause those that return repeated temporary errors. Continuing to mail dead addresses harms reputation. Read the text of bounce messages, because they sometimes contain a link to a provider's delisting form or an explanation of a policy block. Keep a small log of the codes you see most often so that patterns, such as one provider rejecting all your mail, stand out.
+## Moving Mail Between Providers
+When changing providers, lower the DNS lifetime on the MX records a day ahead, set up mailboxes and aliases on the new service first, change the records, and keep the old service active for a few days to catch delayed deliveries. Copy existing folders using an IMAP migration tool and verify counts. Update SPF and DKIM at the same time, otherwise outgoing mail from the new service may be rejected. Tell staff what will change and when, and check that shared mailboxes and forwarding rules were recreated.
+## Spam Folder Problems for Recipients
+If legitimate mail from one sender keeps going to spam, mark it as not spam, add the sender to contacts and avoid filters that are too broad. The fix for the sender is on their side, through authentication and content, and it can take weeks to rebuild reputation. Never open links in a message that looks like spam just to check, and do not reply to unknown senders.
+=== tech/http-cookies-samesite-secure-httponly-explained
+desc+: A debugging checklist is included for login problems.
+exc+: A debugging checklist is included for login loops, empty carts and embedded content that stops working.
+lead+: The sections below explain each attribute with a short example.
+## Cookies Versus Other Browser Storage
+Local storage and session storage hold data for scripts but are never sent automatically, and any script on the page can read them. Cookies are sent with every matching request, which is useful for sessions and costly for large data. For authentication tokens, an HttpOnly cookie is generally safer than local storage, because injected scripts cannot read it. The trade off is that cookie based authentication needs forgery protection, since the browser attaches the cookie automatically. Choose the storage that matches the data: preferences in local storage, session identifiers in protected cookies, large caches in dedicated storage APIs.
+## Cross Site Request Forgery in Practice
+Imagine a bank that accepts a transfer request when the browser includes the session cookie. A malicious page could make the user's browser send such a request. SameSite Lax stops the cookie from being attached to a cross site POST, which blocks the attack in most cases. For extra safety, include a random token in each form and verify it on the server, and check the Origin header on sensitive actions. These layers protect users on older browsers and in unusual flows where SameSite is None.
+## Cookies in Subdomain Setups
+Applications that span several subdomains often want single sign on. A cookie scoped to the parent domain makes this easy and makes every subdomain trusted. A forgotten test site or a customer controlled subdomain could then read or set session cookies. Use separate hosts for untrusted content, such as user uploads, and keep sessions on host only cookies where possible. If you must share, use a dedicated authentication domain and short lived tokens passed through redirects.
+## Mobile Apps and Web Views
+Embedded web views may handle cookies differently from the system browser, sometimes isolating them per app. Login flows that depend on shared cookies can break when moved into an app. Use standard authentication sessions provided by the platform or an authorization code flow with the system browser, rather than trying to share cookies between app and browser. Test sign in after the app is restarted and after the operating system updates, as cookie storage policies change.
+## Checklist for Users Who Suspect Tracking
+Review which sites can store cookies in your browser settings, clear third party data periodically, use a browser with strong tracking protection and consider separate profiles for work and personal browsing. Remember that clearing cookies signs you out everywhere and may not stop other tracking methods based on device characteristics. Extensions that block trackers help, but each extension has access to pages, so install only trusted ones.
+=== tech/tls-handshake-certificate-chain-session-resumption-explained
+exc+: Home networks included.
+## Keeping Certificates From Expiring
+Automated renewal removes most outages, yet it needs monitoring: check that the renewal job runs, that the new certificate is actually loaded by the server and that alerts fire thirty and seven days before expiry.
+=== tech/cdn-edge-caching-origin-shield-cache-keys-explained
+exc+: It covers mistakes that leak private pages as well.
+lead+: Settings and measurements follow.
+## When Not to Use a CDN
+A small site with visitors in a single region and little traffic may gain little from a CDN beyond free certificates and filtering. A real-time application whose responses are all personalised, such as a trading dashboard, cannot cache most of its content and may see extra latency from the added hop. Check the numbers first: measure response times from your visitors' locations, count how much traffic is static and estimate the origin cost saved. If the gains are small, a simpler setup with good compression and sensible browser caching is easier to run and easier to debug when something breaks.
+## Keeping Logs and Analytics Accurate
+When a CDN answers most requests, your origin logs show only a fraction of the traffic. Use the CDN's logs or analytics for counts, and make sure the real visitor address is passed to the origin in a trusted header so that rate limits and security tools see users, not edge servers. Trust that header only when the request truly came from the CDN, otherwise visitors can forge it.
+## Handling Deploys Safely
+At each release, new HTML may refer to new asset names, while an edge still holds the old HTML for a few minutes. Keep the previous asset files available for a while, so that cached pages that reference them do not break. Purge the HTML pages that changed, not the whole cache, and watch error rates for a few minutes after each deploy.
+=== tech/email-delivery-smtp-imap-mx-records-explained
+desc+: Tools help.
+exc+: It also explains what each bounce class means for the sender.
+## Why Large Providers Sometimes Reject First
+Big mailbox providers combine hundreds of signals: whether your server address has a stable history, whether recipients open or delete messages, how many complaints arrive and whether your content resembles known spam. A new sender can be limited for days even with perfect records. Start with small volumes to engaged recipients, ask early recipients to reply, and increase gradually. Avoid buying lists, since a single batch of invalid addresses can damage a young domain's name for months, and recovering takes steady, careful sending.
+## Shared and Dedicated Sending Addresses
+On shared infrastructure, your reputation is partly tied to other customers of the same service. A reputable provider monitors this closely. Dedicated addresses give control but require warm up and regular volume. Small senders are usually better served by a good shared service. Whatever you use, keep transactional messages, such as receipts and password resets, separate from marketing, so that a complaint about a newsletter cannot block an important reset email.
+=== tech/http-cookies-samesite-secure-httponly-explained
+exc+: Tracking changes are covered.
+lead+: Examples of real headers are included.
+## Reading a Cookie Policy Without Legal Training
+A site's cookie notice should list the categories it uses, the purposes and how long each lasts. Essential cookies keep you signed in and secure the site. Analytics cookies measure use. Advertising cookies follow you across sites. If a banner makes rejecting harder than accepting, that is a signal about how the site treats your choices. You can usually adjust preferences later from a link in the footer, and clearing cookies resets the decision, so the banner will return.
+## Why Login Works on One Browser and Not Another
+Browsers differ in default SameSite handling, third party restrictions and treatment of insecure cookies on localhost. A flow that works in one may fail in another. Test the whole sign in sequence, including redirects between domains, in at least two engines and with private windows. Keep developer tools open on the network panel and look for the cookie warning markers, which usually give the exact reason a cookie was refused.
+=== tech/tls-handshake-certificate-chain-session-resumption-explained
+exc+: Examples are included too.
+=== tech/cdn-edge-caching-origin-shield-cache-keys-explained
+exc+: Costs are covered as well.
+## Checking the Setup After a Week
+Review the dashboard after seven days: hit ratio by content type, the largest uncached URLs and the share of requests reaching the origin. Fix the biggest misses first, since a single large uncached download can outweigh thousands of small pages.
+=== tech/email-delivery-smtp-imap-mx-records-explained
+exc+: Bounce classes are explained too.
+## Delivery Delays Versus Failures
+A message delayed for hours usually means the receiver returned temporary errors and the sender is retrying with growing gaps, often over several days before giving up. A failure notice that arrives within seconds usually means the recipient address or policy rejected the message outright. If a delay notice says the message is still being retried, do nothing for a day, then contact the recipient by another channel. Resending the same message repeatedly can trigger rate limits and make the delay worse. Check the exact error text first, because it often names the cause, such as a full mailbox, a greylist or a temporary DNS problem on the receiving side. For important documents, confirm receipt by phone or a second address rather than assuming that no bounce means the message arrived and was read.
+## What To Tell a Support Team
+Send the full bounce text, the time of sending, the sender and recipient addresses and the message headers if you have them. Avoid screenshots that crop the technical lines, since those are what the engineer needs. Mention whether other recipients on the same domain received the message, as that separates a domain wide block from a single mailbox problem.
+## Keeping Your Own Mailbox Healthy
+Keep storage below its limit, since a full mailbox rejects new mail. Review forwarding rules and filters now and then, because an old rule can silently redirect or delete messages. Use a strong, unique password and two step login, and check the recent sign in activity page if your provider offers it.
+=== tech/http-cookies-samesite-secure-httponly-explained
+exc+: Real header examples help you test your own site.
+## Cleaning Up After Testing
+When you finish testing a site, remove test cookies and stored data from the browser profile you used, and avoid reusing production accounts in unsafe development environments. Cookies set on localhost by a different project can collide by name with those from another, causing odd sessions. Using distinct names and separate browser profiles for each project prevents these confusing clashes and keeps your tests repeatable.
+=== tech/http-cookies-samesite-secure-httponly-explained
+exc+: Browser differences are noted along the way.

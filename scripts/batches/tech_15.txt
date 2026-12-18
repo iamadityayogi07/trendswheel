@@ -1,0 +1,311 @@
+=== tech/transformer-self-attention-queries-keys-values-multi-head-explained
+title: How Transformers Work: Self-Attention, Queries, Keys, Values and Multi-Head Layers
+mt: How Transformers Work: Self-Attention, Q K V and Heads
+md: Understand self-attention step by step: embeddings, queries, keys, values, softmax weights, multi-head layers, positions and why long context costs memory.
+kw: how transformers work, self attention explained, query key value, multi head attention, positional encoding, transformer architecture, attention complexity
+tags: Transformers; Self-Attention; Deep Learning; LLM; AI; Neural Networks
+alt: Four-stage self-attention from token embeddings to query key value projections, attention weights and mixed outputs
+badge: TRANSFORMERS
+t1: How Self-Attention
+t2: Really Works
+s1: Every token asks which other tokens matter, then blends their information
+s2: using learned weights.
+card: Project|Q K V|Query|Key|Value
+card: Weigh|Softmax|Similarity|Scaled|Probabilities
+card: Blend|Heads|Parallel views|Concatenate|Mix
+dt: One Attention Layer
+dsub: Project tokens, score pairs, normalise and mix the values
+step: 1. Embed|Tokens become|vectors with position|Inputs
+step: 2. Project|Make queries, keys|and values|Q K V
+step: 3. Score|Compare queries to|keys and softmax|Weights
+step: 4. Mix|Weighted sum of values|from many heads|Output
+take: Attention lets each token look at all others at once, at a cost that grows with the square of length.
+desc: Transformers power modern language models, translation, and image systems, and their key idea is self-attention. This guide walks through embeddings, positional information, the learned query, key, and value projections, how dot products and softmax turn similarity into weights, why scaling matters, how multiple heads capture different relations, what residual connections and feed forward layers add, how causal masks enable text generation, and why memory and compute grow quadratically with context length, with small numeric examples that make each step concrete.
+exc: Many explanations of transformers stay abstract. This article builds attention from a tiny example you can follow with a calculator, explains each matrix and why it exists, shows how masks and positions change behaviour, relates the maths to practical limits such as context size and cache memory and points to the engineering tricks that make long contexts affordable in real systems.
+---
+**Self-attention** lets every token in a sequence look at every other token. Each token vector is projected into a **query**, a **key** and a **value**. Dot products between a query and all keys give similarity scores, **softmax** turns them into weights that sum to one, and the output is the **weighted sum of values**. **Multiple heads** run this in parallel, each learning different relations, and **positional information** tells the model about order. Cost grows with the **square of sequence length**, which is why long contexts need special optimisations.
+## The Problem Attention Solves
+Earlier sequence models passed information step by step, so distant words influenced each other weakly and training could not run in parallel. Attention connects any two positions directly, and all positions are computed at once, which suits graphics processors.
+| Model type | Long range links | Parallel training |
+| Recurrent network | Weak | Limited |
+| Convolution | Local | Yes |
+| Transformer | Direct | Yes |
+## Embeddings and Position
+Tokens are first mapped to vectors, learned numbers that place similar meanings close together. Since attention itself ignores order, position is added, either as fixed sine patterns, learned vectors or rotary encodings that rotate query and key vectors according to position, so the model can tell that `dog bites man` differs from `man bites dog`. See [[tech:tokenization-bpe-subword-vocabulary-llm-context-window|how tokens are produced]].
+## Queries, Keys and Values
+Three learned matrices project each input vector into three roles. The query says what this token is looking for. The key says what each token offers to be matched. The value carries the information to pass on. A search analogy helps: the query is your search text, keys are page titles and values are the page contents.
+## Computing the Scores
+Take two tokens with two dimensional queries and keys. If the query of token A is (1, 0) and the keys of A and B are (1, 0) and (0, 1), the dot products are 1 and 0. Scores are divided by the square root of the key dimension, because large dot products would push softmax into saturated regions with tiny gradients.
+!fig Embed tokens, project to Q K V, score and normalise, then mix the values.
+## Softmax Weights
+Softmax exponentiates the scores and normalises so they sum to one. Scores of 1 and 0 become about 0.73 and 0.27. Each token's output is then 0.73 times the value of A plus 0.27 times the value of B. The result is a context aware vector that mixes in relevant information.
+## Causal Masking
+For text generation, a token must not see future tokens. A mask sets scores for later positions to minus infinity before softmax, so their weights are zero. Training can then process the whole sequence at once while still teaching the model to predict the next token from earlier ones.
+## Multiple Heads
+One set of projections would force a single notion of relevance. Instead, the vectors are split into several smaller heads, each with its own Q K V. One head may track syntax, another coreference, another nearby words. Their outputs are concatenated and mixed by another matrix. Analyses show that many heads are redundant, and some matter a lot.
+## Residuals, Normalisation and Feed Forward
+Each block adds its output to its input, which helps gradients flow in deep networks, and normalises values for stable training. After attention comes a feed forward network applied to each token separately, which stores much of the model's knowledge. Stacking dozens of such blocks builds increasingly abstract representations.
+## Encoder, Decoder and Cross Attention
+Translation models use an encoder that reads the source and a decoder that generates the target, with cross attention where the decoder's queries look at the encoder's outputs. Most chat models use only a decoder with causal masking. Image models split pictures into patches treated like tokens.
+## Why Cost Grows Quadratically
+Each of n tokens attends to n tokens, so the score matrix has n squared entries. Doubling context quadruples that part of compute and memory. Practical systems use tricks: tiling to avoid storing the full matrix, as in [[tech:flashattention-3-sram-tiling-fp8-tensor-cores-gpu-kernel|FlashAttention]], sparse or windowed patterns and grouped query attention that share keys and values among heads.
+## The KV Cache
+During generation, keys and values of earlier tokens do not change, so they are stored and reused, and only the new token's query is computed. This speeds up each step but uses memory that grows with context length and number of layers. See [[tech:kv-cache-pagedattention-vllm-speculative-decoding|KV cache management]].
+## Long Contexts in Practice
+A model with a long window can still attend poorly to the middle of a very long input. Retrieval of relevant passages often works better than stuffing everything in. Position encodings may be extended with scaling methods, with some quality loss.
+## What Attention Does Not Explain
+Attention weights show where information flows but not the full reasoning. Treat visualisations as hints. The feed forward layers and training data matter as much as attention for behaviour.
+## Small Numeric Walkthrough
+Suppose three tokens have 2 dimensional vectors, and the projections are identity for simplicity. Queries equal keys equal values: A=(1,0), B=(0,1), C=(1,1). The scores for A against A, B, C are 1, 0, 1, divided by 1.41 give 0.71, 0, 0.71. Softmax gives roughly 0.40, 0.20 and 0.40. A's output is 0.40 times (1,0) plus 0.20 times (0,1) plus 0.40 times (1,1), which is (0.80, 0.60). The token A now carries information from C, as it was similar.
+## Vision and Audio
+The same mechanism handles patches of images and frames of audio. Vision transformers split an image into squares, embed each and apply attention. Speech models use it to align sound to text.
+## Common Mistakes When Learning
+Thinking attention is a human like focus, forgetting masks, confusing keys and values, ignoring scaling and assuming longer context always gives better answers.
+## Related Guides
+See [[tech:npu-quantization-int4-int8-fp16-gguf-mobile-llm-inference|running models on devices]] and [[tech:vector-databases-hnsw-pq-diskann|vector search]].
+???
+What are queries, keys and values? :: Three projections that say what a token seeks, offers and carries.
+Why divide by a square root? :: It keeps dot products from saturating softmax.
+Why use multiple heads? :: Each head can learn a different relationship.
+Why is long context expensive? :: Attention compares every token with every other token.
+What does a causal mask do? :: It blocks tokens from seeing the future.
+Do attention weights explain the model? :: They offer hints, not a full explanation.
+
+=== tech/rag-retrieval-augmented-generation-chunking-embeddings-reranking-explained
+title: RAG Explained: Chunking, Embeddings, Retrieval, Reranking and Why Answers Go Wrong
+mt: RAG Explained: Chunking, Embeddings, Reranking and Evaluation
+md: Learn how RAG grounds an AI answer in your documents: chunking, embeddings, hybrid search, reranking, prompts and how to evaluate answer quality.
+kw: rag explained, retrieval augmented generation, chunking strategy, embeddings, reranking, hybrid search, rag evaluation, hallucination
+tags: RAG; LLM; Embeddings; Vector Search; AI Engineering; Retrieval
+alt: Four-stage retrieval augmented generation from document chunking to embedding, retrieval, reranking and grounded answer
+badge: RAG
+t1: RAG Explained
+t2: Ground Every Answer
+s1: The system finds relevant passages first, then asks the model to answer
+s2: using only that text.
+card: Prepare|Chunks|Split|Overlap|Metadata
+card: Find|Retrieve|Embeddings|Keywords|Hybrid
+card: Answer|Generate|Rerank|Cite|Check
+dt: A RAG Pipeline
+dsub: Index documents, retrieve passages, rerank and answer with citations
+step: 1. Index|Split documents and|store embeddings|Chunks
+step: 2. Retrieve|Find passages close to|the question|Candidates
+step: 3. Rerank|Reorder candidates by|relevance|Top K
+step: 4. Answer|Model responds from|the context|Grounded
+take: RAG answers are only as good as the passages retrieved, so most fixes happen before the model.
+desc: Retrieval augmented generation lets an AI system answer from your own documents instead of relying only on what a model memorised. This guide explains the pipeline from ingestion and chunking to embeddings, vector and keyword retrieval, hybrid search, reranking, prompt construction with citations, and the evaluation of retrieval and answers. It covers chunk size trade offs, metadata filters, permissions, freshness, common failure modes such as missing context or wrong passages, and a practical debugging order for when answers are poor or invented.
+exc: A RAG demo works in an afternoon, but a reliable system takes careful engineering. This article describes each stage, shows the settings that matter most, explains how to measure retrieval separately from generation, and lists the typical reasons for bad answers with fixes, so you can improve a chatbot over your documentation without guessing or endlessly rewriting prompts.
+---
+**Retrieval augmented generation (RAG)** first **retrieves** relevant passages from your documents, then gives them to a language model with the question and asks it to answer from that text. Documents are split into **chunks**, converted to **embeddings** and stored in an index. At question time, **vector and keyword search** find candidates, a **reranker** orders them and the best few go into the prompt with **citations**. Poor answers usually come from **bad retrieval**, so evaluate that step first.
+## Why RAG Exists
+Models do not know your private or recent documents and can invent plausible but wrong details. Supplying source passages gives them facts to use, lets you cite sources and avoids retraining when documents change.
+| Approach | Strength | Weakness |
+| Model alone | Fluent general knowledge | Outdated, may invent |
+| Fine tuning | Style and format | Poor for changing facts |
+| RAG | Fresh, citable facts | Depends on retrieval |
+## Ingestion
+Collect documents, extract clean text, keep structure such as headings and tables, and attach metadata such as source, date, product and access rights. Remove boilerplate, navigation and duplicates. Garbage in the index means garbage in the answer.
+## Chunking
+Documents are split into pieces small enough to be specific yet large enough to carry meaning. Common sizes range from 200 to 800 tokens, with some overlap so ideas are not cut in half. Splitting along headings and paragraphs works better than fixed character counts. Attach the section title to each chunk so it keeps context. See [[tech:tokenization-bpe-subword-vocabulary-llm-context-window|token counting]].
+## Embeddings
+An embedding model turns text into a vector so that similar meanings lie close together. Use the same model for chunks and queries. Store vectors in an index with approximate nearest neighbour search; see [[tech:vector-databases-hnsw-pq-diskann|vector databases]]. Domain specific text may benefit from a model tuned for it.
+!fig Index chunks, retrieve candidates, rerank and answer with citations.
+## Keyword and Hybrid Retrieval
+Vector search captures meaning but can miss exact names, error codes and part numbers. Keyword search with BM25 handles those precisely. Combining both and merging results, for example by reciprocal rank fusion, is usually better than either. See [[tech:inverted-index-bm25-how-search-engines-rank-results|how keyword ranking works]].
+## Reranking
+A first stage retrieves perhaps fifty candidates quickly. A cross encoder reranker reads the question and each passage together and scores relevance more accurately, and the top handful go to the model. It costs more per item but works on few items, and often gives the largest quality jump.
+## Query Handling
+Users ask vague or follow up questions such as `what about the second one`. Rewrite the query using conversation history into a standalone question, expand abbreviations and, for complex questions, split into sub questions. Filters by product, language or date narrow the search before ranking.
+## Building the Prompt
+Tell the model to answer only from the provided passages, to say it does not know if the answer is missing and to cite sources. Put the most relevant passages first and keep the context short. Too much text dilutes attention and increases cost.
+## Permissions and Privacy
+The index must respect who may see what. Apply access filters at retrieval, not after generation. Remove sensitive fields where possible, log queries carefully and set retention limits. A leak through a chatbot is still a leak.
+## Freshness
+Update the index when documents change, delete removed ones and record versions. Stale chunks produce confident outdated answers. Schedule re indexing and verify that updates appear.
+## Failure Modes
+The right document was never ingested, or its text extraction failed. The chunk lacks context. Retrieval returned similar but wrong passages. The answer exists in several places that contradict each other. The model ignored the context or over generalised. The question needs reasoning across documents, which simple retrieval cannot assemble.
+## Evaluating Retrieval
+Create a set of real questions with known source passages. Measure recall at k, whether the right passage appears in the top results, and rank quality. Fix retrieval until it is high before touching prompts. Review failures by hand weekly.
+## Evaluating Answers
+Check faithfulness, whether claims are supported by the passages, relevance to the question and completeness. Use human review on samples, with automated judges as an aid, not a replacement. Track the rate of correct refusals when no answer exists.
+## Debugging Order
+First look at the retrieved passages for a failing question. If the answer is absent, fix ingestion, chunking, filters or query rewriting. If present but ranked low, add hybrid search or a reranker. If present at the top and the answer is still wrong, adjust the prompt or model, and reduce context noise.
+## Cost and Latency
+Embedding is cheap, reranking and generation dominate. Cache frequent queries, limit retrieved text, stream responses and choose smaller models for simple questions. Measure each stage's time.
+## When Not to Use RAG
+For small, stable knowledge, putting it directly in the prompt can work. For structured data, query the database with tools instead. For style or format, fine tuning may suit.
+## A Worked Example
+A help bot answered refund questions wrongly. Inspection showed that the refund policy table was lost in text extraction, so the passage never existed. Fixing the parser, chunking by section and adding a reranker raised correct answers on the test set from 61 to 88 percent in this example.
+## Common Mistakes
+Fixed size chunks that split tables, no evaluation set, ignoring permissions, retrieving too many passages and expecting prompts to fix missing documents.
+## Related Guides
+See [[tech:kv-cache-pagedattention-vllm-speculative-decoding|serving cost]] and [[tech:content-addressable-storage-merkle-dags-git-ipfs-restic|deduplicating stored data]].
+???
+What does RAG stand for? :: Retrieval augmented generation.
+Why do answers still go wrong? :: Often the right passage was not retrieved.
+What chunk size should I use? :: Start around 300 to 500 tokens with overlap and test.
+Is a reranker needed? :: It often gives the biggest quality gain.
+How do I reduce invented answers? :: Require citations and allow I do not know.
+How do I keep it private? :: Filter by permissions at retrieval time.
+
+=== tech/linux-load-average-explained-cpu-run-queue-io-wait-top-vmstat
+title: Linux Load Average Explained: CPU Run Queue, I/O Wait and How to Read Load
+mt: Linux Load Average Explained: Run Queue, I/O Wait, top
+md: Learn what load average measures, why 4.0 is fine on one machine and bad on another, how I/O wait inflates it and how to diagnose it with top and vmstat.
+kw: linux load average, load average explained, run queue, iowait, top vmstat, high load low cpu, uninterruptible sleep d state
+tags: Linux; Performance; Load Average; Sysadmin; Monitoring; Troubleshooting
+alt: Four-stage load diagnosis from reading uptime to comparing cores, checking CPU versus I/O wait and finding blocked processes
+badge: LOAD AVERAGE
+t1: Linux Load
+t2: Average Explained
+s1: Load counts tasks running or waiting for CPU and disk, so the same number
+s2: means different things.
+card: Count|Run Queue|Running|Runnable|D state
+card: Compare|Per Core|Cores|Ratio|Trend
+card: Locate|Tools|top|vmstat|iostat
+dt: Reading Load
+dsub: Read the three numbers, divide by cores and find the bottleneck
+step: 1. Read|uptime shows 1, 5|and 15 minute load|Trend
+step: 2. Divide|Compare with the|number of cores|Ratio
+step: 3. Split|CPU busy or tasks|stuck in I/O wait|Cause
+step: 4. Find|List the top and blocked|processes|Culprit
+take: Load is a queue length, so judge it against core count and look for what the tasks are waiting on.
+desc: The three numbers printed by uptime are among the most quoted and most misunderstood figures on a Linux server. This guide explains that load average counts tasks that are running, waiting for the CPU or blocked in uninterruptible sleep, usually disk or network storage, and how the one, five, and fifteen minute averages show a trend. It shows how to compare load with core count, how to separate CPU bound from I/O bound cases with top, vmstat, iostat and pidstat, and how to resolve common causes of high load.
+exc: A load of eight can be fine or a crisis depending on the machine. This article explains the definition, gives a simple rule for judging numbers, shows commands that separate processor saturation from slow storage or memory pressure, explains why load can be high while CPU idle is also high and provides a short procedure and fixes for the usual culprits on servers, containers and desktops.
+---
+**Load average** is the average number of tasks that are **running, ready to run, or blocked in uninterruptible sleep**, usually waiting for disk, over **1, 5 and 15 minutes**. Compare it with the **number of CPU cores**: a load equal to the core count means full use, and well above means a queue. If load is high but CPU is idle, tasks are likely stuck in **I/O wait**. Use `top`, `vmstat 1`, `iostat -x` and `ps` to find the cause.
+## Where to See It
+```
+uptime
+ 14:02:11 up 12 days, load average: 3.20, 2.80, 1.90
+cat /proc/loadavg
+```
+The numbers are the one, five and fifteen minute averages. If the first is larger than the last, load is rising; if smaller, it is falling.
+## What Counts
+The scheduler counts tasks in the running state, those waiting in the run queue for a core and those in uninterruptible sleep, shown as state D, typically waiting for storage. Tasks sleeping on a timer or network socket do not count. This is why a slow disk or a hung network mount can raise load without any processor use.
+## Judge Against Core Count
+Find cores with `nproc`. On a four core machine, a load of 4.0 means every core is busy on average with no queue. Above 4.0 tasks are waiting. A rule of thumb: sustained load below the core count is comfortable, near it is busy, and one to two times above deserves attention. Hyperthreads count as cores for this purpose, though they add less throughput.
+| Cores | Load 2 | Load 8 | Load 16 |
+| 2 | Full | Heavily queued | Severe |
+| 8 | Light | Full | Queued |
+| 32 | Idle | Light | Moderate |
+## The Three Averages
+Averages are exponentially damped, so recent changes show first in the one minute value. A spike that fades means a burst. Steady high values in all three mean sustained pressure. A rising pattern warns of growing backlog, such as a leak or a slow downstream service.
+!fig Read the averages, compare with cores, split CPU from I/O and find the process.
+## CPU Bound or I/O Bound
+Run `top` and read the CPU line. High user and system percentages with low idle point to computation. A large wa value means waiting for I/O. `vmstat 1` shows the r column for runnable tasks and b for blocked, along with swapping and context switches.
+```
+vmstat 1 5
+iostat -x 1 3
+pidstat -u -d 1 3
+```
+In iostat, high utilisation and long average wait on a device show a saturated disk. See [[tech:nvme-qlc-vs-tlc-nand-flash-slc-cache-tbw|flash storage behaviour]].
+## Finding D State Tasks
+```
+ps -eo state,pid,cmd | grep "^D"
+```
+Processes stuck in D are waiting on I/O. A few for a moment are normal, but many for long periods mean slow storage, a failing disk or a hung network share. Check `dmesg` for errors and the state of NFS mounts.
+## Memory Pressure
+When memory runs short, the system swaps or reclaims cache, and tasks block waiting for pages. Watch the si and so columns in vmstat and the available memory in `free -h`. Out of memory events appear in the kernel log. Adding memory or limiting a runaway process resolves it. See [[tech:virtual-memory-paging-tlb-page-faults|how paging works]].
+## High CPU Cases
+A runaway process, a build, a backup, many web workers or a busy loop will fill all cores. Use `top` sorted by CPU or `pidstat` to name the process. Decide whether to tune it, limit it with nice or cgroup quotas or add capacity. See [[tech:linux-eevdf-vs-cfs-scheduler-latency-nice-virtual-deadline|scheduler priorities]].
+## Containers and Limits
+Inside containers the host's load average is shown, not the container's own, which confuses. Look at cgroup CPU throttling statistics to see whether a container is capped.
+## When Load Is High but Nothing Seems Wrong
+If response times are fine, the load may come from background batch work or many short lived tasks. If CPU is idle and load is high, suspect storage or network file systems. If load is low but the service is slow, the bottleneck is elsewhere such as locks, database calls or external APIs.
+## Tools for History
+Use a monitoring system to keep load, CPU, I/O wait and memory over time, so you can compare against yesterday. Tools such as sar record this by default on many servers.
+## Fixes
+Reduce workers, spread jobs through the day, optimise queries, add indexes, move heavy tasks to another machine, upgrade slow disks, fix a failing drive, add memory, enable caching and set limits on runaway jobs.
+## A Worked Example
+A four core web server shows load 11 with CPU 85 percent idle. `vmstat` shows many blocked tasks, and `iostat` shows the database disk at 100 percent utilisation with long waits. A backup job was reading the same volume. Rescheduling it to off hours and moving backups to a snapshot drops load below 2.
+## Common Mistakes
+Ignoring core count, equating load with CPU use, restarting services without checking I/O, forgetting that containers show host load and treating a short spike as a problem.
+## Related Guides
+See [[tech:how-compilers-work-lexer-parser-ast-optimizer-code-generation-explained|build workloads]] and [[how-to:how-to-fix-windows-11-100-percent-disk-usage-nvme-sata-storahci|Windows disk usage]].
+???
+What is a good load average? :: Below the number of cores for sustained values.
+Why is load high with idle CPU? :: Tasks are probably blocked on disk or network I/O.
+Does load include I/O wait? :: Yes, tasks in uninterruptible sleep count.
+What are the three numbers? :: Averages over 1, 5 and 15 minutes.
+How many cores do I have? :: Run nproc.
+How do I find the culprit? :: Use top, vmstat, iostat and pidstat.
+
+=== tech/regex-redos-catastrophic-backtracking-explained-how-to-prevent
+title: Regex Catastrophic Backtracking and ReDoS Explained: Why a Pattern Can Freeze a Server
+mt: Regex ReDoS Explained: Catastrophic Backtracking Fixes
+md: Learn how nested quantifiers cause exponential regex backtracking, how ReDoS freezes servers and how to spot, test and rewrite vulnerable patterns safely.
+kw: regex redos, catastrophic backtracking, regular expression denial of service, nested quantifiers, safe regex, re2, regex timeout
+tags: Regex; ReDoS; Security; Backtracking; Software Engineering; Denial of Service
+alt: Four-stage ReDoS from a nested quantifier pattern to a crafted input, exponential backtracking and a frozen process
+badge: REGEX SAFETY
+t1: Regex ReDoS
+t2: Explained
+s1: Some patterns try exponentially many paths on certain inputs, which can
+s2: freeze a program.
+card: Pattern|Risky Shape|Nested plus|Overlap|Alternation
+card: Input|Near Match|Long string|Bad ending|Fails late
+card: Fix|Safe Engine|Atomic|Limits|RE2
+dt: How a Regex Freezes
+dsub: A crafted near match forces the engine to try every split
+step: 1. Pattern|Nested quantifiers|like (a+)+|Risky
+step: 2. Input|Long run then a|failing character|Crafted
+step: 3. Backtrack|Engine tries every|way to split|Exponential
+step: 4. Freeze|CPU pinned and|requests stall|Outage
+take: Backtracking engines are safe on normal text and dangerous on patterns with overlapping repetition.
+desc: A single regular expression can bring down a production service when it meets the wrong input. This guide explains how backtracking engines work, why nested quantifiers and overlapping alternations create exponential time, how attackers exploit that in regular expression denial of service, and what real vulnerable patterns look like for email, URLs, and whitespace trimming. It shows how to test patterns with long near matching strings, rewrite them, use atomic groups, possessive quantifiers, timeouts, or linear time engines, and prevent the problem in code review.
+exc: Regular expressions look harmless and are copied everywhere, which makes ReDoS a common and underestimated risk. This article shows the mechanics with a small example you can run, lists the pattern shapes to avoid, explains safer alternatives in popular languages and gives a review checklist and test routine you can add to a project so slow patterns are caught before an attacker or a large log file finds them.
+---
+**ReDoS** happens when a **backtracking regex engine** tries an exponential number of ways to match a failing input. Patterns with **nested quantifiers** such as `(a+)+`, or **alternations that overlap** such as `(a|aa)+`, are the classic cause. A string of many `a` characters followed by a mismatch can take seconds or forever. Fix by **removing ambiguity**, using **atomic groups or possessive quantifiers**, **limiting input length**, setting **timeouts** or using a **linear time engine** such as RE2.
+## How Backtracking Works
+Engines in Python, JavaScript, Java, PHP, Ruby and .NET try one way to match, and if a later part fails, they go back and try alternatives. For simple patterns this is fast. For ambiguous ones, the number of alternatives multiplies.
+| Pattern | Risk | Reason |
+| ^[a-z]+$ | Safe | One way to split |
+| (a+)+$ | Dangerous | Many ways to split |
+| (a|aa)+$ | Dangerous | Overlapping choices |
+| (.*)* | Dangerous | Nested repetition |
+## A Small Experiment
+```
+import re, time
+for n in (20, 24, 28):
+    s = "a" * n + "!"
+    t = time.time(); re.match(r"(a+)+$", s); print(n, round(time.time() - t, 2))
+```
+Each extra character roughly doubles the time. At around 30 characters the program appears frozen. Only run this with small values.
+## Why It Is a Security Problem
+If the pattern validates user input, an attacker can send a short, crafted string that pins a processor core. A few requests can exhaust a single threaded server. Famous outages have been traced to a regex in a web application firewall rule and in a text trimming function.
+!fig Risky pattern, crafted input, exponential backtracking and a stalled server.
+## Risky Shapes to Recognise
+Nested quantifiers: a group with a plus or star inside another plus or star. Alternation where branches can match the same text. Repeated groups followed by an optional or overlapping element, such as `\s*\s*`. Greedy dots combined with later requirements: `.*foo.*bar.*baz` can be quadratic or worse on long failing input.
+## Real Examples
+Trailing whitespace trimming with `\s+$` is quadratic on long runs of spaces followed by a character, because the engine tries each starting point. Email validators with several nested optional parts often have problems. URL matchers with repeated segments are another source. Always test patterns copied from the internet.
+## Making a Pattern Safe
+Remove ambiguity: write `a+` instead of `(a+)+`. Make branches exclusive: `(a|b)` not `(a|ab)`. Use possessive quantifiers like `a++` or atomic groups `(?>...)` where supported, which forbid backtracking into them. Anchor patterns and use specific character classes instead of dots. Prefer simple parsing code for structured formats; do not validate email or HTML with one giant expression.
+## Linear Time Engines
+RE2, Rust's regex crate and Go's regexp package guarantee time proportional to input length by avoiding backtracking, at the cost of dropping features like backreferences and lookarounds in some cases. For untrusted input, choosing such an engine removes the entire class of problem. Node and Python have bindings to RE2.
+## Limits and Timeouts
+Cap the length of input before matching, for example a few hundred characters for a username. Some languages allow a match timeout, as .NET does. In others run the match in a worker with a time limit. Rate limit endpoints; see [[tech:rate-limiting-algorithms-token-bucket|rate limiting algorithms]].
+## Testing and Tooling
+Fuzz patterns with long repeated characters plus a failing tail. Use static analysers and linters that detect vulnerable expressions, and visualisers that show backtracking steps. Add a regression test with a worst case input and a time budget. See [[apps:best-free-regex-tester-cron-simulator-dev-toolbox|regex testers]].
+## Code Review Checklist
+Where does this input come from? Is the pattern ambiguous? Is there a length limit? Is the engine linear? Is there a timeout? Is there a simpler way, such as splitting a string or using a parser library?
+## Other Languages and Frameworks
+JavaScript engines on the main thread can freeze a page; browsers may show an unresponsive warning. In Node, a blocking regex blocks every request. Java and PHP have limits on backtracking steps that you can configure. Know your engine's behaviour.
+## Beyond ReDoS
+Similar problems occur with hash collisions, decompression bombs and deeply nested JSON. Treat any algorithm whose cost depends on attacker controlled structure as a risk. See [[tech:sql-injection-parameterized-queries-explained|injection defence]].
+## Incident Response
+If a service freezes, restart workers, block offending requests by IP or path, disable the rule or deploy a fixed pattern. Review logs for the input that triggered it, and add it to tests.
+## A Worked Example
+A signup form checks usernames with `^([a-zA-Z0-9]+)*$`. A string of thirty letters followed by a symbol freezes a worker. Changing it to `^[a-zA-Z0-9]+$` and limiting length to 32 makes the check instant and safe.
+## Common Mistakes
+Copying patterns without testing, validating with huge expressions, no length limit, trusting that a library is safe, ignoring log processing scripts and forgetting that internal tools process untrusted data too.
+## Related Guides
+See [[tech:how-compilers-work-lexer-parser-ast-optimizer-code-generation-explained|parsing alternatives]] and [[tech:http-cookies-samesite-secure-httponly-explained|web security basics]].
+???
+What is ReDoS? :: A denial of service caused by slow regex matching on crafted input.
+Which patterns are dangerous? :: Nested quantifiers and overlapping alternations.
+How can I avoid it? :: Remove ambiguity, limit length and use a linear engine.
+Is RE2 safe? :: It guarantees linear time but lacks some features.
+Can a timeout help? :: Yes where the engine supports it.
+How do I test a pattern? :: Try long repeated characters with a failing ending.
+

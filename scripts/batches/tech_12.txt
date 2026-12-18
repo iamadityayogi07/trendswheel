@@ -1,0 +1,294 @@
+=== tech/wifi-beamforming-mu-mimo-ofdma-explained
+title: Wi-Fi Beamforming, MU-MIMO and OFDMA Explained: What Each Feature Really Does
+mt: Wi-Fi Beamforming, MU-MIMO and OFDMA Explained Simply
+md: Understand how beamforming, MU-MIMO and OFDMA share airtime, why router specs overpromise, which devices benefit and how to set up Wi-Fi for real gains.
+kw: wifi beamforming explained, mu-mimo vs ofdma, wifi 6 features, airtime fairness, spatial streams, router speed claims, wifi capacity
+tags: Wi-Fi; Wireless; Networking; Wi-Fi 6; Routers; Performance
+alt: Four-stage Wi-Fi capacity improvements from spatial streams to beamforming, MU-MIMO groups and OFDMA resource units
+badge: WI-FI FEATURES
+t1: Beamforming, MU-MIMO
+t2: and OFDMA
+s1: Three different ways to use the same radio spectrum more efficiently when
+s2: many devices connect.
+card: Focus|Beamforming|Steer signal|Client feedback|Better SNR
+card: Space|MU-MIMO|Several clients|Spatial streams|Same time
+card: Time|OFDMA|Resource units|Small packets|Less waiting
+dt: Sharing the Air
+dsub: Aim the signal, serve clients together and slice channels into units
+step: 1. Aim|Beamforming steers|energy to a client|Stronger
+step: 2. Group|MU-MIMO sends to|several clients at once|Parallel
+step: 3. Slice|OFDMA splits a channel|into small units|Efficient
+step: 4. Match|Client support decides|real benefit|Realistic
+take: These features help many devices share the air, and they rarely raise the top speed of one device.
+desc: Router boxes advertise combined speeds of thousands of megabits, yet a single phone rarely sees a fraction of that. The reason is that new Wi-Fi features target sharing, not peak speed. This guide explains how spatial streams work, what beamforming does to signal strength, how MU-MIMO serves several clients at once on the same channel, how OFDMA divides a channel into resource units so small packets stop wasting airtime, and why client support, distance, and congestion decide whether any of it helps. It ends with setup advice for homes and small offices.
+exc: Wi-Fi marketing blends several unrelated techniques into one big number. This article separates them, explains which problem each one solves, shows how to tell whether your devices can use them, describes the situations where they make a visible difference and gives practical settings and placement advice, so that you can judge upgrades by evidence rather than by the number on the box.
+---
+**Beamforming** focuses a router's signal toward a device using feedback from that device, improving signal quality at distance. **MU-MIMO** lets an access point send different data streams to several devices at the same moment using separate spatial paths. **OFDMA**, introduced with Wi-Fi 6, splits a channel into **resource units** so many small transmissions share one transmission opportunity. All three help **crowded networks**; a single device on a quiet channel mostly depends on **signal strength, channel width and its own radio**.
+## Spatial Streams First
+A radio with several antennas can transmit multiple independent data streams over the same channel. A 2x2 device supports two streams; a typical phone has two, many laptops two, and cheap devices one. More streams raise the maximum rate of a link but need good signal and enough scattering in the environment.
+| Feature | Solves | Needs |
+| Beamforming | Weak signal | Client feedback |
+| MU-MIMO | Several active clients | Multiple antennas |
+| OFDMA | Many small packets | Wi-Fi 6 or newer |
+## What Beamforming Does
+By adjusting the timing of the signal across antennas, the router makes waves add up in the direction of the client and partly cancel elsewhere. The client reports measurements so the router can tune it. The gain is largest at medium range and with devices that have several antennas. It does not extend range through walls by magic, and results vary with movement because the best direction changes.
+## MU-MIMO in Practice
+Single user transmission serves one device at a time, however fast it is. Multi user MIMO serves several clients in the same time slot when their positions allow separate beams. In Wi-Fi 5 it worked for downloads only; Wi-Fi 6 added uploads. It requires the router and every participating device to support it, and works best when devices are far apart. Devices clustered together interfere with each other, which reduces the benefit.
+!fig Aim the signal, group clients, divide the channel and match device support.
+## OFDMA and Resource Units
+Earlier Wi-Fi gave a whole channel to one device for each transmission, even if the data was a small video call packet or a smart plug update. OFDMA divides the channel into subcarrier groups called resource units. The access point assigns units to several devices in the same transmission, so lots of small packets travel together. This cuts waiting and lowers latency in busy networks with many chatty devices, which is typical in a modern home.
+## Airtime Is the Shared Resource
+Wi-Fi is half duplex: only one device can transmit on a channel at a time within range. A slow device occupies more airtime to send the same data, harming everyone. Efficiency features try to reduce this cost. Placing slow devices on a different band, or upgrading them, often improves overall experience more than any single router setting.
+## Why Advertised Speeds Mislead
+Combined numbers add the maximum rate of each band and assume the widest channels, best modulation and every stream in use. A phone connecting to one band with two streams may have a link rate of a few hundred megabits and real throughput roughly half that. Check what your client reports, and compare with your internet plan, which is probably the real ceiling.
+## Channel Width and Congestion
+Wider channels carry more data but overlap more with neighbours, and crowded apartment buildings reduce usable capacity. On 5 GHz, 80 MHz is a common balance. On 2.4 GHz, stay at 20 MHz. Fewer interfering networks and good channel choice matter more than extra features. See [[tech:wi-fi-7-vs-wi-fi-6e-320mhz-mlo|Wi-Fi 7 and 6E channel features]] for what newer generations add.
+## Client Support Decides Benefit
+Check the specification of phones, laptops and tablets. A Wi-Fi 5 phone cannot use OFDMA, and a one stream IoT sensor gains little from MU-MIMO. Benefits increase as your devices are replaced. A new router does not make old devices faster, though it may handle them more efficiently and leave more airtime for others.
+## Placement Beats Features
+A central, elevated position with few obstacles improves signal for all devices. Mesh nodes should have a good link to each other, preferably wired. Avoid placing the router in cupboards or behind metal. Measure with a speed test in rooms you care about before and after moving it. See [[how-to:how-to-fix-slow-wifi-one-device-only|slow Wi-Fi on one device]].
+## Settings Worth Checking
+Keep beamforming enabled if offered, enable OFDMA and MU-MIMO on Wi-Fi 6 routers, use WPA3 or mixed mode where supported, keep firmware updated and avoid forcing legacy rates unless needed. Some old devices misbehave with new features, and disabling one at a time helps find the culprit.
+## Dense Environments
+Offices, schools and apartments benefit most because many devices contend for airtime. Plan for client count, not just coverage: more access points on lower power with sensible channel plans beat one powerful router. Wired backhaul to each access point preserves capacity.
+## Security Considerations
+Efficiency features do not change security, but newer standards support stronger authentication. See [[tech:wpa3-sae-vs-wpa2-psk-wifi-security|WPA3 compared with WPA2]] and use unique passwords for guest networks.
+## Testing Fairly
+Test at the same spot, with the same device and server, several times. Compare latency under load, not only download speed. Use wired tests to isolate the Wi-Fi portion. A table of results with dates makes it easy to judge a change.
+## A Worked Example
+A family with twenty devices upgrades from Wi-Fi 5 to Wi-Fi 6. Single device speed barely changes, but video calls stay smooth while others stream, because small packets from phones and smart devices are scheduled together and airtime waste falls.
+## Common Mistakes
+Buying by combined speed, expecting old devices to improve, using very wide channels in crowded areas, placing the router low or hidden and ignoring the plan limit from the provider.
+## Related Guides
+See [[how-to:how-to-secure-home-wifi-router-guest-iot|guest and IoT network setup]] and [[tech:wifi-5-vs-wifi-6-vs-wifi-7-router-upgrade-worth-it|upgrade decisions]].
+???
+Does beamforming increase range? :: It improves signal toward a device but cannot overcome walls on its own.
+Do I need MU-MIMO? :: It helps when several clients are active, if devices support it.
+What is OFDMA for? :: Sharing a channel among many small transmissions.
+Will a new router speed up old phones? :: Not much, since the phone limits the link.
+Why is my speed lower than the box says? :: The number adds bands and assumes ideal conditions.
+What matters most? :: Signal strength, channel choice and client support.
+
+=== tech/hypervisors-virtualization-vt-x-type1-type2-explained
+title: How Virtualization Works: Hypervisors, VT-x, Type 1 vs Type 2 and Containers
+mt: How Virtualization Works: Hypervisors, VT-x and Types
+md: Learn how hypervisors share one computer between virtual machines, what VT-x and AMD-V add, how memory and devices are virtualised and how containers differ.
+kw: how virtualization works, hypervisor explained, type 1 vs type 2 hypervisor, vt-x amd-v, virtual machine vs container, nested virtualization, iommu passthrough
+tags: Virtualization; Hypervisor; Virtual Machines; Operating Systems; Hardware; Cloud
+alt: Four-stage virtualization stack from hardware extensions to hypervisor, virtual machines and guest operating systems
+badge: VIRTUALIZATION
+t1: How Virtual
+t2: Machines Work
+s1: A hypervisor splits real hardware into isolated virtual computers using
+s2: processor support.
+card: Layer|Hypervisor|Type 1|Type 2|Scheduling
+card: Help|Hardware|VT-x|AMD-V|Nested paging
+card: Share|Devices|Emulation|virtio|Passthrough
+dt: Running a Guest
+dsub: Hardware extensions let the hypervisor run guests safely and fast
+step: 1. Enable|Turn on VT-x or|AMD-V in firmware|Capable
+step: 2. Create|Hypervisor builds a|virtual machine|Isolated
+step: 3. Run|Guest code runs on the|real processor|Near Native
+step: 4. Trap|Sensitive actions are|handled by the host|Controlled
+take: Virtual machines run most instructions directly, and the hypervisor steps in only for sensitive operations.
+desc: Virtual machines let one physical computer behave like several, which is how cloud providers, test labs, and developers run different systems side by side. This guide explains what a hypervisor does, how processor extensions such as Intel VT-x and AMD-V allow guests to run at close to native speed, how memory is virtualised with nested paging, how devices are emulated, paravirtualised, or passed through, the difference between type 1 and type 2 hypervisors, how containers compare, why nested virtualisation and security isolation matter, and how to enable and troubleshoot virtualisation on a PC.
+exc: Many people see virtualisation only as a checkbox in firmware or a slow program on a laptop. This article explains the layers underneath, so settings such as virtualization technology, memory ballooning, virtio drivers and IOMMU make sense, and it provides a decision guide for choosing between virtual machines and containers for your own testing, home lab or work, with troubleshooting steps for common failures.
+---
+A **hypervisor** creates and runs **virtual machines**, each with its own virtual processor, memory and devices. Processor features such as **Intel VT-x** and **AMD-V**, plus **nested paging**, let guest code run directly on the real processor, so the hypervisor only handles **privileged operations**. **Type 1** hypervisors run on the hardware, as in servers, while **Type 2** run as programs on a normal operating system. **Containers** share one kernel and are lighter, but isolate less. Enable virtualisation in firmware if a hypervisor reports it missing.
+## Why Virtualise
+One machine can host many isolated systems, make better use of hardware, run old software, test dangerous files safely and create snapshots to roll back changes. Cloud computing is built on this idea.
+| Need | Good fit |
+| Run another OS | Virtual machine |
+| Package an app | Container |
+| Test risky software | Virtual machine with snapshot |
+| Maximum performance | Bare metal or passthrough |
+## The Hypervisor's Job
+The hypervisor schedules virtual processors on real ones, gives each guest its share of memory and presents virtual devices. It must stop one guest from reading another's memory or taking over the host. Isolation is its main security feature.
+## Hardware Support
+Before extensions, hypervisors had to translate guest instructions in software, which was slow. VT-x and AMD-V add a mode in which guest code runs directly and the processor traps to the hypervisor for sensitive events. If the setting is disabled in firmware, programs report that virtualisation is unavailable.
+## Memory Virtualisation
+Every guest believes it has its own physical memory. Nested paging, called EPT on Intel and NPT on AMD, lets the processor translate guest addresses to real ones in hardware, in two stages, which removes most of the cost of earlier shadow tables. See [[tech:virtual-memory-paging-tlb-page-faults|virtual memory and page tables]] for the base concepts.
+!fig Enable hardware support, create a guest, run it directly and trap sensitive operations.
+## Type 1 and Type 2
+A type 1 hypervisor, such as KVM, Xen, ESXi or Hyper-V, controls the hardware directly, with a management environment on top. A type 2 hypervisor, such as VirtualBox or VMware Workstation, is an application on a host operating system. The boundary blurs because KVM is built into the Linux kernel and Hyper-V turns Windows into a guest of its own hypervisor. Most users meet type 2 on a laptop and type 1 in a data centre.
+## Devices: Emulated, Paravirtual, Passthrough
+Emulated devices copy old hardware such as a classic network card; compatible and slower. Paravirtual devices, such as virtio, are designed for virtual machines and need drivers in the guest, giving much better performance. Passthrough assigns a real device, such as a graphics card, to one guest using the IOMMU for safe address translation, which provides near native speed at the cost of sharing.
+## CPU Allocation
+Giving a guest more virtual processors than needed can slow it, because the hypervisor must find simultaneous slots for all of them. Start small, measure and add. Pinning virtual processors to specific cores helps latency sensitive workloads.
+## Memory Overcommit and Ballooning
+Hosts may promise guests more total memory than exists, expecting not all to be used. A balloon driver in the guest can return unused memory. Overcommitting too far causes swapping and severe slowdowns, so monitor both host and guests.
+## Storage
+Virtual disks are files or volumes on the host. Thin provisioning saves space but can fill the host unexpectedly. Snapshots are convenient but chains of them slow disk access and consume space. See [[tech:apfs-vs-ntfs-vs-ext4-vs-btrfs|file system features]] for copy on write behaviour.
+## Networking
+Guests can share the host's address through network translation, bridge onto the real network or use isolated internal networks. Choose bridging when others need to reach the guest, and internal networks for labs that should stay private.
+## Containers Compared
+Containers use host kernel features to isolate processes, so they start in moments and use little overhead, but all share one kernel. A virtual machine has its own kernel and stronger isolation. For hostile or unknown code, a virtual machine, or a container inside one, is the safer choice. See [[tech:linux-cgroups-v2-namespaces-overlayfs|container internals]].
+## Nested Virtualisation
+Running a hypervisor inside a virtual machine requires the outer one to expose the extensions. It is useful for labs and for running emulators in cloud instances, with a performance cost.
+## Security Isolation
+Virtual machines are strongly separated but not perfectly. Flaws in device emulation or processor behaviour have allowed escapes and side channels. Keep hypervisors updated, disable unneeded virtual devices and avoid shared folders and clipboards for risky guests. Memory encryption features in newer processors protect guests from the host; see [[tech:confidential-computing-intel-tdx-amd-sev-snp|confidential computing]].
+## Enabling Virtualisation on a PC
+Open the firmware setup and look for settings called Intel Virtualization Technology, SVM Mode or similar, and enable them. In Windows, check Task Manager's performance tab for virtualization enabled. Some security features and other hypervisors can conflict, since only one may own the extensions at a time on some setups.
+## Common Problems
+Virtual machine will not start: extensions off or another hypervisor in control. Slow guest: too few resources, no paravirtual drivers or disk on a slow volume. No network: wrong adapter type. Clock drift: install guest tools and use time synchronisation.
+## A Worked Example
+A developer needs to test software on Linux. They enable virtualisation in firmware, install a hypervisor, create a guest with two processors and four gigabytes of memory, install virtio drivers, take a snapshot before experiments and delete it afterwards to save space.
+## Common Mistakes
+Overallocating memory, keeping long snapshot chains, running untrusted files in a guest with shared folders enabled, forgetting guest tools and expecting graphics performance without passthrough.
+## Related Guides
+See [[apps:best-free-virtual-machine-hypervisor-apps-utm-qemu|virtual machine apps]] and [[how-to:how-to-dual-boot-ubuntu-linux-with-windows-11|dual booting instead of virtualising]].
+???
+What does VT-x do? :: It lets guest code run directly with hardware assistance.
+Type 1 or type 2? :: Type 1 runs on hardware, type 2 runs as an application.
+Are containers virtual machines? :: No, they share the host kernel.
+Why is my guest slow? :: Too few resources or missing paravirtual drivers.
+What is passthrough? :: Giving a real device to one guest.
+Is a virtual machine fully isolated? :: Strongly, but updates still matter.
+
+=== tech/nfc-contactless-payments-tokenization-emv-explained
+title: How NFC Contactless Payments Work: Tokenization, EMV and Why They Are Safe
+mt: How NFC Contactless Payments Work: Tokens and EMV Basics
+md: See what happens when you tap a phone or card: NFC radio, EMV cryptograms, device tokens, limits and fraud protection, with tips for safer payments.
+kw: how nfc payments work, contactless payment security, tokenization, emv cryptogram, tap to pay limits, google pay apple pay safety, rfid skimming
+tags: NFC; Payments; Security; Tokenization; EMV; Mobile Wallets
+alt: Four-stage contactless payment from NFC tap to token exchange, cryptogram creation and network authorisation
+badge: PAYMENTS
+t1: NFC Payments
+t2: How a Tap Works
+s1: A short range radio link sends a one time proof, not your real card number,
+s2: to the terminal.
+card: Radio|NFC|4 cm range|13.56 MHz|Short link
+card: Token|Stand-in Number|Device token|Mapped by bank|Not the PAN
+card: Proof|Cryptogram|One time|Counter|Verified
+dt: One Contactless Payment
+dsub: Tap, exchange a token and cryptogram and let the bank approve
+step: 1. Tap|Phone powers a short|range radio link|NFC Link
+step: 2. Token|Device sends a token|not the card number|Hidden PAN
+step: 3. Prove|Secure element makes|a one time cryptogram|Authentic
+step: 4. Approve|Network and bank check|and respond|Decision
+take: A captured tap cannot be replayed, because each cryptogram is unique to that payment.
+desc: Tapping a phone or card to pay takes a second, yet it relies on short range radio, secure hardware, and cryptography designed to make stolen data useless. This guide explains how NFC works at close range, how terminals and cards talk using the EMV standard, what a payment token is and why your real card number is not shared, how one time cryptograms and counters stop replay, how limits and device unlock add protection, what skimming risks are realistic, and what to do after a lost phone or suspicious transaction.
+exc: Contactless payments inspire both convenience and worry about invisible theft. This article explains what actually travels between a phone and a terminal, which protections apply to cards versus mobile wallets, how fraud is limited by design, which risks remain, such as fake requests and social engineering, and gives practical habits that keep tap payments convenient without making them careless.
+---
+In an **NFC payment**, your phone or card talks to the terminal over a radio link of about four centimetres. Instead of the card number, a phone wallet sends a **device token**, and the secure chip generates a **one time cryptogram** from a counter and secret key that the issuing bank can verify. A captured copy **cannot be reused**. Safeguards include **payment limits, phone unlock for wallets, bank fraud monitoring and instant alerts**. Remote theft is hard; **scams, lost devices and tricked approvals** are more realistic risks.
+## What NFC Is
+Near field communication uses magnetic coupling at 13.56 MHz. The terminal's field powers a passive card, which then replies. Range is a few centimetres by design. It is the same family of technology used in transit passes, key cards and tags.
+## Cards Versus Phones
+A contactless card holds a chip with the keys to produce authentication data. A phone wallet uses a secure element or protected software environment and replaces the card number with a token. Both use the EMV framework agreed by card networks.
+| Feature | Card | Phone wallet |
+| Number shared | Card number | Device token |
+| Unlock needed | Often no, under limit | Yes |
+| Revoke | Block card | Remove card or lock phone |
+## The EMV Conversation
+The terminal selects an application, reads allowed data and asks the card to produce a cryptogram for the amount and details of this payment. The chip includes a transaction counter and unpredictable number. The issuer, who knows the key, recomputes and compares. A copy of the exchange is useless for another purchase.
+## Tokenization
+A token is a substitute number that maps to your real card number only at the payment network or issuer. Tokens are tied to a device or merchant, so a leaked token from one place does not work elsewhere. This is why online wallets and tap payments can reduce exposure of the real number.
+!fig Tap, exchange token, create a one time cryptogram and get approval.
+## Why Replay Fails
+Each cryptogram covers the amount, a counter and a random challenge. Resubmitting an old one fails because the counter or data does not match. Attackers would need the secret key inside the chip, which is protected by hardware.
+## Limits and Verification
+Small payments can go through without a PIN up to a limit, which differs by country and bank and sometimes cumulative counts. Above it, a PIN or device unlock is required. Phone wallets typically require a fingerprint, face or passcode, so a stolen unlocked phone is the main way to misuse them, which is why you should set a screen lock.
+## Skimming and Relay Attacks
+Reading a card from a distance is far harder than movies suggest: the field strength falls off rapidly. Lab attacks exist, including relaying a tap through two devices, but are impractical for mass fraud. Protective sleeves are optional and offer limited benefit compared with account alerts and strong phone security.
+## Fraud Monitoring
+Banks examine each transaction for odd patterns and can decline or ask for confirmation. Turn on instant notifications so that unusual charges are visible within seconds. Most regions offer protections for unauthorised card payments, though rules differ and you should report promptly.
+## When You Lose a Phone
+Use the device finder to lock or erase it, contact your carrier and bank, remove cards from the wallet remotely and change passwords. Tokens can be disabled without cancelling the underlying card. See [[tech:apple-find-my-offline-finding|how offline device finding works]].
+## Apps That Misuse Permissions
+Legitimate wallet apps do not need to read your messages or contacts. Payment related scams often arrive by text or call asking you to approve a request or share a one time code. A tap you start is safe; a request someone else sends is not. See [[how-to:how-to-spot-phishing-email-avoid-scams|spotting phishing]].
+## UPI and Tap Payments Are Different
+In India, UPI payments use bank accounts and app approvals, while tap to pay uses card networks. Both need caution, but the failure modes differ. See [[tech:upi-lite-vs-upi-123pay-vs-cbdc|UPI variants and e-rupee]] for how the account based system works.
+## NFC Beyond Payments
+Transit cards, hotel keys, office badges and pairing shortcuts use the same radio. Some are less secure than payment cards, and old badges can be cloned. If you carry one, treat it like a key and report loss.
+## Reading Your Wallet Settings
+Check which cards are enabled, the default one, whether payments require unlock and whether notifications are on. On Android, NFC can be switched off when not needed. Keep the system updated, since payment security relies on it.
+## A Worked Example
+A traveller taps a phone at a shop. The terminal receives a token and cryptogram for that amount. The bank approves, and the traveller receives an instant alert. If someone later replays the captured data, the bank rejects it because the counter has moved on.
+## Common Mistakes
+Leaving the phone without a screen lock, ignoring alerts, sharing codes with callers, using unknown payment apps and assuming that tap payments are riskier than swiping or typing the card number online.
+## Related Guides
+See [[tech:fido2-ctap2-nfc-hardware-token|security keys over NFC]] and [[how-to:how-to-cancel-recurring-autopay|managing recurring payments]].
+???
+Is the card number sent when I tap my phone? :: No, a device token is sent instead.
+Can someone copy my tap? :: A copy cannot be reused, because the cryptogram is unique.
+Why is there a limit without PIN? :: It reduces the impact of a lost card.
+Should I use a sleeve? :: It offers little benefit compared with alerts and a phone lock.
+What if my phone is stolen? :: Lock or erase it and tell your bank.
+Is tapping safer than typing the number online? :: Often yes, because tokens and one time data are used.
+
+=== tech/qr-code-structure-error-correction-reed-solomon-explained
+title: How QR Codes Work: Structure, Error Correction and Safe Scanning
+mt: How QR Codes Work: Structure, Error Correction, Safety
+md: Learn what the squares in a QR code mean: finder patterns, modules, Reed-Solomon error correction, capacity, damage tolerance and how to avoid QR scams.
+kw: how qr codes work, qr code error correction, reed solomon, finder patterns, qr code size capacity, quishing, dynamic vs static qr
+tags: QR Codes; Error Correction; Encoding; Mobile; Security; Data Formats
+alt: Four-stage QR code reading from finding the corner patterns to sampling modules, correcting errors and decoding data
+badge: QR CODES
+t1: How QR Codes
+t2: Really Work
+s1: Patterns tell a scanner where and how to read, and redundancy repairs
+s2: damage.
+card: Find|Finder Patterns|Three corners|Orientation|Quick lock
+card: Read|Modules|Grid|Mask|Format bits
+card: Fix|Error Correction|Reed-Solomon|L M Q H|Damage ok
+dt: Scanning a QR Code
+dsub: Locate, sample the grid, correct errors and decode the content
+step: 1. Find|Camera spots three|corner squares|Located
+step: 2. Sample|Read the grid of dark|and light modules|Bits
+step: 3. Correct|Reed-Solomon repairs|damaged data|Repaired
+step: 4. Decode|Turn bits into text|or a link|Content
+take: A QR code is only a way to carry text, and the danger lies in what that text asks you to do.
+desc: QR codes appear on menus, tickets, payment stickers, and packaging, yet most people have never looked at what the black and white squares contain. This guide explains the finder patterns that let a scanner find and orient the code, how data is arranged in modules, what versions and capacities mean, how Reed-Solomon error correction lets damaged or partly covered codes still scan, the difference between static and dynamic codes, how to create readable codes, and how to scan safely to avoid fake payment stickers and malicious links.
+exc: A QR code feels like magic until you know that it is a grid of bits with built in repair. This article explains the structure in plain steps, shows how much damage a code can survive and what size and contrast it needs, and gives clear safety habits for scanning and for printing codes of your own, including why a short link can hide a dangerous destination.
+---
+A **QR code** is a square grid of dark and light **modules**. Three large **finder patterns** let a camera locate and orient it, **timing and alignment patterns** keep the grid straight, and **format bits** state the error correction level and mask. Data is encoded in bytes with **Reed-Solomon error correction**, which can repair roughly **7 to 30 percent** of damage depending on level. A code simply contains text, often a **URL**, so check the destination before opening it, especially for payments.
+## What Is Inside
+A QR code stores characters such as a web address, contact card, Wi-Fi settings or payment details. It does not run programs. Your phone interprets the text and offers an action.
+| Part | Purpose |
+| Finder patterns | Find position and rotation |
+| Alignment pattern | Correct distortion |
+| Timing pattern | Measure module size |
+| Format and version | Describe settings |
+| Data and error codes | The content and repair data |
+## Versions and Capacity
+Versions run from 1, a 21 by 21 grid, to 40, 177 by 177. Larger versions hold more data. A short URL fits comfortably in a small code, while long text needs a dense one that is harder to scan at distance. Keep content short for reliability.
+## Error Correction Levels
+Four levels trade capacity for resilience. L recovers about seven percent of codewords, M fifteen, Q twenty five and H thirty. Higher levels let you place a logo in the middle or survive scratches, but they make the code denser for the same data.
+## Reed-Solomon Codes
+Data is split into blocks and extra symbols are computed using polynomial arithmetic over a finite field. The same maths protects discs and deep space links. A decoder can locate and fix errors up to the limit, and fails if damage exceeds it. See [[tech:erasure-coding-reed-solomon-vs-raid5|erasure coding and Reed-Solomon]] for the wider idea.
+!fig Find the corners, sample the grid, repair errors and decode the bits.
+## Masking
+Large uniform areas confuse scanners, so the encoder applies one of eight mask patterns and chooses the one with the best balance of dark and light. The mask used is stored in the format information so the decoder can undo it.
+## Quiet Zone
+A blank margin of four modules around the code helps the scanner separate it from the background. Printing a code too close to other graphics or cropping the margin is a frequent reason for failure.
+## Static and Dynamic Codes
+A static code contains the final destination and never changes. A dynamic code contains a short link to a service that redirects, letting the owner change the target and track scans, but it depends on that service staying online and may add tracking. Use static codes for permanent information such as Wi-Fi and dynamic ones only with providers you trust.
+## Making Readable Codes
+Use high contrast, dark modules on a light background, at least two centimetres across for close scanning and bigger for distance, with a rule of about one tenth of the scanning distance. Avoid reflective surfaces and low contrast colours. Test with several phones before printing many copies. See [[apps:best-open-source-qr-barcode-scanner|QR code apps]].
+## Logos and Colours
+Placing a logo uses the redundancy of the code, so choose a higher correction level and keep the logo small. Inverted codes, with light modules on dark, are not read by every scanner.
+## Wi-Fi and Contact Codes
+Special formats let a code carry network name, security type and password so guests can join by scanning. Treat such codes like the password itself: anyone who sees it can connect. Do not post them publicly.
+## Payment QR Codes
+Merchant codes contain account identifiers or payment links. Fraudsters stick their own code over a genuine one. Check that the name shown by your app matches the shop before approving, never enter a PIN to receive money, and be cautious with codes sent by strangers. See [[social:facebook-marketplace-scams-upi-qr-verification|UPI QR scam warnings]].
+## Quishing
+Phishing through QR codes is called quishing. Attackers place codes on posters, parking meters and emails, which lead to fake login pages. Preview the address your phone shows before opening, be wary of urgent requests, and type the website yourself if unsure.
+## Scanning Safely
+Use your camera's built in scanner or a trusted app, avoid apps that request unneeded permissions and read the full address, not only the beginning. Short links hide destinations, so use a preview feature or expand them with a trusted tool where possible. Keep the browser updated.
+## Business Uses
+Menus, ticketing, inventory labels, asset tracking and authentication tokens all use QR codes. For labels, consider data matrix codes for very small items, and always include a human readable fallback.
+## Troubleshooting Scans
+If a code will not scan, increase brightness, avoid glare, hold steady at the right distance, clean the lens and try another app. For your own codes, enlarge them, raise the quiet zone, simplify the content with a shorter link and raise the correction level.
+## A Worked Example
+A cafe prints a menu code with a long link and a small size. Customers struggle. Using a short address, version 3 at level M and printing it at four centimetres on a matte card makes it scan instantly from a table.
+## Common Mistakes
+Printing too small, low contrast, long links, trusting dynamic services without a backup and scanning codes from unknown stickers.
+## Related Guides
+See [[tech:digital-signatures-code-signing-explained|signatures and trust]] and [[tech:nfc-contactless-payments-tokenization|tap payments]].
+???
+Can a QR code contain a virus? :: It only contains text, but the link it opens may be harmful.
+How much damage can it survive? :: About 7 to 30 percent, depending on the correction level.
+What is a quiet zone? :: The blank margin around the code that helps scanning.
+Static or dynamic code? :: Static for permanent data, dynamic for changeable links from trusted services.
+Why will my code not scan? :: It may be too small, low contrast or too dense.
+How do I spot a fake payment code? :: Compare the name in your app with the shop before paying.
