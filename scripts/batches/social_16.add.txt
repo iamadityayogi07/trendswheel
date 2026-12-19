@@ -1,0 +1,168 @@
+=== social/whatsapp-status-not-uploading-stuck-sending-failed-fix-android-iphone
+desc+: Menu paths, size limits and prevention tips are included as well for everyday users.
+exc+: It also includes exact menu paths, size and length limits, advice for slow or filtered networks and prevention tips so that your next Status uploads on the first attempt.
+lead+: Exact menu paths, size limits and prevention tips follow so your next Status posts first time.
+## Android Menu Paths in Detail
+To clear the cache on most Android phones, open settings, tap apps or application manager, choose WhatsApp, tap storage, and select clear cache. Never choose clear data unless you have a recent backup, because that signs you out and removes local chats. To check background data, open the same app page, tap mobile data and Wi-Fi, and make sure background data is allowed. To remove battery restrictions, open battery, choose unrestricted or do not optimise for WhatsApp. Samsung, Xiaomi, Oppo and Vivo phones hide extra power managers, so look for auto start and background activity switches as well.
+## iPhone Menu Paths in Detail
+On iPhone, open settings, scroll to WhatsApp and make sure background app refresh and mobile data are on. Open settings, general, iPhone storage, find WhatsApp and use offload app, which removes the app but keeps documents and data, then reinstall from the store. Disable low power mode while testing, because it pauses background work. Check that photos access is set to all photos or at least includes the media you want to post.
+## Video Size, Length and Format Notes
+WhatsApp trims video Statuses into thirty second parts and compresses them, but large, high frame rate or high resolution videos still take time to prepare. A one minute clip recorded at the highest quality can exceed one hundred megabytes before compression and fail on weak networks. Record at a standard setting for sharing, avoid unusual formats from screen recorders or editing apps, and keep the audio track normal. If a video was edited in an app that exports unusual codecs, re export it in the common mobile format before posting. Photos should be a normal size, and extremely large panoramas may fail.
+## Networks That Block or Slow Media
+Some office, school and public Wi-Fi networks restrict media uploads or throttle them. A VPN can add delay or be blocked by WhatsApp servers. A private DNS setting that points to a filtering server may also interfere. If a Status uploads on mobile data but not on Wi-Fi, the router or its DNS is the likely cause. Restart the router, switch to a public DNS, or use the five gigahertz band closer to the router. See [[how-to:how-to-fix-dns-probe-finished-nxdomain-chrome|how DNS problems appear]].
+## Why Retrying Repeatedly Makes Things Worse
+Each time you tap retry on a failing upload, the app may queue another attempt, and when the network recovers you may end up with several copies of the same Status. Delete the stuck item first, fix the cause and then post once. If the failed item will not delete, force stop the app, reopen it and try again.
+## Account and Server Side Problems
+Occasionally the issue is on WhatsApp's side, with outages affecting media. Check a service status website or social media for reports, and try later. If your account has been restricted, you may see warnings, or messages may fail as well, which is a different problem. If only Status fails and all else is normal, it is almost always local.
+## A Short Prevention Checklist
+Keep at least two gigabytes of free storage, update the app monthly, keep clips under thirty seconds, post on a stable connection, avoid VPNs while posting, and restart the phone every few days. If you post often for business, record at a standard resolution and keep a copy of originals in the gallery.
+=== social/whatsapp-change-number-move-chats-new-sim-account-migration-guide
+desc+: Backup advice, recycled number risks and troubleshooting steps are included as well for every situation.
+exc+: It also includes backup advice, warnings about recycled numbers and step by step troubleshooting for verification codes, lost SIMs and failed migrations, so you can finish the move without losing history.
+lead+: Backup advice, warnings about recycled numbers and troubleshooting steps follow for every situation.
+## Step by Step: Same Phone, New SIM
+Insert the new SIM in a second slot if you have one, or swap SIMs after backing up. Open WhatsApp, tap the three dots on Android or settings on iPhone, choose account, then change number. Read the screen that explains what moves and tap next. Enter your old number in international format, and the new number below it. Pick who to notify. Tap done, and enter the six digit code when it arrives by SMS or call. WhatsApp confirms the change, and your profile now shows the new number. If the app asks to restore a backup, choose cancel unless you are on a new phone.
+## Step by Step: New Phone and New SIM
+Back up on the old phone to the cloud. Run Change Number on the old phone if possible, so that the account already belongs to the new number. Set up the new phone, install WhatsApp and register with the new number. When asked, restore from the backup. On Android, the backup is found through the Google account that holds it, and on iPhone through iCloud with the same Apple account. If you cannot restore because the backup is linked to the old number, use a local backup transferred manually, or the phone to phone transfer feature if both phones are available.
+## What Does Not Move
+Change Number moves your account, but some things stay with the device, such as downloaded media that was never backed up, and stickers installed through some third party packs. Payment settings may need to be re added, and blocked contacts and settings generally remain. Verified business names may need review. Always check privacy settings after the move, because defaults can differ on a new installation.
+## Common Errors and Their Fixes
+If the new number is already registered on WhatsApp, the app warns you that you will replace that account. Make sure you do not need it. If you see that the number is invalid, check the country code and remove leading zeros. If the code never arrives, wait for the call option, check signal and do not request codes repeatedly, which can trigger a temporary lock. If you see that you cannot change number because of too many attempts, wait several hours and try again.
+## Keeping Your Contacts Informed
+Message important contacts personally, such as family, clients and your bank. Update your number in group descriptions, social media profiles and email signatures. For a business, post a notice in your status and send a broadcast to opted in customers. Do not share the new number publicly if you changed it for privacy reasons.
+## Security After the Switch
+Enable two step verification with a fresh PIN, review linked devices, check that no one else is logged into WhatsApp Web, and review your privacy settings. If you changed number because of harassment, also tighten who can see your profile photo, about and last seen. See [[social:how-to-hide-whatsapp-online-status-and-last-seen-completely|hiding last seen and online status]].
+=== social/whatsapp-business-app-catalog-quick-replies-labels-away-message-small-shop-setup-guide
+desc+: Sample replies, label ideas and growth tips are included as well for beginners and busy owners.
+exc+: It also includes sample replies and label ideas, advice for order tracking, tips for product photos and pricing, and ways to grow customers without triggering spam reports or restrictions.
+lead+: Sample replies, label ideas and growth tips follow for beginners and busy shop owners.
+## Sample Quick Replies You Can Copy
+A greeting reply might read: Hello, thank you for contacting us. We are open from ten to eight, Monday to Saturday. How can we help you today? A delivery reply might say: We deliver within the city in one to two days, and delivery is free above a set order value. A payment reply might state: You can pay by UPI, card or cash on delivery. Please send a screenshot only after you have completed the payment, and we will confirm it in our bank app. A returns reply could say: You can return unused items within seven days with the bill. Customise these with your own details, and use the slash shortcut to insert them quickly.
+## A Simple Label System for Orders
+Create labels that match your process: new inquiry, quote sent, order confirmed, payment pending, paid, packed, shipped and delivered, plus follow up and complaint. Colour code them so you can see the status at a glance. At the end of each day, filter by payment pending and follow up politely. Review delivered customers weekly and send a thank you message with a review request, if they opted in.
+## Product Photos and Catalog Quality
+Use natural light, a plain background and square images. Show the product from several angles, and include a scale reference. Write descriptions that mention size, material, colour options and care. Price clearly, and mention taxes or delivery charges where relevant. Update availability daily, and remove discontinued items, since outdated listings damage trust.
+## Order and Payment Hygiene
+Confirm each order in writing, with items, quantity, address, price and delivery date. Issue a simple bill. Never release goods on a screenshot alone, because edited screenshots are a common scam. Check your bank or payment app for the credit. For cash on delivery, confirm the address and phone number to reduce fake orders. Keep a record of orders in a spreadsheet as a backup.
+## Growing Customers Safely
+Display your link and QR code in the shop, on packaging and on social profiles. Offer a small reason to message you, such as a free tip or a discount for first time buyers. Ask satisfied customers to share your number with friends. Run a status update with new arrivals, and use a channel for announcements if you have many followers. Avoid buying phone number lists, which violate rules and attract complaints.
+## Staying Within Platform Rules
+Send promotional messages only to people who opted in and have saved your number, and keep the content relevant. Include a way to opt out, such as replying stop, and honour it. Do not use automation tools that simulate human behaviour, which can lead to bans. If your business grows beyond the app's limits, consider the official business platform with an approved provider, which allows multiple agents, templates and integrations, with associated costs.
+=== social/whatsapp-group-admin-controls-approve-members-invite-link-permissions-guide
+desc+: Recommended settings for family, school, society and work groups are included as well for new admins.
+exc+: It also includes recommended settings for family, school, society and work groups, sample rules to pin and a response plan for spam, scams, arguments and harassment so that new admins feel confident.
+lead+: Recommended settings for family, school, society and work groups follow for new admins.
+## Recommended Settings by Group Type
+For a family group, leave sending open to everyone, keep adding restricted to admins and turn on approval if the link is ever shared. For a school class group, set sending to admins only during school hours or for notices, allow parents to reply privately to teachers and pin the term calendar. For a housing society group, restrict adding to admins, use approval for the link, pin emergency contacts and create a separate group for discussions. For a work team group, keep sending open for collaboration, appoint two or more admins and avoid sharing sensitive documents. For a public interest group, such as a hobby or neighbourhood community, turn on approval and reset the link periodically.
+## Sample Rules to Pin
+A short, polite set of rules works best. For example: Welcome. This group is for neighbourhood notices only. Please do not forward unverified news or chain messages. No advertising without admin approval. Be respectful, and do not share personal numbers or documents. Repeated violations will lead to removal. Admins are here to help, so message them privately with concerns. Revisit the rules when the group grows or changes purpose.
+## Response Plan for Spam, Scams and Abuse
+When spam arrives, delete it for everyone, remove the sender, and report the account. If a scam link is shared, warn the group, explain why it is fake and remind members never to share OTPs, UPI PINs or passwords. If two members argue, ask them to take the conversation privately, and mute the thread if needed. For harassment or threats, keep screenshots, remove the member, report them and advise the target about blocking and reporting. If the content is illegal, such as child exploitation or extortion, report to authorities. See [[social:sextortion-response-guide-stop-blackmail-report-protect-yourself|sextortion response guidance]].
+## Protecting Members' Privacy
+Remind members that everyone in the group can see their number and profile photo, depending on their privacy settings. Do not share group lists with outsiders. Avoid posting sensitive details, such as addresses or children's photos, in large groups. Remove old members who no longer need to be there, and archive groups that have ended.
+## Managing Large Groups and Communities
+Large groups become noisy. Consider moving announcements to a channel or a community announcement group, using topic specific groups for discussions, and appointing several admins across time zones. Limit forwarded messages by reminding members that forwarding spreads misinformation. Review the member list quarterly, and remove inactive or suspicious numbers.
+## When Admins Disagree or Leave
+Decide in advance how decisions are made, and never remove another admin without discussion unless there is abuse. If the creator leaves, WhatsApp assigns the role to another admin. Keep a backup admin who is trustworthy. Hand over clearly when responsibility changes, and share the rules and any shared documents.
+=== social/whatsapp-status-not-uploading-stuck-sending-failed-fix-android-iphone
+exc+: Specific checks for Wi-Fi, mobile data and phone storage are covered too.
+lead+: Quick checks for Wi-Fi, data and storage come first.
+## Quick Diagnosis Table in Words
+If the Status fails only on Wi-Fi, suspect the router or DNS. If it fails only on mobile data, suspect weak signal or data restrictions on your plan. If it fails on both, suspect the file, storage or app. If text Statuses work but media fails, the media file or storage is the cause. If nothing works, including messages, check your account and the service status. This simple split saves time because you apply only the relevant fixes instead of reinstalling blindly.
+## Using a Different Method to Share
+If a Status keeps failing and you need to share urgently, send the video to a contact or to yourself as a normal message, where the app handles uploads differently, or share to Status from the gallery's share menu. You can also post a shorter or lower quality version. For long content, use a channel, a group or a link to a video hosting service.
+## Does Editing Apps Affect Uploads
+Some editing apps export with unusual frame rates, variable bitrates or very high resolutions that WhatsApp must transcode, which takes memory and can fail on older phones. Export at a standard setting such as full HD at thirty frames per second. If you edit on a computer, transfer the file with a cable or a trusted cloud app to avoid recompression by messaging apps.
+## Old Phones and Low Memory
+Phones with little memory struggle to compress large video while other apps run. Close background apps, restart, and post when the phone is cool. If your phone is several years old and unsupported by recent versions, update the system if possible, or use a lighter approach such as photo Statuses.
+## What to Tell Support
+If nothing works, collect details: phone model, system version, WhatsApp version, what happens, what you have tried and whether it happens on both networks. Use the in app contact support option in settings, help, so that the app attaches diagnostic information. Provide a screenshot of the stuck Status. Support often responds with a specific fix or confirms a known issue.
+=== social/whatsapp-change-number-move-chats-new-sim-account-migration-guide
+exc+: Safety steps and troubleshooting for failed codes and lost SIMs are also covered.
+lead+: Safety steps follow.
+## Checklist Before Giving Up the Old Number
+List every service tied to the old number: banks, payment apps, email recovery, social media two factor, shopping accounts, government portals, delivery apps and work systems. Update each to the new number before the old one lapses. Move authenticator apps and app based codes to the new phone. Tell your bank in person if required. Only cancel the old SIM after confirming that nothing important still depends on it. Missing a single recovery number can lock you out of an account later.
+## If You Are Keeping Both Numbers
+Many people keep a personal and a work number. You can use the Business app on one number and the normal app on another on the same phone, or use a dual SIM phone and the multiple accounts feature on newer versions, which lets you run two accounts in one app. Keep chats separate, set different profile photos and keep each account's backups clearly labelled.
+## Troubleshooting Verification Problems
+If the code does not arrive, check that the number is correct, that airplane mode is off and that the phone has signal. Request a call instead of an SMS. Some operators delay messages, especially international ones. Do not tap resend repeatedly, because that can trigger a waiting period of several hours. Restart the phone, remove any call blocking or message filtering apps and try again after an hour. If the SIM is new, wait until it is fully activated by the operator.
+## Special Cases
+If you are moving between countries, include the correct country code and consider that roaming may be needed to receive the code. If you only have a landline or a virtual number, use the call option, but be aware that virtual numbers may be blocked. See [[social:whatsapp-verification-code-not-received-fix-guide|more verification fixes]].
+=== social/whatsapp-business-app-catalog-quick-replies-labels-away-message-small-shop-setup-guide
+exc+: Setup order and measuring results are included as well for busy owners.
+lead+: A clear setup order follows next for busy owners.
+## A One Hour Setup Plan
+Spend the first ten minutes installing the app on a dedicated number, verifying it and choosing the business name carefully, since it cannot always be changed freely. Spend the next fifteen minutes filling in the profile, hours, address and description. Spend twenty minutes photographing and uploading your top ten products, with prices. Spend ten minutes writing five quick replies, a greeting and an away message. Spend five minutes creating labels and a short link. Test everything by sending messages from a friend's phone, and fix anything confusing.
+## Handling Customer Questions Efficiently
+Most questions repeat: price, availability, delivery, payment and returns. Put the answers in the catalog descriptions and quick replies so that customers can serve themselves. Reply within a few minutes during business hours, because speed wins sales. Use voice notes sparingly, and always confirm details in text. If a conversation becomes long, summarise the order in one message.
+## Measuring What Works
+Use the statistics screen weekly. If many messages are received but few are read, your replies may be too slow. If catalog views are high and orders low, check prices and photos. Track which products get questions, and improve their listings. Keep a simple sheet of daily orders and revenue so that you can see trends. Use customer feedback to refine your offerings.
+## Ending the Day Properly
+At closing time, turn on the away message, review pending payments, send follow ups and back up chats. Keep your phone charged and secure with a passcode, and make sure that only trusted staff have access.
+=== social/whatsapp-group-admin-controls-approve-members-invite-link-permissions-guide
+exc+: Settings for each group type and a calm approach to conflicts are explained clearly for new admins.
+lead+: Settings for each group type follow.
+## Step by Step: Opening the Admin Screens
+Open the group, tap the group name at the top, and look for group settings. Here you will see toggles for edit group info, send messages and add other members. Scroll to find the section for admins, members and the invite link. Tap the invite link to share it, copy it, show a QR code or revoke it. In the member list, tap a person to see options such as make group admin, remove, or message. Spend a few minutes exploring so that you can act quickly when needed.
+## Handling Conflicts Calmly
+Most group problems are social rather than technical. When a disagreement starts, reply once, politely, with the rule that applies, and move discussion to private messages. Avoid public shaming. If a member repeatedly breaks rules, send a private warning, then remove them with a short explanation. Document serious incidents. Encourage members to report problems privately to admins instead of arguing in the group.
+## Admin Tools Beyond Settings
+You can pin important messages, create polls for decisions, schedule events with reminders and share files with captions. Use polls to settle questions quickly, and events for meetings. Keep documents in a shared drive link rather than flooding the chat, and share important decisions in a summary message at the end of a discussion.
+## Reviewing the Member List Regularly
+Once a quarter, read through the list. Remove numbers that are unfamiliar, inactive or clearly spam. Confirm that former members, such as people who left a society or a job, have been removed. Check who the admins are and whether each still needs the role. Reset the invite link after cleanup.
+=== social/whatsapp-status-not-uploading-stuck-sending-failed-fix-android-iphone
+exc+: Prevention tips too.
+## Final Troubleshooting Order
+Test network, shrink file, free space, clear cache, update, check settings, reinstall.
+## Keeping Status Posts Reliable
+Record in standard quality, keep clips short, avoid repeated retries and post on stable networks.
+=== social/whatsapp-change-number-move-chats-new-sim-account-migration-guide
+lead+: A careful order of steps follows for every case.
+## What Happens to Your Old Number's Chats
+Chats move with the account, so the old number will no longer show your profile. Contacts who saved your old number will see messages arrive from the new one if you changed number, and the app updates their contact reference in many cases. Those who did not receive the notification may still message the old number, and a new owner of it could receive messages, so inform people promptly.
+## Frequently Asked Questions in Detail
+Can I change number on the same SIM? No, you need a different number. Can I use two numbers on one account? No, one account has one number. Will my last seen and status stay? Yes. Do disappearing message settings stay? Yes. Does the new number need to be new to WhatsApp? It should not already be registered, or the app will replace that account.
+=== social/whatsapp-business-app-catalog-quick-replies-labels-away-message-small-shop-setup-guide
+exc+: Sample wording is included as well for busy owners who have little time.
+lead+: Ready to use wording is included.
+## Using Status and Channels for Marketing
+Post new arrivals and offers as Status updates, which customers who saved your number can see for twenty four hours. Use channels for broader announcements, since followers cannot see each other and do not need to save your number. Keep posts useful, such as care tips, offers and behind the scenes content, instead of constant advertisements. Track which posts bring messages.
+## Handling Complaints Professionally
+Reply quickly, apologise sincerely, ask for details such as order number and photos, and offer a clear solution such as replacement, repair or refund. Move difficult conversations to a call if needed. Keep a record. A well handled complaint often produces a loyal customer, while ignoring it leads to public negative reviews.
+## Legal and Tax Basics for Small Sellers
+Keep proper bills, follow local registration and tax rules, display your business details and respect consumer protection laws on returns and advertising. Do not sell restricted goods through chats. Maintain records of orders and payments for accounting.
+## Backups and Phone Security
+Back up chats regularly, set a lock screen and enable two step verification. Use a separate phone or profile for business if possible, so that personal contacts and customer data stay separate. If the phone is lost, you can restore on a new device quickly.
+=== social/whatsapp-group-admin-controls-approve-members-invite-link-permissions-guide
+lead+: A clear order of settings follows next.
+## Group Etiquette for Members
+Read the rules, stay on topic, avoid forwarding unverified messages, use replies to keep context, mute when busy, avoid late night messages, and report problems privately. Protect others' privacy by not sharing screenshots of private conversations without consent.
+## Summary of Recommended Defaults
+Allow only admins to edit settings and add members, turn on approval for link joiners, keep the invite link private, appoint two or three admins, pin the rules, review the member list every quarter and use announcement mode for official notices. Revisit these defaults when the group grows.
+## Troubleshooting Common Admin Problems
+If you cannot remove a member, check that you are an admin and that the person is not the group creator. If a new member cannot join with the link, the link may have been reset or the group may be full. If messages from some members do not appear, they may have left or been removed, or you may have a connection problem. If you lost admin rights, ask another admin to restore them, or if none remain, create a new group and migrate.
+=== social/whatsapp-status-not-uploading-stuck-sending-failed-fix-android-iphone
+## When Contacts Report They Cannot See Your Status
+Ask a friend to check that your number is saved, that they have not muted your updates, that they are using a current version and that their privacy settings do not hide Statuses. Statuses expire after twenty four hours, so time zones can confuse people.
+=== social/whatsapp-change-number-move-chats-new-sim-account-migration-guide
+## Documenting Your Move
+Write down the date you changed number, the new number, the two step PIN location and the backup type. Keep it in a password manager. If something fails later, this note saves time.
+## Why Planning Beats Fixing Later
+A planned change with backups and notices takes about twenty minutes. A rushed one can cost months of chats and several accounts that are tied to the old number, so it is worth being careful.
+=== social/whatsapp-business-app-catalog-quick-replies-labels-away-message-small-shop-setup-guide
+## Seasonal and Festival Planning
+Before festival seasons, update the catalog, prepare special greetings, adjust delivery cut off dates and announce them in your status. Stock quick replies with festival wording, and expect busy hours, so plan staff accordingly. Afterwards, review which products sold and which questions repeated, and use these insights to prepare the next season.
+## When to Move Beyond the Free App
+Move to the official API through a provider when you need several agents on one number, automated order updates, approved message templates, integration with your inventory or payment system, or very high volumes. Compare costs, data privacy practices and support before choosing, and migrate gradually.
+=== social/whatsapp-group-admin-controls-approve-members-invite-link-permissions-guide
+lead+: Practical examples of settings and rules follow for each type of group.
+## Examples of Good Pinned Announcements
+A good announcement states what, when and who to contact: Parent teacher meeting on Saturday at ten in the main hall. Please confirm attendance by replying yes. Contact the class teacher for any questions. A bad announcement is vague and long, so keep each notice short and add the details in a document if needed.
+## Using Communities for Larger Organisations
+A community links several groups under one umbrella with an announcement group that reaches everyone. It suits schools, housing complexes and associations. Admins control which groups belong, and members join groups they care about, which reduces noise. Review privacy settings, because members of sub groups may see each other's numbers.
+=== social/whatsapp-business-app-catalog-quick-replies-labels-away-message-small-shop-setup-guide
+## Reviews, Trust and Repeat Customers
+Ask happy customers to share a short photo review in a status or on your map listing. Keep a small loyalty approach, such as a discount on the fifth order. Reply to every message politely, even to those who do not buy, since word of mouth is the main growth driver for small shops.
+=== social/whatsapp-group-admin-controls-approve-members-invite-link-permissions-guide
+## Handling Requests From Members
+When someone asks to be added, check who they are, confirm through a known contact and add them only if they fit the group. When someone asks to leave without announcement, respect their wish. When a member needs to share an urgent notice, offer a pinned message or an event, rather than repeated messages.

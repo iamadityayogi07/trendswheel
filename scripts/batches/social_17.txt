@@ -1,0 +1,287 @@
+=== social/facebook-account-locked-confirm-your-identity-selfie-video-checkpoint-fix
+title: Facebook Account Locked: How to Confirm Your Identity With a Selfie Video, ID or Trusted Contact and What to Do If It Fails
+mt: Facebook Account Locked: Confirm Your Identity and Unlock It
+md: Facebook says your account is locked? Learn why it happens, how selfie video, ID and code checks work, how to avoid scams and what to do if it fails.
+kw: facebook account locked, confirm your identity facebook, facebook selfie video verification, facebook checkpoint, facebook locked account unlock, facebook id upload, facebook appeal
+tags: Facebook; Account Locked; Identity Verification; Checkpoint; Account Recovery; Security
+alt: Four-stage Facebook unlock flow from checkpoint notice to identity check, review and account restored
+badge: ACCOUNT LOCKED
+t1: Facebook Account Locked
+t2: Confirm Your Identity
+s1: Follow the official checkpoint, record the video, wait for review and
+s2: avoid fake helpers.
+card: Why|Unusual|Login|Reports|Risk
+card: Verify|Selfie|ID|Code|Contact
+card: Avoid|Fake|Agents|Links|Fees
+dt: Unlocking a Locked Account
+dsub: Open the official notice, verify identity, wait for review and secure it
+step: 1. Notice|Open the official lock|screen in the app|Official
+step: 2. Verify|Record the selfie video|or upload ID|Identity
+step: 3. Wait|Meta reviews, often within|a day or so|Review
+step: 4. Secure|Reset password and turn|on two factor|Protect
+take: Use only the official checkpoint screens, never pay anyone to unlock Facebook and secure the account once access returns.
+desc: When Facebook shows a message that your account is locked and asks you to confirm your identity, the cause is usually a security signal such as a login from a new place, suspicious activity, reports, or a possible fake profile. This guide explains the common reasons, how the selfie video, ID upload, trusted contact, and code checks work, how to record a video that is accepted, what to do while waiting, why you should never trust fake recovery agents, and how to appeal and secure your account afterwards.
+exc: A locked account feels urgent, and scammers exploit that. This article explains the real reasons Facebook locks accounts, the verification steps in order, how to improve your chance of passing, what the waiting period looks like and how to harden the account and report fake helpers once you are back in.
+---
+When **Facebook locks your account** it asks you to **confirm your identity** with a **selfie video**, a **government ID**, a **code** or sometimes a **trusted contact**. Use only the **official lock screen** in the app or on facebook.com, **record the video in good light** following the prompts and **wait for review**. **Never pay anyone** or share codes with recovery agents. After access returns, **change your password** and **turn on two factor**.
+## Why Facebook Locks Accounts
+Locks protect you and the platform. Common triggers include logging in from a new device or country, many friend requests, suspicious messages, content flagged as spam, reports of impersonation, a name that looks fake and signs that a hacker took control.
+| Trigger | Typical result |
+| Login from a new place | Code or video check |
+| Hack signs | Full lock and reset |
+| Fake name signals | ID request |
+| Spam behaviour | Temporary restriction |
+## What the Lock Screen Looks Like
+You may see a message that your account is locked, with a continue button, or an option to confirm your identity. Real prompts appear inside the app or on the official site after you log in, not in random messages.
+## Step 1: Start From the Official Screen
+Open the Facebook app or facebook.com directly, log in and follow the prompts. Do not click links in emails or messages about a lock. See [[social:recover-hacked-facebook-account-unknown-email-added-checkpoint|hacked account recovery]] if you suspect a takeover.
+## Step 2: The Selfie Video
+Facebook asks you to record a short video turning your head slowly. Use good light, remove glasses, hats and masks, hold the phone at eye level and follow the arrows. It compares the video with your profile photos. Delete the video from their servers after review, according to the company's stated policy.
+!fig Official notice, identity check, review and securing the account.
+## Step 3: ID Upload
+Some cases ask for a photo of an ID with your name and date of birth. Upload a clear, uncropped photo and avoid sharing more than needed. Cover sensitive numbers if the form allows. Use only the official upload page. See [[social:linkedin-identity-verification-clear-persona-biometric-data-retention|how identity checks retain data]].
+## Step 4: Code and Trusted Contact Options
+You may receive a code by email or SMS. If you lost access to those, choose another option. Trusted contacts are not available everywhere.
+## While You Wait
+Reviews can take minutes to days. Do not create new accounts to bypass the lock, which can worsen the situation. Keep the app signed in, check your email for official messages and stay patient.
+## What If Verification Fails
+If the video is rejected, try again in better light with your real face. If an ID is rejected, upload a clearer photo of a valid document that matches your profile name. Use the appeal option from the lock screen, and wait before repeating. See [[social:instagram-account-disabled-suspended-appeal-guide-community-standards|appeal guidance for disabled accounts]].
+## Beware of Fake Recovery Agents
+Scammers on social media and search ads claim to unlock accounts for a fee. They steal money, passwords and IDs. Facebook does not sell unlocking, and has no private phone number you can pay.
+## Securing the Account Afterwards
+Change your password, log out of other devices, review recent logins, remove unknown apps, check recovery email and phone, and turn on two factor with an authenticator app or security key. See [[social:social-media-2fa-lockdown-hardware-security-keys-totp-guide|two factor lockdown]].
+## Preventing Future Locks
+Use your real name, keep contact details current, avoid mass actions, do not use unofficial apps and keep login devices consistent when possible.
+## Special Cases
+Business pages tied to a locked profile may become inaccessible. Use another admin or the business support path. See [[social:facebook-page-admin-access-lost-recover-business-page|page admin recovery]].
+## A Worked Example
+A user travels abroad, logs in from a hotel network and sees a lock message. They open the official app, record the selfie video in daylight, wait a few hours, regain access and enable two factor.
+## Common Mistakes
+Sending ID to unofficial pages, paying agents, creating duplicate accounts and ignoring security after recovery.
+## Related Guides
+See [[social:facebook-two-factor-code-not-received-fix-recovery-options|two factor code problems]] and [[social:report-fake-account-impersonating-you-instagram-facebook-x-linkedin|reporting impersonation]].
+???
+Why is my Facebook account locked? :: Security signals such as unusual logins or suspected fake profiles.
+How long does review take? :: Anywhere from minutes to several days.
+Should I pay for unlocking? :: Never.
+Can I use a different photo? :: Use your real face for the video.
+What if the video fails? :: Retry in better light and appeal.
+Will I lose my data? :: Usually not, if verification succeeds.
+
+=== social/facebook-memories-on-this-day-activity-log-clean-up-old-posts-privacy-guide
+title: Facebook Memories and On This Day: How to Control, Hide or Delete Old Posts and Clean Up Your Activity Log
+mt: Facebook Memories and On This Day: Control and Clean Up Old Posts
+md: Control Facebook Memories and On This Day: hide people or dates, mute alerts, limit old post audiences, bulk archive and clean your activity log.
+kw: facebook memories settings, on this day facebook, facebook activity log, limit past posts, facebook manage posts, hide memories, delete old facebook posts
+tags: Facebook Memories; Activity Log; Privacy; Old Posts; Manage Posts; Digital Cleanup
+alt: Four-stage Facebook cleanup from memories settings to limit past posts, manage posts and activity log
+badge: FB MEMORIES
+t1: Facebook Memories
+t2: and Old Posts
+s1: Control what resurfaces, limit past audiences and clean the activity log
+s2: in bulk.
+card: Memories|Hide|Notify|Dates|People
+card: Limit|Past posts|Friends|Audience|Bulk
+card: Clean|Manage|Archive|Delete|Log
+dt: Cleaning Up Facebook History
+dsub: Tune memories, limit audiences, archive or delete in bulk and review the log
+step: 1. Memories|Hide people and dates|and mute alerts|Control
+step: 2. Limit|Set past posts to friends|only|Audience
+step: 3. Manage|Use manage posts to|archive or delete|Bulk
+step: 4. Log|Review activity log for|tags and likes|Audit
+take: Facebook gives enough tools to hide painful memories and shrink old exposure, but you must use them deliberately.
+desc: Facebook keeps resurfacing posts from years ago, which can be sweet or painful and sometimes embarrassing. This guide explains how Memories and On This Day work, how to hide specific people and dates, turn off notifications, limit the audience of old posts, use Manage Posts to archive or delete in bulk, clean the activity log of tags, comments, and likes, check what appears on your profile, and prepare an old account for jobs, relationships, or a new public image.
+exc: Old posts can surprise you at the worst time. This article walks through the controls for Memories, past post audiences and bulk cleanup, explains the activity log and tag review, and gives a practical plan for cleaning a long Facebook history without losing posts you want to keep.
+---
+**Facebook Memories** shows posts from past years. You can **hide people and dates**, **turn off notifications**, use **limit past posts** to make old public posts **friends only**, and use **Manage Posts** to **archive or delete in bulk**. The **activity log** lists your posts, tags, comments and likes so you can review them. Download a copy before deleting anything you may want later.
+## What Memories Is
+Memories shows content you posted or were tagged in on this date in earlier years, and offers to share it again. It is private to you until you share it.
+| Tool | Purpose |
+| Memories settings | Control what resurfaces |
+| Limit past posts | Reduce old audience |
+| Manage posts | Bulk archive or delete |
+| Activity log | Review all actions |
+## Control Memories
+Open the menu, settings and privacy, settings, then find memories under preferences. You can choose to hide people, such as an ex partner, and dates, such as a painful anniversary. You can also turn off notifications.
+## Limit Past Posts
+Under audience and visibility, choose limit past posts to change the audience of all older public and friends of friends posts to friends. It can be undone only one post at a time, so decide carefully. See [[social:facebook-profile-lock-audience-selector-retroactive-post-limit-guide|profile lock and retroactive limits]].
+!fig Memories controls, past post limit, bulk manage and activity log review.
+## Manage Posts
+In your profile, tap manage posts, filter by date, people or tags, select several posts and choose archive, delete or hide from profile. Archive keeps posts private to you. Deleted posts go to the trash for thirty days before removal.
+## Activity Log
+The activity log shows posts, comments, likes, reactions, searches and logins. Filter by year or type. Remove old comments on other people's pages that you regret.
+## Tags
+Review tags in which others tagged you. Turn on profile and tag review so that tagged posts need approval before appearing. Remove tags from posts you dislike. See [[social:facebook-shadow-profile-off-meta-tracking-purge-guide|off Facebook tracking purge]].
+## Photos and Albums
+Albums can be set to friends or only me. Delete old uploads and profile photo history that you do not want visible. Review cover photos and mobile uploads.
+## Check Your Public View
+Use view as to see your profile as a stranger. Fix anything visible that should not be.
+## Download a Copy First
+Download your information before bulk deleting. See [[social:how-to-download-your-data-from-instagram-facebook-google|downloading your data]].
+## Third Party Apps and Connected Posts
+Old apps may have posted on your behalf. Remove them. See [[social:remove-third-party-apps-google-facebook-instagram-login|removing connected apps]].
+## Bulk Delete Tools and Risks
+Browser extensions that delete posts can break rules or steal data. Prefer built in tools and be cautious.
+## Preparing for Job Searches
+Clean public items, set audiences to friends, tidy photos and check search results of your name. See [[social:bulk-delete-or-hide-old-tweets-posts-before-job-search|cleaning posts before a job search]].
+## Memories Emotional Safety
+If anniversaries of loss or breakups hurt, hide those dates and consider turning off Memories notifications entirely.
+## A Worked Example
+A user hides an ex partner, limits past posts to friends, archives college party photos and tidies the activity log in an evening. Their public profile now shows only a short, curated history.
+## Common Mistakes
+Deleting before downloading, forgetting tagged posts and trusting extensions.
+## Related Guides
+See [[social:how-to-protect-your-privacy-on-social-media-2026|social media privacy basics]] and [[social:meta-accounts-center-ad-preferences-inferred-interests-purge-guide|ad preference cleanup]].
+???
+How do I hide a person from Memories? :: In memories settings, choose hide people.
+Does limit past posts delete anything? :: No, it only changes the audience.
+Is archive private? :: Yes, only you can see it.
+Can I undo deleting? :: Within thirty days from the trash.
+What is the activity log? :: A list of your activity on Facebook.
+Do I need a download first? :: It is a good idea.
+
+=== social/facebook-page-restricted-monetization-removed-content-policy-violation-appeal-guide
+title: Facebook Page Restricted or Monetization Removed: Why It Happens, How to Check Page Quality and How to Appeal
+mt: Facebook Page Restricted or Monetization Removed: Appeal Guide
+md: Facebook page restricted or monetization off? Learn to read Page Quality, fix content and policy issues, file an appeal and protect your page for good.
+kw: facebook page restricted, facebook monetization removed, page quality facebook, content monetization policies, facebook page appeal, recommendation ineligible, facebook creator
+tags: Facebook Page; Monetization; Page Quality; Policy Violation; Appeal; Creators
+alt: Four-stage Facebook page appeal from reading page quality to fixing content, requesting review and monitoring
+badge: PAGE RESTRICTED
+t1: Facebook Page Restricted
+t2: or Demonetized
+s1: Check Page Quality, fix the cause, request review and keep the page clean
+s2: afterwards.
+card: Check|Page Quality|Status|Notice|Why
+card: Fix|Content|Original|Remove|Edit
+card: Appeal|Request|Evidence|Wait|Track
+dt: Recovering a Restricted Page
+dsub: Read the notice, fix content, request review and monitor
+step: 1. Read|Open Page Quality and|find the violation|Cause
+step: 2. Fix|Remove or edit offending|content|Clean
+step: 3. Appeal|Request a review with|clear context|Review
+step: 4. Monitor|Watch for repeat issues|and notices|Prevent
+take: Pages recover fastest when you identify the exact policy, fix real problems and appeal once with clear context.
+desc: Creators and small businesses often discover that their Facebook Page has reduced reach, lost monetization, or is marked as not eligible for recommendations. This guide explains how to read Page Quality and the Support Inbox, the common reasons such as reused content, copyright, misleading engagement bait, and community standards violations, how to fix problems and request a review, what evidence to include, how long appeals take, how to protect the page with backup admins, and when to start fresh safely.
+exc: A restricted Page can cut income overnight. This article shows where to find the exact violation, explains common policies in plain language, gives a step by step appeal process, covers copyright and reused content and offers prevention habits, backup admin practices and realistic timelines.
+---
+When a **Facebook Page** is **restricted** or **monetization is removed**, open **Page Quality** and the **Support Inbox** to see the **exact policy**. Fix the cause by **removing or editing content**, make sure videos are **original and owned**, then **request a review** once with clear context. Appeals can take **days to weeks**. Prevent repeats with **backup admins**, **original content** and **honest engagement**.
+## Why Pages Get Restricted
+Common reasons include reposted content from others, copyright claims, misleading or spammy engagement bait, community standards violations, fake engagement and impersonation.
+| Issue | Result |
+| Reused content | Monetization removed |
+| Copyright claim | Content removed, strikes |
+| Standards violation | Restriction, reduced reach |
+| Engagement bait | Reduced distribution |
+## Find the Exact Reason
+Open the Page, go to settings, then Page Quality or support inbox. Read the violation, the date and the content affected. Without the reason, fixes are guesses.
+## Monetization Eligibility
+Programs require following partner monetization policies and content monetization policies, a minimum following and original content. Check the eligibility area in professional dashboard.
+## Reused and Unoriginal Content
+Uploading clips from other creators, compilations and reposts without value are common causes. Create or license your content, and add real commentary. See [[social:youtube-monetization-rejected-reused-content-appeal-guide|a similar reused content appeal]].
+!fig Read the notice, fix content, request review and monitor.
+## Copyright and Music
+Remove videos with unlicensed music or footage. Use licensed libraries. See [[social:instagram-reels-music-not-available-copyright-business-account-commercial-library-fix|commercial music fixes]].
+## Community Standards
+Remove violating posts and comments. Review old content too, since earlier posts can trigger restrictions.
+## Engagement Bait and Spam
+Avoid asking users to like, share or tag to win prizes without compliance. Remove such posts.
+## Request a Review
+Use the request review button on the notice. Explain briefly what you changed. Do not submit repeatedly, which may delay the case.
+## Admin Access and Security
+Secure the page with several trusted admins and two factor. See [[social:facebook-page-admin-access-lost-recover-business-page|recover page admin access]].
+## Ad Account Links
+Page restrictions can affect ads. See [[social:meta-ad-account-disabled-appeal-payment-policy-guide|ad account appeals]].
+## Waiting and Tracking
+Check the support inbox daily. Reviews may take days. Keep posting compliant content.
+## Starting Fresh Safely
+If a page is permanently removed, create a new one with original content and no evasion tactics, because evading bans can worsen issues.
+## Measuring Recovery
+Track reach, followers and eligibility status weekly.
+## A Worked Example
+A page loses monetization for reused clips. The owner deletes reposted videos, adds original commentary, requests review with a short explanation and regains eligibility after ten days.
+## Common Mistakes
+Appealing repeatedly, deleting evidence, ignoring old posts and relying on one admin.
+## Related Guides
+See [[social:instagram-shadowban-mechanics-algorithm-recovery-guide|how reach restrictions work]] and [[social:youtube-community-guidelines-shadow-filtering-comments-creator-opsec|creator opsec]].
+???
+Where do I find the reason? :: In Page Quality or the support inbox.
+How long does a review take? :: Days to weeks.
+Should I appeal repeatedly? :: No.
+Can I use others' videos? :: Only with rights and value added.
+Do I need two factor? :: Yes for admins.
+Can a new page help? :: Only with compliant content.
+
+=== social/instagram-insights-reach-vs-impressions-views-accounts-reached-explained-professional-dashboard
+title: Instagram Insights Explained: Reach vs Views vs Impressions, Accounts Reached, Saves, Shares and What to Improve
+mt: Instagram Insights Explained: Reach, Views, Saves and Shares
+md: Understand Instagram insights: reach vs views, follower vs non follower reach, saves, shares, watch time, profile visits and how to improve each.
+kw: instagram insights explained, reach vs impressions instagram, instagram views metric, accounts reached, saves and shares, professional dashboard, reels watch time
+tags: Instagram Insights; Reach; Views; Saves; Shares; Analytics
+alt: Four-stage Instagram insights flow from reach and views to engagement, follower split and actions
+badge: IG INSIGHTS
+t1: Instagram Insights
+t2: Explained Simply
+s1: Reach counts people, views count plays, and saves and shares show what
+s2: truly worked.
+card: Reach|Accounts|Unique|Followers|Non followers
+card: Views|Plays|Repeat|Reels|Stories
+card: Actions|Saves|Shares|Visits|Follows
+dt: Reading Your Insights
+dsub: Check reach, split by audience, compare engagement and act
+step: 1. Reach|How many unique accounts|saw it|People
+step: 2. Views|How many times it was|played or seen|Plays
+step: 3. Engage|Likes, comments, saves|and shares|Signals
+step: 4. Act|Improve hooks, topics and|timing|Improve
+take: Saves, shares and watch time matter more than raw likes, and follower versus non follower reach shows whether you are growing.
+desc: Instagram Insights is full of numbers, but only a few decide whether your content is working. This guide explains the difference between reach and views, how accounts reached are counted, what follower and non follower reach tells you, how to read saves, shares, comments, profile visits, and link taps, how Reels watch time and retention matter, how Stories and posts differ, how to use content by type and best time data, and a simple weekly review routine to improve.
+exc: Many creators chase likes and miss the signals that grow accounts. This article explains each metric in plain language, shows how to compare posts, reels and stories, explains what changed when impressions became views and gives a simple weekly analytics routine and experiments to run.
+---
+In **Instagram Insights**, **reach** is the number of **unique accounts** that saw your content, while **views** count **every time it was played or shown**. Check **follower versus non follower reach** to see growth, and treat **saves, shares and watch time** as stronger signals than likes. Use **content by type** and **audience activity** to plan, and review **weekly** to improve **hooks and topics**.
+## Switch to a Professional Account
+Insights need a professional account, either creator or business. Switching is free from settings. Data begins after you switch.
+| Metric | Meaning |
+| Reach | Unique accounts |
+| Views | Total plays or impressions |
+| Interactions | Likes, comments, saves, shares |
+| Profile activity | Visits, link taps |
+## Reach Versus Views
+If one person watches your Reel three times, reach is one and views are three. High views with low reach means repeated viewing, and the opposite means broad but brief exposure.
+## Follower and Non Follower Reach
+Non follower reach shows how far content travels beyond your audience, which drives growth. Mostly follower reach means your content serves existing fans.
+## Watch Time and Retention
+For Reels, average watch time and the percentage who watched to the end show whether the hook and pacing work. Look at where people drop off.
+!fig Reach, views, interactions and actions drive decisions.
+## Saves and Shares
+Saves show lasting value. Shares show that people want others to see it, and are strong signals for distribution.
+## Comments and Likes
+Useful, but easier to give. Read comment quality, since questions suggest topics.
+## Profile Visits and Follows
+After a post, check profile visits and new follows to see conversion from content to followers.
+## Story Metrics
+Stories show reach, forward taps, back taps, exits and replies. Many exits suggest boring or long stories. See [[social:instagram-story-not-uploading-or-blurry-fix|story upload fixes]].
+## Content by Type
+Compare reels, posts and stories by reach and interactions to decide where to invest.
+## Audience Insights
+See top locations, age ranges, gender mix and active times. Post when followers are active.
+## Why Numbers Drop
+Algorithm changes, repeated formats, weaker hooks, restrictions and seasonality. See [[social:instagram-shadowban-mechanics-algorithm-recovery-guide|shadowban myths and facts]].
+## Followers Dropping
+Sudden drops can be clean ups. See [[social:instagram-follower-count-dropping-suddenly-purge-bots-deactivated-accounts-explained|follower purges]].
+## Privacy and Data Download
+Insights are your data. See [[social:how-to-download-your-data-from-instagram-facebook-google|downloading data]].
+## Weekly Review Routine
+Pick your top three and bottom three posts, note hooks and topics, test one change, repeat.
+## A Worked Example
+A creator sees high views but low reach on a Reel and learns the same followers rewatch it. They change the hook and topic for broader appeal and see non follower reach double.
+## Common Mistakes
+Chasing likes, ignoring non follower reach, changing many variables at once and checking too soon.
+## Related Guides
+See [[social:instagram-trial-reels-close-friends-notes-audience-leak-audit|trial reels testing]] and [[social:creator-link-in-bio-trackers-linktree-utm-referral-privacy-audit|link tracking]].
+???
+What is the difference between reach and views? :: Reach counts people, views count plays.
+Which metric matters most? :: Saves, shares and watch time.
+What is non follower reach? :: Accounts that see you without following.
+Do I need a professional account? :: Yes.
+How often should I check? :: Weekly.
+Why did my reach fall? :: Content, timing or algorithm changes.

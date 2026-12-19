@@ -1,0 +1,293 @@
+=== apps/best-privacy-friendly-web-analytics-apps-plausible-umami-matomo-goatcounter-no-cookie-banner
+title: Best Privacy Friendly Web Analytics Apps: Plausible, Umami, Matomo and GoatCounter Without Cookie Banners
+mt: Best Privacy Friendly Web Analytics: Plausible, Umami, Matomo
+md: Compare Plausible, Umami, Matomo and GoatCounter: cookie free tracking, self hosting, GDPR notes, event goals, costs and moving from Google Analytics.
+kw: privacy friendly analytics, plausible vs umami, matomo self hosted, goatcounter, google analytics alternative, cookie free analytics, gdpr analytics
+tags: Web Analytics; Plausible; Umami; Matomo; GoatCounter; Privacy
+alt: Four-stage privacy analytics flow from script install to anonymous pageviews, goals and dashboards
+badge: PRIVATE ANALYTICS
+t1: Best Privacy Friendly
+t2: Web Analytics Apps
+s1: Count visits without cookies or profiles using small scripts and clean
+s2: dashboards.
+card: Plausible|Simple|Cloud|Hosted|Goals
+card: Umami|Free|Self host|Events|Teams
+card: Matomo|Full|Reports|Control|Heavy
+dt: Measuring Without Tracking People
+dsub: Add a script, count anonymous visits, set goals and read simple reports
+step: 1. Install|Add a tiny script or|tag to your pages|Script
+step: 2. Count|Record anonymous visits|without cookies|Private
+step: 3. Goals|Track key actions like|signups and clicks|Events
+step: 4. Review|Read sources and top|pages weekly|Reports
+take: You can learn what content works without cookies, consent banners or personal profiles by using a lightweight analytics tool.
+desc: Many site owners use Google Analytics out of habit, then face cookie banners, consent rules, and heavy scripts. Privacy friendly alternatives measure pageviews, sources, devices, and goals without cookies or personal profiles. This guide compares Plausible, Umami, Matomo, and GoatCounter for features, self hosting effort, costs, accuracy, bot filtering, event tracking, and data ownership, explains how GDPR and India's DPDP principles apply, shows how to install scripts, set goals, and migrate, and warns about limits such as lost attribution and ad blockers.
+exc: Choosing analytics is a trade off between detail and privacy. This article explains what each tool measures, how hosting and costs differ, how to install and test the script, how to set up goals and reports and how to explain the change to your team without losing the insight you need to improve content.
+---
+**Privacy friendly analytics** tools such as **Plausible**, **Umami**, **Matomo** and **GoatCounter** count **visits, sources and goals** without **cookies or personal profiles**. Plausible is **simple and hosted**, Umami is **free to self host**, Matomo is **feature rich**, and GoatCounter is **tiny and free for small sites**. Check **hosting effort, consent rules, event tracking and ad blocker impact** before you migrate.
+## Why Move Away From Heavy Analytics
+Large analytics suites collect extensive data, set cookies and send information to a third party. They may require consent banners, slow pages and create compliance work. Many small sites only need to know which pages are read and where visitors come from.
+| Need | Light tool |
+| Pageviews and sources | Plausible, GoatCounter |
+| Teams and events | Umami |
+| Advanced reports | Matomo |
+## How Cookie Free Tracking Works
+The script sends the page address, referrer and a few device hints. The server computes a short lived anonymous visitor identifier from them, which resets daily, so it cannot track people across days or sites.
+## Plausible
+Plausible has a clear one page dashboard, goals, custom events, UTM campaign tracking and a script under two kilobytes. It is available as a paid hosted service or as a self hosted edition. See [[apps:best-free-docker-desktop-alternatives-podman-orbstack-colima-rancher|container tools]] for running it yourself.
+## Umami
+Umami is open source and free to self host, with a clean dashboard, events, funnels, retention, teams and multiple websites. It uses a database and is easy to deploy with containers.
+!fig Install the script, count anonymously, set goals and review weekly.
+## Matomo
+Matomo is a full analytics platform with heatmaps, ecommerce, funnels and more, available self hosted or in the cloud. It offers cookie free configuration but is heavier to run and understand.
+## GoatCounter
+GoatCounter is a tiny, simple tool that is free for personal use and easy to self host. It focuses on pageviews and referrers.
+## Self Hosting Versus Hosted
+Hosted plans save time and maintenance but cost monthly. Self hosting gives control and low cost but needs a server, updates, backups and HTTPS. See [[how-to:how-to-setup-reverse-proxy-https-ssl-home-server-caddy-cloudflare-tunnel|reverse proxy setup]] and [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## Installing the Script
+Paste the snippet in the page head, or use a plugin. Test with the browser developer tools and check that visits appear within minutes.
+## Goals and Events
+Track signups, downloads, outbound links and button clicks as events. Keep names consistent.
+## UTM Campaigns
+Tag shared links with campaign parameters to see which posts bring visitors. See [[social:creator-link-in-bio-trackers-linktree-utm-referral-privacy-audit|link tracking and privacy]].
+## Bots and Ad Blockers
+Tools filter known bots but may undercount because some blockers stop analytics scripts. Compare with server logs for sanity.
+## Legal Considerations
+Cookie free, anonymous counting is often exempt from consent in many regions, but laws differ. Read the guidance for your country, publish a privacy notice and avoid collecting personal data in events.
+## Migrating From Google Analytics
+Export historical reports, install the new script alongside the old for a month, compare numbers, then remove the old script. Expect differences in definitions.
+## A Worked Example
+A blog installs Plausible, tracks newsletter signups as a goal, sees that a guide drives most traffic and writes related content.
+## Common Mistakes
+Putting personal data into event names, ignoring updates and expecting identical numbers.
+## Related Guides
+See [[apps:best-open-source-network-uptime-status-dashboard-apps-uptime-kuma-beszel|uptime dashboards]] and [[apps:best-self-hosted-forms-survey-booking-apps-cal-com-heyform-ohmyform|forms and booking apps]].
+???
+Do I need a cookie banner? :: Often not for cookie free anonymous counting, check local rules.
+Which tool is easiest? :: Plausible or GoatCounter.
+Which is free to self host? :: Umami and GoatCounter.
+Can I track goals? :: Yes with events.
+Will numbers match Google Analytics? :: Not exactly.
+Do ad blockers affect it? :: Sometimes.
+
+=== apps/best-free-log-management-apps-grafana-loki-graylog-opensearch-goaccess-self-hosted-logs
+title: Best Free Log Management Apps: Grafana Loki, Graylog, OpenSearch and GoAccess for Servers, Containers and Websites
+mt: Best Free Log Management: Grafana Loki, Graylog, GoAccess
+md: Collect and search logs for free: Loki, Graylog, OpenSearch and GoAccess compared for setup, storage costs, alerts, retention and securing logs well.
+kw: free log management, grafana loki, graylog, opensearch logs, goaccess, centralised logging, log retention
+tags: Log Management; Grafana Loki; Graylog; OpenSearch; GoAccess; Observability
+alt: Four-stage logging pipeline from collection and shipping to storage, search and alerts
+badge: LOG MANAGEMENT
+t1: Best Free Log
+t2: Management Apps
+s1: Ship logs from servers and containers to a searchable store with alerts
+s2: and sensible retention.
+card: Loki|Light|Labels|Grafana|Cheap
+card: Graylog|Full|Streams|Alerts|Search
+card: GoAccess|Web|Terminal|Reports|Simple
+dt: From Log Files to Answers
+dsub: Collect, ship, store, search and alert on important events
+step: 1. Collect|Apps and servers write|logs|Sources
+step: 2. Ship|An agent forwards them|to a central place|Agent
+step: 3. Store|Index or compress logs|with retention|Storage
+step: 4. Search|Query, graph and set|alerts|Insight
+take: Pick the lightest tool that answers your questions, and plan retention and access control before logs fill the disk.
+desc: Logs explain outages, attacks, and slow pages, but they are scattered across servers and containers. This guide compares free log management tools: Grafana Loki, Graylog, OpenSearch with dashboards, and GoAccess for web server logs, explaining how agents ship logs, how storage and indexing differ, how much hardware each needs, how to search and alert, how to set retention and rotate files, how to protect sensitive data, and how to start small on a home lab or a small business server.
+exc: Logging projects often fail from too much data and too little planning. This article explains the pipeline, compares the main tools by weight and capability, gives sizing and retention advice, covers security and privacy and provides a starter setup for a small server or container host.
+---
+**Grafana Loki** stores logs cheaply by indexing only **labels**, **Graylog** offers a **full log platform** with **streams and alerts**, **OpenSearch** gives **powerful search** at higher cost and **GoAccess** analyses **web server logs** in a terminal or browser. An **agent** ships logs from servers, you set **retention**, secure access and create **alerts** for errors and attacks. Start with the **lightest tool** that answers your questions.
+## Why Centralise Logs
+When a server fails, logs may vanish or be spread over machines. Central logs give a single place to search and a record for investigations.
+| Tool | Strength |
+| Loki | Low cost, Grafana integration |
+| Graylog | Streams, pipelines, alerts |
+| OpenSearch | Full text search and analytics |
+| GoAccess | Instant web traffic reports |
+## The Logging Pipeline
+Applications write logs. An agent such as Promtail, Grafana Alloy, Fluent Bit or Vector reads files or container output, adds labels and sends them to a store. You query through a web interface. See [[tech:observability-logs-metrics-traces-opentelemetry-slo-explained|observability concepts]].
+## Grafana Loki
+Loki indexes labels such as app and host, and stores log lines compressed. Searches filter by labels, then scan text. It uses far less disk and memory than full text indexing.
+## Graylog
+Graylog provides ingestion, extractors, streams, dashboards and alerts, with an interface for non specialists. It needs a search backend and a database.
+!fig Collect, ship, store, search and alert.
+## OpenSearch
+OpenSearch indexes every word for fast, flexible search and analytics, at the cost of memory, disk and tuning. It suits larger teams.
+## GoAccess
+GoAccess reads web server access logs and shows visitors, pages, referrers and errors in real time. It is excellent for small sites without full logging stacks. See [[apps:best-privacy-friendly-web-analytics-apps-plausible-umami-matomo-goatcounter-no-cookie-banner|web analytics tools]].
+## Hardware and Storage Planning
+Estimate daily log volume, multiply by retention days and add margin. Compress and rotate old files. Fast disks help search.
+## Retention
+Keep what you need for troubleshooting and legal requirements, and delete the rest. Shorter retention reduces cost and risk.
+## Searching and Dashboards
+Learn the query language. Save common searches for errors, logins and slow requests. Build dashboards for key services.
+## Alerts
+Alert on spikes in errors, failed logins and disk usage. Avoid too many alerts, which people ignore.
+## Containers and Docker Logs
+Use the container logging driver or an agent. See [[apps:best-docker-container-management-gui-apps-portainer-dockge-lazydocker-compared|container management tools]] and [[how-to:how-to-fix-docker-disk-full-overlay2-build-cache-log-bloat-linux|fixing Docker log bloat]].
+## Security and Privacy
+Logs can contain passwords, tokens and personal data. Mask sensitive fields, restrict access, encrypt connections and audit who reads logs.
+## Viewing Logs Locally
+For quick work on one machine, use a log viewer. See [[apps:best-open-source-log-viewer-inspector-apps-lnav-klp-dadroit|log viewers]].
+## A Starter Setup
+Run Loki and Grafana in containers, install an agent on one server, label logs by app and set seven day retention.
+## A Worked Example
+A small team investigates a sudden slowdown, filters logs by service and finds a database timeout that began after a deploy.
+## Common Mistakes
+Keeping everything forever, logging secrets and ignoring disk growth.
+## Related Guides
+See [[apps:best-free-system-monitor-tools-windows-linux|system monitors]] and [[tech:rate-limiting-algorithms-token-bucket-sliding-window-explained|rate limiting]].
+???
+Which tool is lightest? :: Loki or GoAccess for web logs.
+Do I need an agent? :: Usually yes.
+How long should I keep logs? :: As long as needed for troubleshooting and rules.
+Can logs contain secrets? :: Yes, so mask them.
+Is OpenSearch hard to run? :: It needs more resources and tuning.
+Can I start small? :: Yes with one server and Loki.
+
+=== apps/best-self-hosted-ci-cd-apps-gitea-actions-woodpecker-drone-jenkins-forgejo-runners-compared
+title: Best Self Hosted CI/CD Apps: Gitea Actions, Woodpecker, Forgejo Runners, Drone and Jenkins Compared for Small Teams
+mt: Best Self Hosted CI/CD Apps: Gitea Actions, Woodpecker, Jenkins
+md: Compare self hosted CI/CD: Gitea Actions, Woodpecker, Drone and Jenkins for pipelines, runners, secrets, caching, security and moving from GitHub Actions.
+kw: self hosted ci cd, woodpecker ci, gitea actions, forgejo runner, jenkins vs woodpecker, github actions alternative, build pipeline
+tags: CI/CD; Gitea; Woodpecker; Jenkins; Self Hosted; DevOps
+alt: Four-stage CI/CD flow from commit to build, test, artifact and deploy on self hosted runners
+badge: SELF HOSTED CI
+t1: Best Self Hosted
+t2: CI/CD Apps
+s1: Run builds and deploys on your own runners with lightweight pipelines and
+s2: safe secrets.
+card: Woodpecker|Light|YAML|Containers|Simple
+card: Actions|Familiar|Gitea|Forgejo|Compatible
+card: Jenkins|Huge|Plugins|Flexible|Heavy
+dt: From Commit to Deploy
+dsub: Push code, build and test on a runner, store artifacts and deploy
+step: 1. Commit|A push or pull request|triggers a pipeline|Trigger
+step: 2. Build|A runner builds and tests|in a clean container|Runner
+step: 3. Store|Artifacts and images are|saved|Artifacts
+step: 4. Deploy|A safe step ships to a|server|Release
+take: Small teams can run reliable pipelines with a light runner, containers and carefully managed secrets, without paying for hosted minutes.
+desc: Continuous integration and deployment automates building, testing, and releasing code, and hosted services can become costly or restrictive. This guide compares self hosted options: Gitea and Forgejo Actions, Woodpecker CI, Drone style systems, and Jenkins, explaining pipeline syntax, runners and containers, caching, secrets, artifact storage, parallel jobs, security risks, resource needs, backups, and how to migrate from GitHub Actions, with a safe starter setup and rules for protecting your servers.
+exc: A self hosted pipeline gives control and predictable costs, but runners execute code on your hardware. This article explains the components, compares the tools in plain language, covers secrets and isolation, shows a starter pipeline design and helps you decide when self hosting is worth the effort.
+---
+**Gitea and Forgejo Actions** use syntax similar to GitHub Actions, **Woodpecker** is a **light container based** CI, **Drone** style tools are simple and **Jenkins** is **extremely flexible but heavy**. Run builds on **isolated runners**, store **secrets** safely, **cache dependencies**, and protect **deploy keys**. Choose by **team size, syntax familiarity and maintenance effort**.
+## What CI and CD Do
+CI builds and tests every change. CD delivers passing builds to environments. Together they catch problems early and make releases routine.
+| Step | Purpose |
+| Build | Compile and package |
+| Test | Catch regressions |
+| Scan | Check dependencies |
+| Deploy | Ship safely |
+## Gitea and Forgejo Actions
+They run workflows written in a format close to GitHub Actions, using runners you host. Existing workflows often work with little change. See [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|Git clients]].
+## Woodpecker CI
+Woodpecker uses simple YAML steps that run in containers, with agents and a server. It is light, easy to understand and integrates with forges.
+## Drone and Similar Tools
+Drone introduced container native pipelines. Check licence and maintenance status, since some versions are commercial. Several community forks continue.
+!fig Trigger, build on a runner, store artifacts and deploy.
+## Jenkins
+Jenkins has thousands of plugins and handles complex pipelines, but needs more maintenance, updates and security attention. It suits organisations with existing expertise.
+## Runners and Isolation
+Run builds in containers or virtual machines. Do not run untrusted pull request code on runners with access to secrets or your network. See [[apps:best-free-docker-desktop-alternatives-podman-orbstack-colima-rancher|container runtimes]].
+## Caching and Speed
+Cache dependencies and build layers. Use parallel jobs for tests, and small base images.
+## Secrets Management
+Store secrets in the CI tool's secret store, never in code. Limit scope and rotate. See [[apps:best-local-passwordless-ssh-agent-secret-service-apps-1password-keepassxc-bitwarden|secret and key tools]].
+## Artifacts and Registries
+Store build outputs and container images in a registry. See [[tech:docker-image-layers-multi-stage-builds-explained|image layers]].
+## Deployment Strategies
+Deploy with approvals, small steps and rollbacks. See [[tech:feature-flags-canary-releases-blue-green-deployment-rollback-explained|safe release techniques]].
+## Security Practices
+Pin dependency versions, scan images, sign releases, restrict who can change pipelines and monitor runner activity. Keep runners patched.
+## Migration From GitHub Actions
+Copy workflows, replace marketplace actions with equivalents or scripts, set secrets and test on a branch.
+## Backups and Maintenance
+Back up the CI database and configuration, update regularly and monitor disk use from caches and logs.
+## A Starter Pipeline
+Lint, test, build an image and deploy to a staging server on the main branch, with manual approval for production.
+## A Worked Example
+A small team moves from paid minutes to Woodpecker on a spare server and cuts costs while keeping build times similar.
+## Common Mistakes
+Running untrusted code with secrets, skipping caching and never cleaning old artifacts.
+## Related Guides
+See [[apps:best-free-code-editors-vs-code-alternatives|code editors]] and [[tech:git-internals-objects-blobs-trees-commits-refs-packfiles-explained|Git internals]].
+???
+Is self hosting CI worth it? :: For predictable costs and control, yes.
+Which is lightest? :: Woodpecker.
+Can I reuse GitHub workflows? :: Often partly with Gitea or Forgejo Actions.
+Is Jenkins outdated? :: Still powerful but heavy.
+How do I protect secrets? :: Scope and rotate, avoid untrusted code.
+Do I need containers? :: They help isolation.
+
+=== apps/best-self-hosted-helpdesk-ticketing-apps-zammad-freescout-osticket-small-support-team
+title: Best Self Hosted Helpdesk and Ticketing Apps: Zammad, FreeScout and osTicket for Small Support Teams
+mt: Best Self Hosted Helpdesk Apps: Zammad, FreeScout, osTicket
+md: Choose a free helpdesk: Zammad, FreeScout and osTicket compared for email ticketing, shared inboxes, SLAs, knowledge bases, automation and hosting.
+kw: self hosted helpdesk, zammad, freescout, osticket, ticketing system free, shared inbox, customer support software
+tags: Helpdesk; Zammad; FreeScout; osTicket; Customer Support; Self Hosted
+alt: Four-stage support flow from customer email to ticket, assignment, reply and knowledge base article
+badge: HELPDESK
+t1: Best Self Hosted
+t2: Helpdesk Apps
+s1: Turn shared inbox chaos into tickets, owners, replies and a reusable
+s2: knowledge base.
+card: Zammad|Full|Channels|SLAs|Search
+card: FreeScout|Light|Inbox|Modules|Cheap
+card: osTicket|Classic|Forms|Rules|Stable
+dt: From Email to Resolved Ticket
+dsub: Receive, assign, reply, resolve and learn from every ticket
+step: 1. Receive|Emails and forms become|tickets|Intake
+step: 2. Assign|Route to an owner with|priority|Owner
+step: 3. Reply|Answer with templates and|internal notes|Reply
+step: 4. Learn|Close and add answers to|a knowledge base|Reuse
+take: A helpdesk makes support visible, shared and measurable, and a free self hosted tool is enough for most small teams.
+desc: Support requests lost in a shared inbox cost customers and sleep. A helpdesk turns messages into tickets with owners, statuses, templates, and reports. This guide compares Zammad, FreeScout, osTicket, and similar self hosted tools for email channels, chat and social integrations, SLAs, automations, knowledge bases, user roles, spam control, hosting needs, backups, security, and total cost, with a rollout plan for a small business, club, or internal IT team and tips for writing good replies and measuring service quality.
+exc: Choosing a helpdesk is about process as much as software. This article compares the leading free tools, explains channels, automation and knowledge bases, shows how to set up email routing and roles, covers hosting and privacy and gives a rollout checklist and metrics that improve service.
+---
+A **helpdesk** converts **emails and forms into tickets** with **owners, statuses and history**. **Zammad** is feature rich with **multiple channels and SLAs**, **FreeScout** is a **light shared inbox** with modules, and **osTicket** is a **classic ticket system**. Choose by **channels, team size and hosting effort**, set **email routing and roles**, write **templates** and build a **knowledge base**.
+## Why a Helpdesk Beats a Shared Inbox
+A shared inbox cannot show who is handling a message, what is overdue or how many requests came this week. A helpdesk can.
+| Need | Helpdesk feature |
+| Ownership | Assignments |
+| Speed | Templates and SLAs |
+| Learning | Reports and knowledge base |
+## Zammad
+Zammad supports email, chat, phone logs, social channels, SLAs, triggers, a knowledge base and strong search. It suits teams that expect growth, and needs more server resources.
+## FreeScout
+FreeScout is a lightweight, open source shared inbox with a simple interface and optional paid or free modules. It is easy to run on modest servers.
+## osTicket
+osTicket is a long running ticket system with forms, queues and rules. The interface looks dated but is reliable and well understood.
+!fig Receive, assign, reply and learn from tickets.
+## Email Setup
+Connect support addresses through IMAP or similar, set outgoing mail with correct authentication. See [[how-to:how-to-set-up-custom-domain-email-spf-dkim-dmarc|email authentication]].
+## Roles and Permissions
+Create agents, supervisors and admins. Limit who can see sensitive tickets.
+## Templates and Macros
+Write replies for common questions, with placeholders. Keep a polite, clear tone.
+## SLAs and Priorities
+Define response and resolution targets. Escalate overdue tickets.
+## Knowledge Base
+Publish answers so customers help themselves, and link articles in replies.
+## Automation
+Use rules to tag, route and auto reply. Avoid sending confusing automatic messages.
+## Spam and Abuse
+Use filters and rate limits, and block abusive senders.
+## Hosting and Backups
+Run on a small server or container, secure with HTTPS and back up the database and attachments. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]] and [[how-to:how-to-setup-reverse-proxy-https-ssl-home-server-caddy-cloudflare-tunnel|reverse proxy setup]].
+## Privacy
+Tickets contain personal data. Limit access, set retention and follow local law.
+## Integrations
+Connect chat, CRM and monitoring. See [[apps:best-open-source-small-business-crm-apps-twenty-espocrm-suitecrm-selfhost|CRM tools]].
+## Metrics
+Track first response time, resolution time, backlog and satisfaction.
+## A Worked Example
+A small shop moves from a shared inbox to FreeScout, assigns tickets and cuts response time from a day to a few hours.
+## Common Mistakes
+No owner, no templates and ignoring metrics.
+## Related Guides
+See [[apps:best-free-self-hosted-team-chat-apps|team chat apps]] and [[apps:best-self-hosted-kanban-project-management-apps-vikunja-planka-plane|project boards]].
+???
+Which helpdesk is easiest? :: FreeScout.
+Which has the most features? :: Zammad.
+Can customers reply by email? :: Yes.
+Do I need a server? :: Yes or a managed host.
+Is it free? :: The software is, hosting costs apply.
+How do I measure success? :: Response and resolution times.

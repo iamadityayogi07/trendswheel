@@ -1,0 +1,282 @@
+=== social/instagram-archive-recently-deleted-restore-posts-reels-stories-highlights-guide
+title: Instagram Archive and Recently Deleted: How to Restore Deleted Posts, Reels, Stories and Highlights Before They Disappear
+mt: Instagram Archive and Recently Deleted: Restore Posts and Reels
+md: Restore deleted Instagram posts, reels and stories: use Recently Deleted within thirty days, the story archive, data downloads and avoid recovery scams.
+kw: instagram recently deleted, restore deleted instagram post, instagram archive, recover deleted reel, instagram story archive, highlights restore, instagram deleted photos
+tags: Instagram; Recently Deleted; Archive; Restore Posts; Stories; Data Download
+alt: Four-stage Instagram recovery from archive and recently deleted to restore and data download backup
+badge: IG RECOVERY
+t1: Instagram Archive and
+t2: Recently Deleted
+s1: Posts you delete stay recoverable for a while if you know where to look
+s2: and act in time.
+card: Archive|Hide|Private|Restore|Anytime
+card: Deleted|30 days|Posts|Reels|Restore
+card: Backup|Download|Data|Stories|Highlights
+dt: Recovering Deleted Content
+dsub: Check archive, open recently deleted, restore or request a data download
+step: 1. Archive|Open archive to find|hidden posts and stories|Hidden
+step: 2. Deleted|Open recently deleted|within thirty days|Restore
+step: 3. Verify|Confirm with a code|before restoring|Security
+step: 4. Backup|Download your data for|older content|Export
+take: Archived items return in a tap, deleted posts stay in Recently Deleted for up to thirty days, and older copies depend on your data download.
+desc: Deleting an Instagram post by mistake is common, and the good news is that recovery tools exist. This guide explains the difference between archive and deleted items, where to find Recently Deleted for posts, reels, and stories, how long each item is kept, how to restore with the verification code, how story archive and highlights work, what happens to comments and likes, what to do after the thirty day limit, how data downloads help, and how to avoid recovery scams.
+exc: Many users think a deleted post is gone forever. This article shows the real retention periods, exact menu paths on Android and iPhone, the restore steps and security checks, the limits for old stories, and the safe ways to back up your content in future without trusting fake recovery tools.
+---
+**Instagram** keeps **deleted posts, reels, videos and stories** in **Recently Deleted** for up to **thirty days**, and **stories** go to **Archive** automatically if archiving is on. Open **profile menu, your activity, recently deleted** to **restore** an item, and confirm with a **code**. After thirty days it is gone, so **download your data** to keep copies and never trust **recovery services**.
+## Archive Versus Deleted
+Archive hides a post from your profile without deleting it. You can restore it any time. Deleting moves it to Recently Deleted for a limited time, then removes it permanently.
+| State | Who can see | How long |
+| Archived | Only you | Until you restore |
+| Recently deleted | Only you | Up to 30 days |
+| Permanently deleted | Nobody | Gone |
+## Where to Find Archive
+Open your profile, tap the menu, choose archive, and switch between stories, posts and live. Tap an item and choose show on profile to restore a post.
+## Where to Find Recently Deleted
+Open your profile, tap the menu, choose your activity, then recently deleted. You will see posts, reels, videos and stories removed in the last thirty days. Tap an item, then restore or delete permanently.
+## Restoring an Item
+Choose restore, and Instagram may ask you to confirm your identity with a code sent to your email or phone. This prevents a hacker from restoring content. Keep your contact details current. See [[social:instagram-two-factor-authentication-backup-codes-hacked-selfie-recovery|two factor and recovery codes]].
+!fig Check archive, open recently deleted, restore with a code and back up.
+## What Returns With a Post
+A restored post returns to its original place with its caption, tags and usually its comments and likes. A restored story goes to your archive rather than back to the live story ring.
+## Highlights
+Highlights are saved from stories. If you delete a highlight, it is removed from your profile, but the original stories may still be in your archive. Select the stories again and create a new highlight.
+## Story Archive Setting
+Make sure save story to archive is on in settings, so stories are saved automatically after twenty four hours.
+## Content Past Thirty Days
+After thirty days, deleted posts are permanently removed. If you downloaded your data earlier, the file may contain it. See [[social:how-to-download-your-data-from-instagram-facebook-google|downloading your data]].
+## Deleted Messages
+Direct messages deleted by you are not restored through Recently Deleted. Ask the other person or check your data export.
+## Disabled or Deleted Accounts
+If the whole account was deleted, there is a short window to log in and cancel deletion. See [[social:how-to-permanently-delete-facebook-and-instagram-account-2026|deleting and recovering accounts]].
+## Hacked Accounts
+If a hacker deleted content, restore it after recovering the account. See [[social:recover-hacked-instagram-account-email-phone-changed-video-selfie|hacked account recovery]].
+## Avoid Recovery Scams
+Websites and DMs that claim to restore deleted posts for money or require your password are scams. Use only the official app.
+## Back Up Regularly
+Download your information every few months and save original files from your phone. Keep a folder of finished reels.
+## A Worked Example
+A creator deletes a Reel by accident and finds it in Recently Deleted twelve days later, confirms with a code and restores it with its comments intact.
+## Common Mistakes
+Waiting beyond thirty days, using fake tools and not checking archive first.
+## Related Guides
+See [[social:instagram-story-not-uploading-or-blurry-fix|story upload problems]] and [[social:instagram-account-disabled-suspended-appeal-guide-community-standards|disabled account appeals]].
+???
+Can I restore a deleted Instagram post? :: Yes, within thirty days from Recently Deleted.
+Where are old stories? :: In your story archive if archiving was on.
+Do likes return? :: Usually yes with the post.
+Can I restore messages? :: Not through this feature.
+Is it free? :: Yes.
+Are recovery websites safe? :: No, avoid them.
+
+=== social/youtube-studio-analytics-impressions-click-through-rate-average-view-duration-explained
+title: YouTube Studio Analytics Explained: Impressions, Click Through Rate, Average View Duration, Retention and Traffic Sources
+mt: YouTube Studio Analytics Explained: CTR, Impressions, Retention
+md: Learn to read YouTube Studio analytics: impressions, click through rate, view duration, retention graphs, traffic sources and what to change to grow.
+kw: youtube studio analytics, youtube impressions click through rate, average view duration, audience retention graph, youtube traffic sources, youtube ctr good, youtube analytics explained
+tags: YouTube Analytics; CTR; Retention; Impressions; Creators; YouTube Studio
+alt: Four-stage YouTube analytics flow from impressions to click through, watch time and retention fixes
+badge: YT ANALYTICS
+t1: YouTube Studio
+t2: Analytics Explained
+s1: Impressions, clicks and retention show where viewers were gained or
+s2: lost.
+card: Impressions|Shown|Thumbnail|Reach|Context
+card: CTR|Clicks|Title|Packaging|Test
+card: Retention|Watch|Hook|Drop offs|Edit
+dt: From Impression to Watch Time
+dsub: Get shown, earn the click, hold attention and satisfy viewers
+step: 1. Shown|Your thumbnail appears|as an impression|Reach
+step: 2. Click|A viewer chooses it|giving a CTR|Packaging
+step: 3. Watch|They stay for some of|the video|Retention
+step: 4. Return|Satisfied viewers watch|more of you|Growth
+take: Fix packaging when impressions are high and clicks low, and fix the script and edit when clicks are fine but retention falls early.
+desc: YouTube Studio gives dozens of numbers, but a few of them explain almost everything about growth. This guide explains impressions and impressions click through rate, average view duration and percentage viewed, how to read the audience retention graph, what traffic sources such as browse, suggested, search, and Shorts mean, how returning viewers and subscribers differ, how to interpret a good or bad CTR for your channel, how to run packaging and hook tests, and a weekly routine for improving videos without chasing vanity metrics.
+exc: Analytics only help if you know what to change. This article connects each metric to a specific action, explains typical ranges without false promises, shows how to read retention curves and traffic sources and gives a simple weekly process to improve titles, thumbnails, hooks and topics.
+---
+In **YouTube Studio**, **impressions** count how often your **thumbnail was shown**, **click through rate** is the share that **clicked**, and **average view duration** and the **retention graph** show whether the video **held attention**. Traffic sources show **where viewers came from**. If **CTR is low**, improve the **title and thumbnail**. If **retention drops early**, improve the **hook and pacing**.
+## The Core Chain
+Every view follows four steps: your video is shown, someone clicks, they watch and they come back. Each metric measures one step.
+| Metric | Step |
+| Impressions | Shown |
+| Click through rate | Clicked |
+| Average view duration | Watched |
+| Returning viewers | Came back |
+## Impressions
+Impressions count thumbnails shown on YouTube, not views. Many impressions mean YouTube is testing or recommending the video. Impressions from different surfaces, such as home, suggested and search, behave differently.
+## Click Through Rate
+CTR is clicks divided by impressions. A video shown to casual home feed viewers might have a lower CTR than one shown to subscribers. Compare CTR across your own videos rather than to a universal target. See [[social:youtube-video-stuck-processing-or-low-quality-upload-fix|upload basics]].
+## Average View Duration and Percentage Viewed
+Average view duration is the mean time spent. Percentage viewed shows how much of the video people watch. Longer videos naturally have a lower percentage but can have higher total watch time.
+!fig Impressions, clicks, watch time and returning viewers.
+## The Audience Retention Graph
+The graph shows the percentage of viewers still watching at each moment. A steep drop in the first thirty seconds suggests a weak hook. Spikes show rewatched parts. Flat sections show engaging content. Use it to see exactly where to cut.
+## Traffic Sources
+Browse features are home and subscriptions. Suggested videos show next to other videos. YouTube search shows people looking for a topic. External traffic comes from other sites. Shorts feed is separate. Different sources need different strategies.
+## Audience Tab
+See returning versus new viewers, subscribers and unique viewers. Check when your viewers are online and which other channels they watch.
+## Revenue and Engagement
+Revenue depends on watch time, ad rates and eligibility. See [[social:youtube-monetization-rejected-reused-content-appeal-guide|monetization appeals]]. Likes, comments and shares are secondary but indicate satisfaction.
+## Running Packaging Tests
+Use thumbnail test features when available, change one element at a time and wait for enough impressions. Keep titles honest to avoid disappointed viewers.
+## Reading Retention Patterns
+A sudden drop after a long intro means to cut it. A gradual decline is normal. A drop at a sponsor segment shows viewers skip ads. Plan the structure with the graph in mind.
+## Shorts Versus Long Videos
+Shorts have different metrics, such as viewed versus swiped away. Viewers from Shorts may not convert to long video viewers. See [[social:youtube-shorts-creator-content-id-copyright-strike-defense-guide|Shorts copyright and creator safety]].
+## Comments and Community
+Comments give topic ideas. See [[social:youtube-comments-not-showing-held-for-review-hidden-deleted-fix|comment visibility fixes]].
+## Weekly Routine
+Review the last five videos: CTR, retention, source, comments. Pick one lesson and apply it to the next video.
+## A Worked Example
+A creator sees strong impressions but a four percent CTR, tests a clearer thumbnail and lifts it to six percent, while fixing a slow intro increases average view duration.
+## Common Mistakes
+Comparing to other channels, changing titles daily and ignoring audience quality.
+## Related Guides
+See [[social:youtube-watch-history-algorithmic-recommendation-reset|how recommendations use watch history]] and [[social:youtube-community-guidelines-shadow-filtering-comments-creator-opsec|creator safety]].
+???
+What is a good CTR? :: It varies by channel and traffic source.
+Why are impressions high but views low? :: Packaging may not match viewers.
+What does the retention graph show? :: How many people are still watching at each moment.
+Do Shorts affect long video metrics? :: They are reported separately.
+How often should I check? :: Weekly.
+What matters most? :: Satisfying watch time from the right viewers.
+
+=== social/youtube-shorts-monetization-eligibility-views-requirements-revenue-share-explained
+title: YouTube Shorts Monetization Explained: Eligibility, 10 Million Views Rule, Revenue Share and Why Earnings Are Low
+mt: YouTube Shorts Monetization: Eligibility and Revenue Share
+md: How YouTube Shorts earn money: Partner Program thresholds, the revenue pool and share, music rules, why RPM is low and how to grow your channel income.
+kw: youtube shorts monetization, shorts revenue share, youtube partner program shorts, 10 million shorts views, shorts rpm, shorts music revenue, shorts earnings
+tags: YouTube Shorts; Monetization; Partner Program; Revenue Share; RPM; Creators
+alt: Four-stage Shorts monetization from eligibility to views, ad pool and revenue share payout
+badge: SHORTS INCOME
+t1: YouTube Shorts
+t2: Monetization Explained
+s1: Shorts earn from a shared ad pool, so eligibility and view quality decide
+s2: payouts.
+card: Eligible|YPP|Subs|Views|Rules
+card: Pool|Ad revenue|Music|Share|Views
+card: Earnings|RPM|Low|Variable|Grow
+dt: How Shorts Pay
+dsub: Join the program, earn qualifying views, share the pool and get paid
+step: 1. Join|Meet Partner Program|subscriber and view tiers|YPP
+step: 2. Views|Shorts views count toward|the threshold|Count
+step: 3. Pool|Ad revenue is pooled and|music costs removed|Share
+step: 4. Paid|Creators get a share by|their views|Payout
+take: Shorts income is a share of a pool, so it is smaller per view than long videos and depends on views, audience region and music.
+desc: Many creators expect Shorts to pay like long videos and are surprised by tiny earnings. This guide explains the YouTube Partner Program tiers for Shorts, how qualifying views and watch hours are counted, how Shorts ad revenue is pooled and shared, why music and region change the payout, what RPM means, how Shorts differ from long form monetization, which content gets demonetized, and practical ways to turn Shorts views into subscribers, long videos, and other income sources.
+exc: Shorts can bring huge views and modest earnings. This article explains the program requirements in plain language, how the revenue pool works, why RPM is low, what causes demonetization and how to build income beyond ads using long videos, memberships, affiliate links and products.
+---
+**YouTube Shorts** earn through the **Partner Program**. Creators must meet the **subscriber and view thresholds**, and revenue comes from a **shared ad pool** after **music licensing costs**, split by **share of Shorts views**. **RPM is low** compared with long videos and varies with **audience country**. Use Shorts to **grow subscribers** and **drive viewers to long videos** and other income.
+## Partner Program Tiers
+There are lower tiers for fan funding features and a higher tier for ad revenue. Requirements include a number of subscribers and either public watch hours on long videos or a number of public Shorts views in the last ninety days. Check current numbers in Studio, since they change.
+| Tier | Unlocks |
+| Entry tier | Fan funding features |
+| Full tier | Ad revenue share |
+## Where to Check Eligibility
+Open YouTube Studio, then earn. You will see progress bars for subscribers and views or hours, and any policy issues. Apply once thresholds are met, and wait for review. See [[social:youtube-monetization-rejected-reused-content-appeal-guide|if monetization is rejected]].
+## How the Revenue Pool Works
+Ads between Shorts generate revenue. YouTube puts that into a pool, subtracts music licensing costs, then allocates a portion to creators according to their share of eligible views. Creators typically receive a fixed percentage of their allocated share.
+!fig Eligibility, views, pooled revenue and creator share.
+## Why RPM Is Low
+Many Shorts views per user, short ads and mixed countries lower average revenue per thousand views. Long videos with mid roll ads usually earn more per view.
+## Audience Country
+Views from countries with higher advertising rates earn more. Do not target by deception, but know that geography affects income.
+## Music and Licensed Content
+Using licensed music reduces the pool share. Original audio or music from the creator library can help. Copyright claims remove earnings. See [[social:instagram-reels-music-not-available-copyright-business-account-commercial-library-fix|commercial music rules]].
+## Original Content Requirement
+Reposting clips from others or reusing content without added value can lead to demonetization. Add commentary, transformation and creativity.
+## Advertiser Friendly Content
+Content with violence, hate or adult themes may earn little or none. Follow advertiser friendly guidelines.
+## Converting Shorts Views to Subscribers
+Include a clear call to subscribe, use series formats, pin comments and link related long videos. See [[social:youtube-studio-analytics-impressions-click-through-rate-average-view-duration-explained|reading analytics]].
+## Other Income Sources
+Channel memberships, Super Thanks, affiliate links, sponsorships, products and long form ads. Do not rely only on Shorts.
+## Payments and Taxes
+Link an AdSense account, verify identity and address and set up tax information. Payments occur monthly above a threshold.
+## Common Myths
+Shorts do not pay a fixed amount per view. Deleting Shorts does not reduce past earnings already paid.
+## A Worked Example
+A channel gets fifty million Shorts views in a quarter and earns a modest amount because of low RPM and music costs, but gains fifty thousand subscribers who watch long videos that earn more.
+## Common Mistakes
+Chasing views with reused clips, ignoring licensing and expecting fixed rates.
+## Related Guides
+See [[social:tiktok-live-gifts-coins-diamonds-payout-fees-withdrawal-eligibility-explained|TikTok creator payouts]] and [[social:youtube-handle-squatting-impersonation-phishing-comment-scams|channel safety]].
+???
+How are Shorts paid? :: From a shared ad pool split by views.
+What are the requirements? :: Subscriber and view thresholds in the Partner Program.
+Why is RPM low? :: Short ads, shared pool and music costs.
+Does music affect earnings? :: Yes, licensing reduces the pool.
+Can reused clips earn? :: Often not.
+Should I only post Shorts? :: Better to mix with long videos.
+
+=== social/x-premium-verification-blue-check-requirements-organizations-affiliates-fake-badge-scams
+title: X Premium and Verification Explained: Blue Check Requirements, Gold and Gray Checks, Boosts and Fake Badge Scams
+mt: X Premium Verification Explained: Blue, Gold and Gray Checks
+md: How X verification works: Premium plans, blue check eligibility, gold and gray checks, reply boost realities and how to avoid fake badge scams online.
+kw: x premium verification, blue check x twitter, x gold check organizations, x verified requirements, x premium reply boost, fake verified badge scam, x id verification
+tags: X Premium; Verification; Blue Check; Twitter; Organizations; Scams
+alt: Four-stage X verification flow from subscription to eligibility checks, badge and benefits
+badge: X VERIFIED
+t1: X Premium and
+t2: Verification Explained
+s1: Blue, gold and gray checks mean different things, and a badge no longer
+s2: proves fame.
+card: Blue|Premium|Phone|Active|Eligible
+card: Gold|Business|Org|Paid|Affiliates
+card: Gray|Government|Official|Public|Rules
+dt: How X Verification Works
+dsub: Subscribe, meet eligibility, get the badge and use the benefits
+step: 1. Plan|Subscribe to a Premium|plan on X|Pay
+step: 2. Check|Meet account age, phone|and activity rules|Eligible
+step: 3. Badge|Receive the check after|review|Verified
+step: 4. Use|Edit, longer posts and|boosted replies|Benefits
+take: A blue check now mostly shows a paid, phone verified subscription, so judge accounts by behaviour and context, not by the badge.
+desc: The checkmark on X used to signal identity, but today it mostly signals a paid subscription. This guide explains what each badge colour means, how X Premium eligibility works for account age, profile, and phone verification, what features and reply boosts you actually get, how organisations use gold checks and affiliate badges, how government accounts get gray checks, how to avoid fake badge and impersonation scams, and how to protect your account and decide whether Premium is worth paying for.
+exc: Many users buy Premium expecting reach or trust and are disappointed, while scammers copy badges to deceive. This article explains the different checks, requirements and benefits, gives honest expectations about reach, shows how to spot impersonation and gives a security checklist for verified accounts.
+---
+On **X**, a **blue check** usually means an account has an active **Premium subscription** and meets **eligibility rules** such as a **confirmed phone number** and **normal activity**. **Gold checks** mark **organisations** and **gray checks** mark **government and official accounts**. Premium adds features and **reply prominence**, but **not guaranteed reach**. Scammers copy badges, so **check the handle** and **never pay for fake verification**.
+## What Each Badge Means
+Blue shows a subscribed individual or business account. Gold shows a verified organisation. Gray shows a government or multilateral account. Affiliate badges show a small logo for people linked to an organisation.
+| Badge | Typical meaning |
+| Blue | Premium subscriber |
+| Gold | Verified organisation |
+| Gray | Government or official |
+| Small logo | Affiliated account |
+## Requirements for Blue
+Accounts need a profile photo and name, to be active within recent months, to have a confirmed phone number and to follow platform rules. Accounts that look deceptive or misleading may be denied. Requirements can change, so check settings.
+## How to Subscribe
+Open the premium option in the menu, choose a plan and pay through the app store or the web. After payment, review may take hours to days. See [[social:x-twitter-account-suspended-locked-appeal-reinstatement-guide|account locks and appeals]].
+## Phone and ID Verification
+Phone confirmation is common. Some features may ask for ID verification through a partner. Share documents only through official screens. See [[social:linkedin-identity-verification-clear-persona-biometric-data-retention|how identity checks keep data]].
+!fig Subscribe, meet checks, get the badge and use the features.
+## Benefits and Limits
+Premium offers editing posts, longer posts, fewer ads in some plans, bookmark folders and priority in replies. Priority does not guarantee that posts go viral.
+## Reply Boost and Reach
+Replies from verified accounts may appear higher in conversations. Reach still depends on content quality and audience. Paying does not remove rules.
+## Gold Checks and Organisations
+Businesses apply through a verified organisations programme with higher fees, and can add affiliate badges for employees or brands. Review the requirements and the cost before committing.
+## Gray Checks
+Government and multilateral accounts receive gray checks after review. They help the public identify official sources.
+## Impersonation and Parody
+Impersonators may buy a check and copy a name. Always read the handle, join date and posting history. Parody accounts must label themselves. See [[social:report-fake-account-impersonating-you-instagram-facebook-x-linkedin|reporting impersonation]].
+## Fake Badge Scams
+Messages offering verification for a fee, apps that promise a blue tick or links that ask for your login are scams. Only the official premium page grants a badge.
+## Security for Verified Accounts
+Verified accounts attract attackers. Use a strong password, two factor with a key or app and review sessions. See [[social:x-twitter-two-factor-hardware-key-dm-encryption-privacy-audit|two factor and privacy audit]].
+## Data and Training Settings
+Review privacy and data settings, including opt outs for AI training. See [[social:twitter-x-data-licensing-grok-ai-training-opt-out-guide|data licensing opt out]].
+## Is Premium Worth It
+It may help creators who want editing and monetisation tools. If you only want status, the value is limited.
+## A Worked Example
+A freelancer subscribes, confirms a phone, receives the badge and uses edit and longer posts, but sees little change in reach until they improve content.
+## Common Mistakes
+Trusting badges blindly, buying from third parties and ignoring account security.
+## Related Guides
+See [[social:x-twitter-search-suggestion-ban-reply-deboosting-explained-check-and-recover|reply deboosting explained]] and [[social:detecting-fake-social-media-accounts-bot-farms-analysis|spotting fake accounts]].
+???
+What does a blue check mean now? :: A paid subscription and basic eligibility.
+Do gold checks differ? :: They mark organisations.
+Does Premium guarantee reach? :: No.
+Can I buy a badge elsewhere? :: No, that is a scam.
+Is phone confirmation required? :: Usually.
+Can badges be removed? :: Yes, if rules are broken or payment stops.

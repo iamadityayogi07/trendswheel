@@ -1,0 +1,191 @@
+=== how-to/how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig
+desc+: Practical steps included for laptops and desktops alike.
+exc+: It also explains Device Manager signs, driver sources, services, network reset, BIOS and power settings and USB adapter options, so you restore Wi-Fi without guessing or reinstalling Windows.
+lead+: Device Manager signs, driver sources and a USB adapter fallback follow so you restore Wi-Fi quickly.
+## Reading Device Manager Like a Technician
+Open Device Manager and expand Network adapters. A healthy Wi-Fi card appears with a name that includes wireless, Wi-Fi or the chipset maker, such as Intel, Realtek, MediaTek or Qualcomm. A down arrow icon means the adapter is disabled. A yellow triangle means the driver has an error, and the properties page shows a code and message. If you see only Ethernet and virtual adapters, the Wi-Fi card may be missing from the system, either because the BIOS has disabled it, the card is not seated, the driver store is damaged or the card has failed. Also expand Other devices, where an unknown device or network controller without a driver may appear. Right click and check its properties and hardware IDs, which help you find the correct driver.
+## Finding the Correct Driver Safely
+Use another device or an Ethernet cable to visit your laptop or motherboard maker's support page, enter the exact model and download the wireless LAN driver for Windows 11. Copy it to the problem computer with a USB drive and install it. If you only know the chipset, use the maker of the chipset. Avoid driver download sites that bundle extra programs. If Windows Update offers an optional driver update for the wireless adapter, you can install it from Settings, Windows Update, Advanced options, Optional updates. After installing, restart and check Device Manager again.
+## Starting the WLAN AutoConfig Service and Related Services
+Press Windows and R, type services.msc and open the list. Find WLAN AutoConfig, double click it, set Startup type to Automatic and press Start. Also check Network List Service, Network Location Awareness and Remote Procedure Call, which should be running. If the WLAN service is missing from the list, Windows features may be damaged, which happens with some slimmed down Windows installs, and you may need to repair the system with the system file checker and the deployment servicing tools or perform an in place repair install. Without the service, Wi-Fi settings cannot appear.
+## Network Reset and What It Changes
+Network reset in Windows removes and reinstalls network adapters and resets networking components to defaults. It deletes saved Wi-Fi passwords and VPN profiles, so note them first. Open Settings, Network and internet, Advanced network settings, Network reset and confirm. The computer restarts. After the reset, Windows rediscovers adapters and you reconnect to Wi-Fi. This fixes many cases where the stack is corrupted. If the adapter still does not appear, the problem is probably the driver or hardware.
+## BIOS, Power and Fast Startup Settings
+Enter the BIOS setup and check for settings called wireless LAN, WLAN, Wi-Fi or onboard devices, and enable them. Update the BIOS only if the manufacturer lists fixes for wireless problems. In Windows, disable fast startup for a test, which sometimes leaves adapters in a bad state. Check that power management for the adapter does not turn it off, and use the balanced or high performance plan. After a full shutdown and a power drain, test again.
+## USB Wi-Fi Adapters and Hardware Repair
+If the internal card has failed or is not detected after all steps, a USB Wi-Fi adapter is an inexpensive way to restore connectivity. Choose one with Windows 11 support and good reviews, install the driver, and place it with a short cable for better signal. A technician can reseat or replace the internal M.2 card, which is often inexpensive. Check warranty first. Do not open a laptop that is under warranty without checking terms.
+=== how-to/how-to-fix-slow-android-phone-lag-after-update-storage-animations-background-apps-developer-options
+desc+: Safe tuning steps included for beginners.
+exc+: It also explains storage, app load, background limits, animation settings, updates, malware checks, battery effects and when to reset or replace, so you speed the phone up safely.
+lead+: Storage, app load, background limits and safe settings follow so you speed the phone up safely.
+## Check Storage and Free Space the Right Way
+Open Settings, Storage and look at the breakdown by apps, images, videos, audio, files and system. Aim to keep at least fifteen percent free, because flash storage slows when nearly full and apps need room for temporary files. Back up photos and videos to a computer or cloud service, then delete them from the phone. Remove apps you have not used in months. Clear download folders, large chat media and old offline maps. Check duplicate files. Avoid so called cleaner apps, which often show ads and sometimes harm performance. Use the built in files app or storage manager instead.
+## Finding Apps That Slow the Phone
+Look at which apps use the most memory, battery and background data. Social media, video and shopping apps often run services. Games may keep running parts in the background. If one app causes trouble, clear its cache, update it, restrict background use or replace it with a lighter web version. Restart the phone to clear memory. If you installed apps from outside the store, remove those that you do not trust. Use safe mode to test whether third party apps are the cause, by holding the power button, then pressing and holding Power off until safe mode appears.
+## Animation Scale and Developer Options
+Enable Developer options by tapping the build number seven times in About phone. In Developer options, find Window animation scale, Transition animation scale and Animator duration scale and set them to point five or off. This makes the interface feel faster because transitions are shorter. Do not change other developer options unless you understand them. Background process limits can cause apps to reload and may harm usability. Turn Developer options off after you finish if you prefer.
+## Updates, Compatibility and Support Lifecycles
+Install system updates and app updates, since they include performance fixes. If your phone no longer receives updates, new apps may run poorly. Check the manufacturer's support policy. Update the Android System WebView and Chrome, which many apps use. After a major update, the phone may be slow for a day or two while it optimises apps. Leave it charging and connected to Wi-Fi overnight, and check again.
+## Battery Health, Heat and Throttling
+A worn battery can cause sudden shutdowns and the phone may throttle performance to protect it. Check battery health in the settings or with a diagnostic tool. Heat also slows the phone. Remove thick cases when gaming or charging, avoid direct sun and close heavy apps. Replace the battery if capacity is low, which is often cheaper than buying a new phone and can restore smoothness.
+## When to Reset or Replace the Phone
+If the phone is still slow after clearing space, removing apps and updating, back up your data and factory reset, then restore only essential apps and test. If it is fast after reset and slows when you reinstall everything, specific apps are the cause. If it is slow even after reset, the hardware may be too old or the storage may be failing. Consider a replacement battery or a new phone with enough memory and storage, and choose models with long update support.
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+desc+: Memory pressure checks included for older models.
+exc+: It also explains memory pressure, login items, storage, browser load, indexing, safe mode, diagnostics and hardware limits, so you speed up your Mac without risky cleaner apps.
+lead+: Memory pressure, login items, storage checks and safe mode steps follow so you speed up your Mac safely.
+## Understanding Activity Monitor in Depth
+On the CPU tab, sort by percent CPU and watch for processes that stay high, such as a browser helper, a backup tool or a stuck app. The system tasks kernel_task may rise to cool the Mac, which signals heat or a blocked fan, not a problem by itself. On the Memory tab, look at memory pressure, swap used and compressed memory. High swap with red pressure means the Mac needs less open software or more memory. On the Energy tab, apps with high impact drain battery and cause fan noise. On the Disk tab, look for heavy writes, which indicate indexing or backups. Take note of the app names before quitting them.
+## Login Items, Launch Agents and Background Helpers
+Open System Settings, General, Login Items, and remove apps that start at sign in but are not needed. In the same panel, review Allow in the Background and turn off helpers you do not use. Some apps install launch agents that run constantly. Uninstall unused apps with their official uninstaller or by removing them properly, so helpers do not remain. Restart the Mac and note how fast it starts. Fewer startup items mean faster sign in and more free memory.
+## Storage, System Data and Purgeable Space
+A Mac with less than ten percent free storage slows down because it needs space for swap and caches. Open Storage settings and review recommendations. Move photos and videos to external storage, empty the trash, remove old downloads and delete unused apps. System data can grow large because of snapshots, caches and logs. Be careful with manual deletion, and prefer official tools. After cleaning, restart. If you use cloud storage, optimise local space but keep important files available offline.
+## Browser Tabs, Extensions and Heavy Websites
+Browsers are often the biggest memory user. Close tabs you do not need, use bookmarks, enable tab sleeping and remove extensions. Check the browser's own task manager to find heavy tabs. Websites with many ads and videos use more power, so a content blocker can help. Keep the browser updated. If one profile is slow, create a new one.
+## Spotlight, Photos and Backups Running in the Background
+After updates or when you add many files, Spotlight, Photos analysis and Time Machine may run for hours and slow the Mac. Leave the Mac plugged in and let them finish. Check the Activity Monitor for mds and photoanalysisd. If a backup is stuck, restart it. Do not interrupt these processes repeatedly, since they restart from scratch. Once completed, performance returns.
+## Safe Mode, Diagnostics and When to Upgrade
+Start in safe mode to clear caches and disable extensions, then restart normally and test. Run Apple Diagnostics to check hardware, and check battery health on laptops. Older Macs with spinning disks improve greatly with a solid state drive if upgradeable. Many newer Macs have fixed memory and storage, so choose a model with enough memory when you buy. When macOS no longer supports your model, consider running a supported browser and keeping the system secure or replacing the machine.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+desc+: Microphone and app tips included for meetings.
+exc+: It also explains profiles, output and microphone choices, app settings, drivers, interference and codec limits, so music and calls sound as good as your headphones allow.
+lead+: Profiles, output and microphone choices and app settings follow so music and calls sound clear.
+## Why Hands-Free Mode Sounds Bad
+Bluetooth classic splits audio into profiles. A2DP is designed for high quality one way audio such as music. The hands-free profile is designed for calls, with a small bandwidth for both speaking and listening at the same time, which results in narrow band mono audio with low quality. When an app opens the headset microphone, Windows may switch the headphones from A2DP to hands-free, which makes music sound like a phone call. This is a limit of the technology, not a fault of your headphones. Newer Bluetooth LE Audio and some codecs improve call quality, but support depends on both the headset and the computer.
+## Selecting the Right Devices in Settings
+Open Settings, System, Sound. Under Output, you may see two entries for the same headphones: one labelled stereo and one labelled hands-free. Choose the stereo entry for music and video. Under Input, choose a different microphone, such as the built in laptop microphone, a webcam microphone or a USB microphone. In the volume mixer, you can set the output and input device for each app. This keeps the headset in stereo mode while still letting you speak. Test by playing music while a meeting app is open.
+## Disabling the Hands-Free Device Entirely
+If you never need the headset microphone on this computer, open the classic sound control panel, find the hands-free audio device for the headphones on the playback and recording tabs, and disable it. You can also open Devices and Printers, right click the headphones, choose properties, services, and untick the hands-free telephony service. This forces Windows to use only the stereo profile. If you need to use the microphone later, you can re enable the service. Changes may require reconnecting the headphones.
+## Meeting Apps, Game Chat and Browser Behaviour
+Meeting apps default to the system headset and may switch profiles. Open the app's audio settings and choose the speakers and microphone separately. Turn off automatic device switching if available. In browsers, choose the microphone at the permission prompt. For game chat, select the microphone from the game or chat app settings. If quality still drops during calls, accept the lower quality or use a wired headset or a USB headset for calls.
+## Drivers, Adapters and Interference
+Update the Bluetooth driver from the computer maker and install Windows updates. Use a good USB Bluetooth adapter if the built in one is weak, placed on a short cable away from USB three devices. Keep the headphones within a few metres and avoid obstacles. Interference from Wi-Fi routers and other wireless devices causes dropouts and lower quality. Restart the adapter by toggling Bluetooth. If problems started after an update, roll back the driver.
+## Codecs, LE Audio and Choosing Better Headphones
+Common codecs include SBC, AAC and aptX. Windows supports several, and the quality depends on what both sides support. LE Audio with the LC3 codec improves quality at low bitrates and supports better two way audio, but needs compatible hardware. If you use headphones for calls often, choose models with good microphones and multipoint support, or use a separate USB microphone or wired headset. Read reviews that test call quality, not only music.
+=== how-to/how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig
+exc+: Clear tests separate software faults from hardware faults in minutes today.
+lead+: Clear tests separate software faults from hardware faults quickly.
+## Worked Example: Wi-Fi Vanished After an Update
+A student turns on a laptop after a Windows update and finds no Wi-Fi tile. Airplane mode is off and the function key does nothing. Device Manager shows no wireless adapter, only Ethernet. They connect a phone by USB for tethering, open the maker's support page and download the wireless driver for the exact model. After installing and restarting, the adapter appears with a working Wi-Fi tile. They also disable fast startup and keep a copy of the driver on a USB drive. A week later, after another update, the adapter disappears again, so they use the saved driver and set Windows to avoid automatically replacing it. The lesson is to keep a local copy of key drivers and to note the model and chipset in a text file.
+## Dual Boot, Virtual Machines and Special Cases
+On dual boot systems, a Linux driver or power state may leave the card in a bad state for Windows. Do a full shutdown, hold the power button, remove power for a minute and start again. On virtual machines, Wi-Fi is provided by the host as a virtual Ethernet connection, so there is no wireless adapter inside the guest, and this is normal. On desktops, a missing card may be a slot problem, an antenna unplugged or a case without a card. Check that the antenna cables are attached, since poor signal can mimic a missing adapter.
+## Router, Network and Account Side Checks
+If the adapter appears but you see no networks, the problem may be the router, the band or the region setting. Check that other devices see the network, that the router uses a channel supported by your region and adapter, and that the network is not hidden. Move closer, restart the router and test the five gigahertz and two point four gigahertz bands. If your adapter is old, it may not support newer security settings such as WPA3 only mode. Set the router to mixed mode.
+## Preventing Wi-Fi Disappearing in the Future
+Keep a backup of working network drivers. Create a restore point before large updates. Avoid driver updater tools. Check optional updates once a month. Keep the BIOS updated if it is stable. Do not force shutdown during updates. Keep the laptop cool and clean, because heat damages cards over time.
+=== how-to/how-to-fix-slow-android-phone-lag-after-update-storage-animations-background-apps-developer-options
+desc+: Safe tuning steps included for beginners, with clear explanations.
+exc+: Clear checks show whether storage, apps, software or hardware cause the slowdown today.
+lead+: Clear checks show whether storage, apps or hardware cause the slowdown.
+## Worked Example: A Three Year Old Phone Made Usable Again
+A phone with sixty four gigabytes of storage becomes slow and stutters when switching apps. Storage shows three percent free because of videos and chat media. The owner backs up photos to a computer, deletes large chat media, removes twenty unused apps and clears caches, freeing twenty gigabytes. They update the system, the browser and WebView, set animation scales to point five and restrict two social apps in the background. The phone feels responsive again. A few months later the battery drains quickly, so they replace the battery at an authorised centre, and the phone lasts another year. The steps cost little and avoid buying a new phone.
+## Launchers, Widgets, Wallpapers and Visual Effects
+Heavy launchers with many animations, live wallpapers and widgets that refresh constantly can slow older phones. Use a simple wallpaper, limit widgets to a few useful ones and avoid effects. If you use a custom launcher, update it or return to the default. Turn off transparency and blur effects if your phone offers such options. These small changes reduce the load on the graphics system and memory.
+## Network and Browser Slowness Mistaken for Phone Slowness
+Sometimes the phone seems slow because websites and apps wait for slow internet. Test on another network, restart the router, clear browser data and check whether the problem exists on another device. Disable data saver modes that interfere with loading. If the browser is slow, try another browser, update it and reduce open tabs and extensions. Use lighter websites or app versions when the network is weak.
+## Gaming, Video and Camera Heavy Use
+Games and video recording use a lot of memory, graphics and storage. Close other apps before gaming, lower the graphics settings, record at a lower resolution if the phone struggles and keep the phone cool. Save recordings to an external card or cloud and clear them often. Use game mode features that limit notifications. Avoid charging while gaming, which adds heat.
+## Security, Privacy and Slowness
+Malicious apps and adware can slow a phone, show pop ups and drain battery. Review app permissions, remove unknown device administrators and apps with accessibility access, and scan with Play Protect. Do not install apps from unknown sources. Change passwords if you suspect a compromise. Reset the phone if you cannot remove the cause, and restore only apps from official stores.
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+desc+: Safe checks included, along with upgrade advice for older Macs.
+exc+: Clear checks show whether apps, storage, memory or hardware cause the slowdown today.
+lead+: Clear checks show whether apps, storage or memory cause the slowdown.
+## Worked Example: A Four Year Old MacBook Feels New Again
+A MacBook becomes slow and the fans spin constantly. Activity Monitor shows a browser using most of the memory with sixty tabs open, memory pressure in the red and a backup tool using the processor. The owner closes tabs, removes six extensions, quits the backup tool during work, removes eight login items and frees thirty gigabytes of storage by moving old videos to an external drive. After a restart, memory pressure stays green and the fans quiet down. They also clean the vents, update macOS and schedule backups for the evening. The Mac stays responsive without any paid cleaning tool.
+## Heat, Fans and Thermal Throttling
+A hot Mac slows itself to protect components. Keep vents clear, use the laptop on a hard surface, avoid direct sun and close heavy apps. If the fans run loudly at idle, check Activity Monitor for runaway processes. Reset the system management controller on supported Intel Macs, following Apple's instructions. Dust inside older Macs can be cleaned by a technician. External monitors and docks add load, so check graphics usage.
+## Resetting Settings and Reinstalling macOS Safely
+If nothing helps, back up with Time Machine, create a new user account to test whether the problem is in your account, and if the new account is fast, migrate your data. As a last step, erase and reinstall macOS using recovery, then restore only needed files and apps. Do not restore everything blindly, because old clutter returns. Keep your Apple account details ready and sign out of services before erasing.
+## Security and Unwanted Software
+Adware and unwanted extensions slow browsers and change settings. Check Profiles in settings for unknown management profiles, review login items and extensions and remove anything unfamiliar. Install apps from trusted sources only. Keep Gatekeeper on and update macOS. For related problems, see [[how-to:how-to-fix-macos-cannot-verify-developer-unidentified-app-gatekeeper|Gatekeeper warnings]].
+## Choosing Hardware That Stays Fast
+For new purchases, choose enough memory for your work, at least sixteen gigabytes for heavy multitasking, and enough storage so that you stay below eighty percent usage. Check how long the model will receive updates. For older Intel Macs, consider lighter software and browsers, and avoid heavy visual effects.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+exc+: Clear steps show how to separate music from call quality problems today.
+lead+: Clear steps show how to separate music from calls.
+## Worked Example: Music Turns Tinny During a Meeting
+A remote worker listens to music in stereo, then joins a video meeting. The sound turns thin and mono, because the meeting app opened the headset microphone and Windows switched to hands-free mode. They open sound settings, choose the laptop microphone as the input for the meeting app and keep the headphones as the speaker output. The headphones stay in stereo and the music or meeting sounds clear. They also set the default communication device in the classic sound panel to the laptop microphone so that new apps behave the same. For important calls, they use a small USB microphone, which gives better voice quality than the built in one.
+## Fixing One Side, Low Volume and Delay
+If one side is silent, check the balance setting, clean the headphones and re pair. If the volume is very low, disable absolute volume in the registry only if you are comfortable with advanced settings, or update drivers, since low volume is a known issue on some adapters. If audio is delayed in videos, choose a player with audio delay adjustment, or use low latency codecs and a better adapter.
+## Multiple Devices, Multipoint and Switching
+Headphones that connect to a phone and a computer may switch unpredictably. Turn off Bluetooth on the device you are not using or use the headphones' multipoint settings. Remove old pairings you do not use. Update the headphone firmware through the manufacturer's app, which often fixes switching and quality problems.
+## Gaming and Streaming Considerations
+Gamers who need voice chat can use a wireless headset with its own USB dongle, which handles stereo and microphone together at low latency, instead of classic Bluetooth. Streamers can use a separate microphone and headphones. Check the game's audio settings and the chat app settings to avoid duplicate devices.
+## Privacy and Security Notes
+Disable Bluetooth when not in use, remove old devices and keep drivers updated. Do not pair in public places with unknown devices. Check microphone permissions in privacy settings so that only chosen apps can use the microphone. See [[how-to:how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix|AirPods connection fixes]] for related pairing steps on iPhone.
+=== how-to/how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig
+exc+: Examples help beginners.
+lead+: Test calmly today.
+## Questions to Ask Before You Start
+Did the problem start after an update, a driver change, a fall or a spill? Does the adapter show in Device Manager? Does an Ethernet cable work? Can the phone hotspot be used to download drivers? Is the computer under warranty? Are you using a managed work computer that restricts changes? The answers decide whether to use software fixes, a temporary adapter or a repair. Write them down, and do not open the laptop if it is under warranty.
+## Using System Restore and Rolling Back Updates
+If the problem began after an update, use System Restore to return to a point before it, or uninstall the latest quality update from Settings, Windows Update, Update history. Roll back the driver from the adapter's properties if the button is available. After restoring, pause updates for a short time, then install the update again once the driver issue is fixed. Make a restore point before changes.
+## Command Line Checks for Advanced Users
+Open a terminal as administrator and list network interfaces and wireless drivers with the built in network shell. If it reports that the wireless service is not running, start the service. Run the system file checker and the deployment image servicing tool to repair Windows. Check the event log for errors about the adapter, which may point to a firmware or driver fault. Record error codes for support.
+## Working Without Wi-Fi While You Fix It
+Use Ethernet, a phone with USB tethering or a USB adapter. Download drivers on another computer and copy them. Keep important files backed up offline. Once Wi-Fi works again, update Windows and the drivers, reconnect to your networks and confirm that the connection is stable.
+=== how-to/how-to-fix-slow-android-phone-lag-after-update-storage-animations-background-apps-developer-options
+## Questions to Ask Before You Start
+When did the slowness begin? Did it follow an update, a new app, a drop or a full storage warning? Is it slow in every app or only some? Is the phone hot? Does it restart randomly? Has the battery changed? These answers point to storage, apps, software or hardware. Make a short list and note changes you make so you can undo them if needed.
+## Habits That Keep an Android Phone Fast
+Restart weekly, keep storage free, update apps, remove those you do not use, avoid installing many similar apps, use lite versions where possible, limit widgets and avoid cheap chargers that cause heat. Review app permissions every few months. Back up your data regularly so that a reset is painless. A few small habits keep a phone smooth for years.
+## Using Built In Maintenance Tools
+Many phones include device care or maintenance features that check storage, memory and battery. Use them to find problems, but treat optimisation buttons with caution, since forcing apps to close can cause them to restart and use more energy. Use the diagnostics to check hardware such as sensors, touch and battery. Share the results with the service centre if you need repairs.
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+exc+: Examples help beginners.
+## Questions to Ask Before You Start
+Is the Mac slow all the time or at certain times? Did it start after an update? Is storage almost full? Is it an older model? Does it get hot? Does it happen in one app only? These questions separate software issues from hardware limits. Write down what you see in Activity Monitor and what you try. Take a backup before any major step.
+## Keeping a Mac Healthy Long Term
+Restart weekly, update macOS and apps, keep storage free, review login items quarterly, use a modern browser with fewer extensions and clean vents on older machines. Replace the battery if it is weak. Back up with Time Machine. These habits keep performance steady and make problems easier to diagnose when they appear.
+## Using Another User Account to Test
+Create a new administrator account in System Settings, sign in and test the same actions. If the new account is fast, the problem is in your user settings, extensions or login items. Move your files gradually to the new account or clean the old one. If the new account is also slow, the cause is system wide, such as storage, heat or hardware.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+exc+: Examples help beginners.
+## Questions to Ask Before You Start
+Does the sound turn bad only when a call app opens? Does the headset work well on a phone? Are there two entries for the same device in sound settings? Did a driver update happen recently? Is the headset close to the computer? The answers tell you whether to fix the profile, the driver or the headset. Test with another pair of headphones to compare.
+## Keeping Headphones and Adapters Healthy
+Charge the headphones regularly, keep firmware updated, clean the ear pads and microphone mesh, avoid extreme temperatures and store them in a case. For adapters, avoid bending the connector and keep them away from heat. Replace headphones whose battery or microphone has failed.
+## Settings You Should Not Change Blindly
+Avoid editing the registry or disabling system services unless you follow trusted instructions and have a backup. Do not install unknown driver packs. Avoid enabling exclusive mode and enhancements without testing, since they may cause crackling. Make small changes and keep notes so that you can undo them.
+=== how-to/how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig
+exc+: Tips included.
+## Quick Checklist
+Airplane mode off, key pressed, restart, Device Manager checked, driver reinstalled, WLAN service started, network reset, BIOS checked and a USB adapter ready. Work down the list and note the result of each step.
+=== how-to/how-to-fix-slow-android-phone-lag-after-update-storage-animations-background-apps-developer-options
+## Backing Up Before You Change Anything
+Back up photos, contacts, messages and app data before clearing storage or resetting. Use the built in backup, a cloud account you trust or a computer. Check that the backup finished and that you can open a few files. Keep the backup until the phone works well for a week. Write down important accounts and two step verification methods so that you can sign in again after a reset. If you use banking apps, check how to move them to a new setup safely. Preparation turns a reset from a risk into a routine step, and it gives you confidence to remove clutter without fear of losing memories.
+## Final Advice
+Measure, clean, update, tune and only then reset. Most slow phones recover without any spending.
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+exc+: Tips for older Macs included.
+## Backing Up Before You Reset Anything
+Use Time Machine or another backup and check that it completes. Keep a second copy of critical files in cloud or external storage. Before erasing, sign out of iCloud, Messages and other services, and deauthorise apps that limit devices. After reinstalling, restore only what you need and test performance before restoring everything. A clean start with a backup is safe and often the fastest way to fix deep software problems. Write down licences and settings for professional apps, since you may need them after reinstalling. Test the backup by opening several files from it.
+## Final Advice
+Measure first, remove clutter, update, test in safe mode and upgrade only when needed.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+exc+: Tips for meetings included.
+## Quick Checklist
+Choose stereo output, choose another microphone, disable hands-free if you do not need it, update drivers, remove and pair again, reduce interference and test with another device. Keep notes of the settings that work.
+## Choosing Equipment for Calls
+For frequent meetings, pair headphones with a good desk microphone, or use a headset that comes with its own USB receiver. Wired headsets avoid profile switching entirely. For travel, choose headphones with good noise reduction on the microphone. Test your setup before important calls and keep a backup option ready.
+=== how-to/how-to-fix-slow-android-phone-lag-after-update-storage-animations-background-apps-developer-options
+## Signs the Hardware Is the Limit
+If apps close when opened, the phone shuts down at fifty percent battery, the screen is unresponsive even after a reset or storage reports errors, hardware is at fault. Visit a service centre, compare the repair price with a new phone and choose a model with long support. Recycle the old phone responsibly after wiping it.
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+## Using Energy Settings and Low Power Mode Wisely
+Low Power Mode reduces performance to save battery, so turn it off when you need speed. Check energy settings for automatic graphics switching and display brightness. On laptops, plug in when doing heavy work. Update firmware via macOS updates. These small choices change how quickly the machine feels during daily work, and they cost nothing to try.
+## Learning From Patterns
+Note when the Mac slows: after waking, after opening a specific app or when the battery is low. Patterns reveal causes faster than guessing. Keep a small log for a week and compare with Activity Monitor readings.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+## Testing Your Setup in Two Minutes
+Play a stereo music track and listen for separated left and right sounds. Open a meeting app test call and speak, then check how your voice sounds on the recording. Switch devices between the headset and laptop microphone and compare. Ask a colleague for feedback. Adjust until both music and calls sound acceptable, then save your settings in a note for next time. Repeat after major updates, since Windows may change default devices without warning. A short test before every important meeting avoids last minute surprises and gives you confidence that people can hear you clearly.
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+## Asking for Help Effectively
+Share the model, macOS version, free storage, memory pressure colour and the top processes. Describe what you tried. This helps technicians and communities give precise advice instead of generic tips.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+## Asking for Help Effectively
+Share the headphone model, Windows version, adapter type and the apps involved. Describe exactly when the sound changes and what you tried.
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+## Last Reminder
+Stereo for music, another microphone for talking.

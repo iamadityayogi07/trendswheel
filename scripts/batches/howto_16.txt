@@ -1,0 +1,285 @@
+=== how-to/how-to-update-address-in-aadhaar-online-myaadhaar-documents-fee-status-rejected-fix
+title: How to Update Your Address in Aadhaar Online: myAadhaar Steps, Accepted Documents, Fee, Status Tracking and Rejection Fixes
+mt: Update Address in Aadhaar Online: Steps, Documents, Status
+md: Update your Aadhaar address online on myAadhaar: documents, steps, fee, status tracking, linked mobile needs, rejection fixes and safety tips against fakes.
+kw: update aadhaar address online, myaadhaar address update, aadhaar address change documents, aadhaar update status, aadhaar update rejected, aadhaar address proof
+tags: Aadhaar; Address Update; myAadhaar; UIDAI; Documents; India
+alt: Four-stage Aadhaar address update from login to documents, payment and status tracking
+badge: AADHAAR ADDRESS
+t1: Update Aadhaar
+t2: Address Online
+s1: Sign in with OTP, upload valid proof, pay any fee and track the update
+s2: request number.
+card: Login|OTP|Mobile|Portal|Secure
+card: Documents|Proof|Clear|Valid|Scan
+card: Status|Track|URN|Result|Fix
+dt: The Online Address Update Path
+dsub: Sign in, choose the address update, upload proof, submit and track status
+step: 1. Sign in|Use Aadhaar number and|OTP on linked mobile|OTP
+step: 2. Choose|Select address update and|enter new address|Form
+step: 3. Upload|Add a valid proof in|clear scan|Proof
+step: 4. Track|Save the request number|and check status|Status
+take: Use only the official portal, keep a linked mobile number and a clear valid proof, and never pay middlemen or share OTPs.
+desc: Moving to a new city often means updating the address in Aadhaar, and the online process is quick when you prepare properly. This guide explains how to sign in to the official myAadhaar portal, what you need beforehand, how to choose and upload valid address proof, how to enter the new address correctly, any fee and payment steps, how to track the request, why updates get rejected and how to fix them, what to do without a linked mobile number, and how to avoid fake agents and phishing sites.
+exc: A correct address in Aadhaar saves trouble with banks, SIM cards and subsidies. This article explains the preparation, portal steps, valid documents, fee and tracking, common rejection reasons and fixes, options without a linked mobile number and the safety rules that keep your identity secure.
+---
+To **update your Aadhaar address online**, open the **official myAadhaar portal**, sign in with your **Aadhaar number and OTP** sent to your **linked mobile**, choose **address update**, enter the **new address**, upload a **valid proof document**, pay the **fee if shown**, save the **request number** and **track the status**. **Never share OTPs** or use unofficial sites. Rules and fees can change, so confirm on the official portal.
+## Before You Start
+Keep your Aadhaar number, the mobile number linked to Aadhaar, a valid proof of the new address and a clear scan or photo.
+| Item | Why |
+| Linked mobile | OTP |
+| Address proof | Verification |
+| Clear scan | Avoid rejection |
+## Check the Official Portal
+Type the address of the official portal yourself, look for the secure lock sign and avoid links from messages. See [[how-to:how-to-protect-aadhaar-pan-bank-accounts-kyc-fraud-ckyc-freeze|protecting Aadhaar and PAN]].
+## Step 1: Sign In
+Enter your Aadhaar number, the captcha and the OTP. If you have no access to the linked mobile, you may need an enrolment centre visit.
+## Step 2: Choose Address Update
+Select the address update service, review the instructions and confirm that you want to continue.
+!fig Sign in, choose update, upload proof and track.
+## Step 3: Enter the New Address
+Fill house number, street, locality, district, state and postal code. Match your proof exactly.
+## Step 4: Upload a Valid Document
+Choose a supported proof from the portal's list. Documents must show your name and the new address, be clear and be within allowed formats and sizes. See [[how-to:how-to-secure-digilocker-account-mfa-security-pin|DigiLocker security]] for storing documents safely.
+## Step 5: Review, Pay and Submit
+Check every field. If a fee applies, pay only through the portal's official payment options. Save the request number.
+## Step 6: Track the Status
+Use the status option with your request number. Updates are normally processed in a few days, but timing varies.
+## Step 7: Download the Updated Aadhaar
+When approved, download the e-Aadhaar and consider a masked copy. See [[how-to:how-to-download-aadhaar-virtual-id-masked-aadhaar-lock-biometrics-safe|masked Aadhaar and Virtual ID]].
+## Why Updates Are Rejected
+Blurred documents, name mismatch, an old address document, a wrong postal code or unsupported file types cause rejection. Resubmit with corrections.
+## Without a Linked Mobile Number
+Visit an enrolment centre with documents. Carry originals.
+## Updating Other Details
+Name, date of birth and mobile number have separate rules and limits.
+## After the Update
+Update your address in bank accounts, SIM records and other services. See [[how-to:how-to-check-registered-sim-cards-on-your-aadhaar-tafcop|checking SIMs registered on your Aadhaar]].
+## Safety Rules
+Do not share OTPs, avoid agents who ask for extra money and ignore messages that threaten blocking. See [[tech:someone-got-your-aadhaar-number-misuse-lock-biometrics|what to do if someone misuses your number]].
+## A Worked Example
+A tenant moves cities, signs in with OTP, uploads a rental agreement that the portal accepts, saves the request number and receives approval in a few days.
+## Common Mistakes
+Using unclear scans, paying agents and using fake sites.
+## Related Guides
+See [[tech:aadhaar-authentication-ekyc-offline-xml-otp-biometric-how-verification-works|how Aadhaar verification works]] and [[how-to:how-to-e-verify-income-tax-return-itr-aadhaar-otp-net-banking-evc-not-working-fix|ITR e-verification with Aadhaar OTP]].
+???
+Is the update free? :: Check the portal for current fees.
+Do I need a linked mobile? :: For online updates, yes.
+Can I use any document? :: Only listed valid proofs.
+How long does it take? :: Often several days.
+Why was my request rejected? :: Unclear or mismatched documents.
+Can agents do it faster? :: Avoid them, use the official portal.
+
+=== how-to/how-to-check-pan-aadhaar-link-status-inoperative-pan-penalty-fix-mismatch-name-dob
+title: How to Check PAN Aadhaar Link Status and Fix an Inoperative PAN: Penalty, Name and Date of Birth Mismatch Solutions
+mt: Check PAN Aadhaar Link Status and Fix Inoperative PAN
+md: Check whether PAN is linked with Aadhaar, understand inoperative PAN, fees, name or date of birth mismatch fixes, status checks and fake link messages.
+kw: pan aadhaar link status, inoperative pan, pan aadhaar link penalty, pan aadhaar mismatch, link pan with aadhaar, pan not linked fix
+tags: PAN; Aadhaar; Income Tax; Inoperative PAN; Mismatch; India
+alt: Four-stage PAN Aadhaar link check from status lookup to fee payment, linking and verification
+badge: PAN AADHAAR LINK
+t1: PAN Aadhaar Link
+t2: Status and Fixes
+s1: Check status, pay any fee, correct mismatches and confirm the link on the
+s2: official portal.
+card: Status|Check|Linked|Inoperative|Portal
+card: Fee|Late|Challan|Wait|Official
+card: Mismatch|Name|DOB|Update|Fix
+dt: Checking and Fixing the Link
+dsub: Look up status, pay if required, correct mismatches and confirm
+step: 1. Check|Look up link status on|the official portal|Status
+step: 2. Pay|Pay any required fee|through official options|Fee
+step: 3. Link|Submit the link request|with PAN and Aadhaar|Link
+step: 4. Confirm|Recheck status after|processing|Verify
+take: Check status on the official income tax portal, fix name or date mismatches at the source and ignore messages asking for OTPs or links.
+desc: An inoperative PAN can block bank transactions, tax filing, and refunds, so it is worth checking the link with Aadhaar today. This guide explains how to check link status on the official income tax portal, what inoperative means, how any late fee and payment process works, how to link step by step, how to fix name, date of birth, and gender mismatches, what to do when the status stays pending, how it affects ITR and bank KYC, and how to avoid phishing messages that pretend to be tax alerts.
+exc: A small mismatch can leave your PAN inoperative. This article explains how to check status, understand penalties and deadlines, link step by step, correct name and date of birth differences in the right record, handle pending cases and recognise scam messages, with a checklist for tax and bank work.
+---
+To **check PAN Aadhaar link status**, use the **official income tax e-filing portal**, enter **PAN and Aadhaar** and read the message. If **inoperative**, pay any **required fee** through **official payment options**, submit the **link request**, and fix **name or date of birth mismatches** by correcting the **wrong record**. **Ignore SMS or links** that ask for **OTPs**. Rules and fees can change, so confirm on the official portal.
+## What Linking Does
+Linking connects your PAN with your Aadhaar identity so tax and bank systems can verify you. An unlinked PAN can become inoperative.
+| Status | Effect |
+| Linked | Normal use |
+| Inoperative | Services may be blocked |
+| Pending | Under validation |
+## Step 1: Check Status
+Open the official portal, choose the link status option and enter your details. Do not use a link from a message.
+## Step 2: Understand Inoperative PAN
+An inoperative PAN cannot be used for some transactions until it is reactivated by linking. Refunds and higher deduction may apply.
+## Step 3: Pay Any Fee
+If a fee applies, pay through the portal's payment option and keep the receipt. Wait for the payment status to update.
+!fig Check status, pay, link and confirm.
+## Step 4: Submit the Link Request
+Enter PAN, Aadhaar number and name as per Aadhaar, and verify with OTP. Save the acknowledgement.
+## Step 5: Confirm After Processing
+Recheck status after a few days. Processing time varies.
+## Fixing Name Mismatch
+The name must match closely. If Aadhaar has a spelling error, update Aadhaar. If PAN is wrong, apply for a PAN correction. See [[how-to:how-to-update-address-in-aadhaar-online-myaadhaar-documents-fee-status-rejected-fix|updating Aadhaar details]].
+## Fixing Date of Birth Mismatch
+A date of birth difference needs correction in the record that is wrong, with supporting documents.
+## Pending or Failed Link
+Wait, then retry. Check that the mobile is linked to Aadhaar for OTP.
+## Effect on ITR and Refunds
+An inoperative PAN may delay filing and refunds. See [[how-to:how-to-e-verify-income-tax-return-itr-aadhaar-otp-net-banking-evc-not-working-fix|ITR e-verification]].
+## Effect on Banks and KYC
+Banks may ask for updates. See [[how-to:how-to-protect-aadhaar-pan-bank-accounts-kyc-fraud-ckyc-freeze|KYC fraud protection]].
+## Scam Messages
+Fake alerts claim your PAN will be blocked and ask you to click a link. Do not click. Go to the official portal yourself. See [[how-to:how-to-enable-whatsapp-gpay-upi-screen-share-fraud-protections-india|UPI and messaging fraud protections]].
+## Keep Records Safely
+Store acknowledgements securely. See [[how-to:how-to-secure-digilocker-account-mfa-security-pin|DigiLocker security]].
+## A Worked Example
+A salaried person finds an inoperative status, pays the fee, links PAN and Aadhaar and checks status after three days.
+## Common Mistakes
+Using fake sites, ignoring mismatches and sharing OTPs.
+## Related Guides
+See [[tech:aadhaar-authentication-ekyc-offline-xml-otp-biometric-how-verification-works|Aadhaar verification explained]] and [[how-to:how-to-download-aadhaar-virtual-id-masked-aadhaar-lock-biometrics-safe|masked Aadhaar]].
+???
+How do I check link status? :: On the official income tax portal.
+What is inoperative PAN? :: A PAN that is not valid for some uses.
+Is there a fee? :: Check the portal for current rules.
+Why does link fail? :: Name or date mismatch.
+Can I link without OTP? :: You need a linked mobile.
+Are SMS links safe? :: No, avoid them.
+
+=== how-to/how-to-apply-passport-online-india-passport-seva-documents-appointment-police-verification-steps
+title: How to Apply for a Passport Online in India: Passport Seva Registration, Documents, Appointment, Fee and Police Verification Steps
+mt: Apply for a Passport Online India: Documents, Appointment, Fee
+md: Apply for an Indian passport online: register, fill the form, choose documents, pay, book an appointment, attend the PSK visit and track your status.
+kw: apply passport online india, passport seva, passport documents list, passport appointment, police verification passport, passport fee, passport status
+tags: Passport; Passport Seva; India; Documents; Appointment; Police Verification
+alt: Four-stage passport application from registration to form, appointment, visit and delivery
+badge: PASSPORT INDIA
+t1: Apply for a Passport
+t2: Online in India
+s1: Register, fill the form, pay, book an appointment and carry original
+s2: documents.
+card: Register|Portal|Account|Form|Details
+card: Appointment|Fee|Slot|Receipt|PSK
+card: Verify|Docs|Police|Status|Delivery
+dt: From Form to Passport
+dsub: Register, fill the form, pay, attend the visit and track delivery
+step: 1. Register|Create an account on the|official portal|Account
+step: 2. Apply|Fill the form and pay|the fee|Form
+step: 3. Visit|Attend the appointment|with originals|PSK
+step: 4. Track|Follow verification and|delivery status|Status
+take: Use only the official portal, prepare originals and photocopies, book an appointment and avoid agents who promise shortcuts.
+desc: Applying for an Indian passport is straightforward when you prepare documents and follow the official online process. This guide explains how to register on the Passport Seva portal, choose a fresh or re-issue application, fill the form carefully, which documents are commonly needed for identity, address, and date of birth, how to pay the fee and book an appointment, what happens at the Passport Seva Kendra, how police verification works, how to track status, and how to avoid fake websites and unofficial agents who charge extra.
+exc: A prepared applicant finishes quickly. This article explains registration, form filling, document preparation, fee payment and appointment booking, the visit and verification steps, tracking and delivery and safety tips against fake sites, with a checklist so nothing is missed on the day.
+---
+To **apply for a passport online in India**, **register on the official Passport Seva portal**, **fill the application form**, choose **fresh or re-issue**, **pay the fee**, **book an appointment**, carry **originals and photocopies** to the **Passport Seva Kendra**, complete **police verification** if required and **track status**. Avoid **fake websites and agents**. Fees and rules change, so confirm on the **official portal**.
+## Who Needs What
+First time applicants apply for a fresh passport. Renewal or changes use re-issue. Minors have extra document rules.
+| Case | Application type |
+| First passport | Fresh |
+| Expiry or damage | Re-issue |
+| Name change | Re-issue with proof |
+## Step 1: Register
+Open the official portal by typing the address, register with an email and create a password. Log in.
+## Step 2: Fill the Form
+Choose the application type, fill personal, family and address details exactly as in documents.
+## Step 3: Prepare Documents
+Commonly needed items include proof of address, proof of date of birth and identity documents. Check the official list for your case. See [[how-to:how-to-secure-digilocker-account-mfa-security-pin|DigiLocker for document storage]].
+!fig Register, apply, visit and track.
+## Step 4: Pay and Book an Appointment
+Pay the fee online and choose a convenient Passport Seva Kendra and date. Print or save the receipt.
+## Step 5: Visit the Kendra
+Carry originals and photocopies, the appointment receipt and any required photos. Arrive early.
+## Step 6: Biometrics and Photo
+Staff verify documents, take photos and fingerprints.
+## Step 7: Police Verification
+Depending on the case, local police may verify your address. Keep documents ready and respond promptly.
+## Step 8: Track Status
+Use the file number to track status online.
+## Step 9: Delivery
+The passport is delivered by post. Be available or arrange safe receipt.
+## Name, Address and Date Consistency
+Mismatch between documents causes delays. See [[how-to:how-to-update-address-in-aadhaar-online-myaadhaar-documents-fee-status-rejected-fix|updating Aadhaar address]] and [[how-to:how-to-check-pan-aadhaar-link-status-inoperative-pan-penalty-fix-mismatch-name-dob|PAN and Aadhaar link status]].
+## Fake Websites and Agents
+Look for copies of the portal and agents charging extra. See [[how-to:how-to-protect-aadhaar-pan-bank-accounts-kyc-fraud-ckyc-freeze|identity fraud protection]].
+## Emergency and Tatkal Options
+Special processes exist for urgent needs. Check the official portal.
+## A Worked Example
+An applicant registers, uploads details, books a morning slot, brings originals and receives the passport by post after verification.
+## Common Mistakes
+Mismatched names, missing originals and fake websites.
+## Related Guides
+See [[tech:aadhaar-authentication-ekyc-offline-xml-otp-biometric-how-verification-works|Aadhaar verification]] and [[how-to:how-to-verify-digital-signatures-aadhaar-esign-pdf-adobe-offline|verifying signed documents]].
+???
+Can I apply fully online? :: You apply online and visit a Kendra.
+What documents are needed? :: Identity, address and date of birth proofs.
+Is police verification always needed? :: It depends on the case.
+How do I track my passport? :: Using the file number.
+Are agents necessary? :: No.
+Can details be wrong? :: Check carefully before submitting.
+
+=== how-to/how-to-fix-ethernet-unidentified-network-no-internet-windows-11-dhcp-169-254-cable-adapter
+title: How to Fix Ethernet Showing Unidentified Network or No Internet on Windows 11: DHCP, 169.254 Address, Cable and Adapter Fixes
+mt: Fix Ethernet Unidentified Network No Internet on Windows 11
+md: Ethernet shows unidentified network on Windows 11? Fix DHCP, 169.254 addresses, cables, router ports, adapter drivers and IP resets step by step.
+kw: ethernet unidentified network, ethernet no internet windows 11, 169.254 ip address, dhcp not working, ethernet adapter driver, reset ip windows 11
+tags: Ethernet; Windows 11; DHCP; Network Troubleshooting; Adapter; IP Address
+alt: Four-stage Ethernet repair from cable and port test to DHCP, adapter driver and network reset
+badge: ETHERNET FIX
+t1: Fix Ethernet
+t2: Unidentified Network
+s1: Test the cable and port, renew DHCP, reset the adapter and check the
+s2: router.
+card: Cable|Port|Light|Swap|Test
+card: DHCP|IP|Renew|169.254|Router
+card: Adapter|Driver|Reset|Power|Update
+dt: Finding the Failure Point
+dsub: Check the link, confirm an IP address, reset the stack and update the adapter
+step: 1. Link|Check cable, port and|link lights|Physical
+step: 2. IP|See whether you have a|valid address|DHCP
+step: 3. Reset|Renew and reset the|network stack|Commands
+step: 4. Adapter|Update or reinstall the|network driver|Driver
+take: Unidentified network usually means the PC cannot get a valid address from the router, so test the cable, router and DHCP before changing Windows settings.
+desc: When a wired connection says unidentified network or no internet, the computer usually cannot get a valid IP address from the router, or the link itself is unstable. This guide explains how to test the cable and port, read link lights, check for a 169.254 address, renew DHCP, reset the network stack with commands, update or reinstall the adapter driver, disable power saving, check router settings and IP conflicts, and test another device, with a clear order that separates router faults from Windows faults.
+exc: A wired connection should be simple, so failures are easy to narrow down. This article gives an ordered checklist for cable, port, DHCP and address checks, command line resets, driver and power settings and router tests, so you know whether the fault lies in the computer, the cable or the router.
+---
+When **Ethernet shows unidentified network** on **Windows 11**, test the **cable and router port**, check for a **169.254 address**, **renew DHCP**, run the **network reset commands**, **update or reinstall the adapter driver**, turn off **adapter power saving**, test **another device** and **restart the router**. A working link light with no address points to **DHCP**. See the **router** if every device fails.
+## What the Message Means
+Windows connects to the cable but cannot confirm a network gateway or a valid address. It may be a physical, address or router problem.
+| Sign | Likely cause |
+| No link light | Cable or port |
+| 169.254 address | DHCP failure |
+| Address but no internet | Gateway or DNS |
+## Step 1: Test Cable and Port
+Try a different cable and router port. See [[how-to:how-to-test-ethernet-cat5e-cat6-cable-speed-stuck-at-100mbps-gigabit|testing Ethernet cables]].
+## Step 2: Restart Devices
+Power off the PC and router for a minute, then start the router first.
+## Step 3: Check the IP Address
+Run ipconfig in Command Prompt. An address starting with 169.254 means no DHCP response.
+!fig Link, IP, reset and adapter.
+## Step 4: Renew DHCP
+Release and renew the address with the ipconfig commands. Restart.
+## Step 5: Reset the Network Stack
+Run the reset commands for Winsock and IP as administrator. See [[how-to:how-to-fix-windows-11-wifi-connected-no-internet-dhcp-winsock-reset|Winsock and DHCP reset]].
+## Step 6: Update or Reinstall the Driver
+Open Device Manager, Network adapters, update or uninstall the Ethernet adapter and restart so Windows reinstalls it.
+## Step 7: Disable Power Saving
+Open adapter properties, Power Management, and untick allow the computer to turn off this device.
+## Step 8: Check Router DHCP
+Make sure the router's DHCP is on and has free addresses.
+## Step 9: Check for IP Conflicts
+Static addresses that clash with other devices break networking.
+## Step 10: Test Another Device
+If another device also fails, the router or ISP is the cause. See [[how-to:how-to-check-fiber-ont-router-optical-signal-power-rx-dbm-fix-los|fiber signal checks]].
+## Step 11: DNS Problems
+If you have an address but websites fail, test DNS. See [[how-to:how-to-fix-dns-probe-finished-nxdomain-chrome|DNS errors]].
+## Step 12: Speed and Duplex
+Set speed and duplex to automatic.
+## Common Mistakes
+Setting static addresses wrongly and ignoring bad cables.
+## Prevention Tips
+Use quality cables, keep drivers updated and label router ports.
+## Related Guides
+See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnects]] and [[tech:wifi-beamforming-mu-mimo-ofdma-explained|how Wi-Fi works]].
+???
+What is 169.254? :: A fallback address when DHCP fails.
+Is it the cable? :: Often, test another.
+Should I reset the router? :: Try restarting it.
+Can drivers cause this? :: Yes.
+Does the problem affect all devices? :: Then check the router.
+Should I use a static IP? :: Only if needed.

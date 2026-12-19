@@ -1,0 +1,108 @@
+=== tech/aadhaar-authentication-ekyc-offline-xml-otp-biometric-how-verification-works
+desc+: Step by step safety actions and common scam patterns are covered as well for everyday users.
+exc+: It also gives step by step safety actions, explains common scam patterns and describes what banks, telecom operators and employers are and are not allowed to ask for, so you can protect yourself.
+lead+: Step by step safety actions and common scam patterns follow for everyday users.
+## Who Is Allowed to Ask for Aadhaar
+Government departments can require it for notified benefits and subsidies. Banks and telecom operators use it under their own rules for account opening and SIM activation. Private companies and shops generally cannot insist on an Aadhaar copy as the only proof, and they can accept other identity documents. When someone asks for a copy, ask why, how it will be stored and whether a masked copy or another document will do. You are entitled to question the request, and organisations with proper compliance can explain.
+## What Happens Inside UIDAI During a Check
+The request arrives at a gateway, which verifies that the requesting entity is registered and that its digital signature is valid. The request is decrypted using keys held in secure hardware. The central identities repository compares the supplied credential against the stored record, and the answer is signed and returned. Every transaction is logged with the entity identifier, time and result, though not the biometric data itself. Because the response carries a timestamp and a unique transaction identifier, an attacker cannot simply replay a recorded response later.
+## How to Check Your Authentication History
+Open the official UIDAI website or the mAadhaar app, sign in using OTP and choose the authentication history option. Select a date range and the number of records. The list shows when each authentication happened, the type such as OTP or demographic, whether it succeeded and which entity requested it. Look for times when you were not using any service. If you see an unfamiliar entry, lock your biometrics, generate a new virtual ID and contact the helpline or file a complaint through the official portal.
+## Step by Step: Lock and Unlock Biometrics
+Sign in to the official portal with your number or virtual ID and OTP, find the biometrics lock option and confirm. After locking, biometric authentication fails for everyone, including you, until you unlock it. When you need it for a service such as a bank visit, unlock temporarily, complete the task and lock it again. Unlocking uses a temporary period, after which it locks automatically on some versions. Keep your linked mobile number active, since the OTP is needed for this process.
+## Step by Step: Download the Offline XML File
+Visit the official offline verification page, enter your number or virtual ID, complete the captcha and OTP, choose a four digit share code and download the zip. Remember the share code, because it unlocks the file for the receiver. Share the zip only with the entity that needs it, and give the code separately by phone or message. The file contains your name, address, date of birth, gender, a masked number and a photo, all digitally signed. The receiver checks the signature, so alterations are detected.
+## Common Scam Patterns
+Callers claim your Aadhaar is linked to illegal activity and demand an OTP or money. Messages say your SIM will be blocked unless you update details through a link. Websites that imitate official ones collect numbers and OTPs. Fraudsters use fingerprints copied from registry documents to withdraw money through micro ATMs, which is why biometric lock helps. Official agencies never ask for OTPs over the phone. If you receive such a call, hang up, and report it through the cyber crime portal or helpline.
+## If You Have Already Shared an OTP or Copy
+Act fast. Contact your bank if money may be at risk, change passwords, lock biometrics, generate a new virtual ID, check authentication history and the bank statements for the last few weeks, and file a complaint. For a shared photocopy, you cannot recall it, but you can monitor for misuse, and you can add a watermark with the purpose and date to future copies, which makes reuse harder.
+## Child and Senior Considerations
+Children's biometrics need updates at certain ages, and a mismatch can cause authentication failures. Seniors may have worn fingerprints that fail, so iris or face alternatives and OTP are useful. Families should keep mobile numbers current and help older relatives understand scams.
+=== tech/search-autocomplete-trie-typeahead-prefix-ranking-how-suggestions-work
+desc+: A practical build recipe and common mistakes are included for developers and site owners as well.
+exc+: It also includes a practical build recipe for developers and site owners, details of ranking and evaluation metrics and notes on how large providers keep latency low across the globe.
+lead+: A practical build recipe for developers and site owners follows in the later sections.
+## A Tiny Trie by Hand
+Consider the words car, card, care, cat and dog with counts of fifty, ten, thirty, forty and twenty. The root has two branches, c and d. Under c comes a, which splits to r and t. The node for car holds the word itself and has children d and e. If the user types ca, the system reaches the a node under c and reads its stored top list, which might be car, cat, care in order of popularity. If the user types car, the list becomes car, care, card. No searching happens at request time, because the best lists were computed beforehand. Updating counts means recomputing the lists on the path from the changed word up to the root, which is why updates are batched.
+## Choosing Between Data Structures
+A sorted array with binary search finds the range of strings that share a prefix quickly and is easy to build, but it needs additional work to rank. A hash map from every prefix to its top results is simple and very fast, at the cost of memory. A trie shares prefix storage and supports incremental updates. A finite state transducer is the most compact for static data. Search engines often use an inverted index with edge n grams, which index the beginning of each word, so prefix queries become ordinary term lookups. The right choice depends on data size, update frequency and available memory.
+## Ranking in More Detail
+Candidates receive a score that blends several signals. Raw counts favour old popular queries, so recent counts get higher weight through time decay. Click or selection rates show which suggestions help. Query length matters, since extremely long suggestions rarely match. Diversity rules avoid showing five near identical entries. For ecommerce, stock availability, margin and seasonality can be included. Machine learned rankers combine features and are tested with online experiments, but a simple formula is often good enough.
+## Handling Typos Efficiently
+Computing edit distance to every query is too slow. Practical systems generate a small set of candidate corrections using deletions of characters, such as symmetric delete indexes, or use n gram overlap, then check candidates against the trie. They also consider keyboard layout, because neighbouring keys are common errors, and phonetic encodings for names. Mobile keyboards apply their own correction, so server side logic should not fight it.
+## Latency Budget in Detail
+A typical target is under one hundred milliseconds from keystroke to display, including the network. If the round trip takes sixty milliseconds, the server has only a few milliseconds to answer, which is why lists are precomputed and cached in memory. Edge locations reduce distance. Persistent connections avoid repeated handshakes. Clients can prefetch results for likely next characters and show cached results while waiting for fresh ones.
+## Evaluating Autocomplete Quality
+Offline tests replay historical queries, take each prefix and check whether the final query appears in the top suggestions, measured as hit rate or mean reciprocal rank. Online tests measure acceptance rate, time to complete a search and reduction in keystrokes. Segment results by language, device and query type, because averages hide failures for rare queries.
+## Avoiding Common Pitfalls
+Do not show private data to other users, such as another person's name taken from internal logs. Avoid suggestions that reveal sensitive categories. Apply minimum thresholds so rare, personally identifying queries never appear. Keep the suggestion text clean, and treat spaces, punctuation and case consistently. Log only what you need and anonymise it.
+=== tech/mac-address-randomization-private-wifi-address-tracking-android-iphone-windows-explained
+desc+: Router fixes, privacy limits and platform settings are included for everyday home users as well.
+exc+: It also includes router fixes for filters and reservations, notes on what randomization cannot hide and platform settings for Android, iPhone and Windows, so you can balance privacy and convenience.
+lead+: Router fixes and platform settings follow for everyday home users.
+## How Shops and Venues Used to Track Phones
+Sensors placed around a mall record the address from each probe request and the signal strength. By comparing readings from several sensors, they estimate position and build a trail of where a device moved, how long it stayed and how often it returned. Because the address never changed, a visitor could be recognised across weeks and across different venues that shared data. Randomized scanning breaks this, because each scan burst uses a different address that cannot be linked to the real one or to earlier bursts.
+## Step by Step: Find Your Private Address on Android
+Open settings, go to network settings and Wi-Fi, tap the gear beside the connected network, then open advanced or privacy options. You will see a setting for the MAC address type, either randomised or phone MAC. The device address is displayed in the about phone section under Wi-Fi MAC address, though newer versions show the private one when connected. Take a screenshot of the address before you add it to the router.
+## Step by Step: Find Your Private Address on iPhone
+Open settings, tap Wi-Fi, tap the information button next to the network and look at the private Wi-Fi address toggle and the address field. When the setting is on, the field shows the address that the router sees. The note below the toggle warns if the address has changed or the network has noticed tracking. Turning the toggle off and rejoining uses the hardware address.
+## Step by Step: Windows
+Open settings, choose network and internet, then Wi-Fi, and open the properties of the connected network. Under random hardware addresses, choose on, off or change daily. For a home network with filters, choose off, or add the shown physical address to the router. On a laptop that uses many public hotspots, leave it on.
+## Fixing a Router That Uses MAC Filtering
+First, ask whether filtering is worth it at all. Attackers can copy addresses they see in the air, so it is a weak protection compared with a strong Wi-Fi password and modern encryption. If you keep it, add each device's private address for that network. If you reset the network on the device, the address changes, and you must add the new one. For children's devices with parental controls, use controls that identify devices by account or profile.
+## DHCP Reservations and Smart Home Gear
+Reservations tie an IP address to a hardware address. With randomization, reserve the private address that the device uses on that network, or turn privacy off for it. For devices that cannot randomise, such as printers and cameras, use their real addresses. Document your reservations in a note so that you can restore them after a router reset.
+## Limits and Honest Expectations
+Randomization stops simple tracking by hardware address. It does not hide your device from a network you join, your account logins, the websites you visit or your IP address. Some networks use captive portals that link your login to your private address, meaning that a new address asks for a new login. Treat randomization as one layer of privacy, together with encrypted connections, careful permissions and updates.
+=== tech/aadhaar-authentication-ekyc-offline-xml-otp-biometric-how-verification-works
+exc+: Official portals and what to do after a scam are covered as well.
+lead+: Official portals, scam warnings and recovery steps follow in the next sections.
+## Authentication Failures and How to Fix Them
+Fingerprint authentication fails when fingers are dry, worn or dirty, when the sensor is scratched, or when the record is old. Clean your finger, moisten it slightly and try again with a different finger. If it keeps failing, update your biometrics at an enrolment centre. OTP failures usually come from a wrong or inactive mobile number, network delays or exceeding the number of attempts. Wait, check the linked number through the official site and retry. Name and date mismatches between documents also cause failed matches, and the update service can correct them with proof.
+## Linking and Delinking Services
+Banks, mobile operators and the tax department each store your number under separate rules. You can check which numbers are linked to your Aadhaar through the official tools, which helps you find SIM cards that you do not recognise. Close accounts you no longer use, and do not leave old wallets or services that hold your identity details. Review linked accounts at least once a year.
+## Privacy by Design: What Data Is Never Shared
+Authentication responses do not reveal your biometrics, and e-KYC responses include only the fields you agreed to. The central database does not record what you do with a service, only that an authentication happened. Using a virtual ID further reduces the chance that two services can link your records by the permanent number. Still, anything an entity stores itself is subject to its own security, so share only what is necessary.
+## Frequently Misunderstood Points
+Having a masked copy does not weaken your identity, since the full number is not needed for most checks. A virtual ID does not replace Aadhaar, it only maps to it for supported services. Offline verification does not call the central system, so it works even without internet at the verifier. Locking biometrics does not stop OTP authentication, so protect your phone and SIM as well.
+=== tech/search-autocomplete-trie-typeahead-prefix-ranking-how-suggestions-work
+exc+: Privacy, safety rules and ways to test your own implementation are included for teams too.
+lead+: Privacy, safety rules and testing ideas follow for site owners and students.
+## A Minimal Implementation Outline
+For a website with a few thousand items, load the terms into memory when the server starts, store each term in lower case with its score, and sort by term. When a request arrives with a prefix, binary search to the first term that starts with the prefix, scan forward while the prefix still matches, collect candidates, sort them by score and return the top eight. Add a maximum prefix length, trim whitespace and limit request rates. On the client, wait about two hundred milliseconds after the last keystroke, cancel in flight requests, render results with keyboard navigation and announce them to screen readers using proper roles, so the feature is accessible.
+## Accessibility and Usability
+Suggestion lists should support arrow keys, enter to choose, escape to close and screen reader announcements. Highlight the part of the suggestion that continues what the user typed, which helps scanning. On mobile, keep the list above the keyboard and make targets large. Avoid replacing the input text while the user is typing unless they select a suggestion.
+## Multilingual and Mixed Script Input
+Indian users often type in Latin letters for Hindi or other languages, so systems map transliterations to native script terms and handle mixed language queries. Normalisation of accents, case and width variants helps matching. Test with real queries from each language, since tokenisation rules differ and a method that works for English may fail for scripts without spaces.
+## Handling Spikes and Trends
+When news breaks, queries jump from near zero to millions. A small real time counter of the last few minutes can add trending terms to the top lists before the nightly rebuild. Safeguards prevent manipulation by coordinated bots, such as requiring many distinct users before a new term appears.
+## Cost and Operations
+Memory and network costs dominate. Compress indexes, serve from memory and cache aggressively. Monitor error rates and latency percentiles, roll out new indexes gradually and keep the previous index for rollback.
+=== tech/mac-address-randomization-private-wifi-address-tracking-android-iphone-windows-explained
+exc+: Troubleshooting and enterprise notes are included for administrators too.
+lead+: Troubleshooting steps and notes for administrators follow.
+## Troubleshooting Checklist When a Device Will Not Connect
+Confirm that the password is correct. Check whether the router uses an allow list. Look at the router's client list to see if the device appears with an unknown address. Forget the network and rejoin, because settings changes only apply on a new association. Turn privacy off for that network as a test. If it works, either leave it off or add the private address to the router list. If the device still fails, test another network to rule out a hardware fault.
+## Guest Networks, Hotels and Airports
+Public networks often ask you to accept terms or enter a room number, then remember your device by its address for a period. With a rotating address, you may be asked again. With a per network address, the login persists while you stay, and a new login appears if you forget the network. For long stays, keep the connection and avoid forgetting it, so the address remains stable.
+## Advice for Administrators
+Do not rely on MAC addresses for security or identity. Use strong authentication such as certificates or per user passwords. If you need to inventory devices, use device names, DHCP leases and managed profiles. Expect that laptops and phones present private addresses by default, and plan documentation and support scripts accordingly. Educate users about where to find the private address in each operating system, and provide a support page that explains how to join the network.
+## Frequently Asked Practical Cases
+A fitness tracker that connects to Wi-Fi may use a fixed address, and its app may identify it by address, so no change is needed. A smart television may randomise by default after an update and lose its reservation, so check the reservation list after software updates. A new phone on an old router with a filter fails until the address is added. A work laptop may have policies that override personal settings, and administrators decide which mode applies.
+## Wired Connections and Other Adapters
+Ethernet adapters generally keep fixed addresses, so wired networks can still identify the laptop by that number. USB adapters and docking stations may present their own addresses, which affects reservations when you move between desks. Some tools can set a custom address, but doing this on networks you do not own can violate their rules.
+=== tech/search-autocomplete-trie-typeahead-prefix-ranking-how-suggestions-work
+lead+: Testing ideas included.
+## Testing Your Suggestions Before Launch
+Collect a list of real queries and check each prefix, including very short ones, unusual spellings and empty results. Check that suggestions never crash on special characters, long strings or emoji, and verify response time under load with a simple load test.
+=== tech/mac-address-randomization-private-wifi-address-tracking-android-iphone-windows-explained
+exc+: Tips for families too.
+## Tips for Families and Small Offices
+Keep a simple sheet listing each device, its owner and the address shown in its Wi-Fi details, and update it after resets. Use a strong Wi-Fi password and a guest network for visitors instead of address filters, and keep router firmware updated. These habits cost little and save time during troubleshooting.
+=== tech/search-autocomplete-trie-typeahead-prefix-ranking-how-suggestions-work
+lead+: Testing ideas follow.
+## Reviewing Suggestion Logs Safely
+Sample logs weekly, look for missing popular terms, strange or unsafe entries and slow prefixes. Fix the data source first, then adjust ranking, and record each change so you can measure whether it helped.
+=== tech/mac-address-randomization-private-wifi-address-tracking-android-iphone-windows-explained
+## Updating After a Router Replacement
+After replacing a router, rebuild any filters and reservations. Devices keep their private addresses per network name, so if you reuse the same network name, they may reuse the same addresses, which simplifies recovery. If you rename the network, expect new addresses and update lists again.

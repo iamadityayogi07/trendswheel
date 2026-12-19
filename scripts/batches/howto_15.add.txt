@@ -1,0 +1,175 @@
+=== how-to/how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup
+desc+: Safe cleanup tips included.
+exc+: It also gives exact menu paths, safe cleanup commands, driver and power plan advice and warning signs of hardware failure, so you can fix the real cause instead of trying random tweaks that waste hours.
+lead+: Exact menu paths and safe cleanup steps follow so you fix the real cause instead of guessing.
+## A Closer Look at Task Manager Columns
+In Task Manager, right click a column header and add more columns such as Disk, Network, GPU and Power usage. The Details tab shows each process with its priority and the command that started it. Services that run inside a shared host appear as svchost entries, so expand them to see names. Sort by Disk when the system freezes, because a process reading or writing constantly can block everything else. Note the name, then search for it before ending it. Ending essential system processes can crash the computer or cause data loss, so only end applications you recognise and services you understand.
+## Reading Resource Monitor for Disk Activity
+Open Resource Monitor from the Performance tab. On the Disk tab, sort Processes with Disk Activity by Total bytes per second and look at Disk Activity for the file names. Repeated access to a database in a browser profile points to a heavy extension, access to a mailbox file points to an email client that is indexing and access to update files points to Windows Update. Check the response time column: values above one hundred milliseconds mean the disk is struggling. Slow response with low throughput can indicate a failing drive or a mechanical hard disk that is overloaded.
+## Common Culprits and Their Fixes
+Search indexing can be paused temporarily by restricting indexed locations in Indexing Options. Antivirus scans slow down older machines, so schedule full scans for night time. Cloud sync clients such as file sync services can upload thousands of small files after a large change, so pause them while you work. Browsers with dozens of tabs and extensions consume memory quickly, so use tab sleeping and remove extensions that you do not use. Background apps from the manufacturer, such as update helpers and trial software, can be uninstalled from Installed apps. Gaming overlays and recording tools may consume graphics resources and should be disabled when you do not need them.
+## Cleaning Up Storage Safely
+Open Settings, System, Storage and review the categories. Delete temporary files, empty the recycle bin, remove old downloads and clear the update cleanup files. Uninstall large programs you no longer use. Move photos and videos to an external drive or cloud storage you trust, and keep a backup copy. Avoid third party cleaners that promise miracles, since many delete useful data or install extras. If you need to find large folders, use a disk usage viewer that shows sizes visually, then decide what to remove. After cleaning, restart and check that the system feels faster.
+## Using System File Checker and DISM
+If the system is slow and crashes with strange errors, system files may be corrupt. Open Windows Terminal as administrator and run the system file checker command, then run the deployment image servicing command to repair the component store, and restart. These tools can take several minutes. They do not speed up healthy systems, but they fix damaged components that cause freezes. If they report errors that cannot be fixed, consider an in place repair install, which keeps files and apps.
+## Drivers, BIOS and Power Settings
+Outdated graphics, storage and chipset drivers can cause stutter and high processor use. Download drivers from your laptop or motherboard maker, and avoid unknown driver tools. In Settings, System, Power, choose a performance mode when plugged in. In the advanced power plan options, make sure the minimum processor state is not set too low. On laptops, check that thermal throttling is not limiting speed, by cleaning vents and using the machine on a hard surface. A bios update may fix power or storage issues, but follow the manufacturer's instructions carefully and keep the laptop plugged in.
+=== how-to/how-to-fix-microsoft-edge-not-opening-crashing-closes-immediately-windows-11-repair-reset-profile
+desc+: Safe repair steps included.
+exc+: It also explains how to back up bookmarks and passwords, test with a new profile, check extensions and graphics settings, repair or reinstall Edge and avoid common mistakes that cause data loss during repairs.
+lead+: Safe repair steps and data backup advice follow so you fix Edge without losing your bookmarks.
+## Understanding Why Edge Fails to Start
+Edge is built on the same engine as other modern browsers, and it launches several helper processes for pages, graphics, networking and extensions. A failure in any of these can stop the window from appearing. Common causes include a profile folder with damaged files, a policy that points to a missing file, an extension that crashes at startup, a graphics driver incompatible with hardware acceleration, security software that blocks a helper, a half finished update and corrupted system components. Because each cause has a different fix, test them in order and observe what changes.
+## Using Command Line Switches for Testing
+You can start Edge from the Run dialog with a switch that disables extensions or hardware acceleration, which helps you identify the cause. If Edge opens with extensions disabled, one of them is the problem, so enable them one by one. If it opens with graphics acceleration disabled, update the graphics driver and keep the setting off if crashes return. Also try starting with a temporary profile to test whether the profile is damaged. Close the test window afterwards and make the permanent change in Settings.
+## Profile Recovery Step by Step
+Open File Explorer and go to the Edge user data folder in your user profile. Close all Edge windows first. Rename the Default folder to a different name, which forces Edge to create a new profile when it starts. Open Edge and sign in to sync. After confirming bookmarks and passwords return, you can delete the old folder later. If you do not use sync, copy the Bookmarks and Login Data files from the old folder before resetting, or export them first. Never delete the whole folder without a copy, because history and cookies cannot be recovered.
+## Checking Policies and Security Software
+Type edge colon slash slash policy in the address bar if it opens, and review any policies that control behaviour. Work or school accounts often apply policies. On personal machines, unexpected policies can come from malware or tweak tools, so scan the system. Temporarily disable third party security software to test whether it blocks Edge, and then add an exception instead of leaving protection off. Restore protection immediately after testing.
+## Repairing Windows Components
+If Edge and other apps fail, the problem may lie in Windows. Run the system file checker, repair the component store and install pending updates. Check that the Windows Update components work, since Edge updates through them in some cases. Also verify that the date and time are correct, because wrong time causes certificate failures and sign in errors.
+## When to Reinstall and How to Do It Cleanly
+If repair fails, download the official installer from Microsoft and run it. If the installer says that it is already installed, remove the existing installation first from Installed apps where possible, then restart and reinstall. After installation, sign in, enable sync and restore extensions from the store that you trust. Avoid third party sites offering Edge packages. After reinstalling, update Windows and keep automatic updates on so that future fixes arrive.
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+desc+: Reset steps included.
+exc+: It also covers the passphrase, storage and security prompts, extension conflicts, how to reset sync safely after backing up and how to confirm that every device matches before you rely on it again.
+lead+: Passphrase help, safe reset steps and a device check follow so your data matches everywhere.
+## Why Sync Pauses Itself
+Chrome pauses sync when it cannot confirm that you still own the account. This happens after a password change, after Google asks you to verify a sign in, when cookies are cleared on exit, when you use a work profile that blocks sync or when the account security level changes. A paused status does not delete data, it simply stops updates until you sign in again. Click the profile picture, choose the paused message and complete the verification. If the prompt returns repeatedly, check that your browser is not set to clear cookies and site data when closing.
+## Comparing Data Across Devices Before You Reset
+Before taking drastic steps, check each device. Open the bookmarks manager on your computer and on your phone and compare a few recent items. Open the passwords page and compare the number of saved logins. Check recent tabs from another device. Write down what is missing and where. This helps you decide which device has the most complete data, so that you can keep it as the source when you reset sync. If different devices have different data, export bookmarks from each and combine them later.
+## Handling the Sync Passphrase Correctly
+A sync passphrase encrypts your synced data with a secret that Google does not know. It is useful for privacy, but if you forget it, you cannot read the encrypted data. Enter the passphrase on each device when asked. If you forgot it, you must reset sync, which clears data stored in your Google account for sync, and then upload again from a device that still has the local data. Save the passphrase in a password manager so that you do not lose it again.
+## Resetting Sync Safely Step by Step
+First, export bookmarks and passwords from the device with the best data. Second, on that device, turn sync off. Third, open the Google sync dashboard in a browser and use the reset option, which removes synced data from Google servers. Fourth, sign in again on the main device and turn sync on, allowing it to upload. Fifth, sign in on the other devices one at a time, and let them download. Wait a few minutes between steps. Finally, compare bookmarks and passwords again. Keep the exported files until you are sure everything is correct.
+## Fixing Problems Specific to Android and iPhone
+On Android, open Settings, Passwords and accounts, check that automatic sync of data is enabled, and that battery saver and data saver allow background activity for Chrome. On iPhone, open Chrome settings, check Sync and Google services, and allow the app to refresh in the background. If Chrome is signed in but sync does not start, sign out of Chrome, restart the phone and sign in again. Make sure that you have enough storage on the phone, because a nearly full phone can block syncing.
+## Security and Privacy Choices for Sync
+Sync is convenient but stores sensitive data, so protect your Google account with two step verification and a recovery option. Review signed in devices and sign out of any that you do not recognise. Decide which data types to sync, for example you may sync bookmarks but keep payment methods off. For shared computers, use a guest profile instead of signing in. A dedicated password manager is a good second layer for passwords.
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+desc+: Safe checks included.
+exc+: It also explains charger and outlet tests, hard resets, external monitor checks, memory reseating, battery safety and when to choose repair or data recovery, so you avoid risky fixes and save money.
+lead+: Safe tests, a hard reset routine and clear repair signs follow so you avoid risky fixes.
+## Reading Charger and Battery Lights
+Many laptops use a small light near the charging port or on the front edge. A steady light usually means power is arriving. A blinking amber or white light can signal a battery fault, a charger mismatch or a low battery that is not allowed to start the system. Some models flash a pattern that corresponds to an error code, which the manual or manufacturer site explains. Try a different outlet and avoid extension strips that may be faulty. Check the charger wattage and connector match the laptop, because an underpowered charger may keep the laptop from starting even if it charges slowly.
+## How to Tell No Power From No Display
+Look for signs of life: fans spinning, keyboard lights, caps lock indicator, drive activity light or a startup sound. Shine a torch at the screen at an angle to see a faint image, which means the backlight failed. Plug in an external monitor or television and try the display switch keys. If the external display works, the main board is alive and the laptop screen, cable or backlight is faulty. If nothing responds, the problem is power related or on the board.
+## Power Drain Routine for Stubborn Cases
+Disconnect the charger and all accessories. If the battery is removable, take it out. Hold the power button for thirty to sixty seconds to drain static charge. Reconnect only the charger, without the battery, and try to start. If it works, the battery may be faulty. If it does not, reconnect the battery and try again. For sealed laptops, check the manufacturer's instructions for a reset, which may involve a specific key combination or a tiny reset hole.
+## Memory, Drives and Peripherals
+If the laptop gives beeps, flashes lights in patterns or turns on but shows nothing, memory may be loose. If it has removable modules, power off, disconnect the charger and battery where possible, touch metal to discharge static, remove the modules and reseat them firmly until the clips click. Try one module at a time. Remove any additional drives or cards. For desktop style repairs, work on a clean surface and avoid touching the gold contacts.
+## Battery Safety and Warning Signs
+A swollen battery may lift the trackpad, bend the case or leave a gap. Stop using the laptop, do not charge it and do not press on the battery. Take it to a repair centre. Do not puncture or throw it away in household waste. Burning smells, heat or smoke are emergencies, so unplug and move away. Use only the correct charger and avoid leaving the laptop on soft surfaces that block ventilation.
+## Deciding Between Repair, Replacement and Data Recovery
+If the laptop is old, repair costs may exceed its value. If it holds important files, recovering the data is the priority. A technician can often remove the drive and copy files, or you can do it with an enclosure if the drive is removable. Do not keep trying to power on a laptop that smells of burning or has liquid damage. Ask for a written estimate, check the warranty and compare the cost with a replacement. Back up regularly in the future, so a dead laptop is an inconvenience, not a disaster.
+=== how-to/how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup
+desc+: Hardware warning signs and prevention tips too.
+exc+: Hardware warning signs and prevention habits keep the computer fast.
+lead+: Hardware warning signs and prevention habits follow too, which keeps the computer fast afterwards.
+## When Hardware Is the Real Problem
+If the computer is slow even after cleaning, check the hardware. A mechanical hard disk in a Windows 11 computer is a major bottleneck, and replacing it with a solid state drive gives the largest improvement for most older machines. Four gigabytes of memory is too little for comfortable use, and eight gigabytes is a practical minimum today. A processor that overheats will slow itself to protect the chip, so clean dust and check temperatures. A failing drive may show growing counts of reallocated sectors or sudden freezes while copying files. Back up important files immediately if you suspect failure, and replace the drive before it dies.
+## Cleaning Startup Without Breaking Things
+Open Task Manager, Startup apps, and sort by startup impact. Disable updaters for software you rarely use, chat and music apps that open at sign in and manufacturer tools that you do not need. Leave security software, touchpad and audio drivers enabled. If you are unsure, search for the name before disabling it. Restart and note how long sign in takes. Re enable an item if something stops working. Reducing startup items is safe and reversible, which makes it one of the best first fixes.
+## Browser and Extension Problems
+Many slow computers are slow only in the browser. Open the browser task manager, find tabs and extensions with high memory or processor use and close them. Remove extensions you do not recognise. Turn on memory saver features and use bookmarks instead of leaving fifty tabs open. If one site makes the browser crawl, it may run heavy scripts or ads, so try a content blocker or avoid that site. Keep the browser updated for performance fixes.
+## Weekly and Monthly Maintenance Routine
+Weekly: restart the computer, install updates, empty the downloads folder and close apps you do not use. Monthly: check free disk space, review startup apps, uninstall unused programs, scan for malware, back up files and check drive health. Quarterly: clean dust from vents on laptops and desktops, and review battery health. A short routine prevents the slow build up of clutter that most people notice only when the computer becomes frustrating.
+=== how-to/how-to-fix-microsoft-edge-not-opening-crashing-closes-immediately-windows-11-repair-reset-profile
+desc+: Backup and reinstall tips too.
+exc+: Backup tips and a clean reinstall plan protect your data during repairs.
+lead+: Backup tips, a clean reinstall plan and prevention advice follow to protect your data and settings.
+## Fixing Edge When It Opens but Pages Crash
+If Edge opens but pages show crash messages, test with extensions disabled and hardware acceleration off. Clear cached images and files. Check whether the problem appears on every site or only one. For one site, clear that site's data and test again. For every site, update drivers and Windows. Check for out of memory errors, close other heavy programs and restart. If the crash codes mention graphics or access violations, a driver update or a different rendering setting often fixes them. For related patterns, see [[how-to:how-to-fix-chrome-aw-snap-status-access-violation-out-of-memory-crashes|browser crash codes]].
+## Dealing With Edge Opening Unwanted Pages or Settings
+If Edge opens strange pages, changes your search engine or shows extra toolbars, a hijacker or unwanted program may be at fault. Check Installed apps for software you did not install, remove suspicious extensions, reset browser settings to default and scan with trusted security tools. Check scheduled tasks and startup entries for items that relaunch the browser. Change passwords if you suspect credentials were exposed. Keep a clean profile once you have recovered.
+## Making Edge Faster and Lighter After Repair
+After fixing the browser, tune it. Turn on sleeping tabs, disable startup boost if you prefer a lighter system, remove sidebar features you do not use and limit extensions. Clear browsing data periodically, but keep important sites logged in using a password manager. Check the performance panel in settings and adjust efficiency mode on laptops to save battery. These steps reduce crashes and make the browser feel snappier.
+## Frequent Questions About Edge Profiles and Sync
+A profile contains bookmarks, history, extensions, cookies and settings. Sync copies selected items to your Microsoft account. When you create a new profile and sign in, bookmarks and passwords return, but extensions may need to be installed again and some site logins may need to be repeated. Work and personal profiles stay separate, which is helpful for privacy. Remove profiles you do not use, and always sign out on shared computers. For password safety, consider a dedicated manager in addition to browser storage.
+## Checking for Interference From Other Software
+Overlays from graphics tools, screen recorders, remote support software and some security suites can inject code into browsers. Disable overlays temporarily and test. Update or uninstall tools that were installed around the time the problem began. Use clean boot troubleshooting to test whether a third party service causes the crash. If a clean boot fixes the issue, enable services in groups to find the culprit.
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+desc+: Device checks too.
+exc+: Device checks and backup steps give confidence before you change anything.
+lead+: Device checks, a backup plan and privacy advice follow so you change settings with confidence.
+## Backing Up Bookmarks and Passwords Before Troubleshooting
+Open the bookmarks manager and use the export option to save an HTML file. Open the password manager page in settings and export passwords to a file, store it in a secure place, and delete it when you have finished, because it contains readable passwords. Also take a note of the extensions you use. A reliable backup turns a scary reset into a routine step.
+## Troubleshooting Sync on Shared and Work Profiles
+Work or school accounts may restrict sync through administrator policy. If you see a message that your administrator disabled sync, you cannot change it, and you must ask the administrator or use a personal profile for personal data. On shared family computers, use separate profiles for each person so that data does not mix. Child accounts have additional restrictions managed through family controls.
+## Fixing Duplicate and Missing Bookmarks
+Duplicates appear when two devices upload different copies. Use the bookmark manager to sort and delete duplicates, or use a bookmark tool to find them. Missing items may be in another folder, such as Other bookmarks, or may have been deleted on another device, which then syncs. Check the recycle options in your account activity and restore a backup if you removed items by mistake.
+## Why Passwords May Not Appear on Another Device
+Passwords sync only if the option is on, the device is signed in and the passphrase is accepted. On Android, the system may use Google Password Manager through the account instead of the browser, so check the password manager in the phone settings. On iPhone, Chrome can fill passwords only when you set Chrome as the autofill provider. Autofill settings are separate from sync settings, so check both.
+## Understanding Limits and Delays
+Sync is not always instant. Changes may take a few minutes to appear. Very large collections of bookmarks or history can slow syncing. If a device is offline, it updates when it reconnects. Avoid making major changes on several devices at the same moment. Keep the browser updated on every device, because very old versions may stop syncing with new features.
+## Alternatives and Complements to Chrome Sync
+If sync stays unreliable, use an open standard bookmark file, a dedicated password manager with apps on every device and a note app for tab collections. These tools give independent backups and cross browser support. You can still use Chrome sync for convenience while keeping a second copy elsewhere.
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+desc+: Repair tips too.
+exc+: Repair tips and costs help you decide what to do next.
+lead+: Repair tips, cost advice and prevention habits follow so you know what to do next.
+## What Different Lights and Beeps Mean
+Manufacturers use different codes. A few short beeps may point to memory or graphics problems, long beeps can signal power faults, and continuous beeping may mean a stuck key or overheating. Lights that blink in a pattern, such as two blinks then three blinks, correspond to specific faults in the service manual. Search for your model and the pattern. Record the pattern with a phone video before you search, since it is easy to miscount.
+## Troubleshooting After a Software Update or Power Outage
+If the problem began after an update, the system may be installing it and appear stuck. Wait thirty minutes with the charger connected. If the screen stays black, hold the power button until it turns off, then try to enter recovery mode with the manufacturer's key. After a power cut or surge, test the charger and outlet, because surges can damage adapters. Use a surge protector for important computers.
+## Checking the BIOS and Boot Devices
+If the logo appears but Windows does not load, enter the BIOS with the correct key and check that the drive is detected and first in the boot order. A missing drive may mean a loose connection or failure. Reset the BIOS to defaults if settings were changed. Update the BIOS only when needed and with care.
+## Typical Repair Costs and Choices
+Charger replacements are inexpensive. Battery replacements cost moderately, and screen or keyboard repairs cost more. Motherboard repairs can approach the price of a new laptop. Ask for a diagnostic fee estimate and compare with the value of the machine. Authorised service centres use original parts and may keep warranty valid, while independent shops may be cheaper. Ask about data safety and sign a receipt that lists accessories.
+## Preventing a Repeat Failure
+Use a quality charger, avoid bending the cable, keep the laptop cool, shut it down properly and charge the battery regularly. Back up important files weekly to an external drive or trusted cloud service. Keep the vents clear and clean dust every few months. Avoid liquids near the keyboard. A little care extends laptop life by years.
+## If You Rely on the Laptop for Work
+Keep a spare charger, a bootable recovery drive and a list of key accounts. Store files in cloud folders so you can continue on another device. A prepared fallback turns a sudden failure into a short delay instead of a crisis.
+=== how-to/how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup
+desc+: Fixes for startup and storage too.
+## Fixing Slowness Only After Sign In or Wake
+If the computer is quick at first but slows after a while, look for memory leaks, where an app keeps consuming memory. Restart the app regularly and update it. If slowness appears after waking from sleep, update network and graphics drivers, disable fast startup for a test and review power settings for USB and Wi-Fi adapters. If sign in takes minutes, check for network drives that are unavailable, large profile folders and login scripts. Create a new local test user and compare. If the test user is fast, the original profile has problems that you can clean or migrate.
+## Gaming and Heavy App Performance Tips
+Close background apps, turn on game mode, update the graphics driver and set the game to use the dedicated graphics card on laptops. Check temperatures, since heat throttling reduces frame rates. Lower graphics settings that tax memory. Use fast storage for large projects. For video or design work, increase virtual memory only if the system is short of physical memory, and prefer adding memory over relying on the page file.
+## Using Event Viewer and Reliability Monitor
+Reliability Monitor shows a timeline of crashes and failed installations, which helps you connect slowness with a specific update or app. Event Viewer lists warnings from the disk, storage and driver components. Look for repeated disk errors, which suggest failing hardware, and for driver timeouts, which suggest graphics problems. Note the event numbers and search them, and make one change at a time.
+=== how-to/how-to-fix-microsoft-edge-not-opening-crashing-closes-immediately-windows-11-repair-reset-profile
+desc+: Profile and extension fixes too.
+## Edge on Work Computers and Managed Devices
+On managed computers, you may not have permission to repair or reinstall. Collect details for the support team: the version, the error message, when it started, which accounts are signed in, the steps you tried and whether other browsers work. Do not disable security tools yourself. Ask whether a recent policy or update changed settings. Providing clear information helps resolve the issue faster.
+## Quick Troubleshooting Checklist
+Restart, end tasks, check updates, test private mode, disable extensions, turn off acceleration, create a new profile, run the system file checker, scan for malware and repair or reinstall. Work through the list calmly, and note what each step changes. If nothing works, create a short report and ask a technician for help.
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+desc+: Passphrase and reset help too.
+## A Short Checklist You Can Follow
+Confirm the account, verify any paused message, review sync items, enter the passphrase, check the date and time, update the browser, disable problem extensions, check storage, back up data and only then reset sync. Test with a new bookmark and watch it appear on the other device. If it works within a few minutes, sync is healthy. Record the steps for your own reference.
+## Keeping Sync Healthy Long Term
+Review sync settings after major updates, remove old devices from the account list, keep two step verification on and use a password manager for important accounts. Periodically export bookmarks. Avoid clearing cookies on exit for the sign in domain. These small habits prevent most sync problems.
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+## Troubleshooting Table in Words
+No lights and no fans: check charger, outlet and hard reset. Lights but no screen: external monitor and brightness. Beeps: memory. Starts then shuts down: heat or battery. Starts only on charger: battery. Logo then error: drive or software. Match the symptom to the first test, and avoid replacing parts blindly.
+## Checking the Charging Port
+Look into the port with a torch for bent pins, lint or loose parts. Wiggling the plug and seeing power flicker suggests a damaged port or cable. Do not poke metal tools inside. A technician can replace the port or the board. Avoid forcing connectors, and use the cable gently.
+=== how-to/how-to-fix-microsoft-edge-not-opening-crashing-closes-immediately-windows-11-repair-reset-profile
+## Protecting Your Browsing Data Going Forward
+Turn on sync for bookmarks, passwords and settings, and export a bookmark file every few months. Use a password manager as a second copy. Keep Windows and Edge updated, and review extensions twice a year, removing those you do not use. Avoid downloading software from unofficial sites, which often bundles browser changes. Create a recovery note listing your accounts and the steps for resetting profiles, so that you can act quickly when problems appear. Practise opening a new profile once, so the process is familiar. These habits make future browser problems a five minute fix instead of a stressful repair session.
+## Understanding Edge Updates and Versions
+Edge updates itself in the background, and a failed update can leave files in an inconsistent state. Check the About page to see the version and whether it reports an error. If updates fail, check that the update service is allowed, the disk has space and the time is correct. Install updates manually from the official site if needed. Avoid beta or developer channels on computers you rely on.
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+## Testing Sync With a Harmless Change
+Add a clearly named test bookmark on one device, wait two minutes and look for it on another. Remove it after confirming. If it syncs, delete the old test items. If not, review the sync status page for error messages, which often mention authentication or encryption. Take notes of any codes and search for them.
+## Explaining Sync to Family Members
+Show relatives how to check the sync status icon, how to approve a sign in prompt and why a passphrase matters. Help older family members enable two step verification. Share a simple card with steps for recovering access. Teaching others reduces emergency calls.
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+## Testing a Suspected Charger With a Multimeter
+If you have a multimeter, set it to measure direct voltage, touch the red probe to the centre pin or tip and the black probe to the outer sleeve of the plug, and compare the reading with the voltage printed on the charger. A reading far below the label suggests a failing adapter. Be careful, because shorting the plug can damage it. If unsure, take the charger to a shop where it can be tested safely, and avoid cheap unbranded replacements that lack protection circuits. USB-C chargers should match the required wattage and support the power delivery profile the laptop needs.
+=== how-to/how-to-fix-microsoft-edge-not-opening-crashing-closes-immediately-windows-11-repair-reset-profile
+## When to Ask for Help
+If every step fails, collect the version, error text and what you tried, then ask a technician or the support community for help.
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+## When to Contact Support
+If the dashboard shows errors that you cannot resolve, note the time and codes, and ask the Google help community or your administrator. Include the browser version and the device type, and avoid sharing passwords or recovery codes in public posts. Keep a backup until the case is resolved.
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+## Keeping a Repair Log
+Write the symptoms, tests, results and dates. A clear log helps a technician diagnose faster and avoids repeating steps. Note the model, serial number and warranty status too.
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+## Final Reminder
+Back up first, fix the account, check the settings and reset only when needed.
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+## Questions to Ask a Repair Shop
+Ask what the diagnostic fee is, how long the repair takes, whether parts are original, what warranty the repair carries and how your data will be protected. Ask for a written estimate before work starts, and keep the receipt. A transparent shop explains the cause in plain words.

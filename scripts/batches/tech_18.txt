@@ -1,0 +1,227 @@
+=== tech/aadhaar-authentication-ekyc-offline-xml-otp-biometric-how-verification-works
+title: How Aadhaar Authentication and e-KYC Work: OTP, Biometric, Offline XML and Virtual ID Explained
+mt: How Aadhaar Authentication and e-KYC Work: OTP and Offline XML
+md: How Aadhaar verification works: OTP, biometric and demographic checks, e-KYC, offline XML, QR codes, virtual ID, and safeguards that protect you.
+kw: aadhaar authentication explained, aadhaar ekyc how it works, aadhaar offline xml, aadhaar otp verification, virtual id aadhaar, aadhaar biometric lock, aadhaar auth history
+tags: Aadhaar; e-KYC; Authentication; UIDAI; Identity; Privacy
+alt: Four-stage Aadhaar verification from request and consent to UIDAI check and yes or no response
+badge: AADHAAR AUTH
+t1: How Aadhaar
+t2: Authentication Works
+s1: A service sends your consent and credential to UIDAI, which replies
+s2: with yes, no or details.
+card: OTP|Mobile|Consent|Quick|Linked
+card: Biometric|Finger|Iris|Face|Secure
+card: Offline XML|Signed|Share code|No UIDAI|Private
+dt: From Request to Response
+dsub: Consent, encrypted request, UIDAI check and a limited answer
+step: 1. Consent|You agree to a specific|use|Consent
+step: 2. Request|The service sends an|encrypted packet|Encrypt
+step: 3. Verify|UIDAI matches the data|in its vault|Match
+step: 4. Answer|Yes or no, or limited|details|Limited
+take: Aadhaar authentication returns a yes or no or limited details, and you can reduce risk with virtual ID, biometric lock and history checks.
+desc: Aadhaar is used to open bank accounts, activate SIM cards, file taxes, and access subsidies, yet few people understand what actually happens when a service verifies it. This guide explains authentication versus e-KYC, how OTP, biometric, and demographic checks work, what offline XML and QR verification are, how virtual ID and masked numbers limit exposure, what consent and logging rules apply, how to read your authentication history, and the practical steps to lock biometrics and spot misuse.
+exc: Many people hand over an Aadhaar copy without knowing the safer options. This article explains each verification method in plain language, shows what data each one reveals, covers virtual ID, masked Aadhaar and offline verification, and gives clear steps to check authentication history, lock biometrics and report suspicious use.
+---
+**Aadhaar authentication** lets a service ask **UIDAI** whether your details match. With **OTP** you prove control of your **linked mobile**, with **biometric** you give a fingerprint, iris or face, and with **e-KYC** the service receives **limited demographic data** after your **consent**. **Offline XML** and **QR verification** work without calling UIDAI. Use **virtual ID**, **masked Aadhaar** and **biometric lock**, and check **authentication history** regularly.
+## Authentication Versus e-KYC
+Authentication answers a yes or no question about whether a credential matches. e-KYC goes further, with your consent returning a name, address, date of birth, gender and photo to a registered entity. Entities need licences, and each use needs a purpose that you agree to.
+| Method | What the service gets |
+| OTP authentication | Yes or no |
+| Biometric authentication | Yes or no |
+| e-KYC | Limited identity details |
+| Offline XML | Signed file you share |
+## OTP Authentication
+You enter your Aadhaar number or virtual ID, UIDAI sends a one time password to the mobile number linked to it, and you enter that code. The service forwards it to UIDAI, which confirms. This is why a linked mobile number matters, and why losing control of the SIM is risky.
+## Biometric Authentication
+A registered device captures your fingerprint, iris or face and encrypts it immediately at the sensor, using keys that only UIDAI can open. The service never sees the raw biometric. UIDAI compares it with stored templates and returns a result. Biometrics are used where OTP is not practical, such as ration shops and micro ATMs.
+!fig Consent, encrypted request, UIDAI match and a limited answer.
+## Demographic Authentication
+A service can ask whether the name or date of birth you entered matches the record, again with yes or no. It is weaker than the other methods and is used in combination.
+## How e-KYC Works
+After you consent and authenticate by OTP or biometric, UIDAI returns a signed packet of your data to the entity. Banks and telecom operators use it to open accounts quickly. The data must be used only for the stated purpose and stored under rules.
+## Offline Verification and Offline XML
+You can download a digitally signed zip file from the UIDAI site, protected by a share code you choose. You give the file and code to a service, which verifies the signature and reads only the fields included. This works without a live UIDAI call and avoids sharing your number. See [[tech:digital-signatures-code-signing-explained|how digital signatures prove authenticity]].
+## Secure QR Code
+Printed Aadhaar letters and downloaded documents carry a QR code with signed data. A verifier app checks the signature offline. A cloned printout fails verification, which prevents tampering.
+## Virtual ID
+A virtual ID is a sixteen digit temporary number that maps to your Aadhaar. You can generate a new one at any time, and it replaces the number for authentication and e-KYC with many services. Sharing it limits exposure of the permanent number.
+## Masked Aadhaar
+Masked copies show only the last four digits. Use them wherever a full number is not required, such as hotel check ins and shop forms.
+## Biometric Lock
+You can lock your biometrics so that no one can use them for authentication until you unlock them temporarily. This protects against misuse of fingerprint clones. See [[tech:someone-got-your-aadhaar-number-misuse-lock-biometrics|what to do if someone has your number]].
+## Authentication History
+UIDAI provides a record of recent authentication attempts, showing the time, type and requesting entity. Check it for entries you do not recognise. Unexpected OTP messages also signal attempts.
+## Consent and Purpose Limits
+Entities must show a clear purpose, keep logs and not store biometrics. Sharing a photocopy with strangers breaks these protections, since the copy carries the full number and a photo.
+## Why Your Mobile Number Matters
+OTP and many online services depend on it, so keep it updated. If you lose a SIM, secure the number quickly. See [[how-to:how-to-fix-android-no-sim-card-detected-not-registered|SIM problems]].
+## Security Design
+Requests are encrypted and signed, devices are registered and responses carry timestamps to prevent replay. These ideas resemble [[tech:tls-handshake-certificate-chain-session-resumption-explained|how secure web connections work]].
+## Common Scams
+Fraudsters call pretending to be banks and ask for OTPs, send links to fake update sites or use cloned fingerprints from leaked data. Never share an OTP, and use only official portals.
+## Practical Checklist
+Generate a virtual ID for routine use, lock biometrics when not needed, check history monthly, use masked copies, prefer offline verification and update your mobile number.
+## A Worked Example
+A user opens a savings account through an app. They choose OTP, consent to e-KYC, and the bank receives name and address. The user keeps the number private by sharing a virtual ID. Later they check authentication history and see only that bank's entry.
+## Common Mistakes
+Sharing full photocopies, leaving biometrics unlocked, ignoring OTP messages and using unofficial sites.
+## Related Guides
+See [[tech:passkeys-webauthn-fido2-cryptography-public-key-auth-explained|passkeys and strong login]] and [[how-to:how-to-recover-stuck-failed-upi-transaction-npci-ombudsman-india|stuck payment recovery]].
+???
+Is authentication the same as e-KYC? :: No, e-KYC returns limited identity data with consent.
+What is a virtual ID? :: A temporary sixteen digit number that maps to Aadhaar.
+Can a service see my fingerprint? :: No, it is encrypted at the device.
+What is offline XML? :: A signed file you share with a code.
+How do I lock biometrics? :: Through the official UIDAI portal or app.
+How can I see who verified me? :: Check authentication history.
+
+=== tech/search-autocomplete-trie-typeahead-prefix-ranking-how-suggestions-work
+title: How Search Autocomplete Works: Tries, Prefix Matching, Ranking and Typeahead Latency Explained
+mt: How Search Autocomplete Works: Tries, Ranking and Typeahead
+md: How search suggestions appear as you type: tries and prefix indexes, ranking by popularity and freshness, typo tolerance, caching and latency limits.
+kw: how search autocomplete works, trie data structure, typeahead search, prefix matching, query suggestions ranking, search suggestions latency, fuzzy matching
+tags: Autocomplete; Trie; Search; Typeahead; Ranking; Data Structures
+alt: Four-stage autocomplete flow from keystroke to prefix lookup, ranking, cache and suggestion list
+badge: AUTOCOMPLETE
+t1: How Search
+t2: Autocomplete Works
+s1: Each keystroke looks up a prefix index and ranks the likely completions
+s2: instantly.
+card: Trie|Prefix|Nodes|Fast|Memory
+card: Ranking|Popularity|Fresh|Personal|Safe
+card: Latency|Cache|Debounce|Edge|Budget
+dt: From Keystroke to Suggestions
+dsub: Send prefix, look up candidates, rank and return a short list
+step: 1. Type|Each keystroke sends|the prefix|Prefix
+step: 2. Look up|A trie finds all words|that start with it|Trie
+step: 3. Rank|Order by popularity and|context|Score
+step: 4. Return|Send a short list in|milliseconds|Fast
+take: Autocomplete feels instant because suggestions are precomputed, indexed by prefix, cached and ranked within a tight latency budget.
+desc: Suggestions appear before you finish typing, and usually include exactly what you meant. This guide explains how autocomplete systems store queries in tries and prefix indexes, how they rank candidates by popularity, freshness, and context, how personalisation and location change results, how typo tolerance and fuzzy matching work, how caching, debouncing, and edge servers keep latency under a hundred milliseconds, what safety filters remove, and how developers build a small typeahead for their own sites.
+exc: Autocomplete looks simple but combines data structures, ranking and engineering for speed. This article walks through tries, prefix indexes and top suggestion lists, explains ranking signals and spelling tolerance, covers caching and latency, discusses privacy and safety and gives a practical recipe for adding typeahead to a website.
+---
+**Search autocomplete** matches the **prefix** you typed against an index of popular queries, often stored in a **trie**, then **ranks** candidates by **popularity, freshness and context**. Systems **precompute top suggestions per prefix**, **cache** them near users and **debounce** keystrokes to stay within a **hundred millisecond** budget. **Typo tolerance**, **personalisation** and **safety filters** shape the final list.
+## What Autocomplete Must Do
+It has to return a handful of useful completions for any prefix, within the time between keystrokes. The index covers billions of queries, so it must be compact and fast.
+| Requirement | Why |
+| Speed | Results must arrive before the next key |
+| Relevance | Wrong guesses annoy users |
+| Freshness | News and trends change daily |
+| Safety | Avoid harmful suggestions |
+## The Trie
+A trie is a tree where each edge is a character and each path from the root spells a prefix. Typing a prefix walks down the tree, and all completions lie beneath that node. Lookup time depends on prefix length, not on the number of queries. See [[tech:hash-tables-collisions-load-factor-explained|hash tables]] for a different way to find items.
+## Storing Top Suggestions at Each Node
+Walking the whole subtree for each keystroke is too slow. Systems store the best few completions at each node, computed offline. A lookup then reads a ready list.
+!fig Send the prefix, find the node, read top suggestions and return a list.
+## Compressed Tries and Finite State Transducers
+Plain tries waste memory. Radix trees merge single child chains, and finite state transducers share common suffixes as well, shrinking indexes enough to fit in memory and be memory mapped.
+## Ranking Signals
+Popularity from recent query counts is the base. Freshness boosts trending queries. Language and location adjust results. Personal history can promote what you searched earlier. Click through data tells which suggestions people choose.
+## Typo Tolerance and Fuzzy Matching
+Users mistype. Systems use edit distance, keyboard proximity and phonetic keys to match near misses, sometimes by searching a limited number of candidate edits. Fuzzy search costs more, so it is used when exact prefix results are few.
+## Context and Personalisation
+Search boxes inside apps limit suggestions to that app's content. Logged in users see history. Location and device influence the list. Privacy settings can turn history off. See [[how-to:how-to-stop-isp-dns-hijacking-throttling-encrypted-dns-windows-router|private DNS settings]].
+## Caching and Edge Servers
+Common prefixes repeat constantly, so responses are cached in memory and at edge locations. Cache keys include language and region. See [[tech:http-caching-headers-cache-control-etag-stale-while-revalidate-explained|caching headers]].
+## Debouncing and Throttling
+Clients wait a short pause before sending, cancel outdated requests and ignore responses that arrive late. This reduces load and avoids flicker.
+## Handling Scale
+Indexes are sharded by prefix, replicated for availability and rebuilt regularly. Fresh trends enter through a small real time layer that merges with the large offline index.
+## Safety and Quality Filters
+Systems remove suggestions that are offensive, dangerous, private or legally restricted, and demote spammy queries. Policies differ by region.
+## Privacy Considerations
+Autocomplete logs can reveal personal information, so providers aggregate data, apply thresholds before a query can appear and let users delete history.
+## Building Your Own Typeahead
+Start with a list of terms and counts. Build a sorted array or a trie, store the top few at each prefix, expose a small endpoint, debounce the client and cache results. For small sites, a simple sorted list with binary search is enough.
+## Measuring Quality
+Track acceptance rate, keystrokes saved and latency percentiles. Review logs for failures such as missing popular terms. Test on real devices and networks.
+## A Worked Example
+A shopping site indexes product names and search counts. When a shopper types two letters, the server returns the five most popular products starting with them. As they type more, the list narrows. A misspelling still shows a close match through fuzzy lookup.
+## Common Mistakes
+Ranking only by alphabet, ignoring mobile latency, sending a request on every key and skipping safety checks.
+## Related Guides
+See [[tech:inverted-index-bm25-how-search-engines-rank-results-explained|how search engines rank results]] and [[tech:bloom-filters-explained-false-positives-databases-caches|bloom filters]].
+???
+What data structure powers autocomplete? :: Often a trie or similar prefix index.
+How is ranking decided? :: By popularity, freshness and context.
+How does it handle typos? :: By fuzzy matching with edit distance.
+Why is it so fast? :: Precomputed lists, caching and edge servers.
+Is my history used? :: It can be, if personalisation is on.
+Can I build one? :: Yes, a sorted list or trie works for small sites.
+
+=== tech/mac-address-randomization-private-wifi-address-tracking-android-iphone-windows-explained
+title: MAC Address Randomization Explained: Private Wi-Fi Addresses, Tracking and Why Networks Break
+mt: MAC Address Randomization and Private Wi-Fi Address Explained
+md: How random MAC addresses stop Wi-Fi tracking on Android, iPhone and Windows, how per network and rotating modes work, and when to turn them off safely.
+kw: mac address randomization, private wifi address, random mac android, wifi tracking privacy, mac filtering router, probe requests, rotating mac address
+tags: MAC Address; Wi-Fi Privacy; Tracking; Android; iPhone; Networking
+alt: Four-stage private Wi-Fi address flow from real MAC to random MAC per network, scans and router rules
+badge: MAC PRIVACY
+t1: MAC Address
+t2: Randomization Explained
+s1: Phones now use fake hardware addresses per network to resist tracking,
+s2: which can confuse routers.
+card: Real MAC|Fixed|Burned in|Trackable|Old
+card: Per network|Random|Stable|Privacy|Default
+card: Rotating|Changes|Stronger|Breaks rules|Optional
+dt: How a Private Address Works
+dsub: Scan with random, join with a per network address, stay stable there
+step: 1. Scan|Probe requests use|random addresses|Hidden
+step: 2. Join|A random address is|made for each network|Per SSID
+step: 3. Stay|It stays the same on|that network|Stable
+step: 4. Reset|Forgetting a network|makes a new one|Fresh
+take: Random MAC addresses protect privacy across networks, but routers that filter or reserve by MAC need the matching device address.
+desc: Every Wi-Fi device has a hardware address that used to be broadcast everywhere, allowing shops and networks to recognise it. Modern phones and computers now use private or randomised addresses to reduce that tracking. This guide explains what a MAC address is, how probe requests leaked it, how per network and rotating randomisation work on Android, iPhone, and Windows, why they break MAC filtering, DHCP reservations, and parental controls, what limits remain, and how to use fixed or private addresses for each network safely.
+exc: Random MAC addresses protect privacy but can confuse home routers and hotel networks. This article explains the technology in plain terms, shows where to find the setting on each platform, explains what still identifies you, and gives practical advice for fixing router rules, captive portals and device lists.
+---
+A **MAC address** is a hardware identifier that identifies a device on a local network. **MAC address randomization** replaces it with a **private address**, usually **one per Wi-Fi network** or one that **rotates over time**, and also hides the real address during **scanning**. This reduces **location tracking** by shops and public networks. It can break **MAC filtering**, **DHCP reservations** and **parental controls**, so use the **device address** shown on the router for those.
+## What a MAC Address Is
+A MAC address is a six byte number assigned to a network adapter, written as hexadecimal pairs. The first half identifies the manufacturer and the second half the unit. It works on the local network to deliver frames.
+| Property | Detail |
+| Length | 48 bits |
+| Scope | Local network |
+| Old behaviour | Fixed for life |
+| New behaviour | Private and random |
+## How Tracking Worked
+Devices scanned for known networks by sending probe requests containing their real address. Sensors in shops, malls and streets recorded these, building movement profiles without any connection. Joining a network also exposed the address to the network owner.
+## What Randomization Changes
+During scans, devices use a random address that changes regularly. When joining a network, they use a private address generated for that network. Real addresses stay hidden. See [[tech:ipv6-slaac-vs-dhcpv6-privacy-extensions-rfc8981-tracking-explained|IPv6 privacy addresses]] for a related idea.
+!fig Scan with random addresses, join with a per network address and reset on forget.
+## Per Network Versus Rotating
+A per network address is stable on one network, so your router and settings continue to work, but different networks see different addresses. A rotating address changes periodically, even on the same network, which gives stronger privacy but can force repeated sign ins and break device recognition.
+## Android Settings
+In Wi-Fi settings, open a saved network and look for privacy or MAC address type, with options for randomised or device MAC. Newer versions default to randomised.
+## iPhone Settings
+Each network has a private Wi-Fi address toggle, with a note if the address is fixed or rotating. Turn it off for a trusted home network if filters require it.
+## Windows Settings
+Wi-Fi settings offer random hardware addresses, with choices to change daily. Turn them on for public hotspots and off for rules based networks.
+## Why Networks Break
+MAC filtering allows only listed addresses. If your phone presents a different private address, the router blocks it. DHCP reservations that give a fixed IP by address also fail, and parental control profiles lose track of devices. Hotels and campuses that tie sign in to an address may ask you to log in again.
+## Fixing Router Rules
+Find the private address in the phone's Wi-Fi details, add it to the router's list or reservation, or turn privacy off for that network only. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]].
+## What Still Identifies You
+Randomization hides the hardware address only. Other identifiers include device names, DHCP options, logins, cookies and radio behaviour. Fingerprinting techniques can sometimes link devices by timing and capabilities.
+## Public Wi-Fi Advice
+Use private addresses, avoid sharing identifiers, and use encrypted connections. See [[how-to:how-to-set-up-wireguard-vpn-at-home-router-access-lan-securely|a home VPN setup]] for protected use.
+## Enterprise Networks
+Companies may require fixed addresses for access control, so devices need the real address or certificates. Follow the network's instructions.
+## Smart Home Devices
+Many cameras and bulbs use fixed addresses and cannot randomise. Use reservations for them by their real address.
+## Bluetooth Address Privacy
+Bluetooth uses rotating random addresses too, as described in [[tech:bluetooth-low-energy-advertising-gatt-pairing-connection-intervals-explained|BLE explained]].
+## Testing
+Check your phone's Wi-Fi details for the address and compare with the router's client list. Forget and reconnect to see a new address.
+## A Worked Example
+A family uses MAC filtering. A new phone cannot join because it uses a private address. The owner sees the address in the phone settings, adds it to the router list and the phone connects.
+## Common Mistakes
+Turning off privacy on every network, forgetting that forgetting a network changes the address and assuming randomization removes all tracking.
+## Related Guides
+See [[how-to:how-to-secure-home-wifi-router-guest-iot-vlan-isolation-firewall|router security settings]] and [[tech:wifi-beamforming-mu-mimo-ofdma-explained|how Wi-Fi shares airtime]].
+???
+What is a MAC address? :: A hardware identifier for network adapters.
+Does randomization stop all tracking? :: No, only hardware address tracking.
+Why does my router block my phone? :: It sees a new private address.
+Should I turn it off? :: Only on networks that need fixed addresses.
+Is it on by default? :: On recent phones, yes.
+Does forgetting a network change it? :: Yes, a new address can appear.

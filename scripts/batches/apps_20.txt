@@ -1,0 +1,290 @@
+=== apps/best-free-vocal-remover-stem-separation-apps-ultimate-vocal-remover-demucs-karaoke-instrumental
+title: Best Free Vocal Remover and Stem Separation Apps: Ultimate Vocal Remover, Demucs and Karaoke Track Makers Run Offline
+mt: Best Free Vocal Remover Apps: UVR, Demucs and Karaoke Tracks
+md: Make karaoke and instrumental tracks offline: Ultimate Vocal Remover, Demucs and other stem separation apps compared for quality, GPU needs and legal limits.
+kw: vocal remover, ultimate vocal remover, demucs, stem separation, karaoke maker, instrumental track, offline vocal removal
+tags: Vocal Remover; Stem Separation; Demucs; Ultimate Vocal Remover; Karaoke; Audio
+alt: Four-stage stem separation flow from audio file to model, stems and mixing the instrumental
+badge: STEM SEPARATION
+t1: Best Free Vocal Remover
+t2: and Stem Apps
+s1: Split songs into vocals, drums, bass and instruments offline to make
+s2: karaoke tracks.
+card: UVR|Desktop|Models|GPU|Popular
+card: Demucs|Command|Stems|Quality|Open
+card: Others|Online|Simple|Limits|Quick
+dt: From Song to Karaoke Track
+dsub: Choose a model, separate stems, mix the instrumental and clean up
+step: 1. Prepare|Use a clean lossless|audio file|Source
+step: 2. Separate|Run a model to split|vocals and music|Model
+step: 3. Mix|Combine drums, bass and|other stems|Mix
+step: 4. Clean|Reduce artefacts and|export|Export
+take: Modern AI models separate vocals far better than old phase tricks, but results depend on the model, the source quality and your computer.
+desc: Making a karaoke or practice track from a song used to mean crude phase tricks that left ghostly vocals, but modern machine learning models now separate vocals, drums, bass, and other instruments quite cleanly. This guide compares free offline tools such as Ultimate Vocal Remover and Demucs, explains how stem separation works, what hardware and file formats you need, how to choose models, how to remove artefacts, how to build instrumental and acapella versions, and the copyright limits that apply to using other people's music.
+exc: Offline separation keeps your files private and gives you control. This article explains how the models work, compares the main free tools, covers installation, models, graphics card needs and settings, shows how to clean artefacts and mix an instrumental and explains legal and ethical limits on sharing results.
+---
+**Ultimate Vocal Remover** and **Demucs** use **machine learning models** to split a song into **vocals, drums, bass and other instruments**, so you can make a **karaoke or instrumental track offline**. Use **lossless source files**, choose a **model for your goal**, run on a **graphics card if possible**, fix **artefacts** and respect **copyright** when sharing.
+## How Stem Separation Works
+Models learn what vocals, drums and bass look like in the spectrogram and estimate each part. Older tricks that subtract the centre channel remove vocals only when they are exactly centred, and damage bass and drums.
+| Method | Result |
+| Phase cancellation | Crude, many artefacts |
+| Machine learning | Much cleaner stems |
+## Ultimate Vocal Remover
+UVR is a desktop application with a graphical interface, many model choices, batch processing and options for ensembles. It runs on common computers and uses a graphics card for speed.
+## Demucs
+Demucs is an open source model family from research labs that separates vocals, drums, bass and other. It runs from the command line or through other apps.
+## Online Tools and Limits
+Online services are convenient but upload your files, may limit length and quality and have privacy and licence terms. Offline tools avoid these issues. See [[apps:best-offline-audio-podcast-daw-editors-audacity-tenacity-ardour-ocenaudio|audio editors]].
+!fig Prepare, separate, mix and clean.
+## Choosing Source Files
+Use lossless files or high bitrate versions, since compression artefacts confuse models. Avoid heavily distorted or live recordings when possible. See [[apps:best-free-audio-converter-tools-lossless-mp3|audio converters]].
+## Hardware Requirements
+A graphics card with several gigabytes of memory makes separation fast. Without one, processing works on the central processor but takes much longer. Close other programs and keep the computer cool.
+## Model Choices
+Pick models tuned for vocals, instrumentals or multi stem output. Try two models and compare. Ensembles combine several models for quality at higher cost.
+## Settings That Matter
+Segment size, overlap and shifts trade speed for quality. Higher overlap reduces edge artefacts. Use consistent output formats.
+## Cleaning Artefacts
+Listen with headphones. Use equalisation to reduce leftover high frequency noise, and a gate or fade to remove vocal fragments. Mix drums and bass stems back with other instruments.
+## Making Karaoke Tracks
+Export an instrumental, add lyrics in a karaoke player or subtitle tool. See [[apps:best-open-source-subtitle-media-tagging-apps-subtitle-edit-losslesscut|subtitle tools]].
+## Practice Tracks for Musicians
+Mute one stem to practise guitar, bass or drums over the rest. Slow down without changing pitch to learn solos.
+## Remixing and Sampling Rules
+Copyright law protects songs and recordings. Personal practice is usually fine, but sharing or selling results without permission may infringe rights. Use licensed or your own music for public projects.
+## Privacy and Safety
+Download tools from official sources and avoid cracked builds that may contain malware. See [[tech:diffusion-models-image-generation-noise-denoising-latent-space-explained|how generative models work]].
+## Storage and Backups
+Stems are large. Organise folders by song and keep originals. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## A Worked Example
+A singer separates a practice song, mixes drums, bass and guitar into an instrumental, removes artefacts and rehearses with it.
+## Common Mistakes
+Using low quality files, ignoring licences and expecting perfect results.
+## Related Guides
+See [[apps:best-voice-transcription-whisper-apps-offline-speech-to-text|offline transcription]] and [[tech:active-noise-cancelling-anc-how-headphones-cancel-noise-feedforward-feedback-explained|how noise cancelling works]].
+???
+Can I remove vocals from any song? :: Mostly, with some artefacts.
+Do I need a graphics card? :: It makes it much faster.
+Is it legal? :: Personal practice usually is, sharing may not be.
+Which tool is best? :: Ultimate Vocal Remover for ease, Demucs for command line.
+What file should I use? :: Lossless or high bitrate.
+Why do I hear ghost vocals? :: Model limits, try another model.
+
+=== apps/best-free-music-learning-apps-guitar-tuner-metronome-ear-training-piano-offline-no-subscription
+title: Best Free Music Learning Apps: Guitar Tuner, Metronome, Ear Training and Piano Practice Without Subscriptions
+mt: Best Free Music Learning Apps: Tuner, Metronome, Ear Training
+md: Learn an instrument with free apps: tuners, metronomes, ear training, piano and guitar tools compared with practice routines, privacy and subscription traps.
+kw: free music learning apps, guitar tuner app, metronome app, ear training app, piano practice app, learn guitar free, offline music apps
+tags: Music Learning; Guitar Tuner; Metronome; Ear Training; Piano; Practice Apps
+alt: Four-stage practice routine from tuning to warm up, focused practice with metronome and recording review
+badge: MUSIC LEARNING
+t1: Best Free Music
+t2: Learning Apps
+s1: Build a practice routine with tuners, metronomes, ear training and
+s2: recording tools.
+card: Tuners|Pitch|Strings|Offline|Easy
+card: Metronome|Tempo|Rhythm|Subdivide|Free
+card: Ear|Intervals|Chords|Drills|Habit
+dt: A Practice Session That Works
+dsub: Tune, warm up, practise slowly with a metronome and review a recording
+step: 1. Tune|Check pitch before you|play|Tuner
+step: 2. Warm up|Start with scales and|simple exercises|Basics
+step: 3. Practise|Work slowly with a|metronome|Tempo
+step: 4. Review|Record and listen back|to improve|Reflect
+take: Short daily practice with a tuner, metronome and recording beats long irregular sessions, and free tools cover most beginner needs.
+desc: Learning music does not need expensive subscriptions, because free apps cover the basics that matter most: tuning, rhythm, listening skills, and practice habits. This guide compares free tuners, metronomes, ear training apps, piano and guitar tools, and recording options, explains how to build a daily routine, how to practise slowly and improve timing, how to train your ear, how to read chord charts and tabs, how to avoid subscription traps and intrusive ads, and how to protect privacy when apps use the microphone.
+exc: Consistent practice matters more than fancy apps. This article explains which free tools help beginners most, shows how to build a short daily routine, covers ear training, rhythm and recording, gives advice on microphone permissions and subscriptions and lists mistakes that slow progress.
+---
+Free **tuners**, **metronomes**, **ear training apps** and **recording tools** cover most **beginner needs**. Tune before practising, start **slowly with a metronome**, add **ear training drills**, **record yourself** and keep sessions **short and regular**. Check **microphone permissions**, avoid **subscription traps** and prefer **offline apps** with no ads.
+## What Beginners Actually Need
+A tuner, a metronome, a way to learn songs and chords and a habit. Fancy features matter less.
+| Tool | Purpose |
+| Tuner | Correct pitch |
+| Metronome | Steady timing |
+| Ear trainer | Hear intervals |
+| Recorder | Feedback |
+## Tuner Apps
+Chromatic tuners show pitch with the microphone. Use a quiet room and tune each string several times, checking again after stretching new strings.
+## Metronome Apps
+Choose one with tempo, time signature, accents and subdivisions. Start slowly and increase speed by small steps when accurate.
+## Ear Training Apps
+Practise intervals, chords and rhythms for ten minutes a day. Sing intervals to connect hearing with voice.
+!fig Tune, warm up, practise with a metronome and review.
+## Piano Practice Tools
+Use on screen keyboards, MIDI keyboards with free apps and sheet music viewers. See [[apps:best-free-music-notation-apps-musescore-lilypond-sheet-music|music notation apps]].
+## Guitar Chords and Tabs
+Learn open chords first, move between them slowly and use chord diagrams. Be careful with tab sites full of ads.
+## Building a Daily Routine
+Spend five minutes tuning and warming up, fifteen minutes on a focused skill, five minutes playing a song and a minute recording. Consistency matters.
+## Practising Slowly
+Slow practice builds accuracy. Use the metronome, fix mistakes and speed up gradually.
+## Recording Yourself
+Record audio or video and listen critically. Use simple tools. See [[apps:best-offline-audio-podcast-daw-editors-audacity-tenacity-ardour-ocenaudio|audio editors]].
+## Backing Tracks
+Play along with backing tracks, or make practice tracks from songs you own. See [[apps:best-free-vocal-remover-stem-separation-apps-ultimate-vocal-remover-demucs-karaoke-instrumental|vocal removers]].
+## Microphone Permissions and Privacy
+Allow microphone use only while the app is open, and revoke it for unused apps. See [[how-to:how-to-revoke-abusive-accessibility-service-permissions-android|permission checks]].
+## Avoiding Subscription Traps
+Read prices before starting a trial, set a reminder to cancel and prefer one time purchases or open source apps.
+## Offline Use
+Download lessons and tracks before travelling. Keep batteries charged.
+## Teachers and Communities
+A teacher gives feedback no app can. Join local groups and online communities.
+## A Worked Example
+A beginner guitarist practises twenty minutes daily with a tuner, a metronome at sixty beats per minute and a weekly recording, and improves clean chord changes in a month.
+## Common Mistakes
+Practising too fast, skipping tuning and long irregular sessions.
+## Related Guides
+See [[apps:best-offline-music-player-apps-android-desktop-musicbee-foobar2000-auxio|music players]] and [[apps:best-habit-tracker-apps-android-streak-privacy|habit trackers]].
+???
+Which free app should I start with? :: A tuner and metronome.
+Can apps teach me alone? :: They help, a teacher helps more.
+How long should I practise? :: Fifteen to thirty focused minutes daily.
+Do tuners work offline? :: Most do.
+Are subscriptions necessary? :: Not for basics.
+Should I record myself? :: Yes weekly.
+
+=== apps/best-free-writing-assistant-grammar-checker-apps-languagetool-harper-vale-offline-privacy
+title: Best Free Writing Assistant and Grammar Checker Apps: LanguageTool, Harper and Vale for Private Offline Proofreading
+mt: Best Free Grammar Checker Apps: LanguageTool, Harper and Vale
+md: Check grammar and style without the cloud: LanguageTool, Harper, Vale and browser options compared for languages, offline use, accuracy and editor plugins.
+kw: free grammar checker, languagetool, harper grammar, vale linter, offline proofreading, writing assistant privacy, grammar checker open source
+tags: Grammar Checker; LanguageTool; Harper; Vale; Writing Tools; Privacy
+alt: Four-stage proofreading flow from writing a draft to checking grammar, style and rereading before publishing
+badge: WRITING TOOLS
+t1: Best Free Grammar
+t2: Checker Apps
+s1: Proofread privately with open tools, custom style rules and editor
+s2: plugins.
+card: LanguageTool|Many|Languages|Local|Rules
+card: Harper|Fast|Offline|Editor|Light
+card: Vale|Style|Docs|Rules|CI
+dt: Proofreading Without the Cloud
+dsub: Write, check grammar and style locally, review suggestions and reread
+step: 1. Write|Draft first without|stopping to edit|Draft
+step: 2. Check|Run a local grammar and|style checker|Check
+step: 3. Review|Accept only fixes that|improve meaning|Judge
+step: 4. Reread|Read aloud and polish|the final text|Polish
+take: Grammar tools catch many mistakes, but you decide what sounds right, and local tools keep drafts private.
+desc: Writers, students, and professionals often paste private drafts into online grammar checkers, sending contracts, essays, and emails to unknown servers. Free open tools offer another way. This guide compares LanguageTool, Harper, Vale, and browser based options for supported languages, offline operation, accuracy, custom dictionaries, style rules for teams, editor and browser plugins, privacy, and limits, with advice on proofreading workflows, reviewing suggestions critically, and avoiding overreliance on automatic corrections that can change meaning.
+exc: Good proofreading combines tools with judgement. This article explains how grammar checkers work, compares leading free tools by language support and privacy, shows how to set them up locally, explains style rules for documentation teams and gives a review routine that improves writing instead of flattening it.
+---
+**LanguageTool** supports **many languages** and can run **locally**, **Harper** is a **fast offline grammar checker** for English in editors, and **Vale** enforces **style rules** for documentation. Use them to catch **spelling, grammar and style** issues, keep **drafts private**, add **custom dictionaries**, review **suggestions critically** and **reread aloud** before publishing.
+## How Grammar Checkers Work
+They combine rules, dictionaries and sometimes statistical models to flag likely errors. They cannot understand intent, so some suggestions are wrong.
+| Check | Example |
+| Spelling | Typos |
+| Grammar | Agreement and tense |
+| Style | Wordiness and tone |
+## LanguageTool
+LanguageTool offers rule based checking for many languages with browser, office and editor add ons. It can be self hosted so text stays on your machine.
+## Harper
+Harper is a lightweight checker designed to run locally in editors with very low latency, focusing on English and privacy.
+## Vale
+Vale is a linter for prose that applies style guides you define, which suits technical documentation. See [[apps:best-markdown-writing-distraction-free-apps-typora-zettlr-ia-writer|Markdown writing apps]].
+!fig Write, check locally, review and reread.
+## Setting Up Locally
+Install the tool, run the server if needed and connect your editor. See [[apps:best-free-docker-desktop-alternatives-podman-orbstack-colima-rancher|container tools]] for running LanguageTool in a container.
+## Custom Dictionaries
+Add names, brands and terms so the checker stops flagging them. Share dictionaries with your team.
+## Style Rules for Teams
+Define preferences such as sentence length, preferred words and heading style, and run checks in pipelines. See [[apps:best-self-hosted-ci-cd-apps-gitea-actions-woodpecker-drone-jenkins-forgejo-runners-compared|CI tools]].
+## Privacy Considerations
+Online checkers may store text. Use local tools for confidential material. See [[tech:search-autocomplete-trie-typeahead-prefix-ranking-how-suggestions-work|how typing suggestions are generated]].
+## Reviewing Suggestions
+Accept only fixes that keep your meaning. Watch for changes to technical terms, quotes and names.
+## Writing Habits That Help
+Write first, edit later, read aloud, cut filler and vary sentence length.
+## Other Languages
+Check support for your language and regional variants. Quality varies.
+## Accessibility and Dyslexia
+Tools that highlight errors, speak text and adjust fonts can help. See [[apps:best-android-ebook-tts-text-to-speech-reader-apps-voice-aloud-elevenlabs|text to speech apps]].
+## Browser and Office Plugins
+Install plugins from official stores and review permissions, because they can read what you type.
+## A Worked Example
+A student runs LanguageTool locally on essays, adds course terms to a dictionary and rereads aloud before submitting.
+## Common Mistakes
+Accepting every suggestion, pasting secrets into online tools and skipping a final read.
+## Related Guides
+See [[apps:best-offline-translation-apps-without-google-translate-argos-deepl-bergamot|offline translation]] and [[apps:best-free-code-editors-vs-code-alternatives|code editors]].
+???
+Which checker is most private? :: Local ones.
+Does LanguageTool work offline? :: Yes if self hosted.
+Can Vale check style? :: Yes with custom rules.
+Are suggestions always right? :: No.
+Do I need a plugin? :: It helps.
+Which languages are supported? :: Check each tool.
+
+=== apps/best-free-beat-making-drum-machine-apps-lmms-hydrogen-cakewalk-bandlab-beginners
+title: Best Free Beat Making and Drum Machine Apps: LMMS, Hydrogen, Cakewalk and BandLab for Beginner Producers
+mt: Best Free Beat Making Apps: LMMS, Hydrogen, Cakewalk, BandLab
+md: Start making beats for free: LMMS, Hydrogen, Cakewalk and BandLab compared for drum patterns, samples, plugins, MIDI controllers, exporting and arrangement.
+kw: free beat making software, lmms, hydrogen drum machine, cakewalk free daw, bandlab, music production beginners, drum patterns
+tags: Beat Making; LMMS; Hydrogen; Cakewalk; BandLab; Music Production
+alt: Four-stage beat making flow from drum pattern to bass, melody and arrangement and export
+badge: BEAT MAKING
+t1: Best Free Beat Making
+t2: and Drum Apps
+s1: Build drum patterns, bass and melodies, then arrange and export your
+s2: first tracks.
+card: LMMS|Free|Patterns|Synths|Cross
+card: Hydrogen|Drums|Pattern|Light|Linux
+card: Cakewalk|Pro|Windows|Mixing|Plugins
+dt: From Drum Loop to Finished Track
+dsub: Make a drum pattern, add bass and melody, arrange and export
+step: 1. Drums|Program kick, snare and|hats in a pattern|Pattern
+step: 2. Bass|Add a bass line that|follows the kick|Low end
+step: 3. Melody|Layer chords and a hook|over the groove|Hook
+step: 4. Arrange|Build sections and export|the track|Song
+take: Learn a small set of skills: drum patterns, bass, a melody and arrangement, and a free tool is enough to finish your first tracks.
+desc: Making beats is one of the most accessible ways to start producing music, and free tools now cover everything beginners need. This guide compares LMMS, Hydrogen, Cakewalk, and BandLab for drum programming, samples, synthesisers, MIDI controller support, mixing, plugins, and exporting, explains how to build a simple pattern, add bass and melody, arrange sections and mix levels, covers latency, audio interfaces, and headphones, and warns about sample licences, cracked software, and common beginner mistakes.
+exc: A finished track teaches more than a perfect setup. This article compares four free beat making tools by workflow and platform, explains drum patterns, bass, melody and arrangement in plain language, covers hardware, samples and licences and gives a short plan for finishing your first beat.
+---
+**LMMS** is a **free cross platform beat maker**, **Hydrogen** is a **drum machine** for patterns, **Cakewalk** is a **full free DAW for Windows** and **BandLab** works **in a browser**. Program **drums**, add a **bass line and melody**, **arrange sections**, balance **levels** and **export**. Check **sample licences** and avoid **cracked software**.
+## What Beat Making Involves
+A beat is a loop of drums and bass that supports melody and structure. Simple tools are enough to learn the basics.
+| Element | Role |
+| Drums | Groove |
+| Bass | Foundation |
+| Melody | Hook |
+| Arrangement | Structure |
+## LMMS
+LMMS offers a song editor, a beat and bassline editor, synthesisers, sample support and plugin hosting. It runs on several systems and suits beginners.
+## Hydrogen
+Hydrogen is a focused drum machine with a pattern editor, drum kits and humanisation. It is lightweight and excellent for drum parts.
+## Cakewalk
+Cakewalk is a full digital audio workstation for Windows with mixing, effects and plugin support. It is more advanced and heavier.
+## BandLab
+BandLab runs in a browser or phone, with loops and collaboration. Read the terms about ownership and storage. See [[apps:best-offline-audio-podcast-daw-editors-audacity-tenacity-ardour-ocenaudio|offline audio editors]].
+!fig Drums, bass, melody and arrangement.
+## Programming Drums
+Place the kick on the main beats, snare on the backbeat and hats between. Vary velocity to avoid a robotic feel.
+## Bass and Melody
+Follow the kick with the bass, choose a scale and keep the melody simple. See [[apps:best-free-music-learning-apps-guitar-tuner-metronome-ear-training-piano-offline-no-subscription|music learning apps]].
+## Arrangement
+Build intro, verse, chorus and break sections by adding and removing layers.
+## Samples and Licences
+Use free packs with clear licences, record your own sounds and avoid unlicensed samples in released tracks.
+## MIDI Controllers
+A small keyboard or pad controller makes input faster. Install drivers and set latency low.
+## Latency and Audio Interfaces
+Use a suitable audio driver and buffer size, and headphones for monitoring. Increase the buffer if the sound crackles.
+## Mixing Basics
+Balance levels, cut clashing frequencies, pan elements and avoid clipping.
+## Exporting
+Export a stereo file at a good quality and keep the project. See [[apps:best-free-audio-converter-tools-lossless-mp3|audio converters]].
+## Safety
+Avoid cracked software that carries malware. See [[apps:best-free-malware-rootkit-scanner-rescue-apps-windows-defender-emsisoft-kaspersky|malware scanners]].
+## A Worked Example
+A beginner makes a four bar drum loop in Hydrogen, builds bass and melody in LMMS and exports a one minute track.
+## Common Mistakes
+Too many layers, no arrangement and ignoring levels.
+## Related Guides
+See [[apps:best-free-vocal-remover-stem-separation-apps-ultimate-vocal-remover-demucs-karaoke-instrumental|stem separation]] and [[apps:best-offline-music-player-apps-android-flac-hi-res|music players]].
+???
+Which free app is best to start? :: LMMS.
+Is Cakewalk free? :: Yes for Windows.
+Do I need an interface? :: Not at first.
+Can I use samples? :: With correct licences.
+Why is there latency? :: Buffer settings.
+How long to make a first beat? :: A few hours.

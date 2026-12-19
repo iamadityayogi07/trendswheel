@@ -1,0 +1,194 @@
+=== apps/best-free-photogrammetry-3d-scanning-apps-meshroom-colmap-polycam-openscan-phone-photos
+desc+: Capture checklists and cleanup steps are included as well.
+exc+: It also gives a capture checklist, cleanup steps in Blender, scale and export advice and a list of surfaces that fail, so your first scan succeeds instead of ending as a pile of noise and holes.
+lead+: A capture checklist and cleanup steps follow so your first scan works.
+## A Capture Checklist You Can Print
+Clean the object and remove dust. Place it on a turntable or walk around it. Fix the camera settings: manual focus if possible, a small aperture for depth, a low sensitivity setting to reduce noise and a shutter speed fast enough to avoid blur. Take a full ring at eye level, a second ring higher and a third ring lower, then close ups of detail areas. Take extra photos where surfaces curve sharply. Review the images on a bigger screen and delete blurry ones. A hundred sharp photos beat three hundred soft ones, because bad images confuse alignment and slow processing.
+## Choosing Resolution and Processing Time
+High resolution images capture detail but increase memory and time. A twelve megapixel photo is enough for many objects. Start with a fast preview run at lower quality, check that all cameras aligned, then repeat at higher quality. If processing runs out of memory, reduce the image size, limit the number of photos or process in parts. Use a computer with a graphics card for dense stages, and keep it cool and plugged in, since runs may last from minutes to hours.
+## Fixing Alignment Problems
+If only some cameras align, the photos may lack overlap or the object may have plain surfaces. Add photos that bridge the gap, include textured items around the object or mask the background. If the model looks like a squashed or doubled copy, the object probably moved between shots. Retake the photos with the object fixed. Use markers or a patterned mat to give the software reference points.
+## Cleaning and Repairing the Mesh
+Open the result in a mesh editor. Delete floating pieces, select the largest connected surface, fill holes, and smooth rough areas gently so detail is not lost. Reduce the polygon count with a decimation tool for use in games or on the web, and keep a high resolution copy for archives. Recalculate normals so surfaces face outward. Check for non manifold edges before printing, since slicers need a closed surface.
+## Textures and Colour Accuracy
+Textures come from the photos, so uneven light creates visible patches. Use consistent lighting and a grey card for reference. After texturing, you can reduce shadows in an image editor or bake clean textures. For games, convert textures to standard formats and sizes, and for archives, keep original photos.
+## Privacy and Ethics When Scanning
+Do not scan people, private places or protected cultural objects without permission. If a phone app uploads photos to a server, read the terms about ownership and use. Remove metadata such as location from photos before sharing models. Respect rules at museums and heritage sites, which often limit photography.
+=== apps/best-free-circuit-simulator-apps-ltspice-falstad-ngspice-kicad-spice-learn-electronics
+desc+: Beginner exercises and troubleshooting steps are included as well.
+exc+: It also gives beginner exercises, troubleshooting steps for convergence errors, model tips and a path from simple circuits to real designs, so simulation helps you learn faster instead of giving confusing graphs.
+lead+: Beginner exercises and fixes for common errors follow so simulation helps you learn faster.
+## Beginner Exercises That Teach Real Skills
+Start with a voltage divider and predict the output with a calculator before running the simulation. Add a capacitor to create an RC low pass filter and measure the cutoff frequency, which is one divided by two pi times resistance times capacitance. Then try a diode rectifier and see how a capacitor smooths the ripple. Next, build a transistor switch driving an LED and observe the base current and saturation. Finally, simulate an operational amplifier amplifier with feedback and check the gain. Each exercise has an answer you can verify by hand, which builds trust in both the tool and your understanding.
+## How Analysis Settings Change Results
+Transient runs need a stop time long enough to see steady behaviour and a maximum time step small enough to capture fast edges. AC analysis needs a start and stop frequency and the number of points per decade. A DC sweep needs a start, stop and increment. Too coarse settings hide problems, while very fine settings slow the run. Start coarse, then refine where something interesting happens.
+## Understanding Models and Parameters
+A model describes how a part behaves, including parasitic effects. A simple ideal diode will not show reverse recovery, while a manufacturer model will. Transistor models include gain, capacitance and saturation values. Capacitors and inductors have series resistance, and these matter in power circuits. Check that the model you download matches the exact part number, and read notes about validity limits such as temperature and frequency ranges.
+## Troubleshooting Simulation Errors
+Singular matrix and timestep too small messages usually mean that a node has no path to ground, a voltage source is shorted, an ideal switch is changing too quickly or initial conditions are inconsistent. Add a high value resistor to ground from floating nodes, add small series resistance to sources and inductors, soften switch edges and set initial conditions explicitly. If a circuit oscillates unexpectedly, check feedback paths and model accuracy.
+## When Simulation Misleads You
+Simulators assume perfect wiring, ignore electromagnetic interference and often use typical values. Real boards have trace inductance, ground bounce, heating and noise. Switching power supplies, radio frequency circuits and high speed digital designs need layout aware analysis and measurements. Treat simulation as a way to choose values and discover problems early, then confirm on the bench.
+## Sharing and Documenting Simulations
+Save schematics with clear labels and notes on assumptions. Export plots as images for reports. Keep a text file listing model sources and licences. Share files with colleagues using version control so changes can be reviewed.
+=== apps/best-free-retro-game-emulation-frontends-launchers-retroarch-playnite-heroic-legal-setup-guide
+desc+: Setup steps and legal basics are included as well.
+exc+: It also gives step by step setup, controller and shader advice, backup tips and a plain explanation of what is legal, so your game library stays organised, safe and enjoyable on any device.
+lead+: Step by step setup, controller advice and legal basics follow for a safe, tidy library.
+## Step by Step RetroArch Setup
+Download the application from the official site, install it and open the main menu. Update the assets, the core info files and the database from the online updater. Download cores for the systems you want, such as one for each console family. Set the content directory to the folder with your own legally obtained games, then scan to create playlists. Open a game, load a core when asked, and check that sound and video work. Set the input mapping in the quick menu and save it as a profile. Turn on automatic saving of states if you like, and note where saves are stored.
+## Setting Up Playnite on Windows
+Install it and import games from installed stores and folders. Add emulators in the settings and create a profile for each system with the right command line. Scan folders for game files, then let it fetch covers and descriptions, and correct wrong matches. Use filters and categories to create views for recently played, unfinished and favourites. Choose a fullscreen mode for living room use with a controller.
+## Using Heroic for Store Games
+Sign in to the store accounts it supports, install games and choose a runtime layer for Windows games on Linux. Check each game's settings for resolution and compatibility options. Use the logs when a game does not start, and consult community compatibility notes. Keep the launcher updated, since support changes often.
+## Performance Tips for Weak Computers
+Choose lightweight cores for older systems, turn off heavy shaders, enable run ahead only if the computer can handle it, lower internal resolution and use fast storage. Close browsers and background programs, and keep drivers updated. On laptops, use the high performance power plan while plugged in.
+## Saves, States and Cloud Sync
+Normal saves mimic the original game saves, while save states capture the whole machine and can fail if cores change. Use both, but rely on normal saves for long term progress. Sync save folders with a trusted tool, and keep dated backups. Before updating cores, back up your saves.
+## Respecting Law and Safety
+Rules differ by country. Games and firmware are protected by copyright, and copying them without permission may be illegal even for old titles. Use your own discs and cartridges, buy releases that are legally sold, and use homebrew and public domain games to practise. Be careful with downloaded packs, since they often contain malware. Scan files and use official sources.
+=== apps/best-free-diagram-as-code-apps-plantuml-mermaid-structurizr-graphviz-architecture-docs
+desc+: Examples and workflows are included as well.
+exc+: It also gives example syntax in words, editor and Git hosting tips, style rules to keep diagrams readable and a small automation workflow, so your architecture docs stay accurate without extra effort.
+lead+: Examples, style rules and a small automation workflow follow so diagrams stay accurate.
+## What the Syntax Looks Like in Words
+In Mermaid, you start a block with the diagram type, such as a flowchart, then list nodes and arrows, for example a login box pointing to a check box with a label on the arrow. A sequence diagram lists participants and then messages in order, such as a browser sending a request to a server and the server replying. In PlantUML, you wrap the text in start and end markers and use similar arrow notations, with options for notes and groups. In Graphviz, you write a graph with nodes and edges and attributes for shapes and colours. In Structurizr, you define people, software systems, containers and their relationships once, then define views that show parts of the model.
+## Choosing the Right Diagram for the Question
+Use a context diagram to show your system and the outside world. Use a container diagram to show applications and databases. Use a sequence diagram to explain a request flow. Use a state diagram for lifecycle rules, an entity diagram for data relationships and a flowchart for decisions in a process. Each diagram should answer one question, with a title that says what it shows.
+## Setting Up Rendering in Your Workflow
+Install the plugin for your editor to see live previews. For documentation sites, enable the Mermaid integration or add a plugin that renders at build time. For tools that need images, add a pipeline step that converts text files to SVG and stores them as build artifacts. Keep a style file with themes and fonts so diagrams share the same look. Pin tool versions, since syntax and layout can change between releases.
+## Layout Control and Troubleshooting
+Automatic layout may place boxes awkwardly. Reorder nodes, group related items, use subgraphs, change direction from top to bottom or left to right and add invisible links to nudge placement. If rendering fails, check for unmatched quotes, reserved words and special characters in labels, and read the error message line number. Break very long diagrams into several smaller ones.
+## Keeping Diagrams Alive
+Assign an owner, update diagrams in the same pull request as the code, link them from the readme and add a review checklist item for diagrams. Remove diagrams that are no longer correct. A smaller set of accurate diagrams is more valuable than a large set of outdated ones.
+## Collaboration With Non Technical People
+Export images for presentations, add short captions and invite comments in the pull request. Use simple vocabulary in labels. Offer a legend if you use colours or shapes with meaning. For workshops, sketch on paper or a whiteboard first, then capture the result as text.
+=== apps/best-free-photogrammetry-3d-scanning-apps-meshroom-colmap-polycam-openscan-phone-photos
+desc+: Beginners get tips.
+exc+: Tips follow for phones.
+lead+: Choose soft light, steady hands, a textured background and a tool that fits your computer, then clean the result before printing or sharing.
+## Meshroom Workflow in Plain Steps
+Open Meshroom, drag the photos into the image panel and check that camera information was read. Press start to run the graph with default settings. The early nodes extract features and match images, structure from motion estimates the cameras, depth maps are calculated, the mesh is built and filtered, and the final node writes textures. After the run, double click nodes to view results in the three dimensional viewer. If something looks wrong, change a single setting such as the describer quality or the number of neighbouring images, then rerun only from that node, since results of earlier nodes are cached. Keep notes on settings that work for your camera and subjects.
+## Working Without a Strong Graphics Card
+If your computer lacks a suitable graphics card, you can still use draft quality settings, process smaller images, use cloud or friend computers, or choose tools that run on the central processor more slowly. Some tools offer a low memory option. Plan overnight runs for large projects, and test on a subset of photos first to avoid wasting hours on a bad capture.
+## Scanning Rooms, Buildings and Large Objects
+For big spaces, walk slowly, keep overlap high, avoid moving people and shoot in consistent light. Take photos at several heights, and include loops that return to the start, which helps the software correct drift. Drones are common for buildings, but follow aviation rules and privacy laws. For rooms with plain walls, add textured items temporarily or use depth sensor scanning on a phone.
+## Using Scans in Art, Games and Archives
+Artists use scans for reference and sculpting, game developers use them for realistic assets, museums and families use them to preserve objects and builders use them to document sites. For each use, decide how accurate the model must be, how many polygons it can have and what format to deliver. Add credit and licence information in the file notes, and store the original photos for future reprocessing with better software.
+## Troubleshooting Checklist
+If the model is too small or large, set the scale from a known distance. If textures look blurry, use higher resolution texturing or sharper photos. If the mesh has spikes, increase filtering or remove outliers. If the mesh is too heavy, decimate it. If the software crashes, reduce memory use and update graphics drivers. If cameras fail to align, check overlap and focal length data in the photos.
+## Comparing Phone Scans and Camera Photogrammetry
+Phone depth scans are fast and convenient and suit furniture or rooms, but fine detail and shiny items may suffer. Camera based photogrammetry gives higher accuracy and texture quality but needs careful capture and more processing. Many people begin with a phone, then move to a camera when they need better quality. Try both on the same object to learn what you gain and lose.
+=== apps/best-free-circuit-simulator-apps-ltspice-falstad-ngspice-kicad-spice-learn-electronics
+desc+: Beginners get tips.
+exc+: Tips follow for models.
+lead+: Learn the basics with tiny circuits, check every result by hand and keep real world limits in mind before ordering any board or parts.
+## Simulating Sensors, Switches and Actuators
+Sensors such as thermistors can be modelled as resistors that change with temperature, which you can sweep to see the output of a divider. Switches and relays are often simulated with voltage controlled switches that need realistic resistance and timing. Motors and speakers appear as inductive loads, so add a flyback diode and see how voltage spikes appear when current is interrupted. These simulations teach why protection parts exist, and you can compare with the behaviour of vibration actuators described in [[tech:haptic-feedback-linear-resonant-actuator-vs-eccentric-motor-taptic-vibration-explained|haptic motors]] and with sensing circuits in [[tech:capacitive-touchscreens-how-phones-detect-touch-mutual-self-capacitance-explained|capacitive touch sensing]].
+## Building a Habit of Measuring Against Reality
+After simulating, build the circuit on a breadboard and measure with a multimeter or oscilloscope. Note differences in voltage, ripple and timing, and find the cause. Often the answer is component tolerance, contact resistance or probe effects. Keep a notebook with expected and measured values. Over time you will know how far to trust each type of simulation and when to add margin.
+## Power Budget and Thermal Checks
+Simulate the current drawn by each part and total it to choose a regulator and battery. Check power dissipation in resistors and transistors by multiplying voltage and current, and compare to ratings. Heat is a common reason for failure, and simulation can warn you early, even if it does not model heat flow itself. Consider enclosure design too, and see [[apps:best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration|3D printing tools for custom cases]].
+## Filters and Signal Chains
+Design low pass, high pass and band pass filters and check phase shift as well as gain. Combine an amplifier and a filter to see how loading changes behaviour. For audio circuits, use sine inputs at several frequencies, and look at distortion by analysing the harmonic content. These exercises build intuition about frequency response that carries into many fields.
+## Common Beginner Mistakes in Simulators
+Forgetting a ground reference, mixing up units such as micro and milli, using ideal sources with zero resistance, leaving pins unconnected, copying models with a wrong pin order and drawing wires that look connected but are not. Use labels and check the netlist when results seem impossible. Name nets clearly, and keep schematics tidy.
+## Using Parameter Sweeps and Monte Carlo
+Sweep a resistor value to see how output changes, and use Monte Carlo runs to apply random tolerance to many parts at once. The spread of results tells you whether the design is robust or too sensitive. Use tighter tolerance parts only where needed, since they cost more.
+=== apps/best-free-retro-game-emulation-frontends-launchers-retroarch-playnite-heroic-legal-setup-guide
+desc+: Beginners get tips.
+exc+: Tips follow for pads.
+lead+: Choose one frontend, map the controller once, back up saves and use only legal files from games you own or free homebrew titles.
+## Choosing Hardware for Retro Gaming
+Modern laptops handle most older systems easily. Small boards and handheld devices work for lighter systems, and older consoles from the early three dimensional era need more power. Choose a controller with a good directional pad if you play platform games, and a pair of wired pads for local multiplayer to avoid latency. For a television setup, a small computer with HDMI output and a quiet fan is convenient. Check storage needs, since libraries of disc based systems are large.
+## Reducing Input Lag
+Use wired controllers, set the display to game mode, enable vertical sync carefully, test frame delay and run ahead options and avoid heavy shaders. Measure by trying fast reaction games. Latency is more noticeable in rhythm and fighting games. Combine settings gradually and keep what feels right. See the guide on [[how-to:how-to-fix-bluetooth-audio-stutter-delay-android-developer-codecs|Bluetooth audio delay]] if you use wireless headphones, since they add noticeable delay too.
+## Achievements, Netplay and Community
+Some frontends support achievements, online play and shared leaderboards. Join communities that discuss cores, settings and homebrew games. Respect rules about cheating. For netplay, a stable wired connection and matching versions matter most, and low ping helps, as described in [[tech:cloud-gaming-network-latency-architecture-geforce-now-xbox|cloud gaming latency]].
+## Preserving Old Games and Hardware
+Preservation groups document and archive games, and some publishers re release classics legally. Where possible, buy official releases, support the creators who still exist and use legal archives of public domain or freely licensed works. Keep original cartridges and discs safe, and use hardware readers to make personal backups only where the law allows.
+## Troubleshooting Common Problems
+If a game shows a black screen, check the core, the firmware file name and its folder. If sound crackles, increase the audio latency or lower resolution. If saves vanish, check the save directory and whether the core uses a different location. If the controller acts strangely, remove duplicate profiles and reset mappings. If a launcher cannot find a game, check the path and permissions, then rescan.
+## Setting Up Multiple Users and Profiles
+Create separate profiles for family members so that saves and favourites stay separate. Use a shared library folder and individual save folders, protect settings with a menu lock for young children and set time limits through the operating system when needed. Back up all profiles together.
+=== apps/best-free-diagram-as-code-apps-plantuml-mermaid-structurizr-graphviz-architecture-docs
+desc+: Beginners get tips.
+exc+: Tips follow for teams.
+lead+: Start with Mermaid in your Markdown files, keep each diagram small and commit the source beside the code it explains.
+## Example Workflows for Teams
+A backend team stores sequence diagrams of API flows in a docs folder and links them from the readme. When someone changes an endpoint, the pull request template reminds them to update the diagram, and reviewers compare the text changes. A platform team keeps a Structurizr model of services and renders context and container views for onboarding. A data team uses Graphviz to visualise table dependencies from a script that reads the warehouse metadata, which means the diagram updates automatically. In each case, the diagram is generated or reviewed as part of normal work, which keeps it honest.
+## Converting Existing Diagrams
+If you already have drawings, recreate the most important ones as text rather than trying to convert everything. Start with the diagrams that people use most, such as the system overview and the login flow. Keep the old image until the new one is accepted. Take the chance to simplify, remove outdated elements and fix naming.
+## Theming and Branding
+Define a theme with fonts, colours and shapes. Use the same palette across diagrams, and keep enough contrast for readability in light and dark modes. Avoid decorative effects that do not carry meaning. Put legends in the docs where colours indicate environments or ownership.
+## Performance and Scale
+Large graphs can take seconds or minutes to render, and some layouts become unreadable. Split by subsystem, hide details in secondary views, cache rendered files in the pipeline and run only the diagrams that changed. For huge dependency graphs, use filtering to show the neighbourhood of one component.
+## Choosing in Five Questions
+Do you write Markdown on a Git hosting site that renders Mermaid? Use Mermaid. Do you need many UML types and have a Java based setup? Use PlantUML. Do you have graph data and want automatic layout? Use Graphviz. Do you want a consistent architecture model with several views? Use Structurizr. Do you need hand tuned presentation graphics? Use a visual tool, as covered in [[apps:best-open-source-vector-graphics-diagram-apps-excalidraw-inkscape-drawio|vector diagram apps]].
+## Quality Checklist Before Publishing
+Does the title state the purpose? Are labels short and meaningful? Is the direction consistent? Are there fewer than a dozen major elements? Does it avoid crossing lines where possible? Is there a short caption explaining how to read it? Has an owner confirmed accuracy? A quick check improves quality and trust.
+=== apps/best-free-photogrammetry-3d-scanning-apps-meshroom-colmap-polycam-openscan-phone-photos
+exc+: Fixes included.
+## Budget Setup for a Home Scanning Station
+A turntable can be made from a lazy susan with printed degree marks. Use two desk lamps with white paper as diffusers, a plain stool and a tripod. A phone with a remote shutter is enough to start. Place small markers around the base to help alignment, and remove them from the final model. Keep the setup in one corner so that you can repeat sessions quickly, and note the camera settings in a text file.
+## Automating Batches
+Command line tools and scripts let you process many objects overnight. Name photo folders after objects, run the same pipeline for each and store outputs in organised directories. Log settings and errors so that you can repeat successful runs. Automation saves time once you have a working recipe, and it avoids manual mistakes with settings.
+=== apps/best-free-circuit-simulator-apps-ltspice-falstad-ngspice-kicad-spice-learn-electronics
+desc+: Fixes and models too.
+exc+: It also covers errors, models, sweeps and a clear learning path.
+## Choosing a Learning Path by Goal
+If you want to understand electronics for hobby projects, start with Falstad because you can see current moving and change values with sliders, then follow a beginner course and build each circuit on a breadboard. If you want to design power supplies and analog circuits professionally, use LTspice and learn the vendor models, then study layout and measurement. If you want one open workflow from schematic to board, learn KiCad and its simulation features and use ngspice commands for advanced analysis. If you teach, combine visual simulators for demonstrations with a more precise tool for assignments. Keep a folder of working examples that you can reuse and adapt, because experience in simulation grows by reuse.
+## Reading Datasheets Alongside Simulations
+Datasheets give limits and typical values, such as maximum voltage, current gain ranges and recommended circuits. Use them to choose parts before simulation, then verify that the simulated stress stays within limits. If a model does not match the datasheet curves, treat the result with caution. Note the conditions in the datasheet, such as temperature and test current.
+## Frequency Response and Bode Plots
+AC analysis produces gain and phase against frequency, usually on logarithmic axes. Read the cutoff frequency where gain falls by three decibels, and check the phase margin for stability in feedback circuits. A margin of forty five degrees or more is a common target. If the margin is small, the circuit may ring or oscillate. Adjust compensation and simulate again.
+## Digital and Mixed Signal Basics
+Many tools support simple logic gates and mixed simulations, but accurate timing needs vendor models. For learning, use gate level simulators to explore counters, latches and adders, then move to hardware description tools for larger designs. Keep analog and digital simulations separate until you are comfortable with both, and then combine them carefully, adding realistic delays and loading.
+## Sharing Circuits Online
+Browser simulators can share a circuit through a link or a file, which is helpful for teaching and asking questions in forums. Include a short description, expected values and what you are trying to learn. Remove private information from files before posting.
+=== apps/best-free-retro-game-emulation-frontends-launchers-retroarch-playnite-heroic-legal-setup-guide
+desc+: Fixes and saves too.
+exc+: It also covers pads, saves, lag and legal limits.
+## Accessibility and Comfort Options
+Many frontends offer options that help players with different needs. Adjust button mappings, use toggle instead of hold, increase text size in menus, reduce flashing effects, enable colour filters and set volume limits. Rewind and save states can make games easier for people who want help. Take breaks, sit comfortably and use a screen at a good distance. A tidy setup should be comfortable for everyone who uses it.
+## Keeping Your Library Healthy Over Time
+Update the frontend and cores on a schedule, but keep a backup of working versions in case an update breaks something. Remove duplicates, rename files consistently, keep notes about which core works best for each system and review disk space each quarter. Export playlists and configuration files and store them with your saves. When you move to a new computer, copy the folders and test a few games before wiping the old machine. A little maintenance keeps a collection enjoyable for years, even as devices change.
+## Family and Parental Considerations
+Check age ratings before adding games to a shared library, use profiles with limited access for children and explain the importance of using legal sources. Choose family friendly collections, including modern indie games and homebrew titles that are freely available, and discuss online safety if netplay is enabled. A parent can set limits using system tools without removing the fun.
+## Streaming and Recording
+Capture gameplay with the frontend's recording feature or with screen capture tools. Check the copyright rules of the platform you stream on, since some publishers claim rights to gameplay. Use original music or licensed tracks, and mention the tools you used in the description.
+=== apps/best-free-diagram-as-code-apps-plantuml-mermaid-structurizr-graphviz-architecture-docs
+desc+: Fixes and tips too.
+exc+: It also covers syntax, hosting, CI and style rules for teams.
+## Common Pitfalls and How to Avoid Them
+Putting too much into one diagram makes it unreadable. Using personal abbreviations confuses readers. Forgetting to commit generated images leaves broken links on sites that do not render at build time. Mixing tool versions between laptops and the pipeline creates different output. Embedding secrets such as internal hostnames in diagrams shared publicly can leak information. Avoid these by keeping diagrams small, using shared naming guides, rendering in the pipeline, pinning versions and reviewing what you publish.
+## Migrating From Visual Tools Gradually
+Choose one new document and create its diagrams as text. Share the result and gather feedback. Next, convert the diagrams in a key repository, add rendering to the pipeline, and teach teammates the basics in a short workshop. Keep a cheat sheet with common syntax, and link to official documentation. Within a few weeks, the team will find it quicker to edit text than to nudge boxes.
+## Accessibility and Alternative Text
+Provide a short description for each diagram, using alt text or a caption that explains the main points, such as which components talk to which. Where possible, include a table that lists relationships, so that readers who use screen readers get the same information. Ensure contrast and avoid colour only meaning.
+## Integrating With Documentation Generators
+Documentation tools can render diagrams during the build, include them in navigation and produce printable versions. Choose plugins that are actively maintained, test local previews and keep a fallback of pre rendered images for sites where scripts are blocked. When you change tool versions, rebuild the whole site and review a sample of pages.
+## Reviewing Diagrams in Pull Requests
+Because the source is text, reviewers can comment on specific lines, suggest renaming nodes and verify relationships against code. Some platforms show rendered previews on the pull request. Encourage reviewers to ask whether the diagram answers a question, whether the title is clear and whether the level of detail is right for the audience.
+=== apps/best-free-photogrammetry-3d-scanning-apps-meshroom-colmap-polycam-openscan-phone-photos
+exc+: Clear.
+## Sharing and Publishing Your Models
+Compress models, add a preview image, include a README with scale and licence, and upload to a platform that fits your goal: printing communities, game asset stores or archives. Credit tools and collaborators.
+=== apps/best-free-circuit-simulator-apps-ltspice-falstad-ngspice-kicad-spice-learn-electronics
+## Final Advice for New Simulation Users
+Keep circuits small, change one thing at a time, record what you learn and always compare with a hand calculation or a real measurement.
+=== apps/best-free-retro-game-emulation-frontends-launchers-retroarch-playnite-heroic-legal-setup-guide
+## Choosing Displays, Audio and Cases
+Retro games look best on a screen with low lag and good scaling. Modern televisions have a game mode that reduces processing delay. Use integer scaling for crisp pixels, add scanline filters only if you like the effect and calibrate brightness. For audio, small speakers or headphones with wired connection avoid delay. For a living room setup, a compact case with good airflow keeps noise low. Label cables and keep a small tool kit for adjustments. If you use a handheld, check screen size and battery life, carry a charger and protect the screen with a case. Think about where you will store controllers, cables and storage cards so that the setup stays tidy and ready to use.
+## Weekly Routine for a Tidy Collection
+Once a week, check for updates, run a quick scan for new files, back up saves and remove duplicates. Spend a few minutes rating games you finished and noting favourites. This routine keeps the library organised and makes it easy to find something fun to play in the evening.
+## Troubleshooting Updates That Break Things
+After an update, if a core stops working, restore the previous version from your backup, report the issue to the community and wait for a fix. Keep a text note of the version numbers that worked. Avoid updating just before a game night or a tournament, and test updates on a spare profile before applying them to the main one. Read release notes for changes in default settings or file locations, and export your configuration beforehand. When you share your setup with friends, include these notes so that they can reproduce it without surprises.
+=== apps/best-free-diagram-as-code-apps-plantuml-mermaid-structurizr-graphviz-architecture-docs
+## Summary for Busy Teams
+Pick one tool, keep diagrams small, store the source with the code, render in the pipeline and review changes like code. This small habit makes architecture knowledge easy to find, trust and update.
+=== apps/best-free-photogrammetry-3d-scanning-apps-meshroom-colmap-polycam-openscan-phone-photos
+## Quick Troubleshooting Table in Words
+Blurry texture means sharper photos or higher texture size. Missing cameras mean more overlap. Holes mean shiny or hidden areas, so retake from new angles. Spikes mean filtering. Giant file means decimation.
+=== apps/best-free-diagram-as-code-apps-plantuml-mermaid-structurizr-graphviz-architecture-docs
+## Where to Learn More
+Official documentation, playgrounds in the browser and community galleries show many examples. Copy a small example, change one thing and observe the result. Keep a personal snippet file of patterns you reuse, such as a standard legend or a login sequence, and share it with your team so diagrams look consistent across projects and authors.

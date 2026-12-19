@@ -1,0 +1,285 @@
+=== social/x-community-notes-how-it-works-bridging-algorithm-rating-write-notes-guide
+title: X Community Notes Explained: How the Bridging Algorithm Works, How to Write and Rate Notes and Why Notes Do Not Show
+mt: X Community Notes Explained: How Notes Are Rated and Shown
+md: How X Community Notes work: who can contribute, how the bridging algorithm picks helpful notes, how to write one and why many notes never appear.
+kw: x community notes, community notes how it works, bridging algorithm, write community note, rate notes helpful, why community note not showing, fact checking social media
+tags: X Community Notes; Fact Checking; Bridging Algorithm; Misinformation; Moderation; Social Media
+alt: Four-stage Community Notes flow from writing a note to ratings, bridging algorithm and displayed context
+badge: COMMUNITY NOTES
+t1: X Community Notes
+t2: Explained
+s1: Contributors write notes, raters from different views score them and only
+s2: broad agreement shows.
+card: Write|Note|Sources|Neutral|Concise
+card: Rate|Helpful|Not helpful|Why|Diverse
+card: Show|Bridging|Agreement|Status|Update
+dt: How a Note Appears
+dsub: Write with sources, get rated by diverse contributors and show if agreed
+step: 1. Write|A contributor adds a note|with sources|Draft
+step: 2. Rate|Other contributors rate|its helpfulness|Votes
+step: 3. Bridge|The algorithm looks for|cross view agreement|Agree
+step: 4. Show|Helpful notes appear on|the post|Context
+take: Notes appear only when people who usually disagree both rate them helpful, which makes them slow but harder to game.
+desc: Community Notes lets volunteers add context to posts on X, but many notes never show, and many users do not understand why. This guide explains how contributors join, how notes are written and rated, how the bridging algorithm looks for agreement across different viewpoints, what helpful and needs more ratings mean, how note status changes over time, what makes a good note with sources and neutral wording, how to respond if your post is noted, and what the system can and cannot do.
+exc: Community Notes is a crowd based fact checking system with unusual rules. This article explains each step in plain language, shows how to write notes that get rated helpful, covers why many accurate notes remain hidden, explains the limits and gives practical advice for readers, creators and brands who see a note on their post.
+---
+**Community Notes** lets approved contributors add **context** to posts. Others **rate each note** as helpful or not, and a **bridging algorithm** shows it only when raters who **usually disagree** both find it helpful. Good notes are **neutral, sourced and concise**. Many accurate notes never show because they **lack cross view agreement**. If your post is noted, **read the sources**, correct errors and **rate the note honestly**.
+## What Community Notes Is
+It is a volunteer programme on X where people add notes to posts that may be misleading. The goal is to add helpful context, not to remove posts.
+| Role | What they do |
+| Writer | Drafts notes with sources |
+| Rater | Scores notes for helpfulness |
+| Reader | Sees notes that reach consensus |
+## Becoming a Contributor
+Accounts must meet requirements such as age, a verified phone number from a trusted carrier and no recent rule violations. New contributors start by rating notes, and earn the ability to write after their ratings are helpful. See [[social:x-premium-verification-blue-check-requirements-organizations-affiliates-fake-badge-scams|verification and eligibility basics]].
+## How Ratings Work
+Raters mark a note as helpful, somewhat helpful or not helpful and select reasons such as sources are good, clear or biased. Ratings from people who have often rated in different directions count as signals that the note is balanced.
+## The Bridging Algorithm
+The system models raters on a viewpoint scale based on past ratings. A note shows only if raters from across that scale find it helpful. This prevents one side from pushing notes about the other. It can lead to many notes being stuck as needs more ratings.
+!fig Write, rate, bridge and show helpful notes.
+## Note Status
+Notes can be needs more ratings, currently rated helpful or currently rated not helpful. Status can change when new ratings arrive, so a note may appear and later disappear.
+## How to Write a Good Note
+State the specific claim, add context in neutral language, link to reliable sources, avoid insults or opinion and keep it short. A note that quotes the original source and explains what is missing is more likely to be rated helpful.
+## What Makes a Bad Note
+Notes that argue, mock, use emotional language, cite weak sources or add personal opinion are rated not helpful. Notes that restate the obvious add no value.
+## Why Accurate Notes Do Not Show
+Topics that split audiences get fewer cross view ratings. Notes can arrive late, after most views have passed. Low rater numbers delay results. Consensus takes time.
+## If Your Post Gets a Note
+Read it calmly, check the sources and decide whether to edit or delete the post. You can rate the note yourself if you are a contributor. Do not attack writers.
+## Creators and Brands
+Create content with clear sources and context to reduce risk. Respond to notes by correcting errors publicly. See [[social:x-twitter-search-suggestion-ban-reply-deboosting-explained-check-and-recover|reply deboosting explained]].
+## Limits and Criticisms
+The system is slow, can be gamed by coordinated groups, depends on volunteers and cannot cover every post. It supplements, not replaces, other moderation.
+## Media Literacy for Readers
+Check original sources, search for the claim, look at dates and images' origins and beware of screenshots. See [[social:how-to-spot-ai-deepfake-video-voice-scams-social-media|spotting deepfake scams]].
+## Privacy and Safety for Contributors
+Contributors have pseudonymous profiles but should avoid sharing personal data. Harassment can occur. Use block and mute tools.
+## A Worked Example
+A viral chart lacks the source. A contributor writes a note with the original dataset, neutral wording and a link. Raters from different viewpoints mark it helpful, and the note appears.
+## Common Mistakes
+Writing angry notes, citing unreliable sources and rating by agreement rather than by quality.
+## Related Guides
+See [[social:detecting-fake-social-media-accounts-bot-farms-analysis|detecting bot networks]] and [[social:twitter-x-data-licensing-grok-ai-training-opt-out-guide|data licensing settings]].
+???
+Who can write notes? :: Approved contributors who rate helpfully first.
+Why is my note not showing? :: It lacks agreement across viewpoints.
+Can notes be removed? :: Their status can change.
+Does a note delete the post? :: No.
+Are ratings anonymous? :: Contributors use pseudonyms.
+Can I appeal a note? :: You can request ratings or edit your post.
+
+=== social/threads-posts-not-showing-low-reach-views-followers-feed-algorithm-fix
+title: Threads Posts Not Showing or Getting Low Reach: Why Views Drop and How to Fix Visibility on Meta Threads
+mt: Threads Posts Not Showing or Low Reach: Causes and Fixes
+md: Threads posts not appearing or getting few views? Learn the causes, from account settings to repetitive content, and a step by step plan to fix reach.
+kw: threads posts not showing, threads low reach, threads views dropped, threads algorithm, threads shadowban, threads account restricted, threads feed
+tags: Threads; Meta; Reach; Algorithm; Visibility; Troubleshooting
+alt: Four-stage Threads visibility fix from checking account status to content quality, engagement and consistency
+badge: THREADS REACH
+t1: Threads Posts Not
+t2: Showing or Low Reach
+s1: Check account status, settings and content signals before assuming a
+s2: shadowban.
+card: Status|Account|Limits|Notices|Age
+card: Settings|Private|Hidden|Replies|Muted
+card: Content|Quality|Reply|Topics|Links
+dt: Fixing Threads Visibility
+dsub: Check status, review settings, improve content and build engagement
+step: 1. Status|Check account status for|limits or notices|Notices
+step: 2. Settings|Confirm public profile|and reply settings|Visible
+step: 3. Content|Post original, clear|conversation starters|Quality
+step: 4. Engage|Reply to others and keep|posting regularly|Habit
+take: Most low reach on Threads comes from settings, repetitive or link heavy posts and weak early engagement, not from a mysterious ban.
+desc: When Threads posts do not appear for followers or get very few views, it is easy to blame a shadowban. In most cases the cause is something you can check: account status, private profile settings, replies filters, repeated or promotional content, too many links, new account trust, or a weak early response. This guide gives a step by step plan to diagnose visibility on Threads, adjust settings, write posts that earn replies, use topics and the following feed correctly, and decide when to contact support.
+exc: A sudden drop in views is worrying but usually explainable. This article walks through the real checks, explains how Threads recommendation and following feeds differ, offers content and engagement tactics that work without gimmicks and shows what to do if a restriction or a bug seems to be involved.
+---
+When **Threads posts are not showing** or **reach is low**, check **account status**, make sure the profile is **public**, review **reply and mention settings**, and look for **repeated, link heavy or promotional posts**. Then improve **original conversation starters**, **reply to others** and post **consistently**. Threads shows a **following feed** and a **for you feed**, so reach depends on both **followers** and **engagement signals**.
+## How Threads Shows Posts
+Followers see posts in the following feed in time order. Everyone else sees posts recommended in the for you feed based on interests, engagement and quality signals. A post may show in one but not the other.
+| Feed | What decides |
+| Following | Who follows you |
+| For you | Engagement and relevance |
+| Search and topics | Keywords and tags |
+## Check Account Status
+Open settings, account, and look for account status and any notices of limits. If content was removed or limited for rule violations, reach can fall until the status clears. See [[social:instagram-account-disabled-suspended-appeal-guide-community-standards|account appeals for Meta apps]].
+## Check Profile Privacy
+A private profile shows posts only to approved followers. If you wanted public reach, switch to public. See [[social:threads-delete-account-without-deleting-instagram-deactivate-data-download|Threads account basics]].
+## Check Reply and Mention Controls
+Settings that limit who can reply or mention you reduce interaction signals. Open the post settings and allow replies from everyone unless you face abuse.
+!fig Check status, settings, content quality and consistent engagement.
+## Review Hidden Words and Filters
+Hidden words and muted accounts can hide replies. Review them to ensure that you are not hiding useful conversations.
+## Content Quality Signals
+Original text posts with clear opinions or questions tend to attract replies. Reposts, memes without context and posts with only links get less. Avoid posting the same content repeatedly.
+## Links and Promotion
+Posts that push external links or sales may be shown less. Put value in the post itself and share links in a reply or your bio. See [[social:instagram-threads-cross-posting-tracking-session-sharing-audit|cross posting and tracking]].
+## New Account Trust
+New accounts have little history. Build trust by verifying your profile, adding a clear bio, following relevant accounts and posting regularly without spam.
+## Engagement in the First Hour
+Early replies and reposts signal quality. Post when your audience is active and respond quickly to comments.
+## Topics and Search
+Use a single clear topic tag and natural keywords. Do not stuff tags.
+## Consistency and Frequency
+Post a few times a day with varied formats: questions, short opinions, photos and threads of connected ideas.
+## Fediverse Sharing
+If you share to the fediverse, reach and visibility differ. See [[social:threads-fediverse-activitypub-federation-privacy-guide|Threads and fediverse]].
+## When to Suspect a Restriction
+If posts are removed, features are blocked or you see warnings, you may be restricted. Follow the appeal path.
+## Contacting Support
+Use the report a problem option with screenshots, dates and details.
+## A Worked Example
+A user posts links to their shop five times a day and sees low views. They switch to asking questions about their niche, reply to others for a week and see views double.
+## Common Mistakes
+Spamming links, deleting posts when views are low and using many tags.
+## Related Guides
+See [[social:instagram-shadowban-mechanics-algorithm-recovery-guide|shadowban mechanics]] and [[social:instagram-insights-reach-vs-impressions-views-accounts-reached-explained-professional-dashboard|reading insights]].
+???
+Why are my Threads views low? :: Content, settings or new account trust.
+Is it a shadowban? :: Rarely, check status first.
+Should I use links? :: Sparingly, put value in the post.
+Does time of posting matter? :: Early engagement helps.
+Can I switch feeds? :: Yes, following and for you.
+Should I delete low posts? :: No, keep learning.
+
+=== social/linkedin-post-impressions-dropped-reach-algorithm-dwell-time-golden-hour-fix
+title: LinkedIn Post Impressions Dropped: Why Reach Falls, How the Feed Ranks Posts and What to Change
+mt: LinkedIn Post Impressions Dropped: Why Reach Falls and Fixes
+md: Why LinkedIn impressions fall: how the feed ranks posts by dwell time and early engagement, the effect of links and pods, and a plan to recover reach.
+kw: linkedin impressions dropped, linkedin reach low, linkedin algorithm, linkedin dwell time, linkedin engagement pods, linkedin post links reach, linkedin creator tips
+tags: LinkedIn; Impressions; Reach; Algorithm; Content Strategy; Creators
+alt: Four-stage LinkedIn reach flow from test audience to engagement signals, wider distribution and long tail
+badge: LINKEDIN REACH
+t1: LinkedIn Impressions
+t2: Dropped: Fix Reach
+s1: The feed tests posts on a small audience and widens reach when real
+s2: engagement follows.
+card: Test|Small|Audience|First hour|Signals
+card: Signals|Dwell|Comments|Saves|Reposts
+card: Penalties|Links|Pods|Spam|Repeats
+dt: How LinkedIn Ranks a Post
+dsub: Test on a small group, measure signals and widen or stop
+step: 1. Test|The post goes to a small|slice of connections|Test
+step: 2. Measure|Dwell time, comments and|saves are counted|Signals
+step: 3. Widen|Strong posts reach more|second degree people|Reach
+step: 4. Decay|Reach fades unless|new interaction continues|Long tail
+take: LinkedIn rewards posts that hold attention and spark real comments, and it demotes spam, engagement pods and heavy external linking.
+desc: A sudden drop in LinkedIn impressions can be caused by changes in the algorithm, your content, your timing, or actions that look like spam. This guide explains how the feed tests posts on a small audience, which signals such as dwell time, comment quality, saves, and reposts matter, why external links, pods, tagging many people, and repeated formats can hurt, how to read the analytics, a practical recovery plan, and sustainable habits for professionals, founders, and job seekers who use LinkedIn to build reputation.
+exc: Reach changes can feel random, but a few principles explain most of them. This article shows how LinkedIn tests and ranks posts, which actions help and hurt, how to review your analytics, how to fix a slump step by step and how to build a posting routine that earns real engagement without gimmicks.
+---
+**LinkedIn** tests a post on a **small audience**, then widens reach if people **stop to read**, **comment meaningfully**, **save** and **repost**. Reach drops when posts are **repetitive**, **link heavy**, **tag many people**, use **engagement pods** or get **little early response**. Recover by posting **useful, original content**, **replying to comments quickly**, and **keeping a steady rhythm**.
+## How Distribution Works
+New posts are shown to a portion of your network. If they earn good signals, LinkedIn shows them to more people, including second degree connections and followers. Weak posts stop early.
+| Stage | What happens |
+| Test | Small audience sees it |
+| Boost | Strong signals widen reach |
+| Long tail | Search and saves extend life |
+## Signals That Matter
+Dwell time shows that people read. Meaningful comments, especially replies in threads, show conversation. Saves show value. Reposts with comments show sharing. Likes matter less. See [[social:linkedin-profile-views-networking-algorithm-data-export-audit|profile views and algorithm data]].
+## Why Impressions Drop
+Common reasons are seasonal changes, repeating the same format, posting about promotions, using clickbait, losing audience relevance after a profile change, being restricted, or a short term algorithm shift.
+## External Links
+Posts that send people away may get less reach. Put the main value in the post and add the link in the first comment or the footer, or create a document post.
+## Engagement Pods
+Groups that like and comment on each other produce shallow signals and can be penalised. Real conversation is more durable.
+!fig Test, measure signals, widen reach and decay.
+## Tagging and Hashtags
+Tag only relevant people. Use a few specific hashtags or none. Mass tagging looks like spam.
+## Formats
+Text posts, carousels, documents, short videos and polls all work when useful. Vary formats, and avoid long lists of emojis.
+## Timing
+Post when your audience is active, and stay present for the first hour to answer comments.
+## Check Your Analytics
+Open post analytics to see impressions, members reached, reactions, comments, reposts and profile views. Compare recent posts to your median.
+## Check for Restrictions
+If you see warnings or limited features, see [[social:linkedin-account-restricted-appeal-identity-verification-fix|restriction and appeal steps]].
+## Profile Optimisation
+Update your headline, about section and featured items, so that viewers who visit after a post understand what you do.
+## Comments Strategy
+Comment thoughtfully on posts in your niche, which builds visibility and relationships. Avoid generic comments.
+## Privacy and Safety
+Be careful with personal data. See [[social:linkedin-public-profile-scraping-defense-privacy-lockdown|public profile lockdown]].
+## A Worked Example
+A consultant posts the same sales pitch with links daily, and reach drops. They switch to practical tips with stories, reply to every comment and share links in comments. Impressions recover in a few weeks.
+## Common Mistakes
+Posting only promotions, using pods, ignoring comments and deleting posts after low reach.
+## Related Guides
+See [[social:linkedin-stealth-job-search-open-to-work-privacy-guide|job search privacy]] and [[social:linkedin-connection-request-limit-weekly-invitation-limit-reached-fix|connection limits]].
+???
+Why did my impressions drop? :: Content, timing, signals or algorithm changes.
+Do links reduce reach? :: Often, so put them in comments.
+Are pods allowed? :: They can be penalised.
+How many hashtags should I use? :: A few relevant ones.
+Does posting time matter? :: Early engagement helps.
+Should I delete posts that flop? :: No.
+
+=== social/telegram-storage-cache-cleanup-auto-delete-media-free-space-guide
+title: Telegram Using Too Much Storage: How to Clear Cache, Set Auto Delete and Keep Media Without Filling Your Phone
+mt: Telegram Using Too Much Storage: Clear Cache and Auto Delete
+md: Free space used by Telegram: clear cache by chat, set cache limits and auto delete, stop auto download and keep key media in Saved Messages safely.
+kw: telegram storage full, clear telegram cache, telegram auto delete media, telegram cache settings, telegram auto download, free space telegram, telegram saved messages
+tags: Telegram; Storage; Cache; Auto Delete; Auto Download; Android; iPhone
+alt: Four-stage Telegram storage cleanup from usage check to clearing cache, auto delete and download limits
+badge: TG STORAGE
+t1: Telegram Using Too
+t2: Much Storage
+s1: Clear the cache by chat, limit auto download and set media to delete
+s2: itself.
+card: Check|Usage|Chats|Media|Size
+card: Clear|Cache|By chat|Files|Safe
+card: Limit|Auto delete|Download|Cache|Rules
+dt: Freeing Space Safely
+dsub: See usage, clear selectively, limit downloads and automate cleanup
+step: 1. Check|Open storage usage to|see what is large|Usage
+step: 2. Clear|Remove cached media by|chat or type|Free
+step: 3. Limit|Turn off auto download for|big files|Control
+step: 4. Automate|Set cache to clear after|a period|Auto
+take: Telegram stores media in the cloud, so clearing local cache frees space without deleting your messages or losing files you can download again.
+desc: Telegram can quietly consume many gigabytes on a phone because it caches videos, voice messages, documents, and photos from channels and groups. This guide explains the difference between local cache and cloud storage, how to check storage usage, how to clear cache by chat and by media type, how to set a maximum cache size and a keep media duration, how to turn off auto download on mobile data and Wi-Fi, how to save important files, and how to avoid data loss.
+exc: Telegram storage problems are easy to fix without losing chats. This article explains how caching works, gives exact menu paths for Android and iPhone, shows how to set automatic cleanup, describes which items are safe to delete and offers tips for large channels and bots.
+---
+Telegram keeps a **local cache** of media you view, and the originals stay in the **cloud**. Open **settings, data and storage, storage usage** to see what is large, **clear cache** for heavy chats, set **keep media** to a shorter period, turn off **auto download** for big files and use **Saved Messages** or a gallery to keep files you need. Clearing cache **does not delete messages**.
+## Cache Versus Cloud
+Cloud chats store messages and media on Telegram servers. The app downloads copies to your device when you view them. Clearing those copies frees space, and you can download again later. Secret chats are different, as media is only on devices. See [[social:telegram-secret-chats-vs-cloud-chats-mtproto-encryption|secret versus cloud chats]].
+| Type | Where it lives |
+| Cloud chat media | Server and cache |
+| Secret chat media | Device only |
+| Saved to gallery | Your phone |
+## Check Storage Usage
+Open settings, data and storage, storage usage. You will see the cache size, the types of media and the chats that take most space.
+## Clear Cache by Type
+Select categories such as videos, documents and stickers and clear them. Videos and files from large channels are the biggest.
+## Clear Cache by Chat
+Tap a chat in the list and clear only its media. This helps with heavy groups.
+!fig Check usage, clear cache, limit downloads and automate cleanup.
+## Keep Media Setting
+Choose how long to keep media: three days, one week, one month or forever. Shorter periods keep storage under control.
+## Maximum Cache Size
+Set a limit so that the app removes older files automatically when the cache is large.
+## Auto Download Settings
+Under data and storage, set auto media download for mobile data, Wi-Fi and roaming. Turn off videos and files, or limit file size.
+## Protect Important Files
+Save files you want to keep to your phone gallery, your files app or the Saved Messages chat, which is cloud stored. Do not rely on cache for important documents.
+## Large Channels and Bots
+Channels that send many videos fill the cache. Mute them, turn off auto download for them and clear regularly. See [[social:telegram-business-bots-chat-folders-shared-links-spoofing-defense|chat folders and bots]].
+## Android and iPhone Differences
+Android shows cache in storage usage and may also store downloads in a folder. iPhone keeps data inside the app and has similar clear options. Check device storage too.
+## Backups and Data Loss
+Messages remain in the cloud. Secret chats and local only files will be lost if you delete them. Export important chats before deleting an account.
+## Performance Benefits
+Less cache can reduce lag and freeze after updates. See [[social:telegram-stuck-connecting-waiting-for-network-proxy-mtproto-fix|connection problems]].
+## Privacy Considerations
+Media in the cache can be visible to apps with storage access. Clear sensitive files after use, and use a screen lock.
+## A Worked Example
+A user sees Telegram using eight gigabytes. They clear video cache from three channels, set keep media to one week, turn off auto download for videos and free six gigabytes.
+## Common Mistakes
+Clearing local only files, leaving auto download on and ignoring large channels.
+## Related Guides
+See [[social:whatsapp-storage-full-clean-media-forwarded-files-free-space-guide|WhatsApp storage cleanup]] and [[social:how-to-secure-telegram-account-against-hackers|securing Telegram]].
+???
+Will clearing cache delete messages? :: No.
+Can I get media back? :: Yes from the cloud in most cases.
+What is Keep Media? :: How long files stay on the device.
+How do I stop auto download? :: Change the settings under data and storage.
+Where is Saved Messages? :: In the chat list as a personal chat.
+Are secret chat files safe to clear? :: They may be lost.

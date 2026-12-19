@@ -1,0 +1,292 @@
+=== apps/best-free-2d-animation-apps-synfig-opentoonz-pencil2d-krita-frame-by-frame-tweening
+title: Best Free 2D Animation Apps: Synfig, OpenToonz, Pencil2D and Krita Compared for Frame by Frame and Cutout Animation
+mt: Best Free 2D Animation Apps: Synfig, OpenToonz, Pencil2D, Krita
+md: Compare free 2D animation software: Pencil2D, Krita, OpenToonz and Synfig for frame by frame, cutout and vector tweening, with export and hardware tips.
+kw: free 2d animation software, synfig studio, opentoonz, pencil2d, krita animation, frame by frame animation, vector tweening
+tags: 2D Animation; Synfig; OpenToonz; Pencil2D; Krita; Free Software
+alt: Four-stage 2D animation workflow from storyboard to drawing, timing and export in free animation apps
+badge: 2D ANIMATION
+t1: Best Free 2D
+t2: Animation Apps
+s1: Pick the tool that matches your style: frame by frame, cutout or vector
+s2: tweening.
+card: Pencil2D|Simple|Frame|Light|Beginner
+card: Krita|Paint|Frame|Brushes|Hand drawn
+card: Synfig|Vector|Tween|Bones|Cutout
+dt: From Idea to Animation
+dsub: Plan the motion, draw or rig, time the frames and export
+step: 1. Plan|Sketch a storyboard and|key poses|Boards
+step: 2. Draw|Create frames or rig|vector shapes|Assets
+step: 3. Time|Adjust frame timing and|easing|Timing
+step: 4. Export|Render video, GIF or|image sequence|Output
+take: Choose by workflow: Pencil2D and Krita for hand drawn frames, Synfig for vector tweening and OpenToonz for studio style production.
+desc: Free tools can produce professional 2D animation if you pick one that matches your workflow. This guide compares Pencil2D, Krita, OpenToonz, and Synfig Studio for frame by frame drawing, onion skinning, vector tweening, cutout rigs, and scanned paper animation, explains timelines, layers, and exposure sheets, lists system requirements and export formats, offers a beginner workflow, covers tablets, shortcuts, and file management, and helps you decide which program to learn first for cartoons, explainers, GIFs, and short films.
+exc: Choosing animation software is easier when you know your style. This article compares four free tools by workflow, learning curve, export options and hardware needs, explains onion skinning, timing and exposure sheets in plain language, and gives a starter plan and practical tips for tablets, audio sync and finishing a short project.
+---
+**Pencil2D** is the simplest tool for **frame by frame** drawing, **Krita** adds **powerful brushes** and a **timeline**, **Synfig** specialises in **vector tweening and bones**, and **OpenToonz** offers a **studio grade** workflow with **scanning and exposure sheets**. Pick by **style and learning curve**, practise **onion skinning and timing**, and **export to video, GIF or image sequences**.
+## Types of 2D Animation
+Frame by frame means drawing each frame. Cutout animation moves separate pieces. Vector tweening interpolates shapes between keyframes. Each style suits different projects and skills.
+| Style | Best tool |
+| Hand drawn frames | Pencil2D, Krita |
+| Cutout and bones | Synfig |
+| Studio workflow | OpenToonz |
+## Pencil2D
+A small, quick program with bitmap and vector layers, onion skinning and a clear timeline. It suits beginners, quick tests and short loops. It lacks advanced effects but is stable and light on older computers.
+## Krita
+Primarily a painting app with an animation workspace. Excellent brushes, frame layers, onion skins and audio import make it great for expressive hand drawn animation, though complex scenes become heavy.
+## Synfig Studio
+Uses vector shapes, tweening and bone rigs, so you set key poses and the software fills in motion. It has a steeper learning curve and a distinct interface. It suits explainers and cutout characters. See [[apps:best-open-source-vector-graphics-diagram-apps-excalidraw-inkscape-drawio|vector drawing tools]].
+!fig Plan, draw or rig, time the frames and export.
+## OpenToonz
+Built from software used in professional studios. It supports scanning drawings, exposure sheets, effects and advanced colour handling. Its interface is dense, but it rewards study.
+## Onion Skinning and Timing
+Onion skins show faint previous and next frames. Use them to keep motion smooth. Plan timing with a rule: draw on ones for fast action and twos for general motion at twelve drawings per second.
+## Exposure Sheets and Timelines
+Exposure sheets list frames by number so you can hold drawings, repeat loops and sync to audio. Timelines show layers across time.
+## Hardware
+A pen tablet makes drawing easier. Entry level graphics tablets work well. A computer with eight gigabytes of memory handles most projects. See [[apps:best-free-3d-cad-print-modeling-apps-blender-freecad-openscad|3D tools for hybrid scenes]].
+## Audio and Lip Sync
+Import a voice track, mark phonemes and draw mouth shapes on matching frames. Pencil2D and Krita support audio, and others handle it with plugins.
+## Export Formats
+Export image sequences, GIFs and video files. Use image sequences for editing and compositing in video editors. See [[apps:best-free-screenshot-capture-apps-sharex-flameshot-greenshot-snipaste|capturing and sharing clips]].
+## Colour and Backgrounds
+Keep a palette, use flat colours, and place backgrounds on separate layers. Export with transparency where supported.
+## File Management
+Save versions, name layers clearly and back up regularly. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|automated backups]].
+## A Starter Plan
+Animate a bouncing ball with squash and stretch, then a walk cycle, then a short scene with a background.
+## Common Problems
+Choppy motion from too few frames, heavy files from large canvases and lost work from no backups.
+## A Worked Example
+A teacher animates a thirty second science explainer with Synfig bones for a character and exports to video for class.
+## Common Mistakes
+Starting a long film first, ignoring timing practice and skipping storyboards.
+## Related Guides
+See [[apps:best-offline-audio-podcast-daw-editors-audacity-tenacity-ardour-ocenaudio|audio editors]] and [[apps:best-free-code-editors-vs-code-alternatives|other creative tools for developers]].
+???
+Which free animation app is easiest? :: Pencil2D.
+Which is best for hand drawn animation? :: Krita or Pencil2D.
+Which supports bones? :: Synfig.
+Do I need a tablet? :: Helpful but not required.
+Can I export GIFs? :: Yes in most tools.
+Can I add audio? :: Yes in several of them.
+
+=== apps/best-free-game-engines-beginners-godot-defold-gdevelop-unity-alternatives-2d-3d
+title: Best Free Game Engines for Beginners: Godot, Defold, GDevelop and Other Unity Alternatives for 2D and 3D Games
+mt: Best Free Game Engines for Beginners: Godot, Defold, GDevelop
+md: Compare Godot, Defold, GDevelop and other free game engines for beginners: languages, 2D and 3D support, mobile export, licences and first project tips.
+kw: free game engines, godot vs unity, defold, gdevelop, beginner game development, 2d game engine, open source game engine
+tags: Game Engines; Godot; Defold; GDevelop; Game Development; Open Source
+alt: Four-stage game development flow from engine choice to prototype, assets, testing and export
+badge: GAME ENGINES
+t1: Best Free Game Engines
+t2: for Beginners
+s1: Choose Godot, Defold or GDevelop by language, platform and how much code
+s2: you want.
+card: Godot|Open|2D and 3D|GDScript|Popular
+card: Defold|Light|Mobile|Lua|Fast
+card: GDevelop|No code|Events|Web|Easy
+dt: From Idea to Playable Game
+dsub: Pick an engine, prototype mechanics, add assets, test and export
+step: 1. Choose|Pick an engine for your|goal and skills|Fit
+step: 2. Prototype|Build core movement and|rules|Play
+step: 3. Polish|Add art, audio and|menus|Assets
+step: 4. Export|Build for PC, web and|mobile|Ship
+take: Godot is the best all rounder, Defold excels at small fast mobile games and GDevelop lets beginners make games without writing code.
+desc: Making a game used to need expensive tools, but several free and open source engines now cover everything from simple mobile puzzles to 3D adventures. This guide compares Godot, Defold, GDevelop, and other free options for beginners, explaining scripting languages, 2D and 3D features, mobile and web export, licences, community resources, performance, and what to build first. It also covers art and sound tools, version control, testing on phones, and common pitfalls that slow new developers.
+exc: The right engine saves months of frustration. This article explains each engine's strengths in plain language, shows how to choose by game type, platform and coding comfort, suggests first projects, covers asset and audio tools and gives a practical roadmap from prototype to release.
+---
+**Godot** is a free open source engine for **2D and 3D** with a friendly scripting language. **Defold** is **lightweight** and strong for **mobile and web** games. **GDevelop** uses **visual events** so beginners can build games **without coding**. Choose by **game type, target platform and coding comfort**, start with a **tiny project**, and use **version control** and **frequent testing**.
+## What an Engine Gives You
+An engine provides rendering, physics, input, audio, scenes and export tools, so you focus on the game rather than the basics.
+| Engine | Best for |
+| Godot | General 2D and 3D |
+| Defold | Small mobile and web games |
+| GDevelop | Beginners and quick prototypes |
+## Godot
+Godot uses a scene and node system, a clear editor and a Python like language called GDScript, with support for C sharp. It exports to desktop, mobile and web. The community is large and growing, and the licence is permissive.
+## Defold
+Defold is lean, with fast builds and small exports, using Lua. It works well for casual mobile games and has strong tooling for live updates. It has a smaller community but good documentation.
+## GDevelop
+GDevelop lets you create logic by combining events and behaviours. It exports to web and mobile and is excellent for learning game logic. Complex games may eventually need extensions.
+!fig Choose, prototype, polish and export.
+## Other Options
+Bevy and Raylib suit programmers who like code first approaches. Love2D offers simple Lua based 2D. Unity and Unreal are free in some conditions but come with licence terms that may change, so read them carefully.
+## Choosing by Game Type
+Platformers and puzzles suit any engine. Top down and story games suit Godot and GDevelop. Mobile hyper casual suits Defold. 3D adventures suit Godot.
+## Languages
+GDScript is easy to learn. Lua is small and fast. Events remove syntax errors. Pick the language you will enjoy.
+## Art Tools
+Use free drawing and animation tools. See [[apps:best-free-2d-animation-apps-synfig-opentoonz-pencil2d-krita-frame-by-frame-tweening|2D animation apps]] and [[apps:best-free-3d-cad-print-modeling-apps-blender-freecad-openscad|Blender and 3D modelling]].
+## Audio
+Use free sound effects and music from open libraries, and record your own with free audio editors. See [[apps:best-offline-audio-podcast-daw-editors-audacity-tenacity-ardour-ocenaudio|audio editors]].
+## Version Control and Backups
+Use Git from the start to track changes. See [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|Git clients]].
+## Testing on Phones
+Export test builds to a phone early. Touch controls and performance differ from desktop.
+## Publishing
+Prepare icons, screenshots and descriptions. Follow platform rules and licences.
+## Learning Resources
+Official tutorials, community forums and short project challenges teach quickly.
+## A First Project
+Make a one screen game with movement, a goal and a restart button in a weekend.
+## A Worked Example
+A student builds a simple platformer in Godot, exports to web and shares it for feedback.
+## Common Mistakes
+Starting with a huge project, ignoring scope and not saving versions.
+## Related Guides
+See [[apps:best-free-code-editors-vs-code-alternatives|code editors]] and [[apps:best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda|hardware tinkering]].
+???
+Which engine is best for beginners? :: GDevelop for no code, Godot for learning to code.
+Are these engines really free? :: Yes, with open licences for Godot and Defold terms.
+Can I make 3D games? :: Yes in Godot.
+Can I publish on phones? :: Yes with each engine.
+Do I need to code? :: Not with GDevelop.
+How long to make a first game? :: A weekend for a tiny one.
+
+=== apps/best-free-it-asset-management-apps-snipe-it-inventree-glpi-snipeit-alternatives-small-office
+title: Best Free IT Asset Management Apps for Small Offices: Snipe-IT, InvenTree, GLPI and Alternatives for Laptops, Licences and Warranties
+mt: Best Free IT Asset Management Apps: Snipe-IT, GLPI, InvenTree
+md: Track laptops, licences and warranties with free asset management software: Snipe-IT, GLPI, InvenTree and others compared for setup, QR labels and audits.
+kw: free it asset management, snipe-it, glpi, inventree, asset tracking software, license tracking, qr code asset labels
+tags: Asset Management; Snipe-IT; GLPI; InvenTree; Self Hosted; Small Business
+alt: Four-stage asset tracking from registering devices to labelling, assigning, auditing and retiring them
+badge: ASSET TRACKING
+t1: Best Free IT Asset
+t2: Management Apps
+s1: Track devices, licences and warranties with self hosted tools instead of
+s2: spreadsheets.
+card: Snipe-IT|Assets|Check out|Labels|Audit
+card: GLPI|ITSM|Tickets|Inventory|Agents
+card: InvenTree|Parts|Stock|BOM|Makers
+dt: Tracking Every Device
+dsub: Register assets, label them, assign owners and audit regularly
+step: 1. Register|Add each device with|serial and purchase info|Inventory
+step: 2. Label|Print QR labels and stick|them on devices|QR
+step: 3. Assign|Check out to people and|locations|Owner
+step: 4. Audit|Scan and reconcile on a|schedule|Verify
+take: A simple asset tracker saves money on lost devices, expired licences and missed warranties, and a free self hosted tool is enough for most small teams.
+desc: Small offices, schools, and workshops lose money when laptops go missing, licences expire, or warranties lapse unnoticed. This guide compares free and open source asset management tools such as Snipe-IT, GLPI, InvenTree, and simpler options, explaining what each tracks, how to self host, how QR labels and barcode scanning work, how to manage check in and check out, licence and warranty reminders, audits, depreciation, reports, user roles, backups, and security, with advice on choosing and rolling out a system.
+exc: Spreadsheets break as soon as a team grows. This article explains what an asset tracker should do, compares the main free tools, covers installation options, labels and audits, licence and warranty tracking, and gives a rollout plan and backup advice for schools, offices and workshops.
+---
+**Snipe-IT** is a popular free tool for tracking **assets, licences and accessories** with **check in and out** and **QR labels**. **GLPI** combines **inventory with a help desk**, and **InvenTree** manages **parts and stock** for makers. Choose by **what you track**, **self host** with **backups**, **label devices**, **assign owners** and **audit regularly**.
+## Why Track Assets
+Knowing who has which device, when warranties end and which licences are used saves money and speeds support.
+| Need | Feature |
+| Who has this laptop | Check out |
+| When does it expire | Warranty alerts |
+| Are we compliant | Licence counts |
+## Snipe-IT
+A web app for tracking hardware, licences, accessories and consumables. It supports custom fields, labels, depreciation and audits. It needs a web server and database, and has an active community.
+## GLPI
+Combines asset inventory, a ticketing system and optional agents that report device details automatically. Good if you want one tool for support and assets.
+## InvenTree
+Designed for parts, stock and suppliers, suited to electronics and workshops, with bills of materials and barcode scanning. See [[apps:best-self-hosted-home-inventory-warranty-apps-homebox-grocy|home inventory tools]] for personal use.
+!fig Register, label, assign and audit.
+## Other Options
+Snipe-IT alternatives include Ralph, Part-DB and simple spreadsheets with scanning apps. Pick tools that match your size.
+## Installation
+Use containers or a virtual machine. See [[apps:best-free-docker-desktop-alternatives-podman-orbstack-colima-rancher|container tools]]. Put it behind HTTPS. See [[how-to:how-to-setup-reverse-proxy-https-ssl-home-server-caddy-cloudflare-tunnel|reverse proxy setup]].
+## QR Labels
+Print labels with asset tags and scan them with phones. Durable labels prevent loss.
+## Check In and Check Out
+Assign devices to staff, record dates and conditions and require return when someone leaves.
+## Licences and Warranties
+Record licence keys securely, seat counts and renewal dates. Set alerts before warranties and subscriptions end.
+## Audits
+Scan every asset at least yearly and reconcile with records. Investigate missing items.
+## Depreciation and Reports
+Track purchase price and lifespan. Export reports for accounting. See [[apps:best-free-personal-accounting-bookkeeping-apps-gnucash-akaunting-beancount|accounting apps]].
+## Roles and Security
+Use roles, strong passwords and two factor. Keep licence keys secret. Update the software.
+## Backups
+Back up the database and uploads. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## Rollout Plan
+Start with laptops and phones, import from a spreadsheet, label devices and train staff.
+## A Worked Example
+A school labels every laptop, scans them during an audit and finds five missing devices, recovering two.
+## Common Mistakes
+No owner assigned, unlabelled devices and skipped audits.
+## Related Guides
+See [[apps:best-open-source-small-business-crm-apps-twenty-espocrm-suitecrm-selfhost|small business CRM tools]] and [[apps:best-free-windows-startup-service-inspector-apps-autoruns-process-explorer|Windows inspection tools]].
+???
+Which tool is best for laptops? :: Snipe-IT.
+Do I need a server? :: A small one or container.
+Can I scan with a phone? :: Yes.
+Can it track licences? :: Yes.
+Is it free? :: Yes, with optional paid hosting.
+How often should I audit? :: Yearly.
+
+=== apps/best-free-point-of-sale-pos-apps-small-shop-india-odoo-floreant-loyverse-barcode-billing
+title: Best Free Point of Sale Apps for Small Shops: Billing, Barcode Scanning, GST Invoices and Inventory Without Monthly Fees
+mt: Best Free POS Apps for Small Shops: Billing and Inventory
+md: Choose a free POS for a small shop: Odoo POS, Loyverse and Floreant compared for billing, barcode scanning, GST invoices, inventory and offline use.
+kw: free pos software, best pos app small shop, pos with gst invoice, barcode billing app, loyverse, odoo pos, offline pos
+tags: Point of Sale; POS; Small Business; GST Billing; Inventory; Barcode
+alt: Four-stage POS flow from catalogue and barcode scan to billing, payment and daily reports
+badge: FREE POS
+t1: Best Free POS Apps
+t2: for Small Shops
+s1: Bill faster, track stock and print GST invoices with free or open
+s2: source tools.
+card: Loyverse|Easy|Free tier|Mobile|Reports
+card: Odoo|Modular|POS|Stock|Accounting
+card: Floreant|Desktop|Open|Restaurant|Offline
+dt: A Simple POS Workflow
+dsub: Set up items, scan barcodes, bill customers and review daily reports
+step: 1. Items|Add products, prices|and taxes|Catalogue
+step: 2. Scan|Scan barcodes at the|counter|Speed
+step: 3. Bill|Take payment and print|or send invoices|Pay
+step: 4. Review|Check stock and daily|sales reports|Reports
+take: A free POS is enough for most small shops if it supports offline billing, tax invoices, barcode scanning and reliable backups.
+desc: A small shop does not need an expensive billing system, but it does need fast billing, correct tax invoices, stock tracking, and backups. This guide compares free and open source point of sale apps such as Loyverse, Odoo POS, Floreant POS, and others for small retailers and cafes, covering barcode scanning, GST invoices, UPI payments, offline mode, inventory, staff access, receipt printers, reports, hardware, security, and a practical setup and migration plan from paper or spreadsheets.
+exc: Choosing a POS is a business decision, not just a software one. This article explains what to look for, compares the main free options, covers hardware such as scanners and printers, tax and payment features, offline and backup needs and gives a rollout plan with common mistakes to avoid.
+---
+A **free POS** should handle **fast billing**, **barcode scanning**, **tax invoices**, **inventory**, **staff roles** and **daily reports**, including **offline mode**. **Loyverse** is easy and mobile, **Odoo POS** is modular, and **Floreant** is open source for cafes. Check **GST support**, **printer compatibility** and **backups** before committing, and **test with a small set of products**.
+## What a Small Shop Needs
+Billing in seconds, correct taxes, stock counts, reports and a way to keep working when the internet fails.
+| Need | Feature to check |
+| Speed | Barcode scanning |
+| Tax | GST invoices |
+| Stock | Inventory alerts |
+| Safety | Backups and roles |
+## Loyverse
+A popular free POS app that runs on phones and tablets with an easy interface, inventory and reports. Some advanced features are paid. Check regional tax support.
+## Odoo POS
+Part of a larger open source business suite with accounting and stock. It is powerful but needs setup and hosting. See [[apps:best-open-source-small-business-crm-apps-twenty-espocrm-suitecrm-selfhost|business suites]].
+## Floreant POS
+A desktop open source POS for restaurants and cafes, with tables and kitchen tickets. It needs a computer and some technical setup.
+!fig Items, scanning, billing and reports.
+## Other Options
+Open source choices such as uniCenta and similar projects exist. Review activity, since abandoned projects are risky.
+## GST and Tax Invoices
+In India, invoices need correct tax breakup and details. Check that the software supports it, or export data to accounting software. See [[apps:best-free-personal-accounting-bookkeeping-apps-gnucash-akaunting-beancount|accounting tools]].
+## UPI and Payments
+Show a QR code or integrate a payment gateway. Verify payments in your bank app. See [[social:facebook-marketplace-scams-upi-qr-verification-safety-audit|UPI verification safety]].
+## Barcode Scanners and Printers
+Use USB or Bluetooth scanners and thermal receipt printers that the app supports. Test before buying many.
+## Inventory
+Track stock levels, set reorder alerts and run counts. Use batch and expiry for food and medicines where relevant.
+## Staff Roles and Security
+Give cashiers limited access and protect refunds with permissions. Use strong passwords.
+## Offline Mode
+Choose software that works without internet and syncs later.
+## Backups
+Back up data daily to a second place. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## Reports
+Check daily sales, top items, staff and taxes.
+## Migration From Paper
+Enter products with barcodes, import from a spreadsheet and train staff over a week.
+## A Worked Example
+A grocery shop adds barcodes to fast items, scans them with a phone and uses stock alerts to avoid running out.
+## Common Mistakes
+Skipping backups, buying incompatible printers and ignoring tax rules.
+## Related Guides
+See [[apps:best-open-source-invoice-freelance-billing-apps-invoiceninja-crater-solidinvoice|invoice apps]] and [[apps:best-free-it-asset-management-apps-snipe-it-inventree-glpi-snipeit-alternatives-small-office|asset tracking]].
+???
+Is there a fully free POS? :: Yes, some open source options, with costs for hardware.
+Can I work offline? :: Choose an app with offline mode.
+Does it print GST invoices? :: Check regional support.
+Do I need special hardware? :: A scanner and printer help.
+Can staff use phones? :: Yes with some apps.
+How do I back up? :: Daily to another location.

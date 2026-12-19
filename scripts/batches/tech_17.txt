@@ -1,0 +1,386 @@
+=== tech/video-codecs-h264-hevc-av1-how-video-compression-works-frames-bitrate-explained
+title: Video Codecs Explained: How H.264, HEVC and AV1 Compress Video With I, P and B Frames
+mt: Video Codecs Explained: H.264, HEVC and AV1 Compression
+md: How video compression works: I, P and B frames, motion prediction, quantisation, and how H.264, HEVC and AV1 compare on quality and device support.
+kw: how video compression works, h264 vs hevc vs av1, i frame p frame b frame, video codec explained, motion compensation, bitrate vs quality, hardware video decode
+tags: Video Codecs; H.264; HEVC; AV1; Compression; Streaming
+alt: Four-stage video compression from frame prediction to transform, quantisation and entropy coding
+badge: VIDEO CODECS
+t1: How Video Codecs
+t2: Compress Video
+s1: Codecs predict frames from earlier ones and store only the differences,
+s2: then squeeze the rest.
+card: H.264|Universal|Hardware|Good|Older
+card: HEVC|Efficient|4K|Licences|Support
+card: AV1|Open|Royalty free|Efficient|Slow encode
+dt: How a Codec Shrinks Video
+dsub: Predict, transform, quantise and entropy code each block
+step: 1. Predict|Estimate each block from|earlier frames|Motion
+step: 2. Transform|Convert differences to|frequency terms|DCT
+step: 3. Quantise|Discard detail the eye|barely sees|Lossy
+step: 4. Code|Pack symbols tightly|with entropy coding|Bits
+take: Better codecs save bitrate by predicting more cleverly, but they need more computing power and hardware support.
+desc: Raw video is enormous, and a few minutes would fill a phone, so every video you watch uses a codec that removes redundancy. This guide explains how codecs split frames into blocks, predict them from earlier or later frames, store only motion and differences, transform and quantise detail, and entropy code the result. It compares H.264, HEVC, VP9, and AV1 on efficiency, licensing, encoding speed, and device support, and explains bitrate, resolution, frame rate, keyframes, hardware decoding, and how to choose settings.
+exc: People often pick video settings by guesswork and end up with huge files or blocky pictures. This article explains the core ideas in plain language, shows how frame types and quantisation shape quality, compares the main codecs and containers, covers hardware acceleration and battery effects and gives practical settings for recording, editing and sharing.
+---
+A **video codec** shrinks video by **predicting each block from other frames** and storing only the **motion and differences**. **I frames** are complete pictures, **P frames** predict forward and **B frames** use both directions. Differences are **transformed, quantised and entropy coded**. **H.264** works almost everywhere, **HEVC** saves about half the bitrate for similar quality and **AV1** is royalty free and efficient but slower to encode. Choose by **device support, quality and bitrate**.
+## Why Compression Is Needed
+Uncompressed full HD video at thirty frames per second needs hundreds of megabits per second. Streaming and storage rely on compression ratios of fifty to several hundred to one. Codecs achieve this by exploiting similarity within frames and between frames.
+| Redundancy | Example |
+| Spatial | Large blue sky areas |
+| Temporal | Static background across frames |
+| Perceptual | Fine detail the eye misses |
+## Frames and Blocks
+Each frame is divided into blocks, from small squares to large coding units. The encoder chooses how to code each block independently, using whichever method is cheapest for the quality target.
+## I, P and B Frames
+An I frame is coded without reference to others, like an image. A P frame refers to earlier frames and stores motion vectors and residual differences. A B frame can refer to earlier and later frames, giving higher efficiency but needing reordering. A group of pictures runs from one I frame to the next. Seeking in a video jumps to I frames, so fewer keyframes mean smaller files but slower seeking.
+!fig Predict blocks, transform differences, quantise and entropy code.
+## Motion Estimation and Compensation
+The encoder searches reference frames for a similar block and records the offset, called a motion vector. The decoder copies that block and adds a small residual. Good motion search is the main reason encoding is slow and efficient.
+## Transform and Quantisation
+Residual differences are converted into frequency components using a transform similar to the discrete cosine transform. Most energy sits in a few low frequency terms. Quantisation divides coefficients by a step size and rounds, discarding small high frequency values. This is where quality is lost and where the quantisation parameter controls the trade off.
+## Entropy Coding
+The remaining numbers and vectors are packed using arithmetic coding or variable length codes that give common symbols fewer bits. This stage is lossless and exploits statistics learned as coding proceeds.
+## In Loop Filters
+Block based coding creates visible edges. Deblocking and other filters smooth them inside the coding loop, so predictions use cleaner references. Modern codecs add sample adaptive offsets and film grain synthesis.
+## H.264
+H.264, also called AVC, is the universal codec. Almost every phone, browser, television and camera decodes it in hardware. Efficiency is good enough for most uses, and encoders are fast and mature.
+## HEVC
+HEVC, or H.265, uses larger coding units and better prediction, delivering similar quality at roughly half the bitrate, which helps 4K and HDR. Licensing is complex, and browser support is uneven, so compatibility can be a problem.
+## VP9 and AV1
+VP9 is a royalty free codec used widely by online video platforms. AV1 improves further, with efficiency gains over HEVC in many tests, at the cost of heavy encoding. Hardware decoders now appear in recent phones, computers and televisions. See [[tech:hdr10-plus-vs-dolby-vision-metadata-nits-tone-mapping-explained|how HDR metadata works with codecs]].
+## Bitrate, Resolution and Frame Rate
+Bitrate sets how many bits per second the encoder may use. Higher resolution and frame rate need more bits for the same quality. Constant quality modes target a quality level, while constant bitrate suits live streaming. Two pass encoding allocates bits better for stored files.
+## Containers Versus Codecs
+A container such as MP4, MKV or WebM holds video, audio and subtitles. The codec is the compression inside. A file that will not play may use an unsupported codec rather than a bad container. See [[apps:best-open-source-video-players-android-vlc-mpv-just-player|video players that handle many formats]].
+## Hardware Versus Software Decoding
+Dedicated decoders use little power, which saves battery and avoids stutter. Software decoding on the processor works for any format but uses more energy. If a newer codec plays choppily on an older device, hardware support may be missing.
+## Choosing Settings for Common Jobs
+For sharing widely, use H.264 in MP4 with a moderate constant quality setting. For archives and 4K, consider HEVC or AV1 if devices support them. For editing, use intermediate codecs with every frame as a keyframe, which are large but easy to edit. For screen recordings, use higher quality because text shows artefacts.
+## Quality Metrics
+Objective measures such as peak signal to noise ratio and structural similarity help compare encodes, and perceptual metrics aim to match human judgement. Always look at the result on target screens.
+## Common Artefacts
+Blocking, banding in gradients, mosquito noise around edges, smearing in motion and loss of fine texture. Increase bitrate, use better codecs or add grain to hide banding.
+## Streaming and Adaptive Delivery
+Services encode several resolutions and switch between them as bandwidth changes. See [[tech:adaptive-bitrate-streaming-hls-dash-segments-manifests-explained|adaptive streaming explained]] for the delivery side.
+## A Worked Example
+A phone records a ten minute 4K clip at a high bitrate, producing a very large file. Converting it to HEVC at constant quality reduces size by about half with little visible loss, and an H.264 copy at lower resolution is made for sharing with older devices.
+## Common Mistakes
+Re encoding repeatedly, ignoring device support, setting too low a bitrate for fast motion and confusing containers with codecs.
+## Related Guides
+See [[tech:camera-autofocus-pdaf-laser-contrast-detection-how-phone-cameras-focus-explained|how phone cameras capture video]] and [[how-to:how-to-fix-audio-video-sync-delay-bluetooth-tv-soundbar-lip-sync|audio and video sync fixes]].
+???
+What is the difference between a codec and a container? :: The codec compresses, the container holds streams.
+Which codec is best? :: It depends on device support, H.264 is safest.
+What do B frames do? :: They use past and future frames to save bits.
+Why does AV1 encode slowly? :: It searches many more prediction options.
+Does a higher bitrate always look better? :: Up to a point.
+Why do some videos not play? :: The device may lack that codec.
+
+=== tech/cpu-cache-l1-l2-l3-cache-lines-locality-false-sharing-explained
+title: CPU Cache Explained: L1, L2, L3, Cache Lines, Locality and False Sharing
+mt: CPU Cache Explained: L1, L2, L3, Cache Lines and Locality
+md: Why caches make programs fast: how L1, L2 and L3 caches, cache lines, associativity, prefetching and locality work, and how false sharing hurts speed.
+kw: cpu cache explained, l1 l2 l3 cache, cache line, cache miss, false sharing, memory locality, prefetching, cache associativity
+tags: CPU Cache; Performance; Memory Hierarchy; Cache Lines; False Sharing; Computer Architecture
+alt: Four-stage memory hierarchy from registers to L1, L2, L3 caches and main memory with cache lines
+badge: CPU CACHE
+t1: CPU Cache Explained
+t2: L1, L2, L3 and Lines
+s1: Small fast memories near the core hide the slow trip to main memory.
+s2:
+card: L1|Fastest|Tiny|Per core|Split
+card: L2|Larger|Per core|Slower|Unified
+card: L3|Shared|Big|Cores|Slowest
+dt: The Memory Hierarchy
+dsub: Check registers, then L1, L2, L3, then main memory
+step: 1. L1|Smallest and fastest|cache per core|Cycles
+step: 2. L2|Larger cache that holds|recent data|More
+step: 3. L3|Shared cache across|many cores|Shared
+step: 4. RAM|Main memory is far|slower|Slow
+take: Programs run fast when they reuse nearby data, because a cache hit is far cheaper than a trip to memory.
+desc: Processors can execute instructions far faster than main memory can deliver data, and caches bridge that gap. This guide explains the memory hierarchy, what L1, L2, and L3 caches are, how cache lines, sets, and associativity work, what hits, misses, and replacement policies mean, why spatial and temporal locality matter, how prefetching and write policies behave, how coherence protocols keep cores consistent, what false sharing is, and how to write and measure code that uses caches well.
+exc: Cache behaviour explains many puzzling performance results, such as why looping over a matrix by rows is much faster than by columns. This article explains the hardware in plain terms, shows the costs of misses, introduces coherence and false sharing, and gives practical tips and measurement ideas for developers and curious readers.
+---
+A **CPU cache** is a small, fast memory that keeps recently used data close to the core. **L1** is the smallest and fastest, **L2** is larger and **L3** is shared between cores. Data moves in **cache lines**, usually sixty four bytes. Programs run fast when they use **spatial and temporal locality**. **Cache misses** go to main memory and cost hundreds of cycles, and **false sharing** makes cores fight over a line.
+## Why Caches Exist
+A core can perform several operations per nanosecond, while main memory takes tens of nanoseconds to respond. Without caches, the core would wait most of the time. Caches exploit the fact that programs reuse data.
+| Level | Typical size | Latency |
+| L1 | Tens of KB | A few cycles |
+| L2 | Hundreds of KB to MB | About ten cycles |
+| L3 | Many MB shared | Dozens of cycles |
+| RAM | Gigabytes | Hundreds of cycles |
+## Cache Lines
+Caches store data in fixed blocks called lines, commonly sixty four bytes. Reading one byte brings its whole line into the cache. This makes sequential access efficient, since neighbours arrive with it.
+## Hits, Misses and Replacement
+A hit finds the data in the cache. A miss goes to the next level. When a cache is full, a replacement policy such as least recently used approximations chooses a line to evict. Conflict, capacity and compulsory misses have different causes.
+!fig Check L1, then L2, then L3, then main memory in order.
+## Sets and Associativity
+A cache is divided into sets, and each memory address maps to one set. A fully associative cache can hold a line anywhere but is costly. Real caches are set associative, with several ways per set. Poor access patterns that map to the same set cause conflict misses.
+## Locality
+Temporal locality means reusing data soon after using it. Spatial locality means using nearby addresses. Loops that walk arrays in order exploit both. Pointer chasing through scattered memory defeats them.
+## Matrix Example
+Matrices stored row by row are fast to scan by rows, because each cache line contains consecutive elements. Scanning by columns jumps by a full row each step, so each access touches a new line and wastes most of the line. Swapping loop order can speed code several times.
+## Prefetching
+Hardware prefetchers detect sequential or strided patterns and load lines before they are needed. Software can hint with prefetch instructions. Random access defeats prefetchers.
+## Write Policies
+Write back caches update memory later when a line is evicted, using a dirty bit. Write through updates memory immediately. Write allocate policies decide whether a write miss loads the line first.
+## Multi Core Coherence
+Each core has its own L1 and L2, so copies of the same line can exist. A coherence protocol, such as MESI, tracks states like modified, exclusive, shared and invalid. When one core writes, other copies are invalidated. This keeps data consistent but costs time. See [[tech:hypervisors-virtualization-vt-x-type1-type2-explained|how virtual machines share hardware]] for related sharing effects.
+## False Sharing
+When two threads write different variables that sit on the same cache line, each write invalidates the other core's copy, even though the data is independent. Performance collapses. Fix it by padding or aligning hot variables to separate lines.
+## Memory Ordering
+Cores can reorder memory operations for speed, so concurrent code needs atomic operations and fences. Caches and store buffers explain why reads may see stale values without synchronisation.
+## Inclusive and Exclusive Caches
+Some designs keep lines in several levels, while others keep each line in only one. Exclusive designs use total capacity better. The choice affects eviction behaviour.
+## Instruction and Data Caches
+L1 is usually split into instruction and data caches, so fetching code does not compete with data. Large code footprints cause instruction cache misses.
+## Translation Lookaside Buffers
+Address translation uses its own caches. A page table walk is expensive, so large pages can help workloads with huge memory use.
+## Practical Tips
+Use compact data structures, prefer arrays over linked lists for hot loops, process data in blocks that fit in cache, avoid sharing written variables between threads, align hot data and measure instead of guessing. See [[tech:b-tree-vs-lsm-tree-database-storage-engines-write-read-amplification-explained|storage designs that care about locality]].
+## Measuring Cache Behaviour
+Performance counters report misses at each level. Profilers show hot spots. Microbenchmarks that vary the data size reveal steps at each cache size.
+## Cache Sizes in Real Chips
+Recent desktop chips have large shared L3 caches, and some stack extra cache vertically to improve gaming workloads. Phones use smaller caches with strict power budgets.
+## A Worked Example
+A program sums a large matrix by columns and takes three seconds. Changing the loops to scan by rows uses every element of each fetched line, and the run time falls to under half a second.
+## Common Mistakes
+Guessing instead of measuring, using linked lists in hot paths and putting unrelated counters in one structure.
+## Related Guides
+See [[tech:garbage-collection-zgc-generational-shenandoah-vs-refcounting-latency|memory management in managed languages]] and [[tech:how-compilers-work-lexer-parser-ast-optimizer-code-generation-explained|how compilers optimise loops]].
+???
+What is a cache line? :: The block of memory moved between levels, usually sixty four bytes.
+Why does row order matter? :: Neighbouring elements share cache lines.
+What is false sharing? :: Independent data on one line causing invalidations.
+Is a bigger cache always better? :: Larger caches are slower and costlier.
+Does L3 belong to one core? :: Usually it is shared.
+How can I measure misses? :: Use hardware performance counters.
+
+=== tech/active-noise-cancelling-anc-how-headphones-cancel-noise-feedforward-feedback-explained
+title: How Active Noise Cancelling Works: Feedforward and Feedback Microphones, Anti Noise and Transparency Mode
+mt: How Active Noise Cancelling Headphones Work Explained
+md: How ANC cancels noise: feedforward and feedback microphones, anti phase sound, adaptive filters, why low pitches cancel best and how transparency works.
+kw: how noise cancelling works, anc headphones explained, feedforward feedback anc, anti noise phase cancellation, transparency mode, adaptive anc, anc ear pressure
+tags: ANC; Headphones; Noise Cancelling; Audio; Signal Processing; Earbuds
+alt: Four-stage ANC flow from microphone capture to filter processing, anti noise output and error feedback
+badge: ANC EXPLAINED
+t1: How Active Noise
+t2: Cancelling Works
+s1: Microphones listen, a filter makes an inverted sound and the speaker adds it
+s2: to cancel noise.
+card: Feedforward|Outside mic|Early|Wide|Wind
+card: Feedback|Inside mic|Error|Tight|Stable
+card: Hybrid|Both|Adaptive|Best|Costly
+dt: Cancelling Sound
+dsub: Listen, filter, invert and check the result
+step: 1. Listen|Microphones pick up|ambient noise|Capture
+step: 2. Filter|A DSP builds an inverted|waveform|Anti noise
+step: 3. Play|The driver adds the anti|noise to the music|Output
+step: 4. Check|An inner mic measures|what remains|Error
+take: ANC works best on steady low frequency noise, such as engines, and less on sudden sounds like speech.
+desc: Noise cancelling headphones seem to make an aeroplane engine vanish, but the trick is physics and fast signal processing. This guide explains destructive interference and anti phase sound, how feedforward, feedback, and hybrid designs use microphones, why latency and filter design limit cancellation, why low frequencies cancel better than speech, how adaptive systems adjust for fit and wind, what transparency modes do, why some people feel ear pressure, and what to check when buying earbuds or over ear headphones.
+exc: Active noise cancelling is often explained as simply playing the opposite sound, but the details matter. This article explains the microphones, the filters and the timing in simple terms, compares passive isolation with active cancelling, explains side effects such as pressure and hiss and offers buying and usage tips for commuters and travellers.
+---
+**Active noise cancelling** uses microphones to hear ambient sound, a **digital signal processor** to create an **inverted waveform** and the speaker to play it, so the two **cancel through destructive interference**. **Feedforward** microphones sit outside, **feedback** microphones sit inside the ear cup and **hybrid** designs use both. It works best on **steady low frequency noise**. A good **fit** gives **passive isolation** for higher frequencies.
+## Destructive Interference
+Sound is pressure waves. If a wave and an inverted copy meet at the same time, they add to nearly zero. ANC aims to produce that inverted copy at the ear.
+| Noise type | ANC effect |
+| Engine drone | Strong |
+| Air conditioner hum | Strong |
+| Speech | Weak |
+| Sudden bangs | Little |
+## Passive Versus Active Isolation
+Ear cups and tips physically block sound, mostly high frequencies. ANC adds cancelling for low frequencies, where passive blocking is weak. The best results combine both.
+## Feedforward ANC
+An outer microphone hears noise before it reaches the ear, giving the processor time to prepare the anti noise. It can cancel a wide band but is sensitive to wind and does not know what actually reaches the ear.
+## Feedback ANC
+An inner microphone near the driver measures the sound inside the ear cup, including what remains after cancellation. A loop corrects errors, which adapts to fit but can become unstable if gain is too high.
+!fig Listen outside, filter, play anti noise and measure the remainder inside.
+## Hybrid and Adaptive Designs
+Hybrid systems use both microphones. Adaptive filters change in real time as fit, pressure and noise change, and some measure your ear canal when you put the earbuds on.
+## Why Latency Matters
+The anti noise must be timed within tens of microseconds. Longer delay limits cancellation to lower frequencies, where wavelengths are long. That is why high pitched sounds are hard to cancel actively.
+## Digital Signal Processing
+A dedicated chip runs filters at high speed with very low latency. It balances music and cancelling signals so that music is not cancelled out. Some designs use machine learning for wind and voice handling.
+## Transparency and Ambient Modes
+Outer microphones can pass outside sound through the speakers so that you can hear announcements and conversations. Good implementations sound natural, with adjustable levels, and some focus on voices.
+## Wind Noise
+Wind creates turbulence at microphones that looks like loud noise. Systems detect it and reduce cancelling, or use mesh covers and algorithms.
+## Ear Pressure and Hiss
+Cancelling low frequencies can feel like a pressurised sensation for some people, sometimes called eardrum suck. Slight hiss comes from microphone noise. Many products offer adjustable levels to reduce these effects. See [[tech:high-frequency-pwm-dimming-vs-dc-dimming-eye-strain|how other devices cause sensory discomfort]].
+## Phone Calls
+Beamforming microphones and voice pickup sensors help your voice reach callers while cancelling background noise. Quality varies, so check reviews.
+## Battery and Latency Tradeoffs
+ANC consumes battery, since microphones, processors and amplifiers run continuously. Bluetooth audio adds delay, but cancelling happens locally. See [[how-to:how-to-fix-bluetooth-audio-stutter-delay-android-developer-codecs|Bluetooth audio fixes]].
+## Buying Tips
+Check fit and comfort, adaptive ANC, transparency quality, call quality, battery life, multipoint connection and software updates. Try them in a shop with ambient noise if possible.
+## Using ANC Safely
+ANC lets you listen at lower volumes in noisy places, which protects hearing. Stay aware of traffic, and use transparency while walking or cycling.
+## Other Uses
+Car makers and aircraft use ANC in cabins. Hearing protection and industrial headsets use it too. Research explores cancelling noise through open windows.
+## A Worked Example
+A commuter on a train hears a steady rumble at low frequency. Their hybrid ANC earbuds reduce it strongly. The chatter of other passengers still comes through softly, because speech is broadband and changing, so the commuter relies on good fit and music.
+## Common Mistakes
+Using poor ear tips, expecting silence from speech and ignoring firmware updates.
+## Related Guides
+See [[tech:bluetooth-low-energy-advertising-gatt-pairing-connection-intervals-explained|how Bluetooth Low Energy works]] and [[how-to:how-to-fix-airpods-one-side-not-working-quiet-balance-reset-clean|earbud problems]].
+???
+How does ANC work? :: It plays an inverted copy of the noise to cancel it.
+Why is speech hard to cancel? :: It is varied and has higher frequencies.
+What are feedforward and feedback? :: Outer and inner microphone designs.
+Why do my ears feel pressure? :: Low frequency cancelling can create that sensation.
+Is ANC safe? :: Yes, and it can help you listen at lower volume.
+Does fit matter? :: Greatly.
+
+=== tech/capacitive-touchscreens-how-phones-detect-touch-mutual-self-capacitance-explained
+title: How Capacitive Touchscreens Detect Touch: Mutual and Self Capacitance, Palm Rejection and Ghost Touch Causes
+mt: How Capacitive Touchscreens Work: Mutual Capacitance
+md: How phone touchscreens sense fingers: electrode grids, mutual and self capacitance, scanning, palm rejection, wet screens and causes of ghost touches.
+kw: how touchscreens work, capacitive touch, mutual capacitance, self capacitance, palm rejection, ghost touch causes, touch sampling rate
+tags: Touchscreen; Capacitive Touch; Mobile Hardware; Sensors; Display; Ghost Touch
+alt: Four-stage touchscreen sensing from electrode grid scanning to capacitance change, coordinates and gesture processing
+badge: TOUCHSCREENS
+t1: How Capacitive
+t2: Touchscreens Work
+s1: A grid of electrodes senses tiny changes in capacitance when a finger
+s2: approaches.
+card: Mutual|Grid|Drive|Sense|Multi touch
+card: Self|Lines|Hover|Noise|Ghosts
+card: Controller|Scans|Filters|Rejects|Reports
+dt: From Finger to Coordinates
+dsub: Scan the grid, find changes, compute positions and report touches
+step: 1. Scan|Drive rows and sense|columns in turn|Grid
+step: 2. Detect|A finger reduces coupling|at a node|Change
+step: 3. Locate|Interpolate the centre of|the touch|XY
+step: 4. Filter|Reject palms, water and|noise|Report
+take: Touchscreens measure small electrical changes, so water, noise, cracked glass and poor grounding can fool them.
+desc: Phone and tablet screens detect your finger without any moving parts, by measuring tiny changes in electric fields across a grid of transparent electrodes. This guide explains capacitance, how projected capacitive touch uses drive and sense lines, the difference between mutual and self capacitance, how controllers scan, interpolate, and filter signals, how multi touch, hover, and palm rejection work, why wet screens, gloves, and chargers cause problems, how styluses and in cell designs differ, and what causes ghost touches and unresponsive zones.
+exc: Touchscreens feel like magic until they misbehave, with phantom taps or dead areas. This article explains the sensing principle step by step, shows how controllers turn signals into coordinates and gestures, covers water, noise and glass issues and gives practical checks for ghost touch and unresponsive screens before you pay for repair.
+---
+A **capacitive touchscreen** has a grid of **transparent electrodes**. A controller **drives rows and senses columns**, and a finger **reduces the coupling** at a node. **Mutual capacitance** reads every node and supports **multi touch**, while **self capacitance** reads whole lines and helps with **hover**. The controller **interpolates positions**, filters **noise and palms** and reports touches. **Water**, **cracked glass** and **charger noise** can cause **ghost touches**.
+## Capacitance Basics
+Two conductors separated by an insulator form a capacitor. A finger is conductive and changes the electric field between nearby electrodes, which changes the measured capacitance. The change is tiny and needs sensitive circuits.
+| Method | Measures | Used for |
+| Mutual | Each row and column node | Multi touch |
+| Self | Each line to ground | Hover, strong signals |
+## The Electrode Grid
+Rows and columns of transparent conductor, often indium tin oxide, sit in layers under the glass. Nodes form where they cross. Modern screens have thousands of nodes. Newer designs integrate the sensor into the display layers.
+## Scanning
+The controller sends a signal on one drive line at a time and measures all sense lines. It repeats for each row many times per second. Faster sampling reduces latency and improves stylus tracking.
+!fig Scan the grid, detect changes, compute positions and filter noise.
+## Finding the Touch Position
+A finger affects several adjacent nodes. The controller computes the centre by weighting signal values, giving positions far finer than the electrode spacing.
+## Multi Touch and Gestures
+Because mutual capacitance reads each node, several fingers can be tracked at once. The controller assigns identifiers, and the operating system turns movements into pinch, swipe and rotation gestures.
+## Palm Rejection
+Large contact areas are classified as palms and ignored. Algorithms use shape, size and motion. Stylus detection helps by switching to pen mode.
+## Water and Wet Fingers
+Water spreads across nodes and mimics large contacts. Controllers use self capacitance and special modes to reject water, but heavy droplets can still cause errors. Drying the screen helps.
+## Gloves and Thick Cases
+Thick material reduces signal. Some phones raise sensitivity for gloves. Screen protectors that are thick or poorly fitted can cause dead zones.
+## Noise From Chargers
+Cheap chargers inject noise on the ground reference. When a phone charges, the screen may jump or tap randomly. Use a good quality charger and cable. See [[how-to:how-to-fix-android-touch-screen-unresponsive-ghost-touch-lag|Android ghost touch fixes]].
+## Styluses
+Passive styluses mimic fingers. Active styluses transmit a signal, allowing pressure and tilt, and finer tracking. Some use separate digitiser layers.
+## Display Integration
+In cell and on cell designs build touch sensors into the display, making devices thinner. Display driving noise must be separated from sensing, so controllers scan during quiet periods.
+## Ghost Touch Causes
+Cracked glass, moisture under the screen, damaged flex cables, bad chargers, screen protectors with air gaps, grounding problems and firmware bugs can all trigger phantom touches. See [[how-to:how-to-fix-iphone-ghost-touch-screen-unresponsive-after-ios-update|iPhone ghost touch fixes]].
+## Dead Zones
+Areas that do not respond may come from damaged electrodes, loose connectors or software calibration. A touch test app shows which areas respond.
+## Haptics and Latency
+Touch to display latency matters for scrolling and drawing. High sampling and fast controllers reduce delay. Haptic motors add feedback.
+## Repair and Replacement
+Replacing the screen assembly is the usual fix. Use quality parts, since poor ones have noisy controllers. Back up data first.
+## A Worked Example
+A phone shows random taps only when charging. The user tries a certified charger and the problem disappears, showing that noise from the cheap charger disturbed the touch controller.
+## Common Mistakes
+Using damaged chargers, thick protectors with trapped air, using the phone with wet hands and ignoring cracks.
+## Related Guides
+See [[tech:cmos-image-sensor-2-layer-transistor-pixel-physics|another sensor explained]] and [[tech:qi2-magnetic-wireless-charging-mpp-physics-efficiency|wireless charging effects]].
+???
+How does a touchscreen know where I touch? :: It measures capacitance changes at grid nodes.
+Why does water cause problems? :: It looks like a conductive touch.
+What is mutual capacitance? :: Sensing each row and column crossing.
+Why do chargers cause ghost touches? :: They add electrical noise.
+Do gloves work? :: Only with high sensitivity modes.
+Can software fix dead zones? :: Sometimes, through calibration or updates.
+
+=== tech/adaptive-bitrate-streaming-hls-dash-segments-manifests-explained
+title: Adaptive Bitrate Streaming Explained: HLS, DASH, Segments, Manifests and Why Video Buffers
+mt: Adaptive Bitrate Streaming Explained: HLS and DASH
+md: How streaming video adapts to your connection: HLS and DASH segments, manifests, bitrate ladders, buffer logic, CDN caching and why quality drops.
+kw: adaptive bitrate streaming, hls vs dash, video segments manifest, bitrate ladder, why video buffers, abr algorithm, cdn video delivery
+tags: Streaming; HLS; DASH; Adaptive Bitrate; Video Delivery; CDN
+alt: Four-stage adaptive streaming from encoding a ladder to segments, manifest, player buffer and quality switching
+badge: STREAMING
+t1: Adaptive Bitrate
+t2: Streaming Explained
+s1: Video is cut into short segments at several qualities and the player picks
+s2: the best one.
+card: Ladder|Encode|Many sizes|Bitrates|Profiles
+card: Manifest|Index|Segments|URLs|Variants
+card: Player|Measures|Buffer|Switches|Smooth
+dt: How Streaming Adapts
+dsub: Encode, segment, list in a manifest and choose per segment
+step: 1. Encode|Create several qualities|of the video|Ladder
+step: 2. Segment|Cut each into short|files|Chunks
+step: 3. List|A manifest points to|every segment|Manifest
+step: 4. Choose|The player picks quality|each segment|ABR
+take: Adaptive streaming trades peak quality for smooth playback by switching quality as bandwidth changes.
+desc: Streaming services do not send one video file. They prepare many versions at different resolutions and bitrates, cut each into a few seconds of video, and let your player choose a version for each piece. This guide explains HLS and MPEG DASH, segments and manifests, bitrate ladders, startup and rebuffering, how adaptive algorithms measure throughput and buffer, why a CDN matters, how low latency streaming works, how encryption and DRM fit in, and why your video drops to low quality or buffers.
+exc: Most buffering problems are not mysterious when you know how adaptive streaming works. This article explains the delivery chain from encoder to player, how the player decides quality, what limits startup time and latency, how caches affect performance and what you can check on your network when streams stall.
+---
+**Adaptive bitrate streaming** encodes a video into several **quality levels**, cuts each into **segments** of a few seconds and lists them in a **manifest**. The player downloads one segment at a time and picks the **quality that fits its bandwidth and buffer**. **HLS** and **MPEG DASH** are the main formats, usually delivered over **HTTP through a CDN**. Quality drops or buffering happen when **throughput falls** or the **buffer empties**.
+## Why Not One File
+A single high bitrate file would stall on slow connections and waste data on small screens. Adaptive streaming lets one title serve phones on mobile data and televisions on fibre.
+| Part | Role |
+| Encoder | Makes the ladder |
+| Packager | Segments and manifests |
+| CDN | Delivers segments |
+| Player | Chooses quality |
+## The Bitrate Ladder
+A ladder lists renditions such as low resolution at a low bitrate up to high resolution at a high bitrate. Good ladders are tuned per title, since animation needs fewer bits than sport. See [[tech:video-codecs-h264-hevc-av1-how-video-compression-works-frames-bitrate-explained|how codecs compress video]].
+## Segments
+Each rendition is cut at keyframes into segments of two to ten seconds. Aligned boundaries let the player switch quality at any segment without glitches.
+## Manifests
+A manifest is a text or XML file that lists renditions, segment addresses and durations. HLS uses playlist files, and DASH uses a media presentation description. The player reads it first, then requests segments over HTTP.
+!fig Encode a ladder, cut segments, list them and let the player choose.
+## HLS and DASH
+HLS began with Apple devices and is supported widely. DASH is an open standard used across many platforms. Many services publish both, sharing segments with a common format.
+## The Player Buffer
+The player keeps several seconds of video ahead. When the buffer is healthy, it can try a higher quality. When it falls, it drops down to avoid stalling.
+## Choosing Quality
+Algorithms estimate throughput from recent segment downloads, consider buffer level and aim to avoid rebuffering while maximising quality. Some use control theory or learned models. Too aggressive switching causes visible shifts.
+## Startup Time
+Startup needs the manifest, the first segment and a small buffer. Services start at a lower quality and ramp up. Shorter segments and prefetching help.
+## Rebuffering
+A stall happens when the buffer empties. Causes include Wi-Fi interference, congested links, slow servers and device limits. See [[how-to:how-to-fix-smart-tv-wifi-slow-buffering-dns-5ghz-ethernet-usb-adapter|smart TV buffering fixes]].
+## CDN and Caching
+Segments are static files, so edge servers cache them near viewers. Popular titles are served from nearby caches with little load on the origin. See [[tech:cdn-edge-caching-origin-shield-cache-keys-explained|how CDN caching works]].
+## Low Latency Streaming
+Live events need delay of a few seconds. Techniques include chunked transfer of partial segments, shorter segments and preloading hints. The trade off is less buffer and more risk of stalls.
+## DRM and Encryption
+Protected content is encrypted, and licences deliver keys to authorised players. Common encryption modes allow one set of segments for several DRM systems. Hardware protection may limit resolution on some devices.
+## Audio, Subtitles and Alternate Tracks
+Audio and subtitles are separate tracks selected independently. Several languages and accessibility tracks can be listed in the manifest.
+## Measuring Quality of Experience
+Services track startup time, rebuffer ratio, average bitrate and switches. These metrics guide ladder design and CDN choices.
+## What You Can Do as a Viewer
+Use a wired connection or five gigahertz Wi-Fi, avoid other heavy downloads, restart the router, update the app and try another time of day. Lowering quality manually can stabilise playback.
+## What You Can Do as a Publisher
+Use a sensible ladder, cache aggressively with correct headers, align keyframes, test on real networks and monitor metrics. See [[tech:http-caching-headers-cache-control-etag-stale-while-revalidate-explained|caching headers]].
+## A Worked Example
+A viewer on a train moves between cells. The player sees slower segment downloads, drops from high definition to a lower rendition before the buffer empties, and returns to high quality when the connection improves, with no pause.
+## Common Mistakes
+Using long segments for live streams, mismatched keyframes, poor cache headers and an overly high lowest rung.
+## Related Guides
+See [[tech:hdr10-plus-vs-dolby-vision-metadata-nits-tone-mapping-explained|how HDR metadata is carried]] and [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|slow Wi-Fi fixes]].
+???
+What is a manifest? :: A file listing the segments and qualities.
+What is the difference between HLS and DASH? :: Two formats for adaptive streaming.
+Why does quality drop? :: Throughput or buffer fell.
+Why are segments short? :: To switch quality quickly.
+Does a CDN help? :: Yes, it serves segments from nearby caches.
+Can I stop buffering? :: Improve your network or lower quality.

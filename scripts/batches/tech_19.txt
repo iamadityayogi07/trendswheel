@@ -1,0 +1,302 @@
+=== tech/tor-onion-routing-circuits-guard-relays-hidden-services-how-it-works-limits
+title: How Tor Works: Onion Routing, Circuits, Guard Relays, Onion Services and What It Cannot Protect
+mt: How Tor Works: Onion Routing, Circuits, Relays and Limits
+md: How Tor anonymises traffic: layered encryption, three relay circuits, guard nodes, onion services, bridges, and limits that user mistakes expose.
+kw: how tor works, onion routing explained, tor circuit guard middle exit, onion services, tor bridges, tor vs vpn, tor browser limitations
+tags: Tor; Onion Routing; Anonymity; Privacy; Networking; Security
+alt: Four-stage Tor circuit from client through guard, middle and exit relays to the destination with layered encryption
+badge: TOR EXPLAINED
+t1: How Tor Works
+t2: Onion Routing Explained
+s1: Traffic passes through three relays, each peeling one encryption layer
+s2: and knowing only its neighbours.
+card: Guard|Entry|Sees you|Not site|Stable
+card: Middle|Relay|Sees neither|Passes|Layers
+card: Exit|Final hop|Sees site|Not you|Risky
+dt: A Three Hop Tor Circuit
+dsub: Wrap in layers, relay hop by hop and unwrap at each step
+step: 1. Wrap|Your client encrypts in|three layers|Onion
+step: 2. Guard|First relay removes a|layer and forwards|Entry
+step: 3. Middle|Second relay forwards to|the exit|Relay
+step: 4. Exit|Last relay talks to the|destination|Exit
+take: Tor splits knowledge so no single relay knows both who you are and what you visit, but endpoints and habits can still reveal you.
+desc: Tor is often described as a VPN alternative, but it works on a different principle. This guide explains onion routing, how clients build three hop circuits with layered encryption, what guard, middle, and exit relays can and cannot see, how onion services let sites hide their location, how bridges help in censored networks, how Tor compares with a VPN, and which attacks and mistakes, such as logging in, browser plugins, traffic correlation, and malicious exits, can still reveal who you are.
+exc: Tor is powerful and often misunderstood. This article explains circuits and layered encryption in plain language, describes relay roles, onion services and bridges, compares Tor with VPNs and proxies, and lists the limits and practical habits that decide whether Tor actually protects your anonymity in daily use.
+---
+**Tor** sends your traffic through **three volunteer relays**, wrapping it in **layers of encryption** so the **guard** knows who you are, the **exit** knows where you go and **no single relay knows both**. **Onion services** hide servers too, and **bridges** help where Tor is blocked. Tor is slower than a VPN and cannot protect you if you **log in with your identity**, run **risky plugins** or face an adversary that watches **both ends**.
+## The Problem Tor Solves
+On the open internet, your internet provider sees which sites you contact and websites see your IP address. Encryption hides content but not these metadata. Tor separates the two by routing through several parties.
+| Observer | Sees without Tor | Sees with Tor |
+| Internet provider | Sites you visit | That you use Tor |
+| Website | Your IP address | An exit relay address |
+| Relay | Not applicable | Only neighbours |
+## Onion Routing Basics
+Your client picks three relays and negotiates a key with each in turn. To send data, it encrypts the message three times, first for the exit, then the middle, then the guard. Each relay removes one layer and forwards the remainder. See [[tech:tls-handshake-certificate-chain-session-resumption-explained|how TLS handshakes agree keys]] for the key exchange idea.
+## Guard Relays
+The first hop is a guard that your client keeps for months. Using a fixed guard reduces the chance that an attacker who runs many relays will eventually be your first hop. The guard sees your address but not your destination.
+!fig Wrap in three layers, relay through guard and middle, exit to the site.
+## Middle Relays
+The middle relay only sees the guard and the exit. It adds separation, so the entry and exit points are not directly linked.
+## Exit Relays
+The exit removes the last layer and connects to the destination. It sees the traffic unless the site uses HTTPS, so always use encrypted connections. Exit operators can be abused by others, so running one carries legal risk.
+## Circuits and Streams
+A circuit is the path through three relays. Many connections share it, and Tor builds new circuits regularly, so activity is not linked forever. The browser isolates tabs by site to limit tracking.
+## Onion Services
+A site ending in an onion address is reachable only through Tor. Both client and server build circuits to a meeting point, so neither reveals its location. Traffic never leaves the network, which avoids exit risks. Many news organisations and privacy tools offer them.
+## Bridges and Censorship
+Some countries block known relay addresses. Bridges are unlisted entry relays, and pluggable transports disguise the traffic so it looks like ordinary web activity. You can request bridges from official sources.
+## Tor Versus a VPN
+A VPN moves trust to one company that sees both your address and your traffic. Tor spreads trust, but is slower and exit traffic is visible. VPNs hide Tor use from your provider, and Tor over VPN setups exist but are advanced. See [[how-to:how-to-set-up-wireguard-vpn-at-home-router-access-lan-securely|a home VPN setup]].
+## What Tor Does Not Protect
+Logging into accounts reveals your identity. Downloaded documents may open outside Tor and connect directly. Plugins and scripts can bypass the network. Browsing habits, writing style and screen size can fingerprint you. Malware on your device defeats everything.
+## Traffic Correlation
+An attacker who sees traffic entering and leaving the network can match timing and volume patterns. This is hard to defend against, and it is why powerful adversaries remain a threat model limit.
+## Performance
+Three hops and volunteer bandwidth make Tor slower. Streaming and large downloads are discouraged because they burden the network. Use it for sensitive browsing.
+## Tor Browser Safety Features
+The browser blocks many trackers, standardises window size, isolates sites and clears data on exit. Security levels disable risky features. Keep it updated and avoid installing extensions. See [[tech:xss-content-security-policy-explained|how script injection works]] for why scripts matter.
+## Legal and Ethical Notes
+Tor is legal in most countries and used by journalists, researchers, people under surveillance and ordinary privacy seekers. Illegal acts remain illegal. Check local rules.
+## Practical Habits
+Download only from the official site, verify updates, use HTTPS, avoid logging into personal accounts, do not maximise the window, keep other apps off the network and use bridges if blocked.
+## A Worked Example
+A researcher in a restrictive country uses a bridge to connect, visits a news site through its onion address and does not log in. Their provider sees only that an unknown encrypted connection exists, and the site sees no real address.
+## Common Mistakes
+Using Tor and then signing in to personal email, torrenting through it, installing plugins and ignoring updates.
+## Related Guides
+See [[how-to:how-to-stop-isp-dns-hijacking-throttling-encrypted-dns-windows-router|encrypted DNS]] and [[tech:end-to-end-encryption-signal-double-ratchet|end to end encryption]].
+???
+Is Tor a VPN? :: No, it uses several relays and layered encryption.
+Can the exit relay see my data? :: Yes, unless the site uses HTTPS.
+Is Tor illegal? :: Not in most countries.
+What is an onion service? :: A site reachable only through Tor with hidden location.
+Why is Tor slow? :: Three hops and volunteer relays.
+Are bridges needed? :: Only where Tor is blocked.
+
+=== tech/diffusion-models-image-generation-noise-denoising-latent-space-explained
+title: How Diffusion Models Generate Images: Noise, Denoising Steps, Latent Space and Text Guidance Explained
+mt: How Diffusion Models Generate Images: Denoising Explained
+md: How AI image generators work: diffusion adds then removes noise, the denoising network, latent space, text prompts, guidance scale and common failures.
+kw: how diffusion models work, stable diffusion explained, denoising steps, latent diffusion, classifier free guidance, ai image generation, text to image prompt
+tags: Diffusion Models; AI Images; Latent Space; Denoising; Generative AI; Machine Learning
+alt: Four-stage diffusion flow from noise to guided denoising steps in latent space and decoded image
+badge: DIFFUSION AI
+t1: How Diffusion Models
+t2: Generate Images
+s1: Start from pure noise and remove it step by step, guided by your text
+s2: prompt.
+card: Noise|Forward|Add|Gaussian|Train
+card: Denoise|Reverse|Predict|Remove|Steps
+card: Guide|Text|Scale|Prompt|Control
+dt: From Noise to Picture
+dsub: Add noise to train, then remove it with guidance to generate
+step: 1. Train|Add noise to real images|and learn to undo it|Learn
+step: 2. Start|Begin from random noise|in latent space|Noise
+step: 3. Denoise|Remove a bit of noise|each step|Steps
+step: 4. Decode|Convert the latent to a|full image|Image
+take: Diffusion models create images by repeatedly predicting and removing noise, steered by text embeddings.
+desc: Tools like Stable Diffusion, Midjourney, and DALL E seem to conjure pictures from a sentence, but the process is mathematical and surprisingly simple in outline. This guide explains how diffusion models are trained by adding noise to real images and learning to undo it, how generation reverses that process step by step, why most models work in a compressed latent space, how text prompts steer the result through embeddings and guidance scale, what samplers and step counts change, and why hands, text, and anatomy often fail.
+exc: Understanding diffusion helps you write better prompts and fix poor results. This article explains training and generation in plain language, introduces latent space, text conditioning and guidance, compares samplers, steps and seeds, covers fine tuning and control tools and lists common failure modes with practical fixes.
+---
+A **diffusion model** learns to **remove noise**. During training, real images are gradually **corrupted with noise**, and a neural network learns to **predict the noise** at each level. To generate an image, the model starts from **random noise** and **denoises it step by step**, steered by a **text prompt** through **guidance**. Most systems work in a **compressed latent space** and decode the result at the end.
+## The Core Idea
+If you can learn to reverse small amounts of corruption, you can start from pure noise and walk back to a clean image. Each step only needs to make a small improvement.
+| Phase | What happens |
+| Forward | Add noise to a real image |
+| Training | Predict the added noise |
+| Reverse | Remove noise to create an image |
+## Training Step by Step
+Take a real image and a random noise level, add that much noise and ask the network to predict the noise that was added. Compare with the truth, and adjust weights. Repeat over billions of images. The network learns patterns of natural pictures.
+## The Denoising Network
+The network is usually a U shaped convolutional model or a transformer. It receives the noisy latent, the step number and the text embedding, and outputs a noise estimate. See [[tech:transformer-self-attention-queries-keys-values-multi-head-explained|attention in transformers]] for the text conditioning mechanism.
+## Latent Space
+Working on full resolution pixels is expensive. An autoencoder compresses images into a much smaller latent grid, and diffusion runs there. At the end, a decoder converts the latent back into pixels. This cuts compute by large factors.
+!fig Train on noise, start from noise, denoise in steps and decode.
+## Text Conditioning
+A text encoder turns your prompt into embeddings. Cross attention layers let the denoiser look at them at every step, so words influence regions and details.
+## Classifier Free Guidance
+Generation runs with and without the prompt and pushes the result toward the prompt direction. A guidance scale controls the strength. Low values give creative but loose results, high values follow the prompt strongly but can look harsh or oversaturated.
+## Samplers and Steps
+A sampler is the algorithm that decides how to move from one noise level to the next. Faster samplers produce good images in twenty to thirty steps. More steps give diminishing returns. Distilled models use very few steps.
+## Seeds and Reproducibility
+The starting noise is determined by a seed. The same prompt, settings and seed gives the same image. Changing the seed gives variations.
+## Negative Prompts
+Negative prompts push away from unwanted traits using the same guidance mechanism, such as blur or extra limbs. They help but cannot fix everything.
+## Image to Image and Inpainting
+Instead of starting from pure noise, start from a noisy version of an existing image, and denoise with a new prompt. Strength controls how much of the original remains. Inpainting regenerates only a masked region.
+## Fine Tuning and Adapters
+Small adapters such as low rank weights teach a model a style or subject with few images. Control networks add conditions such as edges or poses. These tools give precision. See [[apps:best-local-ai-image-generation-apps-comfyui-invokeai-fooocus-gpu-requirements|local image generation apps]].
+## Hardware Needs
+Generation needs a GPU with enough memory. Lower precision and attention optimisations reduce the requirement. Smaller or distilled models run on laptops and phones.
+## Why Hands and Text Fail
+The model learns statistics, not anatomy rules, and fine structure such as fingers and letters is a small fraction of pixels. Newer models improve text. Fixes include inpainting, higher resolution passes and control tools.
+## Bias, Copyright and Safety
+Training data influences outputs and may carry stereotypes. Copyright and consent questions are active. Providers add filters and watermarks. Disclose AI images when context requires.
+## Prompting Tips
+Describe subject, setting, lighting, style and camera details. Use concrete nouns, avoid contradictions, iterate with seeds and fix problems with inpainting.
+## A Worked Example
+A designer writes a prompt for a lantern lit street at night, generates four seeds at thirty steps and moderate guidance, picks the best, and uses inpainting to fix a hand. Upscaling finishes the image.
+## Common Mistakes
+Over long prompts, extreme guidance, ignoring seeds and expecting accurate text.
+## Related Guides
+See [[tech:tokenization-bpe-subword-vocabulary-llm-context-window|how language models read text]] and [[tech:vector-databases-hnsw-pq-diskann-approximate-nearest-neighbor-explained|embeddings and similarity search]].
+???
+What does a diffusion model learn? :: To predict and remove noise.
+What is latent space? :: A compressed representation where diffusion runs.
+What does guidance scale do? :: Controls prompt strength.
+Why do I get different images? :: Different seeds give different noise.
+Why do hands look wrong? :: Fine structure is hard to learn statistically.
+Can it run locally? :: Yes, with a suitable GPU.
+
+=== tech/rsa-vs-elliptic-curve-cryptography-ecdsa-ed25519-key-sizes-quantum-explained
+title: RSA vs Elliptic Curve Cryptography Explained: Key Sizes, ECDSA, Ed25519 and Why Curves Won
+mt: RSA vs Elliptic Curve Cryptography: Key Sizes Explained
+md: Compare RSA and elliptic curve cryptography: why a 256 bit curve key matches 3072 bit RSA, ECDSA vs Ed25519, performance, SSH keys and quantum risks.
+kw: rsa vs ecc, elliptic curve cryptography explained, ed25519 vs rsa, ecdsa, key size comparison, ssh key type, quantum computing cryptography
+tags: RSA; Elliptic Curve; Ed25519; Cryptography; Public Key; Security
+alt: Four-stage comparison of RSA factoring based keys and elliptic curve keys with size, speed and quantum risk
+badge: RSA VS ECC
+t1: RSA vs Elliptic
+t2: Curve Cryptography
+s1: Both use hard maths problems, but curves give equal strength with far
+s2: smaller keys.
+card: RSA|Factoring|Large keys|Slow sign|Legacy
+card: ECDSA|Curves|Small keys|Fast|Nonce risk
+card: Ed25519|Modern|Fixed|Fast|Safe design
+dt: Two Public Key Families
+dsub: Different maths, similar jobs, very different key sizes
+step: 1. RSA|Security from factoring|large numbers|2048+
+step: 2. ECC|Security from curve|discrete logs|256 bit
+step: 3. Compare|Equal strength with much|smaller keys|Size
+step: 4. Future|Quantum machines threaten|both|PQC
+take: Elliptic curves give the same security with smaller, faster keys, while both families need post quantum replacements eventually.
+desc: Public key cryptography underpins HTTPS, SSH, and signed software, and two families dominate. This guide explains the idea of RSA, which relies on the difficulty of factoring large numbers, and elliptic curve cryptography, which relies on discrete logarithms on curves. It compares key sizes, signature and handshake speed, ECDSA and Ed25519, nonce pitfalls, certificates, SSH key choices, hardware support, and the threat from future quantum computers, with clear recommendations for choosing keys today.
+exc: Choosing between RSA and elliptic curve keys is a routine decision for SSH, certificates and signing. This article explains both systems without heavy mathematics, compares sizes and performance in a table, covers pitfalls and compatibility, discusses quantum risks and gives practical recommendations you can apply today.
+---
+**RSA** gets its security from the difficulty of **factoring large numbers**, while **elliptic curve cryptography** relies on **discrete logarithms on curves**. A **256 bit curve key** gives roughly the strength of a **3072 bit RSA key**, so ECC has **smaller keys, faster signing and smaller certificates**. **Ed25519** is a modern, safe choice for **SSH and signatures**. Both are threatened by **quantum computers**, so plan for **post quantum** algorithms.
+## Public Key Basics
+Each user has a private key kept secret and a public key shared openly. Public keys verify signatures or encrypt keys, and only the private key can sign or decrypt. See [[tech:digital-signatures-code-signing-explained|digital signatures]].
+| Property | RSA | Elliptic curve |
+| Hard problem | Factoring | Curve discrete log |
+| Typical key | 2048 to 4096 bits | 256 bits |
+| Signature size | Large | Small |
+| Speed | Slower signing | Faster |
+## How RSA Works
+Pick two large primes and multiply them to get a modulus. The public key includes the modulus and an exponent. Encrypting or verifying raises numbers to a power modulo that product. Without knowing the primes, reversing is believed infeasible. Padding schemes are essential for safety.
+## How Elliptic Curve Cryptography Works
+Points on a curve can be added in a special way. Multiplying a point by a number is easy, but finding the number from the result is hard. The private key is the number, and the public key is the resulting point.
+## Key Size Equivalence
+Because attacks on RSA are cleverer than attacks on curves, RSA needs much larger keys for the same strength.
+| Strength | RSA | ECC |
+| About 112 bits | 2048 | 224 |
+| About 128 bits | 3072 | 256 |
+| About 192 bits | 7680 | 384 |
+!fig Compare factoring and curve problems, key sizes and quantum risk.
+## Speed
+Elliptic curve signing and key generation are fast and use less memory, which helps phones, servers handling many handshakes and small devices. RSA verification is fast, but signing and key generation are slow at large sizes.
+## ECDSA and Its Pitfall
+ECDSA needs a fresh random number for every signature. If it repeats or leaks bits, the private key can be recovered. This failed in real systems. Deterministic nonce generation fixes it.
+## Ed25519
+Ed25519 uses a specific curve and deterministic signatures designed to avoid common mistakes. Keys are short, signing is fast and implementations are simpler. It is widely supported in SSH, Git signing and modern libraries.
+## Key Exchange
+Elliptic curve Diffie Hellman variants such as X25519 are standard in secure web connections, giving forward secrecy. See [[tech:tls-handshake-certificate-chain-session-resumption-explained|TLS handshakes]].
+## Certificates and the Web
+Websites can use RSA or ECDSA certificates. ECDSA certificates are smaller and speed up handshakes. Some older clients lack support, so some sites serve both.
+## SSH Keys
+Prefer Ed25519 for new keys. Use RSA with at least 3072 bits only where compatibility demands. Protect keys with a passphrase and use a hardware token when possible. See [[tech:fido2-ctap2-nfc-hardware-token-cryptography-pin-lockout-explained|hardware tokens]].
+## Hardware and Libraries
+Hardware security modules and smartcards support both. Check which curves they implement. Use maintained libraries, never write your own.
+## Quantum Risk
+A large quantum computer running Shor's algorithm could break both RSA and elliptic curves, and elliptic curves fall with fewer qubits. Standards bodies have chosen post quantum algorithms, and hybrid schemes combine old and new. See [[tech:quantum-resistant-cryptography-mobile-kyber-dilithium|post quantum cryptography]].
+## Harvest Now Decrypt Later
+Adversaries may record encrypted traffic today to decrypt later. Sensitive long lived data should move to hybrid key exchange sooner.
+## Choosing Today
+For new SSH keys, use Ed25519. For web certificates, use ECDSA with P-256 where supported, with RSA fallback if needed. For encryption of data at rest use symmetric ciphers. For signing software, follow your platform's guidance.
+## A Worked Example
+An administrator generates an Ed25519 key for servers, keeps the private key on a hardware token, publishes the short public key and retires an old RSA key. Handshakes feel faster and keys are easy to paste.
+## Common Mistakes
+Using tiny RSA keys, reusing nonces, storing private keys unprotected and mixing curves unknowingly.
+## Related Guides
+See [[tech:argon2id-vs-bcrypt-scrypt-pbkdf2-memory-hard-password-hashing|password hashing]] and [[tech:passkeys-webauthn-fido2-cryptography-public-key-auth-explained|passkeys]].
+???
+Which is stronger, RSA or ECC? :: At equal key length ECC is much stronger.
+What key should I use for SSH? :: Ed25519.
+Is RSA broken? :: Not by classical computers at 2048 bits or more.
+Will quantum computers break these? :: Large ones could.
+What is a nonce in ECDSA? :: A per signature random number.
+Are curve certificates supported? :: Yes by modern clients.
+
+=== tech/csrf-samesite-cookies-anti-csrf-tokens-cross-site-request-forgery-explained
+title: CSRF Explained: SameSite Cookies, Anti-CSRF Tokens and How Cross Site Request Forgery Works
+mt: CSRF Explained: SameSite Cookies and Anti-CSRF Tokens
+md: How cross site request forgery tricks browsers into sending real requests, and how SameSite cookies, CSRF tokens, origin checks and safe HTTP methods stop it.
+kw: csrf explained, cross site request forgery, samesite cookies, anti csrf token, double submit cookie, origin header check, csrf vs xss
+tags: CSRF; SameSite; Cookies; Web Security; Authentication; OWASP
+alt: Four-stage CSRF attack from logged in session to malicious page, forged request and defences blocking it
+badge: CSRF EXPLAINED
+t1: CSRF Explained
+t2: SameSite and Tokens
+s1: A hostile page makes your browser send a real request with your cookies
+s2: attached.
+card: Attack|Hidden form|Cookies sent|Action done|No click
+card: SameSite|Lax|Strict|None|Default
+card: Token|Secret|Per session|Checked|Server
+dt: How CSRF Works and Fails
+dsub: Logged in session, forged request, cookies attached, defences check
+step: 1. Login|You sign in and the|site sets a cookie|Session
+step: 2. Lure|A hostile page sends a|hidden request|Forged
+step: 3. Send|The browser attaches your|cookie|Auto
+step: 4. Defend|SameSite and tokens|reject it|Blocked
+take: Browsers attach cookies automatically, so servers must verify that state changing requests really came from their own pages.
+desc: Cross site request forgery lets a malicious page make your browser perform actions on a site where you are logged in, such as changing an email address or transferring money, because browsers attach cookies automatically. This guide explains how CSRF works, why GET requests that change state are dangerous, how SameSite cookie modes reduce risk, how anti CSRF tokens, double submit cookies, and origin checks protect forms and APIs, how CSRF differs from XSS and CORS, and a practical checklist for developers.
+exc: CSRF is easy to misunderstand and often confused with XSS or CORS. This article explains the attack step by step, shows how modern cookie defaults help, compares token and header based defences, covers single page apps and APIs, and gives a checklist and test ideas to verify protection.
+---
+**CSRF** tricks a logged in browser into sending a **forged request** to a site, because browsers attach **cookies automatically**. Defences include **SameSite cookies**, **anti CSRF tokens**, **origin and referer checks** and using **safe methods** only for reading. It is **different from XSS**, which runs attacker script inside your site. Verify **state changing requests** on the server.
+## The Core Problem
+Websites identify you by a cookie. The browser sends that cookie with every request to that site, no matter which page triggered it. A hostile page can therefore cause a request that looks legitimate.
+| Attack | Requires |
+| CSRF | Victim logged in, predictable request |
+| XSS | Script running on the victim site |
+| Clickjacking | Victim click on hidden frame |
+## An Attack Walkthrough
+You log in to a bank. In another tab you open a page that contains a hidden form pointing to the bank's transfer address with prefilled values. The page submits it automatically. Your browser adds the bank cookie, and the bank processes the transfer.
+## Why GET Must Be Safe
+If a link or image tag can trigger a change, any page can trigger it. Use GET only for reading, and POST, PUT or DELETE for changes. This alone is not enough, since forms can submit POST.
+## SameSite Cookies
+The SameSite attribute controls when cookies are sent on cross site requests. Strict never sends them. Lax sends them on top level navigations with safe methods. None sends them always, and requires the secure flag. Modern browsers default to Lax, which blocks many attacks.
+!fig Forge the request, the browser attaches the cookie, defences reject it.
+## Lax Limitations
+Lax still allows top level GET navigations, so state changing GET endpoints remain vulnerable. Some browsers allow a short window for newly created cookies. Do not rely on defaults alone.
+## Anti CSRF Tokens
+The server generates an unpredictable token tied to the session and embeds it in forms. On submission it checks that the token matches. An attacker cannot read it because of the same origin policy.
+## Double Submit Cookie
+A random value is stored in a cookie and also sent in a header or form field. The server checks that they match. Signing the value strengthens it, and subdomains must be trusted.
+## Origin and Referer Checks
+Servers verify that the origin header on state changing requests matches their own. It is simple and effective, but should fail closed when headers are missing for risky requests.
+## Custom Headers for APIs
+Browsers cannot add custom headers to cross site form posts without a preflight. Requiring a custom header or JSON content type makes simple forgery fail. See [[tech:cors-explained-preflight-requests-access-control-allow-origin|how CORS preflight works]].
+## Single Page Apps and Tokens
+Apps that store tokens in memory and send them in an authorisation header are not exposed to cookie based CSRF, but token storage brings XSS risks. See [[tech:jwt-vs-server-side-sessions-web-authentication-explained|JWTs versus sessions]].
+## Login CSRF and Logout CSRF
+Attackers can force a victim to log in to the attacker's account or log out. Protect login forms with tokens too.
+## Relation to XSS and CORS
+XSS can steal tokens and bypass CSRF defences, so fix XSS first. CORS controls reading responses, not sending requests. See [[tech:xss-content-security-policy-explained|XSS and CSP]].
+## Framework Support
+Most frameworks include CSRF middleware. Enable it, and test that it covers every unsafe route, including API routes that use cookies.
+## Testing
+Try submitting a form from another origin, removing the token, replaying an old token and using a different user's token. Automated scanners help.
+## Extra Hardening
+Require re authentication or a one time code for sensitive actions, send confirmation emails and set short sessions. Use secure and HttpOnly flags on cookies.
+## A Worked Example
+A site sets session cookies with Lax, adds tokens to all forms, checks the origin on unsafe requests and moves a delete link to a POST form. A forged page now fails at several layers.
+## Common Mistakes
+Using GET for changes, skipping tokens on JSON endpoints, setting SameSite none unnecessarily and exempting routes.
+## Related Guides
+See [[tech:sql-injection-parameterized-queries-explained|SQL injection]] and [[tech:http-caching-headers-cache-control-etag-stale-while-revalidate-explained|HTTP headers]].
+???
+What is CSRF? :: Forging a request using the victim's cookies.
+Does SameSite stop it? :: It reduces it, tokens add strong protection.
+Is CSRF the same as XSS? :: No.
+Do APIs need protection? :: If they use cookies, yes.
+What is a CSRF token? :: A secret value checked on each unsafe request.
+Does HTTPS stop CSRF? :: No.

@@ -1,0 +1,289 @@
+=== social/whatsapp-status-not-uploading-stuck-sending-failed-fix-android-iphone
+title: WhatsApp Status Not Uploading or Stuck on Sending: Fixes for Android and iPhone
+mt: WhatsApp Status Not Uploading or Stuck Sending: Fixes
+md: Fix a WhatsApp Status stuck on sending or failing to upload: check network, video size and length, storage, cache, privacy lists and app updates.
+kw: whatsapp status not uploading, whatsapp status stuck on sending, whatsapp status failed, whatsapp status video not posting, whatsapp status retry, whatsapp status size limit
+tags: WhatsApp; Status; Upload Fix; Android; iPhone; Troubleshooting
+alt: Four-stage WhatsApp Status upload fix from network check to media size, app cache and reinstall
+badge: WHATSAPP STATUS
+t1: WhatsApp Status Not
+t2: Uploading: Fixes
+s1: Work through network, file size, storage, cache and privacy settings in a
+s2: sensible order.
+card: Network|Wi-Fi|Data|VPN|Test
+card: Media|Size|Length|Format|Trim
+card: App|Cache|Update|Storage|Reinstall
+dt: Fixing a Stuck Status Upload
+dsub: Test the connection, shrink the media, clear the cache and update
+step: 1. Connection|Confirm WhatsApp works|on Wi-Fi and data|Network
+step: 2. Media|Trim and compress the|video or photo|Size
+step: 3. App|Clear cache, free space|and update|Cache
+step: 4. Account|Check privacy and sign|in again|Reset
+take: Most stuck statuses come from a weak connection, oversized video or low storage, and all three are quick to test.
+desc: A WhatsApp Status that sits on the sending icon, shows a red retry mark, or never appears for your contacts is usually a connection, file, or storage problem rather than a ban. This guide gives a clear order of fixes for Android and iPhone: test the network, shorten and compress video, free storage, clear the cache, update the app, check privacy lists and background data, handle date and time errors, and decide when reinstalling or contacting support is the right next step.
+exc: A stuck Status is frustrating because it gives no error message. This article explains the real causes, from weak data to long videos and low storage, and gives a numbered checklist for Android and iPhone, with menu paths, size and length limits, and tips to prevent repeat failures.
+---
+A **WhatsApp Status stuck on sending** is usually caused by a **weak or filtered connection**, a **video that is too long or large**, **low storage** or a **corrupt cache**. Test **Wi-Fi and mobile data**, **trim the clip to thirty seconds**, free space, **clear the cache**, **update WhatsApp** and check **background data and battery** settings. If it still fails, **sign out and reinstall** after a backup.
+## How Status Upload Works
+When you post a Status, the app compresses the media on your phone, uploads it to WhatsApp servers and then notifies contacts who are allowed to see it. A failure at any step leaves the Status stuck on sending.
+| Step | Typical failure |
+| Compress | Low storage or memory |
+| Upload | Weak data, VPN, blocked network |
+| Deliver | Privacy list or account issue |
+## Step 1: Test the Connection
+Open a web page and send a normal message. If messages are slow, switch between Wi-Fi and mobile data. Turn off a VPN or private DNS temporarily, since some block WhatsApp media servers. Restart the router, and try again.
+## Step 2: Check the Size and Length
+Video Statuses are trimmed to about thirty seconds per segment. Very large or high bitrate files take long to upload and often fail on slow links. Trim the clip, lower resolution or record again at a normal setting. Photos from high resolution cameras may also be large, so edit or reduce them first. See [[social:whatsapp-web-desktop-qr-code-not-scanning-linking-failed-logged-out-fix|WhatsApp Web linking problems]] if the issue is only on desktop.
+!fig Test the network, shrink the media, clear cache and check the account.
+## Step 3: Free Storage
+Compression needs working space. If storage is nearly full, free several hundred megabytes. See [[social:whatsapp-storage-full-clean-media-forwarded-files-free-space-guide|cleaning WhatsApp storage]].
+## Step 4: Clear Cache on Android
+Open settings, apps, WhatsApp, storage and cache, then clear cache. Do not clear data unless you have a backup. On iPhone there is no cache button, so offloading and reinstalling is the equivalent.
+## Step 5: Update WhatsApp and the System
+Old versions may have upload bugs. Update from the store, and install pending system updates. Restart the phone.
+## Step 6: Check Background Data and Battery Saver
+Allow background data and unrestricted battery use for WhatsApp. Data saver and low power mode pause uploads when the screen is off.
+## Step 7: Check Date, Time and Permissions
+A wrong clock breaks secure connections. Enable automatic date and time. Make sure storage, camera and media permissions are allowed.
+## Step 8: Review Your Status Privacy
+Open settings, privacy, status and confirm that your contact list and exclusions are what you expect. If you chose only share with a short list, contacts outside it will not see the Status, which can look like a failure. See [[social:whatsapp-status-privacy-silent-viewer-trackers-modded-apk-risks|Status privacy and silent viewers]].
+## Step 9: Try a Different Media Source
+Post a simple text Status. If it works, the problem is the media file. Re save the video through the gallery or a different app, and try again.
+## Step 10: Reinstall Safely
+Back up chats first, uninstall, reinstall and restore. See [[social:whatsapp-passkeys-encrypted-cloud-backups-64-digit-key-guide|encrypted backups]].
+## Common Causes in Real Life
+Slow rural data, a VPN, a nearly full phone, a very long screen recording and an outdated app account for most cases.
+## When the Status Posts but Contacts Cannot See It
+Check that they have your number saved, that they have not muted your Status and that their own privacy settings allow it. Viewers see only Statuses from saved contacts.
+## Prevention
+Keep storage free, update regularly, keep clips short and avoid posting on very weak networks.
+## A Worked Example
+A user records a two minute video and sees it stuck. They trim it to twenty five seconds, switch from a weak data connection to Wi-Fi and the Status posts in seconds.
+## Common Mistakes
+Clearing app data without a backup, leaving a VPN on and reposting repeatedly, which creates duplicates.
+## Related Guides
+See [[social:whatsapp-media-not-downloading-photos-videos-fix|media download fixes]] and [[social:whatsapp-notifications-not-working-delayed-fix-android-iphone|notification fixes]].
+???
+Why is my Status stuck on sending? :: Usually a weak connection, large file or low storage.
+How long can a Status video be? :: About thirty seconds per segment.
+Will clearing cache delete chats? :: No, clearing data would.
+Why can't contacts see my Status? :: Privacy lists or unsaved numbers.
+Does a VPN cause it? :: It can.
+Do I need to reinstall? :: Only after simpler fixes fail.
+
+=== social/whatsapp-change-number-move-chats-new-sim-account-migration-guide
+title: How to Change Your WhatsApp Number Without Losing Chats: Same Phone, New SIM and New Phone Guide
+mt: Change WhatsApp Number Without Losing Chats: Complete Guide
+md: Change your WhatsApp number safely: use Change Number, move chats to a new SIM or phone, notify contacts, keep groups and protect your chat backups.
+kw: change whatsapp number, whatsapp change number feature, move whatsapp to new sim, whatsapp new number keep chats, whatsapp number migration, whatsapp old number deleted
+tags: WhatsApp; Change Number; Account Migration; Backup; SIM; Privacy
+alt: Four-stage WhatsApp number change from backup to verifying the new number, migrating the account and notifying contacts
+badge: CHANGE NUMBER
+t1: Change WhatsApp
+t2: Number Safely
+s1: Use the built in feature so chats, groups and settings follow you to
+s2: the new number.
+card: Backup|Before|Chats|Media|Verify
+card: Change|Feature|Old|New|Notify
+card: After|Two step|Groups|Profile|Cleanup
+dt: Moving to a New Number
+dsub: Back up, verify the new number, migrate and tell contacts
+step: 1. Back up|Save chats and note|your account details|Safe
+step: 2. Prepare|Put the new SIM in and|check it receives SMS|Ready
+step: 3. Change|Use the Change Number|feature in settings|Migrate
+step: 4. Finish|Notify contacts, update|two step and groups|Clean
+take: The Change Number feature moves your account, groups and settings, while registering the new number as a fresh account loses them.
+desc: Changing your mobile number does not mean losing your WhatsApp history, but the order of steps matters. This guide explains how the Change Number feature works, how to use it when you keep the same phone, how to move to a new phone and a new SIM, what happens to groups, backups, and two step verification, how to notify contacts, how to avoid a duplicate account, what to do when you lose the old SIM, and how to protect the old number from recycling and misuse.
+exc: A new SIM or a new phone is the moment people most often lose chats. This article gives a safe order of steps for each situation, explains what migrates and what does not, covers backups and two step verification and shows how to protect your account when an old number is recycled.
+---
+Use **WhatsApp settings, account, change number** while the **old number still works** or at least while your phone is active. **Back up first**, make sure the **new SIM receives SMS or calls**, verify it and choose whether to **notify contacts**. The feature **moves your chats, groups and settings** to the new number. Registering the new number as a **fresh account** instead leaves your history on the old one.
+## What Change Number Does
+It links your existing account to a new phone number. Your profile, chats, groups and settings stay. The old number is released and can be assigned to someone else after it lapses.
+| Method | Chats and groups kept |
+| Change Number feature | Yes |
+| Register new number as new account | No |
+| Restore from backup on new number | Only via backup rules |
+## Before You Start
+Back up chats to the cloud or local storage. Insert the new SIM, make sure it can receive an SMS, and confirm that the phone has signal. Update WhatsApp to the latest version. Write down your two step verification PIN. See [[social:whatsapp-passkeys-encrypted-cloud-backups-64-digit-key-guide|encrypted cloud backups]].
+## Same Phone, New Number
+Open WhatsApp, go to settings, account, change number. Enter the old number and the new number with country codes. Choose whether to notify contacts, either all, contacts you have chats with or custom. Verify the new number with the code. The chat history stays in place.
+## New Phone and New Number
+First change the number on the old phone, then move to the new one using backup and restore with the new number. Install WhatsApp on the new phone, verify the new number and restore from the backup.
+!fig Back up, verify the new number, migrate, notify and clean up.
+## New Number but Old SIM Is Gone
+If you cannot receive a code on the old number, the Change Number feature may not work. Register the new number instead, accept that history will not move automatically, and rejoin groups by invitation. Cloud backups are tied to your Google or Apple account, and restoring needs the same number in some cases, so export important chats before.
+## What Happens to Groups
+Groups follow your account when you use Change Number. Admins do not need to re add you. If you register a new account, ask admins to add you and leave the old one.
+## Notifying Contacts
+The notify option sends a message in chats telling contacts that you changed your number. Choose carefully if you want to keep some contacts separate.
+## Two Step Verification and Registration Lock
+Keep the PIN. If you forget it, WhatsApp may require a waiting period of seven days before re registering. Update your recovery email.
+## Linked Devices and Web
+After changing number, linked devices may log out. Scan the QR code again. See [[social:whatsapp-companion-mode-linked-devices-ip-session-hijack-defense|linked device security]].
+## Business Accounts
+Business accounts keep catalogs and labels if you use the Change Number feature, but the business name shown to customers should be updated.
+## Protect the Old Number
+Old numbers can be recycled. If you leave the old number active without WhatsApp, a new owner could register it. Remove it from banking and other accounts, and replace it with the new one wherever it is used for verification. See [[social:virtual-phone-numbers-voip-sms-2fa-sim-swap-social-media-risks|SIM and SMS verification risks]].
+## Troubleshooting
+If the code does not arrive, request a call, check signal and restart. See [[social:whatsapp-verification-code-not-received-fix-guide|verification code fixes]].
+## A Worked Example
+A user moves to a new operator. They back up, insert the new SIM, use Change Number on the same phone, notify only contacts with chats, and keep every group and chat.
+## Common Mistakes
+Registering as a new account, skipping backup, forgetting the two step PIN and leaving the old number linked to banking.
+## Related Guides
+See [[social:recover-hijacked-whatsapp-account-stolen-verification-code|hijacked account recovery]] and [[social:whatsapp-account-ban-appeal-grievance-officer-escalation-guide|ban appeals]].
+???
+Will I lose chats if I change number? :: Not if you use the Change Number feature.
+Can I change number without the old SIM? :: Often not, you may need to register anew.
+Are groups kept? :: Yes with Change Number.
+Should I notify contacts? :: Optional.
+What if the old number is reassigned? :: Remove it from linked accounts.
+Do I need a backup? :: Yes, before any change.
+
+=== social/whatsapp-business-app-catalog-quick-replies-labels-away-message-small-shop-setup-guide
+title: WhatsApp Business App Setup for Small Shops: Catalog, Quick Replies, Labels, Away Messages and Click to Chat Links
+mt: WhatsApp Business App Setup: Catalog, Quick Replies, Labels
+md: Set up WhatsApp Business for a small shop: profile, catalog, quick replies, labels, away messages, short links, broadcast limits and privacy tips.
+kw: whatsapp business setup, whatsapp business catalog, quick replies, labels whatsapp business, away message, whatsapp short link, small business whatsapp india
+tags: WhatsApp Business; Catalog; Quick Replies; Labels; Small Business; Customer Support
+alt: Four-stage WhatsApp Business setup from profile and catalog to quick replies, labels and links
+badge: WA BUSINESS
+t1: WhatsApp Business
+t2: Setup for Small Shops
+s1: Build a profile, catalog and quick replies, then organise customers with
+s2: labels and links.
+card: Profile|Name|Hours|Address|Verified
+card: Catalog|Items|Prices|Links|Cart
+card: Tools|Replies|Labels|Away|Links
+dt: Setting Up a Shop on WhatsApp
+dsub: Create the profile, list products, automate replies and organise chats
+step: 1. Profile|Add name, hours and|location|Trust
+step: 2. Catalog|List items with photos|and prices|Browse
+step: 3. Replies|Save quick replies and|greetings|Speed
+step: 4. Organise|Label customers and share|a short link|Track
+take: The free Business app gives small sellers a profile, catalog and automation without paying for the API.
+desc: Many small shops sell through WhatsApp, and the free WhatsApp Business app has tools that save hours each day. This guide shows how to create a business profile with hours and address, build a catalog with photos and prices, write quick replies, greeting and away messages, use labels to track orders and payments, create a short link and QR code, understand broadcast list limits and opt in rules, protect customers' privacy, and avoid getting your number restricted for spam.
+exc: Selling on WhatsApp works best when the basics are tidy. This article walks through every setup screen, gives sample replies and labels, explains links and broadcasts, covers privacy and spam limits and shows how to grow without risking a ban.
+---
+The **WhatsApp Business app** is free and adds a **business profile**, **catalog**, **quick replies**, **greeting and away messages**, **labels** and **short links**. Set up your **profile and hours**, add **products with photos and prices**, save **replies for common questions** and use **labels** for new, paid and delivered orders. Respect **opt in rules** and **broadcast limits** to avoid restrictions.
+## Business App Versus Personal App
+You can run the Business app on a different number from your personal WhatsApp, or even on the same phone with a second number. The Business app supports a verified name display, catalog and automation that the personal app lacks.
+| Feature | Business app |
+| Catalog | Yes |
+| Quick replies | Yes |
+| Labels | Yes |
+| Greeting and away | Yes |
+## Create a Strong Profile
+Add the business name, category, description, address, hours, email and website. Use a clear logo as the profile photo. Customers trust profiles that look complete.
+## Build a Catalog
+Open tools, catalog, add product. Upload clear photos, set the name, price, description and a link if relevant. Group products into collections such as sarees or snacks. Keep prices updated, and hide items that are out of stock. See [[social:instagram-collab-posts-remix-download-permissions-copyright-control|photo and copyright basics]].
+!fig Profile, catalog, quick replies and labels with a short link.
+## Quick Replies
+Create shortcuts that start with a slash for common answers, such as delivery time, payment methods, returns and address. Use placeholders for the customer name. Keep each reply short and friendly.
+## Greeting and Away Messages
+A greeting greets new customers or those who have not messaged for fourteen days. An away message answers outside business hours. Include hours and a promise to reply.
+## Labels
+Use labels such as new customer, order placed, payment pending, paid, shipped and follow up. Apply them to chats, and filter later. This acts as a light customer tracker.
+## Short Links and QR Codes
+Create a link that opens a chat with your number, optionally with a prefilled message. Put it on Instagram bios, business cards and receipts. See [[social:creator-link-in-bio-trackers-linktree-utm-referral-privacy-audit|link in bio tracking]].
+## Broadcasts and Opt In
+Broadcast lists send a message to many contacts individually, but only to those who saved your number. Get permission before adding someone. Mass unsolicited messages lead to reports and restrictions.
+## Payments and Order Safety
+Share only official payment details, and verify payments in your bank app rather than screenshots. See [[social:facebook-marketplace-scams-upi-qr-verification-safety-audit|UPI QR verification safety]].
+## Privacy of Customer Data
+Limit who has access to the phone, keep backups encrypted, avoid sharing customer lists and delete data when no longer needed. See [[social:whatsapp-business-api-meta-cloud-encryption-privacy-differences|Business privacy differences]].
+## Linked Devices for Staff
+Use linked devices so staff can answer on a computer, and remove them when they leave.
+## Avoiding Restrictions
+Do not send bulk messages to strangers, do not use unofficial apps, answer promptly and keep complaint rates low. See [[social:whatsapp-account-ban-appeal-grievance-officer-escalation-guide|ban appeals]].
+## Measuring Results
+Use the statistics screen to see messages sent, delivered, read and received, and refine your replies.
+## A Worked Example
+A home baker creates a profile, adds twelve cakes with prices, saves replies for delivery areas, labels orders and shares a link on Instagram. Order handling time drops by half.
+## Common Mistakes
+Using a personal number, stale prices, broadcasting to non opted contacts and trusting payment screenshots.
+## Related Guides
+See [[social:whatsapp-privacy-settings-you-must-turn-on-now|privacy settings]] and [[social:whatsapp-channels-privacy-admin-subscriber-metadata-guide|WhatsApp Channels]].
+???
+Is the Business app free? :: Yes.
+Can I use it with a landline? :: Yes, with verification by call.
+How do labels help? :: They track customers and orders.
+Can I send mass messages? :: Only to opted in contacts within limits.
+Do I need the API? :: Not for small shops.
+Is a catalog free? :: Yes.
+
+=== social/whatsapp-group-admin-controls-approve-members-invite-link-permissions-guide
+title: WhatsApp Group Admin Controls: Approve New Members, Invite Links, Permissions and Stopping Spam
+mt: WhatsApp Group Admin Controls: Approve Members and Invite Links
+md: Manage a WhatsApp group: approve new members, reset invite links, restrict who can send or edit, add admins, use announcement mode and stop spam.
+kw: whatsapp group admin settings, approve new members, whatsapp invite link reset, group permissions, announcement group, remove spam members, whatsapp group rules
+tags: WhatsApp Groups; Admin Controls; Invite Links; Moderation; Spam; Privacy
+alt: Four-stage WhatsApp group admin flow from permissions to approval, invite link control and moderation
+badge: GROUP ADMIN
+t1: WhatsApp Group Admin
+t2: Controls Explained
+s1: Use permissions, approval, link resets and rules to keep a group useful
+s2: and safe.
+card: Permissions|Send|Edit|Add|Admins
+card: Approval|Join|Review|Link|Reset
+card: Moderation|Remove|Report|Rules|Pin
+dt: Running a Safe Group
+dsub: Set permissions, control joins, enforce rules and respond to abuse
+step: 1. Permissions|Decide who can send|edit and add|Set
+step: 2. Joins|Require approval for|link joiners|Gate
+step: 3. Rules|Pin rules and use|announcements|Clear
+step: 4. Respond|Remove, report and reset|links|Act
+take: A group stays useful when admins limit who can join, who can post and how links are shared.
+desc: WhatsApp groups can start as a friendly chat and become a spam channel overnight. This guide explains every admin control: group permissions for editing, sending, and adding members, approving new members who join by link, resetting invite links, announcement groups, admin roles, disappearing messages, pinned messages, message deletion, removing and reporting spammers, and how to handle scams, adult content, and harassment. It also covers privacy of phone numbers, community groups, and what ordinary members can do.
+exc: Good groups need clear rules and the right settings. This article walks through the admin screens, recommends settings for family, school, society and business groups, explains how invite links are abused, and gives a response plan for spam, scams and harassment.
+---
+Open **group info, group settings** to control who can **edit group info**, **send messages** and **add members**, turn on **approve new participants** for **link joiners**, and **reset the invite link** when it leaks. Use **announcement mode** for notices, **pin rules**, appoint **several admins**, and **remove and report** spammers. Keep **links private** and review **members regularly**.
+## Who Can Do What
+The creator and admins control settings. Ordinary members follow the permissions that admins set.
+| Setting | Options |
+| Edit group settings | All members or admins |
+| Send messages | All members or admins |
+| Add members | All members or admins |
+| Approve new participants | On or off |
+## Edit Group Info
+Restrict this to admins so that names, pictures and descriptions are not changed by mistake or as pranks.
+## Send Messages
+Turn on admin only sending to make an announcement group, useful for schools, societies and shops. Members can still react and reply privately.
+## Add Members
+Allow only admins to add people. This prevents spammers adding hundreds of numbers.
+## Approve New Participants
+When on, anyone who joins through the invite link waits for admin approval. This is essential for any group whose link may be shared. See [[social:how-to-stop-random-people-adding-you-to-whatsapp-telegram-groups|stopping random group adds]].
+!fig Permissions, approval, link resets and moderation steps.
+## Invite Links
+A link lets anyone join. Treat it like a key. Share only where needed, reset it from group info when it leaks, and avoid posting it on public pages. Use a QR code for in person events.
+## Admin Roles
+Appoint more than one admin so the group survives if someone leaves, but keep the number small. Demote admins who misbehave. Creators can remove other admins.
+## Disappearing Messages and Pinned Messages
+Set disappearing messages for temporary projects, and pin rules or key notices. Pinned messages stay at the top for a chosen duration. See [[social:whatsapp-disappearing-messages-forensics-retention-realities|disappearing message limits]].
+## Deleting Messages for Everyone
+Admins can delete abusive or spam messages for all members. Members see that an admin deleted a message.
+## Removing and Reporting Members
+Tap the member, choose remove, and report if needed. Reporting sends recent messages to WhatsApp for review.
+## Handling Scams and Phishing
+Warn members not to click unknown links, share OTPs or join investment groups. See [[social:whatsapp-job-task-part-time-review-scams-telegram-prepaid-fraud|job and task scams]].
+## Privacy of Phone Numbers
+All members can see each other's numbers in ordinary groups. In communities, numbers may be hidden from non members. See [[social:whatsapp-communities-announcement-groups-phone-number-privacy-audit|community privacy]].
+## Rules and Culture
+Pin a short list: topic, language, no forwards, no promotion. Enforce consistently and kindly.
+## School, Society and Business Groups
+School groups: admin only sending and approval. Society groups: add members by admin, keep links private. Business groups: use catalogs and avoid mass promotion.
+## Leaving a Group Quietly and Muting
+Members can mute or leave, and admins should not take it personally. Provide alternatives, such as a channel for updates.
+## A Worked Example
+A housing society group is flooded with spam after the link is shared online. The admin turns on approval, resets the link, removes spammers, sets admin only sending for notices and pins rules.
+## Common Mistakes
+Keeping the link public, giving everyone admin rights and ignoring reports.
+## Related Guides
+See [[social:whatsapp-privacy-settings-you-must-turn-on-now|privacy settings]] and [[social:what-happens-when-you-block-someone-on-whatsapp-vs-instagram|blocking explained]].
+???
+How do I approve new members? :: Turn on approve new participants in group settings.
+How do I reset an invite link? :: Open group info and reset the link.
+Can only admins send messages? :: Yes with announcement settings.
+Can I hide numbers? :: Not in ordinary groups.
+How do I remove spammers? :: Tap the member and remove, then report.
+Can members leave quietly? :: They can leave, and others see a notice.

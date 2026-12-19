@@ -1,0 +1,166 @@
+=== social/snapchat-memories-backup-my-eyes-only-passcode-lost-export-restore-guide
+desc+: Step by step export methods, storage plans and recovery limits are included as well for careful users.
+exc+: It also gives step by step export methods, a plain explanation of storage plans, warnings about recovery scams and a yearly backup routine so that your most personal snaps are never at the mercy of a forgotten passcode.
+lead+: Step by step export methods, storage plan notes and a yearly backup routine follow so nothing important is lost.
+## Step by Step: Export Memories to Your Phone
+Open Snapchat, swipe up from the camera screen to open Memories, and tap select at the top right. Tap the snaps you want, or choose several at once. Tap the export or share icon at the bottom, then choose save to camera roll or the equivalent option on your phone. The snaps are copied to your photo library, where your normal phone backup service can include them. If many snaps are selected, the process may take time, so keep the app open and stay on a stable network. Repeat for each batch, and check the gallery to confirm that quality and dates look right.
+## Step by Step: Download All Your Data
+Open your profile, tap the settings icon and look for my data under privacy controls. Sign in again if asked. Select the data types that you want, making sure memories are included, choose a date range and a delivery email address, then submit. Snapchat prepares a file and emails a link when it is ready, which can take hours or days. Download it promptly because the link expires, store it on a computer or a drive you control and open it to confirm that the memories folder contains your files. This route is useful for archiving a whole library and for leaving the platform.
+## Storage Plans and What Happens When You Exceed Them
+Memories may include a free allowance and require a paid plan once you pass it. If you exceed the limit without paying, older memories can become at risk of removal after a grace period, so read the notices sent by the app. Before that happens, export what you care about, or upgrade if you prefer to keep them in the app. Check the settings screen for current storage numbers and rules, because plans and limits change.
+## How My Eyes Only Actually Protects Snaps
+When you move a snap into My Eyes Only, it is stored encrypted in a way that depends on your passcode. That is why the company cannot reset or read it. This is good for privacy, since a thief who unlocks your phone still cannot open the folder without the code. It is also a risk, because losing the code means losing access. Do not choose a code based on your birth year, and do not reuse your phone lock code. Write it in a trusted password manager, and consider a hint that only you understand.
+## If You Forgot the My Eyes Only Passcode
+There is no support request that can restore the contents. Your options are to try the codes you commonly use, check your password manager or notes, or reset My Eyes Only, which creates a new passcode but permanently deletes the snaps it held. If you have exported copies earlier, you still have those. Do not trust websites or messages that promise to unlock the folder. They are scams that want your login or money.
+## Backups That Do Not Depend on Snapchat
+The most reliable approach is to keep copies in at least two other places: the phone's camera roll, backed up to a cloud service, and an offline drive. Rename files by date if you want an organised archive. When you take important photos in the camera app first and share to Snapchat later, you keep full quality originals. Snapchat compresses images and videos, so exports may look softer than camera originals.
+## Privacy and Safety Reminders
+Memories and My Eyes Only hold personal material. Use a strong password, two factor authentication and a phone lock. Do not save intimate images on any online service unless you accept the risk of account compromise. Teach younger users that screenshots and shared exports can spread, and that deleting from Snapchat does not delete copies that others saved.
+=== social/messenger-end-to-end-encrypted-chats-pin-restore-secure-storage-lost-messages-guide
+desc+: Setup steps, recovery options and safety checks are included as well for people changing phones.
+exc+: It also gives setup steps for the restore PIN, recovery options, safety checks for contacts and advice for people changing phones or sharing accounts, so that privacy does not cost you your history.
+lead+: Setup steps for the restore PIN, recovery options and safety checks follow for people changing phones.
+## What Changed for Messenger Users
+Earlier, encrypted chats were optional and called secret conversations, tied to a single device. Now personal chats and calls use end to end encryption by default, and a secure storage system allows history to restore on new devices. For most users the change is invisible except for the prompt to create a restore PIN, a new notice that the chat is encrypted and some features working differently.
+## Creating and Changing Your PIN
+Open Messenger, tap your profile picture, go to privacy and safety, then end to end encrypted chats and message storage. Choose to set up or manage restore methods. You can create a six digit PIN, and some regions offer alternative methods such as saving a recovery code to a cloud account. Choose a PIN that is not your phone unlock code or a simple pattern, and write it in a password manager. You can change it later after proving it is you.
+## Moving to a New Phone
+Install Messenger and log in. When prompted about encrypted chats, enter your PIN or use your recovery code. After a moment, the history appears. If you did not set a PIN, new encrypted chats start from scratch, though regular older chats may remain depending on your history. Before you wipe the old phone, make sure that the new one has restored successfully, and keep the old phone until you check important chats.
+## Comparing the Restore PIN With Other Apps
+WhatsApp uses encrypted backups with a password or a sixty four digit key. Signal does not offer cloud history restore on all platforms, and stores history on devices, with transfer tools between phones. iMessage syncs through iCloud with options for advanced protection. Messenger uses secure storage with a PIN so that you can get history back. Each design balances privacy and convenience, and your choice should match how much you value a perfect history against reducing reliance on cloud copies. See [[social:whatsapp-passkeys-encrypted-cloud-backups-64-digit-key-guide|WhatsApp encrypted backups]].
+## Safety Checks for Contacts
+In a chat, open the contact name, then the encryption settings or verify end to end encryption. You will see a code or a QR code. Compare it with the other person's code in person, by video call or on another trusted channel. If it matches, the chat is not intercepted. If it changes unexpectedly, the person may have reinstalled the app or changed devices, but it can also indicate a problem, so verify.
+## Common Problems and Fixes
+If a new phone shows a spinning icon after login, check the network and wait. If you entered the wrong PIN too many times, you may be locked out for a period. If the restore fails, update the app, log out and in again, and try again with a stable connection. If you cannot recall the PIN, use the forgotten PIN option to reset, accepting that old encrypted messages may be gone. If messages show a lock icon with a notice of unable to decrypt, ask the sender to resend.
+## Privacy Tips Beyond Encryption
+Encryption does not hide who you talk to or when, and it does not protect against someone who has your phone unlocked. Use a strong screen lock, review linked devices, keep the app updated, and be careful with links and attachments in any chat. Turn on disappearing messages for sensitive talks. Limit who can message you, and be careful with message requests from strangers.
+=== social/instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report
+desc+: A verification routine, recovery steps and advice for creators running genuine giveaways are included as well.
+exc+: It also gives a verification routine, recovery steps for those who clicked or paid, advice for creators who run genuine giveaways and a short script for politely refusing scammers, so that you can protect your account and your followers.
+lead+: A verification routine, recovery steps and advice for creators running genuine giveaways follow in the next sections.
+## Scripts You May Recognise
+Prize script: Congratulations, you have won a phone in our anniversary draw. To claim, pay a delivery charge and share your address. Ambassador script: We love your content and want you as a brand ambassador. You will receive products worth a large amount after a refundable security deposit. Copyright script: Your account violated copyright. Appeal within twenty four hours using this link or your page will be deleted. Verification script: We can get you the blue badge. Send us your login to start the process. All of them follow the same pattern of urgency, a reward or threat and a request for money or access.
+## A Five Step Verification Routine
+First, stop and do not click. Second, look at the account: age, post history, followers and whether it matches the brand's official profile linked on its website. Third, search the brand name with the word scam, and look for official statements. Fourth, contact the brand through the contact page on its own website, not through details in the message, and ask whether the offer is real. Fifth, check whether the contact asks for payment, codes, passwords or personal documents. If any of those appear, it is a scam. This routine takes five minutes and prevents most losses.
+## How Real Brand Collaborations Work
+Brands or agencies usually contact creators through business email addresses, often after seeing your media kit. They send a brief, rates, deliverables, timelines and a contract. Payments go to you, not from you. Products are shipped at their cost. Any request for a fee to join a programme, a deposit for products or a payment for verification is a red flag. Check that the person has a professional email domain and a verifiable presence on professional networks.
+## If You Clicked a Link or Entered Details
+Immediately change your Instagram password, using a long unique one. Log out of all sessions in security settings, check recent logins and remove unknown devices, check which email and phone number are listed, turn on two factor authentication with an authenticator app and save backup codes. Review linked apps and remove unknown ones. If you reused the password elsewhere, change it there too. Warn your followers if messages were sent from your account.
+## If You Paid Money
+Contact your bank or payment app right away, explain that you were scammed, and ask about reversing or blocking the transaction. Report the fraud to the national cyber crime portal and keep screenshots and transaction IDs. Do not pay recovery agents who contact you afterwards, because they are often the same scammers. See [[social:sextortion-response-guide-stop-blackmail-report-protect-yourself|help for blackmail and extortion]] if the scammer threatens you.
+## For Creators Running Real Giveaways
+Post clear rules, eligibility, dates and how winners are chosen. Announce winners publicly on your own account, and contact them only from that account. Never ask for payment or codes. Mention in the post that you will never message first asking for money. Keep records of entries, comply with the platform's promotion rules and local laws, and be prepared for people to impersonate you by creating fake accounts, which you can report.
+## A Polite Script to Refuse and Report
+You can reply with a short message such as: Thank you, but I verify all offers through official channels. Please email my business address. If it is a scam, they will disappear. Then report and block. Do not argue or share personal details, because engagement shows that your account is active and may lead to further attempts.
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+desc+: Exact settings, replacement habits and tips for families are included as well for a calmer phone.
+exc+: It also includes exact settings paths on Android and iPhone, replacement habits, tips for families and students and signs that you may need more support, so that your plan fits real life instead of relying on guilt.
+lead+: Exact settings paths, replacement habits and tips for families follow so the plan fits real life.
+## Android Settings Paths
+Open settings and tap digital wellbeing and parental controls. Tap the dashboard to see screen time, notifications and unlocks. Tap a social app and choose app timer to set a daily limit. Open bedtime mode to schedule grayscale and do not disturb, and choose focus mode to pick distracting apps that pause when you turn the mode on. Under notifications, long press an alert and choose to turn off categories you do not need. Some phones also offer a feature that dims the screen or shows a reminder when time is up.
+## iPhone Settings Paths
+Open settings, then screen time, and turn it on. Tap see all activity to check daily averages. Tap app limits and add categories such as social, setting a daily time. Tap downtime to schedule hours when only chosen apps and calls are allowed. Open focus in settings to create modes for sleep, work and personal time, with allowed people and apps. Under accessibility, display and text size, choose colour filters and select grayscale. Set a screen time passcode that someone else knows, if you want stronger limits.
+## Notification Design That Reduces Compulsion
+Notifications that show likes, follows and suggestions are designed to bring you back. Turn off those categories, and keep messages from close contacts and calendar alerts. Switch to scheduled summaries for non urgent alerts. Remove badges from icons, since the red dots add pressure. Turn off sounds for most apps, and allow only a few vibrations for important contacts. A calmer phone makes it easier to use it intentionally.
+## Replacement Habits That Work
+Create a short list of alternatives for the moments when you reach for the phone: a glass of water, a short walk, ten pages of a book, a stretch, a breathing exercise, tidying one small area, a message to a friend or writing three lines in a notebook. Place the alternatives where the phone used to be, such as a book on the bedside table. Use an alarm clock rather than the phone for waking. In the evening, plan one screen free activity, such as a hobby, cooking or a call.
+## For Parents, Teens and Students
+Agree on rules together rather than imposing them. Set limits on shared devices, keep phones out of bedrooms at night and model the behaviour you want. Students can use focus modes during study blocks, and put phones in another room. Explain that feeds are designed to hold attention, which can make teens feel better about setting boundaries. Use built in family tools to review usage together without spying.
+## Dealing With News Anxiety
+Constant news can raise stress. Choose one or two reliable sources, check them at set times, read in full rather than scanning headlines and avoid late night updates. Mute keywords that trigger distress, and unfollow accounts that thrive on outrage. After reading, take a short break, move your body and talk to someone. Remember that being informed does not require monitoring every update.
+## Signs You May Need More Support
+If you cannot reduce use despite trying, if scrolling replaces sleep, meals or responsibilities, if you feel anxious or low when away from the phone, or if relationships or work suffer, consider talking to a doctor or counsellor. Many professionals understand digital habits and can help build healthier routines. You are not failing, since the products you use are built to be sticky.
+=== social/snapchat-memories-backup-my-eyes-only-passcode-lost-export-restore-guide
+exc+: Troubleshooting and checks are included too.
+lead+: Troubleshooting for syncing problems and a safer routine for your most personal snaps are explained below clearly.
+## Troubleshooting Memories That Will Not Save or Sync
+If new snaps do not appear in Memories, first check that the save destination is set correctly in settings. Confirm that you have a stable connection and that the app has permission to use mobile data in the background. Update Snapchat to the latest version, restart the phone and open Memories to let it sync for a few minutes. If storage is full, you may see a message about limits, so export and delete, or upgrade. Clear the app cache from the settings screen, which does not remove saved Memories. If you recently switched phones, log in with the same account and wait for the library to reload. If the problem persists, contact support from the app and include screenshots and your device model.
+## Memories Compared With Camera Roll Backups
+Memories is convenient, because it stays connected to Snapchat features such as stories and the ability to resend old snaps. But it is not a general photo backup service. The camera roll with a cloud backup holds the original quality files that you control. A strong habit is to enable saving to both places, so every snap you keep also lands in your photo library, where your regular backup, such as an automatic cloud upload, protects it.
+## Moving Away From Snapchat
+If you plan to leave the platform, request your data first, export key memories, remove linked services and then deactivate or delete the account. Deleting the account also deletes Memories after the grace period, so confirm that your exports are complete before proceeding. Check exported files by opening a sample, since formats vary.
+## Parents and Teens
+Teens may store private photos in My Eyes Only. Talk about the risks of sharing images, explain that passcodes cannot be reset and encourage them to use strong account security. Family tools can help parents see who teens talk to, but they do not show message content. Encourage open conversation so that teens ask for help if something goes wrong.
+=== social/messenger-end-to-end-encrypted-chats-pin-restore-secure-storage-lost-messages-guide
+exc+: Troubleshooting restore errors and comparing alternatives is also explained for readers who switch devices often.
+lead+: Troubleshooting restore errors and comparisons with other apps follow in the sections below for people who switch devices.
+## Rules for Group Chats, Calls and Business Pages
+Group chats and calls follow the same encryption approach when enabled, but some features available for business pages and automated tools may not work in encrypted chats, because the company cannot read messages. If you use Messenger for customer service, check which features you need, such as saved replies or bots, and whether they work with your setup. Keep sensitive customer information out of chats when possible, and follow your local data rules.
+## Reporting and Safety in Encrypted Chats
+Because the company cannot scan content, reporting relies on users forwarding messages. If you receive abuse, use the report option in the chat, which lets you share the last messages for review. Block the sender, and consider restricting who can message you. For serious threats, keep screenshots and contact local authorities.
+## Backups of Your Own
+You can complement secure storage by saving important attachments to your phone or cloud drive. Photos and documents that matter should not live only in a chat. For legal or business records, export or copy them into proper storage with clear names.
+## A Short Checklist Before Selling or Resetting a Phone
+Confirm that secure storage is set up, write the PIN in your password manager, log in on the new device and restore, check important chats, remove the old device from the account's device list, sign out on the old phone and then reset it. Keep the old phone for a few days in case something fails.
+=== social/instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report
+exc+: A short script for refusing scammers and a recovery checklist are included, with advice for families.
+lead+: A recovery checklist and advice for families follow below for those who have already clicked.
+## Why These Scams Work on Creators
+Creators want growth, deals and recognition, and many receive offers regularly, so a fake one blends in. Scammers research your content, mention specific posts and use professional language or stolen logos. They create a sense of scarcity, such as a limited slot, so you act before thinking. Knowing the pattern removes the pressure and lets you apply the verification routine calmly.
+## Protecting Your Account in Advance
+Use a unique password and an authenticator app for two factor authentication. Keep your email account secure, since a takeover of the email can lead to the Instagram account. Review the list of apps connected to your account and remove those you do not recognise. Turn on login alerts, and check the security settings monthly. Add backup codes to your password manager.
+## Teaching Followers to Stay Safe
+Pin a post that says you never DM about prizes, never ask for money and never ask for codes. Remind followers to check that giveaway announcements come from your verified handle. Report impersonators quickly, and ask loyal followers to do the same. Publicly thanking followers who spot scams builds community vigilance.
+## Legal and Practical Notes
+Giveaways may have legal rules about disclosure, tax and eligibility in your country. Brand deals should be contracts, with payment terms and deliverables. If you fall victim to fraud, file a report with the relevant authority, since reports help track patterns and sometimes recover funds.
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+exc+: Practical examples and a two week plan are given as well.
+lead+: A two week plan and examples follow in the next sections for people who want results.
+## A Two Week Plan You Can Start Tonight
+On night one, record your current screen time and top three apps. On days two and three, turn off all non essential notifications and move social apps into a folder on the last screen. On day four, set app timers that are about twenty percent below your average, and schedule downtime for the last hour before sleep. On day five, switch the display to grayscale in the evening. In the second week, move the charger out of the bedroom, choose one replacement activity for your most common scrolling moment and reduce timers by another ten percent. At the end of week two, review the numbers and decide which changes to keep. Small steady cuts last longer than dramatic bans.
+## Examples of Replacement Routines
+Morning: instead of scrolling in bed, stretch and drink water, then read a short article from a saved list. Commute: listen to a podcast or audiobook that you downloaded. Lunch break: walk outside for ten minutes. Evening: cook, call someone or practice a hobby, then read printed pages before sleeping. Each routine has a trigger and a replacement, which makes it easier to keep.
+## Handling Work That Requires Social Media
+If your job needs social apps, use separate profiles or work focus modes that allow them only in work hours, schedule posts in batches and avoid personal feeds. Use browser versions on a computer for work, so the phone stays quiet. At the end of the day, log out of work accounts.
+## Measuring Success Beyond Minutes
+Track sleep quality, mood, concentration and time spent on activities you value. If you read more, sleep better or feel calmer, the plan is working even if screen time falls slowly. Adjust based on how you feel, and be kind to yourself on days when you slip, because progress is not linear.
+=== social/snapchat-memories-backup-my-eyes-only-passcode-lost-export-restore-guide
+## Quick Questions Answered
+Can I recover deleted Memories? If you deleted them yourself, they are removed, though a recent data download might still contain copies. Can friends see my Memories? No, they are private to you unless you share a snap. Does saving to Memories count as posting? No, it is only storage. Can I hide Memories from someone who borrows my phone? Use My Eyes Only and a strong phone lock. Will exporting reduce quality? Slightly, because snaps are compressed. Should I save everything? Save what you want to keep, and delete the rest to save storage.
+## A Yearly Backup Routine
+Once a year, on a date you will remember, request your data, export favourite snaps to your camera roll, check that your cloud photo backup is working, update your password manager entry for the passcode and review privacy settings. Thirty minutes of care protects years of memories.
+=== social/messenger-end-to-end-encrypted-chats-pin-restore-secure-storage-lost-messages-guide
+## Frequently Asked Questions in Detail
+Does encryption stop screenshots? No, a person can still screenshot or copy messages. Can I use Messenger on a computer? Yes, with the same restore process. Do group chats count? Yes when encrypted. Can I turn encryption off? Typically no for personal chats. Will old chats be encrypted? They may stay unencrypted unless you start new encrypted ones, depending on rollout. Will message requests from strangers be encrypted? They can be, but be careful. Can the company recover my PIN? No, which is why you must store it safely.
+## Explaining Encryption to Family Members
+Tell relatives that encryption is like a sealed envelope only the sender and recipient can open. Explain that it does not stop scammers from tricking people into sharing codes, and remind them that a PIN is like a key to their message history. Help older relatives write down their PIN and keep it in a safe place at home.
+=== social/instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report
+## Frequently Asked Questions in Detail
+Can a verified account be a scammer? Yes, accounts can be hacked or purchased. Is it safe to open a link if I do not enter anything? Opening can still expose you to tracking or malware, so avoid it. What if the scammer already knows my number or email? They may have obtained it from leaks, so change passwords and be cautious. Should I reply to tell them to stop? No, do not engage. Can I get my money back? Sometimes, if you act fast through your bank, but there is no guarantee. Are all collab messages scams? No, but verify every one.
+## Safe Habits for Everyone
+Slow down when a message creates urgency. Keep your accounts secured with unique passwords and authenticators. Talk with friends about scams you see, and report them. Treat unexpected rewards with suspicion, and verify through official websites rather than links in messages.
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+## Why Willpower Alone Fails
+Feeds are built by large teams optimising for time spent. They use unpredictable rewards, the same mechanism as slot machines, and remove natural stopping points. Expecting yourself to resist with discipline alone is like trying to diet in a sweet shop. Better to change the environment, add friction and set limits ahead of time, so that you make the decision once instead of every minute.
+## Support Tools and Community
+Accountability partners, study groups and family challenges make change easier. Some apps reward you for staying away from the phone, and others give small delays before opening an app. Choose tools from reputable developers, check their permissions and avoid apps that collect unnecessary data. A simple paper note on the phone case that says what you want to do instead can be surprisingly effective.
+=== social/snapchat-memories-backup-my-eyes-only-passcode-lost-export-restore-guide
+## Choosing a Strong but Memorable Passcode
+Use a passcode that is long enough to resist guessing, avoids birthdays and repeated digits and is unique to My Eyes Only. A short phrase turned into digits works for many people, or store a random code in a password manager. Test the code by unlocking after setting it, and again a day later, so you know it is recorded correctly. If you share a phone with family, keep the code private.
+=== social/messenger-end-to-end-encrypted-chats-pin-restore-secure-storage-lost-messages-guide
+## What Encryption Means for Moderation and Law Enforcement
+Because the company cannot read content, it cannot scan chats for harmful material, and it relies on user reports and metadata. Authorities can still request information the company holds, such as account details. Courts and regulators debate these trade offs, and policies may change. For users, the practical point is that you control your own history and should secure it with strong account protection.
+## Preparing for Account Recovery Scenarios
+Keep your email and phone number current on the account, store two factor backup codes, note the PIN in your password manager and tell a trusted person where emergency access information is kept. If your account is hacked, recover it, then review devices and reset the PIN.
+=== social/instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report
+## Resources and Reporting Channels
+Use the in app report tools for messages, posts and profiles. For financial fraud, contact your bank and the national cyber crime reporting portal or helpline. Keep a record of the case number. For brand impersonation, report to the brand through its official channels, since companies often warn customers. Sharing screenshots with trusted friends and creator groups helps others avoid the same scam.
+## Final Reminder
+Real opportunities rarely require urgency, fees or login codes. If an offer asks for any of these, walk away, verify independently and report. A few minutes of caution protects your account, your money and your audience.
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+## Staying Consistent Over Months
+After the first two weeks, review monthly. Adjust limits as life changes, such as exams or travel. Reward yourself with offline experiences that you enjoy. If you slip, restart with the smallest change. The goal is a phone that serves you, not a perfect score.
+=== social/messenger-end-to-end-encrypted-chats-pin-restore-secure-storage-lost-messages-guide
+## Practical Advice for Shared and Work Devices
+Do not set up encrypted chats on a shared family tablet or a work computer unless you trust the people and policies involved, because anyone with access to the device while you are logged in can read your messages. Log out when you finish, remove devices that you no longer use and avoid using public computers for private chats.
+## Summary
+Encryption protects your conversations from the platform and from outsiders, and the restore PIN protects your ability to keep history across devices. Treat the PIN as precious, verify important contacts and keep your account secure.
+=== social/instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report
+## Keeping a Calm Mindset
+Scams can make victims feel embarrassed, but they happen to experienced people too. Report quickly, change your passwords, help others learn and move on. Talking about it openly reduces the power scammers have.
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+## A Final Word on Self Compassion
+Cutting scrolling is a skill that improves with practice, and setbacks are normal. Notice what triggers you, adjust the environment and enjoy the time you reclaim for people and activities that matter.
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+## Tools Worth Trying Beyond Built In Limits
+If built in timers are too easy to dismiss, try a blocker app that requires a wait, a password or a friend's approval, or use a physical timer box for the phone. Browser extensions can hide infinite feeds on websites, and reading mode can strip distractions from news pages. Choose tools that respect privacy, require few permissions and are open about how they work, since a tool meant to reduce distraction should not become a new source of tracking.

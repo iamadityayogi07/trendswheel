@@ -1,0 +1,283 @@
+=== how-to/how-to-set-up-email-on-iphone-imap-smtp-custom-domain-outlook-gmail-mail-app-settings-fix
+title: How to Set Up Email on iPhone: IMAP and SMTP Settings for Custom Domain, Gmail, Outlook and Fixing Mail App Errors
+mt: Set Up Email on iPhone: IMAP, SMTP and Mail App Fixes
+md: Add email to iPhone Mail: Gmail, Outlook and custom domain accounts with IMAP and SMTP settings, ports, app passwords, push or fetch and error fixes.
+kw: set up email iphone, iphone mail imap smtp settings, add custom domain email iphone, iphone mail cannot get mail, app password iphone mail, ios mail settings
+tags: iPhone; Email Setup; IMAP; SMTP; Mail App; Custom Domain
+alt: Four-stage iPhone email setup from adding the account to server settings, testing and fixing errors
+badge: IPHONE EMAIL
+t1: Set Up Email
+t2: on iPhone
+s1: Add the account, enter IMAP and SMTP settings, test sending and
+s2: receiving and fix errors.
+card: Add|Account|Auto|Manual|Mail
+card: Servers|IMAP|SMTP|Ports|SSL
+card: Fix|Password|Fetch|Cert|Test
+dt: From New Account to Working Mail
+dsub: Add the account, enter server settings, test and fix common errors
+step: 1. Add|Settings, Mail, Accounts|then add account|Account
+step: 2. Servers|Enter incoming and|outgoing details|IMAP SMTP
+step: 3. Test|Send and receive test|messages|Check
+step: 4. Fix|Use app passwords and|check ports|Repair
+take: Use IMAP with secure ports, an app password where needed and a test message in both directions to confirm that email works on your iPhone.
+desc: Setting up email on an iPhone is simple for common providers but confusing for custom domains and work accounts. This guide explains how to add Gmail, Outlook, iCloud, and custom domain accounts in the Mail app, which IMAP and SMTP server names, ports, and security settings to use, when you need an app password, how push and fetch differ, how to choose which folders sync, how to fix cannot get mail and cannot verify server identity errors, and how to test sending and receiving safely.
+exc: Email setup problems usually come from one wrong server name, port or password type. This article explains how to add accounts, find the right settings, use app passwords, choose push or fetch, fix common errors and test properly, so your iPhone sends and receives mail reliably.
+---
+To **set up email on iPhone**, open **Settings, Mail, Accounts, Add Account**, choose your provider or **Other**, enter your **address and password**, then for custom domains enter **IMAP and SMTP server names**, **secure ports and authentication**, use an **app password** if two step verification is on, choose **what to sync** and **send a test email** in both directions. Fix errors with **correct ports and certificates**.
+## IMAP Versus POP
+IMAP keeps mail on the server and syncs across devices, while POP downloads mail and may delete it from the server. Use IMAP on phones.
+| Protocol | Behaviour |
+| IMAP | Synced everywhere |
+| POP | Downloaded to one device |
+| SMTP | Sends mail |
+## Step 1: Add a Common Provider
+Open Settings, Mail, Accounts, Add Account and choose Google, Microsoft or iCloud. Sign in with the provider's prompt, which often handles settings automatically.
+## Step 2: Add a Custom Domain Account
+Choose Other, Add Mail Account, enter your name, address and password and let the phone try automatic detection. If it fails, choose manual setup.
+## Step 3: Enter Server Settings
+Get the incoming and outgoing server names, ports and security type from your host. See [[tech:email-delivery-smtp-imap-mx-records-explained|how email servers and records work]].
+!fig Add, set servers, test and fix.
+## Step 4: Use Secure Ports
+Typical secure choices are IMAP over SSL and SMTP with STARTTLS or SSL, but follow your provider's documentation.
+## Step 5: App Passwords
+If two step verification is on, create an app password. See [[how-to:how-to-fix-outlook-keeps-asking-for-password-repeatedly-modern-authentication-credential-manager|Outlook password prompts]].
+## Step 6: Choose What to Sync
+Turn on mail and optionally contacts, calendars and notes.
+## Step 7: Push or Fetch
+Push delivers quickly but uses more battery. Fetch checks on a schedule.
+## Step 8: Test Both Directions
+Send a test email to yourself and receive one from another account.
+## Step 9: Fix Cannot Get Mail
+Check the password, server names and internet. Delete and re add the account if needed.
+## Step 10: Fix Certificate Errors
+See [[how-to:how-to-fix-iphone-cannot-verify-server-identity-email-certificate-mail-ios|cannot verify server identity]].
+## Step 11: Fix Sending Problems
+Check outgoing server authentication and port. Some networks block port twenty five.
+## Step 12: Check Domain Records
+For custom domains, correct DNS records matter. See [[how-to:how-to-set-up-custom-domain-email-spf-dkim-dmarc-cloudflare-free|SPF, DKIM and DMARC setup]].
+## Common Mistakes
+Using POP, wrong ports and reusing normal passwords.
+## Prevention Tips
+Keep a settings note and use unique passwords.
+## Related Guides
+See [[how-to:fix-gmail-not-receiving-emails|Gmail not receiving emails]] and [[how-to:how-to-fix-gmail-not-syncing-android-account-sync-off-auto-sync-battery-optimization-clear-cache|Gmail sync on Android]].
+???
+Should I use IMAP or POP? :: IMAP.
+Do I need an app password? :: With two step verification, often.
+Why can I not send? :: Outgoing server settings.
+What is push? :: Instant delivery with more battery use.
+Why a certificate error? :: Wrong server name or certificate.
+Can I add several accounts? :: Yes.
+
+=== how-to/how-to-fix-netflix-prime-video-hotstar-not-playing-smart-tv-app-crashing-buffering-error-code-cache-dns
+title: How to Fix Netflix, Prime Video and Hotstar Not Playing on Smart TV: App Crashing, Buffering, Error Codes, Cache and DNS Fixes
+mt: Fix Netflix, Prime Video, Hotstar Not Playing on Smart TV
+md: Streaming app not playing on your smart TV? Fix Netflix, Prime Video and Hotstar crashes, buffering and errors with cache, updates, DNS, Wi-Fi and reset.
+kw: netflix not working smart tv, prime video not playing tv, hotstar tv buffering, smart tv app crashing, streaming error code fix, clear cache smart tv
+tags: Smart TV; Netflix; Prime Video; Hotstar; Streaming; Troubleshooting
+alt: Four-stage streaming repair from restart and network test to app update, cache and DNS fixes
+badge: TV STREAMING FIX
+t1: Fix Streaming Apps
+t2: on Smart TV
+s1: Restart, test the network, update or reinstall the app and fix DNS and
+s2: time settings.
+card: Restart|Power|Router|App|Retry
+card: Network|Speed|Wi-Fi|DNS|Wired
+card: App|Update|Cache|Reinstall|Reset
+dt: Getting Streams Playing Again
+dsub: Power cycle, test the network, refresh the app and fix settings
+step: 1. Restart|Power cycle the TV and|the router|Cycle
+step: 2. Network|Test speed and use a|wired link if possible|Speed
+step: 3. App|Update, clear data or|reinstall|Refresh
+step: 4. Settings|Fix date, DNS and|sign in problems|Settings
+take: Most streaming failures are a stuck app, weak Wi-Fi, a DNS or date problem or old software, and each has a quick fix.
+desc: When Netflix, Prime Video, or Hotstar will not play on a smart TV, the app may crash, buffer forever, show an error code, or sign you out. This guide explains how to power cycle the TV and router, test internet speed, switch to a stronger Wi-Fi band or a wired connection, update the app and TV software, clear cache or data, fix date and time and DNS settings, handle device limits and sign in issues, understand common error messages, and reset the TV as a last resort.
+exc: Streaming failures waste evenings. This article gives an ordered fix path for crashes, buffering and errors, covering restarts, network tests, app updates and cache, DNS and time settings, account device limits and when a TV is simply too old for the app.
+---
+To fix a **streaming app on a smart TV**, **power cycle the TV and router**, test **internet speed**, use **5 GHz Wi-Fi or Ethernet**, **update the app and TV software**, **clear the app cache or data**, check **date and time and DNS**, **sign out and in**, check **device limits** and **reinstall the app**. Use a **streaming stick** if the TV is too old.
+## Identify the Symptom
+Different problems need different fixes. Crashes point to the app. Buffering points to the network. Error codes point to account, region or DNS issues.
+| Symptom | Likely cause |
+| App closes | Cache or old version |
+| Constant buffering | Network speed |
+| Error code | Account or DNS |
+## Step 1: Power Cycle
+Unplug the TV and router for a minute and restart both.
+## Step 2: Test the Network
+Run a speed test on another device. See [[how-to:how-to-fix-smart-tv-wifi-slow-buffering-dns-5ghz-ethernet-usb-adapter|smart TV Wi-Fi fixes]].
+## Step 3: Use 5 GHz or Ethernet
+A wired link is the most stable. See [[how-to:how-to-extend-wifi-range-ethernet-backhaul-ap-mode-vs-repeater|extending Wi-Fi range]].
+!fig Restart, test, refresh the app and fix settings.
+## Step 4: Update the App and TV
+Open the app store on the TV and update. Update the TV software.
+## Step 5: Clear Cache or Data
+In app settings, clear cache. Clear data if needed, then sign in again.
+## Step 6: Fix Date and Time
+Set automatic date and time. Wrong time breaks secure connections.
+## Step 7: Fix DNS
+Change DNS to a trusted server. See [[how-to:how-to-stop-isp-dns-hijacking-throttling-encrypted-dns-windows-router|encrypted DNS and DNS problems]].
+## Step 8: Sign Out and In
+Sign out of all devices and sign in again.
+## Step 9: Check Device and Stream Limits
+Plans limit simultaneous streams. Check the account page.
+## Step 10: Disable VPN or Proxy
+VPNs may be blocked by streaming services.
+## Step 11: Reinstall the App
+Uninstall and install again.
+## Step 12: Reset the TV
+Factory reset only as a last resort after noting settings. See [[how-to:how-to-block-smart-tv-acr-tracking-ads-lg-samsung-sony|TV privacy settings]] to apply after reset.
+## Common Mistakes
+Ignoring updates and relying on weak Wi-Fi.
+## Prevention Tips
+Keep software updated and use wired connections.
+## Related Guides
+See [[tech:adaptive-bitrate-streaming-hls-dash-segments-manifests-explained|how adaptive streaming works]] and [[how-to:how-to-fix-audio-video-sync-delay-bluetooth-tv-soundbar-lip-sync|audio sync problems]].
+???
+Why does the app crash? :: Cache or old software.
+Why does it buffer? :: Slow network.
+What does an error code mean? :: Account, region or DNS.
+Should I factory reset? :: Last resort.
+Does a VPN affect streaming? :: Often yes.
+Is the TV too old? :: Maybe, try a stick.
+
+=== how-to/how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery
+title: How to Fix Apple ID Verification Code Not Arriving: Trusted Device, Trusted Number, Locked Account and Recovery Key Options
+mt: Fix Apple ID Verification Code Not Arriving or Account Locked
+md: Apple ID code not arriving or account locked? Check trusted devices, SMS, network, trusted numbers, account recovery, recovery keys and scam warnings.
+kw: apple id verification code not arriving, apple id locked, trusted phone number apple, apple id recovery, two factor authentication apple, apple id account recovery
+tags: Apple ID; Two Factor Authentication; Verification Code; Account Recovery; iPhone; Security
+alt: Four-stage Apple ID recovery from trusted device and number checks to account recovery and security review
+badge: APPLE ID CODE
+t1: Fix Apple ID Code
+t2: Not Arriving
+s1: Use a trusted device, check the number and network, then use account
+s2: recovery safely.
+card: Device|Trusted|Code|Prompt|Allow
+card: Number|SMS|Signal|Voice|Update
+card: Recovery|Wait|Key|Contact|Verify
+dt: Getting Back Into Your Account
+dsub: Try trusted devices, check numbers, use recovery and review security
+step: 1. Device|Use a trusted device to|get the code|Trusted
+step: 2. Number|Check SMS, signal and|number settings|Phone
+step: 3. Recover|Start account recovery|or use a key|Recovery
+step: 4. Secure|Review devices and|change password|Secure
+take: Use a trusted device first, only use official Apple pages and never share verification codes with anyone who contacts you.
+desc: Not receiving an Apple ID verification code can lock you out of iCloud, the App Store, and your devices. This guide explains how codes work, how to get a code from a trusted device, how to check SMS delivery, signal, airplane mode, and carrier blocks, how to try a voice call, how to update a trusted phone number, what account recovery means and how long it takes, how to use a recovery key or contact, and how to avoid scams that ask for your codes or send fake locked account alerts.
+exc: A missing code is stressful but usually fixable. This article explains trusted devices and numbers, SMS and carrier checks, account recovery timing, recovery keys and contacts, and clear scam warnings so you recover your account without risking your data or giving codes to strangers.
+---
+If an **Apple ID verification code is not arriving**, **look for it on a trusted device**, check **SMS signal and airplane mode**, ask for a **voice call**, confirm your **trusted phone number**, try **another network**, and start **account recovery** if you have no access. **Never share codes** with anyone, and use **only official Apple pages**. Recovery can take **several days** for security.
+## How Verification Codes Work
+Two factor authentication sends a six digit code to trusted devices or numbers when you sign in. Codes expire quickly.
+| Source | Notes |
+| Trusted device | Shows code on screen |
+| SMS or call | Needs working number |
+| Recovery key | Backup method |
+## Step 1: Check Trusted Devices
+Look at iPhone, iPad or Mac that is already signed in. Open Settings, your name, Sign In and Security to get a code.
+## Step 2: Check SMS Delivery
+Turn off airplane mode, check signal and storage, and restart. See [[how-to:how-to-fix-android-no-sim-card-detected-not-registered|SIM and network registration problems]].
+## Step 3: Request a Voice Call
+On the sign in screen, choose to get a call instead.
+!fig Trusted device, number, recovery and security.
+## Step 4: Check Carrier Blocks
+Short code messages may be blocked. Contact your carrier.
+## Step 5: Try Another Network
+Switch from Wi-Fi to mobile data or vice versa.
+## Step 6: Update Trusted Numbers
+In account settings, add a new number while you still have access.
+## Step 7: Account Recovery
+If you cannot get a code, start account recovery on the official page and wait for the waiting period.
+## Step 8: Use a Recovery Key or Contact
+If you set one up, use it.
+## Step 9: Locked Account
+Follow the unlock steps with a trusted device or recovery.
+## Step 10: Review Security
+Change your password, remove unknown devices and enable a recovery contact. See [[tech:passkeys-webauthn-fido2-cryptography-public-key-auth-explained|passkeys]].
+## Step 11: Beware of Scams
+Fake texts claim your account is locked and ask for codes. See [[how-to:how-to-protect-aadhaar-pan-bank-accounts-kyc-fraud-ckyc-freeze|identity fraud protection]].
+## Step 12: Back Up Authenticators
+See [[how-to:how-to-transfer-authenticator-2fa-codes-safely-to-new-android-iphone|moving two factor codes safely]].
+## Common Mistakes
+Sharing codes and using fake sites.
+## Prevention Tips
+Keep two trusted numbers and a recovery contact.
+## Related Guides
+See [[how-to:how-to-fix-icloud-photos-stuck-syncing-paused-uploading-on-iphone-mac|iCloud Photos sync]] and [[how-to:how-to-free-up-icloud-storage-stop-paywall-without-losing-photos|iCloud storage]].
+???
+Why is the code missing? :: Signal, carrier or number issues.
+Can I get a code on another device? :: Yes, a trusted device.
+How long does recovery take? :: Possibly days.
+Is it safe to share the code? :: Never.
+What is a recovery key? :: A backup method.
+Are lock messages real? :: Often scams.
+
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+title: How to Fix Mouse Cursor Lag, Freezing or Stuttering on Windows 11: USB and Wireless Mouse, Drivers, Power Settings and Interference
+mt: Fix Mouse Cursor Lag, Freezing and Stuttering on Windows 11
+md: Mouse cursor lagging, jumping or freezing on Windows 11? Fix USB ports, wireless interference, batteries, drivers, power saving, pointer settings and load.
+kw: mouse lag windows 11, cursor freezing, mouse stuttering, wireless mouse lag, usb selective suspend mouse, mouse driver update
+tags: Mouse; Windows 11; Cursor Lag; USB; Wireless; Troubleshooting
+alt: Four-stage mouse lag repair from hardware and battery to ports, drivers, power and system load
+badge: MOUSE LAG FIX
+t1: Fix Mouse Cursor
+t2: Lag in Windows 11
+s1: Test the mouse and port, remove interference, update drivers and fix
+s2: power settings.
+card: Hardware|Mouse|Battery|Surface|Port
+card: Wireless|Dongle|Distance|Noise|Range
+card: Software|Driver|Power|Load|Settings
+dt: Finding the Source of Lag
+dsub: Test on another port or device, remove interference and fix settings
+step: 1. Test|Try another port and|another computer|Hardware
+step: 2. Signal|Reduce wireless noise|and change batteries|Wireless
+step: 3. Driver|Update and reinstall|input drivers|Driver
+step: 4. Power|Turn off USB power saving|and check load|Power
+take: Cursor lag is usually a weak wireless signal, a flat battery, USB power saving, a driver or a heavily loaded system, and each is easy to test.
+desc: A laggy or freezing mouse cursor ruins work and gaming, and in Windows 11 the cause may be hardware, wireless interference, drivers, power settings, or a busy system. This guide explains how to test the mouse on another port and computer, change batteries, move a wireless receiver, reduce interference from Wi-Fi and USB 3 devices, update or reinstall drivers, disable USB selective suspend, adjust pointer and polling settings, clean the sensor and mouse pad, check system load, and decide when to replace the mouse.
+exc: Mouse lag is annoying but easy to narrow down. This article gives an ordered test path for hardware, wireless signals, drivers, power saving and system load, plus pointer and surface tips and signs that the mouse or port needs replacing.
+---
+To fix **mouse cursor lag on Windows 11**, **test another USB port and another computer**, **replace batteries**, move the **wireless receiver** closer with an **extension cable**, reduce **interference**, **update or reinstall drivers**, turn off **USB selective suspend**, check **system load** in **Task Manager** and **clean the sensor and surface**. Replace the mouse if it lags everywhere.
+## Decide Wired or Wireless
+Wired mice avoid signal problems, while wireless mice add battery and interference factors.
+| Type | Common cause |
+| Wired | Port, cable, driver |
+| Wireless | Battery, signal, dongle |
+| Bluetooth | Power saving, interference |
+## Step 1: Test Elsewhere
+Plug the mouse into another port, and test it on another computer.
+## Step 2: Change Batteries
+Weak batteries cause stutter. Use fresh ones.
+## Step 3: Move the Receiver
+Use a short extension cable to bring the receiver near the mouse. Avoid USB 3 ports next to it.
+!fig Test, fix the signal, update drivers and fix power.
+## Step 4: Reduce Interference
+Keep away from Wi-Fi routers, metal desks and other wireless devices. See [[how-to:how-to-fix-macos-keyboard-mouse-bluetooth-lag-interference-hid-reset|keyboard and mouse interference fixes]].
+## Step 5: Update Drivers
+Update the mouse and chipset drivers in Device Manager. Reinstall the mouse driver.
+## Step 6: Turn Off USB Power Saving
+In Device Manager, USB root hubs, untick allow the computer to turn off this device. Check the power plan USB selective suspend setting.
+## Step 7: Check System Load
+Open Task Manager. If CPU or disk is full, the cursor may stutter. See [[how-to:how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup|Windows performance diagnosis]].
+## Step 8: Adjust Pointer Settings
+Turn off enhance pointer precision if it feels odd, and set speed.
+## Step 9: Clean the Sensor and Surface
+Clean the optical sensor and use a suitable mouse pad.
+## Step 10: Check Graphics Drivers
+Update graphics drivers, especially if lag appears in games.
+## Step 11: Check Touchpad Conflicts
+On laptops, disable touchpad interference. See [[how-to:how-to-fix-laptop-touchpad-not-working-windows-11|touchpad fixes]].
+## Step 12: Replace the Mouse
+If lag follows the mouse to other computers, replace it.
+## Common Mistakes
+Using USB hubs and old batteries.
+## Prevention Tips
+Keep drivers updated, avoid hubs and use quality batteries.
+## Related Guides
+See [[apps:best-free-mouse-keyboard-sharing-kvm-software-barrier-input-leap-deskflow|mouse sharing software]] and [[how-to:how-to-fix-mechanical-keyboard-key-chatter-double-typing-debounce|keyboard chatter fixes]].
+???
+Why does my cursor freeze? :: Signal, power saving or system load.
+Do batteries matter? :: Yes.
+Is a USB hub bad? :: It can cause lag.
+Should I update drivers? :: Yes.
+Is polling rate important? :: For gaming.
+When to replace the mouse? :: When lag follows it.

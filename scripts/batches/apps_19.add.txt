@@ -1,0 +1,177 @@
+=== apps/best-free-field-data-collection-apps-odk-kobotoolbox-survey123-alternatives-offline-surveys
+desc+: Training and quality checks are included as well.
+exc+: It also covers form design rules, consent, device and battery planning, enumerator training, daily quality checks and data cleaning, so a small team can collect reliable data in places where connectivity is weak and time is short.
+lead+: Form design, consent and quality control tips follow so small teams can collect reliable data in the field.
+## Designing Forms That Enumerators Can Use Quickly
+Begin by listing the decisions your data must support, then write only the questions that serve those decisions. Group questions into short sections, use simple words and avoid double questions such as asking about cost and quality in one line. Prefer choice lists over free text, because choices are faster to enter and easier to analyse, and always include options such as other, do not know and refuse to answer. Use constraints to catch impossible values, such as an age above one hundred twenty, and use required fields only for items that are truly necessary. Use skip logic so questions about children appear only for households that have them. Add hints under confusing questions, and put sensitive questions near the end, once trust is built. Keep the whole form short enough to finish in twenty to thirty minutes, since long interviews tire everyone and reduce quality.
+## Testing and Piloting the Form
+Test the form in three steps. First, read it aloud to a colleague and fix awkward wording. Second, fill it on a phone to check logic, constraints and translations. Third, run a pilot with five to ten real respondents in conditions close to the real survey. Note questions that confuse people, take too long or produce odd answers, then fix them before launching. Keep a version number for each form, and avoid changing questions in the middle of data collection, since different versions produce data that is hard to combine. If you must change something, record the date and reason.
+## Planning Devices, Batteries and Connectivity
+Use phones that your team can replace easily, with enough storage and a screen that is readable in sunlight. Charge them nightly, carry power banks, and use protective cases. Install only the apps needed, set a screen lock and enable device encryption. Decide when and where the team will sync, such as at the end of each day from a place with a signal or by using a mobile hotspot. Keep a log of devices and who holds them, since lost phones can mean lost data and exposed personal information. For remote areas, schedule weekly syncs and keep backups of exported files.
+## Obtaining Informed Consent
+Prepare a short script that explains who you are, why you are asking, how long it takes, what will be done with the answers, who will see them and that participation is voluntary. Record consent in the form, with a clear yes or no and a signature or audio consent if appropriate. For children, obtain permission from a guardian and agreement from the child where suitable. Do not offer anything that pressures people. Respect refusals politely. Plan how to protect people who might be at risk if their answers were revealed, and avoid collecting names, phone numbers or exact locations unless essential.
+## Daily Quality Checks While in the Field
+After each day, review the submissions. Look at interview duration, since very short interviews may signal skipped questions. Check for duplicate respondents, missing required items, GPS points outside the study area and unusual patterns by enumerator. Share feedback quickly and kindly, retrain where needed and revisit households when information is clearly wrong. Back check a sample, around ten percent, by calling or visiting respondents to verify key answers. Quality checks done daily cost far less than fixing a finished dataset.
+## Cleaning, Analysing and Sharing Results
+Export data to a spreadsheet, keep the original raw export untouched and do cleaning in a copy with a written log of every change. Remove test submissions, standardise categories, fix obvious typing errors and mark missing values consistently. For analysis, begin with simple counts and percentages, then compare groups. Create charts that decision makers can read. When sharing data, remove names and other direct identifiers, consider combining small groups so individuals cannot be recognised, and follow your organisation's data policy and local law.
+=== apps/best-free-secrets-management-apps-sops-vault-infisical-env-files-developers-small-teams
+desc+: Rotation and leak response steps are included as well.
+exc+: It also covers local development, pipelines, rotation, audit logs, leak response and a step by step migration from plain text files, so a small team can protect keys without adopting an enterprise platform on day one.
+lead+: Local development, pipeline use and leak response steps follow so small teams can protect keys without heavy tools.
+## A Safe Workflow for Local Development
+Developers need secrets on their laptops, but those secrets should be limited, short lived and different from production. Give each developer personal development keys or a shared sandbox with spending limits. Load them through a tool that injects variables into the process rather than writing them to a file in the project folder. If you must use an env file, keep it out of Git with an ignore rule, store only development values and provide an example file with fake values that documents the names. Encrypt laptop disks, use screen locks and avoid pasting secrets into chat or into online tools such as formatters. When a laptop is lost, you should be able to revoke its keys within minutes, which is easier when each person has separate credentials.
+## Using Secrets in Pipelines and Servers
+In pipelines, store secrets in the system's encrypted store and expose them only to the jobs that need them. Avoid printing environment variables in logs. For deployments, prefer short lived tokens issued for a single run instead of permanent keys. On servers, load secrets at start time from the secrets manager or from mounted files with strict permissions, and avoid putting them on the command line, where other users can see them in process lists. In containers, use the platform's secret features rather than baking values into images, because layers keep history that anyone with the image can read.
+## Rotation Without Downtime
+Rotation means replacing a secret with a new one on a schedule. A safe approach is to create a new secret, update services to accept both old and new, deploy the change, switch clients to the new secret and finally revoke the old one. For database passwords, use two accounts and alternate. For tokens issued by third parties, check whether they support multiple active keys. Automate rotation where possible, and keep a runbook for manual cases. Practise rotation before an emergency so that you are confident when it matters.
+## Choosing Between SOPS, Vault and Infisical
+Choose SOPS when your secrets live in files, such as configuration for infrastructure code, and you want to commit encrypted versions with review history. Choose a Vault style server when you need dynamic credentials, detailed policies, auditing and have the skills to operate a critical service. Choose Infisical when your team wants a friendly dashboard, environments and integrations with little operational work. Small teams often begin with SOPS or a managed service, then move to a server when they grow. Whatever you choose, document who owns it, how access is granted and how recovery works.
+## Migrating Away From Plain Text Step by Step
+First, inventory where secrets live: repositories, env files, chat, documents, CI settings and servers. Second, rank them by risk, starting with production database and cloud keys. Third, choose a tool and move the highest risk secrets, replacing the old values with new rotated ones, since old ones should be treated as exposed. Fourth, update applications to read from the new source. Fifth, add scanning to catch new leaks. Sixth, delete old copies and document the process. Expect the project to take a few weeks for a small team, and do it in small steps so that nothing breaks.
+## What To Do After a Leak
+Act quickly. Revoke the exposed secret at the provider, create a new one and deploy it. Review logs and billing for suspicious use. If the secret was in a public repository, assume it was copied, so removing it from history is helpful but not enough. Notify affected people if personal data may have been accessed, follow your legal duties and write a short incident note describing what happened and how you will prevent a repeat. Review your scanning rules and training afterwards.
+=== apps/best-free-plant-identification-garden-apps-plantnet-inaturalist-seek-care-reminders-offline
+desc+: Safety tips and photo advice are included as well.
+exc+: It also explains which photos to take, how to compare suggestions with traits, why toxic plants need caution, how privacy and location settings work and how to set simple reminders for watering and feeding.
+lead+: Photo advice, safety rules and care reminders follow so identification stays accurate and safe.
+## A Step by Step Identification Routine
+Start by observing the whole plant: is it a tree, shrub, herb, vine or grass, and where does it grow? Photograph the entire plant for context, then take close photos of a leaf from both sides, the flowers from the front and side, any fruit or seeds and the bark or stem. Place a coin or ruler for scale. Upload several photos in the app and choose the organ for each if asked. Read the top suggestions and compare them with the plant in front of you: leaf arrangement, shape, edges, flower colour and number of petals, and smell if it is safe to sniff. Look at reference images from different regions. If two suggestions look similar, check a local flora or a trusted gardening society page for the differences.
+## Common Mistakes That Lead to Wrong Answers
+Using one blurry photo, photographing a plant without flowers when flowers are the key trait, mixing several plants in the frame, taking pictures in strong shadows, choosing the wrong organ label and trusting a high score without checking are common errors. Cultivated varieties and hybrids may not match wild species in the database. Young seedlings and plants in unusual conditions look different from mature ones. If the app suggests a plant that does not grow in your region, treat the result with suspicion.
+## Understanding Toxic and Dangerous Plants
+Many popular ornamental plants such as some lilies, oleander, castor, dieffenbachia and certain bulbs are harmful to pets or children. Keep unknown plants away from them, wash your hands after handling, and wear gloves for sap that irritates skin. If a child or pet eats something unknown, call a poison information centre or emergency service, and bring a sample or photo. Never taste, wild harvest or make remedies based only on an app result, because lookalike species can be deadly. Foraging requires training and local experts.
+## Using Apps for Learning and Citizen Science
+Observations uploaded to community platforms help scientists track species, flowering times and invasive plants. Add accurate dates, locations and notes, and respond politely to suggested corrections. For learning, build a personal list of local plants, practise recognising common ones and join local walks. Nature journals, either on paper or in a notes app, help you remember seasonal changes. Kids enjoy collecting badges and challenges in simple apps.
+## Care Reminders and Garden Records
+For houseplants and gardens, create a simple schedule: watering days, feeding weeks, pruning seasons and repotting reminders. Group plants by light and water needs, and record what works. Take monthly photos to see growth and spot pests early. Use a calendar or note app with repeating reminders. Be careful not to overwater, which kills more plants than neglect. Check soil moisture with a finger or a cheap meter before watering.
+## Privacy, Location and Sharing
+Public observations may show your location, sometimes your home garden. Use the app's options to obscure coordinates, avoid sharing images with house numbers or faces and be careful when posting rare plants, since collectors may harvest them illegally. Review account privacy settings and delete old observations if you no longer want them to be public. Read how images are used for training and research.
+=== apps/best-free-eye-strain-screen-comfort-apps-night-light-f-lux-twilight-dark-mode-20-20-20-reminders
+desc+: Settings and desk tips are included as well.
+exc+: It also gives exact settings advice, desk setup rules, reminder routines, tips for phones and tablets, notes on flicker and dry eyes and warning signs that mean you should see an eye doctor instead of changing apps.
+lead+: Settings, desk setup and break routines follow so long screen days feel more comfortable.
+## Settings to Change First on Each Device
+On Windows, open display settings, turn on night light, set a schedule from sunset to sunrise and adjust strength to a comfortable level. On macOS, use the night shift option. On Android, search for eye comfort or night light in display settings, and on iPhone use night shift and true tone if you like them. Lower brightness until the screen looks about as bright as the room around it, and use adaptive brightness only if it behaves well. Increase text size and zoom for reading. Turn on dark mode in the evening if you read in dim rooms, but keep it off in bright offices if text looks thin. Review the settings after a week and change them if you are still uncomfortable.
+## The 20-20-20 Rule and Better Break Habits
+Every twenty minutes, look at something about twenty feet or six metres away for twenty seconds. This relaxes the focusing muscles and gives you a chance to blink. Combine it with standing, stretching shoulders and drinking water every hour. Use a reminder app, a timer or your calendar. Pomodoro style routines with a short break every twenty five minutes also work. Choose a method you will actually follow, and make breaks part of your routine rather than an interruption. Do not replace breaks by checking another screen, such as a phone.
+## Desk, Lighting and Glare Setup
+Place the monitor about an arm's length from your eyes, with the top at or slightly below eye level, so that your gaze angles gently downward. Avoid bright windows or lamps directly behind the screen, which cause glare, and avoid sitting with a window directly behind you, which creates reflections. Use indirect room light that is similar in brightness to the screen. Clean the screen and your glasses. Matte screens or anti glare filters help in bright rooms. Adjust the chair and keyboard so your wrists and shoulders are relaxed.
+## Dry Eyes, Blinking and Contact Lenses
+Concentrating on a screen reduces blinking by half or more, which dries the eyes. Make a habit of full blinks, use a humidifier in dry rooms, avoid fans blowing at your face and drink enough water. Preservative free lubricating drops can help, but ask a professional if you need them often. Contact lens users may need to wear glasses on heavy screen days and follow cleaning rules carefully. Redness, pain or discharge are signs to see an eye doctor.
+## Phones, Tablets and Reading in Bed
+Hold phones at a comfortable distance, not closer than about thirty centimetres. Use night modes and lower brightness at night. Avoid reading at maximum brightness in a dark room. Use large text and reading modes. Consider e ink or paper for long reading in the evening. Set a bedtime for screens, and keep chargers away from the bed to reduce the temptation to scroll.
+## Children, Teens and Screen Time
+Children need regular outdoor time, which supports healthy eye development, and breaks from near work. Set limits through family tools, encourage the same habits as adults and watch for squinting, sitting too close or headaches, which may mean they need an eye exam. Regular check ups are important at any age.
+=== apps/best-free-field-data-collection-apps-odk-kobotoolbox-survey123-alternatives-offline-surveys
+desc+: Practical field tips follow too.
+exc+: Tips for volunteers help too.
+lead+: Pilot the form, protect respondents and check quality daily, because careful planning prevents most field data problems before they happen.
+## Choosing Between KoboToolbox, ODK and Simpler Tools
+KoboToolbox is a good first choice for teams that want a visual form builder, an online server and little technical work, particularly for small projects and training. ODK suits organisations that want to host their own server, customise integrations or work with large programmes. Simpler tools, such as online forms with offline caching or spreadsheet based apps, may be enough for tiny surveys with a few questions, but they usually lack strong validation, GPS capture and offline syncing. Compare how each handles attachments, languages, user roles, data export and storage limits before you commit. Try a free account, build a five question form and test it on the phones your team will use.
+## Working With Volunteers and Students
+Volunteers can collect valuable data when training is simple. Provide a laminated card with steps for opening the form, saving it as finalised and syncing. Pair new volunteers with experienced ones for the first day, and keep a chat group for questions. Explain ethical rules clearly, including respect for privacy, safe behaviour and what to do if a respondent becomes upset. Assign each person a unique user name so you can see who submitted what, and give thanks and feedback regularly.
+## Handling Sensitive Topics Carefully
+Health, income, abuse and legal status questions can cause harm if answers are exposed. Collect the minimum, avoid names where possible, interview in private places, separate identifiers from answers using codes, restrict who can view raw data and plan how to refer people to help if they disclose a crisis. Make sure enumerators know local support services. Consider whether the benefit of the question outweighs the risk, and consult community leaders and ethics guidance where required.
+## Managing Large Projects With Teams and Regions
+Create separate projects or user groups for regions, set permissions so supervisors can review their teams and keep a master list of form versions. Use naming rules for files and variables, schedule weekly data reviews, and document decisions in a shared file. Automate exports and backups. For very large projects, consider a dedicated data manager who monitors quality and answers questions.
+## Troubleshooting Sync and Form Errors
+If a form will not load, check the form version and make sure the device has downloaded the latest one. If submissions do not upload, check mobile data or Wi-Fi, server address, storage on the device and large attachments that might time out. If dates look wrong, correct the device clock. If a question logic error appears, test the form on a computer and fix the expressions. Keep a spare device ready, and do not clear app data before everything is synced.
+## Budget and Costs
+Software may be free, but real costs include phones, power banks, mobile data, training, transport, incentives and staff time. Hosted services may limit free storage or submissions, so check the plan. Self hosting needs server costs and technical skills. Prepare a simple budget and compare it with the cost of paper surveys, which also require printing, transport and data entry. Digital collection usually pays back for projects with many interviews.
+=== apps/best-free-secrets-management-apps-sops-vault-infisical-env-files-developers-small-teams
+desc+: Examples follow, with migration advice.
+exc+: Tips for solo developers help too.
+lead+: Start with the riskiest keys, move them into an encrypted system, rotate exposed values and add automatic scanning to stop repeats.
+## Solo Developers and Freelancers
+If you work alone, you still handle client secrets. Use a password manager for human passwords and an encrypted file or small manager for application secrets. Keep separate keys for each client and project, avoid reusing keys, store recovery codes offline and revoke access when a project ends. Use two factor authentication on code hosting, cloud and email accounts, because these accounts can unlock everything. When handing over projects, transfer ownership of accounts and rotate secrets, instead of sending files that contain old values.
+## Scanning Code and History for Leaks
+Run a secret scanner on your repository, including history, to find keys that were committed in the past. Add a pre commit hook that blocks new matches, and a pipeline job that scans pull requests. Tune rules to reduce false positives, and keep a short list of known test values. When you find a real secret, revoke it first and clean the history second. Educate team members with examples of common patterns, such as cloud keys, private keys, tokens and connection strings.
+## Protecting Secrets in Containers and Orchestration
+Do not copy env files into images. Use build time secret mounts that do not persist in layers, and runtime secrets from the orchestrator. In orchestrators, limit who can read secret objects and enable encryption at rest where available. See [[tech:kubernetes-control-plane-api-server-etcd-scheduler-controllers-explained|how the control plane stores state]] for why access to the data store matters. Use separate namespaces and service accounts, and rotate tokens issued to workloads.
+## Key Management and Backups of the Secrets System
+The master keys that protect your secrets must be backed up securely and tested. Split recovery material among trusted people, store a sealed copy offline and document the process. Without it, a failure can lock you out of everything. Review who has access to master keys, and rotate them when staff change. Treat the secrets system as critical infrastructure, with monitoring, updates and a recovery plan.
+## Policy Basics for Small Teams
+Write a one page policy: no secrets in code or chat, use the approved tool, request access through a documented process, rotate on schedule, report suspected leaks immediately and review access each quarter. Keep the tone practical, and make the easy path the secure path by providing templates and scripts. People follow rules that save them time.
+## Compliance and Audits
+Auditors often ask who can access production secrets, how they are rotated and how access is logged. Keep records, such as access lists, rotation dates and incident notes. Automated reports from your tools make audits easier. Even if you are not formally audited, the discipline protects your customers and your business.
+=== apps/best-free-plant-identification-garden-apps-plantnet-inaturalist-seek-care-reminders-offline
+desc+: Care tips follow.
+exc+: Seasonal tips help too.
+lead+: Take several clear photos, compare suggestions with real traits and never eat or use a plant based only on an app answer.
+## Seasonal Photo Strategy
+Plants look different through the year. In spring, capture new leaves and buds, in summer, flowers and fruit, in autumn, colour and seeds, and in winter, bark, twigs and buds. Return to the same plant through the seasons and add photos to your records, which improves identification and teaches you how plants change. For trees, include the whole shape from a distance, because crown form is a helpful clue. For grasses and sedges, photograph stems and seed heads close up.
+## Houseplants Versus Wild Plants
+Houseplants are often tropical species grown far from home, so apps trained on local wild plants may struggle. Look for apps or modes that include cultivated plants, and compare results with care guides. For wild plants, local floras and field guides list distinguishing features. Mixed approaches give better answers than a single tool.
+## Diagnosing Plant Problems
+Some apps help diagnose pests and diseases from leaf photos, but they are less reliable than plant identification. Look for patterns: yellow older leaves may mean overwatering or nutrient shortage, brown tips may mean dry air or salt buildup, spots with rings may be fungal, and sticky leaves may signal insects. Isolate affected plants, remove badly damaged leaves, adjust watering and light, and use gentle treatments first. Check local advice from garden centres or agricultural extension services.
+## Building a Simple Home Garden Plan
+Observe sunlight through the day, choose plants that match, improve soil with compost and plan watering. Start with easy herbs and vegetables, such as basil, mint, chillies or leafy greens, in containers if space is limited. Use local seasons and rainfall, and rotate crops. Keep a notebook of sowing dates and harvests, and take photos monthly. Compost kitchen scraps where allowed.
+## Protecting Pets and Children in Gardens
+List the plants you have and check each against trusted toxicity lists. Fence off risky plants, choose safer alternatives, store fertilisers and pesticides out of reach and teach children not to eat anything from the garden without asking. Keep the number of a poison centre and a vet on your phone. In an emergency, act first and research later.
+## Biodiversity and Native Plants
+Native plants support local insects and birds, need less water and resist local pests. Use identification apps to learn what grows naturally nearby and choose natives for gardens and balconies. Avoid planting invasive species that escape into the wild. Join community projects for seed swaps and local conservation.
+=== apps/best-free-eye-strain-screen-comfort-apps-night-light-f-lux-twilight-dark-mode-20-20-20-reminders
+desc+: Sleep tips follow.
+exc+: Workspace tips help too.
+lead+: Lower brightness, warm the colour at night, take short breaks and fix glare and distance for lasting comfort at any screen.
+## Sleep, Evening Light and Screen Habits
+Bright light in the evening can delay the body clock, and stimulating content keeps the mind active. Use warm colour modes after sunset, lower brightness, stop intense content an hour before bed and charge devices outside the bedroom. Morning daylight helps set the body clock, so go outside for a while after waking. If you must work late, use warm lighting in the room, not only on the screen. These habits are more effective together than any single app. For more on managing time online, read the guide on [[social:doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide|doomscrolling and screen limits]].
+## Choosing Monitors and Phones That Are Gentler
+Look for monitors with matte finishes, adjustable height, flicker free backlights and good brightness range. On phones, check reviews for flicker at low brightness and consider models with high frequency dimming. Use larger screens for reading, and adjust refresh rate to balance smoothness and battery. Test a device in a shop in the lighting you will use.
+## Custom Colour and Contrast Options
+Accessibility settings offer colour filters, bold text, reduced transparency, larger cursors and high contrast. These help many people, not only those with vision conditions. Try combinations, such as larger text with a warm filter, and keep what feels comfortable. Some people find light text on a dark background harder to read when they have astigmatism, so test both.
+## Reading Habits and Document Settings
+Use reading modes in browsers and ebook apps that reduce clutter, adjust line spacing, choose fonts with clear shapes and keep lines of moderate length. Print long documents if you need to annotate them. Take breaks between chapters, and look at the horizon now and then. Reading on a bright monitor in a dark room is a recipe for fatigue.
+## Gaming and Video Sessions
+For games and video, use a room light behind the screen to reduce contrast between the screen and surroundings, take breaks between matches or episodes, and adjust brightness for darker scenes. Avoid playing for hours without moving. Keep water nearby. Enable accessibility options such as larger subtitles.
+## Work From Home Setup Checklist
+Choose a desk near natural light but not facing the sun, set the screen distance, use an external keyboard and mouse for laptops, add a laptop stand for eye level, keep a timer for breaks, wear glasses prescribed for screen distance if needed and take regular walks. Review your setup every few months, and adjust it as your tasks change.
+=== apps/best-free-field-data-collection-apps-odk-kobotoolbox-survey123-alternatives-offline-surveys
+exc+: Guidance too.
+## A One Week Launch Plan
+Day one: define goals and questions. Day two: build the form. Day three: test it internally and translate it. Day four: pilot with a few respondents. Day five: fix problems and train enumerators. Then launch and review submissions each evening.
+=== apps/best-free-secrets-management-apps-sops-vault-infisical-env-files-developers-small-teams
+desc+: Examples too.
+exc+: Examples help.
+## Quick Wins You Can Do Today
+Turn on two factor authentication for your code host and cloud accounts, add a secret scanner to your repository, move production keys out of chat messages, delete old env files from laptops and rotate any key that has been shared in public. Each step takes minutes and removes a real risk.
+=== apps/best-free-plant-identification-garden-apps-plantnet-inaturalist-seek-care-reminders-offline
+exc+: Pet safety too.
+## Learning the Plant Families
+Recognising a few families, such as daisies, legumes, mints, grasses and roses, helps you narrow identification quickly. Learn the flower structure, leaf arrangement and stem shape typical for each family. Apps show suggestions, while family knowledge helps you judge them. Make flash cards from your own photos, practise on walks and compare notes with friends. After a few months, many local plants will be familiar at a glance, and your use of apps becomes confirmation rather than guesswork.
+## Using Field Guides and Local Floras Alongside Apps
+A printed or online flora lists keys that lead you through choices such as leaf shape and flower parts. Use it to confirm app suggestions, especially for difficult groups like grasses and sedges. Local nature societies and botanical gardens often publish regional guides and organise walks. Ask experts to check your photos, and add their feedback to your notes. Combining several sources builds reliable knowledge and reduces the risk of confident but wrong identifications.
+## Planting Calendars and Reminders
+Write down sowing windows for your climate, set reminders for each month, track rainfall and note first and last frost dates. Use a basic calendar app so reminders reach you on every device, and share a calendar with family members who help in the garden. Adjust the schedule after each season, based on what worked.
+=== apps/best-free-eye-strain-screen-comfort-apps-night-light-f-lux-twilight-dark-mode-20-20-20-reminders
+exc+: Breaks too.
+## Exercises You Can Do at Your Desk
+Palming: rub your hands together, cup them over closed eyes for thirty seconds and relax. Focus shifting: hold a finger at arm's length, focus on it, then on a far object, and repeat ten times. Figure eight: trace a slow imaginary figure eight with your eyes. Shoulder rolls and neck stretches relieve tension that often accompanies eye strain. These simple exercises do not replace professional care, but they provide quick relief during long sessions.
+## Choosing and Testing Apps Safely
+Prefer apps from trusted stores, read permission requests, avoid apps with intrusive ads and check that overlays do not block touch or hide security prompts. Test the app for a few days, compare with the built in night mode and uninstall it if it drains battery or behaves strangely. Do not trust claims that filters cure eye diseases.
+## Tracking Your Symptoms
+Keep a short diary for two weeks, noting hours on screens, breaks, symptoms such as dryness or headaches and changes you made. Look for patterns, such as headaches after long meetings without breaks. Bring the diary to an eye exam to help the doctor understand your needs. Small changes tested one at a time are easier to evaluate than many changes at once.
+## Workplace and School Policies
+Employers and schools can help by providing adjustable desks, anti glare screens, scheduled breaks and training. Ask for ergonomic assessments, and request accessibility options if you need them. Share this guide with your team to build supportive habits.
+=== apps/best-free-secrets-management-apps-sops-vault-infisical-env-files-developers-small-teams
+## Testing Your Setup Before You Trust It
+Create a test project, add a fake secret, grant access to a test user, retrieve it in an application, rotate it and confirm that the old value stops working. Simulate a leak by revoking a key and checking that alerts and logs show what happened. Practise restoring from backup. A tested process builds confidence and reveals gaps in documentation.
+=== apps/best-free-plant-identification-garden-apps-plantnet-inaturalist-seek-care-reminders-offline
+## Final Checklist for Safe Identification
+Take several photos, compare two sources, check toxicity, avoid tasting, protect location data and record results. This habit keeps learning enjoyable and safe for everyone.
+=== apps/best-free-field-data-collection-apps-odk-kobotoolbox-survey123-alternatives-offline-surveys
+## Documenting the Project
+Keep a data dictionary listing every question, its type, allowed values and meaning. Store form versions, training materials and decisions in one folder so that future teams can reuse your work and others can understand the dataset.
+=== apps/best-free-eye-strain-screen-comfort-apps-night-light-f-lux-twilight-dark-mode-20-20-20-reminders
+exc+: Doctor tips.
+## Quick Daily Checklist
+Check brightness, colour warmth, glare, distance and break reminders at the start of each day. Adjust as the light changes. Keep a pair of glasses clean, drink water and finish with a few minutes away from screens before bed.
+## Extra Habit Ideas
+Walk during calls, use voice notes instead of typing when possible, print long reports and read outdoors on weekends. Small changes add up.
+=== apps/best-free-plant-identification-garden-apps-plantnet-inaturalist-seek-care-reminders-offline
+exc+: Pets too.
+## Helping Others Learn
+Share your observations with friends, organise a short walk in a park, explain how you checked each result and encourage questions. Teaching others solidifies your own knowledge, and a community of careful observers makes local records more accurate and more useful for conservation.
+=== apps/best-free-secrets-management-apps-sops-vault-infisical-env-files-developers-small-teams
+## One Page Summary
+Remove secrets from code, use an encrypted store, grant least privilege, inject at runtime, scan for leaks and rotate regularly.

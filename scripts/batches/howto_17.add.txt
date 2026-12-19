@@ -1,0 +1,181 @@
+=== how-to/how-to-fix-gmail-not-syncing-android-account-sync-off-auto-sync-battery-optimization-clear-cache
+desc+: Practical checks included.
+exc+: It also covers account tests, sync periods, notification channels and a safe account reset, so you know whether the phone, the app or the account is causing delayed mail.
+lead+: Account tests, sync settings and a safe reset follow so you find the real cause.
+## How Gmail Sync Works on Android
+Gmail on Android uses two parts. The Google account sync service downloads mail in the background, and push messages from Google servers wake the phone when new mail arrives. If background activity is restricted, push messages may be delayed until you open the app or unlock the phone. If sync is switched off for the account, the app only updates when you refresh manually. If storage is full or the account has a security hold, the app may stop updating without a clear message. Understanding these parts helps you test them one at a time instead of changing everything at once.
+## Testing Whether the Problem Is the Phone or the Account
+Open a browser on a computer or another phone and sign in to Gmail on the web. Send a test email to yourself from another address. If the message appears on the web within seconds but not on your phone, the account is fine and the phone is the problem. If it does not appear on the web either, check the sender, spam folder, filters and forwarding rules. Also check your storage quota, since a full Google account can block incoming mail. This simple test avoids hours of phone troubleshooting when the cause is elsewhere.
+## Checking Sync Period and Label Settings
+Open the Gmail app, Settings, your account and check Days of mail to sync, Manage labels and Sync messages. Make sure the Inbox label is set to sync all or a sufficient number of days. Custom labels can be set to not sync, which causes mail filed under those labels to appear late or not at all. Turn on notifications only for the labels you need. If you use many filters, check that they do not skip the inbox or mark mail as read automatically.
+## Notification Channels and Do Not Disturb
+Even if mail syncs, you may not see notifications. Open Settings, Apps, Gmail, Notifications, and confirm that categories such as All new mail are on, with sound or pop up as desired. Check that Do Not Disturb or focus modes are not silencing Gmail. On some phones, a setting for lock screen notifications hides alerts. Review the setting for notification dots and badges. Make sure that you are not using a battery saver mode that suspends background activity.
+## Fixing Sign In, Security and Password Problems
+If you changed your Google password recently or Google flagged a sign in as unusual, the phone may need you to sign in again. Look for a prompt in the notification shade or in Settings, Accounts. Confirm the account is not showing a need attention message. Open the account security page on another device to check recent activity and confirm that your recovery options are correct. If you use two step verification, you may need to approve the sign in from another device. After a successful sign in, force a sync and watch the inbox.
+## Safely Removing and Re Adding the Account
+Before removing the account, make sure you remember your password and that your contacts, calendar and photos are backed up in the cloud. Open Settings, Accounts, choose the Google account and remove it. Restart the phone. Add the account again from Settings, Accounts, Add account. Open Gmail and wait for the initial sync. This resets local data and often fixes stubborn problems. If other accounts on the phone share data, check that their sync is working afterwards.
+## Using Other Mail Apps and Settings as a Backup
+If you need email urgently while troubleshooting, add the account to another mail app that supports Gmail, or use the web version in a browser and enable notifications there if available. Do not use an app that asks for your Google password directly, and prefer official sign in flows. Remove temporary apps once Gmail is working again. Keep important messages starred so that you can find them quickly.
+=== how-to/how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix
+desc+: Reset steps included.
+exc+: It also explains case lights, audio routing, interference and when to replace worn batteries, so you can restore your AirPods or decide on service without wasting time.
+lead+: Case lights, reset steps and audio routing tips follow so you can restore the connection quickly.
+## Reading AirPods Status Lights in Detail
+The status light inside the case, or on the front of some cases, tells you what is going on. A flashing white light means the AirPods are ready to pair. A steady amber light means the AirPods are charging or that the case has a low charge. A flashing amber light often means the AirPods need to be set up again. A steady green light means the connected AirPods are fully charged, or the case is charged when no AirPods are inside. No light at all suggests that the case battery is completely empty or that the case is faulty. Open the lid near your iPhone and watch for the setup animation, which confirms that the phone can see them.
+## Why Pairing Fails
+Pairing may fail because the AirPods connected earlier to another device, because the stored pairing information is corrupt, because Bluetooth on the iPhone has a temporary bug, because the AirPods have almost no battery, because strong interference disturbs the connection, because the software on the iPhone is old or because the hardware is damaged. Following the order of steps helps you distinguish these causes. Work calmly, charge before resetting and do not remove the AirPods from the case repeatedly in a short time.
+## Correct Way to Reset AirPods
+Place both AirPods in the case and close the lid. Wait thirty seconds. Open the lid. On the iPhone, go to Settings, Bluetooth, tap the information icon next to the AirPods and choose Forget This Device, then confirm. With the lid open, press and hold the setup button on the back of the case for about fifteen seconds until the status light flashes amber, then white. Bring the case close to the unlocked iPhone with the lid open and follow the prompts. If the animation does not appear, toggle Bluetooth and try again.
+## Fixing Audio Routing Problems After Connecting
+Sometimes the AirPods connect but sound still plays from the phone speaker. Open Control Centre, press and hold the audio card and choose AirPods as the output. Check that automatic ear detection is on, which pauses audio when you remove an AirPod. Make sure that the volume is not zero and that sound balance is centred in Accessibility settings. If calls have problems, check microphone settings and choose automatically switch AirPods. If an app misbehaves, restart the app or update it.
+## Interference, Distance and Environment
+Bluetooth shares the radio band with Wi-Fi, microwave ovens, wireless cameras and many other devices. Heavy interference causes stutter or disconnections. Move away from crowded areas, keep the phone close to the AirPods, avoid putting the phone in a pocket on the opposite side of the body from the AirPods when the signal is weak and turn off unused Bluetooth devices. Test in a different room. If AirPods work elsewhere but not at home, check router and smart devices.
+## When the Battery or Hardware Is Failing
+After years of use, the small batteries lose capacity, and one AirPod may die quickly or fail to charge. If one AirPod will not connect while the other does, clean both and reset. If it still fails, the problem may be hardware. Check whether your AirPods are covered by warranty or a service program, and ask Apple or an authorised provider about battery service or replacement. Avoid opening the AirPods yourself, since they are difficult to repair and may be damaged further.
+=== how-to/how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update-device-care-sleeping-apps-adaptive-battery
+desc+: Safe steps included.
+exc+: It also covers Device Care, sleeping apps, screen and network tuning, battery health checks and safe resets, so you can fix drain without breaking notifications.
+lead+: Device Care, sleeping apps and network tuning follow so you can fix drain without breaking notifications.
+## How to Read Battery Usage Correctly
+Open Settings, Battery, then the battery usage screen, and choose the time range such as the last twenty four hours. Look at the screen on time, because heavy use of the display usually explains most of the drain. Check apps at the top of the list and ask whether their use makes sense. Social, video and navigation apps use a lot when active. An app that uses power while you did not use it needs attention. Look also at system items such as mobile network standby, which shows that poor signal is draining power, and Android System, which may be busy indexing after an update.
+## Using Sleeping Apps and Deep Sleeping Apps
+Samsung lets you put apps to sleep when you do not use them for a while, and deep sleep apps that never run in the background. Open Settings, Battery, Background usage limits, then add rarely used apps to sleeping or deep sleeping lists. Do not add messaging, email or banking apps if you need instant notifications, because deep sleeping blocks them until you open them. Review the list and remove apps that miss alerts. Use never auto sleeping apps for important ones.
+## Tuning the Display for Better Battery
+The screen is usually the biggest consumer. Use adaptive brightness, reduce the maximum brightness in bright places if you can, set the screen timeout to thirty seconds or one minute and use dark mode on devices with organic displays, which saves power. Use the adaptive refresh rate, which lowers the rate for static content, and avoid forcing the highest rate all day. Turn off always on display if you do not need it. These changes can extend the battery by an hour or more.
+## Mobile Network, Wi-Fi and Location Settings
+Weak signals make the radio work harder. If you live in an area with poor coverage, enable Wi-Fi calling where available and keep Wi-Fi on at home. Use 4G instead of 5G in places where 5G is unstable. Turn off Bluetooth and Wi-Fi scanning if not needed. Limit location access to while using the app for most apps, and turn off precise location when it is not necessary. Review apps that request location in the background and remove the permission.
+## Updating, Reinstalling and Removing Problem Apps
+After a system update, apps may need updates for compatibility. Open the Play Store and update all apps. If one app appears at the top of battery usage repeatedly, clear its cache, update it, restrict background use, or uninstall and reinstall. Consider alternatives that are lighter. Check that you do not have multiple apps doing the same job, such as several launchers or cleaners that run constantly.
+## Resetting Settings and Considering Battery Replacement
+If the drain persists after a week, restart and back up your data. Use Reset all settings, which keeps your files but resets system settings. As a last resort, a factory reset may help if the update left problems, but back up first. If your phone is more than two or three years old, the battery may have lost capacity. Use the Samsung Members diagnostics or a battery health tool, and replace the battery at an authorised centre if it is worn.
+=== how-to/how-to-fix-excel-not-responding-crashing-freezing-large-file-slow-safe-mode-add-ins-repair
+desc+: File repair steps included.
+exc+: It also covers calculation settings, slow formulas, add-ins, file repair, Office repair and recovery of unsaved work, so you can fix freezes and keep large workbooks responsive.
+lead+: Calculation settings, slow formulas and repair steps follow so large workbooks stay responsive.
+## Why Large Workbooks Slow Down
+Excel recalculates formulas whenever something changes. If your workbook has hundreds of thousands of formulas, many dependencies, volatile functions that recalculate constantly or lookups across entire columns, each edit triggers a long calculation. Large amounts of formatting, thousands of conditional formatting rules, embedded pictures, many pivot tables and links to other files also consume memory. Add ins that hook into every action can slow the interface. Understanding these causes tells you where to look when Excel freezes.
+## Finding the Slow Parts
+Switch to manual calculation, then press F9 and notice how long calculation takes. Use the status bar to see calculation progress. Check for volatile functions such as functions that return the current time or random numbers, which force recalculation. Look for whole column references in lookups and sum formulas and replace them with exact ranges or table references. Check for array formulas spanning large areas. Make a copy of the workbook and delete sheets one at a time to see which sheet causes the slowdown. Using helper columns can simplify complex formulas.
+## Reducing File Size Safely
+Go to the last used cell with the control and end keys. If it jumps far beyond your data, you have excess formatted cells. Select the extra rows and columns, delete them completely, then save. Remove unneeded styles, compress or delete pictures, delete hidden sheets you do not use, clear old pivot caches and replace large formula ranges with values when they no longer need to change. Save a copy in the binary workbook format, which is smaller and faster for huge files, but keep the standard version if macros or sharing require it.
+## Breaking External Links and Dealing With Shared Files
+External links can freeze Excel while it looks for files that are on slow network drives or no longer exist. Open the Data tab, choose Edit Links, and update or break links. Copy and paste values for data you no longer need to update. For shared workbooks on cloud storage, check that sync is working and that no one else has locked the file. Work on a local copy while troubleshooting. See [[how-to:how-to-fix-onedrive-not-syncing-windows-11|OneDrive sync fixes]] if the file lives there.
+## Repairing a Damaged Workbook
+If Excel crashes when opening a particular file, use Open, select the file, click the arrow next to the Open button and choose Open and Repair. Try the extract data option if repair fails. Open the file on another computer to test. If you can open it but it crashes later, copy sheets into a new workbook. As a last resort, rename the file extension to a zip archive and recover data files from inside, though this is advanced. Keep versions so that you can return to an older copy.
+## Repairing Office and Checking the System
+Open Settings, Apps, Installed apps, choose Microsoft 365 or Office, Modify and run Quick Repair, then Online Repair if needed. Install Windows and Office updates. Check that you have enough free memory and disk space, close other heavy programs and restart. If Excel is the thirty two bit version and your files are huge, the sixty four bit version can use more memory. Update printer drivers if Excel freezes while printing, since it queries the default printer.
+## Using Better Tools for Very Large Data
+When data grows into millions of rows, spreadsheets are not the right tool. Use Power Query to load and transform data, the data model for pivot analysis, or a database or CSV tools for storage. Keep the spreadsheet as the presentation layer. Document the process, so that others can refresh the report without breaking it. This approach makes analysis faster and safer.
+=== how-to/how-to-fix-gmail-not-syncing-android-account-sync-off-auto-sync-battery-optimization-clear-cache
+desc+: Account tests included too.
+exc+: Clear checks help you decide quickly whether to fix the phone or the account.
+lead+: Quick tests show whether the phone or account is at fault.
+## Fixing Gmail Sync on Work and School Accounts
+Work and school Google accounts may have policies that limit background sync, require a device management app or block certain features. If Gmail stops syncing after a policy change, open the device policy app and check that it is active and allowed to run in the background. Look for a message in Settings, Security about device administrators. If your organisation requires a screen lock or encryption, sync may stop until you comply. Ask your administrator whether there is a known outage or recent change, and provide your device model and the time the problem began. Avoid removing management apps without permission, since that can lock you out of data.
+## Dealing With Multiple Accounts and Shared Devices
+If you have several Gmail accounts on one phone, each has separate sync settings. Check each account in Settings, Accounts, and make sure that the right one is syncing. Choose a default account for notifications and set different notification sounds for each so you can tell them apart. If one account fails and others work, the problem is account specific, so check its security page and storage. On shared family phones, create separate users or profiles, which keeps mail private and avoids sync conflicts.
+## Understanding Doze, App Standby and Manufacturer Battery Features
+Android uses Doze and App Standby to save power by batching background work when the phone is idle. Some manufacturers add stricter limits, which can delay email and chat notifications. Look for settings with names such as battery optimisation, background restrictions, app launch management, sleeping apps or auto start. Set Gmail to unrestricted or allow background activity. Do not rely on task killer apps, which interfere with push delivery. After changes, test by sending yourself an email while the phone is locked and see how quickly it arrives.
+## Checking Date, Time and Network Conditions
+Incorrect date and time can break secure connections to Google servers. Make sure that automatic date and time and automatic time zone are on. Test on both Wi-Fi and mobile data. Weak Wi-Fi, captive portals or a VPN can block sync. Disable the VPN temporarily to test. If your router has strict security or a blocking DNS filter, it may block Google services. Restart the router and test with another network such as a mobile hotspot.
+## When to Contact Google Support or Your Provider
+If Gmail still does not sync after trying the steps, note the time of the last sync, the phone model and Android version, the Gmail app version and the exact message you see. Use the feedback option in the Gmail app to send a report, or ask in the official help community. If you use a custom domain with Gmail, check your mail provider settings and DNS records for mail delivery.
+## Preventing Future Sync Problems
+Keep at least ten percent of storage free. Review battery settings after every major update. Avoid installing cleaner apps that kill background processes. Keep the Gmail app and Play Services updated. Check your Google account security periodically. Back up important emails by exporting data from the account page. These habits keep mail reliable and notifications timely.
+=== how-to/how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix
+desc+: Pairing tips included too.
+exc+: Clear steps and checks help you decide quickly whether to reset, clean or replace.
+lead+: Clear steps show whether to reset, clean or replace them.
+## Fixing AirPods That Connect to the Wrong Device
+AirPods can switch automatically between devices signed in to the same Apple account, which sometimes causes them to connect to an iPad or Mac when you want the iPhone. On the iPhone, open Settings, Bluetooth, tap the information icon next to the AirPods and set Connect to This iPhone to when last connected to this iPhone. Turn off Bluetooth on the other device temporarily to test. Check that Handoff and automatic switching are set as you prefer. If AirPods connect to a nearby device of a family member, forget them on that device.
+## Updating AirPods Firmware and iOS
+AirPods update their firmware automatically when they are in the case, connected to power and near an iPhone connected to Wi-Fi. You cannot force it, but you can help by leaving them in the case near the phone for half an hour. Check the firmware version in Settings, General, About, AirPods. If a new iOS version has been released, install it, since Bluetooth fixes are common. If you recently updated iOS and problems began, restart the phone, reset network settings and watch for further updates.
+## Cleaning AirPods and the Case Safely
+Dirt on the charging contacts and speaker mesh causes charging and sound problems. Use a soft dry lint free cloth and a clean soft brush for the contacts. Do not use liquids, sharp objects or compressed air, which can push debris deeper. For the case, clean the charging port gently with a dry brush. Allow all parts to dry fully before charging. If there is sweat or moisture, dry the AirPods and avoid charging until dry.
+## Connecting AirPods to Android, Windows and Mac
+AirPods work with other devices as standard Bluetooth headphones, but features such as automatic switching and some controls may not be available. To pair with a non Apple device, put the AirPods in the case, open the lid and hold the setup button until the light flashes white, then select them in the device's Bluetooth settings. If pairing fails, remove old pairings, restart Bluetooth and update device drivers. Windows users can see problems with hands free mode causing poor quality calls, which may need driver or setting changes.
+## Checking Accessibility and Sound Settings
+Open Settings, Accessibility, Audio and Visual and confirm the balance slider is centred and mono audio is off unless you need it. Check that headphone safety limits are not set too low. If noise control features do not work, check that the AirPods are properly fitted, tips are clean and the settings are selected. If calls sound muffled, test the microphone setting and clean the mesh.
+## Replacing Lost or Failing AirPods Properly
+If you lose an AirPod, use Find My to locate it. You can buy a single replacement in many regions, and you must set it up with the case. If the case fails, a replacement case also needs pairing. Consider the cost of service compared with buying a new set. Recycle old batteries responsibly. Avoid unofficial sellers whose products may be counterfeit, since fake AirPods can pair badly and may not support features. Check serial numbers on the Apple support website.
+=== how-to/how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update-device-care-sleeping-apps-adaptive-battery
+desc+: Settings guide included too.
+exc+: Clear steps and checks help you decide quickly whether to wait, tune settings or replace the battery.
+lead+: Clear steps show whether to wait, tune settings or replace the battery.
+## What Normal Battery Life Looks Like
+Battery life depends on screen time, signal strength, brightness, apps and age. A modern Galaxy phone usually lasts a full day with five to seven hours of screen time, and several days of standby loses only a few percent per night. Overnight drain of more than five to ten percent with the phone idle suggests a problem. Heavy gaming, video recording, navigation and hotspot use drain quickly. Cold weather also reduces capacity. Compare your usage to these patterns before assuming a fault.
+## Overnight Standby Test Step by Step
+Charge the phone to one hundred percent, note the time, turn on aeroplane mode if you want to test without network, and leave the phone alone overnight. In the morning, check the percentage and the battery usage screen. If the drop is small, the drain is from active use or network signal. If the drop is large even with aeroplane mode, an app or hardware fault is likely. Repeat the test in safe mode, which disables third party apps, to see whether an app is the cause. Safe mode is entered by holding the power button, then pressing and holding the power off option.
+## Apps That Often Cause Drain
+Social media apps that refresh in the background, location sharing apps, fitness trackers, weather widgets, messaging apps with large groups and games that run services can all drain power. Cleaner and booster apps often make things worse by running constantly. Pre installed apps you do not use can be disabled in Settings, Apps. Check which apps have permission to run in the background, and remove unneeded ones. Replace heavy apps with lighter versions, such as web versions or lite apps.
+## Charging Habits and Battery Protection
+Use the protect battery setting that limits charging to eighty or eighty five percent if you charge often, which extends battery lifespan. Avoid charging in hot places, avoid using the phone heavily while fast charging and use a quality charger and cable. Do not let the battery sit at zero for long. Partial charges are fine. Check that the charging port is clean, since lint can cause slow charging and false readings. Calibrate only rarely, since it does not repair worn cells.
+## Software Features That Help
+Enable the power saving mode when needed, use bedtime mode to reduce overnight activity and set routines that turn on battery saving features at certain times or places. Use dark mode and a simpler wallpaper. Turn off animations if you want to extend life slightly. Keep auto update on for system and apps so that battery fixes arrive. If a recent update caused problems, check the official community for reports and wait for a patch.
+## When to Use Service or Warranty
+If battery health is poor, the phone bulges, overheats or shuts down suddenly at high percentages, visit an authorised service centre. A swollen battery is dangerous, so stop using the phone and avoid charging it. Check whether the device is under warranty. Back up data before service. Use the diagnostics in Samsung Members to attach results when contacting support. Do not use unofficial battery replacements, which may be low quality.
+=== how-to/how-to-fix-excel-not-responding-crashing-freezing-large-file-slow-safe-mode-add-ins-repair
+desc+: Recovery steps included, along with practical habits for large files.
+exc+: Clear steps and checks help you find the slow part quickly and keep your workbooks stable.
+lead+: Clear steps help you find the slow part quickly and keep your work safe.
+## Recovering Unsaved Excel Work
+When Excel crashes, reopen it and look for the Document Recovery pane, which lists autosaved versions. Choose the most recent one and save it with a new name. If the pane does not appear, open File, Info, Manage Workbook, Recover Unsaved Workbooks and look in the folder. AutoSave for files stored in cloud storage keeps version history, which you can open from the file menu. Do not overwrite your last good version until you are sure the recovered file is correct. For more detail, see [[how-to:recover-unsaved-or-overwritten-word-excel-files-windows|recovering unsaved Office files]].
+## Tips for Faster Formulas
+Use tables and structured references rather than whole column references. Avoid volatile functions in large ranges. Use exact match lookups with sorted data where possible, or use modern lookup functions that are more efficient. Replace repeated calculations with helper columns. Use the sum and count functions with conditions instead of long chains of nested conditions. Avoid referencing other workbooks, and avoid array formulas that fill thousands of cells when a pivot table can do the job. After changes, test the calculation time again.
+## Pivot Tables, Charts and Conditional Formatting
+Pivot tables copy data into a cache, so many pivots based on the same data can bloat the file. Share one pivot cache among pivots by creating them from the same source. Limit the number of charts and the number of data points per chart. Conditional formatting applied to entire columns or with many rules slows scrolling. Use fewer rules and exact ranges, and remove duplicates. Check Manage Rules and delete rules you do not need.
+## Macros and Add-ins That Slow Excel
+Macros that run on every change or that use select and activate commands run slowly. Ask the author to turn off screen updating and automatic calculation during the macro, then turn them back on at the end. Remove add ins that you do not use, such as old data connectors and PDF tools. Disable add ins one by one to find the cause. Keep macros in a trusted location, and never enable macros from unknown sources, which can be a security risk.
+## Working With Shared and Cloud Workbooks
+Co authoring in the cloud can slow large files, because every change must sync. Reduce the number of simultaneous editors, avoid changing formatting while others edit and keep a backup copy offline. If the file is on a network drive, copy it locally, edit and copy it back, unless the file requires shared access. If conflicts occur, use version history to compare and restore the right version.
+## Hardware and System Tuning for Heavy Spreadsheets
+Use a solid state drive and enough memory. Close other programs. Make sure your printer driver is current. Set the power plan to high performance on laptops while plugged in. Keep Windows and Office updated. For computers with limited memory, close other workbooks and avoid opening very large files alongside many browser tabs. If you work with large data every day, consider a computer with more memory and a modern processor.
+=== how-to/how-to-fix-gmail-not-syncing-android-account-sync-off-auto-sync-battery-optimization-clear-cache
+exc+: Tests too.
+## Quick Troubleshooting Order
+Test on the web, check sync toggles, allow background use, free storage, clear cache, update apps, check sign in and finally re add the account. Change one thing at a time and test each time with a fresh email.
+=== how-to/how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix
+desc+: Fixes too.
+exc+: Tips too.
+## Quick Troubleshooting Order
+Charge, restart, update, forget, reset, clean and test elsewhere. Write down which step helped so you can repeat it next time. Keep the case closed when not in use, and carry it away from moisture and heat. If pairing keeps failing after every step, ask a service provider to test the battery and the case, since a faulty case can cause repeated disconnections that no setting can fix. Compare with a friend's iPhone to see whether the AirPods or your phone is at fault.
+## Everyday Care Habits
+Store AirPods in the case, wipe them weekly, avoid sweating on the charging contacts and avoid extreme temperatures. Charge the case regularly. These habits add years to their life.
+=== how-to/how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update-device-care-sleeping-apps-adaptive-battery
+desc+: Tips too.
+exc+: Tips too for quick results.
+## A One Week Plan
+Day one: note usage and restrict heavy apps. Day two: tune the screen and network settings. Day three: update apps and restart. Day four to five: observe without changes. Day six: run the standby test. Day seven: decide whether to reset settings or visit service. Writing down battery percentages each evening helps you see whether the fixes work. Keep notes short, and share them with support if needed. Patience matters because the system learns your usage over several days, and adaptive features improve gradually. Avoid changing many settings daily, which hides what helped.
+## Accessories and Environment
+Use a certified charger, avoid wireless chargers that run hot and keep the phone out of direct sun. A poor case that traps heat can raise temperature while charging. Remove the case when charging if the phone feels hot. Extreme cold also reduces capacity temporarily, so keep the phone in an inside pocket in winter.
+=== how-to/how-to-fix-excel-not-responding-crashing-freezing-large-file-slow-safe-mode-add-ins-repair
+desc+: Tips too.
+exc+: Tips too for faster files.
+## Habits That Keep Spreadsheets Healthy
+Use tables, keep raw data on one sheet and calculations on another, document assumptions, avoid merged cells in data ranges, avoid hardcoded numbers inside formulas and review file size monthly. Save versions with dates in the name, and archive old ones. Test big changes on a copy first. These habits make workbooks easier to audit and less likely to crash, and they save time when a colleague takes over the file. Teach teammates the same rules so that shared files remain stable.
+## Quick Checklist
+Wait, safe mode, add ins off, manual calculation, links broken, extra formats cleared, file repaired, Office repaired, memory checked and backups taken. Work through it in order and write down which step solved the issue.
+=== how-to/how-to-fix-gmail-not-syncing-android-account-sync-off-auto-sync-battery-optimization-clear-cache
+## Notes for Beginners
+Take screenshots of settings before changing them, so you can restore them. Restart the phone after major changes. Be patient for a few minutes after each step, since sync needs time to run.
+=== how-to/how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix
+## Notes for Families Sharing Devices
+If several family members have AirPods, label cases, forget unused pairings and keep serial numbers noted. This avoids accidental connections and helps with lost item searches.
+=== how-to/how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update-device-care-sleeping-apps-adaptive-battery
+## Notes on Power Saving Modes
+Maximum power saving limits performance and background activity heavily, so use it for emergencies only. Medium power saving is better for daily use. Combine with adaptive battery for the best balance, and review which apps are allowed to run when the mode is on.
+=== how-to/how-to-fix-excel-not-responding-crashing-freezing-large-file-slow-safe-mode-add-ins-repair
+## Notes for Teams Sharing Workbooks
+Agree on one owner for each workbook, document changes in a log sheet and avoid editing the same file offline in several copies. Merge carefully, and keep the latest version in a clearly named folder.
+=== how-to/how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix
+## When Travelling
+Carry a short charging cable, keep the case charged before trips, and avoid leaving AirPods in hot cars. If pairing fails abroad, forget and re pair them using the steps above.
+=== how-to/how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update-device-care-sleeping-apps-adaptive-battery
+## Final Advice
+Be patient, measure, restrict only what you must and replace the battery when health is poor.
+=== how-to/how-to-fix-excel-not-responding-crashing-freezing-large-file-slow-safe-mode-add-ins-repair
+## Final Advice
+Slim the workbook, keep calculation under control and back up regularly.
+=== how-to/how-to-fix-excel-not-responding-crashing-freezing-large-file-slow-safe-mode-add-ins-repair
+## Where to Get Help
+Ask in official forums with a sanitised sample file, describe the version, the steps and the error, and avoid sharing confidential data. A small example workbook helps others reproduce the problem.

@@ -181,8 +181,8 @@ def load(path):
         else:
             pid = next_id
             next_id += 1
-        mins = 360 + (pid - 982) * 4
-        when = f"2026-12-18T{mins // 60:02d}:{mins % 60:02d}:00.000Z"
+        mins = 360 + (pid - 1062) * 4
+        when = f"2026-12-19T{mins // 60:02d}:{mins % 60:02d}:00.000Z"
         faq = [{"title": q.strip(), "description": an.strip()}
                for q, an in (l.split(" :: ", 1) for l in faq_text.split("\n") if " :: " in l)]
         posts.append({

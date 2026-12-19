@@ -1,0 +1,281 @@
+=== how-to/how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup
+title: How to Fix Windows 11 Running Slow: High Disk, CPU and Memory Usage Diagnosed With Task Manager and Resource Monitor
+mt: Fix Windows 11 Running Slow: High Disk, CPU and Memory Usage
+md: Windows 11 slow or freezing? Find what uses disk, CPU and memory with Task Manager, then fix startup apps, updates, drivers, storage and power settings.
+kw: windows 11 slow, high disk usage, 100 percent cpu windows 11, task manager, resource monitor, fix slow pc, windows 11 performance
+tags: Windows 11; Performance; High Disk Usage; Task Manager; Troubleshooting; Slow PC
+alt: Four-stage diagnosis from Task Manager to finding the busy resource, fixing the cause and checking again
+badge: WINDOWS SLOW FIX
+t1: Fix Windows 11
+t2: Running Slow
+s1: Find the real bottleneck first, then fix apps, updates, storage or
+s2: drivers.
+card: Task Manager|Find|CPU|Disk|Memory
+card: Resource Mon|Detail|Files|Network|Handles
+card: Fixes|Apps|Drivers|Storage|Power
+dt: Diagnose Before You Tweak
+dsub: Measure, identify the busy resource, fix the cause and test again
+step: 1. Measure|Open Task Manager and|sort by usage|Check
+step: 2. Identify|Find the app or service|using resources|Cause
+step: 3. Fix|Update, remove or limit|the culprit|Repair
+step: 4. Verify|Reboot and compare the|numbers|Test
+take: Windows 11 slowdowns usually come from a few causes you can measure: startup load, a stuck update or scan, a failing or full disk and old drivers.
+desc: A slow Windows 11 computer is rarely mysterious once you measure it. This guide shows how to open Task Manager and Resource Monitor, read CPU, memory, disk, and network columns, identify whether the bottleneck is a startup app, a stuck update, antivirus scanning, indexing, a nearly full drive, a failing disk, or old drivers, and fix each cause with exact settings, commands, and safe cleanup steps, then check results and prevent the problem returning on laptops and desktops.
+exc: Random tweaks waste time and can make things worse. This article shows how to measure first, identify the busy resource, apply the right fix for startup load, updates, storage, memory, drivers and power plans, and verify the improvement, including signs that hardware such as a failing disk needs replacement.
+---
+To fix a **slow Windows 11** computer, open **Task Manager**, sort by **CPU, memory and disk**, find the **busy process**, then fix the cause: **disable startup apps**, finish **Windows Update or antivirus scans**, free **disk space**, update **drivers** and set a **balanced or high performance power plan**. Check the **drive health** if disk usage stays at **100 percent**.
+## Step 1: Measure With Task Manager
+Press Control, Shift and Escape. In the Processes tab, click the CPU, Memory and Disk headings to sort. Note which process is at the top and how high it stays. Spikes that end are normal, constant high use is the problem.
+| Column | What it means |
+| CPU above 80 percent | Heavy processing |
+| Memory above 85 percent | Not enough RAM |
+| Disk 100 percent | Storage bottleneck |
+## Step 2: Check Startup Apps
+Open the Startup apps tab and disable programs with high impact that you do not need at sign in. Startup inspectors can show hidden entries.
+## Step 3: Look for Updates and Scans
+Windows Update, Microsoft Defender and indexing can use resources after installation. Let them finish or fix them. See [[how-to:how-to-fix-windows-update-stuck-downloading-error-0x80070002-0x800f081f|stuck Windows Update]] and [[how-to:how-to-fix-windows-defender-offline-scan-stuck-high-cpu-antimalware|stuck Defender scans]].
+!fig Measure, identify, fix and verify.
+## Step 4: Free Disk Space
+Keep at least fifteen percent free. Open Settings, System, Storage, turn on Storage Sense and clean temporary files. Uninstall unused programs.
+## Step 5: Check Memory Pressure
+If memory is nearly full, close heavy browser tabs and apps. See [[how-to:fix-chrome-high-memory-usage-windows|Chrome memory usage]]. Consider more memory. See [[how-to:how-to-upgrade-laptop-ram-check-soldered-channels-xmp-jedec-compatibility|RAM upgrade checks]].
+## Step 6: Check Drive Health
+A drive stuck near 100 percent with slow response may be failing. Open Command Prompt as administrator and run a check, then review drive health in the manufacturer tool. See [[how-to:how-to-check-used-laptop-battery-ssd-health-before-buying-windows-mac|health checks for drives]].
+## Step 7: Update Drivers and Windows
+Update graphics, storage and chipset drivers from the manufacturer. Install pending Windows updates.
+## Step 8: Power Plan and Battery Saver
+Choose the balanced or best performance mode in Settings, System, Power. Battery saver reduces speed.
+## Step 9: Visual Effects
+Turn off transparency and animations in Accessibility and Personalisation for older machines.
+## Step 10: Scan for Malware
+Run a full scan. See [[apps:best-free-malware-rootkit-scanner-rescue-apps-windows-defender-emsisoft-kaspersky|malware scanners]].
+## Step 11: Check Resource Monitor
+Open Resource Monitor from Task Manager and look at the Disk tab to see which files are being read heavily.
+## Step 12: Reset or Reinstall as Last Resort
+Back up your files, then use Settings, System, Recovery to reset while keeping files.
+## Common Mistakes
+Disabling Windows services blindly, using registry cleaners and ignoring a full drive.
+## Prevention Tips
+Restart weekly, keep free space, limit startup apps and update drivers.
+## Related Guides
+See [[how-to:fix-file-explorer-slow-not-responding-windows-11|slow File Explorer]] and [[apps:best-free-system-monitor-tools-windows-linux|system monitors]].
+???
+Why is my disk at 100 percent? :: Often updates, scans or a failing or full drive.
+Is 80 percent RAM normal? :: Under load, but constant high use needs action.
+Should I use registry cleaners? :: No.
+Do SSDs slow down? :: When almost full or worn.
+Will reinstalling help? :: Sometimes, after backup.
+How do I find the cause? :: Task Manager and Resource Monitor.
+
+=== how-to/how-to-fix-microsoft-edge-not-opening-crashing-closes-immediately-windows-11-repair-reset-profile
+title: How to Fix Microsoft Edge Not Opening or Crashing on Windows 11: Repair, Reset the Profile and Clear Corrupt Data
+mt: Fix Microsoft Edge Not Opening or Crashing on Windows 11
+md: Edge not opening or crashing on Windows 11? Fix it with task cleanup, repair, a safe profile reset, extension checks, hardware acceleration and reinstall.
+kw: edge not opening, microsoft edge crashing windows 11, edge closes immediately, repair edge, reset edge profile, edge extension crash
+tags: Microsoft Edge; Windows 11; Browser Crash; Troubleshooting; Browser Repair; Profile Reset
+alt: Four-stage Edge repair from closing tasks to repairing, resetting the profile and reinstalling
+badge: EDGE FIX
+t1: Fix Edge Not Opening
+t2: or Crashing
+s1: Work from the safest fix to the strongest: tasks, repair, profile reset and
+s2: reinstall.
+card: Tasks|End|Edge|Restart|Quick
+card: Repair|Apps|Modify|Update|Safe
+card: Profile|Reset|Extensions|Sync|Clean
+dt: From Quick Fix to Clean Slate
+dsub: Close stuck tasks, repair, test a new profile and reinstall only if needed
+step: 1. Close|End stuck Edge tasks|and restart|Tasks
+step: 2. Repair|Use Installed apps to|repair Edge|Repair
+step: 3. Profile|Test with a new profile|and no add ons|Profile
+step: 4. Reinstall|Reinstall only if the|repair fails|Last
+take: Most Edge failures come from a stuck process, a corrupt profile, a bad extension or a graphics setting, and each has a safe fix.
+desc: When Microsoft Edge will not open, flashes and closes, or crashes on startup in Windows 11, the cause is usually a stuck background process, a corrupt profile, a faulty extension, a graphics acceleration problem, or a damaged installation. This guide gives a safe order of fixes: end tasks, restart, repair Edge from Installed apps, test a new profile, disable extensions and hardware acceleration, update drivers, scan for malware, and reinstall, while protecting your bookmarks and passwords with sync and backups.
+exc: Fix Edge without losing your data. This article walks from quick fixes to stronger ones, explains how to test a new profile, check extensions and graphics settings, repair or reinstall the browser, and back up bookmarks and passwords first so nothing important is lost.
+---
+If **Microsoft Edge** will not open on **Windows 11**, **end stuck msedge tasks**, **restart**, **repair Edge** in **Installed apps**, test with a **new profile** and **no extensions**, turn off **hardware acceleration**, **update drivers and Windows**, **scan for malware** and **reinstall** if needed. **Back up bookmarks and passwords** before resetting a profile.
+## Back Up First
+Export bookmarks and passwords if Edge opens at all. Otherwise copy the profile folder before resetting. See [[how-to:how-to-migrate-chrome-edge-passwords-to-bitwarden-keepassxc-safely|moving passwords safely]].
+## Step 1: End Stuck Tasks and Restart
+Open Task Manager, end every Microsoft Edge entry and try again. Restart Windows to clear locked files.
+| Symptom | Likely cause |
+| Flashes and closes | Profile or extension |
+| Never opens | Stuck process |
+| Crashes on a page | Graphics setting |
+## Step 2: Repair Edge
+Open Settings, Apps, Installed apps, choose Microsoft Edge, Modify and select Repair. This keeps your data.
+## Step 3: Start Without Extensions
+Launch with a private window or a new profile to test. If it works, an extension or profile issue is likely. See [[how-to:how-to-disable-annoying-ai-summaries-shopping-bloat-chrome-edge-browsers|Edge feature settings]].
+!fig Close tasks, repair, test profile and reinstall.
+## Step 4: Create a New Profile
+Create a fresh profile and sync your data. If the new profile works, the old one is corrupt.
+## Step 5: Turn Off Hardware Acceleration
+In Settings, System and performance, turn off graphics acceleration and restart.
+## Step 6: Clear Browsing Data
+Clear cached images and cookies if the browser opens briefly.
+## Step 7: Update Windows and Drivers
+Install Windows updates and update graphics drivers. See [[how-to:how-to-fix-windows-update-stuck-downloading-error-0x80070002-0x800f081f|Windows Update errors]].
+## Step 8: Scan for Malware and Hijackers
+See [[how-to:remove-browser-hijacker-search-engine-changes-chrome-edge|removing browser hijackers]].
+## Step 9: Check System Files
+Run the system file checker from an administrator terminal and repair the component store.
+## Step 10: Reinstall Edge
+Use the official installer to reinstall. Restart and sign in.
+## Step 11: Check Group Policy and Security Software
+Third party security tools or policies may block Edge. Check with your administrator.
+## Step 12: Use Another Browser Meanwhile
+Install a browser for urgent work. See [[how-to:fix-chrome-high-memory-usage-windows|Chrome troubleshooting]].
+## Common Mistakes
+Deleting folders without backup and installing unofficial builds.
+## Prevention Tips
+Keep sync on, update regularly and limit extensions.
+## Related Guides
+See [[how-to:how-to-fix-chrome-aw-snap-status-access-violation-out-of-memory-crashes|Chrome crashes]] and [[how-to:how-to-fix-windows-11-search-not-working-rebuild-index|Windows search repair]].
+???
+Will repair delete my data? :: No.
+Why does Edge close immediately? :: Corrupt profile or extension.
+Should I reinstall? :: Only after repair fails.
+Can I recover bookmarks? :: Yes from sync or the profile folder.
+Does hardware acceleration cause crashes? :: Sometimes.
+Is malware possible? :: Yes, scan.
+
+=== how-to/how-to-fix-chrome-sync-not-working-paused-sign-in-needed-bookmarks-passwords-not-syncing
+title: How to Fix Chrome Sync Not Working: Paused Sync, Sign In Needed and Bookmarks or Passwords Not Syncing Across Devices
+mt: Fix Chrome Sync Not Working: Paused, Passwords, Bookmarks
+md: Chrome sync paused or bookmarks and passwords not syncing? Fix sign in, sync settings, storage, passphrase and account issues across Android, iPhone and PC.
+kw: chrome sync not working, chrome sync paused, bookmarks not syncing, passwords not syncing chrome, chrome sync passphrase, reset chrome sync
+tags: Chrome Sync; Google Account; Bookmarks; Passwords; Browser; Troubleshooting
+alt: Four-stage Chrome sync repair from sign in check to settings, reset sync and verification
+badge: CHROME SYNC FIX
+t1: Fix Chrome Sync
+t2: Not Working
+s1: Check sign in, sync settings, passphrase and storage, then reset sync
+s2: safely.
+card: Sign in|Account|Paused|Verify|Basics
+card: Settings|Items|Bookmarks|Passwords|Tabs
+card: Reset|Clear|Sync data|Reconnect|Last
+dt: Getting Sync Moving Again
+dsub: Verify sign in, review sync items, check passphrase and reset if stuck
+step: 1. Sign in|Confirm the same account|on every device|Account
+step: 2. Settings|Turn on the items to|sync|Items
+step: 3. Passphrase|Enter or reset the sync|passphrase|Secure
+step: 4. Reset|Clear sync data and|reconnect|Fresh
+take: Most sync failures are paused sign in, a different account or a passphrase prompt, and a sync reset fixes most stubborn cases without losing data.
+desc: When Chrome sync stops, bookmarks, passwords, tabs, and settings stop matching across your phone and computers. This guide explains how to fix Chrome sync that is paused, shows sign in needed, or silently fails, covering the correct Google account, sync item settings, the sync passphrase, storage and quota, Google account security prompts, extensions, date and time errors, resetting sync from the Google dashboard, and verifying data on every device, with privacy notes about what sync stores and how to back up before changes.
+exc: Sync problems feel serious because they involve passwords and bookmarks. This article explains why sync pauses, how to check account and settings, how to handle passphrases and storage limits, how to reset sync safely after a backup and how to confirm that everything matches on each device.
+---
+To fix **Chrome sync**, confirm you are signed in with the **same Google account**, open **Sync and Google services**, press **Verify** if sync is **paused**, check that **bookmarks, passwords and tabs** are **turned on**, enter your **sync passphrase**, fix the **date and time**, and **reset sync** from the **Google dashboard** if it stays stuck. **Back up bookmarks and passwords** first.
+## What Chrome Sync Does
+Sync stores selected data in your Google account so it follows you across devices. It does not sync everything by default.
+| Item | Notes |
+| Bookmarks | Usually syncs |
+| Passwords | Needs sign in and may need passphrase |
+| Tabs | Recent tabs on other devices |
+## Step 1: Check the Account
+Open the profile menu and confirm the same account appears on each device.
+## Step 2: Fix Paused Sync
+If you see Sync paused, click it, sign in again and approve any prompts. Security changes can pause sync.
+## Step 3: Review Sync Settings
+Open Settings, You and Google, Sync and Google services, Manage what you sync, and check each item.
+!fig Check account, items, passphrase and reset.
+## Step 4: Enter the Passphrase
+If you set a sync passphrase, you must enter it on each device. If lost, resetting sync removes the passphrase.
+## Step 5: Check Date, Time and Network
+Wrong time breaks secure connections. See [[how-to:how-to-fix-windows-11-clock-time-sync-wrong-after-dual-boot-linux-rtc|clock problems]].
+## Step 6: Check Account Storage
+Full storage may affect some data. See [[how-to:how-to-free-up-google-account-storage-gmail-drive-photos-15gb|freeing Google storage]].
+## Step 7: Disable Extensions
+Test without extensions in case one interferes.
+## Step 8: Update Chrome
+Update to the latest version.
+## Step 9: Reset Sync
+Open the Google sync dashboard, use the reset option, then sign in again. Back up first.
+## Step 10: Use a Password Manager Too
+Passwords can be stored in a manager as a backup. See [[how-to:how-to-migrate-chrome-edge-passwords-to-bitwarden-keepassxc-safely|password migration]].
+## Step 11: Android and iPhone Notes
+Check that sync is allowed in the phone's account settings and that data saver does not block it.
+## Step 12: Security and Privacy
+Review which devices are signed in and remove old ones. See [[tech:passkeys-webauthn-fido2-cryptography-public-key-auth-explained|passkeys]].
+## Common Mistakes
+Using two accounts, ignoring paused prompts and resetting without backup.
+## Prevention Tips
+Keep the browser updated and review devices monthly.
+## Related Guides
+See [[how-to:fix-chrome-high-memory-usage-windows|Chrome memory usage]] and [[how-to:how-to-fix-chrome-aw-snap-status-access-violation-out-of-memory-crashes|Chrome crashes]].
+???
+Why is sync paused? :: Sign in or security prompt.
+Will reset delete my data? :: Server copy is cleared, local data stays.
+What is a passphrase? :: An extra encryption secret.
+Do passwords sync? :: If enabled.
+Why do tabs not appear? :: Tabs sync is off or delayed.
+Is sync safe? :: Use two step verification.
+
+=== how-to/how-to-fix-laptop-wont-turn-on-no-power-light-black-screen-power-reset-battery-charger-test
+title: How to Fix a Laptop That Will Not Turn On: No Power Light, Black Screen, Power Reset and Charger and Battery Tests
+mt: Fix a Laptop That Wont Turn On: Power Reset, Charger, Battery
+md: Laptop will not turn on or shows a black screen? Test the charger, do a power reset, check lights, RAM, display and battery, and know when repair is needed.
+kw: laptop wont turn on, laptop no power, laptop black screen, hard reset laptop, laptop charger test, laptop not charging, laptop power reset
+tags: Laptop; No Power; Black Screen; Power Reset; Charger; Hardware Troubleshooting
+alt: Four-stage laptop power diagnosis from charger and outlet to power reset, display check and hardware
+badge: LAPTOP WONT START
+t1: Laptop Will Not
+t2: Turn On
+s1: Test power first, reset the hardware, check the display and memory, then
+s2: decide on repair.
+card: Charger|Outlet|Cable|Light|Voltage
+card: Reset|Drain|Hold|Power|Boot
+card: Hardware|RAM|Display|Battery|Repair
+dt: Finding Where Power Stops
+dsub: Check the charger, drain residual power, test the display and inspect hardware
+step: 1. Power|Test the outlet, charger|and cable|Source
+step: 2. Reset|Remove power and hold|the button|Drain
+step: 3. Display|Check if it is on but|the screen is dark|Screen
+step: 4. Hardware|Reseat memory and check|the battery|Parts
+take: A laptop that appears dead is often a charger, a drained or faulty battery, a display problem or a power state that needs a hard reset.
+desc: A laptop that will not turn on can be a simple charger fault or a serious hardware failure, and the order of tests saves time and money. This guide covers checking the outlet, charger, cable, and indicator lights, doing a power drain reset, testing with and without the battery where possible, telling a dark screen from no power, trying an external monitor, reseating memory, listening for beeps and fans, checking liquid damage and swelling batteries safely, and deciding when to seek professional repair or data recovery.
+exc: Do the safest tests first. This article explains how to check power sources and chargers, perform a hard reset, tell no power from no display, test an external monitor, reseat memory carefully, recognise dangerous battery swelling and decide when repair or data recovery is the better choice.
+---
+If a **laptop will not turn on**, test the **outlet and charger**, check **indicator lights**, **unplug everything** and hold the **power button** for thirty seconds for a **hard reset**, try an **external monitor** to see if only the **display** is dead, **reseat memory** if you can and **stop if the battery is swollen**. Seek **repair or data recovery** if tests fail.
+## Safety First
+Do not use a laptop with a swollen battery, burning smell or liquid damage. Disconnect power and take it to a professional.
+## Step 1: Test the Power Source
+Try another outlet, a different cable and, if possible, a known good charger of the same rating. Check the connector for damage. Look at the charger's light.
+| Sign | Meaning |
+| Charger light off | Faulty charger or outlet |
+| Laptop light blinks | Possible error code |
+| No light at all | Power or board issue |
+## Step 2: Hard Reset
+Unplug the charger, remove the battery if it is removable, hold the power button for thirty seconds, reconnect only the charger and press power.
+## Step 3: Check Indicators and Sounds
+Listen for fans, beeps and drive sounds. A lit light with a dark screen suggests a display problem.
+!fig Charger, reset, display and hardware.
+## Step 4: Test an External Monitor
+Connect an external monitor. If it shows a picture, the laptop screen or its cable is faulty. See [[how-to:how-to-fix-hdmi-no-signal-black-screen-refresh-rate-edid-handshake|HDMI no signal fixes]].
+## Step 5: Try Brightness and Display Wake
+Press a key to wake it, and press the brightness keys.
+## Step 6: Disconnect Peripherals
+Remove USB drives, docks and cards that might block start.
+## Step 7: Reseat Memory
+If memory is removable, power off, remove the charger, reseat the modules and try again. See [[how-to:how-to-upgrade-laptop-ram-check-soldered-channels-xmp-jedec-compatibility|RAM compatibility]].
+## Step 8: Charging Problems
+If the laptop only works plugged in, the battery may be dead. See [[how-to:fix-laptop-plugged-in-not-charging-windows|laptop not charging]].
+## Step 9: Overheating and Dust
+Dust can cause shutdowns. See [[how-to:how-to-clean-laptop-keyboard-cooling-fans-thermal-paste-checklist|cleaning fans]].
+## Step 10: Software Causes
+If it powers on but fails to load Windows, use recovery. See [[how-to:how-to-fix-windows-11-automatic-repair-loop-startup-repair|startup repair]].
+## Step 11: Data Recovery
+If you need files, remove the drive and use an enclosure. See [[how-to:how-to-clone-nvme-ssd-to-larger-drive-without-reinstalling-windows|drive cloning]].
+## Step 12: When to Repair
+Dead boards, liquid damage and broken connectors need professionals.
+## Common Mistakes
+Using the wrong charger and opening a swollen battery.
+## Prevention Tips
+Use the original charger, keep vents clear and back up data.
+## Related Guides
+See [[how-to:how-to-fix-windows-11-wont-wake-from-sleep-black-screen|wake from sleep problems]] and [[how-to:how-to-check-used-laptop-battery-ssd-health-before-buying-windows-mac|battery and SSD health checks]].
+???
+Why is there no light? :: Power or board fault.
+What does a hard reset do? :: Clears stuck power states.
+Can a bad charger cause this? :: Yes.
+Is a swollen battery safe? :: No.
+Can I recover data? :: Often yes.
+When should I repair it? :: After tests fail.

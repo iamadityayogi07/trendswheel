@@ -1,0 +1,288 @@
+=== apps/best-free-field-data-collection-apps-odk-kobotoolbox-survey123-alternatives-offline-surveys
+title: Best Free Field Data Collection Apps: ODK, KoboToolbox and Other Offline Survey Tools for NGOs, Schools and Research
+mt: Best Free Field Data Collection Apps: ODK, KoboToolbox Offline
+md: Collect survey data offline on phones: ODK, KoboToolbox and alternatives compared for forms, GPS, photos, sync, data security, consent and training.
+kw: odk collect, kobotoolbox, offline survey app, field data collection, mobile survey tool, free data collection app, enumerator training
+tags: Data Collection; ODK; KoboToolbox; Offline Surveys; NGO Tools; Research
+alt: Four-stage survey flow from designing the form to offline collection, sync and data cleaning
+badge: FIELD DATA
+t1: Best Free Field Data
+t2: Collection Apps
+s1: Build a form once, collect offline on phones and sync clean data when
+s2: you reach a signal.
+card: KoboToolbox|Easy|Forms|Hosted|NGO
+card: ODK|Open|Collect|Server|Flex
+card: Alternatives|Simple|Forms|Sheets|Light
+dt: From Form to Clean Data
+dsub: Design the form, test, collect offline, sync, clean and export
+step: 1. Design|Build questions with|logic and limits|XLSForm
+step: 2. Test|Pilot with a few users|and fix errors|Pilot
+step: 3. Collect|Gather answers offline|with GPS and photos|Field
+step: 4. Sync|Upload, clean and export|the results|Data
+take: A well designed form and a short pilot prevent more data problems than any cleaning tool can fix later.
+desc: Surveys in villages, clinics, schools, and disaster zones often happen without reliable internet, and paper forms are slow and error prone. This guide compares free offline data collection tools, mainly ODK and KoboToolbox, with simpler alternatives, explaining how to design forms with skip logic and validation, collect GPS points and photos, sync data, protect personal information, obtain consent, train enumerators, manage devices and batteries, export to spreadsheets, and avoid common mistakes that damage data quality in real field projects.
+exc: Good field data starts with good forms. This article compares the main free tools by setup effort and features, explains form design, offline collection and syncing, covers privacy, consent and device management and gives training and quality control tips that help small teams collect reliable data.
+---
+**KoboToolbox** and **ODK** let teams build **forms**, collect **offline on phones** with **GPS, photos and validation**, then **sync** to a server and **export to spreadsheets**. Design **short forms with skip logic**, **pilot first**, protect **personal data**, obtain **consent**, manage **batteries and devices**, and train **enumerators** with a **simple guide**.
+## Why Digital Forms Beat Paper
+Digital forms prevent missing answers, enforce valid ranges, record time and location and remove manual data entry.
+| Need | Feature |
+| No internet | Offline mode |
+| Fewer errors | Validation and skip logic |
+| Evidence | Photos and GPS |
+## KoboToolbox
+Kobo offers a friendly form builder, a hosted server and a mobile collection app built on ODK standards. It suits humanitarian and research teams who want to start quickly.
+## ODK
+ODK is a family of open source tools: a form standard, a collection app and a central server. It gives control over hosting and customisation.
+## Designing the Form
+Write short questions, use clear options and add constraints and required fields. Use skip logic so enumerators see only relevant questions. Many teams design in a spreadsheet standard.
+!fig Design, test, collect offline and sync.
+## Languages and Translation
+Add translations so enumerators and respondents see their own language. Test the reading level.
+## Offline Collection
+Download the form while connected, collect without internet and send later. Keep devices charged and carry power banks.
+## GPS, Photos and Audio
+Capture location and photos with permission. Warn respondents about recording. Store files securely.
+## Consent and Ethics
+Explain the purpose, get consent before asking questions and let people refuse. Do not collect data you do not need. See [[tech:someone-got-your-aadhaar-number-misuse-lock-biometrics|why identity numbers need care]].
+## Data Security
+Encrypt forms or devices, use passcodes, limit server access and remove personal data when analysis does not need it. See [[apps:best-local-passwordless-ssh-agent-secret-service-apps-1password-keepassxc-bitwarden|password managers]].
+## Server Options
+Use a hosted server for simplicity or self host for control. See [[apps:best-self-hosted-forms-survey-booking-apps-cal-com-heyform-ohmyform|self hosted forms]] and [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## Training Enumerators
+Give a one page guide, practise with role plays, review the first submissions together and give feedback.
+## Quality Control
+Check completion times, duplicates, GPS outliers and missing values daily. Call back a sample of respondents.
+## Cleaning and Exporting
+Export to spreadsheets, remove test records and document changes. Keep raw files untouched.
+## Choosing Devices
+Cheap Android phones with good batteries work well. See [[apps:best-android-network-adb-wireless-control-apps-scrcpy-qtscrcpy|device management tools]].
+## A Worked Example
+A school health project pilots a form with five students, fixes unclear questions and then collects data from forty households offline.
+## Common Mistakes
+Long forms, no pilot and unprotected devices.
+## Related Guides
+See [[apps:best-free-it-asset-management-apps-snipe-it-inventree-glpi-snipeit-alternatives-small-office|asset tracking for devices]] and [[apps:best-open-source-qr-barcode-scanner-generator-apps-android-no-trackers|QR code tools]].
+???
+Can I collect data without internet? :: Yes, then sync later.
+Which tool is easiest? :: KoboToolbox.
+Is it free? :: The software is free; hosting limits may apply.
+Can I record GPS? :: Yes.
+How do I protect data? :: Encryption and access control.
+How long should a form be? :: As short as possible.
+
+=== apps/best-free-secrets-management-apps-sops-vault-infisical-env-files-developers-small-teams
+title: Best Free Secrets Management Apps for Developers: SOPS, Vault, Infisical and dotenv Alternatives for Small Teams
+mt: Best Free Secrets Management: SOPS, Vault, Infisical for Teams
+md: Stop leaking API keys: compare SOPS, Vault style tools, Infisical and encrypted env files for developers, with rotation, access control, CI and audit logs.
+kw: secrets management, sops encryption, vault alternative, infisical, env file security, api key leak, rotate secrets
+tags: Secrets Management; SOPS; Vault; Infisical; DevOps; Security
+alt: Four-stage secrets flow from storing keys to access control, injection into apps and rotation
+badge: SECRETS
+t1: Best Free Secrets
+t2: Management Apps
+s1: Keep API keys out of Git and chat with encrypted files, vaults and short
+s2: lived access.
+card: SOPS|Files|Git|Encrypt|Simple
+card: Vault|Server|Dynamic|Audit|Heavy
+card: Infisical|UI|Teams|Sync|Easy
+dt: From Leaked Keys to Controlled Secrets
+dsub: Store, restrict, inject into apps and rotate regularly
+step: 1. Store|Keep secrets encrypted|in one place|Vault
+step: 2. Control|Grant least privilege|access|Roles
+step: 3. Inject|Give apps secrets at|runtime only|Runtime
+step: 4. Rotate|Change keys on schedule|and after leaks|Rotate
+take: Never keep secrets in plain text in code, chats or shared files: encrypt them, limit access, inject them at runtime and rotate often.
+desc: Leaked passwords, tokens, and API keys in repositories, chats, and environment files cause many breaches, yet small teams often lack a clear system. This guide compares free secrets management options, including SOPS for encrypted files, Vault style servers, Infisical, and simple encrypted environment files, explaining encryption, access control, injection into applications and pipelines, audit logs, rotation, backups, and what to do after a leak, with practical migration steps for developers, freelancers, and small companies.
+exc: Secrets management protects the keys that protect everything else. This article compares practical free tools for small teams, explains storage, access and rotation, shows how to use them in local development and pipelines, covers leak response and gives a migration path away from plain text files.
+---
+**Secrets management** keeps **API keys, tokens and passwords** out of **code and chat**. **SOPS** encrypts files you can commit, **Vault** style servers issue **dynamic short lived credentials**, and **Infisical** offers a **friendly team interface**. Use **least privilege, injection at runtime, audit logs and rotation**, and respond to leaks by **revoking and rotating immediately**.
+## Why Plain Text Secrets Are Dangerous
+Secrets copied into repositories, tickets and chat messages are easy to leak and hard to remove. Bots scan public code for keys within minutes.
+| Place | Risk |
+| Git history | Permanent exposure |
+| Chat | Wide sharing |
+| Env files on laptops | Theft and backups |
+## SOPS
+SOPS encrypts the values in structured files while leaving keys readable, so diffs stay useful. It supports keys from cloud services and local key tools.
+## Vault Style Servers
+A secrets server stores secrets, enforces policies and can create short lived database or cloud credentials on demand. It adds power and operational complexity.
+## Infisical
+Infisical provides a dashboard, environments, folders, access roles, integrations and a command line to inject secrets. Self hosting is possible.
+!fig Store, control, inject and rotate.
+## Encrypted Env Files
+Small projects can use tools that encrypt env files with a key shared securely. This is better than plain text but needs key care. See [[apps:best-local-passwordless-ssh-agent-secret-service-apps-1password-keepassxc-bitwarden|password managers and key agents]].
+## Access Control
+Give each person and service only the secrets it needs. Separate development, staging and production.
+## Injection at Runtime
+Pass secrets as environment variables or mounted files at start time, never bake them into images. See [[tech:docker-image-layers-multi-stage-builds-explained|image layers and why secrets leak]].
+## Using Secrets in CI
+Store them in the pipeline's secret store and avoid printing them. See [[apps:best-self-hosted-ci-cd-apps-gitea-actions-woodpecker-drone-jenkins-forgejo-runners-compared|CI tools]].
+## Rotation
+Rotate on a schedule, when staff leave and after any suspected leak. Automate when possible.
+## Audit Logs
+Record who accessed which secret. Review unusual access. See [[apps:best-free-log-management-apps-grafana-loki-graylog-opensearch-goaccess-self-hosted-logs|log tools]].
+## Detecting Leaks
+Use scanners in pre commit hooks and pipelines to catch keys before they are pushed.
+## Responding to a Leak
+Revoke the key, create a new one, update services, check logs for misuse and clean history if needed, though assume exposure.
+## Backups and Recovery
+Back up encryption keys separately and test recovery.
+## Hashing Versus Encrypting
+Passwords for users should be hashed, not stored. See [[tech:argon2id-vs-bcrypt-scrypt-pbkdf2-memory-hard-password-hashing|password hashing]].
+## A Worked Example
+A freelancer moves API keys from a committed env file to SOPS, rotates exposed keys and adds a scanner to the pipeline.
+## Common Mistakes
+Sharing secrets in chat, long lived keys and no rotation.
+## Related Guides
+See [[tech:jwt-vs-server-side-sessions-web-authentication-explained|token based authentication]] and [[apps:best-free-api-testing-apps-postman-alternatives-bruno-hoppscotch-insomnia|API testing tools]].
+???
+Is an env file safe? :: Not if plain text and shared.
+Which tool is simplest? :: SOPS for files, Infisical for teams.
+Do I need Vault? :: Only for advanced needs.
+How often should I rotate? :: On a schedule and after leaks.
+Can scanners help? :: Yes.
+What if I leaked a key? :: Revoke and rotate immediately.
+
+=== apps/best-free-plant-identification-garden-apps-plantnet-inaturalist-seek-care-reminders-offline
+title: Best Free Plant Identification and Garden Apps: Pl@ntNet, iNaturalist, Seek and Care Reminder Tools That Actually Work
+mt: Best Free Plant Identification Apps: Pl@ntNet, iNaturalist, Seek
+md: Identify plants from photos for free: Pl@ntNet, iNaturalist and Seek compared for accuracy, offline use, privacy, toxic plant warnings and photo tips.
+kw: plant identification app, plantnet, inaturalist, seek app, free plant identifier, garden care reminders, poisonous plant identification
+tags: Plant Identification; Pl@ntNet; iNaturalist; Seek; Gardening; Nature Apps
+alt: Four-stage plant identification flow from taking photos to suggestions, checking traits and recording sightings
+badge: PLANT ID
+t1: Best Free Plant
+t2: Identification Apps
+s1: Photograph leaves, flowers and fruit, then confirm suggestions against
+s2: traits and local floras.
+card: Pl@ntNet|Plants|Photos|Crowd|Free
+card: iNaturalist|Wide|Experts|Records|Science
+card: Seek|Simple|Camera|Kids|Badges
+dt: Identifying a Plant Safely
+dsub: Photograph several parts, compare suggestions and confirm before touching or eating
+step: 1. Photograph|Take leaf, flower, fruit|and bark photos|Photos
+step: 2. Compare|Review suggestions and|features|Traits
+step: 3. Confirm|Check a flora or expert|opinion|Verify
+step: 4. Record|Save sightings and care|reminders|Notes
+take: Apps give good suggestions but not guarantees, so never eat or use a plant based only on an app result.
+desc: Identifying a plant from a photo is quick, but accuracy depends on the app, the photos, and your region. This guide compares free tools such as Pl@ntNet, iNaturalist, and Seek, explaining how they work, which parts of a plant to photograph, how to read confidence scores, how to confirm identification with traits and floras, why you must never eat or handle unknown plants based on an app alone, how to find toxic plants, privacy and location settings, offline options, and simple garden care reminders.
+exc: A photo can name a plant, but it cannot guarantee safety. This article compares free plant identification apps, explains how to take useful photos and verify results, covers toxic plant risks for children and pets, privacy and location choices and suggests simple routines for tracking plant care.
+---
+**Pl@ntNet**, **iNaturalist** and **Seek** identify plants from **photos**, using **image recognition** and community **observations**. Take **several photos of leaves, flowers, fruit and bark**, compare **suggestions with traits**, check **local floras or experts** and **never eat or use** a plant based only on an app. Protect **location privacy** and use **reminders** for care.
+## How Plant Recognition Works
+Models compare your photo with many labelled images and return likely species with scores. They work best when the plant is in the training data for your region.
+| Photo | Helps with |
+| Leaf | Shape and edges |
+| Flower | Species level |
+| Fruit | Confirmation |
+| Bark | Trees |
+## Pl@ntNet
+Pl@ntNet focuses on plants, supports organ selection and shows similar images. It is collaborative and free to use for basic identification.
+## iNaturalist
+iNaturalist includes plants, animals and fungi, with a community that confirms observations. It is great for learning and contributes to science.
+## Seek
+Seek identifies on the camera and does not require an account, which suits children and quick checks.
+!fig Photograph, compare, confirm and record.
+## Taking Better Photos
+Use daylight, fill the frame, keep the plant sharp and include scale. Photograph more than one part.
+## Reading Confidence
+High scores are not proof. Look at similar species and read descriptions. See [[tech:diffusion-models-image-generation-noise-denoising-latent-space-explained|how image models can be confidently wrong]].
+## Safety and Toxic Plants
+Many garden plants are poisonous to children and pets. If someone has eaten an unknown plant, contact a poison centre or doctor and take a photo of the plant. Never forage based on an app.
+## Offline Use
+Download regional data if offered, or photograph and identify later when connected.
+## Privacy and Location
+Observations may be public with location. Obscure sensitive locations for rare plants. See [[social:instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report|photo sharing safety]].
+## Care Reminders
+Use a simple reminder app or calendar for watering and feeding. See [[apps:best-habit-tracker-apps-android-streak-privacy|habit apps]].
+## Garden Planning
+Note sun, soil and water. Group plants with similar needs. Keep notes in a simple app. See [[apps:best-self-hosted-home-inventory-warranty-apps-homebox-grocy|inventory tools]].
+## Weather and Seasons
+Check forecasts before frost. See [[apps:best-privacy-focused-weather-apps-breezy-weather-open-meteo-no-location-tracking|weather apps]].
+## Teaching Kids
+Use Seek for walks, set rules about touching plants and discuss safety.
+## A Worked Example
+A gardener photographs leaves and flowers of an unknown shrub, compares two apps, finds it is toxic to pets and moves it.
+## Common Mistakes
+One blurry photo, trusting scores and eating wild plants.
+## Related Guides
+See [[apps:best-free-astronomy-stargazing-apps-stellarium-offline-sky-maps|stargazing apps]] and [[apps:best-offline-reference-knowledge-apps-android|offline reference apps]].
+???
+Which app is best? :: Pl@ntNet for plants, iNaturalist for community confirmation.
+Can I identify offline? :: Limited.
+Are results always right? :: No.
+Can I eat plants identified by an app? :: No.
+Is my location public? :: It can be, check settings.
+What photos help? :: Leaf, flower, fruit and bark.
+
+=== apps/best-free-eye-strain-screen-comfort-apps-night-light-f-lux-twilight-dark-mode-20-20-20-reminders
+title: Best Free Eye Strain and Screen Comfort Apps: Night Light, f.lux, Twilight and 20-20-20 Break Reminders Compared
+mt: Best Free Eye Strain Apps: Night Light, f.lux, Twilight, Breaks
+md: Reduce screen eye strain: night light, f.lux, Twilight and break reminder apps compared with settings for brightness, warmth, flicker and the 20-20-20 rule.
+kw: eye strain apps, f.lux, night light windows, twilight app, 20-20-20 rule, blue light filter, screen comfort settings
+tags: Eye Strain; Night Light; f.lux; Twilight; Digital Wellbeing; Screen Comfort
+alt: Four-stage screen comfort routine with brightness, colour warmth, break reminders and distance
+badge: SCREEN COMFORT
+t1: Best Free Eye Strain
+t2: and Comfort Apps
+s1: Adjust brightness, warmth and break habits so long screen days feel
+s2: less tiring.
+card: Night Light|Built in|Warm|Schedule|Easy
+card: f.lux|Desktop|Adaptive|Colour|Evening
+card: Reminders|Breaks|20-20-20|Blink|Habit
+dt: A Comfortable Screen Routine
+dsub: Set brightness, adjust warmth, take breaks and fix distance and light
+step: 1. Brightness|Match the screen to the|room light|Match
+step: 2. Warmth|Use warmer colour in the|evening|Colour
+step: 3. Breaks|Look away every twenty|minutes|20-20-20
+step: 4. Setup|Fix distance, height and|glare|Ergonomics
+take: Comfort comes mostly from brightness, breaks, distance and glare control, while blue light filters help evening comfort and sleep routines more than eyes.
+desc: Long hours on screens cause dry, tired, and aching eyes, but the right settings and habits make a real difference. This guide compares free comfort tools including built in night light modes, f.lux, Twilight on Android, dark mode, and break reminder apps, explains what blue light filters really do, how to match brightness to your room, why PWM flicker matters on some phones, how to use the 20-20-20 rule and blinking habits, and how to set up your desk, glare, and font size.
+exc: Eye comfort is a mix of settings and habits. This article explains which tools help and which claims are overstated, shows how to set brightness, warmth, dark mode and font size, offers reminder and break routines, covers desk setup and flicker and tells you when to see an eye doctor.
+---
+**Night light, f.lux and Twilight** warm the screen colour in the evening, **dark mode** can reduce glare in dim rooms, and **break reminders** support the **20-20-20 rule**: every twenty minutes look at something twenty feet away for twenty seconds. Match **brightness to the room**, reduce **glare**, adjust **distance and font size**, and see **an eye doctor** if symptoms persist.
+## What Causes Eye Strain
+Staring reduces blinking, close focus tires muscles, glare and high contrast make reading hard and poor posture adds neck pain.
+| Cause | Fix |
+| Bright screen in dark room | Lower brightness |
+| Dry eyes | Blink and breaks |
+| Glare | Reposition or filter |
+## Built In Night Light
+Windows, macOS, Android and iOS offer scheduled warm colour modes. Set sunset to sunrise schedules and adjust strength.
+## f.lux
+f.lux adjusts colour temperature on desktops according to time and location, with options for different activities.
+## Twilight and Android Filters
+Apps on Android apply a colour filter and dim below the minimum brightness. Check permissions and avoid apps with heavy ads.
+!fig Brightness, warmth, breaks and setup.
+## Do Blue Light Filters Help
+They may improve comfort in the evening and can make late use feel less stimulating, but evidence that they prevent eye damage or fix sleep alone is limited. Limit late screen use too. See [[social:doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide|screen time limits]].
+## Dark Mode
+Dark mode can reduce glare in dim rooms, but in bright rooms light mode may be easier to read. Choose by environment.
+## PWM Flicker
+Some screens dim by rapid flicker, which bothers sensitive people. See [[tech:high-frequency-pwm-dimming-vs-dc-dimming-eye-strain|PWM versus DC dimming]].
+## Break Reminders
+Use reminder apps for the 20-20-20 rule and posture. See [[apps:best-screen-time-app-blocker-focus-apps-android-digital-wellbeing|focus apps]] and [[apps:best-habit-tracker-apps-android-streak-privacy|habit trackers]].
+## Blinking and Dry Eyes
+Blink fully, use a humidifier if the air is dry and ask about lubricating drops.
+## Desk Setup
+Place the screen an arm's length away, slightly below eye level, and avoid windows behind or in front of the screen.
+## Font Size and Contrast
+Increase text size and contrast rather than squinting. Use zoom features.
+## Phones and Tablets
+Hold them further away and avoid reading in the dark with maximum brightness. See [[how-to:how-to-fix-iphone-battery-draining-overnight-background-refresh-5g-standby|battery and display settings]].
+## When to See a Doctor
+Persistent pain, headaches, double vision or sudden changes need a professional exam.
+## A Worked Example
+A programmer sets warm colour after sunset, lowers brightness, uses a break timer and moves the monitor, and notices less evening fatigue.
+## Common Mistakes
+Maximum brightness in dark rooms, no breaks and trusting miracle filters.
+## Related Guides
+See [[apps:best-offline-reference-knowledge-apps-android|offline reading apps]] and [[apps:best-free-touch-typing-tutor-apps-monkeytype-klavaro-tux-typing|typing tutors for posture]].
+???
+Do blue light filters protect eyes? :: Evidence is limited, they may improve comfort.
+What is the 20-20-20 rule? :: Every twenty minutes look twenty feet away for twenty seconds.
+Is dark mode better? :: Depends on room light.
+Can flicker cause headaches? :: For some people.
+Which app is best? :: Built in night light first.
+When should I see a doctor? :: For persistent symptoms.

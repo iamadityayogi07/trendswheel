@@ -1,0 +1,287 @@
+=== apps/best-free-photogrammetry-3d-scanning-apps-meshroom-colmap-polycam-openscan-phone-photos
+title: Best Free Photogrammetry and 3D Scanning Apps: Meshroom, COLMAP, RealityScan and Phone Photo Scanning Compared
+mt: Best Free Photogrammetry Apps: Meshroom, COLMAP, 3D Scanning
+md: Turn photos into 3D models for free: Meshroom, COLMAP and phone scanning apps compared for photo capture, GPU needs, mesh cleanup and export to Blender.
+kw: free photogrammetry software, meshroom, colmap, 3d scanning app, photos to 3d model, photogrammetry tutorial, 3d scan phone
+tags: Photogrammetry; 3D Scanning; Meshroom; COLMAP; Blender; 3D Printing
+alt: Four-stage photogrammetry flow from capturing overlapping photos to alignment, meshing and cleanup
+badge: PHOTOGRAMMETRY
+t1: Best Free Photogrammetry
+t2: and 3D Scan Apps
+s1: Capture overlapping photos, reconstruct a mesh and clean it for games,
+s2: printing or archives.
+card: Meshroom|Free|Desktop|GPU|Nodes
+card: COLMAP|Research|Accurate|CLI|Sparse
+card: Phone apps|Quick|Scan|Mobile|Easy
+dt: From Photos to a 3D Model
+dsub: Capture, align cameras, build the mesh, texture and clean it
+step: 1. Capture|Shoot overlapping photos|in even light|Photos
+step: 2. Align|Software finds camera|positions|Cameras
+step: 3. Mesh|Build a dense surface and|texture|Model
+step: 4. Clean|Trim, fix holes and|export|Export
+take: Good photos matter more than software, so shoot sharp overlapping images in soft light and then pick a tool that fits your computer.
+desc: Photogrammetry rebuilds a three dimensional model from many ordinary photos, and free tools now make it practical for hobbyists, artists, and makers. This guide compares Meshroom, COLMAP, phone scanning apps, and cleanup workflows in Blender, explaining how to photograph an object, what overlap and lighting you need, how much graphics memory each tool wants, how to fix holes and noise, how to scale and export for printing or games, and how to avoid failures with shiny, transparent, or featureless surfaces.
+exc: Great scans start before the software runs. This article explains how to capture photos, compares the main free tools by difficulty and hardware needs, walks through alignment, meshing and cleanup, covers exporting for printing and games and lists the surfaces and mistakes that usually ruin a scan.
+---
+**Photogrammetry** builds a **3D model from overlapping photos**. **Meshroom** gives a **node based desktop workflow**, **COLMAP** offers **accurate research grade reconstruction**, and **phone apps** make **quick scans**. Shoot **sharp photos with seventy percent overlap in soft light**, check **graphics memory needs**, clean the **mesh in Blender** and **export for printing or games**.
+## How Photogrammetry Works
+Software finds matching points across photos, calculates where each camera stood, builds a sparse and then dense cloud of points, creates a surface mesh and projects colours as a texture.
+| Stage | Output |
+| Feature matching | Camera positions |
+| Dense reconstruction | Point cloud |
+| Meshing | Surface |
+| Texturing | Coloured model |
+## Capturing Good Photos
+Use a fixed focal length, keep the object sharp, move around it in rings at two or three heights and overlap each photo by at least seventy percent. Aim for sixty to one hundred fifty images for a small object. Avoid moving the object between shots.
+## Lighting and Backgrounds
+Soft, even light such as an overcast day or a light tent prevents shadows that move. A textured background helps alignment, while a plain background can confuse it.
+## Meshroom
+Meshroom uses a graph of nodes that run from feature extraction to texturing. It is free and open source, and it works best with a graphics card that supports CUDA for dense steps.
+## COLMAP
+COLMAP produces precise camera poses and dense models, with a command line and a graphical interface. It suits research and advanced users, and is often paired with other tools for meshing.
+!fig Capture, align, mesh and clean.
+## Phone Scanning Apps
+Phone apps can scan small objects and rooms in minutes, with lower accuracy. Some use depth sensors, others use photos processed on a server or the device. Check privacy terms before uploading personal spaces.
+## Hardware Requirements
+Dense reconstruction wants a recent graphics card with at least four gigabytes of memory and plenty of system memory. Lower resolution images and fewer photos make it possible on modest machines.
+## Surfaces That Fail
+Shiny, transparent, reflective and plain white surfaces confuse matching. Spray with removable matte powder, add small markers, or choose a different object.
+## Cleanup in Blender
+Remove stray geometry, fill holes, smooth noise, reduce polygon count and fix scale. See [[apps:best-free-3d-cad-print-modeling-apps-blender-freecad-openscad|Blender and 3D modelling tools]].
+## Scale and Orientation
+Include a ruler or known distance in the photos and use it to scale the model. Align the model to the ground plane.
+## Exporting for Printing
+Make the mesh watertight, export as a standard mesh file and slice. See [[apps:best-free-3d-printing-slicer-apps-cura-prusaslicer-orcaslicer-settings-calibration|slicer apps]].
+## Using Models in Games
+Reduce polygons, bake textures into maps and set up levels of detail. See [[apps:best-free-game-engines-beginners-godot-defold-gdevelop-unity-alternatives-2d-3d|game engines]].
+## Storage and Backups
+Photos and models are large. Keep raw photos, back them up and delete temporary cache files. See [[apps:best-automated-backup-sync-tools-rclone-restic-kopia-windows-linux|backup tools]].
+## A Worked Example
+A maker photographs a clay figure on a turntable with ninety photos, processes them in Meshroom, cleans the mesh in Blender and prints a copy.
+## Common Mistakes
+Blurry photos, moving objects and too little overlap.
+## Related Guides
+See [[apps:best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda|electronics design apps]] and [[how-to:how-to-fix-android-camera-failed-busy-black-screen-cache-sensor-privacy|fixing camera problems]].
+???
+Can I scan with only a phone? :: Yes for small objects.
+Do I need a powerful computer? :: A decent graphics card helps.
+How many photos do I need? :: Sixty to one hundred fifty for small objects.
+Why does my scan have holes? :: Shiny or low texture surfaces.
+Which software is best? :: Meshroom for beginners.
+Can I print the result? :: Yes after cleanup.
+
+=== apps/best-free-circuit-simulator-apps-ltspice-falstad-ngspice-kicad-spice-learn-electronics
+title: Best Free Circuit Simulator Apps: LTspice, Falstad, ngspice and KiCad SPICE for Learning and Testing Electronics Designs
+mt: Best Free Circuit Simulators: LTspice, Falstad, ngspice, KiCad
+md: Compare free circuit simulators: LTspice, Falstad, ngspice and KiCad for beginners, transient and AC analysis, accuracy and avoiding simulation mistakes.
+kw: free circuit simulator, ltspice, falstad circuit simulator, ngspice, kicad simulation, spice tutorial, electronics simulation
+tags: Circuit Simulation; LTspice; Falstad; ngspice; KiCad; Electronics
+alt: Four-stage simulation flow from drawing the circuit to setting analysis, running and checking results
+badge: CIRCUIT SIMULATION
+t1: Best Free Circuit
+t2: Simulator Apps
+s1: Test circuits on screen before soldering with SPICE tools that match your
+s2: skill level.
+card: Falstad|Visual|Browser|Instant|Learn
+card: LTspice|Fast|Analog|Models|Popular
+card: ngspice|Open|Engine|Scripts|KiCad
+dt: Simulating Before Building
+dsub: Draw, choose an analysis, run and compare against hand calculations
+step: 1. Draw|Place parts and connect|nets|Schematic
+step: 2. Setup|Choose analysis type and|values|Analysis
+step: 3. Run|Simulate and plot voltages|and currents|Plots
+step: 4. Check|Compare with theory and|adjust|Verify
+take: Simulation catches design errors cheaply, but only if you understand the models and verify results with simple calculations.
+desc: Simulating a circuit before building it saves parts, time, and frustration. This guide compares free circuit simulators including Falstad's browser simulator, LTspice, ngspice, and KiCad's integrated SPICE, explaining how each works, what analyses they run such as transient, AC, and DC sweep, how to find and use component models, how to read plots, how to avoid convergence errors and unrealistic results, and how to move from learning circuits to validating real designs before ordering a board.
+exc: Simulation is a thinking tool, not magic. This article compares the main free simulators by learning curve and power, explains analysis types and models, shows how to troubleshoot errors, covers when simulation misleads you and gives a practical path from first circuits to board ready designs.
+---
+**Falstad** is a **visual browser simulator** for learning, **LTspice** is a **fast analog SPICE tool**, **ngspice** is an **open engine** used in **KiCad**, and each supports **transient, AC and DC analysis**. Start with **simple circuits**, use **correct models**, check results with **hand calculations** and fix **convergence errors** by adjusting **initial conditions and tolerances**.
+## Why Simulate First
+Simulation lets you test values, spot instability and explore what happens when parts vary, without burning components.
+| Goal | Tool |
+| Learn how circuits behave | Falstad |
+| Analog design | LTspice |
+| Open workflow | ngspice with KiCad |
+## Falstad Circuit Simulator
+It runs in a browser and animates current and voltage, which makes ideas visible. It is excellent for teaching but less suited to complex models.
+## LTspice
+LTspice is a fast, free simulator popular for power supplies and analog circuits, with a large library of models and examples. The interface is dated, but it is powerful.
+## ngspice and KiCad
+ngspice is the open source SPICE engine that KiCad uses to simulate schematics, so you can design and simulate in one environment. See [[apps:best-free-electronics-circuit-pcb-design-apps-kicad-librepcb-easyeda|KiCad and board design tools]].
+!fig Draw, set the analysis, run and verify.
+## Analysis Types
+Transient shows behaviour over time. AC sweeps frequency to show gain and phase. DC sweep varies a source. Operating point finds steady state.
+## Using Models
+Real parts need manufacturer models. Download them, import into your simulator and check the licence. Ideal models hide real limits.
+## Reading Plots
+Look at amplitude, timing, overshoot and ripple. Use cursors to measure values.
+## Convergence Errors
+Add small resistances, set initial conditions, relax tolerances or reduce time steps. Avoid ideal switches without limits.
+## Verifying With Hand Calculations
+Calculate the expected voltage divider output or time constant, then compare. If numbers differ, find out why.
+## Simulating Microcontroller Circuits
+Simulators rarely model code well. Simulate analog front ends and power, then test firmware on hardware.
+## Power Supply Examples
+Simulate a buck converter to see ripple and stability, but remember that layout and parasitics matter.
+## Noise and Tolerance
+Run Monte Carlo or worst case runs to see how part tolerances change results.
+## From Simulation to Board
+Simulation does not replace measurement. Build a prototype and measure.
+## Learning Path
+Start with resistors and capacitors, then diodes and transistors, then amplifiers and filters.
+## A Worked Example
+A student simulates an RC filter in Falstad, then LTspice, and measures the real circuit to see how component tolerance changes the cutoff.
+## Common Mistakes
+Trusting ideal models, ignoring layout effects and skipping verification.
+## Related Guides
+See [[apps:best-free-3d-cad-print-modeling-apps-blender-freecad-openscad|3D design tools]] and [[apps:best-free-code-editors-vs-code-alternatives|code editors]].
+???
+Which simulator is best for beginners? :: Falstad.
+Is LTspice free? :: Yes.
+Can KiCad simulate? :: Yes with ngspice.
+Why does my simulation not converge? :: Check initial conditions and tolerances.
+Can simulation replace testing? :: No.
+Do I need models? :: Yes for real parts.
+
+=== apps/best-free-retro-game-emulation-frontends-launchers-retroarch-playnite-heroic-legal-setup-guide
+title: Best Free Retro Game Emulation Frontends and Launchers: RetroArch, Playnite and Heroic Setup Guide With Legal Notes
+mt: Best Free Game Launchers: RetroArch, Playnite, Heroic Setup
+md: Organise your game library for free: RetroArch, Playnite and Heroic compared for emulation, controllers, shaders, saves and the legal basics of game files.
+kw: retroarch setup, playnite launcher, heroic games launcher, retro game emulator, game library manager, emulator frontend, controller setup
+tags: Emulation; RetroArch; Playnite; Heroic; Game Launcher; Controllers
+alt: Four-stage retro gaming setup from installing a frontend to adding cores, controllers and saves
+badge: GAME LIBRARY
+t1: Free Emulation Frontends
+t2: and Launchers
+s1: Bring emulators and game stores into one library with controllers, saves
+s2: and shaders configured.
+card: RetroArch|Cores|Shaders|Saves|Pad
+card: Playnite|Library|Windows|Plugins|Meta
+card: Heroic|Stores|Linux|Wine|Cloud
+dt: A Tidy Gaming Setup
+dsub: Install, add cores, map controllers, scan games and back up saves
+step: 1. Install|Choose a frontend for|your system|Setup
+step: 2. Add|Install cores or emulators|and scan games|Library
+step: 3. Control|Map a controller and|test buttons|Input
+step: 4. Protect|Back up saves and|settings|Backup
+take: A good frontend gives one library and one controller layout, but only use games and firmware that you own and are allowed to use.
+desc: Games spread across stores, folders, and emulators become hard to manage. This guide compares free tools that bring them together: RetroArch for emulation cores, shaders, and save states, Playnite for a unified library on Windows, and Heroic Games Launcher for stores and Wine on Linux and other systems. It explains installation, controller mapping, scanning, metadata, performance settings, cloud saves, backups, and the legal basics of games and firmware, so you can enjoy older titles safely and tidily.
+exc: A tidy library makes playing easier. This article explains each launcher's purpose, shows how to install cores and map controllers, how to organise metadata and saves, how to improve performance and visuals and explains the legal basics around game files and firmware so your setup stays safe.
+---
+**RetroArch** runs **emulation cores** with **shaders and save states**, **Playnite** builds a **single library** from stores and emulators on Windows, and **Heroic** launches **store games** on Linux and other systems. Install **cores**, map **controllers**, scan **your own game files**, set **video options** and **back up saves**. Use only **games and firmware you legally own**.
+## What a Frontend Does
+An emulator mimics old hardware. A frontend or launcher organises games, artwork and settings, and starts the right program.
+| Tool | Role |
+| RetroArch | Emulation cores |
+| Playnite | Library manager |
+| Heroic | Store launcher |
+## RetroArch
+RetroArch hosts many cores in one interface, with consistent settings, shaders, rewind, save states and netplay. It uses menus designed for controllers, which can confuse new users.
+## Playnite
+Playnite imports games from stores and emulators, shows covers and filters and launches them. Extensions add metadata and automation. See [[apps:best-free-game-engines-beginners-godot-defold-gdevelop-unity-alternatives-2d-3d|game engines]] for making your own games.
+## Heroic Games Launcher
+Heroic lets you install and run games from some stores on Linux and other systems, managing Wine layers and settings.
+!fig Install, add games, map controls and back up saves.
+## Cores and Emulators
+Choose cores that suit your computer, and note that accuracy and speed trade off. Update regularly.
+## Legal Basics
+Emulators are legal in many places, but copying games or firmware you do not own is not. Dump your own discs and cartridges if allowed, and avoid pirated downloads, which also carry malware risks.
+## Controllers
+Pair a controller, map buttons, set dead zones and save a profile for each system. See [[how-to:how-to-fix-bluetooth-audio-stutter-delay-android-developer-codecs|Bluetooth troubleshooting]].
+## Shaders and Video
+Use integer scaling, a suitable shader and vertical sync for smooth pictures. Avoid heavy shaders on weak devices.
+## Saves and Backups
+Back up save files and states regularly. See [[apps:best-open-source-cloud-sync-apps-android-syncthing-nextcloud|sync apps]].
+## Performance
+Lower resolution scaling, close background programs and use fast storage.
+## Handheld and Android
+Many handhelds use frontends. Check storage and controller support.
+## Safety Tips
+Download from official sites, verify files and keep software updated. See [[tech:digital-signatures-code-signing-explained|code signing]].
+## Organising Metadata
+Use consistent folder names, scan artwork and fix wrong matches.
+## A Worked Example
+A player installs RetroArch, adds cores for games they own, maps a controller and syncs saves to a second device.
+## Common Mistakes
+Using pirated files, ignoring backups and overloading shaders.
+## Related Guides
+See [[apps:best-free-system-monitor-tools-windows-linux|system monitors]] and [[tech:cloud-gaming-network-latency-architecture-geforce-now-xbox|cloud gaming latency]].
+???
+Is emulation legal? :: Usually yes, but game files must be your own.
+Which launcher is best? :: Playnite on Windows, Heroic for stores on Linux.
+Do I need a BIOS? :: Some systems do.
+Why is my controller wrong? :: Remap it in settings.
+How do I save progress? :: Use save files and states.
+Are downloads safe? :: Only from official sources.
+
+=== apps/best-free-diagram-as-code-apps-plantuml-mermaid-structurizr-graphviz-architecture-docs
+title: Best Free Diagram as Code Apps: PlantUML, Mermaid, Graphviz and Structurizr for Architecture Docs in Markdown and Git
+mt: Best Diagram as Code Apps: PlantUML, Mermaid, Graphviz
+md: Draw diagrams from text: PlantUML, Mermaid, Graphviz and Structurizr compared for flowcharts, sequence diagrams, Markdown and Git workflows and CI.
+kw: diagram as code, plantuml, mermaid diagrams, graphviz, structurizr, architecture diagrams, markdown diagrams
+tags: Diagram as Code; PlantUML; Mermaid; Graphviz; Documentation; Git
+alt: Four-stage diagram as code flow from text source to rendering, review and publishing in documentation
+badge: DIAGRAM AS CODE
+t1: Best Diagram as Code
+t2: Apps
+s1: Write diagrams as text, version them in Git and render them in
+s2: documentation.
+card: Mermaid|Markdown|Web|Simple|Docs
+card: PlantUML|UML|Java|Rich|Server
+card: Graphviz|Graphs|DOT|Layout|Auto
+dt: From Text to Diagram
+dsub: Write text, render it, review changes in Git and publish
+step: 1. Write|Describe nodes and links|in plain text|Source
+step: 2. Render|Generate SVG or PNG|automatically|Output
+step: 3. Review|Track changes in Git|pull requests|Review
+step: 4. Publish|Embed in docs and sites|with CI|Docs
+take: Text diagrams stay current because they live next to code, are reviewed like code and render the same everywhere.
+desc: Diagrams drawn in mouse based tools quickly go out of date, are hard to review, and cannot be compared in Git. Diagram as code solves this by describing flowcharts, sequence diagrams, and architecture views in plain text. This guide compares Mermaid, PlantUML, Graphviz, and Structurizr for syntax, supported diagram types, rendering options, editor and Markdown integration, themes, automation in continuous integration, accessibility, and limits, with examples of when each fits and tips for keeping diagrams readable and maintainable.
+exc: Text based diagrams make documentation easier to maintain. This article compares four popular tools, shows what each does best, explains rendering in editors, Git hosting and build pipelines, offers style and layout tips and describes a small workflow that keeps architecture diagrams accurate over time.
+---
+**Diagram as code** tools such as **Mermaid**, **PlantUML**, **Graphviz** and **Structurizr** let you describe **flowcharts, sequence diagrams and architecture views in text**. Store the source in **Git**, render to **SVG** in **docs or CI**, review changes in **pull requests** and keep diagrams **small and readable**. Choose by **diagram types, hosting and syntax comfort**.
+## Why Text Beats Drawing for Technical Diagrams
+Text diagrams are easy to diff, review and update, and they can be generated by scripts.
+| Tool | Strength |
+| Mermaid | Markdown friendly and simple |
+| PlantUML | Rich UML types |
+| Graphviz | Automatic graph layout |
+| Structurizr | Architecture models |
+## Mermaid
+Mermaid renders diagrams from fenced blocks in many Markdown editors and Git hosts. It handles flowcharts, sequence, state, entity and timeline diagrams with a simple syntax.
+## PlantUML
+PlantUML supports many UML diagram types and is widely used in enterprises. It needs a rendering engine, often a Java based tool or server.
+## Graphviz
+Graphviz uses the DOT language and computes layouts automatically. It excels at graphs, dependency maps and call trees.
+!fig Write text, render, review and publish.
+## Structurizr
+Structurizr describes software architecture with a model and multiple views, following the C4 approach, so one model produces consistent diagrams.
+## Editor Integration
+Use preview plugins in code editors. See [[apps:best-free-code-editors-vs-code-alternatives|code editors]] and [[apps:best-open-source-vector-graphics-diagram-apps-excalidraw-inkscape-drawio|drawing tools]] for diagrams that need free form layout.
+## Git Hosting and Docs Sites
+Many Git platforms and documentation tools render Mermaid directly. For others, generate images in a pipeline. See [[apps:best-self-hosted-ci-cd-apps-gitea-actions-woodpecker-drone-jenkins-forgejo-runners-compared|CI tools]].
+## Choosing Diagram Types
+Use sequence diagrams for interactions, flowcharts for decisions, entity diagrams for data and architecture views for systems. See [[tech:tls-handshake-certificate-chain-session-resumption-explained|a protocol sequence example]].
+## Style and Readability
+Limit each diagram to around a dozen elements, use consistent names and colours, and split complex systems into several views.
+## Accessibility
+Add titles and descriptions, avoid relying on colour alone and provide a text summary.
+## Automation
+Render diagrams on every commit and fail the build on syntax errors. Store generated images or render on demand.
+## Security and Privacy
+Avoid sending private diagrams to public render servers. Run a local renderer.
+## Limits
+Automatic layout may not match your preference, and very large diagrams become unreadable. Use manual tools for presentations.
+## A Worked Example
+A team keeps a Mermaid sequence diagram of a login flow in the repository and updates it with every change to the code.
+## Common Mistakes
+Huge diagrams, no ownership and using public servers for sensitive systems.
+## Related Guides
+See [[tech:git-internals-objects-blobs-trees-commits-refs-packfiles-explained|Git internals]] and [[tech:kubernetes-control-plane-api-server-etcd-scheduler-controllers-explained|Kubernetes architecture]].
+???
+Which is easiest? :: Mermaid.
+Which supports UML? :: PlantUML.
+Can I use them in Markdown? :: Yes, especially Mermaid.
+Is a server required? :: Not always.
+Do diagrams stay accurate? :: If updated with code.
+Can I export images? :: Yes SVG or PNG.

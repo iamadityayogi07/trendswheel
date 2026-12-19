@@ -1,0 +1,288 @@
+=== social/snapchat-memories-backup-my-eyes-only-passcode-lost-export-restore-guide
+title: Snapchat Memories Backup and My Eyes Only: How to Save, Export and Protect Snaps and What Happens If You Lose the Passcode
+mt: Snapchat Memories Backup and My Eyes Only Passcode Guide
+md: Protect Snapchat Memories: save and export snaps, understand storage limits and plans, use My Eyes Only safely and learn what a lost passcode means.
+kw: snapchat memories backup, my eyes only passcode lost, export snapchat memories, snapchat memories storage, snapchat memories not saving, download snapchat data, snapchat memories restore
+tags: Snapchat; Memories; My Eyes Only; Backup; Passcode; Privacy
+alt: Four-stage Snapchat Memories protection from saving snaps to exporting, private folder lock and recovery limits
+badge: SNAP MEMORIES
+t1: Snapchat Memories
+t2: Backup and Lock
+s1: Save, export and lock your private snaps, and know that a lost passcode
+s2: cannot be reset.
+card: Save|Memories|Cloud|Storage|Plan
+card: Export|Download|Data|Camera roll|Backup
+card: Lock|Eyes Only|Passcode|No reset|Risk
+dt: Protecting Your Memories
+dsub: Save to Memories, export a copy, lock sensitive snaps and keep the passcode
+step: 1. Save|Send snaps to Memories|automatically|Cloud
+step: 2. Export|Download copies to your|phone or computer|Backup
+step: 3. Lock|Move private snaps to My|Eyes Only|Privacy
+step: 4. Record|Store the passcode safely|in a manager|No reset
+take: Memories are your backup of snaps, but My Eyes Only has no passcode reset, so export and record your code before locking anything important.
+desc: Snapchat Memories stores your saved snaps in the cloud, and My Eyes Only adds a private, passcode protected space. Many users lose photos by forgetting that passcode, running out of storage, or deleting the app with the wrong settings. This guide explains how Memories saving works, how storage limits and paid plans affect you, how to export snaps and data, how to use My Eyes Only safely, what happens if you forget the passcode, and how to avoid scams that claim to recover locked snaps.
+exc: Losing years of Snapchat photos is avoidable. This article explains how Memories and My Eyes Only work, gives exact steps to save and export content, explains the passcode risk honestly and shows how to build a simple backup habit that protects both sentimental and sensitive snaps.
+---
+**Snapchat Memories** stores saved snaps in the **cloud**, with **storage limits** and optional **paid plans**. Use **settings, memories** to choose where snaps save, and **export** copies to your **camera roll** or use **my data** to download everything. **My Eyes Only** locks snaps behind a **passcode that cannot be reset**, so **record it safely** and **export** before locking.
+## What Memories Is
+Memories is your personal archive of snaps and stories you choose to save, separate from the camera roll. It syncs with your account.
+| Feature | Purpose |
+| Memories | Cloud archive of saved snaps |
+| Camera roll | Copy on your phone |
+| My Eyes Only | Locked private folder |
+| My Data | Account data export |
+## Saving Snaps to Memories
+Open settings, then memories, and choose save destination: memories, camera roll or both. Use both for safety.
+## Storage Limits
+Snapchat offers a limited free amount, with paid plans for more. Large libraries may exceed it. Check settings, memories, storage. See [[social:snapchat-cant-log-in-something-went-wrong-error-fix|login problems that block access]].
+## Exporting Memories
+Select snaps, tap the export icon and save them to the camera roll or share. For bulk, use the my data download from account settings, which provides a file with your memories.
+!fig Save, export, lock and keep the passcode safe.
+## Using My Eyes Only
+Select snaps, tap the lock, and create a passcode. These snaps move out of regular Memories and are encrypted with the passcode.
+## The Passcode Risk
+If you forget the passcode, Snapchat cannot reset it. You may have to reset the area, which deletes its contents. Record the code in a password manager.
+## Before Locking Anything
+Export copies of snaps you cannot lose. Test that exports open correctly.
+## What Happens When You Change Phones
+Memories sync through your account. My Eyes Only requires the passcode on the new device. Log in with two factor ready. See [[social:recover-hacked-snapchat-account-locked-guide|hacked account recovery]].
+## Deleting the App
+Memories remain in the cloud, but unsynced items and camera roll copies depend on your settings. Check sync status before deleting.
+## Privacy Settings
+Memories can be seen only by you. Review who can contact you and use ghost mode for location. See [[social:snapchat-ghost-mode-location-map-privacy-telemetry|ghost mode and location privacy]].
+## Family Safety
+Teens may save sensitive snaps. See [[social:snapchat-family-center-ghost-trail-bitmoji-ad-targeting-privacy|Family Center]].
+## Recovery Scams
+Anyone who offers to unlock My Eyes Only for a fee is a scammer.
+## Troubleshooting
+If Memories are not saving, check storage, network, app updates and sign in. Clear cache and try again.
+## A Worked Example
+A user exports sixty snaps to the camera roll, locks sensitive ones, saves the passcode in a manager and requests a data download once a year.
+## Common Mistakes
+Forgetting the passcode, relying on one copy and falling for recovery scams.
+## Related Guides
+See [[social:snapchat-streak-lost-restore-streak-fix-snapstreak-rules-explained|streak fixes]] and [[social:snapchat-my-ai-location-memories-cloud-privacy-lockdown|My AI and memories privacy]].
+???
+Where are Snapchat Memories stored? :: In the cloud linked to your account.
+Can I reset My Eyes Only? :: No, forgetting the passcode loses the contents.
+How do I export snaps? :: Use the export option or download my data.
+Is Memories free? :: Limited storage is free, more is paid.
+Do Memories sync to new phones? :: Yes through your account.
+Will uninstalling delete them? :: Not if synced to the cloud.
+
+=== social/messenger-end-to-end-encrypted-chats-pin-restore-secure-storage-lost-messages-guide
+title: Messenger End to End Encrypted Chats: Restore PIN, Secure Storage, Lost Messages and Device Limits Explained
+mt: Messenger End to End Encrypted Chats: PIN and Restore Guide
+md: Messenger chats are end to end encrypted by default. Learn how the restore PIN and secure storage work and how to recover messages on a new phone.
+kw: messenger end to end encryption, messenger restore pin, secure storage messenger, messenger encrypted chats lost, messenger new phone restore, messenger backup, encrypted chats facebook
+tags: Messenger; End to End Encryption; Restore PIN; Secure Storage; Backup; Privacy
+alt: Four-stage Messenger encrypted chat flow from default encryption to secure storage PIN and restore on a new device
+badge: MESSENGER E2EE
+t1: Messenger Encrypted
+t2: Chats and Restore PIN
+s1: Encrypted chats need a PIN or code to restore history on a new phone,
+s2: or messages are lost.
+card: Encrypted|Default|Private|Meta blind|Devices
+card: Storage|Secure|PIN|Cloud|Restore
+card: Limits|Features|Lost PIN|Devices|Media
+dt: Restoring Encrypted Chats
+dsub: Encrypt by default, protect a restore PIN and recover on a new device
+step: 1. Encrypt|Chats use end to end|encryption by default|Private
+step: 2. Back up|Secure storage keeps keys|protected by a PIN|Backup
+step: 3. Switch|Log in on a new phone|and enter the PIN|Restore
+step: 4. Check|Verify history and review|devices|Verify
+take: Encryption protects chats from Meta, but you must keep the restore PIN or you may lose encrypted history on a new phone.
+desc: Messenger now encrypts personal chats end to end by default, which improves privacy but changes how history is restored. This guide explains what end to end encryption means in Messenger, how secure storage and the restore PIN work, how to set up recovery and use a new phone, what happens if you forget the PIN, which features differ in encrypted chats, how devices and linked accounts are handled, and how to verify contacts and spot scams that ask for your PIN.
+exc: Encrypted chats are safer, yet they confuse people who switch phones. This article explains how the keys work, how to set up and test restoration, what to do when the PIN is lost and how to keep both privacy and access to your conversations.
+---
+**Messenger** encrypts personal chats **end to end**, so only you and the other person can read them. To keep history when you change phones, set up **secure storage** with a **restore PIN** or an **encryption key**. Without it, **old encrypted messages may not restore**. Keep the **PIN safe**, never share it, and **verify contacts** with safety codes if privacy matters.
+## What End to End Encryption Means
+Messages are scrambled on your device and unscrambled only on the recipient's device. Meta servers carry them but cannot read them. See [[social:whatsapp-end-to-end-encryption-key-verification-guide|key verification in WhatsApp]] for the same idea.
+| Item | Visible to Meta |
+| Message content | No |
+| Metadata such as time | Yes |
+| Backups with PIN | Encrypted |
+## Secure Storage
+Secure storage keeps an encrypted copy of your chat history that you can restore on a new device using a PIN, or a code stored in a trusted place such as your cloud account.
+## Setting Up the Restore PIN
+Open the chat or settings, privacy and safety, end to end encrypted chats, message storage. Choose a PIN of six digits or an alternative key option and confirm it.
+## Restoring on a New Phone
+Log in, open the prompt for encrypted chats and enter the PIN. History restores. If you skip, new messages work, but old ones do not appear.
+!fig Encrypt, secure storage, new device restore and verification.
+## What Happens If You Forget the PIN
+You may reset, which usually deletes the old encrypted history. Meta cannot recover it for you. Record the PIN safely.
+## Multiple Devices
+Encrypted chats can work across devices that you set up. Remove old devices you no longer use. See [[social:whatsapp-companion-mode-linked-devices-ip-session-hijack-defense|linked device risks]].
+## Feature Differences
+Some features, such as certain AI tools or older message search, may be limited in encrypted chats.
+## Disappearing Messages and Media
+Disappearing messages work, and screenshots can still happen. See [[social:whatsapp-view-once-screenshot-blocking-security-physics|screenshot limits]].
+## Verify Your Contact
+Open the chat details and compare safety codes in person or by another channel to detect interception.
+## Scams Asking for Your PIN
+Nobody from Meta will ask for the PIN. Attackers who learn it may restore your messages. Keep it private.
+## Account Security
+Use two factor authentication and a strong password. See [[social:facebook-two-factor-code-not-received-fix-recovery-options|two factor fixes]].
+## Reporting Abuse in Encrypted Chats
+You can report messages by forwarding them to Meta from your device, which shares them for review.
+## Troubleshooting Messages Not Loading
+Update the app, check network, confirm storage set up and restart. See [[social:messenger-cant-send-messages-stuck-sending-waiting-for-network-fix|Messenger sending problems]].
+## A Worked Example
+A user changes phones, logs in, enters the PIN and sees years of chats restored. Another user skips the PIN and starts with an empty history.
+## Common Mistakes
+Skipping the PIN, using a guessable PIN, sharing it and forgetting old devices.
+## Related Guides
+See [[social:meta-accounts-center-ad-preferences-inferred-interests-purge-guide|ad preference cleanup]] and [[social:apple-messages-contact-key-verification-imessage-pq3-security-guide|contact key verification]].
+???
+Are Messenger chats encrypted by default? :: Personal chats now are.
+Can Meta read them? :: Not message content.
+What if I lose the PIN? :: Old history may be lost.
+Can I use several devices? :: Yes, after setup.
+Do I need a PIN? :: Yes for restoring history.
+Can scams use my PIN? :: Yes, never share it.
+
+=== social/instagram-giveaway-scam-fake-brand-ambassador-collab-dm-scams-how-to-spot-report
+title: Instagram Giveaway and Brand Collab Scams: How Fake Ambassador DMs, Verification Fees and Prize Messages Work and How to Respond
+mt: Instagram Giveaway and Brand Collab Scams: How to Spot Them
+md: Spot fake Instagram giveaways, brand ambassador offers and prize messages: common scripts, red flags, what to do if you paid and how to report them.
+kw: instagram giveaway scam, fake brand ambassador instagram, instagram collab scam dm, instagram prize scam, verification fee scam, instagram phishing link, report instagram scam
+tags: Instagram; Scams; Giveaway; Brand Collab; Phishing; Fraud
+alt: Four-stage Instagram scam flow from fake offer to fee request, phishing link and account loss
+badge: IG SCAMS
+t1: Instagram Giveaway
+t2: and Collab Scams
+s1: Fake brands and prizes ask for fees, codes or logins, and real ones never
+s2: do.
+card: Hook|Prize|Collab|Verify|Urgency
+card: Ask|Fee|Code|Login|Address
+card: Loss|Money|Account|Data|Spread
+dt: How the Scam Works
+dsub: Lure with a prize, ask for something small and take over or drain
+step: 1. Lure|A message says you won or|a brand wants you|Hook
+step: 2. Ask|They request a fee, code|or login|Ask
+step: 3. Trap|A fake page steals your|details|Phish
+step: 4. Spread|Your account messages|your followers|Loss
+take: Genuine giveaways and brand deals never require fees, passwords or login codes, and urgency is the biggest warning sign.
+desc: Instagram creators and ordinary users receive messages claiming a prize or a paid brand ambassador role, and many lose money or accounts. This guide explains how giveaway scams, fake collabs, verification fee scams, and fake support messages work, the scripts and red flags to recognise, how scammers use hacked accounts of friends, how to check whether a brand or contest is real, what to do if you clicked a link, paid a fee, or shared a code, and how to report and secure your account.
+exc: Scammers target people who want growth and rewards. This article shows the common scripts, explains why they work, gives a verification routine for brands and giveaways, provides step by step recovery actions if you were caught and advice for creators who run genuine giveaways without looking like scammers.
+---
+**Instagram scams** use **fake giveaways**, **brand ambassador offers** and **verification messages** to get a **fee, login code or password**. Red flags include **urgency**, **requests for payment**, **links that ask you to log in** and **accounts with few posts**. Verify by **contacting the brand through its official site**. If caught, **change your password**, **turn on two factor**, **log out other devices** and **report**.
+## Common Scam Types
+Prizes you did not enter, ambassador roles with free products after a fee, verification badges for sale, copyright violation warnings with a login link and collab offers from large brands that arrive in message requests.
+| Scam | What they want |
+| Prize | Fee or address and card |
+| Ambassador | Shipping or deposit |
+| Verification | Payment or login |
+| Copyright notice | Password or code |
+## How Hacked Friends Spread Scams
+A hacked friend sends you a message about a contest or investment. It looks trustworthy, but a hijacked account is behind it. Confirm by contacting the friend another way. See [[social:recover-hacked-instagram-account-email-phone-changed-video-selfie|hacked account recovery]].
+## Typical Scripts
+You have been selected. Click the link to claim. Pay a small delivery fee. Send the code to confirm your identity. Your page violates copyright, appeal here.
+## Red Flags
+Urgency, grammar errors, unfamiliar sender, a link in the message, requests for money, codes or passwords, and promises that seem too good.
+!fig Lure, ask, trap and spread, with the checks that stop each step.
+## How to Check a Brand Offer
+Open the brand's official website, find its listed social accounts and contact details and compare the handle. Real brands use business email and contracts. Never use the contact details in the message.
+## How to Check a Giveaway
+Genuine giveaways name the host, rules, dates and winners on the host's own profile. Check comments and tagged posts.
+## Never Share Codes
+Login or verification codes protect your account. See [[social:instagram-two-factor-authentication-backup-codes-hacked-selfie-recovery|two factor and backup codes]].
+## If You Clicked a Link
+Close the page, do not enter details and clear the browser. If you entered your password, change it immediately, log out of all devices, review login activity and enable two factor.
+## If You Paid
+Contact your bank or payment app at once, report the scam through the official channel and file a cyber crime report. Keep screenshots. See [[social:pig-butchering-investment-romance-scam-warning-signs-recovery|scam recovery steps]].
+## Report and Block
+Report the message and the account in the app, block and delete the chat.
+## For Creators Running Real Giveaways
+State rules, pick winners publicly, announce from your own account and never ask winners for fees or codes. Warn followers that you never DM first about prizes.
+## Warning Your Followers
+If scammers impersonate you, post a notice and report the fake. See [[social:report-fake-account-impersonating-you-instagram-facebook-x-linkedin|impersonation reports]].
+## Teaching Teens and Parents
+Discuss scams and set accounts to restrict messages from strangers. See [[social:instagram-teen-accounts-dms-link-prefetch-ip-leak-defense|teen account settings]].
+## A Worked Example
+A small creator receives a message from a famous brand asking them to pay a shipping fee for a free hamper. They check the brand site, find no such programme and report the account.
+## Common Mistakes
+Trusting verified looking accounts, paying small fees and sharing codes.
+## Related Guides
+See [[social:facebook-marketplace-scams-upi-qr-verification-safety-audit|marketplace scam checks]] and [[social:detecting-fake-social-media-accounts-bot-farms-analysis|fake accounts]].
+???
+Do real giveaways ask for fees? :: No.
+Can brands DM me first? :: Sometimes, but verify through official channels.
+Should I send a verification code? :: Never.
+What if I paid? :: Contact your bank and report.
+Are verified accounts always safe? :: No, they can be hacked.
+How do I report? :: Use the report option in the message or profile.
+
+=== social/doomscrolling-screen-time-limits-social-apps-digital-wellbeing-focus-modes-guide
+title: Stop Doomscrolling: Screen Time Limits, Focus Modes and App Timers That Actually Work on Android and iPhone
+mt: Stop Doomscrolling: Screen Time Limits and Focus Modes
+md: Stop doomscrolling with built in tools: app timers, focus modes, grayscale, notification rules and habit changes for Android and iPhone users today.
+kw: stop doomscrolling, screen time limits, digital wellbeing android, focus mode iphone, app timer, reduce social media, notifications off
+tags: Doomscrolling; Screen Time; Digital Wellbeing; Focus Mode; Habits; Mental Health
+alt: Four-stage plan to reduce scrolling from measuring usage to timers, focus modes, notifications and habits
+badge: DOOMSCROLLING
+t1: Stop Doomscrolling
+t2: With Real Limits
+s1: Measure first, then use timers, focus modes and calmer notifications to
+s2: cut usage.
+card: Measure|Screen time|Pickups|Apps|Peaks
+card: Limit|Timers|Focus|Grayscale|Downtime
+card: Replace|Habits|Alarms|Books|Walks
+dt: Cutting Doomscrolling Step by Step
+dsub: Measure usage, set limits, quiet notifications and replace the habit
+step: 1. Measure|Check daily screen time|and pickups|Data
+step: 2. Limit|Set timers and downtime|for social apps|Caps
+step: 3. Quiet|Turn off most alerts and|use grayscale|Calm
+step: 4. Replace|Add offline routines for|evenings|Habit
+take: Willpower is unreliable, so combine friction, limits and replacement habits to make the scroll less automatic.
+desc: Doomscrolling means endlessly scrolling through upsetting or low value content, and feeds are designed to make it easy. This guide shows how to measure your real usage on Android and iPhone, set app timers and downtime, use focus modes, grayscale, and notification rules, move social apps off the home screen, build replacement habits, use app limits for families, and understand why feeds hook us. It is practical rather than moral, with steps you can try in a single evening.
+exc: Most people fail because they rely on willpower alone. This article gives a layered plan: measurement, friction, limits, calmer notifications and healthier replacements, with exact settings for both platforms and advice for parents and students, plus signs that you may need extra support.
+---
+To reduce **doomscrolling**, check **screen time** to see real use, set **app timers and downtime** for social apps, use **focus modes** to silence alerts, try **grayscale** and **move apps off the home screen**. Replace the habit with an **alternative routine**, and use a **charger away from the bed**. Combine **friction and limits**, because **willpower alone** rarely works against designed feeds.
+## Why It Happens
+Infinite feeds, variable rewards, autoplay and notifications keep attention. News and conflict content can feel urgent, so we keep checking.
+| Hook | Counter |
+| Infinite scroll | Timers and breaks |
+| Notifications | Focus modes |
+| Autoplay | Turn off autoplay |
+| Colourful icons | Grayscale |
+## Step 1: Measure
+On Android open digital wellbeing, and on iPhone open screen time. Note the daily average, pickups and top apps. Be honest about numbers.
+## Step 2: Set Timers
+Choose a daily limit for each social app, such as thirty minutes. The app pauses when time is up and you can ignore it, so choose a passcode held by a friend or use a stricter tool. See [[apps:best-screen-time-app-blocker-focus-apps-android-digital-wellbeing|screen time blocker apps]].
+## Step 3: Downtime and Bedtime
+Schedule downtime in the evening, allowing calls and a few apps. Use bedtime mode to dim and silence the phone.
+!fig Measure, limit, quiet and replace.
+## Step 4: Focus Modes
+Create focus modes for work, study and sleep that allow only needed apps and contacts.
+## Step 5: Notifications
+Turn off all social notifications except messages from close contacts. Batch notifications into a daily summary.
+## Step 6: Add Friction
+Log out after each use, remove apps from the home screen, delete and use the browser instead, or set a long password.
+## Step 7: Grayscale
+Switch the display to grayscale to make feeds less rewarding, either always or at night.
+## Step 8: Change the Environment
+Charge the phone outside the bedroom, keep it in another room while working and use an alarm clock.
+## Step 9: Replace the Habit
+Decide what you will do when you feel the urge: read a few pages, stretch, walk, call a friend or write. Keep a book where you used to keep the phone.
+## Step 10: Curate Feeds
+Unfollow accounts that upset you, mute keywords, and reset recommendations. See [[social:youtube-watch-history-algorithmic-recommendation-reset|resetting recommendations]].
+## News Without Doom
+Choose a short, scheduled news time, use summaries and reputable sources, and avoid late night news.
+## Parents, Teens and Students
+Set shared family limits and talk about why. See [[social:kids-social-media-safety-age-limits-parental-controls-instagram-youtube-snapchat-whatsapp-|kids social media safety]].
+## When It Is More Than Habit
+If scrolling affects sleep, mood, work or relationships, talk to someone you trust or a professional.
+## A Worked Example
+A student sets a thirty minute Instagram limit, moves apps off the home screen, charges the phone in the hall and replaces late scrolling with reading. Screen time drops by a third in two weeks.
+## Common Mistakes
+Setting limits too strict, ignoring the prompts and replacing one feed with another.
+## Related Guides
+See [[social:how-to-protect-your-privacy-on-social-media-2026|privacy basics]] and [[social:phone-microphone-listening-myths-vs-real-ad-tracking-algorithms|why ads feel personal]].
+???
+Do app timers work? :: Yes, if hard to dismiss.
+Does grayscale help? :: Many people find it helps.
+Should I delete social apps? :: It can help, or use friction instead.
+What about work use? :: Use focus modes by profile.
+How long until it works? :: A couple of weeks.
+Is it addiction? :: It can be habit forming, seek help if severe.

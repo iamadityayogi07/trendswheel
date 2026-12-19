@@ -1,0 +1,302 @@
+=== tech/leo-satellite-internet-starlink-latency-handoff-ground-stations-explained
+title: How LEO Satellite Internet Works: Starlink Latency, Handoffs, Ground Stations and Why Weather Matters
+mt: How LEO Satellite Internet Works: Starlink Latency Explained
+md: Why low earth orbit satellite internet has lower latency: orbit height, handoffs, phased array dishes, ground stations, laser links and weather effects.
+kw: leo satellite internet explained, starlink latency, geostationary vs leo, satellite handoff, phased array dish, ground station gateway, rain fade
+tags: Satellite Internet; Starlink; LEO; Latency; Networking; Broadband
+alt: Four-stage LEO satellite link from user dish to satellite, ground station gateway and the internet
+badge: LEO INTERNET
+t1: LEO Satellite Internet
+t2: Explained
+s1: Fast moving low satellites give low latency but need constant handoffs
+s2: and many ground stations.
+card: Orbit|550 km|Low delay|Fast|Many sats
+card: Dish|Phased array|Steers|Tracks|No motors
+card: Gateway|Ground|Fibre|Backhaul|Capacity
+dt: How a LEO Link Works
+dsub: Dish to satellite to gateway to the internet, with constant handoffs
+step: 1. Dish|A phased array dish tracks|a moving satellite|Beam
+step: 2. Satellite|Relays traffic to a|gateway or neighbour|Relay
+step: 3. Gateway|Ground station connects to|fibre|Backhaul
+step: 4. Handoff|The dish switches to the|next satellite|Switch
+take: Low orbits cut round trip delay to tens of milliseconds, but the system depends on many satellites, ground stations and clear skies.
+desc: Satellite internet used to mean slow, laggy connections, yet low earth orbit constellations now deliver video calls and gaming in places without fibre. This guide explains why orbit height controls latency, how phased array dishes track fast moving satellites, how handoffs, gateways and laser links route traffic, what limits speed and capacity, how rain, trees, and heat affect the link, how it compares with geostationary and mobile networks, and the practical setup tips that improve reliability in rural areas.
+exc: Low orbit satellite internet changes what is possible in remote areas, but it has quirks. This article explains the physics of delay, the hardware and routing involved, the causes of dropouts and slow evenings, and practical setup advice on dish placement, power, Wi-Fi and plan choice for homes, farms and travellers.
+---
+**LEO satellite internet** uses thousands of satellites about **five hundred fifty kilometres** above Earth, so the signal round trip takes **tens of milliseconds** instead of the **six hundred or more** of old **geostationary** systems. A **phased array dish** tracks satellites electronically, and the network **hands off** your connection every few minutes. Traffic goes to a **ground station gateway** or across **laser links**. **Obstructions and heavy rain** reduce reliability.
+## Why Orbit Height Controls Latency
+Radio signals travel at the speed of light. A geostationary satellite sits about thirty six thousand kilometres up, so a round trip through it covers roughly a hundred and forty thousand kilometres, adding about half a second. A low orbit satellite is sixty times closer, so the same path adds only a few milliseconds.
+| Orbit | Height | Typical round trip |
+| Geostationary | 35,786 km | 600 ms or more |
+| Medium | 8,000 km | 100 to 150 ms |
+| Low earth | 550 km | 25 to 60 ms |
+## Why So Many Satellites
+Low satellites move fast, crossing the sky in minutes and covering a small area. A constellation of thousands keeps several above you at any moment. More satellites mean more capacity and shorter outages.
+## The Phased Array Dish
+The flat dish contains many small antenna elements. By adjusting the timing of each, it steers a beam electronically toward a satellite without moving parts. It must see a wide patch of clear sky.
+!fig Dish tracks satellite, relay to gateway, fibre to the internet, handoff.
+## Handoffs
+Every few minutes, the dish switches to a satellite with better position. The network schedules handoffs to avoid interruption, but tiny glitches can show as ping spikes in games and calls.
+## Ground Stations and Gateways
+Satellites that are in view of a gateway relay traffic down to it, and the gateway connects to fibre. Coverage depends on gateways near you. In areas far from any gateway, satellites use laser links to pass traffic across the network until a gateway is reachable.
+## Laser Links
+Optical links between satellites carry data at light speed in a vacuum, which is faster than fibre. They help ocean and polar coverage and can reduce long distance latency.
+## Capacity and Congestion
+Each satellite beam shares capacity among users in a cell. Evening peaks cause slower speeds in busy regions, and operators limit new sign ups or sell tiers with priority.
+## Weather and Rain Fade
+Heavy rain and wet snow absorb the signal, causing slowdowns or short outages. Snow on the dish can block it, so some dishes heat themselves. Clouds alone have little effect.
+## Obstructions
+Trees, roofs and poles interrupt the link, and a few seconds of blockage appears as dropouts. Use the app's obstruction map to find a clear spot, ideally on a pole or roof with a wide view of the sky.
+## Power and Heat
+The dish and router use tens to over a hundred watts. In hot climates, shade and airflow help avoid thermal limits. Plan a stable power supply or a battery for outages.
+## Wi-Fi and Router Placement
+The satellite router is the weak point in many homes. Place it centrally, use Ethernet for fixed devices and add a mesh system for large houses. See [[how-to:how-to-secure-home-wifi-router-guest-iot-vlan-isolation-firewall|home network security]].
+## Gaming and Video Calls
+Latency is acceptable for most games and calls, but jitter and handoff spikes can bother competitive players. See [[how-to:how-to-stop-router-bufferbloat-fix-gaming-ping-spikes-sqm|bufferbloat fixes]].
+## Compared With Fibre, 5G and Geostationary
+Fibre has the lowest latency and highest reliability. 5G fixed wireless is fast where towers exist. LEO fills gaps where neither is available. Geostationary suits broadcast and basic access. See [[tech:5g-sa-vs-nsa-india-jio-airtel-architecture-explained|5G architecture in India]].
+## Direct to Phone Satellites
+Newer systems connect directly to ordinary phones for texts and emergency messages. See [[tech:satellite-sos-connectivity-smartphones-3gpp-ntn-explained|satellite SOS on phones]].
+## Choosing a Plan and Setup
+Check regulatory approval and coverage for your location, compare plans for data and priority, install on a clear mount and test speeds at different hours.
+## A Worked Example
+A farm with no fibre mounts a dish on a pole above trees, runs a cable to a router indoors and sees latency near forty milliseconds, with brief dropouts during storms.
+## Common Mistakes
+Placing the dish near trees, underpowering it, using weak Wi-Fi and expecting unlimited peak speeds.
+## Related Guides
+See [[tech:wifi-beamforming-mu-mimo-ofdma-explained|Wi-Fi beamforming]] and [[how-to:how-to-check-fiber-ont-router-optical-signal-power-rx-dbm-fix-los|fibre signal checks]].
+???
+Why is LEO faster than old satellite internet? :: The satellites are much closer.
+Does weather affect it? :: Heavy rain and snow can.
+Why are there dropouts? :: Obstructions and handoffs.
+Can I game on it? :: Yes, with some jitter.
+Is it as good as fibre? :: No.
+Do I need a clear sky? :: Yes, a wide view.
+
+=== tech/haptic-feedback-linear-resonant-actuator-vs-eccentric-motor-taptic-vibration-explained
+title: How Phone Haptics Work: Linear Resonant Actuators, Eccentric Motors, Waveforms and Why Some Phones Feel Cheap
+mt: How Phone Haptics Work: LRA vs ERM Vibration Motors
+md: Why some phones feel crisp and others buzz: linear resonant actuators vs eccentric motors, waveform control, haptic engines, resonance and settings.
+kw: phone haptics explained, linear resonant actuator, eccentric rotating mass motor, haptic engine, vibration motor, taptic engine, keyboard haptic feedback
+tags: Haptics; Vibration Motor; LRA; Smartphone Hardware; Touch Feedback; Mobile
+alt: Four-stage haptic chain from software event to driver chip, actuator movement and felt tap
+badge: HAPTICS
+t1: How Phone Haptics
+t2: Work
+s1: A driver chip moves a small mass to create a crisp tap you can feel
+s2: and a buzz you cannot ignore.
+card: ERM|Spinning|Buzzy|Slow|Cheap
+card: LRA|Linear|Crisp|Fast|Tuned
+card: Driver|Waveform|Braking|Control|Custom
+dt: From Event to Feeling
+dsub: Software triggers a waveform, the driver moves a mass and you feel a tap
+step: 1. Event|An app or system calls|a haptic effect|Trigger
+step: 2. Driver|A chip shapes the drive|waveform|Signal
+step: 3. Move|The actuator accelerates|and brakes a mass|Motion
+step: 4. Feel|Your finger senses a short|crisp tap|Touch
+take: Quality haptics come from a fast linear actuator, a good driver with braking and well designed waveforms, not just a stronger motor.
+desc: A good vibration feels like a crisp tap, while a poor one feels like a loose buzz, and the difference comes from hardware and software. This guide explains eccentric rotating mass motors and linear resonant actuators, how driver chips shape waveforms and brake the mass, what resonance frequency means, how haptic engines support custom patterns, how keyboards, games, and wearables use feedback, why some phones feel cheap, and which settings and repairs improve vibration strength and quality on Android and iPhone.
+exc: Haptics are easy to overlook until they feel wrong. This article explains the two main actuator types, how drivers and software design effects, what makes a tap crisp, how to adjust settings, and what to check when vibration is weak, loud or missing after a drop or water exposure.
+---
+**Haptic feedback** comes from an actuator that moves a small mass. An **eccentric rotating mass motor** spins an off centre weight and feels **buzzy and slow to start**. A **linear resonant actuator** moves a mass back and forth at its **resonance frequency**, giving **crisp, short taps**. A **driver chip** shapes the **waveform** and **brakes** the motion, and software decides which effect plays. Quality depends on **actuator, driver and tuning**.
+## What Haptics Are For
+Haptics confirm touches, signal notifications, simulate buttons and add feel to games and typing. Good feedback reduces errors and makes interfaces more satisfying.
+| Use | Example |
+| Confirmation | Keyboard tap |
+| Alert | Message pattern |
+| Texture | Game surface |
+| Accessibility | Navigation cues |
+## Eccentric Rotating Mass Motors
+An ERM is a small motor with an unbalanced weight. As it spins, the imbalance shakes the device. It needs time to spin up and slow down, so effects feel long and buzzy. It is cheap and simple.
+## Linear Resonant Actuators
+An LRA has a magnet and a coil that move a mass along a line on a spring. It responds in milliseconds and can start and stop quickly, giving a tight tap. It works best near its resonance frequency.
+## Resonance
+Every spring and mass pair has a natural frequency where small drive produces large motion. LRAs are driven at that frequency for efficiency, and the exact value varies with temperature and mounting, so good drivers track it.
+!fig Software event, driver waveform, actuator motion and the felt tap.
+## The Driver Chip
+The driver converts commands into current. It can overdrive at the start to accelerate quickly, then apply reverse drive to brake, which creates the crisp stop that makes taps feel clean. Without braking, the mass keeps ringing.
+## Waveforms and Effects
+Designers create waveforms for clicks, ticks, thumps and ramps. Haptic engines store libraries of effects that apps can call. Custom patterns need higher level interfaces. See [[tech:capacitive-touchscreens-how-phones-detect-touch-mutual-self-capacitance-explained|how touchscreens sense touch]].
+## Placement and Mass
+Larger actuators and heavier masses produce stronger sensations. The actuator must be mounted firmly, and the phone's weight and case change the feel. A loose mount sounds rattly.
+## Haptics in Keyboards
+Keyboard taps are short, and tuning affects typing speed and comfort. See [[how-to:how-to-fix-android-keyboard-lag-voice-typing-offline-language-pack|keyboard problems]] if input feels delayed.
+## Games and Controllers
+Game controllers use several actuators for directional rumble, and some support adaptive triggers. Phones use haptics for recoil and impacts. Latency matters.
+## Wearables
+Watches use small haptics for notifications and navigation. Because they touch skin directly, subtle patterns are effective.
+## Accessibility
+Patterns can convey information to people who cannot hear or see alerts. Provide settings to adjust or turn off vibration.
+## Settings You Can Change
+Look for vibration intensity, touch feedback, keyboard haptics and notification patterns. Higher settings use more battery. Do not disturb modes silence vibration.
+## Why Some Phones Feel Cheap
+Basic ERM motors, weak drivers, loose mounting and poor tuning create buzzy, loud feedback. Premium phones combine tuned LRAs with careful software.
+## Troubleshooting
+If vibration is weak after a drop, the actuator may have loosened. If it stopped after water, corrosion may have occurred. Restart, check settings and test with a diagnostic code or app. Seek repair if needed. See [[how-to:how-to-fix-android-camera-failed-busy-black-screen-cache-sensor-privacy|other hardware faults]].
+## Safety and Battery
+Strong vibration drains battery and can annoy others. Use moderate levels.
+## A Worked Example
+A user switches from a budget phone with an ERM motor to a phone with a tuned LRA and notices that keyboard taps feel like real keys. The tap lasts a few milliseconds with a sharp stop.
+## Common Mistakes
+Setting vibration to maximum, using thick cases that dampen it and ignoring repair when a motor loosens.
+## Related Guides
+See [[tech:mems-solid-state-micro-speakers-xmems-ultrasonic-air-pulse-audio-physics|micro speakers]] and [[tech:active-noise-cancelling-anc-how-headphones-cancel-noise-feedforward-feedback-explained|noise cancelling headphones]].
+???
+What is an LRA? :: A linear actuator that moves a mass at resonance.
+Why do cheap phones buzz? :: They use ERM motors with weak drivers.
+Can I make vibration stronger? :: Adjust intensity settings.
+Why did vibration stop? :: Settings, software or hardware faults.
+Does haptics use battery? :: Yes, a little.
+Are cases a problem? :: Thick cases can dampen it.
+
+=== tech/collaborative-filtering-recommendation-algorithms-matrix-factorization-cold-start-explained
+title: How Recommendation Algorithms Work: Collaborative Filtering, Matrix Factorization, Cold Start and Feedback Loops
+mt: How Recommendation Algorithms Work: Collaborative Filtering
+md: How streaming and shopping sites recommend items: collaborative filtering, matrix factorization, embeddings, cold start, feedback loops and bias.
+kw: how recommendation algorithms work, collaborative filtering, matrix factorization, cold start problem, content based filtering, feedback loop bias, recommender system
+tags: Recommendation Algorithms; Collaborative Filtering; Machine Learning; Personalisation; Embeddings; Feedback Loops
+alt: Four-stage recommender flow from user signals to candidate generation, ranking and feedback
+badge: RECOMMENDERS
+t1: How Recommendation
+t2: Algorithms Work
+s1: Systems learn from what similar people liked and from item traits,
+s2: then rank candidates.
+card: Collaborative|Similar users|Ratings|Clicks|Sparse
+card: Content|Item traits|Tags|Text|Cold start
+card: Hybrid|Both|Embeddings|Ranking|Scale
+dt: From Signals to Suggestions
+dsub: Collect signals, generate candidates, rank them and learn from feedback
+step: 1. Signals|Views, likes and watch|time are logged|Data
+step: 2. Candidates|Find items near you in|embedding space|Retrieve
+step: 3. Rank|A model scores each for|you|Score
+step: 4. Learn|Your reaction feeds|back to training|Loop
+take: Recommenders predict what you will engage with, which is useful but can narrow choice and reinforce bias unless designed carefully.
+desc: Streaming services, shops, and social feeds all decide what to show you using recommendation algorithms. This guide explains collaborative filtering, content based methods, and matrix factorization, how user and item embeddings place similar things close together, how systems retrieve candidates and then rank them, why new users and items create a cold start problem, how implicit signals such as watch time are used, how feedback loops and popularity bias shape results, and what you can do to reset or steer your own recommendations.
+exc: Recommendations feel personal but follow understandable patterns. This article explains the main methods without heavy mathematics, describes the retrieval and ranking pipeline, covers cold start and bias, explains how feedback loops form and gives practical ways to tune your own feeds and, for builders, to evaluate a simple recommender.
+---
+**Recommendation algorithms** predict what you will like. **Collaborative filtering** uses patterns among many users, **content based** methods use item attributes and **matrix factorization** or **embeddings** place users and items in a shared space. Systems **retrieve candidates** and **rank** them, handle the **cold start** problem for new users and items and learn from your **clicks and watch time**, which can create **feedback loops**.
+## What a Recommender Does
+It reduces millions of items to a handful you might want. Quality is judged by engagement, satisfaction and variety.
+| Method | Uses | Weakness |
+| Collaborative | Behaviour of many users | Cold start |
+| Content based | Item features | Narrow results |
+| Hybrid | Both | Complexity |
+## Explicit and Implicit Signals
+Ratings are explicit but rare. Most systems rely on implicit signals such as clicks, purchases, watch time, skips and saves, which are plentiful but noisy.
+## Collaborative Filtering
+If you and another user liked many of the same items, items that they liked and you have not seen are good candidates. User based and item based versions find neighbours by similarity.
+## Matrix Factorization
+Imagine a big table of users and items with mostly empty cells. Factorization learns short vectors for each user and item so that their dot product predicts the rating. Hidden dimensions capture tastes such as genre or mood. See [[tech:vector-databases-hnsw-pq-diskann-approximate-nearest-neighbor-explained|nearest neighbour search]].
+!fig Log signals, retrieve candidates, rank them and learn from reactions.
+## Content Based Filtering
+Item descriptions, tags, text and images produce features. The system recommends items similar to those you liked. It works for new items but may trap you in a narrow bubble.
+## Two Tower Models and Embeddings
+Modern systems train one network for users and one for items, producing embeddings that live in the same space. Finding nearby items is a fast vector search.
+## Retrieval and Ranking
+Retrieval picks a few hundred candidates quickly from millions. A heavier ranking model scores them using many features and the current context, such as time and device. A final stage applies rules, diversity and business constraints.
+## Cold Start
+New users have no history, and new items have no interactions. Systems use popularity, onboarding questions, content features and exploration, showing some uncertain items to learn quickly.
+## Exploration Versus Exploitation
+Always showing the best known items stops learning. Systems mix exploitation with a controlled amount of exploration, using methods such as bandits.
+## Feedback Loops
+What you see affects what you click, which affects future training, so popular items get more exposure. Without correction, systems amplify bias and narrow variety.
+## Popularity and Position Bias
+Items at the top get more clicks regardless of quality. Training must correct for position, or the system will learn the layout rather than preference.
+## Fairness, Privacy and Safety
+Recommenders can disadvantage small creators or promote harmful content. Providers apply filters, diversity goals and privacy controls. See [[social:youtube-watch-history-algorithmic-recommendation-reset|resetting YouTube recommendations]].
+## Evaluating a Recommender
+Offline metrics such as precision at k and recall use held out interactions. Online tests compare engagement, retention and satisfaction surveys. Long term effects matter more than clicks.
+## What You Can Do as a User
+Use the not interested options, clear history, pause watch history, curate subscriptions and open private windows for one off searches. See [[social:tiktok-data-harvesting-fingerprinting-defense-guide|limiting data collection]].
+## Building a Simple One
+Start with item to item similarity from co occurrence counts, add popularity as a fallback and measure with a holdout set.
+## A Worked Example
+A music service finds that listeners who play two folk tracks also play a third. It recommends the third to you, ranks it by predicted play time and includes a few new artists for exploration.
+## Common Mistakes
+Optimising only for clicks, ignoring cold start, never exploring and evaluating only offline.
+## Related Guides
+See [[tech:rag-retrieval-augmented-generation-chunking-embeddings-reranking-explained|embeddings in RAG]] and [[tech:inverted-index-bm25-how-search-engines-rank-results-explained|search ranking]].
+???
+What is collaborative filtering? :: Recommending using patterns among similar users.
+What is cold start? :: Lack of data for new users or items.
+Why do feeds get repetitive? :: Feedback loops narrow exposure.
+What are embeddings? :: Vectors that place similar items close together.
+Can I reset recommendations? :: Often, by clearing history and feedback.
+Is it only clicks? :: No, watch time and many signals count.
+
+=== tech/feature-flags-canary-releases-blue-green-deployment-rollback-explained
+title: Feature Flags, Canary Releases and Blue Green Deployments Explained: Safer Ways to Ship and Roll Back
+mt: Feature Flags, Canary and Blue Green Deployments Explained
+md: How teams ship safely: feature flags, canary releases, blue green deployments, percentage rollouts, database migrations, kill switches and rollback.
+kw: feature flags explained, canary release, blue green deployment, progressive rollout, rollback strategy, kill switch, deployment strategies
+tags: Feature Flags; Canary Release; Blue Green; Deployment; DevOps; Release Engineering
+alt: Four-stage release flow from flag off, canary percentage, monitoring gates and full rollout or rollback
+badge: SAFE RELEASES
+t1: Feature Flags, Canary
+t2: and Blue Green
+s1: Ship code dark, expose it to a few users and roll back instantly if
+s2: metrics worsen.
+card: Flag|Toggle|Dark launch|Targeting|Kill switch
+card: Canary|Few users|Metrics|Gates|Grow
+card: Blue Green|Two stacks|Switch|Instant|Rollback
+dt: Releasing Without Fear
+dsub: Deploy dark, expose a few, watch metrics and promote or roll back
+step: 1. Deploy|Ship code with the new|feature off|Dark
+step: 2. Canary|Turn it on for a small|slice of traffic|Few
+step: 3. Watch|Compare errors and speed|to baseline|Gates
+step: 4. Decide|Roll out fully or turn it|off at once|Control
+take: Separating deployment from release lets teams test in production gradually and undo changes in seconds.
+desc: Releasing software used to mean a risky all at once switch, but modern teams separate deploying code from turning features on. This guide explains feature flags and kill switches, canary releases and percentage rollouts, blue green deployments, how monitoring gates decide whether to continue, how to handle database migrations safely with expand and contract steps, how to clean up old flags, common failure patterns, and a practical plan small teams can adopt without expensive tools.
+exc: Safe releases reduce midnight emergencies. This article explains each technique, shows when to choose one over another, covers monitoring, database changes and flag hygiene, and gives a step by step plan, checklists and common mistakes for small teams and larger organisations.
+---
+**Feature flags** let you ship code **switched off** and turn it on for chosen users. **Canary releases** send a **small percentage of traffic** to a new version and compare **error rates and latency** before widening. **Blue green deployments** keep two environments and **switch traffic instantly**, with **fast rollback**. Combine them with **monitoring gates**, careful **database migrations** and regular **flag cleanup**.
+## Deployment Versus Release
+Deployment puts code on servers. Release exposes behaviour to users. Separating them lets you deploy often with low risk and release when ready.
+| Technique | Controls |
+| Feature flag | Who sees a feature |
+| Canary | How much traffic hits new code |
+| Blue green | Which environment serves traffic |
+## Feature Flags
+A flag is a conditional in code that reads a setting. It can target by user, region, plan or percentage. Flags enable gradual rollouts, tests with employees first and instant disable if something breaks.
+## Kill Switches
+A kill switch is a flag that turns off a risky or costly feature quickly, such as a heavy report. Make them simple and reliable, and test them.
+## Percentage Rollouts
+Hash a stable user identifier to place each user in a bucket, then enable the feature for buckets under a threshold. The same user always sees the same experience. See [[tech:hash-tables-collisions-load-factor-explained|hashing basics]].
+!fig Deploy dark, canary a slice, watch gates and promote or roll back.
+## Canary Releases
+Run the new version on a few instances or route a small share of traffic to it. Compare error rate, latency, resource use and business metrics with the old version. If healthy, grow in steps.
+## Monitoring Gates
+Decide before release what thresholds stop a rollout, such as error rate above one percent or latency increase of twenty percent. Automate gates where possible. See [[tech:observability-logs-metrics-traces-opentelemetry-slo-explained|observability and SLOs]].
+## Blue Green Deployments
+Maintain two identical environments. Deploy to the idle one, test, then switch the load balancer. If problems appear, switch back. It costs double capacity during the switch. See [[tech:layer-4-vs-layer-7-load-balancing-explained|load balancing]].
+## Rolling Updates
+Replace instances gradually so that capacity stays available. Combine with health checks and readiness probes. Kubernetes uses this by default. See [[tech:kubernetes-control-plane-api-server-etcd-scheduler-controllers-explained|Kubernetes basics]].
+## Database Migrations
+Schema changes are the hardest to roll back. Use expand and contract: add new columns or tables first, write to both, backfill, switch reads, then remove the old structure later. Keep code compatible with both versions during rollout.
+## Session and Cache Compatibility
+New versions must read data written by old ones and the reverse. Version cache keys and message formats, and avoid breaking changes in shared stores.
+## Testing in Production
+Shadow traffic copies real requests to a new version without returning its responses. Internal users and beta groups test early. Synthetic checks verify critical paths.
+## Experiments
+Flags also power A/B tests. Define a metric, run long enough for significance and avoid overlapping tests that interfere.
+## Flag Hygiene
+Every flag adds complexity. Give flags owners and expiry dates, remove them after rollout, and keep a list of long lived operational flags. Dead flags cause outages when someone flips them by accident.
+## Tools
+Services and open source tools manage flags, targeting and audit logs. Small teams can start with configuration files or a database table, with caching and access control.
+## Rollback Plan
+Know how to revert: flag off, route traffic back, redeploy the previous version. Practise it. Rolling forward with a fix is sometimes faster, but have both options.
+## Communication
+Announce releases, record changes and have an on call contact. Status pages keep users informed.
+## A Worked Example
+A team ships a new checkout behind a flag, enables it for staff, then five percent of users. Error rates stay flat, so they move to fifty percent, then everyone. A bug in one browser appears at twenty percent, and they turn the flag off in seconds.
+## Common Mistakes
+Leaving flags forever, skipping metrics, coupling migrations to releases and not testing the off path.
+## Related Guides
+See [[tech:docker-image-layers-multi-stage-builds-explained|container images]] and [[tech:rate-limiting-algorithms-token-bucket-sliding-window-explained|rate limiting]].
+???
+What is a feature flag? :: A switch that controls a feature without redeploying.
+What is a canary release? :: Sending a small share of traffic to a new version.
+What is blue green? :: Two environments with an instant switch.
+How do I roll back a database change? :: Avoid it by using expand and contract steps.
+Do flags need cleanup? :: Yes, remove them after rollout.
+Is this only for big companies? :: No, simple versions work for small teams.

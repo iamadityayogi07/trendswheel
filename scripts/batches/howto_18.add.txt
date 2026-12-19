@@ -1,0 +1,188 @@
+=== how-to/how-to-set-up-email-on-iphone-imap-smtp-custom-domain-outlook-gmail-mail-app-settings-fix
+desc+: Server settings tips included for custom domains.
+exc+: It also explains server names, ports, app passwords, push versus fetch and certificate errors, so your iPhone sends and receives mail reliably without trial and error.
+lead+: Server names, ports and app passwords follow so mail works the first time.
+## Finding the Right Server Settings
+Your email host publishes settings in its help pages. Look for incoming server, outgoing server, ports, encryption type and authentication method. For a custom domain hosted by a web host, the server name is often mail followed by your domain, but some hosts use their own server name, and using the wrong one causes certificate warnings. For Gmail and Outlook, the Mail app usually configures everything when you choose the provider, so avoid manual entry unless required. Write the settings down before you start, including the full email address as the user name, since some hosts need the whole address and others only the part before the at sign.
+## Understanding Ports and Security Types
+Incoming IMAP commonly uses a secure port with SSL or TLS, while outgoing SMTP uses a secure submission port with STARTTLS or a secure port with SSL. Older unencrypted ports are unsafe and often blocked. Some networks block the old mail port, which makes sending fail on public Wi-Fi, so the secure submission port is more reliable. The Mail app lets you choose whether to use SSL for each server. Match the options to the instructions from your host. If connection fails, test another network such as mobile data to rule out a blocked port.
+## App Passwords, Modern Sign In and Two Step Verification
+Providers that use two step verification often block ordinary passwords in mail apps and ask for an app specific password or modern sign in. For Google and Microsoft accounts, use the official account option so the phone signs in through the provider's page. For other providers, create an app password in the account security settings and use it in the Mail app instead of your normal password. Store it in a password manager. If you change your main password later, you may need to create a new app password.
+## Push, Fetch and Battery Life
+Push keeps a connection open so new mail arrives immediately, but not all providers support it for IMAP in the Mail app. Fetch checks at intervals such as every fifteen minutes. Open Settings, Mail, Accounts, Fetch New Data to choose per account. Use push for important accounts and fetch for less important ones to save battery. If mail is delayed, check Background App Refresh and Low Power Mode, which may pause fetching.
+## Choosing Which Folders and Data to Sync
+In each account's settings, you can turn on Mail, Contacts, Calendars, Reminders and Notes. Turn on only what you need. Under advanced settings, choose which mailboxes to use for drafts, sent, archive and deleted messages, so that actions on the phone match your other devices. Set how many days of mail to keep on the device to save space. Check that deleted messages move to the trash and are removed on the server at the right time.
+## Testing Setup and Common Error Messages
+Send an email from the phone to another address, then reply to it and see whether the reply arrives. Send from another account to the phone. If sending fails, check the outgoing server and password. If receiving fails, check the incoming settings. Messages such as cannot get mail, the user name or password for the account is incorrect and cannot verify server identity all point to specific settings problems. Delete the account and recreate it if edits do not help. Check that your mailbox is not full.
+=== how-to/how-to-fix-netflix-prime-video-hotstar-not-playing-smart-tv-app-crashing-buffering-error-code-cache-dns
+desc+: Cache and account tips included.
+exc+: It also explains speed needs, wired and wireless choices, cache and data clearing, DNS and time settings, device limits and when a TV is too old for the app.
+lead+: Speed needs, cache fixes and DNS tips follow so streams start quickly and stay smooth.
+## How Much Speed Do You Need
+Standard definition streaming needs a few megabits per second, high definition needs about five to ten, and ultra high definition needs around twenty five. Several devices streaming at once multiply the need. Run a speed test on a phone near the TV and note the results. If speeds are far below your plan, move the router, use the five gigahertz band, reduce other traffic or use Ethernet. Also check latency and packet loss, because spikes cause buffering even when speed looks fine. Many smart TVs have weak Wi-Fi antennas, so a wired link or a good streaming stick often improves quality.
+## Wired, Wi-Fi and Powerline Options
+A cable from the router to the TV is the most reliable. If the router is far, use a network cable run along the wall, a mesh system with a wired backhaul or a powerline adapter as a fallback. Place the router in an open location, away from metal and microwaves. For Wi-Fi, choose the five gigahertz band when close and the two point four gigahertz band when far. Change the channel if neighbours cause interference. Update router firmware.
+## Clearing Cache and Data on Different TV Platforms
+On Android and Google TV, open Settings, Apps, choose the app, then Clear cache and Clear data. On Samsung and LG TVs, apps may not offer a clear option, so uninstall and reinstall, or use the TV's maintenance or device care features to clear cache. On Fire TV, open Settings, Applications, Manage installed applications, choose the app and clear cache and data. After clearing data, sign in again and expect to choose a profile. This often fixes crashes and sign in loops.
+## Understanding Common Error Messages
+Messages about a network connection or internet usually mean DNS, router or time issues. Messages about the device not being supported or an outdated app mean you must update or the TV is too old. Messages about too many streams or devices mean you must sign out on other devices. Messages about region or proxy mean a VPN or DNS service is interfering. Copy the error code and search the service's help page, which lists specific steps.
+## DNS, VPN and Router Settings
+Change the TV's DNS to a trusted public resolver or set it on the router. Disable VPNs and smart DNS services, which streaming apps often block. Reboot the router. If a parental control or ad blocking DNS filter is active, whitelist the streaming domains. If you use a travel router or a mobile hotspot, check that data limits are not blocking video.
+## When the TV Is Too Old or Out of Updates
+If the TV no longer receives updates, apps may stop working when services change their requirements. Check the manufacturer's support page. A streaming stick or box costs far less than a new TV and runs current apps smoothly. Connect it through HDMI, set the TV to that input and sign in. Keep the TV offline if you want to limit tracking.
+=== how-to/how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery
+desc+: Recovery steps included for locked accounts.
+exc+: It also explains trusted devices and numbers, carrier checks, recovery timing, recovery contacts and scam warnings, so you regain access safely and keep your account protected.
+lead+: Trusted device checks, recovery timing and scam warnings follow so you regain access safely.
+## Where Verification Codes Appear
+When you sign in on a new device, a prompt appears on your trusted devices with a map and Allow or Do not allow buttons. After you allow, a six digit code appears that you type on the new device. If you do not see the prompt, open Settings on a trusted iPhone, tap your name, choose Sign In and Security, and select Get Verification Code. On a Mac, use System Settings, your name, Sign In and Security. These codes work even without internet on the trusted device, so use them when texts do not arrive.
+## Solving SMS and Carrier Problems
+Check that the phone has signal and that airplane mode is off. Restart the phone and test sending and receiving a normal message. Make sure that your SIM is active and that the number you registered is the one in the phone. Some carriers block messages from short codes or have do not disturb registries that block promotional style messages, so ask your carrier to allow verification messages. If you recently changed carrier or SIM, update the trusted number. If messages arrive late, wait before requesting new codes, since each new request invalidates the previous one.
+## Keeping Trusted Numbers and Devices Updated
+Sign in to the Apple account page on a trusted device and review the trusted phone numbers. Add a second number such as a family member's number that you trust. Remove old numbers that you no longer control. Review trusted devices and remove any you do not recognise or no longer own. Set up a recovery contact, a trusted person who can help you regain access, and consider creating a recovery key, which you must store safely, since without it and without a trusted device you may be locked out.
+## How Account Recovery Works
+If you cannot receive a code, you can start account recovery from the sign in page. Apple may ask for details and set a waiting period, from a few hours to several days, to protect the account from thieves. During this time, do not repeatedly start new requests, since that may reset the timer. Keep the device or number that you gave available, because you may receive a message when the recovery finishes. After recovery, change your password and review security settings.
+## Recognising Scams Around Apple ID
+Scammers send texts or emails saying your Apple ID is locked or that someone tried to sign in, and include links to fake pages that collect your password and codes. Others call pretending to be support and ask you to read out a code. Apple support does not ask for verification codes, so never share them. Open Settings on your phone instead of using links, or type the official address yourself. If you shared a code, change your password at once, sign out unknown devices and contact support.
+## After You Regain Access
+Update your password, check that two factor authentication is on, check trusted numbers, review devices and app permissions, check payment methods and subscriptions for unexpected charges, and update your recovery options. Back up your iPhone to iCloud or a computer. Consider using a password manager and passkeys. Make a short note with recovery steps stored securely, so you are prepared next time.
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+desc+: Driver and power settings included.
+exc+: It also explains wireless signal tests, driver and power settings, pointer options, surface cleaning and system load checks, so you can find the cause quickly without buying a new mouse.
+lead+: Wireless tests, driver and power settings and surface checks follow so you find the cause quickly.
+## Testing Whether the Mouse or Windows Is at Fault
+Plug the mouse into another computer, or try another mouse on your computer. If lag follows the mouse, the mouse is at fault. If another mouse also lags on your computer, the cause is Windows, the port or the system load. Boot into safe mode to test without third party drivers and overlays. If the mouse works well in safe mode, a driver or background program is the cause. Note when lag happens: always, only in certain apps, only after waking from sleep or only when many programs are open.
+## Wireless Receivers, Bluetooth and Interference
+A two point four gigahertz receiver can be disturbed by Wi-Fi routers, Bluetooth devices, microwave ovens and USB three ports, which can emit noise. Use a short USB extension cable to place the receiver on the desk near the mouse. Avoid plugging it into the back of the computer behind a metal case. Change Bluetooth devices to use fewer simultaneous connections, and keep the mouse within a metre or two. If you use Bluetooth, remove and re pair the mouse, and disable power saving for the Bluetooth adapter in Device Manager.
+## Drivers, Chipset and Mouse Software
+Install the latest chipset and USB drivers from your computer maker. Uninstall unneeded mouse utilities or update them. Some manufacturer software adds features but can cause lag. Open Device Manager, expand Mice and other pointing devices, uninstall the device and restart so Windows reinstalls a generic driver. If lag started after an update, roll back the driver. Keep Windows updated, because input bugs get fixed.
+## Power Settings That Cause Stutter
+Windows can turn off USB devices to save power, which makes the cursor pause when you resume. In Device Manager, open each USB root hub and generic hub, go to Power Management and untick allow the computer to turn off this device. In Power Options, advanced settings, disable USB selective suspend. On laptops, test with the power plan set to balanced or high performance while plugged in. Also disable fast startup if the mouse fails after boot.
+## Pointer Settings, Polling Rate and Surfaces
+Open Settings, Bluetooth and devices, Mouse and set a pointer speed that suits you. The enhance pointer precision option applies acceleration and can feel inconsistent, so test with it off. Gaming mice allow polling rate changes, and very high rates may cause stutter on weak computers, so try a lower rate. Use a clean, non reflective mouse pad. Glass and glossy surfaces confuse optical sensors. Clean dust from the sensor window with a dry cotton swab.
+## System Load, Graphics and Background Programs
+If the whole computer is busy, the cursor may lag because Windows cannot update it smoothly. Open Task Manager and look at the processor, memory, disk and graphics columns. Close heavy programs, disable startup items and run a malware scan. Update graphics drivers and check that hardware acceleration in browsers is working properly. If lag appears only in a game, lower graphics settings, cap the frame rate and disable overlays and recording tools.
+=== how-to/how-to-set-up-email-on-iphone-imap-smtp-custom-domain-outlook-gmail-mail-app-settings-fix
+exc+: Clear tests show quickly whether sending or receiving is broken today.
+lead+: Quick tests confirm both directions work.
+## Setting Up Signatures, Aliases and Multiple Accounts
+In Settings, Mail, Signature, set a signature per account so replies from your business address look professional, and remove the default text that says sent from my iPhone if you prefer. If your host provides aliases, add them in the account's advanced settings so you can choose which address to send from by tapping the from field when composing. For several accounts, choose a default account for new messages, and use the unified inbox or separate mailboxes depending on how you work. Name accounts clearly, such as Work and Personal, so you do not send from the wrong address. Test each alias by sending to yourself.
+## Security Habits for Mobile Email
+Use a passcode and Face ID or Touch ID. Keep the phone updated. Avoid opening attachments from unknown senders and treat links with suspicion. Turn on two step verification for the email account. Do not use public Wi-Fi for sensitive mail without a trusted connection, and prefer secure ports. Enable remote wipe through Find My in case the phone is lost. If your mail account is compromised, change the password at once, review forwarding rules and sign out other sessions. Phishing messages often imitate password reset notices, so go to the provider's site directly.
+## Moving From POP or an Old Phone
+If your old setup used POP, mail might exist only on the old device. Before switching, back up mail by connecting the old client, exporting or forwarding important messages, or changing the account to IMAP and letting it upload. Then set up IMAP on the iPhone. If you restore the iPhone from a backup, accounts may need passwords re entered. Keep the old device until you confirm that all mail and folders are available on the server.
+## Troubleshooting Slow, Missing or Duplicate Mail
+If mail is slow, switch to push or shorten the fetch interval, and check Low Power Mode. If mail is missing, check the server side filters, spam folder and the mail window days setting on the phone. If you see duplicates, check that you did not add the same account twice, and that rules on the server and phone do not both copy messages. If sent mail does not appear in the sent folder, set the sent mailbox in advanced settings.
+## Using Third Party Mail Apps Instead
+If the built in Mail app does not suit you, apps from the provider or open standards clients offer features such as snooze and unified search. They still use IMAP and SMTP or provider APIs. Review their privacy policies, since some route mail through their servers. Use official apps from trusted developers and review permissions before granting access to your account. Keep the built in app as a fallback.
+=== how-to/how-to-fix-netflix-prime-video-hotstar-not-playing-smart-tv-app-crashing-buffering-error-code-cache-dns
+exc+: Clear checks show whether the network, app or account is the problem.
+lead+: A clear order of checks follows.
+## Fixing Black Screen, No Sound or Poor Picture
+If the app plays sound but shows a black screen, switch the TV to a different picture mode, turn off any special game or motion settings and check the HDMI connection if you use a stick. If a picture shows but there is no sound, check output settings such as ARC, soundbar and Bluetooth, and try stereo instead of surround. If quality seems low, check the app's playback settings and your plan, since some plans limit resolution. Some content is not offered in high resolution, and some apps lower quality when the connection is slow.
+## Handling Profile, Parental Control and Sign In Issues
+If a profile fails to load, sign out and sign in again. If a PIN is required, check the profile maturity settings on the account. If you changed your password, you must sign in again on every device. If the account is shared, the owner may have removed your access. Check payment status, since expired plans lock playback. Use the official website to view devices and sign out all, then sign in on the TV.
+## Region, Licensing and Content Availability
+Streaming catalogues differ by country and change often. A title may disappear from your library because licences expire. Error messages about content not available usually mean exactly that. Travel can also trigger region checks. Use the platform's help pages to see whether a title is available in your region, and avoid unofficial workarounds, which break terms and often fail.
+## Using a Phone or Computer to Test the Same Account
+Play the same title on a phone or laptop with the same Wi-Fi. If it works there, the TV or its app is at fault. If it fails everywhere, the issue is the network or account. This test saves time and shows where to focus. For network problems, check the router lights and other devices, and consider calling your provider.
+## Reducing Buffering in Busy Homes
+Limit simultaneous heavy uses such as large downloads and game updates during streaming. Set quality of service rules on the router to prioritise the TV if supported. Use a mesh system or a wired access point near the TV. Schedule downloads at night. Replace old routers that cannot handle many devices. See [[how-to:how-to-run-local-speed-test-lan-iperf3-wifi-bandwidth-bottlenecks|local speed tests]] for finding bottlenecks.
+=== how-to/how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery
+exc+: Clear steps and warnings help you recover access without risking your data.
+lead+: Clear steps follow for safe recovery.
+## What to Do If You Lost Your iPhone or Trusted Device
+If you lost the only trusted device, use another trusted device or number. If none is available, start account recovery. Use Find My on another device or the web to lock or erase the lost device, which also protects your data. Report the loss to your carrier to block the SIM and request a replacement with the same number, which gives you back SMS codes. Keep the receipt or details for your new phone so you can show ownership if needed.
+## Changing Phone Numbers and Moving Countries
+Before changing your number, add the new number as a trusted number while the old one still works, then remove the old one. If you travel, check whether your SIM can receive messages abroad. Roaming may delay or block verification messages, so rely on trusted devices and recovery contacts. Keep Wi-Fi calling and messaging apps in mind as backup, but verification texts only arrive through the mobile network.
+## Using Recovery Contacts and Legacy Features
+A recovery contact is someone you trust who can help you regain access by providing a code. Choose a responsible person, explain what to do and keep their contact details. A legacy contact can access your data after you pass away, which is a different feature but also important for planning. Review these settings once a year.
+## Securing Your Email and Related Accounts
+Your Apple account is tied to an email address. Secure that mailbox with a strong password and two step verification, since attackers who control it can start password resets. Do not reuse passwords. Check forwarding rules. Review account activity. If your email account is the one that is compromised, secure it first, then handle Apple ID.
+## Documenting and Practising Recovery
+Write a short recovery plan: which devices are trusted, where recovery keys are stored, who the recovery contact is and which numbers are registered. Store it securely. Practise by checking that you can get a verification code on a trusted device. A plan prepared in advance saves stress when something goes wrong.
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+desc+: Wireless fixes too.
+exc+: Clear tests narrow down hardware, signal, driver and power causes in minutes.
+lead+: Clear tests narrow down the cause in minutes.
+## Gaming Mouse Settings and Competitive Play
+Set the polling rate to a stable value such as five hundred or one thousand hertz, use the manufacturer software to set dots per inch, and avoid angle snapping or excessive smoothing. Update graphics drivers, turn on game mode and disable background capture tools. Use a wired mouse for competitive play to avoid wireless delay. Check that the monitor refresh rate is set correctly, since a low refresh rate makes the cursor look choppy even when the mouse is fine.
+## Laptop Specific Fixes
+On laptops, an external mouse can lag when the touchpad driver interferes. Disable the touchpad when a mouse is connected in settings. Check the battery saver mode, which lowers performance. Keep the laptop cool because heat throttling causes stutter. Use the manufacturer's utility to set a performance mode. Update the BIOS if the manufacturer lists input or power fixes.
+## Remote Desktop, Virtual Machines and Multiple Monitors
+Lag in remote sessions usually comes from the network, so check the connection and use a lower resolution. In virtual machines, install the guest tools that provide mouse integration. With multiple monitors, mixed scaling and refresh rates can cause cursor jumps, so set similar scaling and test. Update the graphics driver and test with one monitor.
+## Cleaning and Maintaining Your Mouse
+Unplug or switch off the mouse, clean the feet and the sensor with a soft dry cloth, remove hair and dust from the scroll wheel and test again. Replace worn mouse feet if they drag. Check the cable for bends and damage near the plug. Keep liquids away. A clean mouse tracks more reliably and lasts longer.
+## Accessibility Settings Related to the Pointer
+Windows offers pointer size, colour and trail options. Disable pointer trails if the cursor looks laggy, and increase the pointer size if it is hard to see. Mouse keys let you move the pointer with the keyboard if the mouse fails temporarily, which is useful for working while you troubleshoot.
+=== how-to/how-to-set-up-email-on-iphone-imap-smtp-custom-domain-outlook-gmail-mail-app-settings-fix
+exc+: Examples help beginners.
+## Worked Example: Adding a Custom Domain Mailbox
+Ravi owns a small shop with email at his own domain. He opens his hosting control panel, finds the mail settings page and copies the incoming and outgoing server names and the secure ports. On his iPhone, he opens Settings, Mail, Accounts, Add Account, Other, then enters his name, full address, password and a description. The phone cannot detect settings, so he chooses IMAP and types the incoming server, the outgoing server and the full address as the user name for both. He saves and the phone verifies the connection. He sends a test mail to his personal account and receives a reply. Later he notices that sending fails on a hotel network, so he changes the outgoing port to the secure submission port that his host recommends, and sending works again.
+## Checklist Before You Ask for Help
+Confirm that the mailbox exists and is not full, that the password works on the web mail page, that the server names match the host's instructions, that the ports and security types are correct, that you used the full address as the user name where needed, that you tested on mobile data and Wi-Fi and that the date and time are correct. Take a screenshot of the error. If the host support asks for details, share the server names and error text, but never your password.
+## Keeping Mail Organised on a Phone
+Use VIP lists, flags and filters to see important messages first. Set swipe actions for archive and delete. Mute noisy threads. Unsubscribe from newsletters you do not read. Schedule a short daily time to clear the inbox. A tidy mailbox is easier to sync and search.
+=== how-to/how-to-fix-netflix-prime-video-hotstar-not-playing-smart-tv-app-crashing-buffering-error-code-cache-dns
+exc+: Examples help beginners.
+## Worked Example: A TV That Buffers Every Evening
+A family finds that their TV buffers after seven in the evening. A speed test on a phone beside the TV shows half the usual speed. The router is in another room and the TV uses two point four gigahertz Wi-Fi. They move a small switch and run a network cable along the skirting to the TV. Buffering stops. They also notice the TV software was out of date, so they update it and clear the app cache. The next week they schedule large game downloads for night time. The same service now plays in high quality without interruptions.
+## Using a Streaming Stick as a Better Platform
+Streaming sticks have stronger processors and Wi-Fi than many older smart TVs, receive updates for longer and run many apps. Choose one that supports the resolutions and audio formats you want, plug it into the HDMI port and use a power adapter rather than the TV's USB port if the device resets. Place the stick away from the back of the TV on an HDMI extender if Wi-Fi is weak. Sign in to your accounts, and remove old apps from the TV to avoid confusion.
+## Checking Your Subscription and Payment
+Failed payments pause plans after a grace period. Check email for billing notices and the account page for status. Some plans bundled with a mobile or broadband provider need to be activated through the provider, and may unlink when the plan changes. If you cannot sign in, reset your password using the official site. Do not enter card details on links from messages.
+## Keeping the TV Healthy
+Keep the TV ventilated, update software, avoid installing unneeded apps and restart it weekly. If it has a quick start or instant on option, a full restart now and then clears memory. Disconnect and reconnect HDMI cables if picture problems appear. Protect it from power surges.
+=== how-to/how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery
+exc+: Examples help beginners.
+lead+: Stay calm.
+## Worked Example: New Phone, Old Number Gone
+Meera buys a new iPhone but her old number is no longer active, and the new phone asks for a verification code that goes to the old number. Her old iPad is signed in, so she opens Settings, her name, Sign In and Security and taps Get Verification Code. She types it into the new phone and signs in. Immediately she adds her new number as a trusted number, removes the old number and sets up a recovery contact. Had she not had a trusted device, she would have started account recovery and waited for the waiting period. She now keeps a printed recovery key in a safe place.
+## Questions to Ask Yourself Before Panicking
+Do I have any trusted device signed in? Can I receive a normal text on this number? Is it a different account I am confusing? Did I recently change my password or number? Is the request actually from me, or is someone else trying to sign in? If the prompt appears and you did not request it, choose Do not allow and change your password. The answers guide your next step and help you avoid unnecessary resets.
+## Protecting Children and Family Accounts
+For child accounts, the parent manages the Apple ID through family sharing. Keep the parent's trusted numbers up to date. Teach children not to share codes and to ask for help if a message looks odd. Review family sharing settings and app purchase approvals. For elderly relatives, help them set recovery options and keep the instructions in a safe place.
+## When to Contact Apple Support
+Contact support through the official site or app if recovery takes longer than the stated time, if you suspect a compromise, if your account shows a security lock that you cannot clear or if your payments look wrong. Have your device serial numbers and purchase details ready. Be polite and specific. Support can explain next steps but will not bypass security checks.
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+exc+: Examples help beginners.
+lead+: Test one change at a time.
+## Worked Example: A Wireless Mouse That Stutters Only at the Desk
+An office worker finds that the cursor freezes for a moment every few seconds, but only at their desk. The receiver is plugged into the back of a computer under the desk, behind a metal panel, and a USB three hard drive sits beside it. They move the receiver to a short extension cable on the desk, away from the drive. The stutter stops. They also replace the old batteries and disable USB power saving in Device Manager to prevent pauses after idle time. Their mouse now works smoothly through the day, and they note the settings in a short document for colleagues.
+## Choosing a Better Mouse
+Pick a mouse with a reliable receiver or Bluetooth connection, a sensor suited to your surface, a comfortable shape and good battery life. For work, a quality mid range mouse is enough. For gaming, choose a lightweight wired or low latency wireless model. Read reviews for lag reports. Keep the receiver and spare batteries handy.
+## Preventing Problems After Windows Updates
+After big updates, input drivers may change. Create a restore point before major updates, keep the previous driver installer and note your settings. If lag appears, try rolling back the driver or the update. Check the manufacturer's site for notes. Waiting a few days before installing major updates on critical machines reduces risk.
+## When a Port or Motherboard Is Failing
+If several devices fail on the same port, or the port feels loose, avoid it. Use ports on the front panel or a powered hub only after testing. A failing motherboard USB controller may cause random disconnects of all devices. Contact the manufacturer or a technician if you suspect hardware faults, and back up data in the meantime.
+=== how-to/how-to-set-up-email-on-iphone-imap-smtp-custom-domain-outlook-gmail-mail-app-settings-fix
+exc+: Real examples included.
+=== how-to/how-to-fix-netflix-prime-video-hotstar-not-playing-smart-tv-app-crashing-buffering-error-code-cache-dns
+exc+: Real examples included.
+## Quick Checklist
+Restart, test speed, use a cable, update, clear cache, check date, change DNS, sign out and in, check limits and reinstall. Note which step helped and keep the list near the TV. If a single title fails while others play, report the title to the service because the problem may be on their side, and try again later. Keep the receipt of your subscription and the account email handy for support.
+=== how-to/how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery
+exc+: Real examples included.
+## Quick Checklist
+Check trusted devices, test text messages, request a call, update numbers, wait for recovery, use a recovery key and review security. Never share a code with anyone. Keep your recovery details in a safe place and tell a trusted family member where to find them in an emergency.
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+exc+: Real examples included.
+## Quick Checklist
+Swap the port, change the batteries, move the receiver, update drivers, disable USB power saving, check load, clean the sensor and test another mouse. Record which step helped. If problems return, check whether a recent update or a new device changed something, and undo that change to test. Keep spare batteries, a short extension cable and a second mouse for troubleshooting so that you can isolate faults quickly instead of guessing.
+=== how-to/how-to-set-up-email-on-iphone-imap-smtp-custom-domain-outlook-gmail-mail-app-settings-fix
+exc+: Tips included.
+=== how-to/how-to-fix-netflix-prime-video-hotstar-not-playing-smart-tv-app-crashing-buffering-error-code-cache-dns
+exc+: Tips for beginners included.
+## Final Reminder
+Fix the network first, then the app, then the account.
+=== how-to/how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery
+exc+: Tips for beginners included.
+## Final Reminder
+Use only official pages and trusted devices, and never share codes.
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+exc+: Tips for beginners included.
+## Final Reminder
+Test the mouse elsewhere, remove interference and fix power settings. Keep your drivers updated and your desk clean. If you use the computer for long periods, take breaks and check posture to avoid strain. Teach colleagues the same checklist so that everyone can solve small problems quickly.
+=== how-to/how-to-fix-mouse-cursor-lag-freezing-stuttering-windows-11-usb-wireless-polling-rate-driver-power
+## Where to Get Help
+Ask the manufacturer support with the model, the driver version and the tests you tried. Share the steps clearly so they can reproduce the issue.

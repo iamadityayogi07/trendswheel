@@ -1,0 +1,138 @@
+=== tech/tor-onion-routing-circuits-guard-relays-hidden-services-how-it-works-limits
+desc+: Practical habits, setup steps and honest limits are included for everyday privacy seekers as well.
+exc+: It also gives practical habits and setup steps for everyday privacy seekers, explains how relays are run and monitored, and lists honest limits so you know when Tor is the right tool and when it is not.
+lead+: Practical habits, setup steps and honest limits follow so you can decide when Tor is the right tool.
+## How a Circuit Is Built Step by Step
+Your client downloads a signed list of relays called the consensus, which directory authorities publish hourly. It picks a guard from its saved list, opens an encrypted connection and performs a key exchange. It then asks the guard to extend the circuit to a chosen middle relay, performing a second key exchange through the first connection, so the guard cannot read it. Finally it extends to the exit and agrees a third key. Each relay therefore shares one key with you, and none knows the full path. When you request a website, the browser sends the data through this circuit in fixed size cells of five hundred twelve bytes, which makes it harder to guess content from packet sizes.
+## Who Runs the Relays
+Relays are run by volunteers, universities, privacy groups and companies. Operators publish contact details, and the project monitors bad behaviour, such as relays that tamper with traffic or sniff exit data. Bad relays are removed from the list. Because anyone can run a relay, the design assumes some are hostile, which is why no single relay has full information and why guards persist for long periods.
+## Setting Up Tor Browser Safely
+Download it only from the official project site, verify the signature if you can, and install it like any application. On first launch, choose connect, or configure a bridge if your network blocks Tor. Pick the standard or safer security level, with the safest level disabling scripts that can leak data but breaking many sites. Do not resize the window to full screen, since window size is a fingerprinting signal, and avoid installing extensions. Keep it updated, because security fixes arrive often.
+## Using Onion Services
+Onion addresses are long strings that end in the onion suffix, and they provide end to end encryption and authentication of the server. Copy addresses from trusted sources to avoid look alike phishing addresses. Some sites offer both a normal and an onion address, and the onion address avoids exit relays entirely. Because the server hides its location too, whistleblowing platforms and secure messaging tools use onion services to protect both sides.
+## Bridges in Detail
+When your internet provider blocks known relays, a bridge acts as an unlisted entry point. Pluggable transports wrap Tor traffic to resemble something else, for example random looking data or a popular web service. Request bridge lines from the official website or by email, and paste them into the settings. Bridges rotate, so you may need to update them if they stop working. Do not share bridge addresses publicly, since censors collect them.
+## Common De-anonymisation Mistakes
+Logging into your real social media or email account links the session to you. Opening downloaded documents in an external app can trigger network requests outside Tor. Using the same username across Tor and ordinary sites links identities. Revealing details such as a city, workplace or writing quirks in posts helps an observer. Running torrent clients through Tor leaks your real address in many cases and slows the network. Each mistake is behavioural, and good habits matter more than any setting.
+## Deciding Between Tor, a VPN and Plain HTTPS
+Use plain HTTPS for everyday privacy from other people on your network. Use a trusted VPN to hide traffic from a local network or to change region, accepting that the provider sees your activity. Use Tor when you need to separate your identity from your browsing and can accept slower speeds. For very high risk situations, such as hostile governments, combine Tor with strict operational habits and seek guidance from digital security organisations.
+=== tech/diffusion-models-image-generation-noise-denoising-latent-space-explained
+desc+: Practical prompting, settings and troubleshooting tips are included for beginners as well.
+exc+: It also includes practical prompting, settings and troubleshooting tips for beginners, explains hardware limits for running models locally and covers ethical and legal points you should know before sharing generated images.
+lead+: Practical prompting, settings and troubleshooting tips follow for beginners who want better results.
+## What Happens Inside One Denoising Step
+At each step, the network receives the current noisy latent, the step number that tells it how noisy the input is, and the text embedding. It predicts the noise component. The sampler subtracts a scaled portion of that predicted noise and, for some samplers, adds a little fresh noise to keep diversity. After twenty to thirty such steps, the latent changes from a meaningless pattern to a structured image. Early steps decide the overall layout and colours, middle steps shape objects, and late steps refine texture. This is why changing the prompt strength in the first steps changes composition, while later steps change only details.
+## Choosing Settings as a Beginner
+Start with a well known sampler at around twenty five steps, a guidance scale between five and eight, and a resolution close to the model's training size, because very different sizes produce repeated or distorted subjects. Generate small batches with different seeds, choose a promising one and fix the seed to refine the prompt. If results look burnt or oversaturated, reduce guidance. If they ignore your prompt, increase it a little or simplify the wording. Avoid raising steps beyond forty unless a particular sampler needs it.
+## Writing Prompts That Work
+State the main subject first, then actions, setting, lighting, lens or art style and mood. Use specific words, such as a brass lantern on a wet cobblestone street at dusk, rather than vague phrases. Weighted keywords, where supported, emphasise parts of the prompt. Keep contradictory ideas out, because the model blends them. Negative prompts remove unwanted features such as watermarks or deformed hands. Save successful prompts with the seed and settings so you can reproduce them later.
+## Fixing Common Failures
+Extra fingers and merged limbs improve with inpainting on the affected area at a moderate strength with a more specific prompt. Garbled text can be replaced by adding real text in an editor after generation. Duplicate subjects often come from using an image size much larger than the model's native size, so generate smaller and upscale. Faces at a distance lose detail, so use a face restoration step or inpaint the face at higher resolution. Blurry results may need more steps or a different sampler.
+## Running Models on Your Own Computer
+A modern graphics card with eight gigabytes of memory can run common models at moderate resolution, and cards with twelve or more gigabytes give comfort for larger models and control tools. Memory saving options, half precision numbers and tiled decoding allow smaller cards to work at lower speed. Integrated graphics and CPU only generation work but take minutes per image. Phones and tablets run small or distilled models with a few steps. Check storage too, since models range from a few to many gigabytes.
+## Ethical, Legal and Practical Notes
+Models learn from large sets of images, and creators dispute whether this is fair use. Some platforms require labelling of AI generated content, and many ban impersonation, deceptive political imagery and sexual content involving real people. Do not generate or share images that could harm others. Check the licence of each model and each generated asset before commercial use, and keep records of your settings. When using generated images in news, education or advertising, disclose their origin where rules or ethics call for it.
+=== tech/rsa-vs-elliptic-curve-cryptography-ecdsa-ed25519-key-sizes-quantum-explained
+desc+: Commands, migration steps and practical recommendations are included for administrators as well.
+exc+: It also includes commands, migration steps and practical recommendations for administrators and developers, with notes on hardware tokens, certificates and a sensible plan for the post quantum transition.
+lead+: Commands, migration steps and practical recommendations follow for administrators and developers.
+## Generating Keys the Right Way
+For SSH, run the key generator with the Ed25519 type and give the key a descriptive comment and a strong passphrase. The tool creates a private file and a matching public file. Copy only the public file to servers. If you must support old systems that lack Ed25519, create an RSA key of at least three thousand seventy two bits, and keep it separate so that you can retire it later. For code signing and certificates, generate keys on hardware where possible, so that the private key never exists as a file.
+## Checking What You Already Use
+List your existing keys and note their type and size. On servers, review authorized keys files and remove keys of former staff or unknown origin. For web servers, inspect the certificate with a browser or command line tool to see the key type and signature algorithm. Many sites still use RSA two thousand forty eight, which remains acceptable today. Plan a gradual move to curves where client support allows, and keep monitoring guidance from standards bodies and browser vendors.
+## Migrating From RSA to Ed25519 for SSH
+Create a new Ed25519 key, add its public part to every server alongside the old one, test logins, then update scripts, deployment tools and repository hosting to use the new key. After a period, remove the old public key from servers and delete the old private key securely. Keep backups of the new key, encrypted, in a safe place. Document the change for your team, and rotate keys when staff leave.
+## Performance Numbers in Plain Terms
+On typical hardware, an Ed25519 signature takes a small fraction of a millisecond, and verification is similarly quick. An RSA four thousand ninety six bit signature is many times slower, while RSA verification stays quick because the public exponent is small. For servers handling many handshakes, elliptic curve certificates reduce processing and bandwidth, with certificates that are a few hundred bytes smaller. On small devices, such as sensors and cards, curves are the only practical option.
+## Pitfalls With Randomness and Implementations
+Both families depend on good randomness at key generation, and ECDSA also at signing. Use the operating system's secure random source, never a homemade generator. Embedded devices that generate keys at first boot with little entropy have produced weak and duplicated keys in the past. Side channel attacks measure timing or power to extract keys, so use libraries that implement constant time operations. Keep libraries updated.
+## Planning for the Post Quantum Transition
+Standards for key exchange and signatures that resist quantum attacks have been published, and browsers and servers already offer hybrid key exchange that combines a classical curve with a post quantum scheme. For most users, the change will arrive through software updates. Organisations should inventory where keys are used, prioritise data that must stay secret for many years, and ensure systems can swap algorithms without redesign, a property called crypto agility.
+=== tech/csrf-samesite-cookies-anti-csrf-tokens-cross-site-request-forgery-explained
+desc+: Developer checklists, framework tips and testing steps are included as well for reliable protection.
+exc+: It also includes developer checklists, framework tips and testing steps, explains how SameSite behaviour differs across browsers and describes how to protect single page apps and APIs that use cookies.
+lead+: Developer checklists, framework tips and testing steps follow so you can verify real protection.
+## SameSite in Detail
+Cookies are sent in a first party context when the site in the address bar matches the cookie's site, and in a third party context when a different site embeds or triggers the request. With Strict, the cookie is withheld on any cross site navigation, including when you click a link from an email, so you appear logged out until you navigate again, which hurts usability. Lax allows cookies on top level navigations that use safe methods, balancing safety and convenience, and is the usual choice for session cookies. None allows all contexts, required for embedded widgets and some single sign on flows, and demands the secure flag. Note that same site is based on the registrable domain, so subdomains are the same site, which matters if one subdomain hosts untrusted content.
+## A Defence in Depth Checklist
+Set session cookies with Lax or Strict, HttpOnly and Secure flags. Issue per session CSRF tokens and verify them on every state changing request. Check the origin or referer header as an additional layer. Make sure GET, HEAD and OPTIONS never change data. Require re authentication for sensitive actions such as password, email and payment changes. Keep XSS defences strong, with output encoding and a content security policy. Log rejected requests, since a spike may indicate an attack or a bug.
+## Protecting Single Page Apps and APIs
+If your front end and API share a site, cookie based sessions with SameSite and a token header work well. The front end reads the token from a cookie or an initial page response and sends it in a custom header, which cross site forms cannot add. If you use bearer tokens in headers, CSRF does not apply to those endpoints, but store tokens carefully and keep them short lived. For mobile apps that use embedded web views, review how cookies are shared. For third party integrations, use dedicated API keys or OAuth rather than cookies.
+## Testing Your Own Site
+Create a small test page on a different domain with a form that posts to a state changing endpoint of your site. Log in to your site in the same browser, open the test page, and submit. The request should be rejected. Repeat with the token removed, with a token from another account and with an old token. Use your browser's developer tools to inspect cookie attributes and confirm that the flags are set. Automated security scanners and proxy tools can crawl forms and flag those without tokens. Include these tests in your regular security checks.
+## Common Framework Features
+Frameworks provide middleware that adds tokens to forms and validates them, such as built in protection in popular server frameworks and libraries for others. Check that the middleware is enabled globally, that exemptions are deliberate and documented, and that AJAX helpers include the header automatically. When using multiple domains or an API gateway, confirm that tokens and cookies are scoped correctly. After framework upgrades, rerun your tests, because defaults change.
+## Real World Examples and Lessons
+Past incidents include routers whose admin pages could be changed by a hostile web page, social sites where a single link could post on your behalf and banking pages that accepted transfers by simple form posts. The common cause was assuming that a valid cookie proved user intent. The lesson is that authentication proves who you are, while CSRF protection proves that you meant to do this action from the site's own page.
+=== tech/tor-onion-routing-circuits-guard-relays-hidden-services-how-it-works-limits
+exc+: Safety tips are included.
+## Frequently Asked Technical Questions
+Does Tor hide that you use it? Not from your provider unless you use a bridge, because connections to known relays are visible. Does it encrypt everything? It encrypts traffic inside the network, while the last hop to a normal website is protected only if the site uses HTTPS. Can websites block Tor? Yes, many sites block or challenge exit addresses, since lists of exits are public. Does it change your location? It shows the exit location to sites, which may change language and content. Can you choose an exit country? It is possible in settings but not recommended, because it reduces anonymity by narrowing choices.
+## Tor on Phones and Other Devices
+Official and community apps route phone traffic or provide a browser. Use only apps recommended by the project, because fake apps exist. System wide routing needs care, since apps may leak traffic outside the tunnel. On Android, a dedicated browser is safer than routing everything. Check that the app is updated and that unwanted background apps are closed.
+=== tech/diffusion-models-image-generation-noise-denoising-latent-space-explained
+exc+: Prompt tips and hardware advice are also covered in detail for readers who want to try image generation themselves.
+lead+: Prompt tips follow.
+## How Training Data and Captions Shape Results
+The model sees pairs of images and descriptions, so it learns to link words with visuals. Concepts that are common in the data, such as portraits and landscapes, come out well, while rare ones are weaker. Captions that were short or noisy limit how closely the model follows long prompts. Newer systems use richer captions and larger text encoders, which improves obedience and the ability to render written words. Understanding this explains why adding a familiar style term often improves a result, and why very unusual combinations need several tries or fine tuning.
+## Upscaling and Finishing
+Generated images are often small. Upscalers add detail using a second model, and a second pass of diffusion at a low strength can add texture. Finish in an editor with colour correction, cropping and sharpening. Keep the unedited original with its settings so you can reproduce it. Export in a format that suits your purpose, with high quality for print and compressed formats for the web.
+## Video and Other Media
+The same idea extends to video by denoising several frames together while keeping consistency over time, to audio by working on spectrograms and to three dimensional shapes through related methods. These systems need more computing power and often produce short clips, but the principle of removing noise under guidance remains. Expect rapid improvement and keep an eye on licences and rules for each tool you use.
+## Evaluating Quality
+People judge images by prompt match, realism, aesthetics and absence of artefacts. Researchers use metrics that compare feature statistics of generated and real images, and human ratings. For your own work, define what good means, such as correct product details for an advertisement, and test with a fixed set of prompts when you change settings or models, so improvements are measurable.
+=== tech/rsa-vs-elliptic-curve-cryptography-ecdsa-ed25519-key-sizes-quantum-explained
+exc+: Plain explanations of the mathematics are included, without heavy formulas, for curious readers and professionals.
+lead+: Practical advice follows.
+## The Mathematics in Plain Words
+RSA multiplies two secret primes. Multiplying is easy even for huge numbers, but finding the primes from the product is extremely hard. The public key reveals only the product. Elliptic curve cryptography works with points on a curve where a special addition rule exists. Adding a point to itself many times is easy, and the result looks random. Recovering how many times it was added is believed to be very hard. These asymmetric problems are why you can publish a public key without exposing the private one.
+## Why Larger RSA Keys Are Needed
+The best known attacks on factoring improve on brute force by clever number theory, so RSA keys must be large to keep a safety margin. Attacks on elliptic curves have not found comparable shortcuts for well chosen curves, so the work grows nearly as fast as brute force. This is why a two hundred fifty six bit curve key is comparable in strength to a three thousand bit RSA key, and why moving to curves shrinks keys, certificates and handshake sizes.
+## Encryption Versus Signing
+Public key systems are used to sign and verify, to exchange keys and occasionally to encrypt small pieces of data. Bulk data is always encrypted with fast symmetric ciphers, using keys exchanged by the public key part. RSA can encrypt directly with padding, while elliptic curves typically do key agreement and then derive a symmetric key. Signatures prove that the holder of the private key approved a message, and verification needs only the public key.
+## Choosing Curves
+Not all curves are equal. Widely used standard curves such as P-256 have broad hardware and library support. Curve25519 and its signature form Ed25519 were designed to be easy to implement safely and have become popular. Avoid obscure or custom curves, and avoid curves that standards bodies have deprecated. When a platform lists supported algorithms, pick the modern one it recommends.
+## Certificates and Revocation
+Certificates bind a public key to an identity and are signed by an authority. Shorter lifetimes and automatic renewal reduce the damage of a leaked key, so use automated issuance and monitor expiry. If a private key is exposed, revoke the certificate and issue a new key pair rather than reusing the old one.
+## Auditing Your Own Projects
+Search code and configuration for hard coded keys, check repositories for committed private keys, and rotate any that appear. Use secret scanning tools in version control and store keys in a vault or hardware module. Document which algorithms each system uses, so upgrades are manageable.
+=== tech/csrf-samesite-cookies-anti-csrf-tokens-cross-site-request-forgery-explained
+exc+: Examples and mistakes are covered clearly for beginners.
+lead+: Examples of real incidents and clear fixes follow in the next sections for beginners and professionals.
+## Mistakes That Leave Sites Exposed
+Developers often protect only form posts and forget JSON endpoints that accept cookies, assume that a POST request is automatically safe, allow state changes through GET for convenience, use predictable tokens that do not change, or accept any origin when the header is missing. Others set SameSite to none to make an embed work and forget that this removes the main browser protection. Reviewing each of these will close most gaps.
+## What Users Can Do
+Log out of sensitive sites when you finish, avoid opening unknown links while logged in to banking, use separate browser profiles for critical accounts, keep the browser updated and review account activity regularly. Password managers and passkeys do not stop CSRF, but they reduce account takeover risks around it.
+## CSRF and Modern Browser Changes
+Browsers continue to tighten third party cookie behaviour for privacy, and this reduces some attacks and some legitimate uses. Because rules differ across browsers and versions, do not rely on a single default. Test your flows in several browsers, including mobile browsers, and keep tokens in place even if defaults protect you today.
+## Monitoring and Incident Response
+Log token failures and unusual origins, alert on spikes and keep a playbook. If you suspect abuse, rotate session secrets, force re login, review recent sensitive actions and notify affected users. Fix the root cause, add regression tests, and learn from the report.
+=== tech/tor-onion-routing-circuits-guard-relays-hidden-services-how-it-works-limits
+exc+: Practical habits and limits too.
+## Running a Relay or Supporting the Network
+If you want to help, you can run a middle relay on a spare server with good bandwidth, donate to relay operators, or run a bridge. Middle relays carry encrypted traffic and rarely attract complaints, while exit relays need legal preparation and a supportive provider. Read the operator guidelines and monitor your relay for updates.
+## Quick Safety Checklist
+Use the official browser, keep it updated, avoid logging in to personal accounts, keep the window at its default size, use HTTPS sites and onion addresses, avoid downloading documents and opening them outside the browser, and stop using Tor if you notice odd prompts or certificate warnings.
+=== tech/diffusion-models-image-generation-noise-denoising-latent-space-explained
+lead+: Settings and failure fixes follow.
+## Responsible Use Checklist
+Check the licence of the model and any training additions, avoid copying living artists' names to imitate their style for commercial work, never create misleading images of real people, label AI content where required, keep source prompts and settings and review output for bias or harmful content before sharing.
+## Keeping Up With the Field
+Models change quickly. Follow release notes of the tools you use, test new versions on your standard prompt set, and keep old versions for reproducibility. Communities share settings, but verify claims with your own tests before relying on them for paid work.
+=== tech/rsa-vs-elliptic-curve-cryptography-ecdsa-ed25519-key-sizes-quantum-explained
+desc+: Plans for the post quantum move are covered too.
+exc+: Migration plans are covered.
+lead+: Migration tips follow.
+## Quick Decision Table in Words
+For SSH keys, choose Ed25519 first and RSA three thousand seventy two or more only for legacy hosts. For web certificates, choose ECDSA P-256 if your audience uses modern browsers, and RSA two thousand forty eight as a fallback. For signing releases, follow your platform's recommended algorithm and use hardware keys. For long lived secrets, plan hybrid post quantum protection. Review annually.
+## Further Reading Suggestions
+Read your cryptographic library's documentation on supported algorithms and defaults, standards bodies' guidance on key lengths and the changelogs of your SSH and TLS software. Keep a short internal note on which algorithms you use and why, so future migrations are simpler.
+=== tech/csrf-samesite-cookies-anti-csrf-tokens-cross-site-request-forgery-explained
+exc+: Quick checks for developers.
+## Quick Review Table in Words
+For each endpoint ask whether it changes state, whether it uses cookies for authentication, whether it requires a token or custom header, whether it checks origin and whether it uses a safe method. Any endpoint that changes state, uses cookies and has no token or origin check needs a fix before release. Record the answers in your security checklist and rerun it when you add routes.
+## Documentation and Team Habits
+Write a short policy that states that all unsafe methods require tokens, that GET is read only and that cookies are Lax or Strict by default. Add a unit test that fails when a new route lacks protection, and train new developers with a simple demonstration on a test site, which makes the issue memorable.
+=== tech/csrf-samesite-cookies-anti-csrf-tokens-cross-site-request-forgery-explained
+## Cookies Versus Tokens in Headers
+Cookies are convenient because the browser sends them automatically, and that convenience is exactly what CSRF abuses. Headers that your own script adds are not sent by forged pages, so APIs that rely on them avoid the problem, at the cost of managing storage and refresh in the client. Decide deliberately which model each part of your product uses, and apply the matching defences consistently.

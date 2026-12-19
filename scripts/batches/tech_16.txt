@@ -1,0 +1,306 @@
+=== tech/ssd-garbage-collection-trim-wear-leveling-write-amplification-explained
+title: SSD Garbage Collection, TRIM and Wear Leveling Explained: Why Drives Slow Down and How Write Amplification Works
+mt: SSD Garbage Collection, TRIM and Wear Leveling Explained
+md: How SSDs erase, remap and spread writes: garbage collection, TRIM, wear leveling, write amplification and over provisioning, with tips to keep speed.
+kw: ssd garbage collection, trim command explained, wear leveling, write amplification, over provisioning, ssd slows down when full, nand flash endurance
+tags: SSD; TRIM; Wear Leveling; Garbage Collection; NAND Flash; Storage
+alt: Four-stage SSD flow from page writes to block erase, garbage collection, TRIM hints and wear leveling
+badge: SSD INTERNALS
+t1: SSD Garbage Collection
+t2: TRIM and Wear Leveling
+s1: Flash cannot overwrite in place, so the controller remaps, cleans and spreads
+s2: wear.
+card: Pages|Write|Small units|Program|Fast
+card: Blocks|Erase|Large units|Slow|Wear
+card: Controller|Remaps|GC|TRIM|Levels
+dt: How an SSD Manages Flash
+dsub: Write pages, erase blocks, clean in the background and balance wear
+step: 1. Write|Data goes to free pages|in a block|Program
+step: 2. Remap|A table points logical|addresses to pages|FTL
+step: 3. Clean|Garbage collection moves|live data and erases|Reclaim
+step: 4. Level|Spread erases over all|blocks evenly|Wear
+take: Keeping some free space and TRIM enabled lets the controller clean ahead of time and keeps writes fast.
+desc: Solid state drives behave very differently from hard disks, and the reasons explain why a full drive slows down and why endurance ratings exist. This guide explains how NAND flash is written in pages but erased in blocks, how the flash translation layer remaps data, what garbage collection does in the background, why the TRIM command matters, how wear leveling spreads erases, what write amplification and over provisioning mean, how SLC caches work, and the practical habits that keep speed and lifespan healthy.
+exc: Many people see an SSD slow down when it is nearly full and do not know why. This article explains the mechanics in plain language, from pages and blocks to the controller tables, shows how TRIM and spare area reduce write amplification, explains endurance numbers and SLC caching and ends with simple maintenance habits and what to check in health tools.
+---
+An **SSD** writes data in small **pages** but can only erase large **blocks**, so the controller keeps a **flash translation layer** that remaps data, runs **garbage collection** to reclaim blocks and uses **wear leveling** to spread erases. The **TRIM** command tells the drive which blocks are no longer used. Leave **ten to twenty percent free space**, keep **TRIM enabled** and check **health data** to avoid slowdowns and extra **write amplification**.
+## Pages, Blocks and Why Overwriting Is Hard
+NAND flash stores bits in cells. A page, typically a few kilobytes, is the smallest unit that can be programmed. A block is a group of hundreds of pages and is the smallest unit that can be erased. Flash cannot overwrite a page in place. To change data, the drive writes the new version to a fresh page and marks the old one as stale.
+| Unit | Size | Operation |
+| Cell | Bits | Stores charge |
+| Page | A few KB | Program, read |
+| Block | Hundreds of pages | Erase |
+## The Flash Translation Layer
+The operating system sees a simple list of logical addresses. The controller maintains a table that maps each logical address to a physical page. When you overwrite a file, the table points to a new page. This indirection lets the drive move data around without telling the computer.
+## Garbage Collection
+Over time, blocks contain a mix of valid and stale pages. To erase a block, the controller must first copy the valid pages elsewhere. Garbage collection selects blocks with many stale pages, moves the live data and erases the block, creating free space. This work happens in the background, but on a full drive it competes with your writes.
+!fig Write pages, remap, collect garbage and level wear across blocks.
+## Write Amplification
+Write amplification is the ratio of data physically written to flash compared with data the host wrote. Copying valid pages during garbage collection adds extra writes. A drive with plenty of free blocks has low amplification, close to one. A nearly full drive may have much higher values, which slows speed and uses up endurance faster.
+## TRIM Explained
+When you delete a file, the file system only marks space as free, and the drive does not know the data is no longer needed. TRIM is a command that tells the drive which logical blocks are unused, so garbage collection can skip copying them. Modern operating systems send TRIM automatically, and weekly scheduled optimisation also runs it. See [[how-to:how-to-archive-family-old-hdd-cd-dvd-photos-bitrot-checksums-par2|archiving data safely]] for backup practices.
+## Wear Leveling
+Each block endures a limited number of erase cycles. Dynamic wear leveling directs new writes to less worn blocks. Static wear leveling occasionally moves data that rarely changes, so those blocks also share the wear. The goal is that all blocks wear out at nearly the same time, maximising lifespan.
+## Over Provisioning
+Drives include hidden spare capacity beyond what you can see, often seven percent or more. This reserve gives the controller room for garbage collection and replacement of bad blocks. You can create extra over provisioning by leaving part of the drive unpartitioned.
+## SLC Cache and Burst Speeds
+Consumer drives store three or four bits per cell, which is dense but slower. To appear fast, they use part of the flash as a single bit cache for incoming writes, then move data to dense storage later. When the cache fills during a large copy, speed drops to the native rate. This is normal behaviour, and it is worse when the drive is nearly full because the cache shrinks.
+## Endurance Ratings
+Endurance is quoted as terabytes written or drive writes per day. A typical consumer drive may be rated for hundreds of terabytes, far more than most users write. Heavy workloads such as video editing, databases and constant logging use more. Health tools report percentage used.
+## DRAM and Host Memory Buffer
+Drives with their own memory cache keep the mapping table in fast memory. Cheaper drives without it use a small part of system memory or read tables from flash, which slows random access. See [[tech:pcie-5-vs-pcie-4-lanes-directstorage-gpu-nvme-bottlenecks|interface and bottleneck basics]] for the bus side.
+## Encryption and Secure Erase
+Self encrypting drives encrypt all data inside the controller. Secure erase commands can reset the drive by changing keys or erasing all blocks. Deleting files normally does not remove data immediately, which is why full device encryption matters before disposal.
+## File System and Alignment
+Partitions should align to the drive's page and block sizes, which modern tools do by default. Avoid defragmenting an SSD, since it does not help and wastes writes. The operating system's optimise tool runs TRIM instead.
+## Practical Habits
+Keep at least ten to twenty percent free, enable TRIM, avoid filling the drive with constant large writes, update firmware when the maker advises, keep backups and watch health values. For laptops, avoid power loss during writes by using a charged battery.
+## Why Performance Drops When Full
+With little free space, the controller must clean blocks before every write, the SLC cache shrinks and write amplification rises. Freeing space or adding over provisioning restores performance.
+## Reading Health Data
+Tools show wear indicators, spare blocks, media errors and temperature. A rising count of reallocated blocks or media errors signals trouble, and backups should be current. High temperature can throttle speed.
+## A Worked Example
+A user copies a large video to a drive that is ninety five percent full and sees speed fall from gigabytes to tens of megabytes per second. After deleting old files, enabling TRIM and leaving a quarter of the drive free, large copies stay fast.
+## Common Mistakes
+Defragmenting an SSD, filling it completely, disabling TRIM and ignoring health warnings.
+## Related Guides
+See [[how-to:how-to-fix-sd-card-raw-filesystem-write-protected-without-formatting|SD card problems]] and [[tech:linux-boot-process-systemd-initramfs-explained|how a computer boots]].
+???
+What does TRIM do? :: It tells the SSD which blocks are no longer in use.
+Why does a full SSD slow down? :: Garbage collection and the shrinking cache add overhead.
+Should I defragment an SSD? :: No.
+What is write amplification? :: Extra internal writes caused by moving data.
+How much free space should I keep? :: Ten to twenty percent is a good rule.
+Do SSDs wear out? :: Yes, but typical users rarely reach the rated limit.
+
+=== tech/bluetooth-low-energy-advertising-gatt-pairing-connection-intervals-explained
+title: Bluetooth Low Energy Explained: Advertising, GATT Services, Pairing and Connection Intervals
+mt: Bluetooth Low Energy Explained: Advertising, GATT, Pairing
+md: How Bluetooth Low Energy works: advertising, scanning, GATT services, pairing and bonding, connection intervals and why the battery lasts so long.
+kw: bluetooth low energy explained, ble advertising, gatt services characteristics, ble pairing bonding, connection interval, bluetooth 5, ble battery life
+tags: Bluetooth; BLE; GATT; Wireless; IoT; Battery Life
+alt: Four-stage BLE flow from advertising to connection, GATT discovery and low power data exchange
+badge: BLE EXPLAINED
+t1: Bluetooth Low Energy
+t2: How It Works
+s1: Devices advertise, connect, discover services and sleep between short bursts
+s2: of data.
+card: Advertising|Broadcast|Beacons|Scan|Connect
+card: GATT|Services|Characteristics|Read|Notify
+card: Power|Intervals|Sleep|Latency|Battery
+dt: A BLE Connection
+dsub: Advertise, connect, discover services and exchange data
+step: 1. Advertise|Peripheral broadcasts|small packets|Beacon
+step: 2. Connect|Central requests a|connection|Link
+step: 3. Discover|GATT lists services and|characteristics|Services
+step: 4. Exchange|Read, write and notify|then sleep|Data
+take: BLE saves power by staying asleep and waking only for brief, scheduled exchanges.
+desc: Bluetooth Low Energy powers fitness bands, earbuds cases, trackers, sensors, and smart locks, running for months on a coin cell. This guide explains how devices advertise on three channels, how scanners find them, how a connection is formed, what GATT services and characteristics are, how reads, writes, and notifications work, what pairing, bonding, and encryption protect, how connection intervals trade latency for battery, what changed in Bluetooth 5, and why range and reliability vary with antennas, interference, and phone background limits.
+exc: BLE is simple once you see its layers. This article walks through advertising, connection setup and the attribute model, explains security options, shows how timing parameters affect power and responsiveness, covers common causes of dropped connections and gives practical tips for choosing and troubleshooting low energy devices.
+---
+**Bluetooth Low Energy** devices **advertise** small packets on three channels, a phone **scans** and **connects**, then reads data from **GATT services and characteristics**. **Pairing** and **bonding** add encryption, and **connection intervals** set how often the radios wake, which controls **latency and battery life**. Bluetooth 5 added **longer range and faster modes**. Keep devices close, update firmware and allow **background access** on phones.
+## Classic Bluetooth Versus Low Energy
+Classic Bluetooth streams audio and files with continuous links. Low Energy sends short bursts and sleeps, so a sensor can run for a year on a small battery. Many devices support both.
+| Feature | Classic | Low Energy |
+| Use | Audio, files | Sensors, wearables |
+| Power | Higher | Very low |
+| Data | Streams | Small packets |
+## Advertising
+A peripheral broadcasts advertising packets at intervals, often every hundred milliseconds or longer, on three dedicated channels spread across the band. The packet carries a device name, flags and service identifiers, up to a small size. Beacons use only advertising to send data without connections. See [[tech:wifi-beamforming-mu-mimo-ofdma-explained|how Wi-Fi shares the same band]] for interference.
+## Scanning and Connecting
+A central device such as a phone listens for advertisements. When it finds one it wants, it sends a connection request. The two then agree on timing and hop between data channels to avoid interference.
+!fig Advertise, connect, discover services and exchange data in short bursts.
+## Connection Parameters
+The connection interval is how often the devices meet, from a few milliseconds to several seconds. Slave latency lets a peripheral skip events when it has nothing to send. A long interval saves power but increases delay. Phones choose parameters according to the app and operating system.
+## GATT: Services and Characteristics
+The Generic Attribute Profile organises data as services, each containing characteristics, such as a heart rate service with a measurement characteristic. Each has a universally unique identifier. A central reads, writes or subscribes to notifications. Descriptors configure behaviour, such as enabling notifications.
+## Notifications and Indications
+Instead of polling, a peripheral can notify the central when a value changes. Indications require an acknowledgement. This reduces traffic and energy.
+## Pairing, Bonding and Encryption
+Pairing exchanges keys to encrypt the link. Bonding stores those keys so devices reconnect without repeating the process. Methods range from just works, which has no protection against interception during pairing, to passkey entry and numeric comparison with stronger protection. Secure connections use elliptic curve key exchange. Random addresses change periodically to reduce tracking.
+## Privacy and Tracking
+Because devices broadcast, rotating random addresses help prevent location tracking. Trackers use special networks to report positions through nearby phones. Check the permissions apps need for scanning.
+## Bluetooth 5 Improvements
+Bluetooth 5 added a faster two megabit mode, long range coding modes that trade speed for distance and larger advertising payloads. Newer versions add features such as audio sharing and direction finding.
+## Range and Interference
+Range depends on transmit power, antenna design, obstacles and body absorption. The band is shared with Wi-Fi and microwave ovens. Frequency hopping reduces the effect, but crowded areas still cause drops.
+## Why Phones Drop Connections
+Operating systems limit background activity to save battery, and aggressive managers may stop apps that maintain connections. See [[how-to:how-to-fix-smartwatch-fitness-band-not-syncing-with-phone-bluetooth-android-iphone|smartwatch sync fixes]] for settings that help.
+## Firmware Updates Over BLE
+Devices use special profiles to receive updates, which are slow but convenient. Keep the battery charged and stay close during updates.
+## Choosing BLE Products
+Look for the Bluetooth version, certification, support for secure pairing, app quality and update policy. Cheap devices may skip security and receive no updates.
+## Developer Basics
+Developers use platform libraries to scan, connect and read characteristics. Important practices include handling reconnection, requesting only needed permissions, caching services and respecting connection limits.
+## Troubleshooting Checklist
+Toggle Bluetooth, restart both devices, remove and pair again, update firmware, check battery, test another phone and move away from interference.
+## A Worked Example
+A fitness band advertises every second, the phone connects, discovers the heart rate service, subscribes to notifications and receives a reading each second, while the radios sleep in between. A coin cell lasts months.
+## Common Mistakes
+Assuming Bluetooth always streams, ignoring background limits, skipping updates and trusting unencrypted pairing for sensitive devices.
+## Related Guides
+See [[how-to:how-to-fix-bluetooth-audio-stutter-delay-android-developer-codecs|Bluetooth audio fixes]] and [[tech:nfc-contactless-payments-tokenization-emv-explained|short range payments]].
+???
+Is BLE the same as Bluetooth? :: It is part of Bluetooth designed for low power.
+What is GATT? :: The model for services and characteristics.
+Why is battery life long? :: Radios sleep between short exchanges.
+Is pairing secure? :: It depends on the method, secure connections are stronger.
+Can BLE be tracked? :: Rotating addresses reduce but do not remove risks.
+What changed in Bluetooth 5? :: Faster and longer range modes.
+
+=== tech/b-tree-vs-lsm-tree-database-storage-engines-write-read-amplification-explained
+title: B-Tree vs LSM Tree Explained: How Database Storage Engines Trade Read Speed Against Write Throughput
+mt: B-Tree vs LSM Tree: Database Storage Engines Explained
+md: Understand B-trees and LSM trees: pages, write ahead logs, memtables, SSTables, compaction, bloom filters and read, write and space amplification trade offs.
+kw: b-tree vs lsm tree, database storage engine, rocksdb compaction, write amplification, memtable sstable, write ahead log, bloom filter lsm
+tags: Databases; B-Tree; LSM Tree; RocksDB; Storage Engines; Performance
+alt: Four-stage storage engine comparison from write ahead log to B-tree pages versus LSM memtable and compaction
+badge: STORAGE ENGINES
+t1: B-Tree vs LSM Tree
+t2: Storage Engines
+s1: One updates pages in place, the other batches sorted writes and merges them
+s2: later.
+card: B-Tree|In Place|Pages|Fast reads|Fragment
+card: LSM|Append|Memtable|SSTables|Compaction
+card: WAL|Log|Durable|Recover|Sequential
+dt: Two Ways to Store Data
+dsub: Log the write, then update pages or buffer and merge sorted files
+step: 1. Log|Append to a write ahead|log first|Durable
+step: 2. Write|B-tree edits pages, LSM|fills a memtable|Write
+step: 3. Flush|LSM writes sorted files|to disk|SSTable
+step: 4. Merge|Compaction merges files|and removes old data|Compact
+take: B-trees favour reads and predictable latency, while LSM trees favour heavy writes with background compaction cost.
+desc: Every database needs a storage engine that turns writes into durable data on disk, and the two dominant designs make opposite trade offs. This guide explains B-trees with pages, splits, and write ahead logs, and log structured merge trees with memtables, sorted string tables, compaction, and bloom filters. It compares read, write, and space amplification, range scans, latency spikes, SSD wear, and typical engines such as InnoDB, PostgreSQL, RocksDB, and Cassandra, then gives practical rules for choosing one.
+exc: Choosing a database often hides a choice of storage engine. This article explains both designs step by step, shows why each performs well on certain workloads, explains write, read and space amplification, covers compaction tuning and latency effects and gives a decision guide for logging, analytics, transactions and key value workloads.
+---
+A **B-tree** stores sorted data in fixed **pages** and updates them **in place**, protected by a **write ahead log**. An **LSM tree** buffers writes in a **memtable**, flushes **sorted string tables** and **compacts** them in the background. B-trees give **fast reads and predictable latency**, while LSM trees give **high write throughput** with **read and compaction costs**. Compare **read, write and space amplification** for your workload.
+## What a Storage Engine Does
+It organises records on disk, finds them by key, handles concurrent updates and recovers after a crash. Higher layers parse queries, while the engine decides how bytes are laid out.
+| Property | B-tree | LSM tree |
+| Write style | In place | Append and merge |
+| Reads | Few page reads | May check several files |
+| Latency | Steady | Compaction spikes |
+## The Write Ahead Log
+Both designs begin by appending the change to a log. If the machine crashes, the log is replayed to restore state. The log is sequential, so it is fast.
+## B-Tree Structure
+A B-tree is a balanced tree with wide nodes stored as pages, often several kilobytes. Internal pages hold keys and child pointers, while leaf pages hold records. A lookup reads a few pages from root to leaf. Inserts add to a leaf, and full pages split.
+## Updating a B-Tree
+Changes modify a page in memory, flush it later and log the change first. Random page writes cause write amplification on SSDs, and splits fragment space. See [[tech:ssd-garbage-collection-trim-wear-leveling-write-amplification-explained|how SSDs handle random writes]].
+!fig Log the write, update pages or fill a memtable, flush files and merge.
+## LSM Tree Structure
+Writes go to a sorted in memory table called the memtable. When it is full, it is written as an immutable sorted file at the first level. Files at each level are merged into larger files at lower levels by compaction.
+## Reading From an LSM Tree
+A lookup checks the memtable and then files from newest to oldest. Bloom filters tell quickly when a key is definitely absent from a file. Indexes inside files locate blocks. Range scans merge several sorted streams.
+## Compaction
+Compaction keeps the number of files bounded, removes overwritten and deleted entries and sorts data. Leveled compaction keeps reads fast but rewrites data many times. Size tiered compaction writes less but uses more space and reads more files.
+## Amplification Trade Offs
+Write amplification is data written to disk per byte written by the application. Read amplification is the number of disk reads per query. Space amplification is disk use per byte of data. B-trees tend to have lower read and space amplification, LSM trees lower write amplification for random writes under some settings.
+## Latency and Stalls
+Compaction competes with foreground work, and engines may slow writes when backlog grows. Tune compaction threads, rate limits and memory. B-trees have steadier latency but suffer when checkpoints flush many pages.
+## Deletes and Tombstones
+LSM trees mark deletions with tombstones that persist until compaction removes them, which can slow reads after large deletes. B-trees remove entries directly but may leave free space.
+## Concurrency
+B-trees use latches and multi version records. LSM trees naturally support immutable files and snapshots. Both support transactions at higher layers.
+## Typical Engines
+InnoDB and PostgreSQL use B-tree based structures. RocksDB, LevelDB, Cassandra and many time series stores use LSM trees. SQLite uses a B-tree. Many systems offer both options.
+## Workload Guide
+Choose a B-tree for transactional systems with many reads and updates, range queries and low latency needs. Choose LSM for write heavy ingestion, logging, time series and key value workloads where writes dominate. Test with your own data.
+## Hardware Effects
+SSDs prefer sequential writes, which helps LSM, but compaction may wear drives. Large memory caches help both. Network storage adds latency.
+## Tuning Tips
+Size memtables and caches properly, enable bloom filters, monitor compaction backlog, keep free disk space for compaction and measure with realistic data. See [[tech:message-queues-kafka-vs-rabbitmq-log-vs-queue-explained|log based systems]] for a related design.
+## Backups and Recovery
+Snapshots of immutable files make backups easy for LSM engines. B-tree engines use checkpoints plus log archives.
+## A Worked Example
+A metrics service writes hundreds of thousands of points per second and moves to an LSM engine, which absorbs writes in memory and flushes in batches. Queries use time ranges and bloom filters. The team monitors compaction to keep latency steady.
+## Common Mistakes
+Ignoring compaction settings, filling the disk, choosing by popularity and benchmarking with tiny data.
+## Related Guides
+See [[tech:inverted-index-bm25-how-search-engines-rank-results-explained|search indexes]] and [[tech:observability-logs-metrics-traces-opentelemetry-slo-explained|monitoring databases]].
+???
+What is the main difference? :: B-trees update in place, LSM trees append and merge.
+Which is better for writes? :: LSM trees often.
+Which is better for reads? :: B-trees often.
+What is compaction? :: Merging sorted files and removing old data.
+Why a write ahead log? :: To recover after crashes.
+What are bloom filters for? :: Skipping files that lack a key.
+
+=== tech/git-internals-objects-blobs-trees-commits-refs-packfiles-explained
+title: Git Internals Explained: Objects, Blobs, Trees, Commits, Refs and Packfiles
+mt: Git Internals Explained: Objects, Trees, Commits and Refs
+md: See how Git stores history: content addressed blobs, trees and commits, refs and branches, the index, packfiles, merges and why commits are cheap.
+kw: git internals, git objects blob tree commit, git refs branches, git index staging, git packfiles, content addressable storage, git reflog
+tags: Git; Version Control; Internals; Developer Tools; Hashing; Software Engineering
+alt: Four-stage Git storage from file content to blob, tree, commit and branch reference
+badge: GIT INTERNALS
+t1: Git Internals
+t2: Explained
+s1: Git is a content addressed object store with names that point at commits.
+s2:
+card: Blob|File Content|Hash|Immutable|Dedupe
+card: Tree|Directory|Names|Blobs|Subtrees
+card: Commit|Snapshot|Parents|Author|Message
+dt: How Git Stores History
+dsub: Hash content into objects and link them with references
+step: 1. Blob|File content is hashed|and stored|Object
+step: 2. Tree|A directory lists names|and hashes|Snapshot
+step: 3. Commit|A commit points to a tree|and parents|History
+step: 4. Ref|A branch name points to|a commit|Name
+take: A branch is just a movable name for a commit, and commits are immutable snapshots linked by hashes.
+desc: Git feels magical until you see that it is a simple content addressed database of snapshots. This guide explains blobs, trees, commits, and tags, how SHA hashes name objects, what the index and staging area do, how references such as branches and HEAD point to commits, how merges and rebases create new commits, why the reflog can rescue lost work, how packfiles compress history, and how this model explains common commands, detached HEAD states, and recovery from mistakes.
+exc: Once you understand how Git stores data, most confusing commands become predictable. This article shows what happens inside the repository folder, explains each object type, branches, HEAD and the index, describes merging, rebasing and garbage collection and provides practical recovery recipes for lost commits and bad resets.
+---
+Git stores your project as **immutable objects** named by the **hash of their content**. A **blob** holds file data, a **tree** lists names and hashes of blobs and subtrees, and a **commit** points to a tree and its **parent commits**. **Branches** and **HEAD** are **references** that point to commits. The **index** stages the next snapshot, and **packfiles** compress history. The **reflog** records where references pointed, which helps recover lost work.
+## Content Addressed Storage
+Git computes a hash of an object's content and uses it as the name. Identical content gives the same hash, so duplicates are stored once, and any change produces a new object. Corruption is detected because the hash would no longer match.
+| Object | Holds |
+| Blob | File contents |
+| Tree | Directory listing |
+| Commit | Snapshot, parents, message |
+| Tag | Named pointer with message |
+## Blobs
+A blob contains only file bytes, with no name or permissions. Two files with the same content share one blob. Renaming a file creates no new blob.
+## Trees
+A tree maps names to blobs or other trees, with modes. It represents a directory. A change deep in the project creates new trees along the path to the root, but unchanged subtrees are reused.
+## Commits
+A commit stores the hash of a root tree, the hashes of its parents, author and committer details, timestamps and a message. The commit's own hash depends on all of this, so history cannot be altered without changing hashes.
+!fig Hash content into blobs and trees, link commits and move refs.
+## References and Branches
+A branch is a small file containing a commit hash. Creating a branch is nearly free. HEAD usually points to a branch name, and committing moves that branch forward. A detached HEAD points directly at a commit, so new commits are not on any branch and can be lost unless you create a branch.
+## The Index
+The index, or staging area, holds the proposed next snapshot. Adding a file creates a blob and records it in the index. Committing writes trees from the index and creates a commit.
+## Merging
+A merge finds the common ancestor of two commits, combines changes and creates a commit with two parents. Fast forward merges simply move a branch pointer when no divergence exists.
+## Rebasing
+Rebase replays commits on a new base, creating new commits with new hashes. The old commits remain until garbage collected, which is why rebasing shared branches causes trouble.
+## Packfiles
+Storing every object loose would waste space. Git packs objects into packfiles using delta compression, storing differences between similar objects. Garbage collection repacks and removes unreachable objects after a grace period. See [[tech:cdn-edge-caching-origin-shield-cache-keys-explained|content addressing in caches]] for a similar idea.
+## Remotes and Fetching
+Fetch downloads missing objects and updates remote tracking references. Push uploads objects and asks the remote to move a reference. Hashes make it easy to know what is missing.
+## The Reflog
+Git records local movements of HEAD and branches in the reflog. If you reset a branch by mistake, the reflog shows the previous commit hash, which you can restore. Entries expire after weeks.
+## Recovering Lost Work
+Find the hash in the reflog or with a listing of unreachable commits, then create a branch pointing to it. Recover deleted branches and bad rebases this way. Uncommitted changes that were never staged cannot be recovered.
+## Signed Commits and Tags
+Signatures verify authorship. They sign the commit data, which includes hashes, so any change breaks them. See [[tech:digital-signatures-code-signing-explained|how digital signatures work]].
+## Large Files and Binary Data
+Git handles text well, but large binaries bloat history. Use large file extensions or external storage for them. Avoid committing secrets, since history keeps them.
+## Hash Algorithm Transition
+Git historically used SHA-1 and has been adding support for SHA-256 for stronger collision resistance. Repositories choose at creation.
+## Commands Through This Lens
+Checkout moves HEAD and updates files. Reset moves a branch pointer. Cherry pick copies a commit's change to a new commit. Revert creates a new commit that undoes another. Stash saves changes as commits.
+## Inspecting Objects
+Plumbing commands show object types and contents, such as printing an object by hash or listing a tree. Exploring a tiny repository teaches the structure quickly.
+## A Worked Example
+A developer resets a branch and loses three commits. The reflog shows the earlier hash, and creating a branch at that hash restores the work. Understanding that commits are immutable and only pointers moved made recovery easy.
+## Common Mistakes
+Rebasing shared history, committing secrets, working in detached HEAD and assuming deleted branches delete commits.
+## Related Guides
+See [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|Git clients]].
+???
+What is a blob? :: An object holding file contents.
+Is a branch a copy of files? :: No, it is a pointer to a commit.
+Can I recover a deleted commit? :: Often, through the reflog.
+Why do hashes change on rebase? :: New commits are created.
+What is the index? :: The staging area for the next commit.
+Why are packfiles used? :: To compress history.

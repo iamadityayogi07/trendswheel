@@ -1,0 +1,280 @@
+=== how-to/how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig
+title: How to Fix Wi-Fi Option Missing or No Wi-Fi Adapter in Windows 11: Device Manager, Driver, Airplane Mode and WLAN AutoConfig Fixes
+mt: Fix Wi-Fi Missing or No Wi-Fi Adapter in Windows 11
+md: Wi-Fi icon or adapter missing in Windows 11? Fix airplane mode, function keys, Device Manager, drivers, WLAN AutoConfig, network reset and BIOS settings.
+kw: wifi missing windows 11, no wifi adapter, wifi option not showing, wlan autoconfig, wifi driver reinstall, network reset windows 11
+tags: Wi-Fi; Windows 11; Network Adapter; Driver; Troubleshooting; WLAN
+alt: Four-stage Wi-Fi adapter repair from airplane mode and switches to Device Manager, driver and network reset
+badge: WIFI MISSING FIX
+t1: Fix Wi-Fi Missing
+t2: in Windows 11
+s1: Check switches and airplane mode, then the adapter, driver and WLAN
+s2: service.
+card: Switches|Airplane|Key|Toggle|BIOS
+card: Adapter|Device Mgr|Driver|Power|Enable
+card: Service|WLAN|Reset|Stack|Test
+dt: Bringing Wi-Fi Back
+dsub: Check switches, find the adapter, reinstall the driver and reset the network stack
+step: 1. Switch|Check airplane mode and|function keys|Basics
+step: 2. Adapter|Look in Device Manager|for the Wi-Fi card|Device
+step: 3. Driver|Update or reinstall the|wireless driver|Driver
+step: 4. Reset|Start WLAN service and|reset the network|Stack
+take: When Wi-Fi vanishes, check switches first, then Device Manager, because a missing adapter points to drivers, power or hardware.
+desc: When the Wi-Fi option disappears from Windows 11 or the computer says no Wi-Fi adapter was found, the cause may be airplane mode, a function key switch, a disabled adapter, a damaged driver, a stopped WLAN service, a power setting, a BIOS option, or a loose or failed wireless card. This guide gives an ordered fix path using Settings, Device Manager, drivers, services, network reset, power options, BIOS checks and a USB adapter workaround, with advice on when hardware repair is needed.
+exc: A missing Wi-Fi option sounds serious but is often a switch or driver. This article takes you from the quick checks to Device Manager, driver reinstall, service and reset commands, BIOS and power settings and hardware options, including a USB adapter that restores connectivity while you troubleshoot.
+---
+If **Wi-Fi is missing in Windows 11**, turn off **airplane mode**, check the **function key or switch**, open **Device Manager** and look for the **wireless adapter**, **enable, update or reinstall the driver**, make sure the **WLAN AutoConfig service** runs, run **network reset**, check **power and BIOS settings** and use a **USB Wi-Fi adapter** if the card has failed.
+## What Missing Wi-Fi Means
+Windows shows Wi-Fi only if it sees an enabled wireless adapter and the WLAN service is running.
+| Sign | Likely cause |
+| No Wi-Fi tile | Adapter disabled or missing |
+| Airplane mode on | Radios off |
+| Yellow mark | Driver problem |
+## Step 1: Airplane Mode and Switches
+Turn off airplane mode in the quick settings. Press the Wi-Fi function key on laptops.
+## Step 2: Restart
+Restart the computer fully. Disable fast startup temporarily.
+## Step 3: Check Device Manager
+Open Device Manager, Network adapters, and look for a wireless adapter. If it is disabled, enable it.
+!fig Switches, adapter, driver and reset.
+## Step 4: Update or Reinstall the Driver
+Uninstall the adapter and restart, or install the driver from the maker using another device. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnection fixes]].
+## Step 5: Check Hidden Devices
+In Device Manager, show hidden devices and look for unknown devices.
+## Step 6: Start the WLAN Service
+Open Services and start WLAN AutoConfig, set to automatic.
+## Step 7: Run Network Reset
+Open Settings, Network and internet, Advanced network settings, Network reset. See [[how-to:how-to-fix-windows-11-wifi-connected-no-internet-dhcp-winsock-reset|Winsock reset steps]].
+## Step 8: Check Power Management
+Untick allow the computer to turn off this device.
+## Step 9: Check the BIOS
+Make sure wireless is enabled in BIOS settings.
+## Step 10: Update Windows
+Install updates and optional driver updates.
+## Step 11: Use a USB Adapter
+Use a USB Wi-Fi adapter or Ethernet. See [[how-to:how-to-fix-ethernet-unidentified-network-no-internet-windows-11-dhcp-169-254-cable-adapter|Ethernet fixes]].
+## Step 12: Hardware Failure
+A loose card or failed card needs repair. See [[how-to:how-to-clean-laptop-keyboard-cooling-fans-thermal-paste-checklist|opening laptops safely]].
+## Common Mistakes
+Skipping restart and using unknown driver tools.
+## Prevention Tips
+Keep drivers updated and avoid forced shutdowns.
+## Related Guides
+See [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|slow Wi-Fi on one device]] and [[tech:wifi-5-vs-wifi-6-vs-wifi-7-router-upgrade-worth-it|Wi-Fi generations]].
+???
+Why did Wi-Fi disappear? :: Switch, driver or adapter issue.
+Is airplane mode the cause? :: Check first.
+Should I reset the network? :: After driver checks.
+Can BIOS disable Wi-Fi? :: Yes.
+Do I need a USB adapter? :: As a workaround.
+When is it hardware? :: When the adapter never appears.
+
+=== how-to/how-to-fix-slow-android-phone-lag-after-update-storage-animations-background-apps-developer-options
+title: How to Fix a Slow or Laggy Android Phone: Storage, Updates, Animations, Background Apps and Developer Options That Actually Help
+mt: Fix a Slow Laggy Android Phone: Storage, Apps, Settings
+md: Android phone slow or lagging? Fix low storage, heavy apps, background activity, animation scale, updates, malware and know when to reset or replace.
+kw: android phone slow, android lag fix, speed up android, animation scale android, android storage full slow, android safe mode test
+tags: Android; Slow Phone; Lag; Storage; Performance; Troubleshooting
+alt: Four-stage Android speed up from storage and apps to settings, updates and reset
+badge: SLOW ANDROID FIX
+t1: Fix a Slow
+t2: Android Phone
+s1: Free storage, remove heavy apps, tune settings and update before you reset
+s2: the phone.
+card: Storage|Free|Cache|Media|Apps
+card: Apps|Heavy|Background|Safe mode|Remove
+card: Settings|Animations|Updates|Reset|Battery
+dt: Making the Phone Fast Again
+dsub: Free storage, find heavy apps, tune settings and reset only if needed
+step: 1. Space|Keep at least fifteen|percent free|Storage
+step: 2. Apps|Find heavy or buggy|apps and remove them|Apps
+step: 3. Tune|Update, restart and tune|animations|Settings
+step: 4. Reset|Back up and reset as a|last resort|Reset
+take: A slow Android phone usually has low storage, heavy background apps or old software, and the fixes are safe if you remove clutter before you reset.
+desc: A slow or laggy Android phone can often be sped up without buying a new one. This guide explains how to check free storage, clear caches and large files, find heavy and misbehaving apps, test in safe mode, limit background activity, update Android and apps, adjust animation scales and developer options carefully, scan for malware, check battery health, manage widgets and live wallpapers, and decide when a factory reset or a hardware replacement makes sense.
+exc: Phones slow down for a handful of reasons. This article shows how to measure storage and app load, remove clutter, tune settings safely, test for app problems in safe mode, update and scan for threats and decide when a reset or a new battery or phone is the better choice.
+---
+To fix a **slow Android phone**, keep **fifteen percent of storage free**, **clear cache and large files**, **uninstall heavy apps**, test in **safe mode**, limit **background activity**, **update Android and apps**, reduce **animation scale**, remove **live wallpapers and extra widgets**, **scan for malware** and **back up and reset** only if needed. Replace an **aged battery** if shutdowns occur.
+## Why Phones Slow Down
+Full storage, heavy apps, old software, a worn battery and background tasks all slow a phone.
+| Cause | Sign |
+| Low storage | Lag and install errors |
+| Heavy apps | Heat and drain |
+| Old battery | Throttling |
+## Step 1: Check Storage
+Open Settings, Storage and see what uses space. See [[how-to:how-to-clear-system-storage-other-cache-android|system storage on Android]].
+## Step 2: Clear Cache and Big Files
+Delete large videos after backing up, and clear app caches.
+## Step 3: Find Heavy Apps
+Check battery and memory usage lists and remove apps you do not need.
+!fig Space, apps, settings and reset.
+## Step 4: Test Safe Mode
+Restart in safe mode. If the phone is fast, an app is the cause.
+## Step 5: Limit Background Activity
+Restrict apps you rarely use. See [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-fix|background limits and notifications]].
+## Step 6: Update Android and Apps
+Install updates. See [[how-to:how-to-fix-android-apps-keep-crashing-webview-update|WebView and app crashes]].
+## Step 7: Reduce Animation Scale
+In Developer options, set animation scales to point five or off. Use carefully.
+## Step 8: Simplify the Home Screen
+Remove live wallpapers, extra widgets and heavy launchers.
+## Step 9: Scan for Malware
+Check Play Protect. See [[how-to:check-google-play-protect-status-fix-issues-2026|Play Protect checks]].
+## Step 10: Check Touch Problems
+See [[how-to:how-to-fix-android-touch-screen-unresponsive-ghost-touch-lag|touch lag fixes]].
+## Step 11: Battery and Heat
+Overheating throttles speed. See [[how-to:fix-android-phone-overheating-while-charging-gaming|overheating fixes]].
+## Step 12: Factory Reset
+Back up and reset as a last resort.
+## Common Mistakes
+Task killer apps and booster apps.
+## Prevention Tips
+Keep space free and update regularly.
+## Related Guides
+See [[apps:best-free-android-battery-health-monitor-apps|battery health monitors]] and [[how-to:how-to-fix-android-phone-restarting-randomly-reboot-loop-battery-overheating-safe-mode|random restarts]].
+???
+Why is my phone slow? :: Low storage or heavy apps.
+Do booster apps help? :: No.
+Is safe mode useful? :: Yes for testing.
+Should I factory reset? :: Last resort.
+Does animation scale matter? :: It feels faster.
+When to replace the phone? :: When updates and speed are unsupported.
+
+=== how-to/how-to-fix-slow-macbook-mac-running-slow-activity-monitor-startup-items-storage-safe-mode-reset
+title: How to Fix a Slow Mac: Activity Monitor, Startup Items, Storage, Browser Load and Safe Mode Checks for MacBook and iMac
+mt: Fix a Slow Mac: Activity Monitor, Startup Items, Storage
+md: Mac running slow or freezing? Use Activity Monitor, clean startup items, free storage, check memory pressure, browser tabs, safe mode and updates.
+kw: mac running slow, macbook slow fix, activity monitor, startup items mac, mac memory pressure, mac safe mode
+tags: Mac; MacBook; Slow Mac; Activity Monitor; macOS; Troubleshooting
+alt: Four-stage Mac speed up from Activity Monitor to startup items, storage and safe mode or reset
+badge: SLOW MAC FIX
+t1: Fix a Slow
+t2: Mac or MacBook
+s1: Measure with Activity Monitor, trim startup items, free storage and test
+s2: in safe mode.
+card: Monitor|CPU|Memory|Disk|Energy
+card: Startup|Login|Agents|Apps|Trim
+card: Space|Storage|Cache|Safe mode|Update
+dt: Finding What Slows the Mac
+dsub: Measure, trim startup load, free space and test in safe mode
+step: 1. Measure|Open Activity Monitor|and sort by use|Monitor
+step: 2. Trim|Remove login items and|background agents|Startup
+step: 3. Space|Free storage and update|macOS and apps|Storage
+step: 4. Test|Use safe mode and reset|if needed|Safe mode
+take: A slow Mac is usually a heavy app, too many login items, low storage or high memory pressure, so measure first and change one thing at a time.
+desc: A slow Mac can feel frustrating, but the cause is usually visible in Activity Monitor. This guide explains how to read CPU, memory, disk, and energy tabs, spot memory pressure, quit runaway processes, trim login items and background agents, free storage, manage browser tabs and extensions, check Spotlight indexing and updates, run Apple Diagnostics, test in safe mode, reset settings, and decide when more memory, an SSD upgrade, or a new Mac is the right choice for older MacBook and iMac models.
+exc: Mac slowdowns have a measurable cause. This article shows how to use Activity Monitor, clean login items and agents, free storage and manage memory pressure, control browser load, test in safe mode, run diagnostics and decide between a reset and a hardware upgrade.
+---
+To fix a **slow Mac**, open **Activity Monitor** and sort by **CPU, memory and energy**, check **memory pressure**, quit **runaway apps**, remove **login items and background agents**, **free storage**, reduce **browser tabs and extensions**, wait for **Spotlight indexing**, **update macOS and apps**, test in **safe mode**, run **Apple Diagnostics** and **reinstall macOS** only if needed.
+## Step 1: Open Activity Monitor
+Open it from Utilities. Check the CPU, Memory, Energy and Disk tabs and sort by usage.
+| Tab | What to check |
+| CPU | Processes at high percent |
+| Memory | Pressure graph colour |
+| Energy | Apps using significant energy |
+## Step 2: Read Memory Pressure
+Green is healthy, yellow needs attention and red means the Mac lacks memory.
+## Step 3: Quit Runaway Apps
+Quit apps that use high CPU for long periods, and update them.
+!fig Measure, trim, free space and test.
+## Step 4: Remove Login Items
+In System Settings, General, Login Items, remove apps you do not need at start.
+## Step 5: Check Background Agents
+Review items allowed in the background and remove old helpers.
+## Step 6: Free Storage
+Open Storage settings and remove large files. See [[how-to:how-to-free-up-mac-system-data-purgeable-apfs-local-snapshots-space|freeing system data on Mac]].
+## Step 7: Manage Browser Load
+Close tabs, remove extensions and use less heavy sites. See [[how-to:how-to-disable-annoying-ai-summaries-shopping-bloat-chrome-edge-browsers|browser clutter settings]].
+## Step 8: Wait for Indexing
+After updates, Spotlight indexes. See [[how-to:how-to-fix-mac-spotlight-indexing-battery-drain-mds-stores-cpu|Spotlight indexing issues]].
+## Step 9: Update macOS and Apps
+Install updates.
+## Step 10: Run Diagnostics and Safe Mode
+Test in safe mode and run Apple Diagnostics.
+## Step 11: Check Backups
+Time Machine backups can slow the Mac temporarily. See [[how-to:how-to-fix-macos-timemachine-backup-stuck-preparing-sparsebundle-nas|Time Machine problems]].
+## Step 12: Reset or Upgrade
+Back up, reinstall macOS if needed, or upgrade hardware.
+## Common Mistakes
+Cleaner apps and ignoring storage.
+## Prevention Tips
+Restart weekly and keep space free.
+## Related Guides
+See [[how-to:how-to-fix-mac-wont-boot-stuck-loading-bar-recovery|Mac boot problems]] and [[how-to:how-to-fix-macbook-battery-not-charging-plugged-in-optimized-al-dente|battery and charging]].
+???
+Why is my Mac slow? :: Heavy apps, low space or memory pressure.
+What colour should memory pressure be? :: Green.
+Do cleaner apps help? :: Rarely.
+Is safe mode useful? :: Yes for testing.
+Should I reinstall macOS? :: As a last resort.
+Can I upgrade memory? :: Not on most new Macs.
+
+=== how-to/how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11-call-quality-a2dp-profile
+title: How to Fix Bluetooth Headphones Sounding Bad on Windows 11: Mono Hands-Free Mode, A2DP Profile, Microphone and Call Quality Fixes
+mt: Fix Bluetooth Headphones Bad Sound Hands-Free Mode Windows 11
+md: Bluetooth headphones muffled on Windows 11? Fix hands-free mode, A2DP profile, microphone settings, drivers, app choices, interference and codec limits.
+kw: bluetooth headphones bad sound windows 11, hands free mode, a2dp windows, bluetooth headset mono, bluetooth microphone quality, disable hands-free telephony
+tags: Bluetooth; Headphones; Windows 11; Hands-Free; A2DP; Audio Quality
+alt: Four-stage Bluetooth audio fix from checking output device to disabling hands-free, microphone choice and drivers
+badge: BLUETOOTH SOUND FIX
+t1: Fix Bad Bluetooth
+t2: Sound on Windows 11
+s1: Switch from hands-free to stereo, choose the right microphone and update
+s2: drivers.
+card: Profile|A2DP|Hands-free|Stereo|Mono
+card: Mic|Input|Apps|Use|Switch
+card: Driver|Update|Reset|Interference|Range
+dt: From Muffled to Clear Sound
+dsub: Select the stereo output, avoid hands-free mode, pick another microphone and update drivers
+step: 1. Output|Choose the stereo device|not hands-free|Stereo
+step: 2. Mic|Use a different mic when|you need clear music|Input
+step: 3. Apps|Stop apps from forcing|call mode|Apps
+step: 4. Driver|Update drivers and reduce|interference|Driver
+take: Bluetooth headphones switch to a low quality call profile when a program uses the headset microphone, so choose stereo output and another microphone.
+desc: When Bluetooth headphones sound muffled, tinny, or mono on Windows 11, the cause is usually hands-free mode, a call profile that lowers audio quality when the microphone is active. This guide explains the difference between A2DP stereo and hands-free profiles, how to select the right output device, how to use another microphone, how to stop apps from switching profiles, how to update and reinstall Bluetooth drivers, how to reduce interference and codec limits, and how to fix Teams, Zoom, and game chat quality.
+exc: Bad Bluetooth sound is often a profile problem, not a broken headset. This article explains stereo and hands-free profiles, shows how to select outputs and microphones, stop apps from forcing call mode, update drivers, reduce interference and set up meetings and games for the best quality.
+---
+If **Bluetooth headphones sound bad on Windows 11**, open **sound settings**, choose the **stereo headphones output**, not **hands-free**, use a **different microphone** such as a **laptop mic or USB mic**, stop **apps from using the headset microphone**, **update or reinstall Bluetooth drivers**, **reduce interference** and **keep the headset close**. Hands-free mode lowers quality because it uses **both microphone and speakers** on a narrow link.
+## Stereo and Hands-Free Profiles
+A2DP carries high quality stereo audio one way. Hands-free carries low quality two way audio for calls.
+| Profile | Quality |
+| A2DP | Stereo music |
+| Hands-free | Muffled call audio |
+## Step 1: Choose the Right Output
+Open Settings, System, Sound, and select the headphones entry that says stereo, not hands-free.
+## Step 2: Use Another Microphone
+Choose the laptop or a USB microphone as input in apps, so the headset stays in stereo mode.
+## Step 3: Check the App's Audio Settings
+In Teams, Zoom or games, select the microphone and speaker separately. See [[how-to:how-to-fix-discord-zoom-google-meet-audio-echo-mic-cutting-out-windows-mac|audio echo and mic problems]].
+!fig Stereo output, other mic, app settings and drivers.
+## Step 4: Disable Hands-Free Telephony
+In the classic sound control panel, disable the hands-free audio device for the headphones if you do not need the microphone.
+## Step 5: Update Bluetooth Drivers
+Update the Bluetooth adapter driver. See [[how-to:how-to-fix-windows-11-bluetooth-missing-toggle-disappeared-device-manager|Bluetooth missing toggle]].
+## Step 6: Remove and Re-Pair
+Remove the device and pair again.
+## Step 7: Reduce Interference
+Keep headphones close and away from Wi-Fi routers. See [[how-to:how-to-fix-bluetooth-audio-stutter-delay-android-developer-codecs|Bluetooth stutter fixes]].
+## Step 8: Check Codec Support
+Codec and adapter limits affect quality. See [[tech:bluetooth-le-audio-isochronous-channels-bis-cis-latency-explained|Bluetooth LE audio]].
+## Step 9: Check Sound Enhancements
+Disable enhancements and spatial sound for testing.
+## Step 10: Fix Volume Problems
+Reset volume levels, check absolute volume and app mixer.
+## Step 11: Use a USB Bluetooth Adapter
+A better adapter can improve range and codec support.
+## Step 12: Consider Wired or LE Audio
+For calls with high quality, use a wired headset or LE Audio devices. See [[how-to:how-to-fix-no-sound-audio-device-missing-windows-11-realtek-drivers|no sound fixes]].
+## Common Mistakes
+Using the headset mic and expecting stereo.
+## Prevention Tips
+Set default devices per app.
+## Related Guides
+See [[how-to:how-to-fix-audio-video-sync-delay-bluetooth-tv-soundbar-lip-sync|audio sync delay]] and [[how-to:how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset-bluetooth-ios-fix|AirPods connection fixes]].
+???
+Why do headphones sound muffled? :: Hands-free profile.
+How do I get stereo back? :: Choose stereo output.
+Can I use the headset mic? :: At lower quality.
+Do drivers matter? :: Yes.
+Is it a broken headset? :: Rarely.
+What is A2DP? :: Stereo audio profile.
