@@ -1,0 +1,253 @@
+=== tech/event-sourcing-cqrs-event-store-projections-snapshots-replay-explained
+desc+: A worked bank account example and a clear decision guide are included.
+exc+: A worked order example, event design rules, snapshot and upcasting advice, projection rebuilds, testing patterns and a decision guide show when the approach pays off and when plain tables are wiser.
+lead+: A worked example and a decision guide follow below.
+## A Worked Example: A Shopping Order
+A customer places an order, pays, the warehouse picks two items and one is cancelled. In a CRUD design the order row shows status shipped and total changed, and the history is gone unless someone added audit tables. In an event sourced design the stream for that order holds OrderPlaced, PaymentReceived, ItemPicked, ItemPicked and ItemCancelled. The current state is computed by applying events in order. Support can see exactly what happened and when, finance can recompute totals under a new rule, and analytics can build a view of cancellation reasons that nobody planned when the system launched. That flexibility is the main prize.
+## Designing Good Events
+Events should describe business facts, not database edits. PriceChanged with old and new price and a reason is more useful than RowUpdated. Include identifiers, time, the actor and enough data to be understood alone, but avoid copying large objects. Use stable names in past tense, keep events small and treat them as a public contract, because other services may read them. Never put secrets or unnecessary personal data in an immutable log. For privacy rules that require deletion, use techniques such as encrypting personal fields with per person keys and deleting the key, often called crypto shredding.
+## Aggregates and Concurrency
+Each aggregate has its own stream. When handling a command, load the stream, rebuild state, check business rules and append new events with the expected version. If another command appended in between, the store rejects the append and the handler retries or reports a conflict. This optimistic concurrency avoids locks and keeps the aggregate consistent. Keep aggregates small, because large ones create contention and slow replay.
+## Choosing an Event Store
+You can use a purpose built store, a relational database with an append only table and a unique constraint on stream id and version, or a log system such as Kafka for distribution. A relational table is the simplest start, and it benefits from existing backup and operations skills. Purpose built stores add subscriptions, projections and tooling. Whatever you pick, plan backups, retention and how projections catch up after downtime.
+| Option | Strength | Watch out for |
+| Relational table | Simple, familiar | Subscriptions need extra work |
+| Dedicated event store | Streams, subscriptions | New operations skills |
+| Log platform | Distribution, scale | Per entity streams are harder |
+## Building Projections
+A projection is a consumer that reads events and writes a read model: a SQL table for screens, a search index for queries or a cache for dashboards. It keeps a checkpoint of the last processed event so it can resume. Because it may process an event twice, its writes must be idempotent, for example by using upserts keyed by event id. Rebuilding a projection means resetting its checkpoint and replaying all events into a fresh table, then switching reads to it. Rebuilds are a strength of the approach, but plan for the time they take.
+## Snapshots and Performance
+Replaying a long stream each command is slow. A snapshot stores the aggregate state at version N, so loading means reading the snapshot and later events. Create snapshots in the background every few hundred events. Treat snapshots as a cache that can be thrown away, since the events remain the truth. Many aggregates never need snapshots because streams stay short.
+## Evolving Events Safely
+Business rules change and so do events. Add optional fields freely. For breaking changes, create a new event type or version and use an upcaster that converts old events when reading. Avoid rewriting history, except in rare migrations where you copy the store to a new one with transformed events. Keep documentation of every event and its meaning, since people read these years later.
+## CQRS Without Event Sourcing
+You can use CQRS on its own, with a normal database for writes and a separate optimised read store updated by messages. This gives scaling and shape benefits without keeping full history. Many teams start there and add event sourcing only for the parts that need it.
+## Consistency and the User Experience
+Because read models update after writes, a user may save a change and not see it immediately. Handle this by returning the new state from the command, showing optimistic updates, polling briefly or reading from the write side for the user who just wrote. Explain pending states clearly in the interface.
+## Testing and Operating
+Write tests in the given, when, then style: given these past events, when this command arrives, then expect these new events. Test projections by feeding events and checking tables. Monitor lag between the newest event and each projection, failed handlers and replay duration. Practise rebuilds in staging so that production rebuilds are routine.
+## A Decision Guide
+Choose event sourcing when you need a complete audit trail, temporal queries, replay to fix bugs or build new views, or when the domain naturally talks in events, such as banking, logistics and ordering. Avoid it for simple admin tools, small teams without experience and data where history has no value. Prototype one bounded context first, and review the cost after a few months.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+desc+: A worked order workflow and a checklist for failure handling are included.
+exc+: A worked order saga, compensation design rules, outbox and idempotency details, timeout handling, isolation advice and a comparison table help you build reliable workflows across services.
+lead+: A worked order saga and a comparison table follow below.
+## A Worked Example: Placing an Order
+A customer checks out. The order service creates an order in pending state. The payment service charges the card. The inventory service reserves stock. The shipping service books a courier. If shipping fails because no courier is available, the saga compensates: inventory releases the reservation, payment refunds the card and the order service marks the order cancelled. Each service committed its own local transaction, and compensation moved the whole system back to a consistent business state without any global lock. The customer sees pending, then confirmed or cancelled, never a half finished mystery.
+## Comparing the Approaches
+| Aspect | Two-phase commit | Saga |
+| Atomic across services | Yes, if it completes | No, eventually consistent |
+| Locks held | Across the whole commit | Only local and short |
+| Failure behaviour | May block | Compensates or retries |
+| Fits microservices | Poorly | Well |
+| Complexity | Coordinator and drivers | Design of steps and undo |
+## Why Two-Phase Commit Struggles
+In the prepare phase each participant promises it can commit and holds locks. If the coordinator fails after prepare, participants wait in doubt until it recovers. Network partitions can leave resources locked for long periods, hurting throughput. Different technologies may not support the protocol at all, since many message brokers and cloud databases do not take part in distributed transactions. For these reasons, large scale systems usually avoid it across service boundaries, although it still works inside a database cluster.
+## Designing Compensating Actions
+For each step define how to reverse its business effect. A payment charge is compensated by a refund, a reservation by a release, an email cannot be unsent and needs a follow up message. Order steps so that those that cannot be reversed come last, after the risky ones succeed. Make compensations idempotent and retryable, because they may run more than once or fail and need another attempt. Record compensation outcomes so that operators can see which sagas are stuck.
+## Orchestration in Practice
+An orchestrator holds the saga definition and state, sends commands and reacts to replies. Tools such as workflow engines store state durably, handle timers and retries and show progress in dashboards. The advantages are clarity and easier debugging. The risk is putting too much business logic in the orchestrator or making it a bottleneck. Keep it focused on sequencing, and let services own their rules.
+## Choreography in Practice
+In choreography each service publishes events such as PaymentCompleted and others subscribe. It reduces central coupling and works well for simple flows with few steps. As flows grow, nobody sees the whole picture, cyclic dependencies appear and debugging becomes hard. Use correlation ids in every event and keep an end to end trace. Document the flow in a diagram that is updated with each change.
+## The Outbox and Inbox Patterns
+A service must update its database and publish an event atomically, or messages are lost or phantom. The outbox pattern writes the event into an outbox table in the same transaction, and a relay publishes it and marks it sent. On the receiving side, an inbox table records processed message ids so duplicates are ignored. Together they give effectively once processing on top of at least once delivery.
+## Timeouts, Retries and Stuck Sagas
+Every step needs a timeout, because a missing reply otherwise leaves the saga waiting forever. Retry transient failures with backoff and jitter, and move to compensation after a limit. Provide a dead letter path and tools for operators to inspect and resume stuck sagas. Alert on sagas older than expected. See [[tech:cache-stampede-thundering-herd-request-coalescing|why retries need care]] for how repeated work can overload systems.
+## Handling Isolation Anomalies
+Because intermediate states are visible, other flows may read a reserved item or a pending balance. Use status fields to show pending states, semantic locks that mark records as being in a saga, commutative updates and reservations with expiry. Design the user interface to show pending and cancelled states honestly.
+## Testing Sagas
+Test each step and each compensation alone, then test full flows with injected failures at every step. Property based tests can generate random failure points and check that the system always ends in a valid final state. Run chaos experiments in staging that stop services mid saga.
+## Checklist
+Define steps and compensations, order irreversible steps last, use an outbox and inbox, set timeouts, make handlers idempotent, trace with correlation ids, build operator tools and rehearse failures.
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+desc+: Practical fixes for LCP, CLS and blocking resources are included with examples.
+exc+: A worked waterfall example, render blocking fixes, font and image advice, layout shift causes, compositing tips and a measurement routine show how to make real pages paint sooner and stay stable.
+lead+: A worked waterfall example and practical fixes follow below.
+## A Worked Example: Reading a Waterfall
+A blog page loads in four seconds on a mid range phone. The waterfall shows the HTML arriving at 300 milliseconds, then three CSS files and two scripts in the head. The browser cannot paint until the CSS arrives at 1.4 seconds, and a synchronous script from a third party delays parsing by another 700 milliseconds. The hero image starts loading only at two seconds because it is set as a CSS background that the browser discovers late. Fixes: inline the small critical CSS, load the rest asynchronously, add defer to scripts, move the hero to an image element with a preload hint and size it. Largest contentful paint falls from 3.9 to 1.9 seconds.
+## What Blocks Rendering
+| Resource | Blocks | Fix |
+| Stylesheet in head | Rendering | Inline critical CSS, split the rest |
+| Synchronous script | Parsing | defer or async |
+| Web font | Text visibility | font-display swap, preload |
+| Large hero image | Largest paint | Optimise, preload, size |
+| Third party tags | Main thread | Load late, limit |
+## The Preload Scanner and Resource Hints
+While the main parser waits for a script, a lightweight scanner looks ahead for images, scripts and stylesheets and starts fetching them. Resources hidden in CSS or JavaScript are not found early, so use preload for the key image or font, preconnect for important third party origins and fetch priority hints for the hero image. Avoid preloading too much, since it competes for bandwidth.
+## CSS Strategy
+Keep critical CSS small. Remove unused rules, split by page, avoid very deep selectors and avoid imports that create chains. Media attributes let non matching stylesheets load without blocking. Modern builds can extract critical CSS automatically. Avoid huge frameworks when a small stylesheet is enough.
+## JavaScript Strategy
+Ship less script. Defer what is not needed for first paint, split bundles by route, avoid long tasks over fifty milliseconds and move heavy work off the main thread with workers. Hydration of large pages can delay interaction, so consider partial hydration or server rendering of static parts. See [[tech:webassembly-wasi-component-model-sandbox|WebAssembly]] for another way to run heavy code.
+## Layout and Reflow Costs
+Reading layout values such as element height right after changing styles forces the browser to compute layout immediately, which is slow in loops. Batch reads and writes, use the CSS containment property for independent regions and avoid animating width, height or top. Large tables and deep trees increase layout time.
+## Paint and Compositing Tips
+Animate transform and opacity, which run on the compositor without layout or paint. Use will-change sparingly, because each layer costs memory. Avoid large blur and shadow effects on scrolling content. Test on low end phones, where the GPU and memory are limited.
+## Fonts Without Flashes
+Self host fonts, subset to the characters you need, use woff2, preload the main font and choose a fallback with similar metrics so that the swap causes little layout shift. Variable fonts can replace several files with one.
+## Preventing Layout Shift
+Reserve space for images, ads, embeds and banners with width and height attributes or aspect ratio rules. Insert dynamic content below the fold or above only on user action. Avoid late loaded fonts that change line breaks. Measure with the layout shift metric, and find culprits in developer tools.
+## Measuring Honestly
+Lab tools give repeatable tests, while field data shows what real users experience. Test on throttled mobile settings, compare medians and high percentiles and track changes over time. Make performance part of review so that regressions are caught early.
+## Checklist
+Inline critical CSS, defer scripts, preload the hero and main font, size media, limit third parties, animate with transforms and measure regularly on mobile.
+=== tech/lorawan-lpwan-spreading-factor-gateways-duty-cycle-low-power-iot-networks-explained
+desc+: A worked farm sensor example and planning checklist are included.
+exc+: A worked farm sensor example, airtime and battery estimates, gateway placement advice, security setup, payload design tips and a comparison with other IoT networks help you plan a real deployment.
+lead+: A worked farm sensor example and planning advice follow below.
+## A Worked Example: Soil Sensors on a Farm
+A farm places forty soil moisture sensors across two hundred acres. Each reads moisture and temperature every thirty minutes and sends a six byte payload. A single gateway on a tall pole near the barn hears most sensors, and a second gateway covers a far field. Sensors use adaptive data rate, so those near the barn use a low spreading factor and short airtime, while distant ones use a higher factor. With a pair of AA batteries, each sensor lasts three to five years. The farmer sees moisture charts on a phone, and irrigation starts automatically when values drop. No cellular contract and no wiring were needed.
+## Airtime, Battery and Spreading Factor
+Airtime is the time a transmission occupies the channel. A small payload at the lowest spreading factor takes tens of milliseconds, while the same payload at the highest takes over a second. Battery use scales with airtime, so doubling it roughly halves how many messages the battery can send. Duty cycle limits, often one percent in some regions, cap total airtime per hour. Use airtime calculators to plan intervals before buying hardware.
+| Spreading factor | Range | Data rate | Airtime for small payload |
+| SF7 | Shorter | Highest | Shortest |
+| SF9 | Medium | Medium | Medium |
+| SF12 | Longest | Lowest | Longest |
+## Gateway Placement and Coverage
+Height beats power. A gateway on a roof or pole with a clear view covers far more than one indoors. Use good antennas and low loss cable, protect equipment from weather and lightning and provide reliable backhaul through ethernet or cellular. Plan overlapping coverage so devices reach at least two gateways, which improves reliability. Walk tests with a handheld tester reveal dead spots, and signal strength and signal to noise ratio guide placement.
+## Joining and Keys
+Devices join a network using over the air activation, which derives session keys from root keys, or use pre configured keys in activation by personalisation. Over the air activation is more secure and flexible. Keep root keys secret, give each device unique keys, and use a join server you trust. Frame counters prevent replay, and payload encryption protects application data from the network operator.
+## Network Options
+You can use a community network, a commercial operator or your own network server. Open source network servers let you run private networks for factories and campuses. Consider data ownership, service levels and costs. Check regional frequency plans, since bands differ, and buy devices certified for your region.
+## Payload and Protocol Design
+Pack data into binary fields: a temperature as two bytes with a scale, a battery level as one byte. Send only when values change by a threshold or at a heartbeat interval. Add a sequence number to detect lost messages. Keep downlinks rare, since gateways have duty cycle limits too, and confirmed messages consume extra airtime. Document the format and write a decoder on the application side.
+## Comparing With Other Options
+| Technology | Best for | Limits |
+| LoRaWAN | Many small sensors, large areas | Low data rate, duty cycle |
+| NB-IoT | Carrier managed coverage | Subscription, power modes |
+| Zigbee and Thread | Home and building mesh | Short range |
+| Wi-Fi | High data, powered devices | Power hungry |
+| Cellular LTE-M | Mobile assets, voice | Cost, power |
+See [[tech:thread-border-router-ipv6-mle-child-table|Thread mesh networking]] for local mesh designs and [[tech:mptcp-multipath-tcp-5g-wifi|multipath networking]] for combining links.
+## Common Use Cases
+Agriculture monitoring, water and gas metering, smart parking, cold chain tracking, building occupancy, waste bin levels, environmental sensing and asset tracking in yards. Choose it where messages are small and rare and where battery replacement is costly.
+## Planning Checklist
+Define the data and interval, estimate airtime and battery, choose spreading factor strategy, survey the site, place gateways high, set up keys and a trusted server, build decoders and dashboards, monitor battery and signal and plan firmware updates, since remote updates over LoRaWAN are slow and need care.
+=== tech/event-sourcing-cqrs-event-store-projections-snapshots-replay-explained
+desc+: Tables and glossary terms are included for quick review.
+exc+: A comparison table, glossary and migration advice are included for teams planning adoption.
+lead+: Tables, a glossary and migration advice follow below.
+## Event Sourcing Compared With Change Data Capture
+Change data capture reads a database log and publishes row changes, which is useful for syncing systems but describes data edits, not business facts. Event sourcing records intent such as OrderCancelled with a reason. CDC is easier to add to an existing system, while event sourcing needs design from the start. Many teams combine them: keep a normal database and publish domain events through an outbox for other services.
+| Approach | Records | Best for |
+| CRUD with audit table | Row changes | Simple traceability |
+| Change data capture | Row changes from the log | Syncing and analytics |
+| Event sourcing | Business events | History, replay, flexible views |
+## Migrating an Existing System Gradually
+Pick one area where history matters, such as payments or inventory movements. Introduce domain events through an outbox while keeping the old tables. Build a projection and compare it with the existing data until they match. Then switch reads, and only later consider making events the source of truth. This step by step route limits risk and teaches the team before the whole system depends on it.
+## Glossary
+An aggregate is a cluster of objects that change together. A stream is the ordered list of events for one aggregate. A projection builds a read model. A snapshot caches state at a version. An upcaster converts old events to new shapes. Replay means processing events again. Eventual consistency means views catch up after a delay.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+desc+: Tables and glossary terms are included for quick review.
+exc+: A failure table, a glossary and rules for deciding between sagas and a single database are included.
+lead+: Failure tables, a glossary and decision rules follow below.
+## When You Do Not Need a Saga
+If two pieces of data can live in one database and one service, use a normal transaction. Splitting services creates the need for sagas, so ask whether the boundary is worth it. Many teams adopt microservices and then spend more effort on consistency than the split saved. Keep data that must change together in one place when you can, and use sagas only across true boundaries.
+## Failure Scenarios and Responses
+| Failure | Typical response |
+| Step fails with business error | Compensate earlier steps |
+| Step times out | Retry, then query status, then compensate |
+| Compensation fails | Retry with backoff, alert operators |
+| Duplicate message | Ignore using idempotency key |
+| Orchestrator crashes | Resume from stored state |
+## Glossary
+A saga is a long running business transaction made of local steps. A compensating transaction reverses a step's effect. An orchestrator coordinates the steps. Choreography lets services react to events. An outbox stores messages with state changes. Idempotency means repeating an action has no extra effect. A dead letter queue holds messages that could not be processed.
+## Monitoring Dashboards for Sagas
+Show the number of running sagas by state, the age of the oldest, the rate of compensations, failures by step and time spent per step. Alert on growth in stuck sagas and a rising compensation rate, which often indicates a failing dependency. Link each saga to traces and logs by correlation id so that support teams can answer customer questions quickly.
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+desc+: Tables and a quick audit routine are included for developers.
+exc+: A step by step audit routine, tables of common fixes and advice for frameworks and third party scripts are included.
+lead+: An audit routine and tables of fixes follow below.
+## A Five Minute Page Audit
+Open the page in a private window with throttled mobile settings. Record a performance trace. Find the largest contentful element and see when it was requested and painted. Look for render blocking requests before it, long tasks on the main thread and layout shifts. Write down the top three delays and fix the largest first. Repeat the test after each fix, because improvements and regressions are not always where you expect.
+## Frameworks and Rendering Strategies
+Client side rendering sends little HTML and builds the page with JavaScript, which delays first paint on slow phones. Server side rendering sends ready HTML, so the browser can paint early, then hydrates for interaction. Static generation serves pre built HTML from a cache, which is fastest for content sites. Streaming rendering sends parts as they are ready. Choose by content type and update frequency, and always check the metrics on real devices.
+## Third Party Scripts
+Analytics, ads, chat widgets and tag managers often cause the longest tasks. Load them after the main content, use facades for heavy embeds such as video players, set resource hints for needed origins and review the list every quarter. Remove tags nobody uses, since each adds requests and execution time.
+=== tech/lorawan-lpwan-spreading-factor-gateways-duty-cycle-low-power-iot-networks-explained
+desc+: Tables and a deployment checklist are included.
+exc+: Airtime tables, a deployment checklist and notes on firmware updates and regional rules are included.
+lead+: Airtime tables and a deployment checklist follow below.
+## Regional Rules and Frequencies
+Different regions use different sub gigahertz bands, such as 868 megahertz in Europe, 915 in the Americas and 865 to 867 in India. Each has limits on power, channels and duty cycle or dwell time. Buy devices and gateways certified for your region, configure the right channel plan and check local regulations before deploying, especially for outdoor antennas and high power settings.
+## Maintenance and Monitoring
+Track battery voltage in payloads, watch signal strength and packet loss per device and alert when sensors go silent. Schedule site visits for batteries and antenna checks. Keep spare devices and document installation locations with photos and coordinates. Use over the air updates only when needed, since updates consume airtime and can fail on weak links.
+## Security Best Practices
+Use unique keys per device, store keys in a secure server, rotate keys when staff change, protect gateways physically, use encrypted backhaul and monitor for unknown devices. Treat sensor data as sensitive when it reveals occupancy or behaviour.
+## Glossary
+A gateway receives radio and forwards to the internet. A network server manages devices and deduplicates messages. An application server consumes data. ADR is adaptive data rate. SF is spreading factor. Uplink goes from device to network, downlink the other way.
+=== tech/event-sourcing-cqrs-event-store-projections-snapshots-replay-explained
+exc+: Tips follow.
+lead+: Practical tips follow in each section.
+## Operational Concerns to Plan For
+Back up the event store like the crown jewels, since it is the source of truth. Test restores. Plan storage growth with archiving of old streams that are closed. Protect access, because the log may hold sensitive history. Document how to replay projections and how long it takes, and rehearse it. Keep tooling to inspect streams by id, so support engineers can answer questions without writing code. These unglamorous tasks decide whether the system is pleasant or painful after the first year.
+## Common Questions From Teams
+Can we delete data? Use crypto shredding or redaction events. Can we change an old event? Avoid it; add a correcting event instead. Do we need Kafka? Not necessarily; a database table is enough to start. How many events per stream is too many? Thousands may need snapshots, and millions suggest the aggregate is too large. Should every service use it? No, only those that benefit.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+lead+: Practical tips follow in each section.
+## Tooling and Frameworks
+Workflow engines and libraries provide durable state, timers, retries and visibility, so you do not build everything from scratch. Evaluate them on how they store state, how they handle versioning of running workflows, how easy testing is and how they integrate with your messaging. Start with a small workflow, measure operations effort and expand carefully. Avoid hiding business rules in configuration that nobody reviews.
+## Design Review Questions
+What happens if each step fails or times out? Which steps cannot be undone? How do we detect stuck sagas? How do users see pending states? Can we replay or resume safely? Who is paged and what do they do? Answering these before launch prevents the worst surprises and gives support teams a clear script when something goes wrong in production.
+## Versioning Running Sagas
+Long running sagas may span deployments, so a new version must understand old state. Keep state formats backward compatible, use explicit version fields and let old sagas finish on the old logic when possible. Test upgrades with in flight workflows.
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+lead+: Practical tips follow in each section.
+## Core Web Vitals in Plain Words
+Largest contentful paint measures how long the biggest visible element takes to appear. Cumulative layout shift measures how much content jumps around. Interaction to next paint measures how quickly the page responds after a tap or click. Good scores need fast server responses, light blocking resources, stable layouts and short main thread tasks. These metrics are part of how search engines judge page experience, so they matter to visitors and traffic alike.
+## Caching and Delivery Help Rendering
+Serve HTML from a CDN close to users, compress text with Brotli, use long cache lifetimes for versioned assets and enable modern protocols. See [[tech:cdn-edge-caching|CDN caching]] for the setup. Early hints let the server tell the browser about critical resources before the HTML is ready, which saves valuable time on slow connections.
+## Mobile First Testing
+Most visitors use mid range phones on variable networks. Test on a real device, enable CPU and network throttling and look at the slowest quarter of visits in field data. Optimise for them, and desktop will be fast as a bonus.
+## Quick Wins List
+Compress images, add width and height, defer scripts, preload hero and font, remove unused CSS and delay third party tags.
+=== tech/lorawan-lpwan-spreading-factor-gateways-duty-cycle-low-power-iot-networks-explained
+lead+: Practical tips follow in each section.
+## Building a Prototype in a Weekend
+Buy a development board with a LoRa radio, a sensor and a small gateway or use a community gateway. Register the device, flash example firmware, send a reading and see it in a console. Then write a payload decoder and a dashboard. Measure battery use with a multimeter or power profiler. This short project teaches more than reading specifications and shows whether range and battery meet your needs before you invest in a full rollout.
+## Typical Mistakes in Pilots
+Testing indoors only, placing antennas on desks, sending too often, using confirmed messages for everything, forgetting that gateways also have duty cycle limits and skipping battery monitoring. Fix these early to avoid disappointment.
+## Summary
+LoRaWAN is for small, rare messages over long distances on tiny batteries. Plan airtime, place gateways high and secure keys, and it can run for years with little attention.
+=== tech/event-sourcing-cqrs-event-store-projections-snapshots-replay-explained
+## Summary
+Record facts, build views, plan for versions and use it where history pays for itself.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+## Summary and Decision Rules
+Use one database transaction when data can live together. Use two-phase commit only inside systems that support it well. Use sagas across services, with clear compensations, an outbox, idempotent handlers and strong monitoring. Prefer orchestration for complex flows and choreography for short ones. Whatever you choose, tell users about pending states honestly and give operators tools to resume or cancel stuck work, since reliable workflows depend as much on operations as on code or diagrams.
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+## Rendering and Accessibility
+Fast rendering helps everyone, including people using older phones and assistive technology. Keep semantic HTML so the accessibility tree builds quickly, avoid content that appears only after heavy scripts and make sure focus order and text remain stable when fonts and images load. Test with a screen reader and keyboard to confirm that performance changes did not hide content.
+## A Simple Performance Budget
+Set budgets such as CSS under fifty kilobytes, JavaScript under two hundred, hero image under one hundred and fifty and LCP under two and a half seconds on mobile. Fail builds when budgets are exceeded, review exceptions and trim regularly. Budgets turn performance from a one time project into a habit that protects users as the site grows.
+## Debugging Tools Worth Knowing
+Browser performance panels show main thread activity, layers and paint flashing. Network panels show waterfalls and priorities. Lighthouse and similar tools produce audits, and real user monitoring shows field data. Use all three views, because lab tests find causes while field data proves impact.
+=== tech/lorawan-lpwan-spreading-factor-gateways-duty-cycle-low-power-iot-networks-explained
+## Cost and Business Considerations
+Hardware costs are low: sensors range from a few dollars at volume to tens of dollars for rugged ones, and gateways cost from around a hundred to a few hundred. Ongoing costs depend on whether you run your own network or pay per device. Compare total cost over five years, including battery replacement visits, which often dominate. Cheap sensors that need frequent visits cost more than better ones that last. Plan spare stock and warranty handling.
+## Integrations and Data Pipelines
+Network servers forward data by webhooks, message queues or direct integrations to cloud platforms and databases. Decode payloads, validate ranges, store time series data and trigger alerts. Visualise with dashboards and set rules, for example to open a valve when moisture drops. Keep raw payloads for reprocessing, since decoders may improve. See [[tech:message-queues-kafka|message queues]] for reliable delivery between systems.
+## Testing Range Before You Commit
+Use a handheld tester or a spare sensor, move along planned routes and log signal quality with GPS. Test at different heights and times, including with leaves on trees, rain and busy periods. Build a margin of several decibels into your plan. This effort prevents unpleasant surprises after sensors are fixed in place and gateways are installed.
+=== tech/event-sourcing-cqrs-event-store-projections-snapshots-replay-explained
+## Learning Path
+Build a tiny bank account example with deposits and withdrawals, add a projection for balances, add a snapshot, then change an event version and write an upcaster.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+## Learning Path
+Model a three step booking flow, add failure at each step and write the compensations, then add an outbox table and idempotency keys and test duplicates.
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+## Learning Path and Summary
+Build a plain page, record a trace, then add one optimisation at a time and watch the waterfall change. Compare before and after for first paint, largest paint and layout shift. Document what worked on your stack so teammates repeat it, and share the budget with designers who choose images, fonts and embeds. Rendering speed is a team habit, not a single fix.
+## Common Misunderstandings
+Minifying alone does not fix blocking. A fast server does not guarantee fast paint. Lazy loading the hero image hurts LCP. Preloading everything slows everything. Measure each assumption.
+=== tech/lorawan-lpwan-spreading-factor-gateways-duty-cycle-low-power-iot-networks-explained
+## Questions Beginners Ask
+Can LoRaWAN track moving assets? Yes with GPS payloads, but battery and duty cycle limits apply. Does it work indoors? Often, with lower range. Can devices talk directly? LoRa can, LoRaWAN uses gateways. Is it secure? Yes when keys and joins are managed well. Can I update firmware remotely? Possible, but slow and careful. Which sensors fit? Anything sending small values rarely. Is it free? Hardware costs and possibly network fees apply, but there is no cellular data plan by default.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+## Naming and Documentation
+Name sagas after business outcomes, document steps, owners, compensations and timeouts in one place, and review the document after each incident.
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+## Final Tips for Teams
+Add performance checks to pull requests, share traces in reviews and celebrate gains. Treat regressions as bugs, and keep a simple dashboard that shows paint metrics for your top pages every week.
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+## Practical Advice for First Projects
+Begin with one workflow that has three or four steps and clear compensations, ship it with good logging and a dashboard, and learn from real failures before adding more. Small, well observed sagas teach the team how timeouts, retries and operator tools behave in practice.

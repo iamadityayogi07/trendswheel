@@ -1,0 +1,251 @@
+=== tech/linux-page-cache-readahead-writeback-dirty-pages-free-memory-explained
+title: Linux Page Cache Explained: Free vs Available Memory, Readahead, Dirty Pages, Writeback and Why RAM Looks Full
+mt: Linux Page Cache Explained: Free Memory, Readahead and Writeback
+md: Why Linux RAM looks full: learn the page cache, free vs available memory, readahead, dirty page writeback, drop caches myths, O_DIRECT and fsync behaviour.
+kw: linux page cache, free vs available memory, readahead, dirty pages, writeback, drop caches, O_DIRECT, fsync, buff cache
+tags: Linux; Page Cache; Memory; Filesystems; Performance; Storage
+alt: Four-stage Linux page cache flow from read request to cache hit, readahead, dirty pages and writeback to disk
+badge: LINUX MEMORY
+t1: Linux Page Cache
+t2: Explained Clearly
+s1: Why Linux uses spare RAM for files, and how reads, writes and fsync really
+s2: behave.
+card: Cache|File data|In spare RAM|Reused fast|Freed on demand
+card: Readahead|Sequential|Prefetch|Hides latency|Adapts size
+card: Writeback|Dirty pages|Delayed write|Flusher|fsync forces
+dt: Spare RAM Becomes a File Cache
+dsub: Linux keeps recently used file data in memory and writes changes to disk later, which is why free memory looks low
+step: 1. Read|Check the page cache before|asking the disk|Hit or miss
+step: 2. Prefetch|Detect sequential reads|and load ahead|Readahead
+step: 3. Write|Change pages in memory and|mark them dirty|Dirty
+step: 4. Flush|Background threads write|dirty pages to disk|Writeback
+take: Linux treats unused RAM as a cache for files, so low free memory is normal, and the available figure and swap activity tell you whether memory is really short.
+desc: Many people panic when Linux shows almost no free memory, but the kernel is simply using spare RAM as a page cache for file data. This guide explains how the page cache speeds up reads, how readahead predicts sequential access, how dirty pages are delayed and flushed by writeback, what free, available, buffers and cached mean in the free command, why drop caches is rarely a fix, how fsync and O_DIRECT change behaviour, and how to spot genuine memory pressure on servers, laptops and containers.
+exc: Linux fills spare memory with cached file data on purpose, so a high used figure rarely means trouble. This article explains the page cache, free versus available memory, readahead, dirty page limits, writeback, fsync, direct input and output and the signs of real memory pressure, with commands you can run on your own systems.
+---
+The **Linux page cache** stores **recently used file data in spare RAM**, so repeated reads are fast and **free memory looks low** even on a healthy system. Reads use **readahead** to prefetch sequential data, writes become **dirty pages** that **writeback threads** flush later, and **fsync** forces data to disk. To judge real pressure, read the **available memory** column and watch **swap and page fault activity**, not the **free** column, and avoid **drop caches** as a routine fix.
+## Why Free Memory Looks Low
+Unused RAM is wasted RAM. The kernel fills it with file data and gives it back instantly when a program needs memory.
+| Column | Meaning |
+| free | Completely unused |
+| buff/cache | File data kept for reuse |
+| available | Estimate usable without swapping |
+## How a Cached Read Works
+A read first checks the page cache. A hit returns memory at RAM speed. A miss reads from disk, stores the pages and returns them. See [[tech:virtual-memory-paging|virtual memory and paging]].
+## Readahead
+When the kernel sees sequential reads, it loads the following blocks before you ask, hiding disk latency. It shrinks the window for random access.
+!fig Cache check, readahead, dirty pages and writeback.
+## Dirty Pages and Writeback
+A write changes pages in memory and marks them dirty. Background flusher threads write them when they age or when dirty memory crosses thresholds. If a program dirties pages faster than disks can write, it is throttled.
+## fsync, fdatasync and Durability
+Only fsync guarantees that data reached storage. See [[tech:write-ahead-logging-wal|write-ahead logging]] for how databases use it.
+## Direct I/O
+O_DIRECT bypasses the page cache. Databases that manage their own cache use it to avoid double caching.
+## Drop Caches Myths
+Writing to the drop caches file frees clean cache but makes the next reads slow. It does not fix leaks and is mainly for benchmarks.
+## Containers and cgroups
+Page cache counts toward container memory limits and is reclaimed under pressure. See [[tech:linux-cgroups-v2|cgroups v2]].
+## Reading Real Pressure
+Check swap in and out, major page faults, pressure stall information and out of memory messages. See [[tech:linux-load-average-explained|load average and I/O wait]].
+## SSDs and Cache Behaviour
+Fast drives reduce cache miss cost but do not remove the value of memory. See [[tech:ssd-garbage-collection|SSD internals]].
+## Common Mistakes
+Dropping caches in cron jobs, reading the free column alone and disabling swap blindly.
+## Quick Checklist
+Use available memory, watch swap activity, tune dirty ratios only with evidence and use fsync where durability matters.
+???
+Why does Linux show so little free memory? :: The kernel uses spare RAM as a page cache for files and releases it quickly when programs need memory.
+What is the difference between free and available? :: Free is untouched memory, while available estimates how much can be used without swapping, including reclaimable cache.
+What is readahead? :: Prefetching file data ahead of sequential reads so the program does not wait for the disk.
+What are dirty pages? :: Modified cached pages that have not yet been written to disk and are flushed by background writeback.
+Should I run drop caches regularly? :: No. It removes useful cache and slows the next reads, and it does not solve real memory problems.
+Does a write guarantee data is on disk? :: No. Only fsync or similar calls guarantee that data has reached stable storage.
+
+=== tech/jpeg-webp-avif-image-compression-chroma-subsampling-dct-quality-formats-explained
+title: JPEG vs WebP vs AVIF Explained: How Image Compression Works, Chroma Subsampling, Quality Settings and Which Format to Use
+mt: JPEG vs WebP vs AVIF: How Image Compression Works and Which to Use
+md: Compare JPEG, WebP and AVIF: DCT, chroma subsampling, quantization, artifacts, lossless modes, browser support and the best format for photos and logos.
+kw: jpeg vs webp vs avif, image compression, chroma subsampling, DCT quantization, lossy vs lossless, best image format for web, avif browser support
+tags: Images; JPEG; WebP; AVIF; Compression; Web Performance
+alt: Four-stage image compression flow from colour conversion and chroma subsampling to transform, quantization and entropy coding
+badge: IMAGE FORMATS
+t1: JPEG vs WebP
+t2: vs AVIF Explained
+s1: How lossy image compression works and how to pick the right format for photos
+s2: and the web.
+card: JPEG|DCT blocks|Universal|Good photos|Blocky at low bits
+card: WebP|Lossy and lossless|Alpha|Smaller|Wide support
+card: AVIF|AV1 based|Best ratio|HDR|Slow encoding
+dt: How Images Get Small
+dsub: Converting colour, dropping detail the eye ignores and coding what remains turns megabytes into kilobytes
+step: 1. Colour|Convert RGB to luma and|chroma channels|YCbCr
+step: 2. Subsample|Store colour at lower|resolution|4:2:0
+step: 3. Transform|Turn blocks into frequency|coefficients|DCT
+step: 4. Quantize|Round away fine detail and|entropy code|Smaller
+take: Lossy formats throw away detail people rarely notice, and newer formats such as AVIF do this more cleverly, so test quality and size on your own images.
+desc: Image files are often the heaviest part of a web page, so understanding compression helps you choose formats and settings that keep quality while cutting size. This guide explains how JPEG converts colour, subsamples chroma, applies the discrete cosine transform, quantizes coefficients and entropy codes the result, how WebP and AVIF improve on it, how artifacts appear, when lossless modes make sense, how browser support and encoding time differ, and how to pick quality values for photos, screenshots, logos and thumbnails.
+exc: Why is one photo 80 kilobytes and another 800 for the same look? This article explains colour conversion, chroma subsampling, block transforms, quantization and entropy coding, compares JPEG, WebP and AVIF on size, quality, transparency, support and encoding speed and gives clear rules for choosing formats and quality settings.
+---
+**JPEG, WebP and AVIF** shrink images by **converting colour, subsampling chroma, transforming blocks into frequencies, quantizing and entropy coding** the result. **JPEG** is universal, **WebP** adds smaller files, **transparency and lossless mode**, and **AVIF** reaches the **best compression** with **HDR support** but slower encoding. Choose by content type, **browser support** and **quality settings**, and always compare **file size and visual quality** on your own photos, screenshots and logos.
+## Lossy and Lossless Compression
+Lossless keeps every pixel and suits logos and screenshots. Lossy removes detail the eye barely notices and suits photos.
+| Type | Best for |
+| Lossless | Logos, screenshots, text |
+| Lossy | Photographs |
+## Step 1: Colour Conversion and Chroma Subsampling
+Eyes are more sensitive to brightness than colour, so images convert to luma and chroma, and chroma is stored at half resolution in the common 4:2:0 scheme. This halves data with little visible loss, but red text on a coloured background can blur.
+## Step 2: Transform and Quantization
+JPEG splits the picture into 8 by 8 blocks and applies the discrete cosine transform, which separates smooth areas from fine detail. Quantization rounds fine detail coefficients more strongly. This is where quality is lost, and low quality shows as blocky squares.
+!fig Colour, subsample, transform and quantize.
+## Step 3: Entropy Coding
+The remaining numbers are packed with Huffman or arithmetic coding. Better modelling gives smaller files at the same quality.
+## What WebP Improves
+WebP uses prediction from neighbouring blocks, supports alpha transparency, animation and a lossless mode. See [[tech:zstd-vs-lz4-vs-gzip|compression basics]].
+## What AVIF Improves
+AVIF is based on the AV1 video codec, with larger flexible blocks and better filters, so it keeps detail at lower sizes and supports high bit depth and HDR. See [[tech:video-codecs-h264-hevc-av1|video codecs]]. Encoding is slower.
+## Choosing a Format
+| Content | Suggested format |
+| Photos | AVIF with WebP and JPEG fallback |
+| Logos and icons | SVG or lossless WebP |
+| Screenshots | Lossless WebP or PNG |
+## Quality Settings in Practice
+Start near quality 75 for JPEG and WebP and about 50 to 60 for AVIF, then compare. Use perceptual metrics and your own eyes.
+## Serving Images on the Web
+Use the picture element with several sources, responsive sizes and lazy loading. See [[tech:http-caching-headers|HTTP caching headers]] and [[tech:cdn-edge-caching|CDN caching]].
+## Common Mistakes
+Saving a photo as PNG, recompressing a JPEG repeatedly and serving oversized images to phones.
+## Quick Checklist
+Resize first, pick format by content, test quality, provide fallbacks and cache aggressively.
+???
+Which image format is smallest? :: AVIF usually gives the smallest files for photos at the same visual quality, followed by WebP, then JPEG.
+What is chroma subsampling? :: Storing colour information at lower resolution than brightness, which saves space with little visible difference.
+Is WebP lossless or lossy? :: Both. WebP supports lossy and lossless modes plus transparency and animation.
+Why does JPEG look blocky? :: It compresses 8 by 8 blocks, and strong quantization at low quality makes block edges visible.
+Does AVIF work in all browsers? :: Support is wide in modern browsers, but you should still provide WebP or JPEG fallbacks for older ones.
+Should I use PNG for photos? :: No. PNG is lossless and makes photographs far larger than lossy formats.
+
+=== tech/opus-audio-codec-sampling-rate-nyquist-bitrate-latency-mp3-aac-comparison-explained
+title: Opus vs MP3 vs AAC Explained: Sampling Rate, Nyquist, Bitrate, Latency and How Audio Codecs Compress Sound
+mt: Opus vs MP3 vs AAC Explained: Sampling, Bitrate and Latency
+md: Understand audio codecs: sampling rate, Nyquist theorem, bit depth, psychoacoustics, bitrate, latency and how Opus, MP3 and AAC differ for calls and music.
+kw: opus vs mp3 vs aac, audio codec, sampling rate, nyquist theorem, bitrate, psychoacoustic model, audio latency, lossless flac
+tags: Audio; Opus; MP3; AAC; Codecs; Sampling Rate
+alt: Four-stage audio compression flow from sampling and quantizing to psychoacoustic masking, frequency coding and packets
+badge: AUDIO CODECS
+t1: Opus vs MP3
+t2: vs AAC Explained
+s1: How sound becomes numbers, how codecs hide what you cannot hear and which to
+s2: choose.
+card: Sampling|44.1 kHz|48 kHz|Nyquist limit|Bit depth
+card: Codecs|MP3|AAC|Opus|FLAC lossless
+card: Tradeoffs|Bitrate|Latency|Quality|Support
+dt: From Sound Waves to Small Files
+dsub: Sampling captures sound, and codecs discard what hearing masks before packing the rest into a few bits
+step: 1. Sample|Measure the wave many|times per second|44.1 kHz
+step: 2. Model|Find sounds that louder|ones mask|Psychoacoustics
+step: 3. Transform|Code frequency bands with|chosen precision|MDCT
+step: 4. Pack|Entropy code frames into a|stream or packets|Bitrate
+take: Audio codecs save space by dropping sounds hearing cannot notice, and Opus adds low delay and flexibility that make it ideal for calls and streaming.
+desc: Digital audio starts with sampling, and codecs then shrink it by removing sounds human hearing cannot notice. This guide explains sampling rate, the Nyquist theorem, bit depth, quantization noise, the psychoacoustic masking used by MP3 and AAC, the frequency transforms inside codecs, how Opus combines speech and music modes with low latency, what bitrates mean in practice, when lossless formats such as FLAC are better, and which codec to choose for music libraries, voice calls, streaming and podcasts.
+exc: Why does a call sound clear at 32 kilobits but a music file needs more? This article explains sampling and the Nyquist limit, bit depth, masking, frames, bitrate and latency, and compares Opus, MP3, AAC and FLAC so you can choose settings for music, voice, streaming, podcasts and archives with confidence.
+---
+**Audio codecs** shrink sound by **sampling the wave**, applying a **psychoacoustic model** that removes sounds **masked** by louder ones and coding the rest at a chosen **bitrate**. **MP3** and **AAC** target music files, **Opus** adds **low latency and flexible bitrates** for **calls and streaming**, and **FLAC** keeps everything. The **Nyquist theorem** explains why **44.1 or 48 kHz** sampling captures audible sound. Learn how to pick codecs and bitrates.
+## Sampling and the Nyquist Theorem
+Sound is sampled many times per second. To capture a frequency you need more than twice that rate, so 44.1 kHz covers up to 22 kHz, above human hearing.
+| Sample rate | Typical use |
+| 8 to 16 kHz | Phone calls |
+| 44.1 kHz | CDs, music |
+| 48 kHz | Video, streaming |
+## Bit Depth and Noise
+Bit depth sets how finely each sample is measured. Sixteen bits give about 96 decibels of range, enough for listening. Studios use 24 bits for headroom.
+## Psychoacoustics and Masking
+A loud sound hides quieter sounds at nearby frequencies, and very high or low sounds are hard to hear. Codecs spend fewer bits on masked parts.
+!fig Sample, model masking, transform and pack.
+## Frequency Transforms and Frames
+Codecs split audio into short frames, convert them to frequency bands with an MDCT and assign bits per band. Longer frames compress better but add delay.
+## MP3 and AAC
+MP3 is universal but older. AAC is more efficient at the same bitrate and is common on phones and video platforms. See [[tech:adaptive-bitrate-streaming-hls-dash|adaptive streaming]].
+## Opus
+Opus mixes a speech codec and a music codec, supports bitrates from about 6 to 510 kilobits per second and frames as short as 2.5 milliseconds. It is used in WebRTC calls and many streams. See [[tech:dtls-srtp-quic-media-moq|real time media transport]].
+## Lossless Formats
+FLAC and ALAC compress without losing information, giving about half the size of raw audio. Good for archives, not for tight bandwidth.
+## Bluetooth and Codec Support
+Wireless headphones add their own codecs. See [[tech:bluetooth-low-energy-advertising-gatt|Bluetooth basics]].
+## Choosing Bitrates
+| Use | Suggested setting |
+| Voice calls | Opus 24 to 32 kbps |
+| Podcasts | Opus or AAC 64 to 96 kbps |
+| Music | Opus 128 or AAC 192 to 256 kbps |
+## Common Mistakes
+Converting lossy to lossy repeatedly, using high bitrates for speech and mixing sample rates without resampling.
+## Quick Checklist
+Keep a lossless master, encode from it, match the codec to the use and test with good headphones.
+???
+What is the Nyquist theorem? :: To capture a frequency digitally you must sample at more than twice that frequency.
+Is Opus better than MP3? :: At the same bitrate Opus generally sounds better and offers much lower latency, though MP3 has the widest legacy support.
+What does bitrate mean? :: The amount of data per second used to store or send audio, usually in kilobits per second.
+Is lossless audio audible? :: Differences from good lossy files are small for most listeners, so lossless is mainly for archives and editing.
+Why do calls use lower sample rates? :: Speech needs less bandwidth than music, and lower rates reduce data and delay.
+Can I improve quality by converting MP3 to FLAC? :: No. Conversion cannot restore detail that the lossy encoding already removed.
+
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+title: Color Spaces Explained: sRGB vs Display P3 vs Adobe RGB, Gamma, ICC Profiles and Why Colors Look Different on Screens
+mt: sRGB vs Display P3 vs Adobe RGB: Color Spaces and Gamma Explained
+md: Why colors differ between screens: learn color spaces, gamut, gamma, white point, ICC profiles, color management, Display P3 and how to set up photos for web.
+kw: srgb vs display p3, color space explained, gamma, color gamut, icc profile, color management, adobe rgb, wide color gamut
+tags: Color; sRGB; Display P3; Gamma; ICC Profiles; Displays
+alt: Four-stage color management flow from source profile to connection space, display profile and rendered pixels
+badge: COLOR SCIENCE
+t1: Color Spaces and
+t2: Gamma Explained
+s1: Why the same photo looks different across screens, and how profiles and
+s2: gamma fix it.
+card: Gamut|sRGB|Display P3|Adobe RGB|Rec 2020
+card: Gamma|Encoding|2.2 curve|Perceptual|Dark detail
+card: Profiles|ICC|Tag images|Convert|Calibrate
+dt: Numbers Need a Meaning
+dsub: RGB values only make sense with a color space, so profiles translate them for each screen
+step: 1. Source|Image carries values and a|color profile|Tagged
+step: 2. Convert|Map values to a shared|profile connection space|PCS
+step: 3. Display|Convert to the screen profile|gamut and gamma|Display
+step: 4. Check|Calibrate or compare to|a reference|Accurate
+take: A color is only defined by its numbers plus a color space, so tagging images and converting them correctly keeps colors consistent across devices.
+desc: The same photo can look dull on one screen and vivid on another because RGB numbers need a color space to have meaning. This guide explains gamut, primaries and white point, how sRGB, Display P3, Adobe RGB and Rec 2020 differ, what gamma and transfer functions do, how ICC profiles and color management translate colors, why untagged images and wide gamut phones cause oversaturated results, and how to prepare, export and calibrate images for web, print and video.
+exc: When colors look washed out or too vivid, the cause is usually missing or mismatched color management. This article explains gamut, white point, gamma, sRGB, Display P3, Adobe RGB, ICC profiles and rendering intents, and gives practical steps for exporting images, setting up monitors and avoiding surprises on the web and in print.
+---
+A **color space** defines what **RGB numbers actually mean** through **primaries, white point and gamma**. **sRGB** is the web default, **Display P3** is wider on Apple devices and many phones, and **Adobe RGB** serves print workflows. An **ICC profile** tags an image so **color management** can convert it for each screen. Missing profiles and mismatched **gamut or gamma** explain why **photos look oversaturated or dull**, and the fix is correct tagging and conversion.
+## Why Numbers Alone Are Not Color
+The value 255, 0, 0 means the most intense red a display can show, and displays differ. A color space fixes the reference.
+## Gamut: The Range of Colors
+Gamut is the set of colors a space can represent. Wide gamut spaces include more saturated greens and reds.
+| Space | Typical use |
+| sRGB | Web, most content |
+| Display P3 | Modern phones, Apple screens |
+| Adobe RGB | Photo editing, print |
+| Rec 2020 | HDR video |
+## White Point and Primaries
+The white point defines what white looks like, often D65. Primaries define the pure red, green and blue.
+## Gamma and Transfer Functions
+Human vision is more sensitive in dark tones, so values are stored on a curve, roughly gamma 2.2 for sRGB. Doing math on gamma encoded values blends colors incorrectly. See [[tech:hdr10-plus-vs-dolby-vision|HDR and tone mapping]] for brightness handling.
+!fig Source profile, conversion, display profile and calibration.
+## ICC Profiles and Color Management
+A profile describes how a device or space maps to a common connection space. Color managed software converts between them. See [[tech:display-subpixel-layout|display structure]].
+## Rendering Intents
+Perceptual squeezes the whole gamut, relative colorimetric clips out of gamut colors. Choose by purpose, such as photos or logos.
+## Untagged Images and Surprises
+Without a profile, software assumes sRGB. A wide gamut image shown as sRGB looks dull, and sRGB shown as wide gamut looks neon.
+## Preparing Images for the Web
+Export in sRGB for broad safety, or P3 with embedded profile for rich screens. See [[tech:jpeg-webp-avif-image-compression|image formats]].
+## Calibration
+A colorimeter measures your screen and builds a profile. Calibrate for photo, print and video work.
+## Common Mistakes
+Editing in one space and exporting in another without conversion, stripping profiles and judging colors on a bright, uncalibrated screen.
+## Quick Checklist
+Tag images, export sRGB for the web, calibrate monitors and soft proof for print.
+???
+What is a color space? :: A definition of primaries, white point and transfer curve that gives RGB values a precise meaning.
+What is the difference between sRGB and Display P3? :: Display P3 covers a wider range of saturated colors, especially reds and greens, and is common on Apple and many phone screens.
+What does gamma do? :: It encodes brightness on a curve that matches human vision, giving more precision to darker tones.
+What is an ICC profile? :: A data file that describes how a device or space maps colors, used by color managed software to convert accurately.
+Why do my photos look washed out online? :: A wide gamut or untagged image may have been interpreted as sRGB, so convert to sRGB or embed the profile.
+Do I need calibration? :: For photo, print and video work, yes. For casual use, a good display with factory sRGB mode is often enough.

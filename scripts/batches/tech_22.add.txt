@@ -1,0 +1,235 @@
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+## A Worked Example: A Slow Database Takes Down a Shop
+A web shop calls an inventory service, which calls a database. One evening the database slows because of a heavy report. Inventory requests take ten seconds instead of fifty milliseconds. The shop has sixty four worker threads, and each waits up to thirty seconds. Within moments all threads are blocked on inventory, so even pages that do not need inventory stop responding. Mobile clients retry three times, tripling load. The database never recovers because new requests keep arriving. With resilience patterns, the shop sets a one second timeout, opens a circuit breaker after fifty percent failures in ten seconds, serves cached stock levels as a fallback and sheds excess requests. Pages without inventory keep working, and the database recovers once the report ends.
+## Choosing Timeout Values
+Look at the latency percentiles of the dependency under normal load. A timeout slightly above the ninety ninth percentile avoids cutting off normal calls while freeing resources from stuck ones. Set separate connect and read timeouts. Keep each hop shorter than the one above it, so the outer caller never waits for work that is already abandoned. Propagate a request deadline through headers or context, so downstream services know how much time remains and can skip work that no one will see.
+## Exponential Backoff and Jitter in Detail
+After a failure, wait a short time, then double the wait after each further failure up to a cap. Without jitter, thousands of clients that failed together retry together, creating waves of load. Adding randomness, for example choosing a random delay between zero and the backoff value, spreads retries evenly. Cap the number of attempts, and stop when the deadline is near. Never retry on errors that will not change, such as validation failures or authorisation errors.
+## Idempotency and Safe Retries
+A retry is safe only if repeating the operation has no extra effect. Reads are usually safe. Writes need idempotency keys so that a repeated payment request does not charge twice. Servers store the key and return the original result for repeats. Without this, retries turn transient failures into duplicate orders and support tickets.
+## Circuit Breaker Tuning
+Choose a window and a threshold, such as fifty percent failures over twenty requests, so a single error does not open the breaker. Pick an open duration that gives the dependency time to recover, often ten to thirty seconds, then allow a small number of trial requests. Track state changes as metrics and alerts. Breakers should be per dependency, and sometimes per endpoint, since one failing route should not block healthy ones. Libraries such as Resilience4j, Polly and Envoy provide ready implementations.
+## Bulkheads and Isolation
+Ships have watertight compartments so that a hole floods only one section. In software, give each dependency its own connection pool or thread pool with a limit. Critical features such as login should have reserved capacity that optional features cannot use. Containers and separate processes provide stronger isolation, while queues with limits protect shared workers.
+## Backpressure in Practice
+Unbounded queues hide overload until memory runs out. Use bounded queues and decide what happens when they fill: block the producer, drop the newest or oldest item, or return an error. In streaming systems, consumers can request a number of items so producers never outrun them. In HTTP services, return a status such as 429 or 503 with a retry after hint when overloaded.
+## Load Shedding and Priorities
+Under overload, work that finishes late is often worthless, because the user has left. Reject requests early based on queue length or latency, prefer important traffic such as checkout over background crawlers, and protect the health check path. Adaptive concurrency limits adjust the number of in flight requests based on measured latency, similar to congestion control in networks.
+## Observability for Resilience
+Track error rate, latency percentiles, retries per request, breaker state, queue depth, rejected requests and saturation of pools. Create dashboards that show a dependency and its callers together. Add tracing to see where time goes. During incidents, these signals tell you whether patterns are working or hiding a deeper problem.
+## A Rollout Plan for Existing Systems
+Start by adding timeouts everywhere, because they are the cheapest and most valuable. Next add retries with backoff only for idempotent reads. Then add breakers around the most failure prone dependencies, followed by bulkheads and load shedding. After each step, run a failure drill and record what you learned. Update runbooks with the new behaviour so responders know what to expect.
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+## A Worked Example: Counting Daily Unique Visitors
+A news site has fifty million page views per day from about ten million visitors. Storing ten million visitor ids as a set takes hundreds of megabytes per day, and combining counts from many servers needs the raw ids. With HyperLogLog, each server keeps a sketch of about twelve kilobytes. At the end of the day the sketches are merged, and the result says roughly ten million visitors with an error near one percent. The daily sketch can be stored for months, and unions across days give weekly and monthly unique visitors without any raw ids. This is cheap, fast and privacy friendly, because individual ids are never kept.
+## Inside the HyperLogLog Estimate
+Each item is hashed into a uniformly random bit string. The first bits choose a bucket, and the remaining bits are examined for the position of the first one bit. Rare patterns, such as many leading zeros, only appear when many distinct items were hashed. Each bucket remembers the maximum position seen. The estimator combines buckets with a harmonic mean and a correction constant. The harmonic mean reduces the effect of outlier buckets. Corrections for small and very large counts make the estimate accurate across the whole range.
+## Choosing Precision
+Precision is the number of bits used to pick a bucket. Higher precision means more registers, more memory and lower error. Standard error is about 1.04 divided by the square root of the register count. Sixteen thousand registers give about 0.8 percent, and a million give 0.1 percent. Pick precision based on how accurate dashboards must be, and tell users the error.
+| Registers | Approx memory | Standard error |
+| 4,096 | 3 KB | 1.6 percent |
+| 16,384 | 12 KB | 0.8 percent |
+| 65,536 | 48 KB | 0.4 percent |
+## Count-Min Sketch in Detail
+A count-min sketch has depth rows and width columns. Each row uses a different hash function. To add an item, increment the counter chosen by each row. To estimate a count, take the minimum of the counters, since collisions only add. The error is bounded by a fraction of the total count with a chosen probability, so frequent items are estimated well, while rare items may be overestimated. Wider tables reduce error, deeper tables increase confidence.
+## Finding Heavy Hitters
+To find the most frequent search terms in a stream, update the sketch for each term and keep a small heap of the current top candidates. Compare the sketch estimate with the heap threshold. This uses fixed memory and one pass over the data, which suits logs, network monitoring and trending topics. See [[tech:search-autocomplete-trie-typeahead|autocomplete ranking]] for a related use of counts.
+## Other Sketches Worth Knowing
+Bloom filters answer membership. MinHash estimates similarity between sets. T-digest and DDSketch estimate percentiles such as latency p99. Reservoir sampling keeps a uniform sample from a stream. Choose the sketch that answers your question, and combine them for rich analytics with small memory.
+## Using Approximate Counts in Databases
+Warehouses expose functions such as approximate distinct counts and sketch types that you can store and merge later. Redis stores HyperLogLog as a string with special commands. Streaming engines keep sketches in state. When using these, record the precision and keep it constant, because sketches with different precision cannot be combined without conversion.
+## Privacy and Compliance Notes
+Sketches do not store raw identifiers, which reduces risk, but counts of small groups can still reveal information. Apply thresholds and noise where needed. See [[tech:differential-privacy-randomized-response|differential privacy]] for formal approaches.
+## Testing and Validating Estimates
+Compare sketch results with exact counts on a sample, check merges against single pass runs, test edge cases such as empty sets and duplicates and monitor drift when hash functions or precision change. Keep seeds and parameters in configuration so that results are reproducible.
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+## A Worked Example: A Shared Counter
+Two threads increment a shared counter one million times each. With a plain variable the final value is less than two million because reads and writes interleave. A mutex fixes it but makes threads wait. An atomic fetch and add does the increment in a single indivisible step and gives exactly two million. Under heavy contention, atomics still bounce the cache line between cores, so scalability is limited. Per thread counters merged at the end are faster still. This small example shows the tools in order of complexity: avoid sharing, use atomics, then locks, and only then custom lock-free structures.
+## How Compare-and-Swap Loops Behave Under Contention
+A CAS loop reads a value, computes a result and tries to swap. If another thread changed the value, the swap fails and the loop retries. With many threads, many attempts fail, and work is wasted. Backoff strategies, such as short pauses, reduce collisions. Because every failed attempt means another thread succeeded, the system as a whole makes progress, which is the definition of lock-free. A single thread may starve, which is why wait-free algorithms are harder.
+## Memory Ordering Explained With a Message Example
+Thread one writes data into a buffer and then sets a ready flag. Thread two waits for the flag and reads the buffer. Without ordering rules, the processor may make the flag visible before the data. A release store on the flag and an acquire load in the reader guarantee that all writes before the release are visible after the acquire. Relaxed operations give no such guarantee and are only suitable for independent counters. Sequential consistency orders every operation globally and is the safest default.
+| Ordering | Guarantee | Typical use |
+| Relaxed | Atomicity only | Statistics counters |
+| Acquire and release | Publishes data | Flags, locks, queues |
+| Sequentially consistent | Global order | Default for safety |
+## Hardware Differences
+Intel and AMD processors have a strong memory model, so many bugs hide on them and appear on ARM, which allows more reordering. Code that works on a laptop may fail on a phone or a modern server with ARM chips. Always write to the language memory model, not to the habits of one processor, and test on several architectures.
+## The ABA Problem in Detail
+Thread one reads head A, whose next is B. It is paused. Thread two pops A and B, then pushes A back, now pointing to C. Thread one resumes and the CAS sees A at the head, so it succeeds and sets head to B, which is gone. The structure is corrupted. Solutions include tagging pointers with a counter, using double width CAS, hazard pointers or epoch based reclamation, which stop nodes from being reused while others may still hold references.
+## Reclamation Strategies Compared
+Reference counting is simple but adds atomic traffic on every access. Hazard pointers let each thread announce the nodes it uses, so others delay freeing them. Epoch based schemes let threads enter and leave epochs and free memory only after all have advanced. Garbage collected languages avoid the problem because the collector keeps referenced nodes alive. See [[tech:garbage-collection-zgc|garbage collection]].
+## Practical Libraries and Patterns
+Use standard library atomics, concurrent queues from trusted libraries, single producer single consumer ring buffers where possible and work stealing schedulers. A single producer single consumer ring buffer is easy to get right and very fast, because each index has only one writer.
+## Debugging Concurrency Bugs
+Use thread sanitizers, run stress tests with many threads and random delays, add assertions, record operation histories and check them with linearizability checkers. Reproduce on ARM hardware if you deploy there. Keep code small, and document the ordering reason for every atomic operation.
+## Decision Guide
+Avoid sharing if possible. Prefer message passing or per thread data. Use a mutex when the section is short and contention is low. Use atomics for counters and flags. Use a library queue for handoff. Write your own lock-free structure only when measurements show a need and you can test it thoroughly.
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+## A Worked Example: Summing an Array
+A naive kernel assigns one thread per element and uses an atomic add to a single result, so thousands of threads wait on one memory location. A better kernel lets each block sum a tile in shared memory using a tree reduction: threads add pairs, then pairs of pairs, halving the active threads each step. Within a warp, shuffle instructions exchange values without shared memory. Each block writes one partial sum, and a second small kernel adds the partial sums. The result can be many times faster, because memory access is coalesced and contention is removed.
+## Understanding Divergence With Numbers
+If half the threads in a warp take an if branch and half take the else branch, the warp executes both paths one after the other, so the effective throughput halves. Nested branches multiply the cost. Loops where threads run different numbers of iterations make some lanes idle. Techniques to reduce divergence include sorting or grouping data so neighbouring threads follow the same path, using predicated arithmetic instead of branches for short conditions and splitting work into separate kernels by case.
+## Memory Hierarchy Overview
+Registers are fastest and private to a thread. Shared memory is fast and shared by a block. L1 and L2 caches reduce trips to global memory, which is large but has high latency. Constant and texture memory serve special patterns. Bandwidth, not arithmetic, limits many kernels, so counting bytes moved per operation is often more useful than counting operations. See [[tech:hbm3e-vs-gddr7-memory-bandwidth|memory bandwidth in GPUs]].
+## Bank Conflicts in Shared Memory
+Shared memory is divided into banks, and if several threads in a warp access different addresses in the same bank, accesses are serialised. A common fix is padding a tile by one column, which shifts addresses across banks. Profilers report bank conflicts so you can find them.
+## Occupancy Trade-Offs
+Higher occupancy helps hide latency, but it is not always best. A kernel that uses more registers per thread can run faster with lower occupancy because it keeps data close. Use the occupancy calculator and the profiler to test, rather than maximising blindly. Block sizes that are multiples of 32 avoid partially filled warps.
+## Asynchronous Copies and Streams
+Copying data between host and GPU over PCIe is slow compared with GPU memory. Use pinned memory, copy in chunks and overlap transfers with computation using streams. Keep data on the GPU between kernels when possible. For machine learning, frameworks handle many of these details, but understanding them explains why batch sizes and data loaders matter.
+## Tensor Cores and Modern Features
+Recent GPUs include tensor cores that perform small matrix multiplications very quickly in low precision. Libraries use them automatically for supported operations. Cooperative groups, warp level primitives and asynchronous copy instructions give finer control. Start with libraries such as cuBLAS and cuDNN, and write custom kernels only when needed. See [[tech:npu-vs-gpu-vs-tpu|how GPUs compare with NPUs and TPUs]].
+## A Learning Path for Beginners
+Write a vector addition kernel, then a reduction, then a matrix multiply with tiling. Profile each version, compare it with the library, and read the results. Try the same ideas in OpenCL, HIP or Metal, since the concepts of groups, lanes and memory spaces carry over.
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+desc+: You also get tuning advice for thresholds, a rollout plan and a checklist for failure drills.
+exc+: A worked outage example, advice on choosing timeouts, tuning breakers, sizing bulkheads and shedding load, plus a rollout plan and failure drill checklist, helps you harden services without guesswork.
+lead+: A worked outage example and tuning advice follow below.
+## Patterns Compared at a Glance
+| Pattern | Protects against | Main risk if misused |
+| Timeout | Stuck calls | Cutting off slow but valid work |
+| Retry with jitter | Brief glitches | Amplifying load |
+| Circuit breaker | Persistent failure | Opening too early or late |
+| Bulkhead | Resource exhaustion | Wasted idle capacity |
+| Load shedding | Overload | Rejecting good traffic |
+## Resilience in Service Meshes and Gateways
+Meshes and gateways such as Envoy, Istio and Linkerd can apply timeouts, retries, outlier detection and circuit breaking without changing application code. This is convenient, but the application still needs idempotent operations and sensible fallbacks. Configure retries at one layer only, because retries at the client, the mesh and the gateway multiply, so three attempts at each of three layers can produce twenty seven calls for one user action. Document where each policy lives and review them together.
+## Client Side Versus Server Side Protection
+Clients protect themselves with timeouts, retries and breakers. Servers protect themselves with concurrency limits, queue bounds and load shedding. Both are needed, because a well behaved client cannot protect against a flood from many clients, and a robust server cannot make a client wait less. Return clear error codes and retry hints so that clients react correctly, and make the client honour them.
+## Graceful Degradation Examples
+A video site can hide recommendations when the recommendation service fails but keep playback working. A bank app can show the last known balance with a notice while live balance is unavailable. A search page can return results without personalisation. Decide in advance which features are essential, which are optional and what a degraded response looks like, then build and test it.
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+desc+: Worked examples show real analytics uses.
+exc+: A worked unique visitor example, precision tables, merge rules, heavy hitter tracking and privacy notes show how to use sketches in analytics, streaming jobs and databases with confidence in the error.
+lead+: A worked example and precision tables follow below.
+## A Worked Example With Count-Min Sketch
+Imagine tracking search terms with a sketch of four rows and two thousand columns. Each search increments four counters. After a million searches, you ask for the count of a popular term and take the minimum of its four counters. Collisions with other terms inflate each counter a little, but the minimum is rarely inflated in all rows, so the estimate is close. For a very rare term the estimate may still be above the true count, so do not use the sketch to claim that something happened only once. Use it to find what is common, which is what dashboards need.
+## Sizing a Count-Min Sketch
+Width controls the error as a share of the total number of events, and depth controls how often the bound fails. Choosing width around two divided by the error fraction and depth around the logarithm of one divided by the failure probability is a good start. For one percent error with ninety nine percent confidence, a width near two hundred and a depth near five works for small streams, and larger streams need wider tables to keep absolute error small.
+## Time Windows and Sliding Sketches
+Real dashboards need counts for the last hour or day. Keep one sketch per time bucket and merge the buckets in the window. Old buckets are dropped, which gives sliding windows with bounded memory. Store sketches in a database as binary values and merge them in queries to build rollups.
+## Performance Characteristics
+Adding an item costs a hash and a few memory writes, so millions of items per second per core are normal. Merging is linear in the sketch size. Because sketches are tiny, they fit in cache, which makes them faster than hash sets.
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+exc+: It ends with a checklist.
+lead+: Checklists included.
+## Resilience Checklist for a New Service
+Before launch, confirm that every outbound call has a timeout, that retries are limited and use jitter, that breakers exist for critical dependencies, that pools are isolated, that queues are bounded, that health checks are cheap, that overload returns clear errors and that dashboards show saturation. Run one failure drill per quarter and record what changed. Update runbooks with real findings.
+## Common Anti-Patterns to Remove First
+Infinite timeouts, unbounded thread pools, retry loops without delay, shared pools for unrelated dependencies, health checks that call heavy dependencies and silent catch blocks that swallow errors are the usual culprits. Fixing these gives most of the benefit before adding clever tools.
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+desc+: Tips are included.
+exc+: Tips are practical.
+lead+: Tips follow.
+## Choosing Between Exact and Approximate Counting
+Use exact counts when each unit matters, such as invoices, stock and legal reports. Use sketches when the question is about scale and trends, such as unique visitors, popular queries and traffic by source. When in doubt, compute both on a sample for a week, compare the difference and show stakeholders the error before replacing a metric.
+## Implementation Tips
+Use a good hash function with strong mixing, keep seeds fixed, store sketches with version numbers and test merges. Avoid mixing precision values and document error in dashboards so that users are not surprised by small differences between reports.
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+desc+: Examples and cautions are included.
+exc+: A worked counter example, ordering table, reclamation options and decision guide show when lock-free code is worth the risk and how to test it properly.
+lead+: A worked counter example and a decision guide follow.
+## Lock-Free Queues in Real Libraries
+Many languages offer concurrent queues based on lock-free algorithms, for example the Michael and Scott queue, which uses CAS on head and tail pointers, and ring buffers with sequence numbers used in high performance trading and logging systems. Reading their documentation reveals the trade-offs: bounded or unbounded, single or multiple producers, and what guarantees they offer about order and visibility. Choose the narrowest design that fits, since single producer single consumer queues are simpler and faster than general ones.
+## Performance Myths
+Lock-free does not mean wait-free, scalable or fast. Contended atomics still move cache lines between cores, and CAS loops can waste work. Benchmarks must use realistic thread counts and data sizes. Measure latency percentiles, not only throughput, because lock-free structures can reduce tail latency by avoiding blocked threads, which is their real advantage in many systems. See [[tech:linux-eevdf-vs-cfs-scheduler|how the scheduler affects locks]].
+## Memory Models in Languages
+C++ and Rust expose acquire, release and sequentially consistent atomics. Java provides volatile and the atomic classes with a defined memory model. Go has a memory model that ties synchronisation to channels and sync primitives. Learn the model of your language, and use its tools instead of hand written fences.
+## Safety Rules You Can Follow
+Keep shared mutable state small, make data immutable after publication, use one writer per structure when possible and prefer higher level tools such as channels, futures and actors.
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+desc+: Profiling tips and a worked example are included for beginners.
+exc+: A worked reduction example, divergence numbers, bank conflict fixes, occupancy trade-offs and a beginner learning path give you a practical way to read profiler output and speed up CUDA kernels.
+lead+: A worked reduction example and profiling tips follow below.
+## Reading Profiler Output Without Fear
+A profiler reports achieved occupancy, memory throughput as a share of peak, instruction throughput, warp stall reasons and divergence. Start with the roofline question: is the kernel limited by memory or by compute? If memory throughput is near peak, reduce bytes moved. If compute is near peak, use faster instructions or tensor cores. If neither is high, look at stalls and launch overhead. Fix one bottleneck, re measure and repeat.
+| Symptom | Likely cause | First fix |
+| Low memory throughput | Scattered access | Coalesce, tile |
+| Many stalls on barriers | Uneven work | Balance blocks |
+| Low occupancy | Registers, shared memory | Reduce usage |
+| High divergence | Data dependent branches | Group data |
+## Common Beginner Mistakes in Detail
+Launching one block with many threads leaves most of the GPU idle, because each block runs on one multiprocessor. Using block sizes that are not multiples of 32 wastes lanes. Reading a matrix column by column causes strided access. Copying data to the GPU for each tiny kernel makes transfers dominate. Forgetting to synchronise streams causes wrong results. Benchmarking without warm up includes one time costs.
+## Beyond CUDA
+OpenCL, HIP, SYCL, Metal and Vulkan compute use the same ideas with different names: work items, work groups and subgroups correspond to threads, blocks and warps. Apple and AMD use different widths, so avoid hard coding 32 in portable code and query the hardware instead.
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+exc+: It also lists the anti-patterns to remove first.
+lead+: Tuning advice and anti-patterns to remove follow.
+## Measuring Success After Rollout
+Compare incident counts, time to recover, error budgets and the share of requests served in degraded mode before and after changes. Review a sample of incidents each month to see which pattern helped and which did not.
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+desc+: Practical tips follow for dashboards.
+exc+: Tips for dashboards and exact versus approximate counting are included.
+lead+: Sizing tips and common pitfalls follow.
+## Sketches in Streaming Pipelines
+In stream processors, keep a sketch per key and window in state, emit merged results on window close and checkpoint state so it survives restarts. Sketches are small enough that state size stays manageable even with many keys, which makes them a good fit for real time dashboards, anomaly detection and capacity planning. Combine them with sampling for rare event detail, and keep a small exact table for the highest value customers or items where precision matters.
+## Frequently Asked Design Questions
+Can I delete an item from a HyperLogLog? No, because registers keep only maxima. Use time bucketed sketches and drop old buckets. Can I get the list of unique items? No, since sketches do not store items. Can two different tools share sketches? Only if they use the same hash, precision and format, so prefer one library across the pipeline.
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+desc+: Examples help.
+exc+: A decision guide is included.
+lead+: A decision guide follows soon.
+## Reading Lock-Free Code in Open Source
+Study well known implementations such as concurrent queues, ring buffers and hash maps in standard libraries and in projects with good tests. Read the comments, which usually explain ordering choices, and look at the test suites for hints about the failure cases the authors feared. Try changing an ordering to relaxed and see whether a sanitizer or stress test notices, which builds intuition. Keep notes about invariants: what must always be true about the structure between operations.
+## A Simple Rule of Thumb for Teams
+Treat lock-free code like cryptography: use well reviewed libraries, require review from two experienced engineers for any custom structure and demand tests that run for hours on several architectures. Most teams never need to write their own.
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+desc+: Short exercises are included.
+exc+: Short exercises are included for you.
+lead+: Short exercises are included too.
+## Hands-On Exercises
+Write a vector addition kernel and vary block size. Write a reduction and compare naive and shared memory versions. Transpose a matrix with and without tiling. Record time and memory throughput for each and explain the difference using warps, coalescing and occupancy. Share results with a colleague and repeat on another GPU to see how hardware changes the numbers. Keep a notebook of what worked.
+## Warp Level Primitives
+Shuffle and vote instructions let threads in a warp exchange values without shared memory. A warp reduction uses shuffles to add values across lanes in five steps. Ballot operations collect a condition from all lanes into a bit mask. These tools reduce shared memory use and synchronisation cost, and they appear in high performance libraries for sorting, scanning and attention kernels.
+## Debugging GPU Code
+Use compute sanitizers to find out of bounds access and race conditions, print from kernels sparingly, test on small inputs against a CPU reference, and check error codes after every launch. Many wrong results come from missing synchronisation or incorrect indexing, so add assertions for sizes and ranges. Keep a CPU version for comparison and run tests on every change to catch regressions quickly.
+## Power, Heat and Clocks
+Sustained kernels can throttle when the GPU reaches temperature or power limits, so benchmark long enough to see steady state. Compare results at fixed clocks when you need repeatable numbers.
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+## Final Advice
+Start with timeouts, add careful retries, and rehearse failure often. Small, boring protections prevent most large outages and make recovery calm instead of chaotic for everyone involved.
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+## Final Advice
+Use sketches where estimates are good enough, state the error clearly and keep exact counts for anything involving money, safety or legal duty. This habit keeps analytics fast, cheap and honest.
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+desc+: Cautions are covered in detail.
+exc+: Cautions are covered.
+lead+: Cautions follow.
+## Lock-Free Thinking Without Writing Lock-Free Code
+Even if you never write a CAS loop, the ideas help. Prefer immutable data that is replaced atomically, use copy on write for rarely changed configuration, shard counters per thread, batch updates to reduce contention and pass messages instead of sharing memory. Each of these gives much of the benefit with less risk, and they are easier to test and explain to colleagues who maintain the code later.
+## Case Study: Logging Without Blocking
+A service logs millions of lines per second. A mutex protected queue makes request threads wait when the logger is busy. A bounded single producer ring buffer per thread lets each request thread write without locks, and a background thread drains them. When a buffer is full, the thread drops low priority messages and increments a counter. Latency becomes steady and the service never stalls on logging. This pattern appears in high performance logging libraries and shows lock-free ideas used safely in a narrow, well tested form.
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+desc+: Cautions are covered.
+exc+: Cautions are covered.
+lead+: Tips follow.
+## Case Study: Speeding Up an Image Filter
+A blur filter reads a three by three neighbourhood for each pixel. A naive kernel reads nine values from global memory per pixel, so memory traffic dominates. A tiled kernel loads a block of pixels plus a border into shared memory once, synchronises and computes from shared memory, cutting global reads by about eight times. Using vector loads and keeping block width a multiple of 32 improves coalescing further. The final kernel runs several times faster and the profiler shows memory throughput near the hardware peak, which tells you the work is now limited by bandwidth, not by mistakes in access patterns.
+## Choosing Grid and Block Sizes
+Pick block sizes between 128 and 256 threads as a starting point, multiples of 32, then test 64 to 512. Make the grid large enough to fill all multiprocessors several times, so that tail effects are small. For two dimensional data use two dimensional blocks such as sixteen by sixteen, which map naturally to tiles and keep rows contiguous across lanes.
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+## Questions Teams Ask During Reviews
+Who owns each timeout? Which calls are idempotent? What happens when the cache fails too? How do we know a breaker opened? Write answers in the design document and revisit them after each incident, because honest answers prevent the next surprise.
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+## Questions Teams Ask During Reviews
+Which numbers on the dashboard are estimates? What precision do we use and why? Who needs exact figures? How do we compare against ground truth? Write down the answers, label estimated metrics clearly and review them whenever data volume changes by an order of magnitude.
+## Quick Glossary
+Cardinality is the number of distinct items. A register is one small counter inside a sketch. A hash function maps items to uniform bits. Collision means two items share a counter. Heavy hitters are the items that occur most often.
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+## Glossary for Quick Reference
+An atomic operation completes as one step. CAS compares and swaps. Acquire and release control visibility. ABA is a value that returns to its old state. Hazard pointers protect nodes in use. Linearizability means operations appear to take effect at one instant. Contention means many threads fight over the same location.
+## Summary
+Use locks by default, atomics for simple shared state and proven libraries for queues. Write custom lock-free code only with strong tests and clear need.
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+desc+: Practical tips follow for beginners.
+exc+: Tips are included.
+## Glossary for Quick Reference
+A warp is 32 threads in lockstep. A block shares memory and synchronises. A grid is all blocks of a launch. Occupancy is the share of resident warps. Coalescing merges neighbouring accesses. Divergence means threads in a warp take different paths. A kernel is a function that runs on the GPU for many threads.
+## Summary
+Match your work to the hardware: uniform branches, contiguous memory, tiles in shared memory and enough warps to hide latency. Profile first, then change one thing at a time.
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+desc+: Case studies, a glossary and a decision guide help you apply the ideas safely.
+exc+: A logging case study, glossary and rules of thumb for teams are included as well.
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+exc+: A glossary is included.

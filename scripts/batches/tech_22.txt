@@ -1,0 +1,247 @@
+=== tech/circuit-breakers-retries-timeouts-backpressure-resilience-patterns-cascading-failure-explained
+title: Circuit Breakers, Retries, Timeouts and Backpressure Explained: Resilience Patterns That Stop Cascading Failures
+mt: Circuit Breakers, Retries and Backpressure Explained for Services
+md: Learn resilience patterns that stop cascading failures: timeouts, jittered retries, circuit breakers, bulkheads, backpressure, load shedding and retry budgets.
+kw: circuit breaker pattern, retries with jitter, timeouts, backpressure, load shedding, bulkhead, cascading failure, retry budget, resilience patterns
+tags: Resilience; Circuit Breaker; Retries; Backpressure; Microservices; Reliability
+alt: Four-stage resilience flow from timeout and retry with jitter to circuit breaker, bulkhead and load shedding
+badge: RESILIENCE PATTERNS
+t1: Circuit Breakers,
+t2: Retries and Backpressure
+s1: Stop one slow dependency from taking down every service that calls
+s2: it.
+card: Timeouts|Always set|Per call|Per request|Deadline
+card: Retries|Backoff|Jitter|Budget|Idempotent only
+card: Breaker|Closed|Open|Half open|Fail fast
+dt: Fail Fast, Recover Gently
+dsub: Timeouts, careful retries, breakers and load shedding keep a slow dependency from sinking the whole system
+step: 1. Timeout|Give every call a deadline|so threads never wait forever|Deadline
+step: 2. Retry|Retry safe calls with backoff|and random jitter|Budget
+step: 3. Break|Open the circuit when errors|pass a threshold|Fail fast
+step: 4. Shed|Reject extra load early to|protect core work|Stable
+take: Resilience comes from limiting waiting, limiting retries and rejecting work early, so one slow dependency cannot exhaust every thread and connection.
+desc: Modern services call many other services, so one slow dependency can exhaust threads and connections and bring down the whole system. This guide explains how timeouts, deadlines, retries with exponential backoff and jitter, retry budgets, circuit breakers, bulkheads, backpressure and load shedding work together to stop cascading failures, how to choose thresholds, how to test with fault injection, and which mistakes make outages worse, with examples you can apply to web services and microservices.
+exc: A single slow database call can topple an entire platform if services wait and retry blindly. This article explains timeouts, retry budgets, jitter, circuit breaker states, bulkheads, backpressure and load shedding, shows how to pick safe thresholds and how to test failure handling before real traffic finds the weak spots.
+---
+**Circuit breakers, retries, timeouts and backpressure** are **resilience patterns** that stop a **slow or failing dependency** from causing a **cascading failure**. Set a **timeout on every call**, retry only **idempotent requests** with **exponential backoff and jitter**, open a **circuit breaker** when errors rise, isolate resources with **bulkheads** and **shed load** early. Used together, these patterns keep **web services and microservices** responsive during partial outages instead of collapsing under their own retries.
+## How Cascading Failures Start
+Service A calls service B, which calls a slow database. Requests pile up, threads block and A starts timing out too. Clients retry, which multiplies load and finishes the job.
+| Cause | Effect |
+| Slow dependency | Threads blocked |
+| Blind retries | Load multiplied |
+| No timeout | Resources never freed |
+## Timeouts and Deadlines
+Every network call needs a timeout shorter than the caller's own timeout. Pass a deadline down the chain so downstream work stops when the user has given up.
+## Retries Done Safely
+Retry only when the failure is temporary and the operation is safe to repeat. See [[tech:idempotency-keys-exactly-once|idempotency keys]]. Use exponential backoff with random jitter so clients do not retry in sync, and cap attempts.
+!fig Timeout, retry with jitter, circuit breaker and load shedding.
+## Retry Budgets
+A budget limits retries to a share of normal traffic, such as ten percent, so a failing service is not buried under repeated attempts.
+## Circuit Breaker States
+Closed means calls pass. When failures cross a threshold, the breaker opens and calls fail immediately. After a wait it becomes half open and lets a few trial calls through before closing again.
+## Bulkheads
+Separate thread pools or connection limits per dependency keep one slow service from consuming all resources. See [[tech:race-conditions-deadlocks|locks and shared resources]].
+## Backpressure
+Backpressure tells producers to slow down when consumers cannot keep up, using bounded queues, flow control or rejection. See [[tech:message-queues-kafka|message queues]].
+## Load Shedding
+When overloaded, reject low priority work early with a clear error instead of accepting everything and failing slowly. See [[tech:rate-limiting-algorithms|rate limiting]].
+## Fallbacks and Degraded Modes
+Serve cached data, defaults or reduced features when a dependency is down, so users still get something useful.
+## Testing With Fault Injection
+Inject latency, errors and dropped connections in staging. Watch whether breakers open, retries stay bounded and recovery is smooth. See [[tech:observability-logs-metrics-traces|observability]] for the metrics to watch.
+## Common Mistakes
+No timeouts, retries at every layer, retrying non-idempotent calls and breakers with thresholds never tested.
+## Quick Checklist
+Set deadlines, cap retries, add jitter, isolate pools, shed load and rehearse failures.
+???
+What is a circuit breaker? :: A pattern that stops calls to a failing dependency after errors cross a threshold, then tests recovery with a few trial calls.
+Why do retries make outages worse? :: Many clients retrying at once multiply load on a service that is already struggling, so use backoff, jitter and budgets.
+What is jitter? :: Random variation added to retry delays so clients do not all retry at the same moment.
+What is backpressure? :: A signal or limit that makes producers slow down when consumers cannot keep up, usually with bounded queues.
+What is a bulkhead? :: Separate resource pools per dependency so one slow service cannot use up all threads or connections.
+How should timeouts be chosen? :: Base them on observed latency percentiles and keep downstream timeouts shorter than the caller's timeout.
+
+=== tech/hyperloglog-count-min-sketch-probabilistic-data-structures-unique-counts-explained
+title: HyperLogLog and Count-Min Sketch Explained: Counting Billions of Unique Items and Frequent Events With Tiny Memory
+mt: HyperLogLog and Count-Min Sketch Explained: Approximate Counting
+md: How HyperLogLog counts unique items and count-min sketch tracks frequencies in tiny memory: hashing, registers, error rates, merging and Redis examples.
+kw: hyperloglog, count-min sketch, probabilistic data structures, approximate counting, cardinality estimation, Redis PFCOUNT, heavy hitters
+tags: Data Structures; HyperLogLog; Count-Min Sketch; Probabilistic; Redis; Analytics
+alt: Four-stage approximate counting flow from hashing items to registers, estimating cardinality and merging sketches
+badge: APPROXIMATE COUNTING
+t1: HyperLogLog and
+t2: Count-Min Sketch
+s1: Count unique visitors and frequent items across billions of events with a few
+s2: kilobytes.
+card: HyperLogLog|Unique counts|Leading zeros|About 12 KB|Under 1 percent
+card: Count-min|Frequencies|Hash rows|Never under|Over counts
+card: Merge|Union sketches|Max registers|Add counters|Distributed
+dt: Small Memory, Small Error
+dsub: Hashing turns items into bits, and tiny summaries estimate counts with a known, tunable error
+step: 1. Hash|Turn each item into a|uniform random hash|Hash
+step: 2. Record|Keep the longest run of|leading zeros per bucket|Registers
+step: 3. Estimate|Combine buckets with a|harmonic mean|Estimate
+step: 4. Merge|Union sketches from many|servers cheaply|Merge
+take: When exact counts cost too much memory, probabilistic sketches give answers within a known error using a few kilobytes and merge easily across servers.
+desc: Counting unique visitors or frequent search terms exactly can need gigabytes of memory, so large systems use probabilistic data structures instead. This guide explains how HyperLogLog estimates the number of distinct items from leading zeros in hashes, how count-min sketch tracks frequencies and heavy hitters, what error rates to expect, how sketches merge across servers, how Redis, BigQuery and analytics tools use them, and when exact counting is still the right choice for money or compliance data.
+exc: Exact unique counts get expensive at scale, but a few kilobytes can estimate billions of items within one or two percent. This article explains hashing, HyperLogLog registers, count-min sketch rows, error trade-offs, merging across servers and Redis commands, plus the cases where only exact counts are acceptable.
+---
+**HyperLogLog** estimates **how many unique items** appear in a data stream using only **a few kilobytes**, and a **count-min sketch** estimates **how often each item appears**, both with **small, predictable error**. These **probabilistic data structures** use **hashing**, can be **merged across servers** and power **unique visitor counts, heavy hitters and analytics** in **Redis, BigQuery and streaming systems**. Learn how they work, what **error rates** to expect and when exact counts are still required.
+## Why Exact Counting Does Not Scale
+Counting unique users exactly needs a set of every id. A billion ids take many gigabytes and must be shipped between machines to combine.
+| Method | Memory for a billion ids |
+| Exact set | Gigabytes |
+| HyperLogLog | About 12 KB |
+## How HyperLogLog Works
+Hash each item to random bits. A hash that starts with many zeros is rare, so the longest run of leading zeros hints at how many distinct items were seen. Splitting items into buckets and averaging the estimates reduces noise.
+## Error Rates and Precision
+With 16 thousand registers the standard error is about 0.8 percent. More registers reduce error but use more memory.
+!fig Hash, record leading zeros, estimate and merge sketches.
+## Merging Sketches
+Two sketches merge by taking the maximum of each register, so unique counts from many servers or days combine without raw data. See [[tech:database-sharding-vs-replication|sharding and replication]].
+## Count-Min Sketch
+A grid of counters with several hash functions. To add an item, increment one counter per row. To query, take the minimum across rows, which never underestimates but may overcount because of collisions.
+## Heavy Hitters and Top-K
+Pair a count-min sketch with a small heap to track the most frequent items in a stream.
+## Related Structures
+Bloom filters test membership. See [[tech:bloom-filters-explained|Bloom filters]]. Hash tables store exact counts when memory allows. See [[tech:hash-tables-collisions-load-factor|hash tables]].
+## Using Them in Redis and Databases
+Redis offers PFADD, PFCOUNT and PFMERGE for HyperLogLog. Warehouses expose approximate distinct functions that run much faster than exact ones.
+## When Not to Use Them
+Billing, inventory and legal reports need exact numbers. Use sketches for dashboards, trends and capacity planning.
+## Common Mistakes
+Treating estimates as exact, using too few registers and comparing sketches built with different hash functions.
+## Quick Checklist
+Choose precision, document the error, merge by union and keep exact counts for money.
+???
+What does HyperLogLog do? :: It estimates the number of distinct items in a large set using a tiny fixed amount of memory.
+How accurate is HyperLogLog? :: Typical setups give about one percent standard error, and more registers improve accuracy.
+What is a count-min sketch? :: A grid of counters that estimates how often items appear, never underestimating but sometimes overcounting.
+Can sketches be merged? :: Yes. HyperLogLog merges by taking register maxima, and count-min sketches merge by adding counters.
+Which tools support HyperLogLog? :: Redis, many SQL warehouses and streaming engines offer approximate distinct count functions.
+When should I count exactly? :: For billing, compliance and any figure where a small error is unacceptable.
+
+=== tech/lock-free-programming-compare-and-swap-atomics-memory-ordering-aba-problem-explained
+title: Lock-Free Programming Explained: Compare-and-Swap, Atomics, Memory Ordering and the ABA Problem
+mt: Lock-Free Programming Explained: Compare-and-Swap and Atomics
+md: Understand lock-free programming: atomics, compare-and-swap loops, memory ordering, the ABA problem, wait-free vs lock-free and when mutexes are better.
+kw: lock-free programming, compare and swap, atomic operations, memory ordering, ABA problem, wait-free, lock-free queue, memory barriers
+tags: Concurrency; Lock-Free; Atomics; Memory Ordering; CAS; Performance
+alt: Four-stage lock-free update flow from reading a value to computing, compare-and-swap and retrying on failure
+badge: LOCK-FREE CODE
+t1: Lock-Free Programming
+t2: CAS and Atomics
+s1: Update shared data without locks using compare-and-swap, and learn why it is
+s2: hard.
+card: Atomics|Indivisible|Load store|Fetch add|Visible to all
+card: CAS|Read value|Compute new|Swap if same|Retry loop
+card: Ordering|Relaxed|Acquire release|Seq cst|Fences
+dt: Retry Instead of Waiting
+dsub: A thread reads, computes and swaps only if nobody changed the value, otherwise it tries again
+step: 1. Read|Load the current value|with an atomic load|Snapshot
+step: 2. Compute|Build the new value from|the snapshot|New value
+step: 3. Swap|Compare and swap succeeds|only if unchanged|CAS
+step: 4. Retry|On failure reload and|try again|Loop
+take: Lock-free code avoids blocking by retrying atomic updates, but it demands careful thinking about memory ordering, the ABA problem and memory reclamation.
+desc: Locks are simple but can cause blocking, priority inversion and deadlocks, so performance sensitive code sometimes uses lock-free techniques. This guide explains atomic operations, compare-and-swap retry loops, memory ordering with acquire and release semantics, the ABA problem, lock-free versus wait-free guarantees, safe memory reclamation, a simple lock-free stack, how queues in real libraries work, and when an ordinary mutex is the faster, safer and easier choice.
+exc: Lock-free code looks magical until a subtle ordering bug appears. This article explains atomics, compare-and-swap loops, acquire and release ordering, the ABA problem, safe reclamation and progress guarantees, builds a simple stack, and helps you decide when a mutex or a tested library is the wiser choice.
+---
+**Lock-free programming** lets threads update shared data with **atomic operations** such as **compare-and-swap** instead of **locks**, so no thread can block others by holding a lock. Threads **read, compute and swap**, retrying if another thread changed the value. Success depends on correct **memory ordering**, avoiding the **ABA problem** and safe **memory reclamation**. Learn when **lock-free queues and stacks** help and when an ordinary **mutex** is simpler, safer and fast enough.
+## Why Avoid Locks
+Locks cause blocking, convoys, priority inversion and deadlocks. See [[tech:race-conditions-deadlocks|race conditions and deadlocks]].
+## Atomic Operations
+An atomic operation is indivisible: no thread sees a half finished update. Common ones are load, store, exchange and fetch and add.
+## Compare-and-Swap
+CAS takes an address, an expected value and a new value. It writes the new value only if the address still holds the expected one and tells you whether it succeeded.
+| Step | Action |
+| Load | Read the current value |
+| Compute | Prepare the new value |
+| CAS | Swap if unchanged |
+| Retry | Repeat on failure |
+## A Lock-Free Stack
+Push creates a node pointing to the current head, then CAS replaces the head with the new node. Pop reads the head and CAS moves it to the next node.
+!fig Read, compute, compare-and-swap and retry.
+## Memory Ordering
+Compilers and CPUs reorder operations. Acquire and release ordering make sure data written before a release is visible after a matching acquire. Sequentially consistent ordering is simplest but may cost more. See [[tech:cpu-cache-l1-l2-l3-cache-lines|CPU caches]].
+## The ABA Problem
+A value changes from A to B and back to A, so CAS succeeds although the structure changed. Version tags or hazard pointers prevent bad reuse.
+## Safe Memory Reclamation
+When a thread removes a node, others may still read it. Techniques include hazard pointers, epoch based reclamation and reference counting. See [[tech:memory-safe-languages|memory safety]].
+## Lock-Free Versus Wait-Free
+Lock-free means some thread always makes progress. Wait-free means every thread finishes in a bounded number of steps.
+## When Mutexes Win
+Uncontended mutexes are cheap, and code is easier to read and verify. Use proven libraries and queues instead of writing your own. See [[tech:event-loop-async-await|event loops]] for another model.
+## Testing Concurrent Code
+Use stress tests, thread sanitizers and model checkers, since bugs appear rarely.
+## Common Mistakes
+Using relaxed ordering casually, ignoring ABA and freeing nodes too early.
+## Quick Checklist
+Prefer libraries, measure contention, use sanitizers and document ordering choices.
+???
+What is lock-free programming? :: Designing shared data structures so threads make progress using atomic operations instead of locks.
+What is compare-and-swap? :: An atomic instruction that updates a location only if it still holds an expected value.
+What is the ABA problem? :: A location changes from A to B and back to A, so a CAS succeeds even though the structure changed in between.
+Is lock-free always faster? :: No. Under low contention a mutex is often as fast, and lock-free code is harder to write correctly.
+What does memory ordering control? :: It controls when writes by one thread become visible to others, since compilers and CPUs may reorder operations.
+Should I write my own lock-free queue? :: Usually not. Use a well tested library, because subtle bugs are common.
+
+=== tech/gpu-warps-simt-occupancy-memory-coalescing-cuda-thread-blocks-explained
+title: GPU Warps and SIMT Explained: Thread Blocks, Occupancy, Memory Coalescing and Why Branches Slow CUDA Code
+mt: GPU Warps and SIMT Explained: Thread Blocks, Occupancy, Coalescing
+md: How GPUs run thousands of threads: warps, SIMT, divergence, thread blocks, occupancy, shared memory and memory coalescing explained for CUDA beginners.
+kw: GPU warps, SIMT, CUDA thread blocks, occupancy, memory coalescing, warp divergence, shared memory, streaming multiprocessor
+tags: GPU; CUDA; Warps; SIMT; Parallel Computing; Performance
+alt: Four-stage GPU execution flow from grid and blocks to warps, divergence, coalesced memory access and occupancy
+badge: GPU EXECUTION
+t1: GPU Warps and SIMT
+t2: Explained Simply
+s1: See how thousands of threads run in lockstep, why branches hurt and how
+s2: memory access sets speed.
+card: Warp|32 threads|Lockstep|One instruction|Shared scheduler
+card: Block|Shared memory|Syncthreads|On one SM|Up to 1024
+card: Memory|Coalesced|Cached|Global|Latency hidden
+dt: Many Threads, One Instruction
+dsub: A warp of 32 threads executes together, so divergent branches and scattered memory access waste speed
+step: 1. Grid|Launch a grid of blocks|over your data|Grid
+step: 2. Block|Each block runs on one|streaming multiprocessor|Block
+step: 3. Warp|32 threads execute the same|instruction together|Warp
+step: 4. Memory|Neighbouring threads read|neighbouring addresses|Coalesced
+take: GPUs are fast when neighbouring threads do the same work on neighbouring data, and slow when branches diverge or memory access is scattered.
+desc: GPUs reach huge speed by running thousands of threads, but they only perform well when code matches how the hardware schedules those threads. This guide explains grids, thread blocks and warps, how the SIMT model executes 32 threads in lockstep, why branch divergence wastes cycles, how occupancy and registers limit parallelism, how shared memory and memory coalescing change bandwidth, and practical steps to profile and speed up CUDA kernels for beginners.
+exc: Why does a small change make a GPU kernel ten times faster? This article explains warps, SIMT lockstep execution, divergence, thread blocks, occupancy, shared memory and coalesced memory access, with a worked example and a profiling checklist that helps beginners reason about real GPU performance.
+---
+A **GPU warp** is a group of **32 threads** that execute the **same instruction together** under the **SIMT model**. Threads are organised into **blocks** that run on a **streaming multiprocessor** and share **fast shared memory**. Performance depends on **avoiding branch divergence**, keeping **occupancy** high and making neighbouring threads read **neighbouring memory addresses**, which is called **memory coalescing**. Learn these ideas to read **CUDA** code and **profile kernels** with confidence.
+## From CPU Threads to GPU Threads
+A CPU has few powerful cores. A GPU has many simple lanes grouped together, tuned for throughput. See [[tech:gpu-graphics-rendering-pipeline|the graphics pipeline]].
+## Grids, Blocks and Warps
+A kernel launch creates a grid of blocks. Each block has up to 1024 threads and is assigned to one streaming multiprocessor, which splits it into warps of 32.
+| Level | Role |
+| Grid | All blocks of a launch |
+| Block | Threads that share memory |
+| Warp | 32 threads in lockstep |
+## SIMT Execution
+In SIMT, threads share an instruction stream but have their own registers and data. The scheduler issues one instruction to the whole warp.
+## Branch Divergence
+If threads in a warp take different branches, the hardware runs each path in turn with some threads masked off. Keep conditions uniform across a warp where possible.
+!fig Grid, block, warp and coalesced memory access.
+## Memory Coalescing
+When threads read consecutive addresses, the hardware combines them into few transactions. Scattered reads multiply transactions and waste bandwidth. See [[tech:hbm3e-vs-gddr7-memory-bandwidth|GPU memory bandwidth]].
+## Shared Memory
+Shared memory is a small, fast space per block. Load a tile from global memory once, reuse it many times and watch for bank conflicts.
+## Occupancy and Latency Hiding
+Occupancy is how many warps are resident compared with the maximum. While one warp waits for memory, another runs, so enough warps hide latency. Too many registers or too much shared memory lowers occupancy.
+## A Worked Example: Matrix Transpose
+A naive transpose reads rows but writes columns, so writes are scattered. Using a shared memory tile makes both reads and writes coalesced and can multiply speed. See [[tech:flashattention-3-sram-tiling|tiling in attention kernels]].
+## Profiling Kernels
+Use a profiler to check achieved occupancy, memory throughput, divergence and stalls. Fix the largest bottleneck first. See [[tech:npu-vs-gpu-vs-tpu|GPUs, NPUs and TPUs]].
+## Common Mistakes
+Launching too few threads, using uneven work per thread and copying data over the PCIe bus too often.
+## Quick Checklist
+Use multiples of 32 threads, coalesce, tile, limit registers and profile.
+???
+What is a warp? :: A group of 32 GPU threads that execute the same instruction at the same time.
+What is SIMT? :: Single instruction, multiple threads: one instruction stream drives many threads that each hold their own data.
+What is branch divergence? :: Threads in one warp take different branches, so paths run one after another and speed drops.
+What is memory coalescing? :: Combining memory accesses from neighbouring threads into few transactions, which happens when addresses are consecutive.
+What is occupancy? :: The ratio of resident warps to the maximum possible, which helps hide memory latency.
+Why use shared memory? :: It is fast and shared inside a block, so tiles of data can be reused without repeated global memory reads.

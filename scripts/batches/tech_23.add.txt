@@ -1,0 +1,246 @@
+=== tech/linux-page-cache-readahead-writeback-dirty-pages-free-memory-explained
+desc+: Practical commands for checking real memory pressure are included.
+exc+: Worked examples, commands for checking pressure, tuning advice for dirty ratios and readahead, container notes and a troubleshooting table help you read memory numbers correctly on real servers.
+lead+: Commands and a worked example follow below.
+## A Worked Example: Copying a Large File
+You copy a four gigabyte video on a machine with eight gigabytes of RAM. The copy command reports completion in a few seconds, yet the disk light keeps blinking for a minute. The reason is that the writes landed in the page cache as dirty pages, and the kernel flushed them to disk in the background. If you pull the USB drive too early, data is lost, which is why you eject safely or run sync first. Meanwhile the used memory figure barely moved, but buff and cache grew by four gigabytes. Nothing was wrong. The kernel simply used spare RAM, and it will release the pages instantly if a program needs memory.
+## Reading the free Command Step by Step
+Run free with the human readable flag and look at four columns. Total is installed memory. Used is memory held by programs and the kernel. Buff and cache is file data kept for reuse, and most of it is reclaimable. Available is the kernel's estimate of how much a new program could use without swapping, and it is the number to watch. A server with ninety percent used but fifty percent available is healthy. A server with ten percent available and growing swap use is under pressure.
+## Tools to Inspect Cache and Pressure
+Several tools give a clearer picture. The proc meminfo file lists dirty and writeback amounts, active and inactive file pages and reclaimable slab memory. Vmstat shows swap in and out, blocks in and out and the number of processes waiting on input and output. Pressure stall information under the proc pressure directory reports the share of time tasks stall because of memory, CPU or I/O shortage, which is the most direct signal. Tools such as vmtouch and fincore show which files are cached, and perf or bcc tools trace cache hits and misses.
+| Signal | What it tells you |
+| Available memory | Real headroom |
+| Swap in and out | Active memory pressure |
+| Major page faults | Reads from disk for mapped memory |
+| Pressure stall info | Time lost to shortage |
+| Dirty and writeback | Pending writes |
+## Dirty Ratios and Throttling
+Two settings control writeback. The dirty background ratio is the share of memory that can be dirty before background flushing starts. The dirty ratio is the limit at which writing programs are forced to wait while data is flushed. On machines with large memory and slow disks, high ratios allow huge bursts that later stall everything for many seconds. Lowering them, or using byte based limits, smooths performance. Databases and latency sensitive services often set smaller values, while batch jobs prefer larger ones. Change settings gradually and measure latency percentiles, not only throughput.
+## Readahead Tuning
+The default readahead window suits general use. For large sequential scans on fast storage or network volumes, a bigger window can raise throughput. For random access databases, a small window avoids wasting memory and bandwidth. Check the current value with the block device tools and test with realistic workloads. Applications can also advise the kernel with calls that say access will be sequential, random or needed soon, and they can drop pages they no longer need.
+## Memory Mapped Files
+When a program maps a file into memory, its pages come from the page cache, so file data and program memory share the same pool. This is efficient, but a page fault on a cold page waits for disk. Databases that use mapped files must plan for page faults and cache warmup after restarts. Preloading important files can reduce cold start latency after reboot or deployment.
+## Containers, Kubernetes and Page Cache
+Page cache is charged to the container cgroup that touched the file. A container reading large logs can show high memory usage even though its programs use little. The kernel reclaims cache before killing processes, so working set metrics that exclude inactive file pages give a fairer picture than raw usage. When setting memory limits, leave room for cache so that I/O heavy services do not thrash. See [[tech:kubernetes-control-plane|Kubernetes basics]] for how limits are scheduled.
+## Common Troubleshooting Table
+| Symptom | Likely cause | What to check |
+| Used memory near total | Mostly cache | Available column |
+| Sudden pauses during writes | Large dirty backlog | Dirty ratios, disk speed |
+| Slow after reboot | Cold cache | Warm up, preload files |
+| High swap with free cache | Swappiness, leaks | Process memory, settings |
+| Out of memory kills | Real shortage or limits | Logs, cgroup limits |
+## Swap and Swappiness
+Swap lets the kernel move rarely used program pages out so that cache can grow. A little swap use is normal and not a problem. Constant swapping with high wait time signals a shortage. The swappiness setting biases the choice between evicting cache and swapping programs. Lowering it favours keeping program memory, which suits databases, while the default balances general use. Compressed memory options such as zram help small machines and phones.
+## Practical Checklist
+Read the available column. Watch pressure stall information. Avoid cron jobs that drop caches. Tune dirty settings only after measuring stalls. Use fsync for data that must survive a crash. Warm caches after restarts when latency matters. Document settings so the next engineer understands why they exist.
+=== tech/jpeg-webp-avif-image-compression-chroma-subsampling-dct-quality-formats-explained
+desc+: A comparison table and a simple workflow for choosing quality are included.
+exc+: Format comparisons, quality settings, a worked size example, responsive image markup, fallback strategy and a test workflow show how to cut page weight without visible loss on your own sites.
+lead+: A worked size example and a simple test workflow follow.
+## A Worked Example: One Photo, Three Formats
+Take a 4000 by 3000 pixel photo of a street scene. As a PNG it weighs about twenty megabytes. Saved as a JPEG at quality 80 it drops to about 3.5 megabytes at full size, and after resizing to 1600 pixels wide for a web page it is roughly 350 kilobytes. Encoded as WebP at a similar visual quality it might be 250 kilobytes, and as AVIF around 170 kilobytes. The picture looks the same on a phone, but the page loads faster and uses less data. The lesson is to resize first, then choose the format, then tune quality, since resizing gives the largest saving.
+## Comparing the Formats
+| Feature | JPEG | WebP | AVIF |
+| Typical size at same look | Baseline | About 25 to 35 percent smaller | About 40 to 50 percent smaller |
+| Transparency | No | Yes | Yes |
+| Animation | No | Yes | Yes |
+| Lossless mode | No | Yes | Yes |
+| HDR and wide gamut | Limited | Limited | Yes |
+| Encoding speed | Fast | Medium | Slow |
+| Support | Universal | Very wide | Wide and growing |
+These numbers are rough and depend on content. Photos with smooth gradients and noise behave differently from line art, so run your own tests.
+## Understanding Artifacts
+Artifacts tell you which setting is wrong. Blocky squares and ringing around edges point to heavy JPEG quantization. Smudged, waxy skin and lost texture point to strong smoothing in WebP or AVIF at low quality. Colour bleeding around red text points to chroma subsampling. Banding in skies points to low bit depth or aggressive quantization, and slight noise or dithering can hide it. Zoom in to one hundred percent and compare against the original when judging.
+## Progressive and Baseline JPEG
+Progressive JPEGs show a blurry image that sharpens as data arrives, which feels faster on slow networks, and they are often slightly smaller. Modern encoders such as MozJPEG and Guetzli, or libraries with trellis quantization, produce smaller JPEG files that every browser can read, which is useful when you cannot use newer formats.
+## Choosing Quality Values
+Quality numbers differ between encoders, so do not copy them blindly. Start with 75 to 85 for JPEG, 75 for WebP and 50 to 65 for AVIF, then compare file size and look at faces, text edges and gradients. Use structural similarity or perceptual metrics for batch checks, and set a different quality for thumbnails and hero images. Hero images deserve more care, while small thumbnails tolerate more compression.
+## Responsive Images and Markup
+Serve different sizes to different screens with the srcset and sizes attributes, and provide formats using the picture element. List AVIF first, WebP second and JPEG last. Add width and height attributes so layout does not shift while images load, and use lazy loading for images below the fold. Prioritise the main image on the page so it is not delayed. These habits improve Core Web Vitals such as largest contentful paint and cumulative layout shift.
+## Transparency, Icons and Screenshots
+Use SVG for logos and icons because it scales perfectly and stays tiny. Use lossless WebP or PNG for screenshots with text, since lossy compression blurs letters. Use animated WebP, AVIF or video instead of large GIFs, which are inefficient. For product photos with transparent backgrounds, WebP or AVIF with alpha beat PNG by a wide margin.
+## Build Pipelines and CDNs
+Automate conversion in your build with tools such as sharp, squoosh based tools or image services. Many CDNs convert images on the fly based on the browser's accept header, and cache each variant. See [[tech:cdn-edge-caching|CDN caching]] for cache keys and variants. Keep the original high quality file in storage, and generate derived sizes, so you can re encode later when formats improve.
+## Privacy and Metadata
+Photos carry metadata such as camera model, time and GPS location. Strip location data before publishing, and keep colour profile information when needed. See [[tech:color-spaces-srgb-display-p3|colour spaces]] for why profiles matter.
+## Testing Workflow You Can Reuse
+Pick ten representative images. Encode each in three formats and three qualities. Record size and view side by side at normal zoom. Choose the smallest version that nobody in the team can distinguish. Write the settings into your build and review them yearly.
+=== tech/opus-audio-codec-sampling-rate-nyquist-bitrate-latency-mp3-aac-comparison-explained
+desc+: Bitrate advice and a comparison table help you choose settings for calls, music and podcasts.
+exc+: A worked bitrate example, codec comparison table, latency notes for calls, advice for podcasts and music libraries and common mistakes show how to choose audio settings without guesswork or wasted bandwidth.
+lead+: A worked bitrate example and codec comparison follow below.
+## A Worked Example: Raw Audio Versus Compressed
+CD quality audio samples 44,100 times per second with 16 bits per sample and two channels. That is 44,100 times 16 times 2, about 1.4 megabits per second, or roughly ten megabytes per minute. An MP3 at 128 kilobits per second uses about one megabyte per minute, a reduction of about eleven times. AAC at the same bitrate usually sounds better. Opus at 96 kilobits per second often sounds as good as MP3 at 128. FLAC halves the raw size without losing anything, ending near five megabytes per minute. These numbers explain why streaming services choose lossy codecs and why archives prefer lossless ones.
+## Codec Comparison Table
+| Codec | Type | Strength | Typical use |
+| MP3 | Lossy | Universal support | Legacy music libraries |
+| AAC | Lossy | Better efficiency than MP3 | Phones, video platforms |
+| Opus | Lossy | Low latency, wide bitrate range | Calls, WebRTC, streaming |
+| Vorbis | Lossy | Open, good quality | Games, older streams |
+| FLAC | Lossless | Exact copy, open | Archives, audiophiles |
+| ALAC | Lossless | Apple ecosystem | iTunes libraries |
+## How Masking Works in Practice
+A strong tone at one frequency makes nearby weaker tones inaudible, and a loud sound briefly hides quieter sounds just before and after it. Encoders model these effects to decide where noise can hide. They allow more quantization noise in masked bands and less where hearing is sensitive. At low bitrates the model runs out of room, and artifacts appear such as watery swirling sounds, loss of high frequencies and smeared drum hits. Higher bitrates leave noise below the masking threshold, so it becomes inaudible.
+## Latency in Calls
+Latency is the delay between speaking and being heard. It is the sum of capture buffers, encoder frame length, network travel, jitter buffers, decoder and playback buffers. Music codecs use long frames, such as 20 to 60 milliseconds or more, to gain efficiency, which is fine for playback but poor for conversation. Opus supports frames from 2.5 to 60 milliseconds and adapts to network loss with forward error correction and packet loss concealment. For comfortable calls keep one way delay under about 150 milliseconds.
+## Opus Modes
+Opus has a speech mode based on linear prediction, a music mode based on transforms and a hybrid mode. It switches automatically or by setting. For voice, narrowband to fullband options trade bandwidth for clarity. For music, higher bitrates and stereo give full quality. Variable bitrate saves data in quiet sections, and constant bitrate suits strict network limits.
+## Sample Rates and Resampling
+Mixing 44.1 and 48 kHz sources requires resampling, and poor resamplers add distortion. Most video work uses 48 kHz, and music distribution uses 44.1 kHz. Pick one rate for a project and convert once with a quality resampler. Do not upsample low rate audio to improve quality, since it only adds size.
+## Loudness and Dynamic Range
+Streaming services normalise loudness, so very loud masters are turned down. Compressed dynamics tire listeners and reduce codec efficiency. Aim for sensible loudness targets, such as minus 16 LUFS for podcasts, and keep peaks below clipping with headroom, since lossy encoding can create small overs.
+## Practical Advice for Creators
+Record at 48 kHz and 24 bits, edit in lossless, export a master in WAV or FLAC and create delivery files for each platform. For podcasts, mono Opus or AAC at 64 kilobits per second is often enough for speech. For music, use at least AAC 192 or Opus 128. Test on phone speakers, earbuds and good headphones. Avoid encoding the same file repeatedly.
+## Bluetooth and Wireless Audio
+Bluetooth headphones use SBC, AAC, aptX, LDAC or LC3 depending on devices. Quality depends on both ends supporting the same codec and on signal strength. For related problems on Windows see [[how-to:how-to-fix-bluetooth-headphones-sound-bad-mono-hands-free-mode-windows-11|bad Bluetooth sound fixes]]. Wired headphones avoid codec limits entirely.
+## Checklist
+Keep masters lossless, choose Opus for calls and modern streaming, AAC for broad device support, FLAC for archives, match sample rates, normalise loudness and listen before you publish.
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+desc+: Step by step export and calibration advice is included for photographers and web designers.
+exc+: A worked gamma example, gamut comparison table, export settings for web and print, calibration steps and troubleshooting advice help photographers, designers and developers keep colours consistent everywhere.
+lead+: A worked gamma example and export settings follow below.
+## A Worked Example: A Vivid Green on Two Screens
+A photographer edits a leaf photo on a wide gamut monitor in Display P3. The leaf has a saturated green that sRGB cannot show. She exports the JPEG without an embedded profile. A viewer opens it on a standard sRGB laptop. The software assumes the file is sRGB, so the numbers map to a different, less saturated green than she saw. Another viewer opens it on a P3 phone, which also assumes sRGB for untagged images, but the browser treats the numbers as sRGB and stretches them, giving a neon look in some apps. If she converts to sRGB with the right profile, or embeds P3 so that colour managed software converts for each screen, both viewers see what she intended within the limits of their displays.
+## Gamma Explained With Numbers
+A pixel value of 128 out of 255 does not mean half the light. With a gamma of 2.2, the emitted light is about 0.5 raised to 2.2, near twenty two percent. The curve spends more codes on dark tones, where eyes are sensitive, which avoids visible banding in shadows. When software blends or blurs images using gamma encoded values directly, results look darker than they should, for example a dark halo around bright objects. Correct processing converts to linear light, does the math and converts back.
+## Comparing Common Spaces
+| Space | Gamut size vs sRGB | Transfer curve | Where used |
+| sRGB | 100 percent | About 2.2 | Web, office, most photos |
+| Display P3 | About 125 percent | sRGB like | Apple screens, phones, wide gamut web |
+| Adobe RGB | About 135 percent | 2.2 | Photo editing, some printers |
+| Rec 709 | Close to sRGB | BT.1886 | HD video |
+| Rec 2020 | Much larger | PQ or HLG for HDR | UHD and HDR video |
+## Choosing a Working Space
+For web only work, sRGB is the safest. For photography with printing, a wide space such as Adobe RGB or ProPhoto in sixteen bit editing keeps more colour, then you convert to sRGB or the printer profile at export. Use the same working space across your tools and tag every file. Eight bit files in huge spaces risk banding, so use sixteen bits when editing.
+## Export Settings Cheat Sheet
+For web photos choose sRGB, embed the profile and use a sensible quality. For social media uploads, convert to sRGB first, because platforms may strip profiles. For print, ask the printer for their profile and soft proof, then choose perceptual or relative colorimetric intent with black point compensation. For video, follow Rec 709 for standard content and the HDR standard that your platform requests.
+## CSS and Browsers
+Modern browsers manage colour for tagged images and support the color function for P3 in CSS. Use wide gamut colours with a fallback for sRGB screens. Beware that colours in CSS and images should match, so design systems define their colours in one space. Media queries can detect wide gamut displays, though most sites simply use sRGB for consistency.
+## Monitor Setup and Calibration
+Set brightness near one hundred to one hundred twenty candelas per square metre for editing, choose a neutral white point such as D65 and avoid strong room light on the screen. A hardware colorimeter measures patches and writes a profile, which the operating system uses. Recalibrate every month or two. Many displays have an sRGB mode that clamps the gamut, useful for web work, while a wide gamut mode suits P3 or Adobe RGB work.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Photo looks dull on web | Wide gamut file read as sRGB | Convert to sRGB |
+| Colours neon on phone | Untagged P3 interpreted wrongly | Tag or convert |
+| Print too dark | Screen too bright | Lower brightness, soft proof |
+| Banding in gradients | Eight bit, wide gamut | Use sixteen bit, add noise |
+| Video looks washed out | Range or matrix mismatch | Check full vs limited range |
+## Colour in HDR and Video
+HDR uses new transfer functions such as PQ and HLG and a wider gamut, so brightness and colour mapping matter. See [[tech:hdr10-plus-vs-dolby-vision|HDR formats]] for metadata and tone mapping. Mixing SDR and HDR in one project requires careful conversion.
+## Checklist
+Tag every image, work in a consistent space, export sRGB for the web, calibrate your monitor, soft proof for print, use sixteen bit when editing and test on several devices.
+=== tech/linux-page-cache-readahead-writeback-dirty-pages-free-memory-explained
+exc+: Commands and tables are included.
+lead+: Commands follow below.
+## Page Cache and Databases
+Databases such as PostgreSQL rely on the operating system cache in addition to their own buffers, so total memory planning must include both. MySQL with InnoDB often uses direct I/O to avoid caching the same page twice, and gives most memory to its buffer pool. Redis keeps data in memory and uses the cache only for persistence files. When tuning, decide which layer owns caching, avoid double caching and measure hit ratios at each level. After a restart, caches are cold, so the first minutes may show slow queries until the working set returns.
+## Page Cache and Backups
+Large backups read many files once and can push useful cache out. Some tools use hints to avoid polluting the cache, while others read with direct I/O. If a nightly backup slows the service in the morning, check whether cache was evicted and consider running backups with lower priority or using snapshots. Similarly, antivirus or indexing scans can evict hot data, so schedule them for quiet hours.
+## Network File Systems and Cache
+Network file systems add their own caches and consistency rules. Attribute caching can make changes from another machine appear late, and write behind can delay errors until close or sync. Test your application with the mount options in use, especially for locks, renames and durability, since behaviour differs from local disks.
+## Quick Command Reference
+Use free with the human readable option for totals, vmstat with an interval for swap and I/O, the pressure files for stall time, iostat for device utilisation and sync before unmounting removable drives. Keep these in your runbook so responders do not have to guess.
+=== tech/jpeg-webp-avif-image-compression-chroma-subsampling-dct-quality-formats-explained
+exc+: A test workflow is included.
+lead+: A test workflow follows.
+## Image Compression and Core Web Vitals
+Large images delay the largest contentful paint, which search engines measure as part of page experience. Reducing image bytes by half can improve load time noticeably on mobile networks. Choose the right size for the layout, avoid loading desktop sized images on phones, compress the hero image carefully and preload it when it is the main element. Use a fixed aspect ratio to prevent layout shifts, and decode images asynchronously so rendering is not blocked.
+## When Lossless Is the Right Choice
+Technical diagrams, screenshots with text, pixel art and images that will be edited again should stay lossless. Repeated lossy saves add errors each time, which is called generation loss. Keep an original lossless file or a high quality master, and export lossy copies from it, never from earlier lossy copies. For scanned documents, use formats designed for text such as PDF with JBIG2 or OCR layers for small files.
+## AVIF and WebP Adoption Tips
+Check analytics for browser versions before dropping JPEG fallbacks. Use the picture element so that older browsers receive JPEG, while new ones receive AVIF or WebP. Test decoding performance on low end phones, since AVIF decoding uses more CPU. Set cache headers for long lifetimes with versioned filenames.
+## Quick Tools List
+Squoosh for visual comparisons, sharp for build pipelines, ImageMagick for scripts, libavif and cwebp for command line control and MozJPEG for better JPEG files.
+=== tech/opus-audio-codec-sampling-rate-nyquist-bitrate-latency-mp3-aac-comparison-explained
+exc+: Bitrate tables are included.
+lead+: Bitrate tables follow.
+## Streaming Services and Adaptive Audio
+Music and podcast platforms offer several quality tiers and switch bitrates as networks change, just as video does. See [[tech:adaptive-bitrate-streaming-hls-dash|adaptive bitrate streaming]] for the mechanism. Lossless tiers cost more bandwidth, and mobile data plans may push you toward lower tiers. Downloaded files use fixed bitrates, so choose the quality in settings before downloading on a good connection.
+## Noise Cancelling and Codecs
+Active noise cancelling works on microphone input and digital signal processing, then codecs compress the processed sound. Latency inside headphones matters for video sync, so many devices add delay compensation. See [[tech:active-noise-cancelling-anc|how noise cancelling works]] for the processing chain.
+## Speech Recognition and Compression
+Voice assistants and transcription services prefer clean audio at 16 kHz with low compression. Heavy lossy compression can reduce recognition accuracy, so record meetings at decent bitrates and use Opus rather than low bitrate MP3 for transcripts.
+## Common Mistakes in More Detail
+Upsampling a 16 kHz recording to 48 kHz does not add detail. Exporting a podcast at 320 kilobits wastes bandwidth. Normalising peaks to zero decibels can cause clipping after encoding. Using joint stereo for two mono voices wastes bits. Listening only on laptop speakers hides problems that earbuds reveal.
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+exc+: Export settings are included.
+lead+: Export settings follow below.
+## Colour Management in Common Software
+Photo editors let you set a working space, choose conversion on open and soft proof for printers. Design tools such as Figma and Sketch have document colour profiles, and mismatches between design and development often cause colour drift. Browsers manage colour for tagged images but treat untagged ones as sRGB. Video editors use colour managed pipelines for HDR. Check preferences once and standardise across the team, so that everyone sees the same colours.
+## Printing and Soft Proofing
+Print uses subtractive colour with ink, and its gamut differs from screens, with some bright blues and greens impossible to print. Soft proofing simulates the paper and ink profile on screen so you can adjust before printing. Use the printer's profile, enable black point compensation and expect prints to look slightly darker than a bright screen. Order a small test print before a large run.
+## Colour Blindness and Accessibility
+About one in twelve men has some colour vision deficiency. Do not rely on colour alone for meaning in charts and interfaces. Use labels, patterns and sufficient contrast, and test with simulators. Colour management ensures accurate colours, while accessible design ensures that information survives for everyone.
+=== tech/linux-page-cache-readahead-writeback-dirty-pages-free-memory-explained
+exc+: A troubleshooting table is included too.
+lead+: A table of symptoms helps.
+## When to Worry and When Not To
+Do not worry when buff and cache is large, when used memory is high but available memory is healthy or when dirty pages briefly rise during bulk writes. Do worry when available memory is small, swap in and out stay busy, pressure stall values stay high for minutes, kernel logs show killed processes or latency spikes match writeback bursts. Collect numbers over time, since a single snapshot rarely explains a problem.
+## Desktop and Laptop Notes
+On desktops, the page cache is why a program opens instantly the second time. On laptops, large dirty buffers can delay writes and risk data loss on power failure, so settings favour shorter delays on battery. Hibernation writes memory to swap, and sleeping with dirty data is safe because the kernel syncs before suspend.
+=== tech/jpeg-webp-avif-image-compression-chroma-subsampling-dct-quality-formats-explained
+exc+: Settings tables are included.
+lead+: A comparison table is included too.
+## Practical Settings Table
+| Use | Format | Quality | Notes |
+| Hero photo | AVIF, WebP fallback | 55 to 65, 75 | Preload the main image |
+| Blog photos | WebP, JPEG fallback | 75 | Resize to layout width |
+| Thumbnails | WebP | 65 to 70 | Fixed small sizes |
+| Logos | SVG | Not applicable | Optimise paths |
+| Screenshots | Lossless WebP | Not applicable | Keep text sharp |
+## Mistakes That Waste Bandwidth
+Serving four thousand pixel photos to phones, embedding photos as base64 in CSS, using GIFs for video clips, forgetting lazy loading, and not setting cache headers cause most heavy pages. Audit with a browser's network panel and a page speed tool, sort by size and fix the largest images first. A weekly check on new uploads keeps the library lean without much effort and keeps readers happy on slow mobile networks.
+## Accessibility and Alt Text
+Compression does not replace good alt text. Describe images for screen readers, avoid text inside images where possible and ensure contrast remains readable after compression. Alt text also helps search engines understand your images.
+=== tech/opus-audio-codec-sampling-rate-nyquist-bitrate-latency-mp3-aac-comparison-explained
+exc+: A bitrate table is included too.
+lead+: A bitrate table helps you decide.
+## Testing Audio Quality Fairly
+Compare codecs with blind tests, matched loudness and the same source. Use good headphones in a quiet room, switch between samples quickly and note the bitrate at which differences vanish. Tools such as ABX testers help avoid bias. Test with demanding material such as castanets, cymbals and applause, which reveal artifacts, as well as typical music and speech. Document your result so that your team uses consistent settings.
+## Suggested Bitrates Cheat Sheet
+| Content | Opus | AAC |
+| Voice call | 16 to 32 kbps | 32 to 48 kbps |
+| Podcast speech | 32 to 64 kbps | 64 to 96 kbps |
+| Music stereo | 96 to 160 kbps | 160 to 256 kbps |
+| High quality music | 192 kbps and up | 256 to 320 kbps |
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+exc+: A troubleshooting table is included too.
+lead+: A troubleshooting table helps.
+## Developers and Design Systems
+Define brand colours with values and the space they belong to. Store design tokens with notes about conversion. In CSS, supply an sRGB fallback before a P3 colour, and test on both kinds of screens. Avoid mixing colour mixing methods without checking, since interpolation in different spaces gives different gradients. Newer CSS colour spaces such as OKLCH make gradients and lightness adjustments more predictable, and are worth learning for modern interface work.
+## Video, Games and Colour
+Games and video use their own conventions, such as limited range levels in video and linear lighting in game engines. A mismatch between full and limited range makes blacks look grey or crushed. Check the settings in the player, graphics driver and display so that all stages agree.
+## Summary
+Colour is numbers plus context. Tag, convert and calibrate, and the same picture will look right wherever it is shown.
+=== tech/jpeg-webp-avif-image-compression-chroma-subsampling-dct-quality-formats-explained
+exc+: Tips follow.
+## Image SEO and Discovery
+Use descriptive file names, relevant alt text, structured data for key images and an image sitemap for large galleries. Serve images from stable URLs with long cache lifetimes, and avoid blocking them in robots rules. Fast, sharp images improve engagement and help pages appear in image search results, which brings extra visitors without extra ads. Keep a consistent aspect ratio for thumbnails so that grids look tidy and shifts are avoided. Review analytics for image heavy pages and compare bounce rates after compression changes to prove the value of the work.
+## Future Formats
+JPEG XL offers strong compression, progressive decoding and lossless recompression of old JPEG files, but browser support has been uneven, so check current compatibility before relying on it. Keep your pipeline flexible so that adding a format means adding one build step, not rewriting templates.
+=== tech/opus-audio-codec-sampling-rate-nyquist-bitrate-latency-mp3-aac-comparison-explained
+lead+: Tips follow.
+## Building Voice Features With Opus
+Developers adding voice chat or recording can use Opus through WebRTC, libopus bindings or ffmpeg. Set application mode to voice or audio, choose a bitrate, enable forward error correction on lossy networks and use discontinuous transmission to save data during silence. Test with packet loss and jitter using network emulation, since real networks are messy. Log round trip time and loss to tune settings, and offer users a low data mode that reduces bitrate on mobile connections.
+## Archiving Your Music Collection
+Rip or buy lossless files, store them in FLAC with tags and album art, keep checksums to detect corruption and back up to two places. Create smaller Opus or AAC copies for phones with a script, so you never degrade the master. Name files consistently and use a tagging tool to avoid messy libraries.
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+lead+: Tips follow below.
+## Quick Visual Tests You Can Do Today
+Open a gradient test image and check for banding. Compare a P3 test image on your screen and a phone. View a grey ramp to see whether dark steps are distinguishable. Display a colour managed test page in your browser to see whether profiles are honoured. These checks take minutes and reveal common problems before you publish or print anything important.
+## Common Myths
+A higher gamut is not always better, since content must be authored for it. More bit depth does not add colours the display cannot show. Calibration does not make a cheap screen wide gamut. Printing in a bigger space does nothing without a profile. Knowing these limits keeps expectations realistic and avoids spending money on the wrong upgrades.
+=== tech/jpeg-webp-avif-image-compression-chroma-subsampling-dct-quality-formats-explained
+## Summary
+Resize first, choose a format by content, tune quality by eye and serve with fallbacks.
+=== tech/opus-audio-codec-sampling-rate-nyquist-bitrate-latency-mp3-aac-comparison-explained
+## Choosing Codecs for Common Projects
+For a podcast, record at 48 kHz and publish Opus or AAC mono at 64 kilobits per second. For a video course, use AAC at 128 to 192 kilobits for compatibility. For a game voice chat, use Opus with forward error correction and low frame sizes. For a personal music library, store FLAC and create Opus copies for your phone. For a meeting recorder, use Opus at 32 kilobits mono, which keeps files small and speech clear. Match choices to the weakest device or platform in the chain, and test playback on the oldest hardware your audience uses.
+## Final Notes
+Good audio depends on the source more than the codec. A clean recording through a decent microphone in a quiet room at a modest bitrate will beat a noisy recording at a high bitrate, so fix the room and the microphone before changing codecs.
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+## A Short Workflow You Can Adopt
+Shoot raw, edit in a wide space with sixteen bit depth, tag the master, export sRGB copies for the web and printer profile copies for print, and keep a record of settings. Review outputs on two screens before delivering to a client. This routine takes little extra time and removes most colour complaints.
+=== tech/color-spaces-srgb-display-p3-gamma-color-management-icc-profiles-explained
+## Further Reading Topics
+Learn about linear light blending, OKLCH in CSS, HDR transfer functions, camera raw processing and ICC version four profiles. Each deepens the ideas here and helps with real projects such as brand colour systems, photo books and video delivery.

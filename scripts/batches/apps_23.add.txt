@@ -1,0 +1,269 @@
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+desc+: Worked examples, a fix table and a step by step guide for each device are included.
+exc+: A worked example for a classroom and a family movie night, a protocol table, step by step setup for Android, iPhone and Windows, network and router fixes, security notes and a troubleshooting table.
+lead+: A worked example, a protocol table and a troubleshooting table follow below.
+## Worked Example: A Classroom Presentation
+Mr. Rao wants to show a phone video to his class on a projector. His phone and the projector both support wireless mirroring, but the list shows no devices. He discovers that the school Wi-Fi isolates devices on different access points. He switches to a cable adapter for the lesson, which works at once, and later asks the school to place the display on the same network. For a family movie night, he casts a streaming app to the TV with the Cast button, which keeps the phone free for other tasks. The lesson here is to pick the method that suits the situation and have a wired backup.
+## Mirroring Versus Casting
+Mirroring copies your whole screen, including notifications and menus, to another display. Casting sends a video or audio stream from an app to the TV, which then plays it directly while your phone acts as a remote. Casting uses less phone battery and gives better quality, but only works in supported apps. Mirroring works with almost any app and is better for presentations, photos and games. Choose casting for movies and mirroring for everything else.
+## Step by Step on Android
+Open the quick settings panel and look for Cast, Smart View or Screen cast. Make sure the TV is on and on the same network. Tap the option, choose the device and accept any prompt on the TV. For apps with a cast icon, tap the icon and choose the device. If you do not see the option, check that Wi-Fi is on, that location or nearby devices permission is allowed for the cast service and that the TV supports Cast or Miracast. To stop, use the same menu.
+## Step by Step on iPhone and Mac
+Open Control Center, tap Screen Mirroring and pick the TV or receiver. Enter the code shown on the TV if asked. For video apps, use the AirPlay icon to send only the video. On a Mac, use the menu bar display control. If the device is missing, check that AirPlay is enabled on the TV, that both devices are on the same network, and that the network does not isolate clients. Update the TV firmware, because older versions can fail with new phones.
+## Step by Step on Windows
+Press Windows plus K to open the cast panel and select a display, or open Settings, System, Projecting to this PC to allow your PC to act as a receiver. Choose when it is available and whether it needs a PIN. To use a TV as a second screen, choose Extend rather than Duplicate. If the wireless display option is missing, install the Wireless Display optional feature and update drivers. Many older Wi-Fi adapters do not support Miracast.
+## Protocol Notes
+| Situation | Best choice | Why |
+| Android to TV with Cast | Cast | Stable and efficient |
+| iPhone to Apple TV or compatible TV | AirPlay | Native and smooth |
+| Windows to Miracast TV | Miracast | Direct link |
+| Phone to PC | Receiver app or USB tools | Uses PC as display |
+| Presentation in a meeting room | Cable adapter | No network risk |
+## Network and Router Fixes
+Put both devices on the same network and, if possible, the same band. Turn off guest network isolation and client isolation, which block discovery. Make sure multicast and device discovery are allowed on the router. Restart the router and TV. Use the five gigahertz band for better speed. If a VPN is active on the phone, disable it for local mirroring. In offices and hotels, public networks often block mirroring, so use a travel router or a cable.
+## Reducing Lag and Improving Quality
+Lower the mirroring resolution if the option exists, close background apps, move closer to the router and avoid congested channels. For gaming, use a wired connection or a capture based setup. For video, use casting instead of mirroring. Set the TV to game mode to reduce processing delay. If audio lags behind video, see [[how-to:how-to-fix-audio-video-sync-delay-bluetooth-tv-soundbar-lip-sync|lip sync fixes]].
+## Privacy and Security While Mirroring
+Everything on your screen can appear on the big display, including messages, banking alerts and passwords. Turn on do not disturb, hide notification content and close private apps before mirroring. Do not mirror in public places with unknown displays. Use PIN pairing when available and disconnect when finished. On shared TVs in hotels, avoid logging in to personal accounts, and sign out afterwards.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| TV not in list | Different network or isolation | Same network, disable isolation |
+| Black screen with audio | Protected content or driver issue | Use the app's own cast, update drivers |
+| Lag and stutter | Weak Wi-Fi | Use five gigahertz or cable |
+| Connection drops | Power saving | Disable Wi-Fi power saving |
+| No sound on TV | Audio output set wrongly | Choose the TV as output |
+| Picture cropped | Aspect ratio mismatch | Change the TV picture size setting |
+=== apps/best-free-photography-planning-apps-sun-moon-golden-hour-blue-hour-position-photopills-alternatives-offline
+desc+: Worked examples, a light table and a shoot day checklist are included for different types of photography.
+exc+: A worked example for a landscape shoot, a light table for portrait, landscape and night work, steps for planning, weather reading, safety and permission advice and a shoot day checklist help you plan better.
+lead+: A worked example, a light table and a shoot day checklist follow below.
+## Worked Example: A Mountain Sunrise
+Ishaan wants a sunrise photograph at a hill viewpoint. The night before, he opens a sun tracker, enters the location and sees the direction of sunrise and the time of first light. He checks that the sun will rise over a gap between hills, and that golden hour starts shortly after. He checks the weather for low cloud and wind, saves an offline map of the trail, packs a headlamp and arrives an hour early to find a composition. He takes test shots during blue hour and changes the angle as the light grows. The result is a planned image rather than a lucky one, and he is back safely in daylight.
+## Light by Type of Shoot
+| Shoot | Best light | Planning focus |
+| Landscape | Golden and blue hour | Sun direction and weather |
+| Portraits | Soft light near sunrise or sunset or open shade | Shadows and background |
+| Architecture | Sun angle that lights the facade | Time of day and direction |
+| Street | Varies, often midday contrast | Shadows and crowds |
+| Night sky | Dark moonless nights | Moon phase and light pollution |
+| Events | Mixed indoor light | Venue lighting and flash rules |
+## Understanding Golden and Blue Hour
+Golden hour is the period after sunrise and before sunset when the sun is low, light is warm and soft and shadows are long. Blue hour is the period of twilight when the sky has deep blue tones and city lights glow. Their length depends on latitude and season. Apps compute these times from your location and date, so check them for the day you shoot. Arrive before the start, because the best light often lasts only minutes.
+## Reading Sun and Moon Paths
+A sun tracker shows the direction of sunrise and sunset, the height of the sun through the day and the angle of shadows. Use it to decide where to stand so that the sun is behind you for front light, to the side for texture or in front for silhouettes. For the moon, check rise and set times, phase and direction, so that you can align a full moon with a landmark. For architecture, the right time may be late afternoon when the facade is lit.
+## Weather, Clouds and Visibility
+Clouds can soften light, create dramatic skies or block the sun completely. Check cloud cover by layer if your weather app offers it, as high clouds can colour a sunset while low clouds hide it. Check wind for tripod stability, rain and fog for visibility and humidity for lens fog. Use more than one weather source, and check again before leaving. Keep a backup location indoors or nearby in case plans fail.
+## Maps, Access and Safety
+Use a map app to find parking, trails and viewpoints. Download offline maps for areas with poor signal. Check opening hours, permits and drone or tripod rules. For sunrise and night shoots, tell someone where you are going and when you expect to return, carry water, a light and a charged phone, and respect wildlife and private property. Do not take risks near cliffs, water or roads for a picture.
+## Astrophotography Basics for Planning
+Choose a night close to a new moon for dark skies, away from city lights. Check the moon phase and rise time, the position of the Milky Way for your season, and light pollution maps. Plan for cold and dew, bring spare batteries and use a stable tripod. Arrive in daylight to find your composition, and use a red light to protect night vision. Test focus before the sky gets dark.
+## Planning Portraits, Weddings and Events
+For portraits, plan where the sun will be in relation to the subject, look for open shade for even light and scout backgrounds. For weddings and events, visit the venue ahead of time, check where the sun will be during ceremonies, ask about flash rules and plan group photo spots. Have a shot list, and agree on timings with the family. Communicate clearly, so that everyone knows when the light is best.
+## Notes, Checklists and Offline Use
+Save pins on the map for each viewpoint, add notes about sun times and parking, and store photos of the location. Make a checklist that includes batteries, memory cards, lens cloth, tripod, filters, rain cover and snacks. Download offline maps, and save a screenshot of the sun and moon times. After the shoot, review your photos and note what worked, so your next plan improves.
+## Shoot Day Checklist
+Check weather again, charge batteries, clean lenses, pack the tripod, confirm travel time, arrive early, test exposure, shoot during the best light, bracket if needed, respect the place and review your images before leaving.
+=== apps/best-free-price-tracker-deal-alert-browser-extensions-apps-price-history-india-online-shopping-guide
+desc+: Worked examples, a fake discount checklist and a payment safety guide are included for Indian shoppers.
+exc+: A worked example for a phone purchase, a fake discount checklist, comparison of coupon and bank offers, extension privacy tips, steps for alerts, safe payment and return checks, and a buying routine help you save money.
+lead+: A worked example, a fake discount checklist and safe payment tips follow below.
+## Worked Example: Buying a Phone During a Sale
+Neha wants a mid range phone and sees a sale banner with a large discount. She opens a price history chart and sees that the price was higher only for a short time before the sale, and that the sale price equals the usual price from two months ago. She sets a price alert at the lowest price in the chart and waits. Two weeks later, a real drop occurs, and the alert arrives. She checks the seller, the warranty, the return period and the final price after bank offers, and sees that the bank offer needs a specific card and a minimum amount. She decides the offer suits her, pays safely and saves the invoice. She saves money and avoids a rushed decision.
+## Fake Discount Checklist
+| Sign | What to do |
+| Price rose just before the sale | Check price history |
+| Crossed out price never seen before | Compare other stores |
+| Countdown timers that restart | Ignore pressure |
+| Unknown seller with very low price | Check ratings and return rules |
+| Big discount on a new model | Compare with older versions |
+| Offer needs many conditions | Read the final price carefully |
+## How Price History Tools Work
+Tools record prices at intervals and plot them, so you can see the highest, lowest and average over time. Some track many sellers and show which one has the best price. Alerts compare the current price to your target. Data may be delayed or missing for some products, and prices can change several times a day, so treat history as guidance. Use the lowest price in a year as a reference and avoid paying much above it unless you need the product soon.
+## Setting Useful Alerts
+Choose a target based on history, not hope. For electronics, a drop of ten to twenty percent from the usual price may be realistic during sales. Add an expiry date to alerts so that they do not pile up. Use wishlists for items you want later. Avoid alerts for too many products, because you will stop reading them. Check the alert before buying, because stock and seller may have changed.
+## Comparing Sellers, Warranty and Returns
+A lower price from an unknown seller may carry risk. Check seller ratings, number of reviews, whether the product is shipped by the platform or by a third party, the warranty type and the return window. For electronics, confirm that the warranty is from the brand and that the invoice includes the serial number. Read reviews for patterns, such as late delivery or defective items. Ask questions in the Q and A section before buying.
+## Coupons, Bank Offers and Cashback
+Offers may require specific cards, minimum order values, new user status or app use. Calculate the final price after all conditions, including delivery and taxes. Be careful with cashback that arrives later, and check how it is paid. Avoid buying something just to reach a minimum value. Do not share card details or OTP codes with coupon sites. Check the terms for returns when using offers, since refunds may reduce the benefit.
+## Browser Extensions and Privacy
+Extensions can read pages you visit, and some collect browsing data. Install only from official stores, read the permissions and avoid tools that ask for access to all sites without need. Prefer tools that work only on shopping sites you choose. Review installed extensions regularly and remove those you do not use. Keep your browser updated. Consider a separate browser profile for shopping.
+## Safe Payment Habits
+Use trusted payment methods and official apps. Do not pay through links sent by unknown people, and do not scan QR codes to receive money. Check the website address and look for secure connection signs. Keep order confirmations and invoices. If a payment fails after money is deducted, follow the recovery steps. Beware of messages that pretend to be from couriers or banks. If something looks wrong, stop and contact support using the official app.
+## A Simple Buying Routine
+Write down what you need, set a budget, check history, compare two or three sellers, read reviews, set an alert if you can wait, check offers and return rules, buy on a calm day and keep the invoice. After purchase, test the item right away so that you can return it within the window. Review your spending monthly.
+## Seasonal Sales and Timing
+Large sales happen around festivals and shopping events. Prices often fall on older models after new launches. Early sale access for members may help but check history. If you do not need the item now, wait for a real drop. For essentials, compare the cost of waiting with the saving. Avoid emotional buying driven by countdown clocks.
+=== apps/best-free-linux-gaming-apps-steam-proton-lutris-heroic-bottles-compatibility-setup-performance-guide
+desc+: Worked examples, a driver table and a performance checklist are included for new Linux gamers.
+exc+: A worked example for a first game, a driver table, step by step Steam Play setup, Lutris, Heroic and Bottles notes, save backups, anti cheat limits, performance tuning and a troubleshooting table help you start gaming on Linux.
+lead+: A worked example, a driver table and a performance checklist follow below.
+## Worked Example: Getting a First Game Running
+Arjun installs a popular Linux distribution on his PC and wants to play a game from his Steam library. He installs the latest graphics driver for his GPU, enables Steam Play for all titles in the settings and checks the game's compatibility report, which says it works well with a recent Proton version. He installs the game, sets a launch option to limit the frame rate, and plays for an hour without crashes. For a game from another store, he uses a launcher that manages a Wine environment, installs the game and chooses a suitable runner. He keeps notes of what worked, and backs up the save folder.
+## Drivers and Vulkan
+| GPU maker | Typical approach | Notes |
+| AMD | Open source driver in the kernel and Mesa | Keep Mesa and kernel current |
+| Intel | Open source driver | Good for light games |
+| NVIDIA | Proprietary driver from the distribution | Install the recommended driver, match kernel |
+Install the driver from your distribution's official channel, check that Vulkan works by running a Vulkan test tool and keep the system updated. Rolling distributions get newer drivers faster, while stable ones are slower but steadier. If a game crashes on startup, driver versions are the first thing to check.
+## Wine, Proton and What Differs
+Wine translates Windows calls so that Windows programs run on Linux. Proton is Valve's distribution of Wine with extra patches and translation layers for graphics and other features, integrated into Steam. Some launchers let you choose different Proton or Wine builds per game, because newer builds fix some games and break others. Keep a known working version for each game, and note it.
+## Steam and Proton Setup
+Open Steam settings, find compatibility and enable Steam Play for all titles. Choose a default Proton version. Right click a game, open properties and choose a specific version if the default fails. Use launch options for frame limits, overlays or fixes. Verify game files if something breaks. Make sure the library is on a drive with enough space and correct permissions. Check cloud saves, which work on Linux for many games.
+## Lutris, Heroic and Bottles
+Lutris collects install scripts from many stores and emulators, and manages runners. Heroic is focused on other store libraries and handles installation and updates. Bottles creates isolated Wine environments, which suit non game Windows apps and some games. Pick one tool for each type of game to avoid confusion. Read the notes for each script, install dependencies and keep each prefix separate so a bad install does not break others.
+## Checking Compatibility Before You Buy
+Search community reports for your game and GPU. Look at recent reports, since results change with updates. Note the ratings, the Proton version used and any tweaks. Check that the game does not rely on anti cheat that blocks Linux. Use refunds if a game does not work, and test early. Ask in community forums if reports are unclear.
+## Anti Cheat and Online Games
+Many online games use anti cheat software. Some support Linux through compatibility layers when the developer enables it, while others block Linux users. Do not try to bypass anti cheat, because you may get banned. Check the game's official notice and community reports before buying an online game. Use single player and games with Linux support when possible.
+## Performance Settings
+Set a frame rate limit to reduce heat and noise, use the monitor's refresh rate, enable upscaling if offered, keep shader cache enabled and avoid heavy overlays. Use a performance power profile for gaming. Close background apps. Check that the game uses the right GPU on laptops with hybrid graphics. Monitor temperatures and frame times to find bottlenecks.
+## Saves, Updates and Backups
+Know where saves live, which may be inside the Wine prefix. Back up these folders before updating Proton or the system. Use cloud saves where available. Keep your library on a separate partition so that reinstalling the system does not remove it. Remember that some updates change prefixes and may require re creating them.
+## Controllers, Audio and Other Hardware
+Most modern controllers work through Steam Input, which maps buttons for games. Check audio output devices, and use the system mixer if sound is missing. For VR or special peripherals, check compatibility notes. Update firmware for devices when the maker provides Linux tools.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Game does not start | Wrong Proton version or missing files | Try another version, verify files |
+| Black screen | Driver or Vulkan problem | Update driver, test Vulkan |
+| Low frame rate | Wrong GPU or no shader cache | Choose the right GPU, wait for cache |
+| Crash after update | New runner incompatible | Return to the previous version |
+| No sound | Wrong output device | Check audio settings |
+| Controller not detected | Input settings | Use Steam Input or check permissions |
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+exc+: It also covers presentations, gaming and teaching tips.
+## Presentations, Teaching and Gaming
+For presentations, arrive early, test the connection, carry the right cable adapter and keep a copy of your slides on a USB drive. Turn off notifications, set the screen to stay awake and increase font size for the back row. For teaching, mirror a tablet with a stylus to annotate, and record the session if the school allows. For gaming, mirroring adds delay, so use a wired link or play on the TV directly if the game supports it. For music or video parties, cast from one device and let friends add songs from their phones if the app supports shared queues. Keep the volume reasonable and respect neighbours.
+## Choosing Hardware When You Buy
+If you plan to mirror often, check support before buying a TV or monitor: look for Miracast, AirPlay and Cast in the specification, a good Wi-Fi chip and regular firmware updates. An inexpensive streaming stick can add casting to an older TV. A cable adapter remains the most reliable option for meetings, so keep one in your bag. Avoid unknown brands without updates, since security fixes matter.
+## Accessibility and Family Use
+Mirroring helps people with low vision by showing content on a larger screen. It also lets families watch photos together, follow recipes in the kitchen and join video calls on the TV. Teach older relatives to use the cast button, and write the steps on a card. Use a simple remote app if the TV remote is lost.
+## Mini Checklist
+Same network, protocol support, notifications off, resolution tuned, cable backup and sign out of shared displays.
+=== apps/best-free-photography-planning-apps-sun-moon-golden-hour-blue-hour-position-photopills-alternatives-offline
+exc+: It also covers travel, gear packing and editing notes.
+## Travel Planning and Scouting
+For trips, build a list of locations by area and group them by the best time of day. Check how long it takes to travel between them, including traffic. Look at photos from other photographers to understand compositions, but find your own angle. Use satellite and street views to scout from home, then confirm on site. Plan a rest day, since constant early starts tire you. Book accommodation near key viewpoints when possible. Check holiday crowds, and avoid peak hours at famous places.
+## Gear Packing List
+Camera body, spare batteries, memory cards, lenses for wide and tele, tripod, remote release, filters, lens cloth, rain cover, headlamp, warm clothing, water, snacks and a small first aid kit. Pack according to the shoot: add a reflector for portraits, a star tracker for astrophotography or a gimbal for video. Test gear before the trip. Keep important items in your hand luggage when flying.
+## After the Shoot: Notes and Editing
+Back up photos the same day. Write short notes on what worked, such as time, settings and weather. In editing, keep the natural feel of the light and avoid heavy changes that hide the place. Share your plan notes with friends who may visit later, and update them. Over time, you will build your own library of locations.
+=== apps/best-free-price-tracker-deal-alert-browser-extensions-apps-price-history-india-online-shopping-guide
+exc+: It also covers grocery, travel and subscription savings.
+lead+: Practical examples follow below.
+## Beyond Gadgets: Groceries, Travel and Subscriptions
+Price tracking is not only for phones. Track flight and train fares by checking multiple dates, and book when the price falls within your budget. For groceries, compare per unit prices rather than pack prices, and use list apps with store offers. For subscriptions, check yearly plans versus monthly plans, watch for free trials that renew and set a reminder to cancel. See [[how-to:cancel-upi-autopay-mandate-gpay-phonepe-paytm|cancelling UPI autopay mandates]] for stopping recurring payments you no longer want. Keep a small spreadsheet of recurring costs and review it every quarter.
+## Returns, Refunds and Consumer Rights
+Know the return window before you buy and keep packaging until you are sure. Take photos or a video when opening expensive items, since this helps if there is damage. If a seller refuses a valid return, escalate through the platform and, if needed, official consumer channels. Keep records of chats and emails. Confirm the current rules on the official consumer portal, since they change.
+## Budgeting With Deals
+A deal is only a deal if you needed the item. Set a monthly shopping budget, track spending in an expense app and use a waiting rule of twenty four hours for non essential purchases. Use alerts to wait for a good price rather than to chase every sale. See [[apps:best-budget-expense-tracker-apps-india-no-sms-permission|expense tracking apps]].
+=== apps/best-free-linux-gaming-apps-steam-proton-lutris-heroic-bottles-compatibility-setup-performance-guide
+exc+: It also covers distributions, handhelds and learning resources.
+## Choosing a Distribution for Gaming
+Many mainstream distributions work well for gaming if they ship current drivers. Rolling and gaming focused distributions often come with Steam, drivers and codecs set up. Handheld gaming PCs use customised versions with a controller friendly interface. If you are new, choose a popular distribution with a large community, because guides and fixes are easy to find. Dual booting with Windows is an option for games with unsupported anti cheat, and a separate drive for each system reduces risk.
+## Using a Handheld or Steam Deck Style Device
+Handheld Linux devices use compatibility layers by default, with community reports showing which games run well. Set the frame limit and power mode for battery life. Install games to fast storage. Use desktop mode to install other launchers and tools. Keep the system updated, and read notes before major updates.
+## Learning and Community
+Use community wikis, forums and chat groups for help. When you ask for help, share your distribution, GPU, driver version, Proton version and the log output. Search for the exact error message. Keep notes of fixes. Be patient, since each game may need a tweak, and enjoy the ability to understand and control your system.
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+exc+: Tips follow.
+## Step by Step: Test Before an Important Event
+Set up the display, connect, open the exact file or app you will show and check sound, colours and text size. Move to the back of the room to confirm that text is readable. Try switching between apps, and check that notifications do not appear. Disconnect and reconnect to see how long it takes. Prepare a backup plan: a cable, a laptop with the slides or a USB drive. Write down the network name and password and the steps for reconnecting, and share them with a colleague who can help if something fails. If you use a shared meeting room, ask the organiser about network rules in advance, and arrive early to test. Reset the display and remove your account sign in when you leave. These ten minutes prevent embarrassing delays and give you confidence when the audience arrives.
+## Common Questions About Quality
+Why does mirrored video look blurry? The stream is compressed to fit the network, so lower resolution or a cable improves it. Why does the picture have black bars? The aspect ratios differ, so change the TV picture size or rotate the phone. Why does audio play on the phone only? Choose the output device or use casting. Why do some apps show a black screen? Protected content blocks mirroring, so use the app's cast option.
+=== apps/best-free-photography-planning-apps-sun-moon-golden-hour-blue-hour-position-photopills-alternatives-offline
+lead+: Practical steps follow below.
+exc+: Tips follow.
+## Step by Step: A Two Day Plan for a New City
+On day one, scout. Walk to viewpoints in daylight, note where the sun will be at sunrise and sunset using your tracker, and mark good compositions on the map. Visit markets and streets in the middle of the day for local life, where contrasty light can still work with shadows and colour. Check the weather forecast for the next day and choose between the sunrise spot and the sunset spot. On day two, arrive early, set up the tripod, take test shots, adjust the exposure and wait for the best light. After the main shoot, explore nearby places and take extra shots. In the evening, back up photos and note what you want to improve. If clouds spoil the plan, switch to indoor or architectural subjects, or try detail shots. Flexibility matters because weather is never certain, and good planning gives you options when conditions change.
+## Safety When Shooting Alone
+Tell someone your plan, share your live location with a trusted contact for the trip, carry a charged phone and power bank, keep emergency numbers handy and avoid risky edges. In cold places, wear layers. At night, use a headlamp and keep to known paths. Respect local rules, culture and wildlife.
+=== apps/best-free-price-tracker-deal-alert-browser-extensions-apps-price-history-india-online-shopping-guide
+lead+: Examples and steps follow below.
+exc+: Tips follow.
+## Step by Step: Setting Up Tracking in Ten Minutes
+Choose a price history tool and install it from the official store. Open the product page and view the chart. Note the lowest price and the usual price. Set an alert slightly above the lowest price, with an end date. Add two competing sellers to compare. Save the page to a wishlist. Check the return policy and warranty details. Write down your budget and the last date you need the item. When the alert arrives, open the page, recheck the seller, offers and the final price, then decide. If you do not need the item immediately, you can wait for a better alert. If the price rises, review your plan. After buying, remove the alert so that it does not keep notifying you. This small routine takes only a few minutes and protects you from impulse and fake sale prices across many categories.
+## Common Scams During Sales
+Fake websites copy famous brands and offer huge discounts, and messages claim you won a prize and ask for a small payment. Fake customer care numbers appear in search results. Always open shopping apps from the official store, check the web address, and never share OTP codes or card PINs. If a price looks impossible, it probably is. Report scams to the platform and to the cyber crime portal.
+=== apps/best-free-linux-gaming-apps-steam-proton-lutris-heroic-bottles-compatibility-setup-performance-guide
+lead+: Practical steps follow below.
+exc+: Tips follow.
+## Step by Step: Install a Game From Another Store
+Install a launcher such as Heroic or Lutris from the official source. Sign in to your store account inside the launcher, find the game and choose install. Pick a recent runner and let it create a prefix. Run the game once and check the settings. If it fails, read the log, try another runner version and install missing libraries. Add the game to your launcher menu. Back up the save folder. Keep your launcher and runners updated, but test updates on a non critical game first. For mods, use tools that support Linux, and keep a backup of the original files. See [[apps:best-open-source-git-gui-clients-windows-mac-linux-gitbutler-lazygit-fork|Git tools]] if you manage configuration files for several machines, which is useful for tweaked launch options. Document your steps so that you can repeat them after reinstalling the system, and share them with friends who play the same game, since good notes make future setups quick. Use [[apps:best-open-source-android-apps-f-droid|open source apps]] as a reference for how community software evolves through contributions.
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+## Quick Reference Table
+| Goal | Method | Tip |
+| Watch a movie | Cast from the app | Phone stays free |
+| Show photos | Mirror | Turn off notifications |
+| Present slides | Cable or wireless | Test early |
+| Play a game | Wired link | Lower latency |
+| Use a PC as a screen | Receiver app or projection | Allow it in settings |
+| Share in a hotel | Own router or cable | Public Wi-Fi blocks discovery |
+## Final Advice
+Keep adapters, charge cables and a spare network option in your bag, and learn the three steps for your own devices.
+=== apps/best-free-photography-planning-apps-sun-moon-golden-hour-blue-hour-position-photopills-alternatives-offline
+lead+: Examples follow too, with extra checklists for travel.
+## Quick Reference Table
+| Question | Where to look |
+| When is first light | Sun tracker |
+| Where will the sun rise | Sun tracker map |
+| Will it be cloudy | Weather app layers |
+| Is the moon bright | Moon phase tool |
+| Can I get there | Map and offline route |
+| Is it safe | Local advice and daylight scouting |
+## Final Advice
+Plan, scout, arrive early and stay flexible, since the best photos come when preparation meets good light.
+=== apps/best-free-price-tracker-deal-alert-browser-extensions-apps-price-history-india-online-shopping-guide
+## Quick Reference Table
+| Step | Action |
+| 1 | Check price history |
+| 2 | Set a target alert |
+| 3 | Compare sellers and offers |
+| 4 | Read return and warranty terms |
+| 5 | Pay safely and keep the invoice |
+| 6 | Test the product immediately |
+## Final Advice
+Patience and checking beat rushing. Keep records of purchases for warranty claims, and review your spending regularly so that deals serve your needs rather than the other way round.
+=== apps/best-free-linux-gaming-apps-steam-proton-lutris-heroic-bottles-compatibility-setup-performance-guide
+lead+: Practical checks follow below.
+## Quick Reference Table
+| Question | Where to look |
+| Does it run | Community compatibility reports |
+| Which runner | Launcher game settings |
+| Why is it slow | Monitor GPU and CPU load |
+| Where are saves | Prefix folder or cloud |
+| Why a black screen | Driver and Vulkan check |
+| Is anti cheat supported | Developer notice |
+## Final Advice
+Start with a few games that are known to work, learn the tools and add complexity slowly. Keep notes, back up saves and enjoy the control Linux offers over your system.
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+## Remember
+Check updates on the TV and phone before important events.
+=== apps/best-free-photography-planning-apps-sun-moon-golden-hour-blue-hour-position-photopills-alternatives-offline
+## Weather and Sky Indicators Worth Learning
+Learn a few indicators that predict good light. A clear horizon with some high clouds often gives colourful skies, while thick low clouds usually block the sun. Humidity and haze soften distant hills and add depth, and after rain the air is often clear with vivid colours. Fog can create moody scenes in valleys at dawn, but plan for slow travel and low visibility. Wind strength matters for long exposures and drones, and temperature affects battery life. Compare several forecasts, watch live cloud maps if available and be ready to change plans, because the sky rarely follows a forecast exactly. Keep a small notebook of conditions and results, and over time you will predict good mornings more accurately than any app. Ask local photographers and guides, who know seasonal patterns and safe access, and thank them by following their advice about respecting private land and nature.
+## Camera Settings Cheat Sheet
+For sunrise landscapes, use a low ISO, a mid aperture for sharpness and bracketing for high contrast. For blue hour, use a tripod and longer exposures. For portraits, use a wide aperture and expose for the face. For stars, use a wide lens, a high ISO, a long exposure within the limit and manual focus. Check the histogram, and review sharpness by zooming in.
+=== apps/best-free-price-tracker-deal-alert-browser-extensions-apps-price-history-india-online-shopping-guide
+## Used, Refurbished and Local Options
+For used or refurbished items, check seller reputation, warranty length, battery health for electronics and return rules. Compare with new prices after offers, because the saving may be small. For big purchases, ask local shops for a price match, check the invoice and warranty and consider the value of service support. Local stores can sometimes beat online prices on exchange offers. Do not pay in advance to unknown sellers, and meet in safe public places for local deals. Use platform payment protection whenever it is offered.
+## Teaching Teens to Shop Safely
+Show teens how to check prices, read reviews and spot fake sites. Set limits on cards and wallets, and use parental controls where needed. Explain that free gifts and prizes usually mean scams. Keep a family rule that big purchases need a conversation first.
+=== apps/best-free-linux-gaming-apps-steam-proton-lutris-heroic-bottles-compatibility-setup-performance-guide
+lead+: Checks follow below.
+## Hardware Tips and Upgrades
+Gaming performance depends on CPU, GPU, RAM, storage and cooling. Choose a GPU with good open driver support if you value easy setup, and keep at least sixteen gigabytes of memory for modern games. Use an SSD for game libraries, because loading and shader compilation are faster. Keep the case clean and ventilated. If you use a laptop, check that fan control works on Linux, and consider a cooling pad. Monitor temperatures during long sessions. When buying new hardware, read Linux compatibility reports for your distribution, since support for new chips can lag behind release. Keep the BIOS updated and avoid exotic setups until you are comfortable. If you stream or record, test encoders, because hardware encoding support varies by driver and tool.
+## Streaming and Recording on Linux
+OBS works on Linux with screen and window capture methods that depend on your display server. Pipewire based capture works with modern desktops. Check audio routing for game and mic. Use hardware encoding if available to save CPU. Test a short recording before streaming, and keep an eye on dropped frames.
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+## One More Tip
+Keep device names simple and recognisable, such as Living Room TV, so that family members choose the right display and do not cast to a neighbour's screen in shared buildings.
+=== apps/best-free-price-tracker-deal-alert-browser-extensions-apps-price-history-india-online-shopping-guide
+## A Note on Data and Accounts
+Use a separate email address for shopping alerts to reduce spam, and review which accounts are linked to price tools. Delete accounts you stop using.
+=== apps/best-free-linux-gaming-apps-steam-proton-lutris-heroic-bottles-compatibility-setup-performance-guide
+lead+: Checks follow too.
+## A Last Word
+Be patient, keep notes and share what you learn with the community.
+=== apps/best-free-screen-mirroring-casting-apps-android-iphone-to-smart-tv-pc-miracast-airplay-chromecast-no-ads
+## Last Note
+Disconnect when you finish, so that your screen does not appear on the display by accident later.

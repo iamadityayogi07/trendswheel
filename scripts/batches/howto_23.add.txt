@@ -1,0 +1,237 @@
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+desc+: A worked example, a light pattern table and a safe checklist for power cycles and resets are included.
+exc+: A worked example, a table of light patterns, steps for power, remote and button tests, a safe power cycle, HDMI and smart features checks, surge protector advice, software reset and warranty and service tips.
+lead+: A worked example and a light pattern table follow below.
+## Worked Example: The TV That Went Dark After a Storm
+After a thunderstorm, Mahesh's Samsung TV shows only a red standby light and does not start with the remote. He tries the button on the TV, which does nothing. He tests the wall outlet with a phone charger, which works, and then he removes the TV from the surge protector and plugs it directly into the wall. The red light remains. He unplugs the TV, waits five minutes, presses and holds the power button for thirty seconds while unplugged, then plugs it in. The TV starts. He disconnects the soundbar and set top box and reconnects them one at a time to see which one causes trouble. Everything works. He replaces the old surge protector, because storms had probably damaged it. The cause was a stuck standby state and a worn protector.
+## What Lights and Sounds May Mean
+| What you see or hear | Possible cause | First step |
+| Steady red light, no picture | Standby, stuck state or remote problem | Test the TV button, power cycle |
+| Blinking red light | Fault code or power issue | Note the number of blinks, contact support |
+| No light at all | No power, cable or power board | Check outlet and cable |
+| Clicking sound but no start | Power board or capacitor fault | Contact service |
+| Starts then turns off | Overheating, bad input or board issue | Disconnect devices, check vents |
+| Sound but no picture | Backlight or panel issue | Shine a torch at the screen to check for faint images |
+The exact meaning varies by model, so check the manual or the maker's support page for your model and year.
+## Step by Step: Check Power and Cables
+Test the outlet with another device. Plug the TV directly into the wall instead of a strip or extension. Check the power cable for damage and make sure it is firmly connected at the TV. Look for loose plugs and bent pins. If the TV uses an external power brick, check that it is connected and warm. If you smell burning or see scorch marks, unplug the TV and stop. Do not keep trying.
+## Step by Step: Test the TV Button and the Remote
+Find the power button on the TV, which may be on the bottom, side or back, and may be a joystick. Press it for a few seconds. If the TV starts, the remote is the issue. Replace the batteries, clean the contacts and point the remote at the sensor. Test the remote by pointing it at a phone camera while pressing a button, since a working remote shows a flicker of light on the camera. If it does not, try a new remote or the phone remote app after the TV starts.
+## Step by Step: Safe Power Cycle
+Unplug the TV. Press and hold the power button on the TV for thirty seconds to drain stored power. Wait five minutes. Plug it directly into the wall and press the power button. This can clear a stuck standby state. If the TV powers on briefly and turns off, repeat once, then go to the next steps. Avoid repeated rapid on and off cycles, because they may stress the power board.
+## Disconnect Devices and Check HDMI CEC
+Unplug all HDMI, USB and antenna cables. Try turning on the TV alone. If it works, reconnect devices one by one to find the culprit. HDMI CEC lets devices control each other, and a faulty device can send signals that put the TV into odd states. Turn off CEC features in the TV settings after it starts, and test. Replace damaged HDMI cables. See the HDMI signal guide if the TV starts but shows no picture from a device.
+## Software, Updates and Reset
+If the TV turns on but misbehaves, update the software through the menu or a USB drive prepared from the maker's site. Follow the instructions exactly and do not turn the TV off during updates. If the picture or apps freeze, a factory reset from the menu may help, but it removes settings and accounts, so note your settings first. Do not reset if the TV will not start fully, and do not use service menu codes unless you know the effects.
+## Surges, Strips and Power Quality
+Voltage spikes and low power can damage a TV power board. Use a quality surge protector that is not worn out, and consider unplugging the TV during storms. Avoid sharing the outlet with heavy appliances. If your area has unstable power, a voltage stabiliser may help. If the TV fails after a power event, mention it to the repair technician, since it points to the power board.
+## Warranty, Service and Safety
+Check the warranty and the purchase invoice. Contact the maker's support, describe the light pattern and the steps you tried and ask for an authorised service visit. Do not open the TV, since there is a high voltage risk, and opening it may void the warranty. Avoid unauthorised repair shops that use poor parts. Ask for a written estimate, and compare it with the cost of a new TV. Dispose of old TVs through proper recycling channels.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Remote does not work | Batteries or sensor | Replace batteries, test with phone camera |
+| TV starts and shuts off | Heat, device conflict | Check vents, disconnect devices |
+| No power light | Outlet or cable | Test outlet, check cable |
+| Clicking and blinking | Power board | Contact service |
+| Starts after a long wait | Capacitor wear | Contact service |
+| Cannot find the button | Model design | Check manual |
+=== how-to/how-to-fix-slow-file-copy-to-usb-drive-windows-11-usb-3-speed-write-cache-exfat-allocation-unit-size
+desc+: A worked example and a speed table are included.
+exc+: A worked example, a speed table, steps for ports and cables, file system and unit size, write policy, antivirus and small file overhead, speed and fake capacity tests, heat and replacement advice.
+lead+: A worked example and a speed table follow below.
+## Worked Example: A Fast Drive That Copies Slowly
+Rohan buys a USB 3 flash drive and copies a folder of photos, but the speed drops to a crawl. He checks the port and finds that he plugged it into a black port that is USB 2. He moves it to a blue port at the back of the computer. The speed improves, but copying thousands of small files is still slow. He compresses the folders into one archive and copies that, which is far faster. He also checks that the drive uses exFAT, which suits large files and works with other systems. He runs a speed test and sees that the drive's write speed is modest after its cache fills, which is normal for cheap flash drives. He chooses a better drive for heavy use. The slow copy came from a port, small files and drive limits.
+## Typical Speed Ranges
+| Setup | Realistic speed idea | Note |
+| USB 2 port | Tens of megabytes per second at best | Very slow for large files |
+| USB 3 cheap flash drive | Varies, often drops after cache fills | Many small files are slower |
+| USB 3 good flash drive | Faster sustained writes | Better for large transfers |
+| External SSD on a good port | High sustained speeds | Needs a good cable |
+| External hard disk | Moderate, slower on small files | Needs enough power |
+These are rough ideas. Check your drive's specification, and remember that real speeds depend on file types, the drive and the computer.
+## Step by Step: Port and Cable
+Use a port marked for USB 3, often blue or marked with SS. Connect directly to the computer, not a hub or a front panel port with a long cable. Try another port, especially at the back of a desktop. Replace the cable if the drive uses one, since cheap cables limit speed. For external disks, use the supplied cable. Update chipset and USB drivers from the PC maker. Check Device Manager for warning icons.
+## Step by Step: File System and Allocation Unit Size
+Right click the drive, open Properties and check the file system. exFAT suits large files and works across Windows, Mac and many devices. NTFS suits Windows use and supports permissions and large volumes. FAT32 is old and limits file size. If the drive uses an unsuitable format, back up and reformat. In the format dialog, the allocation unit size affects performance. Larger units suit big files, and smaller units waste less space on small files. Use the default unless you have a reason to change it. Do not format a drive before backing it up.
+## Write Policy and Safe Removal
+In Device Manager, open the drive properties, Policies, and choose better performance to enable write caching. This can speed writes but risks data loss if you unplug the drive without ejecting it. Use the safely remove option each time. If you often remove drives quickly, choose quick removal, which is safer but slower. Choose a policy that matches how you use the drive. Never disconnect during a copy.
+## Antivirus, Indexing and Background Tasks
+Security software scans files as they are written, which slows many small files. Do not turn off protection, but you can pause heavy background tasks and avoid copying while scans are running. Close apps that access the drive, such as photo managers and backup tools. Disable indexing for the drive if it is only for transfers. Make sure Windows is not running large updates in the background.
+## Small Files, Large Files and Compression
+Each file has overhead, so thousands of small files copy far slower than one large file of the same total size. Compress folders into an archive before copying, and extract at the destination. Avoid copying while other heavy transfers happen. Copy in batches. Use a copy tool that shows speed and can verify.
+## Test the Real Speed and Check for Fake Capacity
+Use a trusted benchmark to measure read and write speed. Compare with the drive's specification. Fake capacity drives report a larger size than they have, then overwrite old data or fail. Test with a capacity checker tool that writes and verifies the whole space, after backing up. If the drive fails the test, return it and stop using it. Buy from reputable sellers.
+## Heat, Health and Replacement
+Flash drives and SSDs slow down when hot. Let the drive cool, and avoid wrapping it in a case with no airflow. Check drive health with a tool that reads status if the drive supports it. If you see errors, freezing or disconnects, copy your data and replace the drive. For important files, use more than one copy. See the drive health guide for warning signs.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Starts fast then slows | Cache full | Use a faster sustained drive |
+| Very slow from the start | USB 2 port or hub | Use a USB 3 port directly |
+| Stalls on many files | Small file overhead | Compress first |
+| Drive disconnects | Power or cable | Change cable, port |
+| Errors during copy | Failing drive | Back up and replace |
+| Capacity wrong | Fake or corrupted | Test and return |
+=== how-to/how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated-space-recovery-partition-disk-management
+desc+: A worked example, a disk layout table and a safe backup plan are included for laptops and desktops.
+exc+: A worked example, a layout table, step by step Disk Management checks, shrinking and deleting adjacent volumes safely, recovery partition cautions, BitLocker and dynamic disk notes, trusted tool options and a troubleshooting table.
+lead+: A worked example and a layout table follow below.
+## Worked Example: C Drive Almost Full After Shrinking D
+Latha's C drive is nearly full, while her D drive has plenty of space. She shrinks D in Disk Management and gets unallocated space, but Extend Volume is greyed out for C. She looks at the disk map and sees that the unallocated space lies after D, with D sitting between C and the new space. She backs up D, deletes the D volume, which leaves unallocated space right after C, and extends C. She then recreates a smaller D volume with the remaining space and restores her files. The extension works. She learns that Windows can only extend into space directly to the right of the volume, which explained the greyed out option.
+## Layout Examples
+| Disk layout | Can C extend | Reason |
+| C followed by unallocated | Yes | Space is adjacent |
+| C, D, then unallocated | No | D sits between |
+| Unallocated before C | No with built in tool | Space is on the left |
+| C, recovery partition, unallocated | No | Recovery partition blocks |
+| Dynamic or RAID disk | Depends | Special rules apply |
+## Step by Step: Prepare and Back Up
+Back up everything important to an external drive or cloud. Note the layout with a screenshot of Disk Management. Make sure you have a Windows recovery drive or installation media. Plug in a laptop, since a power cut during partition work is risky. Check disk health first, and repair errors. If BitLocker is on, make sure you have the recovery key, and consider suspending protection as advised for your system.
+## Step by Step: Read Disk Management
+Right click Start, open Disk Management and look at the disk map at the bottom. Identify the C drive, the recovery partition, the EFI system partition, other drives and unallocated space. Note the order from left to right. The built in Extend Volume command works only when unallocated space is directly to the right of the volume on the same disk. If the space is on another disk, you cannot extend C into it with this tool.
+## Step by Step: Create Adjacent Space
+If another volume sits to the right of C, you can move its data elsewhere, delete the volume, and then extend C into the unallocated space. If the volume holds data you want to keep, back it up first. If a recovery partition sits next to C and you need the space, do not delete it blindly. Some systems rely on it to repair Windows. Use a trusted partition tool that can move it, or recreate recovery options after changes. Prefer tools that handle safe moves, and avoid unknown free tools from random sites.
+## Extend the Volume
+Right click C and choose Extend Volume. Follow the wizard and use the maximum space unless you want to leave some for another volume. Wait for it to complete. Restart the PC. Open File Explorer and check the new size. Run a disk check if you wish. Update your backup plan. If the option stays greyed out, re check the layout.
+## BitLocker, Dynamic Disks and Special Configurations
+On BitLocker encrypted drives, resizing works when the drive is unlocked, but record the recovery key before any change. Dynamic disks and storage pools have different rules, and some tools do not support them. RAID and manufacturer recovery setups may need special steps. For dual boot systems, take extra care, because moving partitions can break boot loaders. If you are not sure, ask a professional.
+## Using Trusted Partition Tools
+Partition tools can move and resize partitions without deleting data, but they carry risk. Choose tools from known publishers, download from the official site and read the documentation. Back up before use, keep the PC powered and avoid interrupting operations. Avoid tools that bundle extra software. After the change, run a file system check. If a tool shows warnings, stop and recheck.
+## Alternatives to Extending
+If extending is hard, free space instead. Clear temporary files and caches, remove old Windows files and move large folders to another drive. Store photos and videos on external or secondary drives. Use cloud storage with care. Clone to a larger disk if the drive is too small. See the C drive cleanup guide for safe steps.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Extend greyed out | Not adjacent or no space | Create adjacent unallocated space |
+| Cannot delete volume | In use or system | Close apps, check type |
+| Wizard fails | Disk errors | Check disk, retry |
+| Recovery missing after change | Partition deleted | Recreate recovery or use media |
+| Boot problem after resize | Boot loader issue | Use recovery media |
+| Shrink offers too little space | Unmovable files | Disable hibernation and page file temporarily |
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+desc+: A worked example and a lock cause table are included.
+exc+: A worked example, a lock cause table, steps to save a copy, find the lock holder, close processes, check read only and Protected View, handle OneDrive and shared drives, remove owner files safely and recover unsaved changes.
+lead+: A worked example and a lock cause table follow below.
+## Worked Example: A Shared Report Stuck on Read Only
+Neelam opens a shared report from the office network, and Word says that the document is locked for editing by another user, showing her own name. She saves a copy with a new name to protect her changes. She closes Word, checks Task Manager for stuck Word processes and ends them, then reopens the original. The message returns. She looks in the folder and sees a hidden owner file for the document that was left behind after a crash. She asks the team if anyone has it open, confirms nobody does and deletes the owner file. The document opens normally, and she copies her changes from the saved copy. Her work was never lost, because she saved a copy first.
+## Common Lock Causes
+| Cause | How to check |
+| Another person has it open | Name shown in message |
+| Your own stuck session | Your name shown, Task Manager |
+| Preview pane or indexer | Close the Explorer preview |
+| OneDrive or sync client | Sync status icon |
+| Antivirus or backup scanning | Wait and retry |
+| Leftover owner file | Hidden file in folder |
+| Read only attribute | File properties |
+## Step by Step: Protect Your Work
+If the document is open with unsaved changes, do not close it. Use Save As to save a copy with a new name in a safe folder. If Word crashed, recover unsaved changes from the document recovery pane or the recovery folder. Copy your work first, then fix the lock. Never delete files until your work is secure.
+## Step by Step: Find the Holder
+Read the message, which often shows the user name. On a shared folder, ask the colleague to close the file. If the name is yours, you may have a stuck Word process or the file open in another window or on another computer. Check other devices where you use the same account. Check Task Manager for Word processes, and close them if needed. Check the Explorer preview pane, which can hold files open, and turn it off for a test.
+## Step by Step: Read Only and Protected View
+Protected View opens files from email and the internet in a limited mode. Choose Enable Editing only if you trust the source. A file marked read only in properties needs the attribute cleared if you own it. If the file opens read only because it is marked final, choose Edit Anyway. If you do not have permission, ask the owner or administrator. For files in a zip, extract them first, then open.
+## OneDrive, SharePoint and Network Shares
+Cloud and network services use locks to prevent conflicts. If a sync client is stuck, check its status, pause and resume sync and wait for it to finish. For OneDrive, ensure the file is fully synced and not in conflict. For shared drives, make sure you have a stable connection. If a connection drops during editing, Word may keep the file locked until the session times out. Avoid editing large documents over weak connections. See the OneDrive guide for sync fixes.
+## Owner Files and When to Remove Them
+When Word opens a document, it creates a hidden owner file in the same folder, with a name that starts with a tilde and a dollar sign. It is normally deleted when you close the document. After a crash, it may remain. You can remove it only if you are sure that no one has the document open. Show hidden files, find the owner file for the document and delete it. If you are unsure, ask the team or the administrator. Do not delete other files.
+## Permissions and Attributes
+Check Properties, Security for your account's permissions, and General for the read only attribute. On a shared drive, permissions come from the server, so ask the administrator. If you recently moved the file, the permissions may have changed. If the folder is in a protected location, copy the file to your documents and edit there, then return it with permission.
+## Recover Unsaved or Lost Changes
+Word keeps automatic recovery files. Open Word, go to File, Info and Manage Document to find unsaved documents. Check the recovery folder for temporary files. If you used cloud storage, check version history. Save frequently and turn on autosave when files are in the cloud. See the unsaved Word files guide for more detail.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Locked by your own name | Stuck process | End Word process, restart |
+| Locked by a colleague | They have it open | Ask them to close or share it |
+| Always read only | Attribute or permission | Check properties and security |
+| Opens in Protected View | File from email or web | Enable editing if trusted |
+| Sync conflict copy | Edited on two devices | Merge changes manually |
+| Cannot delete owner file | File still in use | Close all Word windows and processes |
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+exc+: It also covers network settings, moving house and a final checklist for safe use.
+lead+: Network settings and a final checklist follow too.
+## After the TV Starts: Network and Smart Features
+Once the TV is running, check that it can reach the internet, because many software problems come from poor connections. If the picture works but apps fail, test the network with the TV's built in test and see the <a href="/how-to/fix-wifi-keeps-disconnecting-windows-11">Wi-Fi stability guide</a> for router steps that also apply to smart TVs. Turn off features you do not use, such as automatic power on from other devices and instant on modes, which keep parts of the TV powered and can cause stuck states. Update apps and the system software. Keep the TV in a ventilated space with a few centimetres of clearance, and clean dust gently from the vents with a dry cloth while the TV is unplugged.
+## Moving, Wall Mounts and Long Term Care
+When you move a TV, keep the original packaging if possible, carry it upright with two people and avoid pressing on the screen. After moving, wait for the TV to reach room temperature before turning it on, since condensation can cause faults. If you use a wall mount, check that the cable bends are not strained. Use the same cable for years only if it is undamaged. Keep a note of the model number and serial number, since support asks for them. Take a photo of the settings menu before resets. Register the warranty and keep the invoice.
+## Final Checklist
+Outlet tested, cable checked, TV button tried, remote batteries replaced, power cycle done, devices disconnected, CEC off, surge protector replaced if worn, software updated and service booked if lights blink or the TV clicks.
+=== how-to/how-to-fix-slow-file-copy-to-usb-drive-windows-11-usb-3-speed-write-cache-exfat-allocation-unit-size
+exc+: It also covers backup habits, drive choice and a final checklist you can reuse.
+lead+: Backup habits, drive choice and a checklist follow too.
+## Choosing a Better Drive and Keeping Backups
+If you copy large files often, buy a drive that lists sustained write speeds, not only top read speeds, and prefer a reputable maker. An external solid state drive is a better choice for big transfers than a cheap flash stick. Keep at least two copies of important files, such as one on your computer and one on an external drive, and a third copy in the cloud if the data matters. Before copying, make sure the system drive has room, because a full disk slows everything, as covered in the <a href="/how-to/how-to-free-up-c-drive-winsxs-hibernation-windows-old-cleanly">C drive cleanup guide</a>. Label drives and store them away from heat, water and magnets.
+## Final Checklist
+USB 3 port, direct connection, good cable, suitable file system, sensible unit size, write policy chosen, safe removal used, files compressed when many, antivirus scan paused or finished, drive tested for speed and fake capacity, and a replacement ready if health tools show errors.
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+exc+: It also covers team habits, autosave and a final checklist you can share.
+lead+: Team habits and a final checklist follow too.
+## Team Habits That Prevent Locks
+Teams that share files can avoid most locks with simple rules. Use cloud storage with real time coauthoring for documents several people edit, so that Word merges changes instead of locking. Close documents when you finish, and do not leave them open overnight. Name versions clearly and keep a single master copy. Turn on autosave for cloud files, and keep enough free space on the disk, as the <a href="/how-to/how-to-free-up-c-drive-winsxs-hibernation-windows-old-cleanly">C drive cleanup guide</a> explains, since a full disk causes save errors. Train new staff on Protected View and on saving copies before fixing problems.
+## Final Checklist
+Copy saved, holder found, processes closed, preview pane off, read only and Protected View checked, sync healthy, owner file removed only when safe, permissions confirmed and versions backed up.
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+## Questions People Ask
+Can a power cut kill the TV? Yes, spikes can damage the power board, so use protection. Should I keep the TV on standby? Standby uses little power, but unplug during storms. Will a new remote fix it? Only if the old remote is the problem, which you can test with the TV button. How long should a TV last? Many last several years, depending on use and heat. Is it worth repairing an older TV? Compare the estimate with the price of a new set of the same size.
+## Step by Step: What to Tell Service
+Note the model number from the back label, the date of purchase, the light pattern and number of blinks, any sounds, what happened before the failure, such as a storm or an update, and the steps you tried. Take a short phone video of the light and sound. This helps the technician bring the right parts and often saves a second visit.
+=== how-to/how-to-fix-slow-file-copy-to-usb-drive-windows-11-usb-3-speed-write-cache-exfat-allocation-unit-size
+exc+: Extra tips included.
+## Worked Example: Copying a Large Video Library
+Karan needs to move four hundred gigabytes of video to an external disk. The first attempt shows a low speed because he used a front panel port and a thin cable. He moves to a rear port with the supplied cable, formats the disk as exFAT, switches off sleep for the USB port while copying and copies by folder. The speed doubles. He leaves the PC running overnight, with antivirus scheduled for the morning. The next day he checks a few files to verify them. The transfer finished far sooner than the first estimate suggested.
+## Step by Step: Check USB Power Management
+Open Device Manager, expand Universal Serial Bus controllers, open the properties of each USB root hub and check the Power Management tab. Turn off the option that lets the computer turn off the device to save power, at least while copying. In Power Options, check the USB selective suspend setting. On laptops, plug in the charger during large transfers.
+## Questions People Ask
+Why is copying the last few files slow? The drive may be flushing its cache. Why is copying many photos slow? Each file adds overhead. Does Windows show the right speed? It shows an average, so use a benchmark for a truer number. Can I speed up a drive by formatting? Sometimes, if it was badly formatted or fragmented. Should I use a hub? Avoid it for large transfers.
+=== how-to/how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated-space-recovery-partition-disk-management
+exc+: It also covers laptops, dual boot systems and a plan if something goes wrong.
+lead+: Laptops, dual boot cautions and a recovery plan follow too.
+## Step by Step: Command Line Check of the Disk
+Open a command prompt as administrator and use the disk partition tool to list disks, volumes and partitions. Select the disk and list partitions to see their order and sizes. This shows whether a recovery partition sits after C and how large it is. Do not delete or format anything at this stage. Write down the order, sizes and types, so that you can describe the layout if you need help. Only advanced users should use the tool to delete or extend partitions, and only with a backup.
+## Worked Example: A New Larger SSD After Cloning
+After cloning to a larger SSD, Faisal sees that the C drive is the same size as before, with unallocated space at the end of the disk. The recovery partition sits between C and the free space, so Extend is greyed out. He uses a trusted partition tool to move the recovery partition to the end, and then extends C into the space that sits next to it. He restarts and checks that Windows boots and that the recovery environment still works. He lists the layout again and saves a screenshot. The system uses the full disk, and nothing was lost because he took a full backup first.
+## Laptops, Manufacturer Partitions and Dual Boot
+Many laptops have hidden manufacturer partitions for restore images. Do not delete them unless you know that you have another recovery method. On dual boot systems, other operating systems use their own partitions, and moving them can break boot. Keep the power connected, and have installation media ready. If the laptop uses a hybrid drive or cache, check the maker's notes. Always record the layout before changes.
+## If Something Goes Wrong
+If Windows does not boot after a resize, do not panic. Boot from installation or recovery media, open the repair options and run startup repair. If partitions look wrong, stop writing to the disk and use a data recovery tool or a professional service. Restore from your backup. Keep notes of what you did. Once things are stable, create a fresh full backup and a recovery drive, so that the next change is safer.
+## Questions People Ask
+Can I extend C without losing data? Yes, when space is adjacent and you follow steps, but always back up. Can I extend using another physical disk? Not with this tool, unless you use storage spaces or move data. Is shrinking D risky? Usually safe, but back up first. Why does shrink offer so little? Files that cannot move, such as the page file, may block it. Does extending change the drive letter? No.
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+## Worked Example: A Template Locked on a Shared Drive
+Tarun opens a team template and sees that it is locked by a user who left the company months ago. He saves a copy, then asks the administrator to check open file sessions on the server. The administrator closes the old session, and the file unlocks. Tarun updates the template, saves it and tells the team to use the shared master copy only. To avoid repeat problems, the team agrees to store templates in cloud storage with version history, where locks clear automatically after a time. The issue, which cost an hour, would have taken minutes with a clear process.
+## Questions People Ask
+Why does it show my own name? Another window, device or stuck process has it open. Will deleting the owner file corrupt the document? No, if nobody has the file open. Can I stop Protected View? You can change settings, but it protects you from unsafe files, so keep it on. Does Word lock files in cloud storage? Cloud coauthoring reduces locks. Can antivirus lock a file? Yes, briefly while scanning.
+## Step by Step: Repair a Document That Will Not Open Normally
+If the file opens with errors after a lock, use Open and Repair from the Open dialog, or open it in draft view. Copy the text into a new document if needed. Check that fonts and styles are intact, and compare it with your saved copy. If the file is damaged, try opening it from a previous version in cloud history or a backup. Keep the damaged file for support if needed.
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+## Quick Reminder
+Never open the TV, since stored voltage can be dangerous even when it is unplugged.
+=== how-to/how-to-fix-slow-file-copy-to-usb-drive-windows-11-usb-3-speed-write-cache-exfat-allocation-unit-size
+## Step by Step: A Ten Minute Speed Routine
+Minute one: plug the drive into a rear USB 3 port with a short cable. Minutes two and three: check the format and free space. Minutes four and five: close apps that touch the drive and pause scans. Minute six: set the policy that fits your habits. Minutes seven and eight: copy one large file and watch the speed. Minute nine: copy a folder of small files and compare. Minute ten: run a benchmark and write down the results. If the large file copies fast and the folder copies slowly, compress. If both are slow, the port, cable or drive is the limit, so test another port and another cable. If the speed falls after several gigabytes, the drive is hitting its cache limit, which is normal for cheap flash. Keep your notes so that you can compare when you buy a new drive.
+## Safe Handling Reminders
+Eject the drive before removal, keep it dry, avoid forcing the connector and do not leave it plugged into public computers. Scan drives that come from others before opening files. Use encryption for private data, and keep a backup copy of anything you cannot replace.
+=== how-to/how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated-space-recovery-partition-disk-management
+exc+: Tips follow.
+## Final Checklist
+Backup complete, recovery key saved, layout photographed, power connected, adjacent space created, recovery partition handled with care, volume extended, restart done, Windows boot tested, recovery environment checked and a fresh backup made. Keep the screenshot of the old layout for reference, and note the date of the change in your records. If you manage several computers, write a short procedure with these steps, so that each change follows the same safe order and nobody deletes the wrong partition under time pressure.
+## Planning Space for the Future
+Plan partition sizes with growth in mind. A system drive of at least one hundred twenty gigabytes suits light use, while heavy users benefit from more. Keep large media and project files on a separate drive or volume, so that updates and apps have room. Review disk usage every few months, and clean up before space runs short. If you often run out of space, consider a larger drive or a second drive, rather than repeated resizing.
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+## Final Reminder
+Save a copy first, then find the holder, and only then remove anything. Share a short written procedure with your team so that nobody deletes files others still need, and review it when your storage or sync tools change. If locks happen daily, ask your administrator to check the server settings, the antivirus exclusions for the shared folder and the network speed, since poor connections cause many stuck sessions.
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+## Final Tip
+Write down the model and serial number now, and keep the invoice with the manual, so that support is quicker if the TV fails again.
+=== how-to/how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated-space-recovery-partition-disk-management
+exc+: Tips included.
+## Closing Note
+Resizing is safe when you respect the layout rules and keep a verified backup, so take your time and double check each volume before you delete or move it. Ask a trusted technician when the layout is unusual.
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+## Step by Step: Ten Minute Lock Routine
+Minute one: save a copy with a new name. Minute two: read the lock message and note the user name. Minutes three and four: close Word windows on all your devices and check Task Manager. Minute five: turn off the Explorer preview pane. Minutes six and seven: check sync status and pause and resume it. Minute eight: check the properties for read only and the security tab. Minute nine: look for a hidden owner file and remove it only when nobody has the document open. Minute ten: reopen the document and compare it with your saved copy. If the problem returns every day, ask your administrator to check server sessions, antivirus exclusions and network quality. Keep a short log of times and file names so that patterns are visible, such as a particular laptop that always leaves sessions open or a backup job that runs during work hours and holds files longer than expected.
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+## Care Habits That Help
+Dust the vents, avoid blocking airflow, use a good surge protector, turn the TV off properly sometimes instead of leaving it on standby for months, and update software when prompted. These small habits reduce stuck states and extend the life of the set.
+=== how-to/how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated-space-recovery-partition-disk-management
+## Another Safety Reminder
+Never interrupt a partition operation, never disconnect external drives mid change and never run several disk tools at once. If a tool shows a warning you do not understand, stop and search the official documentation before continuing.
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+## Small Tip
+Keep a copy of important documents in two places.

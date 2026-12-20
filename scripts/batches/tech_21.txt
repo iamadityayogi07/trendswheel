@@ -1,0 +1,249 @@
+=== tech/write-ahead-logging-wal-crash-recovery-fsync-checkpoints-aries-databases-explained
+title: Write-Ahead Logging (WAL) Explained: Crash Recovery, fsync, Checkpoints and How Databases Survive Power Loss
+mt: Write-Ahead Logging Explained: Crash Recovery, fsync, Checkpoints
+md: Learn how write-ahead logging protects databases from crashes: log records, fsync, checkpoints, redo and undo recovery, group commit and torn page defenses.
+kw: write-ahead logging, WAL explained, database crash recovery, fsync durability, checkpoints, ARIES recovery, group commit, torn pages
+tags: Databases; WAL; Durability; Crash Recovery; fsync; Storage
+alt: Four-stage write-ahead logging flow from change to log record, fsync, data page flush and crash recovery replay
+badge: DATABASE DURABILITY
+t1: Write-Ahead Logging
+t2: and Crash Recovery
+s1: How databases log changes first, force them to disk and replay them after a
+s2: crash.
+card: Log|Append only|Sequential write|Small records|Fast fsync
+card: Data pages|Cached in RAM|Flushed later|Dirty page table|Random writes
+card: Recovery|Redo committed|Undo unfinished|From checkpoint|Consistent state
+dt: Log First, Data Later
+dsub: A commit is durable once its log record is safely on disk, even before data pages are written
+step: 1. Change|Update a page in memory|and write a log record|Log record
+step: 2. Commit|Flush the log to disk|with fsync before replying|Durable
+step: 3. Flush|Write dirty pages later|in the background|Checkpoint
+step: 4. Recover|Replay the log after a|crash to repair state|Consistent
+take: Write the intent to a sequential log and force it to disk before touching data pages, and any crash can be repaired by replaying that log.
+desc: Write-ahead logging is the technique that lets databases promise that a committed transaction survives a crash or power loss, without writing every changed data page to disk at commit time. This guide explains log records, sequential log writes, the fsync call, dirty pages, checkpoints, redo and undo recovery, group commit, torn page protection, log archiving and replication, and the practical settings that trade durability against speed in PostgreSQL, SQLite and MySQL.
+exc: Databases survive crashes because they write intent to a log before changing data. This article explains log records, fsync, checkpoints, redo and undo recovery, group commit and torn pages, shows why sequential logs are fast and what durability settings really mean for your own servers.
+---
+**Write-ahead logging**, or **WAL**, is the rule that a database must write a description of every change to an **append-only log** and **flush that log to disk with fsync** before the change is considered **committed**. After a **crash or power loss**, the database **replays the log**, redoing committed work and undoing unfinished work, so **data stays consistent and durable**. Understanding **checkpoints, group commit and torn pages** helps you choose safe settings for **PostgreSQL, SQLite and MySQL**.
+## Why Databases Need a Log
+Data pages live in memory and are written to disk later because random writes are slow. If power fails first, changes vanish or pages are half written.
+| Approach | Result |
+| Write pages at every commit | Safe but slow random writes |
+| Log first, pages later | Safe and fast sequential writes |
+## What a Log Record Contains
+A record stores the transaction, the page, the old and new values or an operation, and a log sequence number that orders all records.
+## The Rule: Log Before Data
+Before a modified page may be written to disk, every log record describing it must already be on disk. Before a commit is acknowledged, the commit record must be on disk.
+## What fsync Really Does
+The fsync call asks the operating system to push buffered data to stable storage. Without it, a commit may only reach the page cache. See [[tech:virtual-memory-paging|how memory and paging work]].
+!fig Change, commit with fsync, flush pages, recover from the log.
+## Checkpoints Limit Recovery Time
+A checkpoint flushes dirty pages and records a safe starting point, so recovery replays only the log after it. Frequent checkpoints shorten recovery but cause write bursts.
+## Redo and Undo Recovery
+Recovery has three phases: analysis finds what was active, redo repeats history, and undo rolls back transactions that never committed. This is the idea behind ARIES.
+## Group Commit
+Many transactions can share one fsync. The database waits briefly, batches commit records and flushes once, which raises throughput on slow disks. See [[tech:database-transaction-isolation-levels|transaction isolation levels]].
+## Torn Pages and Full Page Writes
+A page write may be interrupted halfway. PostgreSQL stores a full page image in the log after each checkpoint, and other engines use double write buffers.
+## WAL in SQLite and Replication
+SQLite WAL mode lets readers continue while a writer appends. See [[tech:sqlite-wal-mode|SQLite WAL mode]]. Replication ships the log to replicas, which replay it to stay in sync. See [[tech:raft-paxos-consensus|consensus and quorum]].
+## Storage Devices and Flush Behaviour
+Consumer drives may report a flush complete while data sits in a volatile cache. Enterprise drives use power loss protection. See [[tech:ssd-garbage-collection|SSD internals]].
+## Tuning Durability
+Settings such as synchronous commit trade safety for speed. Turning them off can lose the last moments of commits but should not corrupt data when set carefully.
+## Common Mistakes
+Disabling fsync on production, trusting write caches without power protection and placing the log on a slow shared disk.
+## Quick Checklist
+Keep the log on fast storage, monitor checkpoint frequency, test restores and keep backups.
+???
+What does write-ahead logging mean? :: Changes are written to a sequential log and flushed to disk before the data pages are modified or the commit is acknowledged.
+Why is the log faster than writing data pages? :: The log is sequential and small, while data pages are scattered random writes, so one flush at commit is far cheaper.
+What is a checkpoint? :: A checkpoint flushes dirty pages and records a point from which recovery can start, limiting how much log must be replayed.
+What happens after a crash? :: The database analyses the log, redoes committed changes that were not on disk and undoes transactions that never committed.
+Is it safe to disable fsync? :: Not for important data, because a crash or power loss can lose acknowledged commits or corrupt files.
+Does WAL replace backups? :: No. WAL protects against crashes, while backups protect against deletion, corruption, disasters and mistakes.
+
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+title: Vector Clocks and Lamport Timestamps Explained: Causality, Concurrent Writes and Conflict Detection in Distributed Systems
+mt: Vector Clocks and Lamport Timestamps Explained Simply
+md: Understand logical clocks: Lamport timestamps, vector clocks, happened-before order, concurrent writes, version vectors and how databases detect conflicts.
+kw: vector clocks, lamport timestamps, happened-before, causality distributed systems, version vectors, conflict detection, logical clocks
+tags: Distributed Systems; Vector Clocks; Lamport; Causality; Consistency; Databases
+alt: Four-stage logical clock flow from local events to message timestamps, vector comparison and conflict detection
+badge: LOGICAL CLOCKS
+t1: Vector Clocks and
+t2: Lamport Timestamps
+s1: Order events across machines without trusting wall clocks, and detect
+s2: concurrent writes.
+card: Lamport|One counter|Total order|Max plus one|Misses concurrency
+card: Vector|Counter per node|Detects conflicts|Partial order|Grows with nodes
+card: Use|Dynamo style|Version vectors|Merge rules|CRDT support
+dt: Causality Without a Shared Clock
+dsub: Counters attached to events and messages show which writes happened before others and which clashed
+step: 1. Local|Increment your own counter|on every local event|Counter
+step: 2. Send|Attach the clock to each|outgoing message|Timestamp
+step: 3. Receive|Merge incoming clock with|yours then increment|Merge
+step: 4. Compare|Before, after or concurrent|decides the conflict|Verdict
+take: Logical clocks record what could have influenced what, so systems can detect truly concurrent writes instead of trusting unreliable wall clocks.
+desc: Machines in a distributed system cannot agree on the exact time, so databases use logical clocks to decide which events happened before others. This guide explains the happened-before relation, Lamport timestamps, vector clocks, version vectors, how to compare two clocks, how concurrent writes are detected, why last write wins can lose data, how Dynamo style stores and CRDTs use these ideas, and the limits of clock size and pruning in real systems.
+exc: Wall clocks drift, so distributed databases track causality with counters instead. This article explains happened-before, Lamport timestamps, vector clocks and version vectors, shows how to compare clocks and detect concurrent writes, and explains why last write wins can silently lose data.
+---
+**Vector clocks** and **Lamport timestamps** are **logical clocks** that let a **distributed system** decide which events **happened before** others without trusting **wall clock time**. A Lamport timestamp gives a **consistent ordering**, while a **vector clock** also reveals **concurrent writes** that need **conflict resolution**. Knowing the difference helps you understand **Dynamo style databases, version vectors and CRDTs**, and why **last write wins** can silently lose data.
+## Why Wall Clocks Fail
+Machine clocks drift and jump, so two servers can disagree by milliseconds or seconds. See [[tech:ntp-network-time-protocol|how clock sync works]].
+## The Happened-Before Relation
+Event A happened before B if they occur on one machine in order, or A sends a message that B receives. Events with no such path are concurrent.
+## Lamport Timestamps
+Each node keeps a counter. It increments on every event, attaches it to messages and on receive sets its counter to the larger value plus one.
+| Property | Lamport |
+| Orders events | Yes |
+| Detects concurrency | No |
+## Vector Clocks
+Each node keeps a counter for every node. Clock A is before B if every entry is less or equal and one is smaller. If neither is before the other, the writes are concurrent.
+!fig Local event, send, merge on receive, then compare clocks.
+## A Worked Example
+Two users edit a shopping cart on different replicas. Their vector clocks cannot be ordered, so the database keeps both versions and asks the application or a merge rule to combine them.
+## Last Write Wins and Its Risk
+Choosing the newest timestamp is simple but drops one of two concurrent updates and depends on clocks. See [[tech:cap-theorem-consistency-models|consistency models]].
+## Version Vectors and CRDTs
+Version vectors track versions of data, not events. CRDTs add merge rules that always converge. See [[tech:crdt-conflict-free-replicated-data-types|CRDTs explained]].
+## Hybrid Logical Clocks
+Hybrid clocks combine physical time with a counter, giving timestamps close to real time that still respect causality.
+## Costs and Pruning
+Vector size grows with the number of writers. Systems use dotted version vectors, client ids or pruning to keep metadata small.
+## Strong Consensus as Another Path
+Consensus protocols order operations with a leader instead. See [[tech:raft-paxos-consensus|Raft and Paxos]].
+## Common Mistakes
+Using wall clock timestamps for ordering, ignoring concurrent versions and letting vectors grow without bounds.
+## Quick Checklist
+Decide whether you need conflict detection, choose merge rules and test with partitions.
+???
+What is a logical clock? :: A counter based clock that orders events by causality rather than by real time.
+What is the difference between Lamport and vector clocks? :: Lamport timestamps give an ordering but cannot detect concurrency, while vector clocks can tell whether events are ordered or concurrent.
+What does concurrent mean here? :: Neither event could have influenced the other, so no order between them is meaningful.
+Why is last write wins risky? :: It relies on clocks and discards one of two concurrent updates without telling anyone.
+Do vector clocks grow forever? :: They grow with the number of writers, so systems prune entries or use compact forms such as dotted version vectors.
+Where are vector clocks used? :: In Dynamo style stores, collaborative editors and sync tools, often alongside CRDTs or application merge rules.
+
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+title: Gossip Protocols Explained: SWIM, Failure Detection, Cluster Membership and How Cassandra and Consul Spread State
+mt: Gossip Protocols Explained: SWIM, Failure Detection and Membership
+md: How gossip protocols spread cluster state: random peer exchange, SWIM failure detection, suspicion, anti-entropy, convergence time and real use in Cassandra.
+kw: gossip protocol, SWIM protocol, failure detection, cluster membership, anti-entropy, Cassandra gossip, Consul serf, epidemic protocols
+tags: Distributed Systems; Gossip; SWIM; Failure Detection; Cassandra; Consul
+alt: Four-stage gossip flow from picking random peers to exchanging state, suspecting failures and converging
+badge: GOSSIP PROTOCOLS
+t1: Gossip Protocols
+t2: and SWIM Explained
+s1: How clusters share state and detect dead nodes by chatting with random
+s2: peers.
+card: Spread|Random peers|Few per round|Epidemic|Log N rounds
+card: Detect|Ping|Indirect ping|Suspect|Confirm
+card: Repair|Anti-entropy|Merkle trees|Digests|Converge
+dt: Rumours That Reach Everyone
+dsub: Each node talks to a few random peers every round, so news spreads exponentially without a central server
+step: 1. Pick|Choose a few random peers|each round|Random
+step: 2. Exchange|Swap state digests and|updates|Digest
+step: 3. Suspect|Probe nodes directly and|through helpers|Ping
+step: 4. Converge|Everyone agrees who is|alive soon|Stable
+take: Gossip trades exact instant knowledge for scalability and resilience, because rumours spread exponentially without a single point of failure.
+desc: Large clusters need a way to know which nodes are alive and what data they hold without a central coordinator that can fail. This guide explains how gossip protocols spread information like an epidemic, how the SWIM protocol detects failures with direct and indirect probes, what suspicion and incarnation numbers do, how anti-entropy repairs differences, how fast gossip converges, and how Cassandra, Consul and memberlist use these ideas in production.
+exc: Gossip lets thousands of servers agree on who is alive without a leader. This article explains epidemic spreading, SWIM probes and suspicion, anti-entropy repair, convergence speed and tuning, and shows how Cassandra, Consul and similar tools use gossip for membership and failure detection.
+---
+**Gossip protocols** let every node in a cluster **share state with a few random peers each round**, so information spreads like an **epidemic** in about **log N rounds** without any **central coordinator**. The **SWIM protocol** adds **failure detection** with **direct and indirect probes** and a **suspicion** stage, which is why **Cassandra, Consul and Serf** use it for **cluster membership**. Learn how **convergence, anti-entropy and tuning** work in practice.
+## The Problem Gossip Solves
+A central membership server is a bottleneck and a single point of failure. Gossip distributes the work.
+| Approach | Weakness |
+| Central registry | Single point of failure |
+| Broadcast to all | Network storm at scale |
+| Gossip | Slight delay, high resilience |
+## How Epidemic Spreading Works
+Each round every node picks a few random peers and shares recent updates. The number of informed nodes roughly doubles each round, so a cluster of thousands converges in a handful of rounds.
+## Push, Pull and Push-Pull
+Push sends updates, pull asks for them and push-pull does both, which converges fastest.
+## SWIM Failure Detection
+A node pings a random peer. If no answer arrives, it asks several helpers to ping the target. If all fail, the target is marked suspect, not dead.
+!fig Pick peers, exchange digests, probe and suspect, then converge.
+## Suspicion and Incarnation Numbers
+A suspected node can refute the rumour by increasing its incarnation number, which reduces false alarms caused by slow networks. See [[tech:tcp-nagle-algorithm|latency effects on timeouts]].
+## Anti-Entropy Repair
+Nodes compare digests, often Merkle trees, and exchange missing data. See [[tech:content-addressable-storage-merkle-dags|Merkle trees]].
+## Real Systems
+Cassandra gossips membership and schema. Consul uses Serf and memberlist. Many service meshes use similar ideas. See [[tech:database-sharding-vs-replication|sharding and replication]].
+## Tuning Gossip
+Interval, fanout and timeout trade speed against traffic. Large clusters need longer suspicion timeouts.
+## Limits of Gossip
+Gossip gives eventual agreement, not strong consistency. For strict agreement use consensus. See [[tech:raft-paxos-consensus|Raft and Paxos]].
+## Common Mistakes
+Setting timeouts too low, ignoring network partitions and expecting instant convergence.
+## Quick Checklist
+Monitor suspect counts, test node loss and size timeouts for network latency.
+???
+What is a gossip protocol? :: A method where nodes repeatedly share state with random peers so information spreads through a cluster like an epidemic.
+How fast does gossip converge? :: Roughly in the order of log N rounds, so thousands of nodes agree within seconds at typical intervals.
+What is SWIM? :: A membership and failure detection protocol that uses direct and indirect probes plus a suspicion stage to reduce false alarms.
+Does gossip guarantee consistency? :: No. It gives eventual agreement, and strong consistency needs consensus protocols.
+Which databases use gossip? :: Cassandra, Consul through Serf and many other clustered systems use gossip for membership.
+How do you reduce false failure alarms? :: Use indirect probes, longer suspicion timeouts sized for network latency and refutation through incarnation numbers.
+
+=== tech/memory-allocators-malloc-jemalloc-tcmalloc-arenas-fragmentation-explained
+title: Memory Allocators Explained: malloc, jemalloc, tcmalloc, Arenas, Fragmentation and Why Memory Use Keeps Growing
+mt: Memory Allocators Explained: malloc, jemalloc and tcmalloc
+md: How memory allocators work: heap, arenas, size classes, thread caches, fragmentation and why RSS grows. Compare glibc malloc, jemalloc and tcmalloc.
+kw: memory allocator, malloc, jemalloc, tcmalloc, memory fragmentation, arenas, heap, RSS growth, glibc malloc
+tags: Memory; Allocators; malloc; jemalloc; tcmalloc; Performance
+alt: Four-stage memory allocator flow from request to size class, thread cache, arena and OS pages
+badge: MEMORY ALLOCATORS
+t1: Memory Allocators
+t2: malloc to jemalloc
+s1: See how programs get heap memory, why it fragments and how to pick a better
+s2: allocator.
+card: malloc|glibc|Arenas|Per thread|Fragmentation
+card: jemalloc|Size classes|Thread cache|Low fragment|Profiling
+card: tcmalloc|Per CPU cache|Central lists|Fast small|Page heap
+dt: From new to Physical Pages
+dsub: Allocators sit between your code and the kernel, carving large mappings into many small blocks
+step: 1. Request|Program asks for N bytes|with malloc or new|Request
+step: 2. Class|Round up to a size class|and check a thread cache|Size class
+step: 3. Arena|Take a block from a shared|arena or heap|Arena
+step: 4. Kernel|Ask the OS for pages with|mmap or brk|Pages
+take: Memory use grows when freed blocks cannot be reused or returned, so choosing allocator settings often fixes mysterious growth without code changes.
+desc: Every program that calls malloc or new relies on a memory allocator that manages the heap between your code and the operating system. This guide explains how allocators use size classes, thread caches and arenas, how fragmentation makes resident memory grow even after objects are freed, how glibc malloc, jemalloc and tcmalloc differ, how to measure heap usage, and which tuning options and profiling tools fix leaks and slowdowns in real services.
+exc: A service that never seems to release memory may not be leaking at all. This article explains heap, arenas, size classes and thread caches, why fragmentation raises resident memory, compares glibc malloc, jemalloc and tcmalloc and shows how to measure and tune your own programs.
+---
+A **memory allocator** such as **glibc malloc, jemalloc or tcmalloc** hands out **heap memory** from **size classes, thread caches and arenas**, and asks the **kernel for pages** only when needed. **Fragmentation** can keep **resident memory high** even after objects are freed, which looks like a **memory leak**. Learn how allocators work, how to **measure heap usage** and which **tuning options and profilers** fix growth in **long running services**.
+## What an Allocator Does
+The kernel gives memory in pages, usually four kilobytes. Programs need thousands of tiny objects, so an allocator subdivides pages and tracks free blocks.
+## Size Classes and Free Lists
+Requests are rounded to a size class, and each class keeps a list of free blocks. Rounding wastes a little space but makes allocation fast.
+## Thread Caches
+Locks slow multithreaded programs, so allocators give each thread a small cache of blocks. See [[tech:race-conditions-deadlocks|race conditions and locks]].
+| Allocator | Strength |
+| glibc malloc | Default, many arenas |
+| jemalloc | Low fragmentation, profiling |
+| tcmalloc | Fast small allocations |
+## Arenas and Heaps
+Arenas are separate regions that reduce lock contention. Too many arenas can raise memory use on machines with many threads.
+!fig Request, size class, arena and operating system pages.
+## Fragmentation
+External fragmentation leaves free gaps too small to reuse. Internal fragmentation wastes space inside blocks. Long lived small objects scattered among short lived ones pin pages.
+## Returning Memory to the OS
+Allocators release memory lazily because returning pages is costly. Calls such as malloc trim or settings for decay control how fast memory returns. See [[tech:virtual-memory-paging|virtual memory and paging]].
+## Measuring Real Usage
+Compare resident set size with allocator statistics. Heap profilers show which call sites hold memory.
+## Choosing and Switching Allocators
+You can load jemalloc or tcmalloc with an environment variable on Linux. Benchmark with your real workload. Languages with garbage collectors manage their own heaps. See [[tech:garbage-collection-zgc|garbage collection]].
+## Containers and Limits
+Containers see limits through cgroups, and arenas can exceed expectations. See [[tech:linux-cgroups-v2|cgroups and container limits]].
+## Memory Safety Issues
+Use after free and overflows corrupt allocator data. See [[tech:memory-safe-languages|memory safe languages]].
+## Common Mistakes
+Assuming high resident memory is a leak, creating too many arenas and never profiling.
+## Quick Checklist
+Measure, profile, test another allocator and set arena and decay options for your workload.
+???
+What does malloc do? :: It requests memory from the allocator, which finds a free block in the heap or asks the operating system for more pages.
+Why does memory stay high after free? :: Freed blocks may be fragmented or kept for reuse, and the allocator may not return pages to the kernel immediately.
+What is an arena? :: A region of heap managed separately so threads can allocate with less lock contention.
+Is jemalloc better than glibc malloc? :: Often for long running multithreaded services because of lower fragmentation, but you should benchmark your own workload.
+How can I find where memory is used? :: Use allocator statistics and heap profilers to see call sites holding memory.
+How do I switch allocators? :: On Linux you can preload jemalloc or tcmalloc with an environment variable, then compare memory and latency.

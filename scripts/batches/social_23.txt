@@ -1,0 +1,261 @@
+=== social/snapchat-notifications-not-working-delayed-no-sound-fix-android-iphone-battery-saver-focus-mode
+title: Snapchat Notifications Not Working or Delayed: Fix Missing Snap Alerts, No Sound and Late Messages on Android and iPhone
+mt: Snapchat Notifications Not Working: Fix Missing and Delayed Alerts
+md: Snapchat notifications not working or delayed? Fix app settings, permissions, battery saver, Focus and Do Not Disturb, background refresh and cache.
+kw: snapchat notifications not working, snapchat notifications delayed, snapchat no sound, snapchat battery saver, snapchat focus mode, snapchat push notifications fix
+tags: Snapchat; Notifications; Fixes; Android; iPhone; Battery Saver
+alt: Four-stage Snapchat notification fix from checking in-app settings to system permissions, battery limits and reinstall
+badge: SNAPCHAT ALERT FIX
+t1: Snapchat Notifications
+t2: Not Working Fix
+s1: Get snap alerts back by checking app settings, system permissions and battery
+s2: limits.
+card: In app|Notification settings|Chats|Stories|Sound
+card: System|Permission|Focus mode|Do Not Disturb|Channels
+card: Power|Battery saver|Background|Data saver|Sleeping apps
+dt: Find Where the Alert Is Blocked
+dsub: Check Snapchat, then the phone, then power and network limits that silence background apps
+step: 1. App|Open Snapchat notification|settings and test|Settings
+step: 2. Phone|Allow notifications and turn|off Focus or DND|Permission
+step: 3. Power|Remove battery and data|limits for Snapchat|Background
+step: 4. Reset|Log out, clear cache or|reinstall the app|Reinstall
+take: Notifications pass through the app, the phone's permission layer and the power manager, so a block at any layer silences them.
+desc: Missing or late Snapchat notifications can mean lost messages, missed streaks and slow replies, and the cause may be in the app, the phone or the network. This guide explains how Snapchat sends push alerts, how to check in-app notification settings, how to allow system permissions and channels, how Focus, Do Not Disturb and silent modes block alerts, how battery saver, data saver and background restrictions delay them, how to refresh login and cache, and when reinstalling is the right step.
+exc: When Snapchat alerts stop, you notice only after friends complain. This article explains how push notifications travel, how to check Snapchat settings, system permissions, Focus modes, battery and data restrictions, how to refresh the session and reinstall safely, and how to confirm that notifications are working again.
+---
+If **Snapchat notifications are not working**, open **Snapchat settings and check notifications**, allow **system notification permission**, turn off **Focus, Do Not Disturb and silent modes**, remove **battery saver and data saver limits** for Snapchat, allow **background refresh**, then **log out and in**, **clear cache** or **reinstall**. Notifications pass through **three layers**: the app, the phone permissions and the **power manager**, and a block at any layer stops them.
+## How Snapchat Notifications Travel
+Snapchat servers send a push message through Apple or Google services to your phone. The phone then decides whether to show it.
+| Layer | Can block |
+| Snapchat app | Disabled alert types |
+| Phone permission | Notifications off |
+| Power manager | Battery or data limits |
+## Step 1: Check In-App Settings
+Open your profile, Settings, Notifications, and enable chats, stories and snaps. Check the sound.
+## Step 2: Allow System Permission
+On Android open App info, Notifications. On iPhone open Settings, Notifications, Snapchat. Allow banners and sounds.
+!fig App settings, system permission, power limits and reset.
+## Step 3: Turn Off Focus and Do Not Disturb
+Focus modes silence alerts. Add Snapchat to allowed apps or turn the mode off.
+## Step 4: Battery Saver and Background Limits
+Allow background activity and unrestricted battery use. See [[how-to:how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update|battery and sleeping app settings]].
+## Step 5: Data Saver and Network
+Turn off data saver for Snapchat and test other networks. See [[social:whatsapp-notifications-not-working-delayed-fix|similar WhatsApp fixes]].
+## Step 6: Log Out and In
+Log out and log in to refresh the push token.
+## Step 7: Clear Cache
+Clear cache in Snapchat settings or phone app storage.
+## Step 8: Reinstall
+Back up memories, reinstall and sign in. See [[social:snapchat-memories-backup-my-eyes-only-passcode-lost|Memories backup]].
+## Step 9: Check Linked Devices and Account
+Make sure you are logged in on one phone and that no restrictions apply. See [[social:snapchat-cant-log-in-something-went-wrong-error-fix|login errors]].
+## Step 10: Test With a Friend
+Ask a friend to send a snap and check the alert.
+## Common Mistakes
+Muted chats, scheduled Focus modes and aggressive cleaner apps.
+## Prevention Tips
+Review permissions after updates and avoid battery cleaner apps.
+???
+Why are my Snapchat notifications delayed? :: Battery saver, data limits or poor network can delay push messages, so allow background use and test another network.
+How do I turn on Snapchat notifications? :: Enable them in Snapchat settings and in your phone's app notification settings.
+Does Do Not Disturb block Snapchat? :: Yes, unless Snapchat is on the allowed list.
+Will reinstalling Snapchat fix alerts? :: It can refresh settings, but try permissions and battery limits first.
+Can muting a chat stop alerts? :: Yes. Muted chats and friends do not alert you.
+Why do I get alerts without sound? :: Notification sound may be off in the app, channel or silent mode.
+
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+title: Facebook Notifications Not Working or Delayed: Fix Missing Alerts, Messenger Pings and Push Settings on Android and iPhone
+mt: Facebook Notifications Not Working: Fix Missing and Late Alerts
+md: Facebook notifications not working or late? Fix in-app alerts, permissions, battery limits, Focus modes, Messenger settings and cache step by step.
+kw: facebook notifications not working, facebook notifications delayed, messenger notifications not working, facebook push notifications, facebook battery saver, facebook notification settings
+tags: Facebook; Notifications; Messenger; Fixes; Android; iPhone
+alt: Four-stage Facebook notification fix from in-app settings to system permissions, battery limits and refresh
+badge: FACEBOOK ALERT FIX
+t1: Facebook Notifications
+t2: Not Working Fix
+s1: Bring back missing alerts by checking app settings, permissions and power
+s2: limits.
+card: Facebook|Alert types|Push|Email|Muted
+card: Phone|Permission|Focus|Sound|Channels
+card: Power|Battery|Background|Data|Sleep
+dt: Trace the Missing Alert
+dsub: Verify Facebook settings, phone permissions and power rules, then refresh the login
+step: 1. Settings|Turn on push alerts for the|events you want|Push
+step: 2. Phone|Allow notifications and turn|off Focus|Allow
+step: 3. Power|Allow background use and|disable data saver|Unrestricted
+step: 4. Refresh|Log out, clear cache or|reinstall|Reset
+take: Facebook alerts depend on in-app preferences, phone permissions and background power limits, so check each in order.
+desc: When Facebook or Messenger notifications stop or arrive hours late, you can miss messages, group posts, marketplace replies and security alerts. This guide explains how Facebook decides what to notify, how to check push settings for each alert type, how to allow permissions and notification channels on Android and iPhone, how Focus modes and Do Not Disturb silence alerts, how battery saver and data saver delay them, how to refresh login and cache, and how to confirm the fix.
+exc: Missing Facebook alerts can hide messages from customers, family and marketplace buyers. This article explains how push alerts work, how to check notification settings by type, how to fix phone permissions, Focus modes and battery rules, and how to refresh the app and test that important alerts now arrive on time.
+---
+If **Facebook notifications are not working**, open **Settings and privacy, Notifications** and enable **push** for each type, allow **notifications in your phone settings**, turn off **Focus and Do Not Disturb**, give Facebook **unrestricted background use**, disable **data saver**, then **log out and in** or **reinstall**. **Messenger** has its own settings, so check it separately. These steps fix most **missing and delayed alerts** on **Android and iPhone**.
+## Why Facebook Alerts Fail
+Alerts need the right settings in Facebook, permission on the phone and permission to run in the background.
+| Layer | Example problem |
+| Facebook | Push turned off for comments |
+| Phone | Notifications blocked |
+| Power | Battery saver restricts app |
+## Step 1: Check Notification Settings
+Open Settings and privacy, Settings, Notifications, and check each type. Turn on push.
+## Step 2: Check Messenger Separately
+Messenger settings control chat alerts. Check Notifications and sounds there.
+!fig Check settings, permissions, power limits and refresh.
+## Step 3: Allow System Permission
+Allow notifications in the phone's app settings and check channels on Android.
+## Step 4: Turn Off Focus and Do Not Disturb
+Add Facebook and Messenger to allowed apps.
+## Step 5: Battery and Background Limits
+Choose unrestricted battery use and allow background data. See [[how-to:how-to-fix-gmail-not-syncing-android-account-sync|background sync fixes]].
+## Step 6: Data Saver and Network
+Disable data saver for Facebook and test another network.
+## Step 7: Clear Cache and Update
+Clear cache and update both apps. See [[social:facebook-videos-not-playing-or-buffering-fix|Facebook video fixes]].
+## Step 8: Log Out and In
+Refresh the session and push token.
+## Step 9: Check Account Issues
+Locked or restricted accounts may not receive alerts. See [[social:facebook-account-locked-confirm-your-identity-selfie|locked account fixes]] and [[social:facebook-two-factor-code-not-received-fix|code delivery fixes]].
+## Step 10: Reinstall
+Reinstall and sign in again.
+## Common Mistakes
+Muted groups, turned off marketplace alerts and strict battery cleaners.
+## Prevention Tips
+Review notification settings after updates.
+???
+Why am I not getting Facebook notifications? :: Push may be off in Facebook, blocked by the phone or limited by battery and data saver settings.
+Do Messenger and Facebook have separate settings? :: Yes, check both apps.
+Does Do Not Disturb block Facebook? :: Yes unless it is allowed in Focus or DND exceptions.
+How do I get Marketplace alerts? :: Enable Marketplace notification types in Facebook settings.
+Will reinstalling fix notifications? :: It can refresh the push token, but check permissions first.
+Why are alerts late? :: Power saving, weak networks or background limits delay delivery.
+
+=== social/whatsapp-video-call-blurry-lagging-poor-quality-freezing-fix-wifi-data-saver-camera-settings
+title: WhatsApp Video Call Blurry, Lagging or Freezing: Fix Poor Quality, Low Resolution and Dropped Calls on Wi-Fi and Mobile Data
+mt: WhatsApp Video Call Blurry or Lagging: Fix Poor Quality Fast
+md: WhatsApp video call blurry, lagging or freezing? Fix Wi-Fi speed, data saver, camera settings, battery saver, app updates and congestion step by step.
+kw: whatsapp video call blurry, whatsapp video call lag, whatsapp video call freezing, whatsapp call quality, whatsapp data saver, whatsapp low data usage calls
+tags: WhatsApp; Video Calls; Call Quality; Wi-Fi; Data Saver; Fixes
+alt: Four-stage WhatsApp video call fix from testing the network to disabling data saver, adjusting camera and updating the app
+badge: WHATSAPP CALL QUALITY
+t1: WhatsApp Video Call
+t2: Blurry or Lagging
+s1: Fix low quality and freezing with network tests, data saver, camera and
+s2: power settings.
+card: Network|Speed|Latency|Wi-Fi band|Signal
+card: Settings|Data saver|Low data calls|Camera|Battery
+card: Devices|Both phones|Updates|Heat|Apps
+dt: Clear Picture, Steady Call
+dsub: Video calls need steady upload speed, so test both sides, turn off savers and close competing apps
+step: 1. Test|Check Wi-Fi or data speed|on both phones|Speed
+step: 2. Settings|Turn off data saver and low|data usage for calls|Quality
+step: 3. Devices|Close apps, cool the phone|and update|Resources
+step: 4. Network|Move closer, change band|or restart router|Signal
+take: Call quality depends on the weaker side, upload speed and phone load, so test both ends and remove limits before blaming the app.
+desc: A blurry, lagging or freezing WhatsApp video call is usually caused by weak upload speed, congested Wi-Fi, data saving settings or an overloaded phone on either side. This guide explains how video calls adapt to bandwidth, how to test speed and latency, how to switch Wi-Fi bands and move closer to the router, how to turn off data saver and low data usage for calls, how to adjust camera and battery settings, how updates and heat matter, and how to improve calls on mobile data.
+exc: Why does a call look sharp one minute and pixelated the next? This article explains how WhatsApp adapts video to network conditions, how to test both phones and networks, fix Wi-Fi bands, data saver, battery and camera settings, reduce heat and background load and improve calls on weak mobile data.
+---
+If a **WhatsApp video call is blurry or lagging**, test **Wi-Fi or mobile speed on both phones**, move closer to the router or switch to **5 GHz**, turn off **data saver and low data usage for calls**, close **background apps**, keep phones **cool and charged**, **update WhatsApp** and **restart the router**. Quality depends on the **weaker side**, mostly **upload speed**, so test both ends before changing settings.
+## How WhatsApp Adapts Video
+The app lowers resolution and frame rate when bandwidth or packet loss gets worse, which looks like blur and freezing.
+| Cause | Symptom |
+| Low upload speed | Blurry video |
+| Packet loss | Freezing, robot voice |
+| Hot or busy phone | Lag |
+## Step 1: Test the Network on Both Sides
+Run a speed test on each phone and compare upload speed and latency.
+## Step 2: Improve Wi-Fi
+Move closer, use 5 GHz if available and restart the router. See [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|slow Wi-Fi on one device]] and [[how-to:how-to-extend-wifi-range-ethernet-backhaul-ap-mode-vs-repeater|extending Wi-Fi range]].
+!fig Test, adjust settings, free resources and improve signal.
+## Step 3: Turn Off Data Saver
+In WhatsApp settings, Storage and data, turn off Use less data for calls. Turn off phone data saver.
+## Step 4: Close Background Apps
+Close streaming, downloads and cloud uploads that use bandwidth.
+## Step 5: Cool and Charge the Phone
+Hot phones throttle. Remove thick cases and avoid direct sun. See [[how-to:how-to-fix-slow-android-phone-lag-after-update-storage|phone performance fixes]].
+## Step 6: Update WhatsApp and Phone
+Install updates on both devices.
+## Step 7: Check the Camera
+Clean the lens and check that no filter or low light mode is active.
+## Step 8: Use Mobile Data Wisely
+If Wi-Fi is poor, try 4G or 5G. See [[how-to:how-to-fix-5g-not-working-mobile-data|mobile data fixes]].
+## Step 9: Consider a Different App
+For group calls, test another platform if quality remains poor.
+## Step 10: Report the Problem
+Send logs through Help if issues persist.
+## Common Mistakes
+Testing only your side and calling during peak Wi-Fi use.
+## Prevention Tips
+Use a good router position and keep apps updated.
+???
+Why is my WhatsApp video call blurry? :: Usually because upload speed is low or packet loss forces the app to reduce quality.
+Does data saver affect calls? :: Yes. Low data usage for calls reduces bitrate, so turn it off for better quality.
+Is 5 GHz Wi-Fi better for video calls? :: Often yes at short range, because it is less crowded, but it covers less distance.
+Can the other person's phone cause the problem? :: Yes. Quality depends on both sides.
+Will a better phone help? :: A newer phone can improve camera and processing, but the network matters most.
+How much data does a video call use? :: It varies, often tens to hundreds of megabytes per hour depending on quality.
+
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+title: Pinterest Account Suspended or Pins Not Showing: Spam Flags, Appeal Steps, Board Limits and How to Recover Reach
+mt: Pinterest Account Suspended or Pins Not Showing: Appeal and Fix
+md: Pinterest account suspended or pins not showing? Learn spam triggers, how to appeal, claim your website, fix pin quality and recover reach safely.
+kw: pinterest account suspended, pinterest pins not showing, pinterest spam flag, pinterest appeal, pinterest claimed website, pinterest reach drop, pinterest board limit
+tags: Pinterest; Suspension; Appeal; Spam; Reach; Creators
+alt: Four-stage Pinterest recovery flow from finding the notice to fixing content, appealing and rebuilding reach
+badge: PINTEREST RECOVERY
+t1: Pinterest Suspended
+t2: or Pins Not Showing
+s1: Understand spam flags, appeal correctly and rebuild reach with quality
+s2: pins.
+card: Causes|Spam|Duplicate pins|Bad links|Policy
+card: Appeal|Read notice|Fix pins|Explain|Wait
+card: Rebuild|Claim site|Fresh pins|Boards|Consistency
+dt: From Suspension to Steady Reach
+dsub: Read the reason, remove violations, appeal with facts and then rebuild with original, useful pins
+step: 1. Read|Find the notice and the|rule that was cited|Notice
+step: 2. Fix|Remove spam links and|duplicate pins|Clean up
+step: 3. Appeal|Submit a short factual|appeal|Appeal
+step: 4. Rebuild|Post fresh pins and claim|your website|Reach
+take: Pinterest penalises spam, repeated duplicates and misleading links, so recovery means cleaning the account, appealing honestly and posting original useful pins.
+desc: Pinterest accounts can be suspended or their pins stop showing when the system sees spam behaviour, misleading links, repeated duplicate pins or policy violations. This guide explains the common triggers, how to find the notice and understand the rule, how to clean boards and links, how to appeal with a clear factual message, what to do when pins are limited rather than suspended, how claiming your website helps trust, and how to rebuild reach with original pins and sensible posting habits.
+exc: A suspended Pinterest account can wipe out months of traffic. This article explains spam triggers, how to read the notice, clean up boards, fix links, appeal clearly and rebuild with original pins, claimed websites and steady habits, plus advice on what not to do while waiting.
+---
+If your **Pinterest account is suspended or pins are not showing**, read the **notice and cited rule**, remove **spammy or misleading links**, delete **duplicate pins** and **irrelevant boards**, **claim your website**, **submit a short factual appeal** and wait. Then rebuild with **original pins**, **accurate titles and descriptions** and **steady posting**. Avoid **mass pinning, affiliate link spam and fake accounts**, which cause **spam flags and reach loss**.
+## Suspended Versus Limited Reach
+A suspension locks the account. Limited reach means pins show to fewer people. Check for notices.
+| Status | Meaning |
+| Suspended | Account locked after violation |
+| Pins hidden | Reach limited for quality or policy |
+| Link blocked | Domain flagged as spam |
+## Common Triggers
+Mass pinning identical pins, many accounts for the same links, misleading titles, cloaked affiliate links, adult or unsafe content and repeated reports.
+## Step 1: Read the Notice
+Open email and notifications. Note the rule cited and any links.
+## Step 2: Clean Up
+Delete duplicates, fix links and remove misleading boards. See [[social:meta-ad-account-disabled-appeal-payment-policy|how appeals work on other platforms]].
+!fig Read, clean, appeal and rebuild.
+## Step 3: Claim Your Website
+Claim your site in settings so pins show your name and you get trust and analytics.
+## Step 4: Write the Appeal
+Be short and honest. State what you fixed. Avoid arguments.
+## Step 5: Wait Patiently
+Do not create new accounts. See [[social:reddit-account-suspended-appeal-guide-ban-evasion|why ban evasion is risky]].
+## Step 6: Rebuild With Original Pins
+Create fresh images with clear text and accurate descriptions. See [[tech:jpeg-webp-avif-image-compression|image formats]] for sizes and speed.
+## Step 7: Pin Steadily
+Post a few pins on a regular schedule instead of bursts.
+## Step 8: Protect Your Account
+Use a strong password and two step verification.
+## Step 9: Handle Link Problems
+If your domain is flagged, fix site issues and ask for a review.
+## Step 10: Track Results
+Use analytics to see which pins get saves and clicks.
+## Common Mistakes
+Using bots, repeating one pin to many boards and hiding affiliate links.
+## Prevention Tips
+Follow guidelines and disclose affiliate links clearly.
+???
+Why was my Pinterest account suspended? :: Common reasons are spam behaviour, misleading links, duplicate pins or violations of content rules.
+How do I appeal a suspension? :: Use the link in the notice, explain what you fixed and keep the message short and factual.
+Why are my pins not showing? :: Reach may be limited because of duplicates, low quality, link problems or spam signals.
+Should I create a new account? :: No. It can look like ban evasion and cause more problems.
+Does claiming my website help? :: Yes. It adds trust, shows your name on pins and gives analytics.
+How many pins should I post daily? :: A few original pins on a steady schedule is safer than large bursts.

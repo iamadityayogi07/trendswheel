@@ -1,0 +1,254 @@
+=== social/whatsapp-edit-message-delete-for-everyone-unsend-time-limit-not-working-fix-what-others-see
+title: WhatsApp Edit Message and Delete for Everyone: Time Limits, Why It Does Not Work and What the Other Person Can Still See
+mt: WhatsApp Edit and Delete for Everyone: Time Limits and Fixes
+md: Learn how WhatsApp edit and delete for everyone work: time limits, why options are missing, what recipients still see, backups and privacy limits.
+kw: whatsapp edit message, delete for everyone, whatsapp unsend, delete for everyone not working, whatsapp message time limit, deleted message notification
+tags: WhatsApp; Edit Message; Delete for Everyone; Privacy; Messages; How-To
+alt: Four-stage WhatsApp unsend flow from selecting a message to editing within the time limit, delete for everyone and checking what remains
+badge: WHATSAPP EDIT AND DELETE
+t1: WhatsApp Edit and
+t2: Delete for Everyone
+s1: Correct or remove a message in time, and know what the other person can
+s2: still see.
+card: Edit|Within 15 minutes|Text only|Edited label|No history shown
+card: Delete|For everyone|Time window|Placeholder|Not guaranteed
+card: Limits|Notifications|Backups|Screenshots|Old app
+dt: Fix a Message Before It Spreads
+dsub: Press and hold the message, then edit or delete for everyone within the allowed time, knowing traces can remain
+step: 1. Select|Press and hold the message|you sent|Select
+step: 2. Edit|Use Edit within the time|limit for text|Edit
+step: 3. Delete|Choose Delete for everyone|if you must remove it|Delete
+step: 4. Check|Confirm the placeholder and|think about copies|Verify
+take: Edit and delete for everyone work only within a time window and cannot erase copies already seen, saved, screenshotted or backed up by others.
+desc: Typing the wrong message in WhatsApp happens to everyone, and the app lets you edit text for a short time and delete a message for everyone for a longer window. This guide explains the exact time limits, how to edit and delete on Android and iPhone, why the options sometimes disappear, how old app versions and different platforms behave, what the other person sees, how notifications and backups can keep copies, what happens in groups, and how to reduce mistakes before sending sensitive content.
+exc: Sent the wrong message to the wrong chat? This article explains how WhatsApp editing and delete for everyone work, the time limits, why options may be missing, what recipients still see through notifications, screenshots and backups, how groups differ and what to do when it is too late to unsend.
+---
+**WhatsApp** lets you **edit a text message for about fifteen minutes** after sending and use **Delete for everyone** for a longer window, currently around **two days**, though limits can change. Press and hold the message and choose **Edit** or **Delete**. The option may be missing if the **time has passed, the message was not delivered or the app is outdated**. Recipients may still keep **notification previews, screenshots or backups**, so treat unsending as damage control.
+## What You Can and Cannot Change
+You can edit text you typed. You cannot edit media, voice notes, forwarded messages or messages that others sent.
+| Action | Works for |
+| Edit | Your text messages within the limit |
+| Delete for everyone | Your messages within the time window |
+| Delete for me | Any message, only on your device |
+## How to Edit a Message
+Press and hold your message, tap the menu and choose Edit, change the text and send. The message shows an Edited label.
+## How to Delete for Everyone
+Press and hold, choose Delete, then Delete for everyone. A placeholder says the message was deleted.
+!fig Select, edit, delete and verify what remains.
+## Why the Option Is Missing
+The time may have passed, the message may still be sending, the phone may be offline or the app may be old. Update the app. See [[social:whatsapp-single-grey-tick-message-not-delivered|undelivered messages]].
+## What the Other Person Might Still See
+Notification previews, screenshots, forwarded copies and backups can keep the content. The recipient may read it before deletion.
+## Groups and Admins
+In groups, admins may delete messages for everyone depending on settings. Members see a placeholder.
+## Disappearing Messages
+Timers remove messages automatically, but copies can remain. See [[social:whatsapp-disappearing-messages-forensics-retention|disappearing message limits]].
+## Backups and Restores
+A restored backup may bring back messages you deleted after the backup. See [[social:whatsapp-passkeys-encrypted-cloud-backups|encrypted backups]].
+## Privacy After a Mistake
+If you sent a password or personal data, change it and tell the person. See [[social:whatsapp-privacy-settings-you-must-turn-on-now|privacy settings]].
+## Prevent Mistakes
+Check the chat name before sending and use message previews carefully.
+## Common Mistakes
+Assuming deletion is perfect and sending sensitive data in chats.
+## Quick Checklist
+Edit fast, delete only when needed and follow up if data leaked.
+???
+How long can I edit a WhatsApp message? :: About fifteen minutes after sending, though WhatsApp may change this limit.
+How long can I delete for everyone? :: For a window currently around two days, after which only delete for me remains.
+Why is Delete for everyone missing? :: The time may have passed, the message may not be delivered, or the app may need an update.
+Can the other person still see my message? :: Possibly, through notifications, screenshots, forwards or backups made before deletion.
+Does editing show the old text? :: No. Recipients see an Edited label but not the previous version.
+Can I edit photos or voice notes? :: No. Editing applies to text messages only.
+
+=== social/instagram-hashtags-keywords-seo-captions-alt-text-how-many-hashtags-reach-search-2026-guide
+title: Instagram Hashtags, Keywords and Search in 2026: How Many to Use, Where to Put Them and How Captions and Alt Text Help Reach
+mt: Instagram Hashtags and Keywords for Search: How Many to Use
+md: Learn how Instagram hashtags and keywords work in 2026: how many to use, caption keywords, alt text, topic tags, research tips and mistakes that limit reach.
+kw: instagram hashtags 2026, instagram keywords seo, how many hashtags, instagram search, alt text instagram, instagram caption keywords, instagram reach
+tags: Instagram; Hashtags; SEO; Reach; Captions; Content Strategy
+alt: Four-stage Instagram discovery flow from keyword research to caption, hashtags and alt text, then search and measuring results
+badge: INSTAGRAM SEARCH
+t1: Instagram Hashtags
+t2: and Keywords Guide
+s1: Use fewer, better hashtags, searchable captions and alt text to help the right
+s2: people find posts.
+card: Keywords|Captions|Bio|Name|Alt text
+card: Hashtags|Few|Relevant|Mixed size|Not spam
+card: Measure|Reach|Saves|Shares|Search views
+dt: Help the Right People Find You
+dsub: Instagram reads your words, so clear captions, relevant tags and descriptive alt text beat long hashtag lists
+step: 1. Research|Find the words your|audience searches|Keywords
+step: 2. Write|Put keywords in the caption|and bio naturally|Caption
+step: 3. Tag|Add a few relevant|hashtags|Hashtags
+step: 4. Review|Check reach, saves and|search views|Insights
+take: Instagram discovery works best when posts use clear, relevant words in captions, names and alt text, with a small set of accurate hashtags.
+desc: Hashtags used to be the main way to be found on Instagram, but search now reads captions, profile names, alt text and topics as well. This guide explains how Instagram uses keywords and hashtags in 2026, how many hashtags make sense, where to place them, how to research terms your audience types, how to write alt text, how to avoid banned or spammy tags, how to measure what works in insights, and how small businesses and creators in India can plan a simple repeatable system.
+exc: Does Instagram still need thirty hashtags? This article explains how keyword search and hashtags work today, how many tags to use, how to research terms, write captions and alt text, avoid spammy or banned tags, read insights and build a simple routine that helps your posts reach people who actually want them.
+---
+**Instagram** now finds posts through **keywords in captions, names, alt text and topics**, not only **hashtags**. Use **three to five relevant hashtags** of mixed size, write **clear searchable captions**, add **descriptive alt text**, put your main keyword in your **name and bio** and check **insights for reach, saves and shares**. Avoid **spammy or banned tags**, which can **limit reach**, and focus on **real value for the right audience**.
+## How Instagram Finds Posts
+The system reads text and images, then matches posts to searches, interests and accounts users follow. Hashtags are one signal among many.
+| Signal | Role |
+| Caption keywords | Describe the topic |
+| Alt text | Describe the image |
+| Hashtags | Group by topic |
+| Engagement | Shows usefulness |
+## How Many Hashtags to Use
+A small number of relevant tags is enough. Three to five tags are common. Long lists look spammy.
+## Choosing Hashtags
+Mix broad, mid size and niche tags. Check that top posts match your topic. Avoid tags unrelated to your content.
+!fig Research, write, tag and review.
+## Keywords in Captions and Names
+Say what the post is about in plain words, especially in the first line. Add the main keyword to your name field and bio. See [[social:instagram-insights-reach-vs-impressions-views|reach and views in insights]].
+## Alt Text
+Add a short description of the image. It helps accessibility and context.
+## Banned and Restricted Hashtags
+Some tags are hidden because of misuse. Check by searching the tag and avoid them. See [[social:instagram-shadowban-mechanics-algorithm-recovery|shadowban myths and facts]].
+## Placement
+Put tags at the end of the caption or in a first comment, and use tags only when relevant.
+## Reels, Stories and Collabs
+Reels benefit from keywords on screen and in captions. See [[social:instagram-reels-music-not-available-copyright-business|music rules for Reels]] and [[social:creator-link-in-bio-trackers-linktree-utm-referral|tracking links]].
+## Measuring Results
+Check reach, saves, shares and profile visits by post type.
+## A Simple Weekly Routine
+Plan topics, write captions with keywords, add tags and review results.
+## Common Mistakes
+Copying tag lists, using banned tags and writing captions with no clear topic.
+## Quick Checklist
+Keyword first, few tags, alt text, relevant topic and review.
+???
+How many hashtags should I use on Instagram? :: Three to five relevant hashtags is a good starting point, and quality matters more than quantity.
+Do hashtags still help reach? :: They help group content by topic, but captions, keywords and engagement matter at least as much.
+What is alt text on Instagram? :: A short description of an image that helps accessibility and gives context to search.
+Where should I put hashtags? :: At the end of the caption or in the first comment, as long as they stay relevant.
+Can banned hashtags hurt my posts? :: Posts with restricted tags may be hidden from tag pages, so check tags before using them.
+How do I know what works? :: Compare reach, saves, shares and profile visits across posts in Instagram insights.
+
+=== social/tiktok-not-loading-network-error-feed-not-refreshing-videos-black-screen-fix-android-iphone
+title: TikTok Not Loading or Network Error: Fix Feed Not Refreshing, Black Screen, Videos Stuck and Connection Problems on Android and iPhone
+mt: TikTok Not Loading: Fix Network Error and Videos Not Playing
+md: TikTok not loading, network error or black screen? Fix connection, cache, VPN, date and time, app updates, region problems and account issues with clear steps.
+kw: tiktok not loading, tiktok network error, tiktok black screen, tiktok feed not refreshing, tiktok videos not playing, clear tiktok cache, tiktok something went wrong
+tags: TikTok; Network Error; Fixes; Cache; Android; iPhone
+alt: Four-stage TikTok fix from checking connection to clearing cache, updating and reinstalling safely
+badge: TIKTOK LOADING FIX
+t1: TikTok Not Loading
+t2: Network Error Fix
+s1: Fix black screens and stuck feeds with network, cache and app checks in the
+s2: right order.
+card: Network|Wi-Fi|Data|VPN|DNS
+card: App|Cache|Update|Restart|Reinstall
+card: Account|Region|Ban|Limits|Support
+dt: Clear the Blockage in Order
+dsub: Test the connection, clear the cache, update the app and check account or region limits
+step: 1. Network|Switch Wi-Fi and data and|turn off VPN|Connection
+step: 2. Cache|Clear cache and restart|the app|Cache
+step: 3. Update|Install app and system|updates|Update
+step: 4. Account|Check restrictions and|reinstall if needed|Reinstall
+take: TikTok problems are usually network, cache or version issues, so test the connection first and then clean and update the app before suspecting your account.
+desc: TikTok can stop loading videos with a network error, a black screen, endless spinner or a feed that will not refresh, even when other apps work. This guide explains how to check outages, how to test Wi-Fi and mobile data, how to turn off VPN and data saver, how to set the date and time, how to clear cache on Android and offload on iPhone, how to update and reinstall, how region or account limits affect loading, and how to check storage and permissions.
+exc: A blank TikTok feed is frustrating when everyone else seems fine. This article explains how to separate outages from phone problems, fix network, VPN and DNS issues, clear cache, update or reinstall, check storage and permissions and understand when account or region limits are the real reason videos will not load.
+---
+If **TikTok is not loading** or shows a **network error**, test **Wi-Fi and mobile data**, turn off **VPN and data saver**, set **automatic date and time**, **clear the app cache**, **update TikTok and your phone**, check **storage and permissions** and **reinstall** if needed. Also check whether **TikTok is down** or your **account or region has limits**. These steps fix most **black screens, stuck feeds and video errors** on **Android and iPhone**.
+## Is TikTok Down?
+Check a status site or social posts. If many users report errors, wait before changing settings.
+| Symptom | Likely cause |
+| Everyone affected | Outage |
+| One network only | Router, DNS, carrier |
+| Black screen after update | App bug or cache |
+## Step 1: Test the Connection
+Switch between Wi-Fi and mobile data, restart the router and test another app. See [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|slow Wi-Fi fixes]].
+## Step 2: Turn Off VPN and Data Saver
+VPNs can slow or block TikTok. Disable them for testing. Turn off Low Data Mode and Data Saver for the app.
+## Step 3: Set Date and Time
+Wrong time breaks secure connections, so set automatic date and time.
+!fig Test network, clear cache, update and reinstall.
+## Step 4: Clear the Cache
+On Android use App info, Storage, Clear cache. On iPhone, reinstall the app. See [[how-to:how-to-fix-slow-android-phone-lag-after-update-storage|storage cleanup]].
+## Step 5: Update the App and System
+Install store and system updates. Old versions may fail.
+## Step 6: Check Storage and Permissions
+Free space and allow storage and network permissions.
+## Step 7: Check Region and Account Limits
+TikTok availability differs by country, and accounts may have limits. See [[social:tiktok-account-banned-appeal-community-guidelines|account bans]] and [[social:tiktok-videos-getting-zero-views|zero view causes]].
+## Step 8: Try Another Device or Web
+Use TikTok in a browser or on another phone to isolate the problem.
+## Step 9: Reinstall
+Uninstall, restart and install again, then log in once.
+## Step 10: Report the Issue
+Use Settings, Report a problem with details.
+## Common Mistakes
+Using modified apps and repeated logins.
+## Prevention Tips
+Update regularly and keep storage free.
+???
+Why does TikTok say network error? :: The app could not reach TikTok servers because of connection, VPN, DNS, time settings or a temporary outage.
+Will clearing cache delete my videos? :: No. It removes temporary files only, and your account stays online.
+Should I reinstall TikTok? :: Yes after network, cache and update fixes, since it removes corrupt files.
+Can a VPN stop TikTok loading? :: Yes. Some VPN servers and regions are blocked or slowed, so test without one.
+Why is TikTok a black screen? :: Often a cache or app version problem, so clear cache and update.
+Can my account cause loading errors? :: Rarely, through restrictions or region limits, so check notices and support.
+
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+title: TikTok Sound Muted or Audio Removed for Copyright: Why Videos Go Silent, Commercial Music Library Rules and How to Fix or Appeal
+mt: TikTok Sound Muted for Copyright: Causes, Fixes and Safe Music
+md: TikTok video muted or sound removed? Learn copyright reasons, business account music limits, the commercial music library, replacing audio and appeals.
+kw: tiktok sound muted, tiktok copyright audio, commercial music library, tiktok business account music, tiktok audio removed, tiktok appeal, royalty free music tiktok
+tags: TikTok; Copyright; Music; Business Account; Audio; Creators
+alt: Four-stage TikTok audio fix from finding the muted video to replacing sound, using licensed music and appealing
+badge: TIKTOK AUDIO FIX
+t1: TikTok Sound Muted
+t2: Copyright Fix
+s1: Why audio disappears, which music is safe and how to replace or appeal a
+s2: muted video.
+card: Causes|Copyright|Business account|Region|Removed sound
+card: Fix|Replace audio|Licensed music|Voiceover|Re-edit
+card: Safe|Commercial library|Own audio|Royalty free|Permission
+dt: Get Sound Back Legally
+dsub: Replace the muted audio with licensed or original sound, or appeal if you have rights
+step: 1. Find|Check which video is muted|and the notice|Notice
+step: 2. Replace|Swap in licensed or your|own audio|New sound
+step: 3. Appeal|Appeal only if you hold|the rights|Appeal
+step: 4. Plan|Use safe sources for future|videos|Safe
+take: Music in TikTok videos is licensed for certain uses, so business accounts and some regions need approved sounds, original audio or music you have rights to use.
+desc: A TikTok video can lose its sound or show a message that audio was removed when the music is not licensed for that use, region or account type. This guide explains why audio is muted, how business accounts differ from personal accounts, what the commercial music library offers, how to replace sound in a published video, when an appeal makes sense, how to check ownership and licences, how voiceovers and original audio help, and safe sources of music for creators and small businesses.
+exc: Silent videos waste hours of work. This article explains why TikTok mutes audio, how copyright, business account rules and regions affect music, how to find safe commercial sounds, replace audio in existing posts, appeal when you have rights and build a simple licence checklist so future videos stay public and audible.
+---
+A **TikTok sound is muted** when the **music is not licensed** for your **account type, region or use**. **Business accounts** can only use the **commercial music library** or **original or licensed audio**. To fix it, **edit the video and replace the sound**, use **royalty free or owned music**, add a **voiceover** or **appeal only if you hold the rights**. Plan future videos with **safe audio sources** and keep proof of **licences**.
+## Why Audio Gets Muted
+TikTok licenses music for personal use in many cases, but business and commercial uses are different. Rights holders can also request removal.
+| Reason | Result |
+| Business account using popular music | Sound unavailable |
+| Copyright claim | Audio muted or removed |
+| Region restriction | Sound not playable |
+## Personal Versus Business Accounts
+Business accounts have a restricted library. Switching account type may change what you can use. See [[social:instagram-reels-music-not-available-copyright-business|music rules on Reels]].
+## Step 1: Find the Notice
+Open notifications and the video for details.
+## Step 2: Replace the Audio
+Re-edit the video with an approved sound or your own audio, then repost. Deleting and reposting may be needed.
+!fig Find the notice, replace audio, appeal if justified and plan.
+## Step 3: Use the Commercial Music Library
+Search the library for sounds marked for business use and check terms.
+## Step 4: Use Original Audio and Voiceover
+Record your own voice, ambient sound or music you created.
+## Step 5: Royalty Free and Licensed Music
+Use sources that grant clear rights and keep the licence. See [[social:youtube-shorts-creator-content-id-copyright-strike|copyright strikes on Shorts]].
+## Step 6: Appeal Correctly
+Appeal only with proof of rights. False claims can harm your account. See [[social:tiktok-account-banned-appeal-community-guidelines|appeal guidance]].
+## Step 7: Check Your Account Type
+Review whether a business or creator account suits your goals.
+## Step 8: Protect Your Own Music
+Register works and keep dated drafts.
+## Common Mistakes
+Using trending songs on business accounts and ignoring licence terms.
+## Prevention Tips
+Keep a list of safe sound sources and licences.
+???
+Why is my TikTok video muted? :: The music may not be licensed for your account type, region or use, or a rights holder may have requested removal.
+Can business accounts use popular songs? :: Usually not. They are limited to the commercial music library and licensed or original audio.
+How do I replace audio in a posted video? :: Edit the original video with new sound and upload it again, since posted audio cannot always be swapped.
+Should I appeal a muted video? :: Only if you own or license the audio and can prove it.
+Is royalty free music always safe? :: Check the licence terms, because some require credit or limit commercial use.
+Can I use my own song? :: Yes if you own the rights, and keep records of creation and licences.

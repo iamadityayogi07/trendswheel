@@ -1,0 +1,220 @@
+=== tech/write-ahead-logging-wal-crash-recovery-fsync-checkpoints-aries-databases-explained
+desc+: Practical settings are compared for each engine.
+exc+: Examples show real tuning choices.
+lead+: Practical settings for each engine follow.
+## A Worked Example: Losing Power Mid-Transaction
+Imagine a bank transfer that subtracts money from one account and adds it to another. The database changes two pages in memory and appends three log records: the debit, the credit and a commit marker. The commit marker reaches disk with fsync, the application receives success and then the power fails before either data page is written. On restart, recovery scans the log, sees a committed transaction whose pages are old on disk and redoes both changes. If the power had failed before the commit marker reached disk, recovery would find a transaction without a commit and ignore or undo it. Either way the two accounts stay consistent, which is the property people call atomicity and durability.
+## Log Sequence Numbers and Page Versions
+Every log record receives a log sequence number, and every data page stores the number of the last record applied to it. During redo, the database compares the page number with the record number. If the page is already newer, the record is skipped. This makes recovery idempotent, so crashing again during recovery is safe because the same log can be replayed from the start. This single rule is what lets databases recover from a crash during recovery without special cases.
+## Physical, Logical and Physiological Logging
+Physical logging stores byte level changes to pages and is simple and fast to replay. Logical logging stores operations such as insert this row, which is compact and useful for replication across versions. Physiological logging mixes both, describing a change inside one page logically. Most engines use physiological records for recovery and may add logical decoding for replication, change data capture and migrations.
+## Settings in PostgreSQL, MySQL and SQLite
+In PostgreSQL, the synchronous commit setting decides whether a commit waits for the log flush, and the checkpoint timeout and maximum log size control checkpoint frequency. In MySQL with InnoDB, the flush log at transaction commit setting chooses between flushing on every commit, writing to the operating system cache once per second or a mix, and the double write buffer protects against torn pages. In SQLite, the journal mode and synchronous pragma choose between rollback journal and WAL and how often to sync. Always read the documentation for your version, since defaults change.
+| Engine | Key durability setting |
+| PostgreSQL | synchronous_commit, full_page_writes |
+| MySQL InnoDB | innodb_flush_log_at_trx_commit |
+| SQLite | journal_mode, synchronous |
+## Log Archiving, Backups and Point in Time Recovery
+Because the log records every change, you can restore a base backup and replay archived log files up to a chosen moment. This allows recovery to just before an accidental delete. The archive must be stored on separate storage and tested regularly. A backup that has never been restored is only a hope. Many teams schedule restore drills every quarter and measure how long recovery takes.
+## What Can Still Go Wrong
+Hardware that lies about flushing, file systems mounted with unsafe options, virtual disks with caching and containers without durable volumes can all break guarantees that the database believes it has. Corruption in memory, bugs and operator errors are not solved by logging either. Use checksums on data pages, monitor disk errors and keep tested backups to cover these cases.
+## How to Test Crash Safety
+Use tools that cut power in a virtual machine, kill the database process during heavy writes and verify that all acknowledged transactions are present after restart. Run consistency checks and compare row counts with an application level ledger. Repeat after upgrades and storage changes, since the weakest layer decides the real guarantee.
+## When Not to Use Full Durability
+Caches, analytics scratch tables and test environments can accept lost recent data in exchange for speed. Use unlogged tables or relaxed commit settings only when you can rebuild the data. Document the choice so nobody assumes durability that does not exist.
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+desc+: Practical merge strategies are compared.
+exc+: Examples show merge strategies.
+lead+: Examples and merge strategies follow.
+## A Step by Step Example With Three Nodes
+Take nodes A, B and C, each starting at the vector A0 B0 C0. Node A writes a value and its clock becomes A1 B0 C0. It sends the value to B, which merges and increments, giving A1 B1 C0. Meanwhile C, which has not heard from anyone, writes its own value and has A0 B0 C1. When these two versions meet, neither clock is less than or equal to the other: the first has a larger A and B entry, the second a larger C entry. They are concurrent, so the system must keep both versions as siblings until a merge decides the result. If C had received the first version before writing, its clock would dominate and the earlier version could be discarded safely.
+## How to Compare Two Vector Clocks
+Compare entry by entry. If every entry of X is less than or equal to Y and at least one is smaller, X happened before Y. If every entry of Y is less than or equal to X, the reverse holds. If X is larger in one place and Y is larger in another, they are concurrent. Equal clocks mean the same version. This rule is simple enough to code in a few lines, and tests with randomly generated histories quickly catch mistakes.
+## Merge Strategies for Concurrent Versions
+Applications can pick one of several merge strategies. Last write wins discards one version using a timestamp. Application merge asks code to combine siblings, for example taking the union of two shopping carts. Semantic merge uses data types such as counters, sets and registers whose merge is built in, which is the idea behind CRDTs. User assisted merge shows both versions and asks a person to choose, as in document editors and version control. Choose based on how costly lost updates are.
+## Dotted Version Vectors and Client Ids
+Plain vector clocks with a counter per client can grow without bound when many clients write. Dotted version vectors attach a single event identifier to each write and keep the vector per server, which keeps metadata small and avoids false conflicts when a client reads, then writes through different replicas. Some systems prune old entries after a time limit, trading rare false conflicts for bounded size.
+## Where You Meet These Ideas Every Day
+Version control uses causal history in commit graphs. Collaborative editors use logical clocks to order operations. Sync tools and note apps use version vectors to detect that two devices edited the same file. Distributed tracing uses causal ids to order spans across services. Even message queues use offsets and sequence numbers that echo the same thinking, so learning the idea once helps in many places.
+## Hybrid Logical Clocks in Practice
+Databases such as CockroachDB use hybrid logical clocks so timestamps stay close to wall time for humans while still respecting causality for correctness. A hybrid timestamp has a physical part and a logical counter. When a message arrives with a larger physical part, the node moves forward. This gives cheap, monotonic and readable timestamps without special hardware, though it still depends on a bound for clock skew.
+## Testing Distributed Code With Clocks
+Simulate network partitions, delayed messages and clock jumps. Property based tests can generate random sequences of writes across replicas and check that merged states converge. Tools that inject faults reveal places where code assumes ordering that the network does not provide. Log vector clocks in debug output so that you can reason about incidents after the fact.
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+desc+: Tuning advice is included for real clusters.
+exc+: Tuning advice covers real clusters.
+lead+: Tuning advice for real clusters follows.
+## A Worked Example: Detecting a Dead Node
+In a cluster of one thousand nodes, node 17 crashes. Each probe interval, every node pings one random peer, so within a few seconds some node pings node 17 and gets no reply. That node asks three helpers to ping node 17 as well. Their pings also fail, so node 17 is marked suspect and that fact is piggybacked on the next messages. Other nodes learn of the suspicion within a few rounds. If node 17 were merely slow, it would see the rumour and broadcast a refutation with a higher incarnation number. Since it is down, the suspicion timeout expires and every node marks it dead. No central server was involved, and the work per node stayed constant even as the cluster grew.
+## Why Random Peer Selection Works
+Random choice avoids hot spots and makes the protocol robust to failures. Mathematical models of epidemics show that with a small fanout the whole cluster learns a rumour in about log N rounds with very high probability. The cost per node per round is constant, which is why gossip scales to thousands of nodes where all to all heartbeats would drown the network.
+## Piggybacking Updates on Probes
+SWIM sends membership updates inside ping messages instead of using separate traffic. Each message carries a few recent updates, ordered by how many times they have been sent. This keeps bandwidth low and spreads news at the same rate as failure detection. Libraries such as memberlist implement this with a queue of broadcasts.
+## Anti-Entropy for Data, Not Just Membership
+Gossip about membership is light, but data replicas can still drift because of missed writes. Anti-entropy compares summaries such as hashes or Merkle tree roots between replicas and repairs only the differences. Cassandra runs repair operations that build trees and stream missing ranges. Schedule repairs regularly, because tombstones and missed writes accumulate silently.
+## Network Partitions and Split Views
+During a partition, each side sees the other as dead and continues with a reduced membership. When the partition heals, gossip reconciles views. Systems must define what each side may do while split, such as refusing writes or accepting them with later conflict handling. Gossip detects the problem but does not decide the policy, so design your application behaviour for it.
+## Tuning Parameters That Matter
+Probe interval sets detection speed and background traffic. Probe timeout should exceed typical network round trips with margin. Indirect probe count raises accuracy at small cost. Suspicion multiplier scales with cluster size so large clusters wait longer before declaring a death. Compression, encryption keys and rate limits add safety. Monitor false positives and tune slowly, changing one value at a time.
+## Security of Gossip Traffic
+Gossip messages can leak topology and be forged. Enable encryption with shared keys or mutual certificates, restrict ports with firewalls and rotate keys on a schedule. Treat the gossip network as part of the control plane and protect it as you would an administrative interface.
+## When to Choose Gossip or Consensus
+Use gossip for membership, health hints, rumours and eventually consistent metadata. Use consensus for leader election, locks and configuration that must never disagree. Many systems combine both, such as a consensus core for critical state and gossip for large scale discovery.
+=== tech/memory-allocators-malloc-jemalloc-tcmalloc-arenas-fragmentation-explained
+desc+: Profiling tips are included.
+exc+: Profiling tips help you fix growth.
+lead+: Profiling tips and fixes follow.
+## A Worked Example: A Service That Grows to 8 GB
+A web service runs for days and its resident memory climbs from one gigabyte to eight, although the application reports only two gigabytes of live objects. Heap statistics show many partly used pages because small cache entries were scattered among short lived request buffers. After replacing the default allocator with jemalloc and setting a shorter decay time, resident memory stabilises near three gigabytes. The code did not change. Always compare live bytes, allocated bytes and resident bytes, since the gap between them tells you whether the problem is a leak or fragmentation.
+## Reading Allocator Statistics
+Tools such as malloc info, jemalloc stats and tcmalloc statistics show bytes per size class, number of arenas, retained and dirty pages and fragmentation estimates. Export them as metrics so that you can graph them next to latency and resident memory. A rising allocated figure points to a leak, while a rising resident figure with flat allocated suggests fragmentation or slow release.
+## Heap Profiling Step by Step
+Enable sampling heap profiling in the allocator, run the service under realistic load, dump a profile after memory has grown and generate a call graph that attributes live bytes to call sites. Compare two dumps taken hours apart to find what grows. Use debug symbols and avoid inlining surprises. Profiling overhead is usually small when sampling every few hundred kilobytes.
+## Large Allocations and Memory Mapping
+Large requests use direct memory mapping, which can be returned immediately, while small ones come from the heap. Tuning the mapping threshold changes this. Huge pages reduce translation overhead for large heaps but can increase waste and cause latency spikes when the kernel compacts memory. Test before enabling transparent huge pages on databases.
+## Allocators in Managed Languages
+Languages with garbage collection allocate in their own heaps, and native extensions still use malloc. Python, Java, Go and Node each have behaviours worth learning, such as object pools, arenas for small objects and memory returned lazily. When a Python service shows growth after large batches, the cause may be native library fragmentation rather than Python objects.
+## Custom Allocation Patterns
+Arena or region allocation frees everything at once, which suits request handlers and compilers. Object pools reuse same sized objects and avoid fragmentation. Slab allocators in the kernel serve fixed sized kernel objects. Use these when profiling shows allocation as a hot spot, not before.
+## Security Hardening Options
+Hardened allocators add guard pages, randomised placement, quarantine for freed blocks and checks for double free. They cost some performance but make exploitation harder. Debug allocators and sanitizers find use after free and overflow bugs during testing.
+## Safe Rollout of an Allocator Change
+Test with production like load, compare latency percentiles, resident memory and CPU, roll out to a small share of servers, and keep the ability to revert by removing the preload. Document the setting in your deployment files so that the team knows why it exists.
+=== tech/write-ahead-logging-wal-crash-recovery-fsync-checkpoints-aries-databases-explained
+desc+: You also get a practical checklist for testing restores and for choosing safe durability settings.
+exc+: Worked examples, settings for PostgreSQL, MySQL and SQLite, restore testing tips, common mistakes and a short checklist help you apply the ideas to your own databases today.
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+desc+: Worked examples with three nodes show exactly how clocks are merged and compared in practice.
+exc+: A worked three node example, merge strategies, dotted version vectors, hybrid logical clocks and testing tips show how to apply logical clocks in real distributed systems and stores.
+lead+: A worked three node example and merge strategies follow.
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+desc+: Worked examples and tuning advice show how detection speed, traffic and false alarms trade off.
+exc+: A worked failure detection example, anti-entropy repair, partitions, tuning parameters and security advice show how to run gossip based clusters safely and how to size timeouts well.
+lead+: A worked failure example and safe settings follow.
+=== tech/memory-allocators-malloc-jemalloc-tcmalloc-arenas-fragmentation-explained
+desc+: Worked examples and profiling steps show how to tell leaks from fragmentation and fix growth.
+exc+: A worked example of an eight gigabyte service, allocator statistics, heap profiling steps, hardening options and safe rollout advice show how to cut memory use without changing code.
+lead+: A worked example and profiling steps follow.
+=== tech/write-ahead-logging-wal-crash-recovery-fsync-checkpoints-aries-databases-explained
+exc+: Examples help.
+lead+: Examples follow below.
+## Reading the Log When Something Goes Wrong
+When a database refuses to start after a crash, the recovery log messages tell you what happened. Look for the checkpoint location, the first record redone, the number of transactions rolled back and any message about a missing or corrupt log segment. A missing segment usually means someone deleted old log files to free space, which breaks recovery. Never remove log files by hand. Use the database's own archive and retention settings, and monitor free space on the log volume, because a full log disk can stop all writes at once. Keep alerts at seventy percent and at ninety percent so that you have time to react.
+## WAL Size, Retention and Replication Slots
+Log files accumulate until they are archived and no replica needs them. A replica that falls behind or a forgotten replication slot can force the primary to keep gigabytes of log, eventually filling the disk. Review replication lag and inactive slots weekly. Set maximum retained size where your engine supports it, accepting that a replica may then need a fresh base backup. These details are a common cause of production outages that look mysterious until you check log retention.
+## Performance: Why Sequential Logs Are Fast
+Spinning disks and flash both prefer sequential writes. The log is written in order, in large blocks, and often to a dedicated device. Group commit batches many transactions into one flush. Compression and larger log buffers help write heavy workloads. When latency matters, measure fsync time, because it often dominates commit latency. Drives with power loss protection can acknowledge flushes quickly and safely, which is why servers use enterprise drives.
+## Comparing Rollback Journals With WAL
+Older designs copy original pages to a journal before overwriting them, so recovery restores old pages. WAL keeps old data in place and appends new changes, so readers and writers block each other less. WAL needs a checkpoint process and extra space, while a rollback journal has simpler files. For most modern workloads with many readers, WAL gives better concurrency and fewer random writes.
+## Beyond Databases: Where Else WAL Appears
+File systems use journaling, which is the same idea applied to metadata. Message brokers such as Kafka are built around an append only log. Key value stores write to a log before updating memtables, as in LSM designs. See [[tech:lsm-trees-rocksdb|LSM trees and RocksDB]]. Event sourcing stores state changes as a log of events. Once you see the pattern, you notice it in many systems, and it explains why append only structures are so reliable.
+## Practical Checklist Before Going Live
+Confirm that fsync is enabled, that disks honour flush requests or have power protection, that checkpoints happen at a sensible interval, that log space is monitored, that archived logs are stored off the machine and that you have performed a full restore test. Record recovery time and compare it with your business needs. Document the settings, because a future upgrade may reset defaults.
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+exc+: Examples help.
+lead+: Examples follow below.
+## Why Causality Matters for Users
+Imagine a chat app where a reply appears before the message it answers, or a document where a deletion arrives before the text it removes. Users see confusing results even though every server is working. Causal ordering ensures that effects never show up before their causes. Logical clocks give the metadata that lets clients and servers hold back or reorder updates so that the view stays sensible. This is why causal consistency is popular as a middle ground between eventual and strong consistency.
+## Causal Consistency Versus Other Models
+Eventual consistency promises only that replicas converge. Causal consistency also promises that if one write depends on another, everyone sees them in that order. Strong consistency adds a single global order, at the cost of latency and availability during partitions. Many systems choose causal or session guarantees such as read your writes and monotonic reads, which can be built from version vectors without expensive coordination. See [[tech:database-sharding-vs-replication|replication choices]].
+## Implementing Lamport Timestamps in Code
+A minimal implementation keeps one integer. On a local event, add one. On sending, attach the counter. On receiving a message with counter m, set the local counter to the larger of its value and m, then add one. Ties between nodes are broken by node identifier to get a total order. This is enough to order a log of operations consistently on every node, which is useful for locks and replicated state machines, although it cannot tell concurrent events from ordered ones.
+## Detecting Conflicts in Sync Tools
+Note apps and file sync tools store a version vector for each file. When two devices reconnect, the tool compares vectors. If one dominates, it simply copies the newer file. If they are concurrent, it creates a conflict copy or asks you. Knowing this explains why you sometimes see files named conflicted copy and why deleting them without comparing can lose edits. See [[tech:crdt-conflict-free-replicated-data-types|CRDTs that avoid manual conflicts]].
+## Limits and Alternatives
+Vector clocks tell you that a conflict exists, not how to fix it. They add metadata to every item, and clients must handle siblings. Alternatives include single leader writes, consensus, CRDTs and operational transforms. Choose by asking how often conflicts occur, how costly wrong merges are and whether you can tolerate coordination delays. A system with rare conflicts and strong merge rules can use simple mechanisms, while collaborative editing needs richer ones.
+## Quick Reference Table
+| Mechanism | Detects concurrency | Metadata size |
+| Wall clock timestamp | No | Small |
+| Lamport timestamp | No | Small |
+| Vector clock | Yes | Grows with writers |
+| Hybrid logical clock | No | Small |
+| Dotted version vector | Yes | Bounded |
+## Summary for Practitioners
+Never trust wall clocks for ordering across machines. Use Lamport or hybrid clocks when you only need an order. Use vector or dotted version vectors when you must detect conflicts. Decide how conflicts resolve before you launch, and test with partitions and delays.
+=== tech/write-ahead-logging-wal-crash-recovery-fsync-checkpoints-aries-databases-explained
+exc+: It closes with a checklist for going live safely.
+## Final Takeaway
+Log first, flush, then touch data.
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+exc+: It also compares clocks, merge strategies and common mistakes in a simple table.
+lead+: Clear comparisons make the choice easy.
+## A Short Decision Guide
+If you only need a consistent order of operations, use Lamport or hybrid clocks. If you must know whether two writes conflict, use vector clocks or dotted version vectors. If conflicts should vanish automatically, use CRDTs. If conflicts are unacceptable, use a leader or consensus and accept the latency. Write the decision in your design document with an example conflict and its expected result, so that later changes do not quietly break it.
+## Common Mistakes in Real Systems
+Teams often store only a wall clock timestamp and call it versioning. They then discover lost updates after clock drift or after a failover. Others keep vector clocks but never return siblings to the application, which silently resolves conflicts the wrong way. Some forget to prune, and metadata grows until requests become slow. Review these three points in every design review: where does ordering come from, what happens on concurrency and how is metadata bounded.
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+exc+: It adds a checklist for operating clusters, plus a comparison of gossip with consensus and heartbeats.
+lead+: Operating tips and comparisons follow.
+## Gossip Compared With Heartbeats and Consensus
+All to all heartbeats cost quadratic traffic and do not scale beyond a few dozen nodes. A central monitor is simple but becomes a single point of failure and a bottleneck. Consensus gives strong agreement but needs a majority and slows down as clusters grow. Gossip gives constant cost per node, tolerates many failures and converges quickly, but only to eventual agreement. Use each where its guarantees fit.
+| Method | Cost per node | Agreement |
+| All to all heartbeats | Grows with cluster | Fast, strong |
+| Central monitor | Low | Single point of failure |
+| Consensus | Moderate | Strong |
+| Gossip | Constant | Eventual |
+## Observing a Gossip Cluster
+Expose metrics for members alive, suspect and dead, probe round trip times, queue depth of broadcasts and message rates. Alert on rising suspect counts, because they often warn of network trouble before outages. Record membership changes in logs with timestamps so that incidents can be reconstructed. Test by stopping nodes during low traffic and watching how long detection takes.
+## Rolling Upgrades and Version Mismatch
+Gossip messages have versions. During upgrades, nodes running different versions must understand each other. Roll nodes one at a time, wait for the cluster to settle and watch for suspect spikes. Keep the protocol compatible for at least one release so that rollbacks stay possible.
+## Checklist for Production
+Encrypt traffic, size timeouts for the slowest links, limit fanout in huge clusters, schedule anti-entropy repairs, monitor suspect counts, test node loss and document how the cluster behaves during partitions.
+=== tech/memory-allocators-malloc-jemalloc-tcmalloc-arenas-fragmentation-explained
+exc+: It also adds a comparison table and a checklist you can follow in staging today.
+lead+: A comparison and checklist follow below.
+## Choosing Between glibc, jemalloc and tcmalloc
+There is no single winner. The default glibc allocator is fine for many programs and needs no setup. Jemalloc is popular for databases and services that run for months, thanks to its size classes, profiling and tunable decay. Tcmalloc shines in highly threaded programs with many small objects and offers per CPU caches. Newer allocators such as mimalloc focus on speed and low overhead. Test two or three with your own workload and keep the one that gives stable memory and good tail latency.
+| Allocator | Best for | Notes |
+| glibc malloc | General use | Many arenas by default |
+| jemalloc | Long running services | Profiling, tunable decay |
+| tcmalloc | Many threads, small objects | Per CPU caches |
+| mimalloc | Low overhead | Simple, fast |
+## Environment Variables and Settings Worth Knowing
+Limit the number of arenas for glibc on machines with many cores if resident memory is too high. Adjust the trim threshold and mmap threshold when large buffers are common. In jemalloc, tune dirty and muzzy decay times to balance memory return and speed. In tcmalloc, set the release rate. Change one setting at a time and measure for at least a full traffic cycle.
+## Symptoms and Likely Causes
+Steady growth with flat live bytes points to fragmentation. Growth that follows live bytes points to a leak. Sudden spikes after batch jobs point to large buffers or caches. High system time points to frequent page faults or returning memory too eagerly. Use this table of symptoms in your runbook so that responders start with the right tool.
+## Checklist for Staging
+Capture baseline memory and latency, enable allocator statistics, run a soak test, compare allocators, profile the heap, apply one setting at a time and document the final choice.
+=== tech/write-ahead-logging-wal-crash-recovery-fsync-checkpoints-aries-databases-explained
+exc+: Tips are practical.
+## Where to Go Next
+Study your database's recovery documentation, then rehearse a failure in a test environment so the steps are familiar before a real outage happens.
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+exc+: Tips are practical.
+## Where to Go Next
+Read about CRDTs and consensus, then simulate partitions in a small test cluster to watch conflicts appear and resolve with your chosen merge rule.
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+## Capacity Planning for Large Clusters
+Message size grows with the number of updates piggybacked, and bandwidth per node stays small, but the total network traffic still scales with node count. Plan for roughly a few kilobytes per second per node at default intervals, check cross zone traffic costs in cloud environments and place gossip seeds in several zones. In clusters spread over regions, use separate gossip pools per region with a small number of bridges, which cuts wide area traffic and reduces false suspicion caused by long round trip times. Seeds should be stable, well known addresses, and you should avoid making every node a seed, since that concentrates traffic.
+## Troubleshooting Flapping Members
+When a node repeatedly appears alive then dead, check for CPU starvation that delays replies, garbage collection pauses, saturated network links, MTU mismatches that drop large packets and firewalls that block UDP. Many gossip libraries use UDP for probes and TCP for state sync, so both must be open. Check clocks and DNS, and look at logs for refuted suspicion messages. Raising timeouts hides the symptom, so fix the cause first and then adjust. Long pauses in managed runtimes often explain sporadic suspicion, so review pause times next to probe failures.
+## Gossip in Service Discovery and Service Meshes
+Tools such as Consul spread service health and catalog information through gossip, and service meshes use similar ideas to share endpoints between proxies. The practical benefit is that adding a node requires only the address of one existing member, with no reconfiguration of a central list. The risk is slow propagation of a bad update, so use health checks that remove failing instances quickly and keep time to live values short enough for your failure tolerance. See [[tech:kubernetes-control-plane|how Kubernetes tracks cluster state]] for a different design that uses a central store.
+=== tech/memory-allocators-malloc-jemalloc-tcmalloc-arenas-fragmentation-explained
+lead+: Settings follow.
+## How Fragmentation Builds Up Over Time
+Picture a heap filled with one kilobyte blocks. A request handler allocates a hundred temporary buffers between two long lived cache entries, then frees the buffers. The freed space is reusable for buffers of the same size, but a larger request cannot fit in the gaps. Repeat this thousands of times with different sizes and the heap becomes a patchwork of small holes between pinned blocks. The allocator cannot give those pages back because each still contains a live object. Size classes reduce the damage by grouping similar sizes, and moving collectors in managed languages can compact memory, while native heaps cannot move live objects because pointers refer to them.
+## Practical Fixes That Do Not Need New Code
+Group objects of similar lifetime, for example by using separate pools for request scoped data and cache data. Reduce the number of distinct sizes by rounding buffer sizes to powers of two. Cap cache sizes and use eviction. Restart worker processes after a number of requests, a pattern used in many web servers to bound growth. Reduce the number of arenas to cut waste, and switch to an allocator with better decay behaviour. These changes are cheap, reversible and measurable.
+## NUMA and Allocation Locality
+On multi socket servers, memory attached to the local socket is faster. Allocators and the kernel try to allocate near the thread that asks, but threads that move between sockets cause remote accesses. Pin threads, use NUMA aware allocators for latency sensitive services and measure with hardware counters. See [[tech:numa-explained-multi-socket|NUMA memory latency]] for background on why this matters.
+## Cache Lines and False Sharing
+Allocators place small objects next to each other, so two threads may modify different objects that share a cache line, causing slow cache line bouncing. Padding hot objects to cache line size or giving threads their own allocation regions removes the problem. See [[tech:cpu-cache-l1-l2-l3-cache-lines|CPU caches and false sharing]].
+## Learning More
+Read the documentation of your allocator, run its statistics on a test system and practise reading a heap profile before you need it in an incident. The skill pays off every time a service grows unexpectedly.
+=== tech/vector-clocks-lamport-timestamps-causality-distributed-systems-conflict-detection-explained
+## Final Note
+Logical clocks are small but powerful.
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+## Security Review and Governance of the Gossip Layer
+Treat the gossip layer as a trusted control channel. Anyone who can inject messages could mark healthy nodes dead or add rogue members. Use authenticated encryption with keys stored in a secrets manager, rotate them with a rolling procedure that supports old and new keys during the change, and restrict network access to cluster subnets. Log membership events and alert on unknown nodes joining. Include the gossip configuration in infrastructure code review so that changes to timeouts or fanout are deliberate. A small mistake, such as an overly short suspicion timeout, can trigger cascading false failures during busy periods, so require load testing for changes.
+## Testing Failure Scenarios Before You Need Them
+Run game days where you stop one node, then several, then isolate a zone with firewall rules, and observe detection time, rebalancing, client errors and recovery. Record the numbers and compare them with your targets. Try slow networks using traffic shaping, and pause a process to mimic long garbage collection. These tests reveal timeouts that are too strict or too loose and give your team confidence in the runbook.
+=== tech/memory-allocators-malloc-jemalloc-tcmalloc-arenas-fragmentation-explained
+## Allocators and Containers in Production
+In containers, memory limits are enforced by cgroups, and an out of memory kill happens when resident memory plus page cache pressure crosses the limit. Allocator behaviour, such as per thread arenas, can push a container over the limit even when live data is small. Set arena counts to match CPU limits rather than host cores, because libraries often read the host core count. Track resident memory and working set in your metrics, set alerts below the limit, and leave headroom for spikes. When a restart policy hides growth, record uptime next to memory so patterns are visible.
+## Writing Allocation Friendly Code
+Reuse buffers in hot loops, preallocate collections when sizes are known, avoid creating many short lived small objects in performance critical paths and prefer contiguous data structures, which are friendlier to caches and allocators. Measure before optimising, since allocators are well tuned for common cases, and readable code beats a clever scheme that saves little.
+=== tech/gossip-protocols-swim-failure-detection-cassandra-consul-membership-explained
+## Summary
+Gossip scales because each node does a small constant amount of work, and it survives failures because no node is special. Combine it with consensus where strict agreement is needed.

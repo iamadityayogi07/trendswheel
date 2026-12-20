@@ -1,0 +1,235 @@
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+desc+: Worked examples, a platform table and a safe cleanup order are included for phones and computers.
+exc+: A worked example, a platform table, steps for Android, Windows and Mac, how to recognise fake virus alerts, extension and adware checks, quiet mode, a safe cleanup order and a troubleshooting table.
+lead+: A worked example and a platform table follow below.
+## Worked Example: Alerts About a Virus on Your Phone
+Asha's Android phone starts showing notifications that say her phone is infected and that she must install a cleaner. The alerts appear even when Chrome is closed. She does not tap them. She long presses one alert and sees the name of the site that sent it, then opens Chrome settings, Site settings, Notifications and finds many unknown sites that were allowed. She blocks each of them, turns off the option that lets sites ask to send alerts and clears site data for the worst offenders. She scans the phone with the built in protection, checks that no unknown apps are installed and removes one app she did not remember installing. The alerts stop. The cause was a permission she granted to a spam site, plus one unwanted app.
+## Where to Find the Settings
+| Platform | Path |
+| Android Chrome | Chrome, three dots, Settings, Notifications, or Site settings, Notifications |
+| Android system | Settings, Apps, Chrome, Notifications |
+| Windows Chrome | Chrome, three dots, Settings, Privacy and security, Site settings, Notifications |
+| Windows system | Settings, System, Notifications |
+| Mac Chrome | Chrome, Settings, Privacy and security, Site settings, Notifications |
+| Mac system | System Settings, Notifications, Chrome |
+## How Web Push Works
+When a site asks to send notifications and you tap Allow, your browser registers with a push service. The site can then send messages even when the page is closed. Spam sites ask you to tap Allow to prove you are not a robot or to watch a video, which is a trick. The permission is stored per site, so one tap can lead to years of alerts. The alerts may use titles that mimic system warnings, delivery messages or prizes. Removing the permission stops the alerts, because the site can no longer send them.
+## Step by Step on Android
+Long press the notification and open the site details, or open Chrome settings and go to Notifications. Look at the list of sites that can send alerts. Block those you do not recognise. Turn off the setting that lets sites ask to send notifications, or choose the quieter option. Clear site data for suspicious sites. Open Settings, Apps and check for unknown apps, especially ones that you did not install on purpose. Open the notification settings for Chrome and for the channels it uses, and turn off categories that you do not need.
+## Step by Step on Windows and Mac
+Open Chrome, go to Settings, Privacy and security, Site settings and then Notifications. Review allowed sites and remove those you do not trust. Choose to block sites from asking to show notifications, or enable the quieter prompts. Clear browsing data for the last few weeks if the alerts began recently. On Windows, check Settings, System, Notifications for browser notifications, and turn off the ones you do not want. On Mac, check System Settings, Notifications, and review Chrome.
+## Recognising Fake Virus and Prize Alerts
+Real security software does not ask you to call a phone number, buy a cleaner or pay a fee through a browser notification. Alerts that say your device is infected, that you won a prize or that a package is waiting are usually spam or scams. Do not tap them, do not call numbers and do not enter payment details. Close the notification and remove the permission. If you tapped and entered details, change passwords, contact your bank if you paid and run a security scan.
+## Extensions, Adware and Unknown Apps
+Browser extensions can show ads, redirect searches or open tabs. Open the extensions page and remove those that you do not recognise or no longer need. On phones, adware may arrive in apps that ask for notification permission and then show ads outside the app. Remove unknown apps, check which apps have draw over other apps permission and revoke it from those that do not need it. Run a scan with the built in protection or a trusted security tool. See the hijacker guide for further cleanup.
+## Quiet Mode and Healthy Notification Habits
+Chrome can show a quieter prompt that does not interrupt you, and can warn about sites that send spam. Allow notifications only for sites that you trust and need, such as email, calendars or messaging. For news and shopping, consider using a feed reader or checking the site yourself. Review permissions every few months. Teach family members to read prompts carefully and to say no by default.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Alerts keep coming after blocking | A different site or an app | Check the full list and installed apps |
+| Cannot find the sending site | Alert uses a different label | Long press, check app details |
+| Alerts return after clearing | Extension or adware | Remove extension, scan |
+| Chrome asks constantly | Prompts still allowed | Turn off prompts |
+| Windows shows ads from the browser | Edge or other browser | Check the other browser settings |
+| Alerts only on one phone | App permission | Check app notification settings |
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+desc+: Worked examples, a support table and a network checklist are included for home and small office printers.
+exc+: A worked example, a support table, step by step setup for iPhone and Android, router isolation and guest network checks, Wi-Fi Direct, firmware updates, a network checklist and a troubleshooting table.
+lead+: A worked example and a support table follow below.
+## Worked Example: A Home Printer on the Wrong Network
+Imran's printer works from his laptop, but his phone says no printers found. He opens the router settings and sees that the printer is on the main network, while his phone joined a guest network that isolates devices. He joins the main network, opens the print option and the printer appears. He also finds that the printer's firmware is old, updates it and prints a test page from the phone. Later, his Android tablet cannot print, so he installs the printer maker's plugin and enables the print service. Both devices print without problems. The causes were network isolation and a missing print service on one device.
+## Support and Setup Table
+| Device | Built in support | If missing |
+| iPhone and iPad | AirPrint | Check printer model and firmware |
+| Android | Default print service and Mopria | Install the maker plugin |
+| Windows PC | Driver or generic | Install the driver |
+| Mac | AirPrint and drivers | Add printer in settings |
+| No support | Maker app or email print | Use the maker app |
+## Step by Step on iPhone
+Make sure the printer is on and connected to Wi-Fi. Connect the iPhone to the same network. Open the document, tap the share button, choose Print and select the printer. If it does not appear, check that the printer supports AirPrint, restart both devices and the router, and check that the network is not isolating devices. If you use a VPN on the phone, turn it off while printing. Update iOS and the printer firmware.
+## Step by Step on Android
+Open Settings and search for printing. Make sure the default print service is on. Open the document, choose Print from the menu and select the printer. If no printer appears, add one by name or address. Install the maker's plugin from the official store, or Mopria print service if your printer supports it. Allow permissions for nearby devices if asked. Restart the print service and the phone.
+## Finding the Printer on the Network
+Look at the printer's display or print a network configuration page to find the IP address and network name. Check that it is connected to the same router as your phone. Some routers have separate bands, and printers often use only two point four. Phones on five gigahertz can still print if both bands share one network, but some routers isolate bands. If so, connect the phone to the two point four band for printing.
+## Router Isolation, Guest Networks and VLANs
+Client isolation stops devices on Wi-Fi from talking to each other, which is good for guest networks and bad for printers. Turn off client isolation on the network where the printer lives, or place the phone on the same network. Make sure that multicast and device discovery are allowed, since AirPrint and Mopria use discovery. Mesh systems and access points may need settings changes. Avoid using a printer on a guest network.
+## Wi-Fi Direct and USB Alternatives
+Many printers offer Wi-Fi Direct, which creates a direct network between phone and printer. Turn it on from the printer menu, join its network from the phone and print. The phone loses internet while connected, unless it uses mobile data. For one time use, this is a good fallback. Some printers also support USB or Bluetooth. Another option is to send a document by email to the printer if it supports that.
+## Firmware, Drivers and Maker Apps
+Update the printer firmware from the maker's site or the printer's menu. Update the maker app on the phone, which can also set up the printer and check ink. Remove duplicate printer entries on your computer. If you share a printer from a PC, make sure the PC is on. If you use cloud printing features, check the maker's current service status.
+## Print Quality and Common Print Problems
+If printing works but quality is poor, check ink or toner, run a cleaning cycle and use the right paper type. If jobs stay in the queue, restart the printer and clear the queue. If the printer says offline, check power, network and the printer's sleep settings. Keep spare ink and paper, and avoid very cheap ink that may clog heads.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Printer not listed | Different network or isolation | Same network, disable isolation |
+| Prints blank pages | Ink or head issue | Clean heads, replace ink |
+| Job stuck | Queue or offline | Restart, clear queue |
+| Android cannot print | Service off | Enable print service |
+| iPhone says no AirPrint printers | Printer unsupported | Use maker app |
+| Works then stops | Printer asleep or IP changed | Reserve IP, wake printer |
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+desc+: A worked example and a driver table are included.
+exc+: A worked example, a driver type table, steps for Device Manager, services, store app, context menu, clean install, hybrid graphics on laptops, display connection tips and a troubleshooting table.
+lead+: A worked example and a driver table follow below.
+## Worked Example: Panel Missing After a Windows Update
+Dev notices that the NVIDIA Control Panel no longer appears when he right clicks the desktop, and the companion app does not open. He opens Device Manager, sees the NVIDIA adapter listed without errors and checks the driver version. He opens the Microsoft Store, searches for the control panel app and installs it. The panel appears. The companion app still hangs, so he restarts the NVIDIA services, then downloads the latest driver from the official website and uses a clean install option. After a restart, both apps work. He stores the installer on a drive for next time. The cause was a missing store component after an update and a broken driver component.
+## Driver Types and Delivery
+| Driver source | Includes panel | Note |
+| Official installer from the maker | Usually installs or prompts for the panel app | Offers clean install |
+| Windows Update driver | May not include the panel | Panel from the store |
+| Laptop maker driver | May include custom settings | Follow the maker advice |
+| Studio versus Game ready | Both support the panel | Choose by use |
+Newer driver packages deliver the control panel as a store app. If the store component is missing, the panel does not show in the menu. Some systems also use a new unified app. Keep the driver and the panel updated.
+## Step by Step: Check the GPU and Driver
+Open Device Manager, expand Display adapters and confirm the NVIDIA GPU is listed with no warning icon. Open its properties, Driver, and note the version and date. If it shows a basic adapter, install the driver. Check that your display is connected to the NVIDIA card on desktops, not to the motherboard port. For laptops, check the graphics settings to see which GPU runs apps.
+## Step by Step: Services and Visibility
+Open the Services app and look for the NVIDIA display services. Restart them, and set them to start automatically. Open the panel from the Start menu if the right click option is missing. In the panel's desktop menu, turn on the option to add the panel to the desktop context menu. If the panel opens but shows few settings, the display might be connected to the integrated GPU.
+## Reinstall the Panel App and the Driver
+Open the Microsoft Store and search for the control panel app, then install it. If the store fails, see the store download guide. Download the latest driver from the official site for your GPU, run the installer and choose custom installation if you want a clean install. After installation, restart. If you used a laptop maker driver, check the maker site for the recommended version, since some laptops need their own driver.
+## Using a Clean Driver Removal Tool
+If the driver is broken, use a reputable removal tool in safe mode to remove old files, then install a fresh driver. Download tools only from the official project site. Back up your restore point before you do it. Follow the steps carefully, and do not remove other drivers. After the clean removal, install the new driver and test.
+## Laptops With Hybrid Graphics
+Laptops switch between integrated and NVIDIA graphics. Some settings are only available when the display connects through the NVIDIA GPU. Check the laptop's graphics mode in the BIOS or the maker's app, and in Windows graphics settings choose the high performance GPU for apps that need it. External monitors connected to ports wired to the NVIDIA GPU may reveal more settings. Keep the laptop plugged in when testing.
+## GeForce Experience and Alternatives
+The companion app helps with driver updates, game settings and recording, but it is not required for the driver. If it fails to open, check the internet connection, sign in, date and time and firewall settings. You can install drivers manually from the website, and use Windows settings for most graphics options. If you do not want the app, do not install it, or remove it after installing the driver.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| No NVIDIA in Device Manager | GPU disabled or unseated | Enable, check BIOS, reseat on desktops |
+| Panel missing, GPU present | Store app missing | Install the app |
+| Panel crashes | Corrupt driver | Clean install |
+| App stuck on loading | Network or sign in issue | Check connection, restart services |
+| Settings missing | Display on integrated GPU | Connect to the NVIDIA port |
+| Black screen after install | Driver conflict | Boot safe mode, roll back |
+=== how-to/how-to-fix-vpn-connected-but-no-internet-windows-11-dns-mtu-split-tunnel-ikev2-wireguard-l2tp-firewall
+desc+: A worked example and a diagnosis table are included.
+exc+: A worked example, a diagnosis table, a test plan with ping and trace commands, DNS and MTU steps, protocol and split tunneling checks, firewall, kill switch and router issues, and a troubleshooting table for Windows 11.
+lead+: A worked example and a diagnosis table follow below.
+## Worked Example: Connected but Pages Hang
+Naveen connects to his office VPN from home. The client says connected, but pages do not load. He disconnects and sees that his home internet works. He reconnects and tries pinging a public address, which works, but pinging a website name fails, so DNS is the problem. He flushes DNS, sets the VPN to use the company resolver and tries again. Websites load, but some large pages stall, so he lowers the MTU a little. Everything works. He writes down the steps, and when his provider changes the router later, he knows to check the same layers. The causes were DNS and packet size, not a broken VPN.
+## Diagnosis Table
+| Symptom | Likely layer | First action |
+| Nothing loads at all | Routing or kill switch | Disconnect, test, check routes |
+| IP ping works, names fail | DNS | Flush DNS, set resolver |
+| Small pages load, large hang | MTU | Lower the MTU |
+| Works on mobile hotspot only | Router or ISP block | Change protocol or port |
+| Only local devices fail | Split tunneling | Review local access settings |
+| Disconnects after a few minutes | Idle timeout or Wi-Fi | Keepalive, stable network |
+## Step 1: Establish a Baseline
+Disconnect the VPN. Open a website and run a simple speed test. If the internet fails without the VPN, fix the base network first, using the connected no internet guide. If it works, connect the VPN and check the VPN client log for errors. Note the assigned address and the DNS servers it uses. Open a command prompt and run a ping to a public IP address, then to a website name. The result tells you whether the tunnel passes traffic and whether names resolve.
+## Step 2: DNS Fixes
+Flush the DNS cache with the standard command in an administrator command prompt. In the VPN settings, choose to use the VPN's DNS, or set a public DNS on the adapter for testing. Turn off DNS over HTTPS temporarily in the browser to see whether it conflicts. Check that no other software, such as a security tool, forces its own DNS. For company VPNs, use the company resolver for internal names.
+## Step 3: MTU and Packet Size
+Tunnels add overhead, so packets that fit on your network may be too large inside the tunnel. Symptoms include pages that start loading and stall, and uploads that hang. Try lowering the MTU on the VPN adapter in small steps, such as to one thousand four hundred, one thousand three hundred and then lower, and test after each change. Some clients have an MTU option. On Windows, use the network commands to set the adapter MTU and then restore it if it does not help.
+## Step 4: Protocol and Port Choice
+Some networks block certain protocols. If one protocol fails, try another: WireGuard for speed, IKEv2 for stability on mobile networks, OpenVPN on TCP port four hundred forty three to pass strict firewalls, and L2TP only if required. Check that the router allows VPN passthrough where relevant. Update the VPN client, since new releases fix compatibility problems. See the WireGuard and OpenVPN comparison for how they differ.
+## Step 5: Split Tunneling and Routes
+Split tunneling decides which traffic uses the VPN. If the rule is wrong, traffic may be sent to the tunnel but not allowed out. Check the app's split tunneling settings and your routes. If local devices such as printers fail while connected, allow local network access in the client. If a particular app fails, add it to or remove it from the tunnel list. Reset to default routes when testing.
+## Step 6: Firewall, Security Software and Kill Switch
+A kill switch blocks traffic when the VPN is down, which can make it seem that internet is dead if the tunnel failed silently. Disable the kill switch for testing, then enable it again. Check Windows Firewall and third party security tools for rules that block the VPN adapter. Allow the VPN client through. Remove old VPN adapters from previous clients that may conflict. Restart after changes.
+## Step 7: Router, Provider and Another Network
+Test the same VPN on a phone hotspot. If it works, your router or provider is blocking or interfering. Check router settings such as VPN passthrough, firewall modes and parental filters. Update router firmware. Some providers use carrier grade network address translation, which can disrupt certain protocols. Contact the provider if needed. In public networks, captive pages must be completed before the VPN works.
+## Safety and Privacy Notes
+Use VPN clients from trusted sources, since fake clients steal data. Do not install random profiles or configuration files from strangers. Do not disable your firewall permanently. For company VPNs, follow policy and ask IT before changing settings. Remember that a VPN does not make you anonymous, and that it moves trust to the VPN operator.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Connected, no pages | DNS or kill switch | Flush DNS, test without kill switch |
+| Pages hang halfway | MTU too high | Lower MTU |
+| Fails on one network | Protocol blocked | Change protocol or port |
+| Local devices unreachable | Split tunnel settings | Allow local network |
+| Disconnects often | Weak Wi-Fi or timeout | Stabilise network, enable keepalive |
+| Slow speeds | Server load or protocol | Choose another server or protocol |
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+exc+: It also covers kids, family phones, work browsers and safe habits for the future.
+lead+: Advice for family phones and work browsers follows too.
+## Family Phones, Kids and Older Relatives
+Children and older relatives often tap Allow without reading. Set up their phones so that Chrome blocks notification prompts by default, and review the allowed list during regular family tech checks. Explain that a site asking you to tap Allow to continue is a trick. Teach them to close the tab, not follow instructions in alerts and tell an adult about scary messages. Use parental controls where appropriate, and keep system and browser updates on. Install apps only from the official store, and remove games that show full screen ads. For older relatives, write a short card with three rules: do not tap Allow on random sites, do not call numbers from pop ups, and ask a family member first. These habits stop most scams before they start, and they make phones calmer and more useful.
+## Work Browsers and Managed Devices
+On a work computer, administrators may control notification settings through policy. Do not install extra extensions to block alerts without permission. If you see spam notifications on a managed device, report them to IT, since they may signal a compromised extension or a phishing site. Keep work and personal browsing in separate profiles. Use the work profile for approved sites only. For websites that you do need to notify you, such as calendars or ticket systems, allow them deliberately and review them every quarter.
+## Safe Habits for the Future
+Use a content blocker that stops many malicious sites, keep Safe Browsing on, avoid sites that offer free streaming or cracked software, and check the address in the bar before you allow anything. Read prompts slowly. Prefer apps or email for important alerts instead of browser notifications from unknown sources. If a site you trust sends too many alerts, change its notification settings or unsubscribe. Learn where the settings are, so that you can fix problems in less than a minute.
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+exc+: It also covers small offices, shared printers and a security checklist.
+lead+: Small office tips and a security checklist follow too.
+## Small Offices and Shared Printers
+In an office, several people print from different devices, so planning helps. Give the printer a fixed address by reserving it in the router, so that it does not change after restarts. Put it on the main staff network, not the guest network, and keep a short guide for staff with the network name and steps. Check that the printer's sleep mode does not stop network services. Keep spare toner and paper, and assign someone to manage supplies. Label the printer with its name and address. For shared printing through a computer, make sure the computer stays on. For busy offices, a printer with Ethernet is more stable than Wi-Fi. Test printing from phones, laptops and tablets after any router change, and keep a record of working settings. If staff bring their own devices, decide whether they may join the staff network or must use a guest printing method.
+## Printer Security Checklist
+Printers are small computers on your network. Change the default admin password, update firmware, turn off services you do not use, avoid exposing the printer to the internet and use secure printing for sensitive documents. Disable unused protocols and check the printer's web page for settings. When selling or disposing of a printer, reset it and clear stored jobs. If the printer supports email printing, restrict who can send to it, since spam can waste paper and ink. Keep the printer on a separate network segment if your router supports it, and make sure that discovery still works for approved devices.
+## Using Cloud and Email Printing
+If local printing fails, some printers can receive jobs by email or through the maker's cloud service. These services need an account and a working internet connection. Check the maker's current options and privacy terms, because cloud printing sends documents through external servers. Do not print confidential documents through services you do not trust. For occasional printing away from home, consider a local print shop or a library service.
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+exc+: It also covers backups, rollbacks and safety when installing drivers.
+lead+: Backups, rollbacks and safe installation advice follow too.
+## Backup, Restore Points and Rollbacks
+Before changing a graphics driver, create a restore point and note your current driver version. If the new driver causes crashes, open Device Manager, the NVIDIA adapter properties, Driver, and use roll back if available. You can also install an older driver from the official archive. Keep the installer of a version that worked well. After installing, test with a game or benchmark for stability, and check temperatures. If your system freezes during installation, wait a few minutes before restarting. If the display goes black, boot into safe mode and remove the driver using the standard uninstall method. For laptops, keep a copy of the maker's recommended driver, since generic drivers may lack power features. Always keep your system updated, and avoid installing drivers from unofficial sites, bundled download managers or tools that claim to update everything with one click, since these may carry unwanted software.
+## Choosing Between Driver Versions
+Studio drivers focus on stability for creative software, and game ready drivers focus on new game support. Choose studio drivers if you edit video or do three dimensional work, and game ready if you play new releases. If your system is stable, you do not need to update every release. Read the release notes for fixes that affect you. Wait a few days after a major release if you value stability, and search for user reports.
+## Hidden Settings and Alternatives
+Some features are available in other places. Windows graphics settings control the preferred GPU for each app. The vendor overlay or companion app manages recording and game settings. The control panel controls display, colour and three dimensional settings. If you cannot find an option, search the panel's menu, check for different display connections or use the companion app. Keep notes of your preferred settings, such as colour range for monitors, so that you can restore them after a clean install.
+=== how-to/how-to-fix-vpn-connected-but-no-internet-windows-11-dns-mtu-split-tunnel-ikev2-wireguard-l2tp-firewall
+exc+: It also covers work VPNs, travel use and a final checklist.
+lead+: Work VPNs, travel tips and a final checklist follow too.
+## Work VPNs, Hotels and Travel
+Company VPNs may force all traffic through the office, which can slow things or block some websites. If you cannot reach internal sites, check that the VPN gives you the right DNS and routes, and ask IT for current settings. In hotels and airports, a login page may block traffic until you accept terms, even though the VPN says connected. Open a browser without the VPN, complete the page, then connect the VPN. Some countries and networks block VPN protocols, so keep a second protocol or port ready. Test your VPN before a trip, and save configuration files and instructions offline. Keep your phone hotspot as a backup. Respect local laws and company rules, and use only approved VPN services for work.
+## Final Checklist
+Test without the VPN, ping an IP and a name, flush DNS, set DNS, lower MTU, try another protocol, check split tunneling, review the firewall and kill switch, test on another network, update the client and write down the working settings for next time.
+## Worked Example: A Router Blocks the VPN
+Priya's VPN works on her phone hotspot but not on her home Wi-Fi. She logs into the router and finds a setting that blocks certain traffic by default for security. She turns on VPN passthrough for the protocol she uses, updates the router firmware and restarts. The VPN now passes traffic. She learns that the router, not the VPN app, was the blocker, and that a test on another network saved hours of changes on her PC.
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+lead+: Step by step help follows.
+## Step by Step: A Ten Minute Cleanup Routine
+Minute one: do not tap the alert, and long press or open details to see the sender. Minutes two and three: open Chrome notification settings and block the sender. Minutes four and five: scroll through all allowed sites and block those you do not recognise or need. Minute six: turn off new prompts. Minutes seven and eight: review extensions on computers, and installed apps and special permissions on phones. Minute nine: run a security scan. Minute ten: restart the device and watch for new alerts during the day. Keep a note of the site names you blocked, so that you can recognise repeats. If alerts return, check other browsers and apps installed on the device, because the same permission model exists in them. If you use sync, check settings on your other devices too, because permissions may sync. Repeat the routine every few months, and ask relatives to do the same on their devices.
+## Questions People Ask
+Does blocking a site break the site? No, it only stops alerts. Can I allow only a few trusted sites? Yes, and that is the best approach. Why do alerts continue after uninstalling Chrome? Another browser or app may be the sender. Do alerts mean my phone is hacked? Not usually, but scams do use them, so stay careful. Should I factory reset? Only as a last step after other fixes and backup.
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+exc+: Tips follow here.
+## Step by Step: A Fifteen Minute Setup From Scratch
+Unbox or reset the printer, connect it to power and install ink and paper. Use the printer's screen or the maker app to join your home Wi-Fi, entering the password carefully. Print a network configuration page to see the address and status. On your phone, join the same network, open a document and choose Print. If the printer does not appear, restart the router and printer, then check that client isolation is off. Install the maker app to complete setup, register the printer and update firmware. Test printing a colour page and a black and white page. Reserve the printer address in the router so it does not change. Record the printer name, network name and admin password somewhere safe. Share a short guide with family members, including how to use Wi-Fi Direct if the network is down. Check ink levels and run a nozzle check once a month, so that print quality stays good. See [[how-to:how-to-fix-windows-update-stuck-downloading-error-0x80070002-0x800f081f|Windows Update fixes]] if a Windows driver update interrupts printing on a connected PC.
+## Questions People Ask
+Do I need the maker app? It helps with setup and ink, but not always for printing. Can I print from outside the home? Only with cloud or email features. Why does printing work for a while and then stop? The printer may sleep or change address. Can I print photos from the phone? Yes, with the right paper and settings. Does scanning work from the phone? Some printers support scanning through the maker app.
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+exc+: Tips follow here too.
+## Step by Step: A Careful Fifteen Minute Routine
+Minute one: open Device Manager and confirm the GPU. Minutes two and three: note the driver version and date. Minutes four and five: open Services, find the NVIDIA entries and restart them. Minute six: open the Start menu and search for the panel. Minutes seven and eight: if the panel is missing, install it from the Microsoft Store. Minutes nine to twelve: if it still fails, download the latest driver from the official website and run a custom installation with the clean option. Minute thirteen: restart. Minutes fourteen and fifteen: open the panel, set your preferred options and test a game or video. Write down what fixed it. If the screen goes black or the system crashes during the process, boot into safe mode and use the standard driver removal, then install again. If you keep seeing the same problem after every Windows update, check that Windows is not replacing your driver with a generic one, and that the store app is set to update automatically. Keep the driver installer and a restore point ready for quick recovery.
+## Questions People Ask
+Do I need the panel for gaming? Not always, but it helps with display and three dimensional settings. Can I use the Windows settings instead? For many options, yes. Why does the panel disappear after updates? The store app may be removed or replaced. Is the panel safe to download from the store? Yes, if it is the official app from the GPU maker. What if I have an AMD or Intel GPU? Use the vendor tool for that GPU.
+=== how-to/how-to-fix-vpn-connected-but-no-internet-windows-11-dns-mtu-split-tunnel-ikev2-wireguard-l2tp-firewall
+exc+: Tips follow here.
+## Step by Step: Commands for Testing Safely
+Open a command prompt and use a few simple commands. The ping command with a public address tests basic connectivity. The same command with a website name tests DNS. The trace command shows where packets stop. The command that shows the IP configuration lists adapters, addresses and DNS servers, and you can compare them with and without the VPN. The command that flushes DNS clears stale entries. The commands that reset the network stack should be used only if simpler steps fail, and they need a restart. Write down the results in a note: what worked, what failed and what changed. If you ask for help from IT or the VPN provider, share these results, plus the client log and the time of the failure. This saves time and avoids guesswork. Avoid copying commands from unknown sources, since some can change settings you do not intend to change. Use the official documentation of your VPN client and Windows for exact command syntax.
+## Questions People Ask
+Does a VPN slow my internet? It can, depending on distance and load. Can antivirus break a VPN? Yes, through firewall features. Should I use the VPN on public Wi-Fi? Yes, it can add protection, but keep the system updated. Why does my VPN work on my phone but not my PC? Settings, drivers or software differ. Is a free VPN safe? Many collect data, so choose carefully.
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+## Final Checklist
+Sender identified, permission blocked, prompts turned off, extensions reviewed, unknown apps removed, scan completed, family informed and a quarterly review set in your calendar. Keep screenshots of your clean settings so that you can compare later, and share them with relatives who ask for help.
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+exc+: Extra tips included.
+## Final Checklist
+Printer supports the standard, same network, no isolation, print service on, firmware current, address reserved, test page printed from the phone, admin password changed, spare ink stored and a guide shared with the people who print. Check again after router or phone updates.
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+exc+: Extra tips included here.
+## Final Checklist
+GPU visible in Device Manager, services running, panel installed from the store, desktop menu option on, driver installed from the official site with a clean install if needed, hybrid graphics checked and restore point created. If Windows Update keeps replacing the driver, see [[how-to:how-to-fix-windows-update-stuck-downloading-error-0x80070002-0x800f081f|Windows Update fixes]] and pause driver updates temporarily while you test. Keep notes of the settings you changed and the version that worked, so that you can return to it if a later release causes problems. Check temperatures and fan behaviour after installing, and report persistent crashes to the maker with logs.
+=== how-to/how-to-fix-vpn-connected-but-no-internet-windows-11-dns-mtu-split-tunnel-ikev2-wireguard-l2tp-firewall
+## Closing Notes
+Take one layer at a time, keep notes and test after every change. If you manage a team, publish a short guide with the working settings, so that people can fix common problems without waiting for support, and review it when software or network equipment changes. Share what worked with colleagues, since VPN issues often repeat across devices and networks.
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+## Reminder
+A quiet browser is a safer browser, so keep prompts off and review permissions regularly.
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+## Closing Tip
+Keep a note of your printer name, address and admin details where family members can find them.
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+## Closing Tip
+Keep a copy of a stable driver on a USB drive, along with a note of your display settings and colour preferences for quick recovery.
+=== how-to/how-to-fix-vpn-connected-but-no-internet-windows-11-dns-mtu-split-tunnel-ikev2-wireguard-l2tp-firewall
+## Closing Tip
+Keep the client updated and a second protocol configured as a fallback, and share the notes with anyone who uses the same VPN, so that nobody repeats the same long search for answers.
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+## Final Word
+Say no to prompts by default, and your browser will stay quiet and safe.
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+## Maintenance Routine
+Once a month, print a test page, check ink levels, update firmware and confirm that your phone still finds the printer. Clean the print heads if lines appear, keep paper dry and store spare cartridges flat in a cool place. Tell family members to report problems early.
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+## Final Word
+Be patient, change one thing at a time and keep your installers, notes and restore points ready, so that driver problems become small interruptions instead of long evenings of troubleshooting.

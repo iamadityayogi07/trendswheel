@@ -1,0 +1,250 @@
+=== social/snapchat-notifications-not-working-delayed-no-sound-fix-android-iphone-battery-saver-focus-mode
+desc+: A worked example, device paths and a symptom table are included for quick diagnosis.
+exc+: A worked streak example, exact paths for Android and iPhone, a symptom table, advice for Focus modes, battery managers and notification channels and a privacy note help you restore alerts safely.
+lead+: A worked example, exact device paths and a symptom table follow below.
+## Symptoms and What They Usually Mean
+| Symptom | Likely cause | First fix |
+| No alerts at all | System permission off | Allow notifications for Snapchat |
+| Alerts only when app is open | Background limits | Remove battery restrictions |
+| Alerts arrive hours late | Data saver or sleeping apps | Allow background data |
+| No sound or vibration | Silent mode or channel settings | Check sound and channel |
+| Alerts for some friends only | Muted chats or stories | Review notification settings per friend |
+| Alerts stopped after update | Permission reset | Re enable in system settings |
+## Worked Example: A Streak at Risk
+Maya keeps a long streak with her friend. One evening she discovers that she missed three snaps because no alerts arrived. She opens Snapchat settings and sees that notifications are on. She then opens the phone's app settings and finds that Snapchat notifications were switched off after a system update. She also finds that her phone's battery optimiser had put Snapchat in a sleeping apps list. She enables notifications, removes the app from the sleeping list, sets battery use to unrestricted and tests with a friend. Alerts arrive within seconds, and her streaks continue. She also sets a reminder in her calendar for long streaks as a backup.
+## Exact Paths on Android
+Open Settings, Apps, Snapchat, Notifications and make sure All Snapchat notifications is on, then open each category such as chats and stories and check sound and importance. Open Battery, set Snapchat to unrestricted or remove it from sleeping apps. Open Mobile data, allow background data and unrestricted data usage. Check Do Not Disturb exceptions and schedules. On some brands, open the security or phone manager app and allow auto start for Snapchat.
+## Exact Paths on iPhone
+Open Settings, Notifications, Snapchat, and allow notifications with banners, sounds and badges. Open Settings, Focus and check each Focus mode, adding Snapchat to allowed apps if you want alerts. Open Settings, General, Background App Refresh and allow it for Snapchat. Turn off Low Power Mode when you expect important alerts, since it reduces background activity. Check Screen Time limits, which can block the app at certain times.
+## In-App Settings That Matter
+In Snapchat, open your profile, tap the settings icon, then Notifications. Enable the types you want, such as chats, snaps, stories and mentions. Check the sound setting. In the chat or friend settings, make sure you did not mute that person. Mutes are easy to set by accident when swiping or holding. If you use Ghost Mode or other privacy features, they do not stop notifications from friends, but check them for completeness.
+## Why Battery Managers Block Alerts
+Many manufacturers add aggressive power management that stops apps from running when the screen is off. When Snapchat cannot wake up, push messages wait until you open the app. This is why alerts appear all at once when you unlock the phone. The fix is to allow the app to run in the background, disable adaptive battery restrictions for it and lock it in the recent apps list on phones that support it. Avoid third party battery cleaners, which close apps and delay alerts.
+## Data Saver, Network Filters and VPNs
+Data saver modes can block background traffic. Turn them off for Snapchat. If you use a VPN, a private DNS or an ad blocking profile, test without them, since some filters block push services. Public Wi-Fi and school or work networks may block the ports used for push notifications, so alerts may work on mobile data but not on that Wi-Fi. If only one network has the problem, it is a network policy.
+## Refreshing the Push Token
+Push services link your device to your account using a token. If the token goes stale, the app may not receive alerts even when everything else is right. Logging out and in, clearing the cache or reinstalling creates a new token. Before logging out, make sure you remember your password and have access to your email or phone for verification. Back up Memories first.
+## Multiple Devices and Account Security
+If you log in on a second device, alerts may go to the other phone or fail on the first. Check active sessions in security settings and log out of devices you do not use. If you see devices you do not recognise, change your password and enable two factor authentication. Silent alerts can also hide a takeover, so review login alerts regularly.
+## A Simple Test Routine
+Ask a friend to send a snap and a chat while your app is closed and the screen is off. Check whether the alert arrives within a minute. Repeat after each change so that you know which fix worked. Keep notes, and if the issue returns, reverse the most recent change first.
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+desc+: A worked example, device paths and a table of alert types are included for clarity.
+exc+: A worked marketplace example, exact paths for Android and iPhone, a table of alert types, advice for Messenger, groups and pages and security checks help you fix missing alerts and avoid missing buyers.
+lead+: A worked example, exact device paths and a table of alert types follow below.
+## Alert Types You Can Control
+| Alert type | Where to control it |
+| Comments and reactions | Settings and privacy, Notifications |
+| Group posts | Group notification settings, per group |
+| Marketplace | Marketplace notification settings |
+| Pages and professional tools | Page settings and Meta Business Suite |
+| Messenger chats | Messenger settings, per chat |
+| Birthdays and memories | Notification types, can be turned off |
+| Security alerts | Always keep on, plus email |
+## Worked Example: A Missed Marketplace Buyer
+Imran sells furniture on Marketplace. A buyer messages him, but he sees the message two days later, and the buyer buys elsewhere. He checks Facebook settings and finds that push alerts for Marketplace are off after he muted a noisy group. He also finds that Messenger notifications are set to mute for a day. He turns on Marketplace alerts, unmutes Messenger, allows unrestricted battery use and tests with a friend. The next buyer receives a reply within minutes, and he completes the sale. He also enables email alerts as a backup.
+## Exact Paths on Android
+Open Facebook, tap the menu, Settings and privacy, Settings, Notifications, and check each category. Then open the phone's Settings, Apps, Facebook, Notifications, and enable all categories. Do the same for Messenger. Open Battery for each app and select unrestricted. Check Do Not Disturb schedules and exceptions. Turn off data saver for the apps, and allow background data.
+## Exact Paths on iPhone
+Open Settings, Notifications, Facebook, and allow notifications with sounds and badges. Do the same for Messenger. Check Focus modes and add both apps to allowed lists. Allow Background App Refresh. Check Screen Time app limits, which can lock apps. In Facebook, review Settings, Notifications, and check push for each type.
+## Messenger Specifics
+Messenger has settings for notifications, sounds, message previews and chat specific mutes. Check that the conversation is not muted from the chat info page. Message requests from people you are not connected to go to a separate folder, and may not alert you, so check Message requests and Spam folders. If you use Messenger on several devices, notifications may appear on only one.
+## Groups, Pages and Professional Accounts
+Each group has its own notification setting: all posts, highlights, friends' posts or off. Check groups where you expect alerts. Page admins should check page notification settings in Meta Business Suite, because page alerts are separate from personal ones. Assign more than one admin so that alerts reach several people and messages are not missed during travel or illness.
+## Why Alerts Arrive Late
+Late alerts come from background restrictions, weak connections, system battery modes and sometimes server delays. If alerts arrive in batches when you open the app, the phone is blocking background activity. Open the app and see whether there is a banner about notifications being off. Check the clock and time zone, since wrong time can break secure connections to push servers.
+## Security Alerts and Login Notifications
+Do not turn off alerts about logins and security changes. They warn you when someone tries to access your account. Add an email address that you check often and review Security and login settings. If you suspect a hacked account, see [[social:recover-hacked-facebook-account-unknown-email-added|recovering a hacked Facebook account]]. Alerts you did not request, such as login codes, should be treated carefully, and you should never share codes with anyone.
+## Reducing Noise Without Losing Important Alerts
+Many people turn off all notifications because there are too many. Instead, reduce noise by choosing which types matter: messages from friends, Marketplace replies and security alerts. Turn off alerts for reactions, memories and suggestions. Use group highlights rather than every post. This keeps useful alerts and cuts distraction, so you will not be tempted to disable everything.
+## Final Checks and Testing
+After changes, ask a friend to comment and message you, and use another account to test group and marketplace alerts if you have one. Keep the apps updated, check settings after major updates and keep a note of what you changed. If problems persist on several phones and networks, report them through the Help option with screenshots.
+=== social/whatsapp-video-call-blurry-lagging-poor-quality-freezing-fix-wifi-data-saver-camera-settings
+desc+: A worked example, speed targets and a symptom table are included for planning calls.
+exc+: A worked family call example, speed targets, a symptom table, router and band advice, group call limits and tips for travel and mobile data help you get steady video on both sides.
+lead+: A worked example, speed targets and a symptom table follow below.
+## Symptoms and What They Mean
+| Symptom | Likely cause | Quick fix |
+| Blurry picture that sharpens later | Bandwidth dips | Move closer, close other apps |
+| Frozen frames, audio continues | Packet loss on one side | Switch band or network |
+| Robot voice and lag | High latency, congested Wi-Fi | Restart router, use wired backhaul |
+| Call drops | Weak signal or handover | Stay in one place, use Wi-Fi |
+| Only my video looks bad | Upload speed or camera | Test upload, clean lens |
+| Only their video looks bad | Their network or phone | Ask them to test |
+## Worked Example: A Family Call at Night
+Anita calls her parents on Wi-Fi at 9 pm. The video is blurry and freezes. She runs a speed test and sees decent download but poor upload because her brother is uploading a large video to the cloud. She asks him to pause the upload, moves nearer to the router and turns off data saver in WhatsApp. The picture sharpens within seconds. Her parents also restart their router, which clears a congested channel. The next call is clear. The cause was bandwidth competition, not the app.
+## Speed and Latency Targets
+A one to one video call needs roughly one to three megabits per second in each direction for good quality. Group calls need more on the receiving side. Latency under about one hundred fifty milliseconds feels natural, and packet loss above a few percent causes freezing. Upload speed is the usual bottleneck, especially on home broadband plans that are asymmetric. Test at the time you usually call, since evening speeds can drop.
+## Wi-Fi Improvements
+Sit within the same room or one wall away from the router. Use five gigahertz for speed at short range and two point four for wider range. Avoid microwaves and cordless devices that interfere with two point four. Change the channel in the router if neighbours crowd it. Place the router high and central. Use a wired link or mesh systems for large homes. Restart the router monthly. For long term improvements, see the guides on extending Wi-Fi range and fixing slow Wi-Fi.
+## Mobile Data Calls
+On mobile data, signal strength matters. Move near a window, avoid basements and moving vehicles, and use 5G or 4G where stable. Some plans throttle video after a quota, so check your plan. Turn off data saver for calls if you want quality, but know that quality uses more data. Consider calling over Wi-Fi at home to save data and improve stability.
+## Camera, Lighting and Phone Settings
+A dirty lens or low light forces the camera to reduce quality and add noise, which compresses poorly and looks blurry. Clean the lens, sit facing a window or lamp and keep the phone steady. Turn off beauty filters and effects that use extra processing. Close other camera apps. Avoid holding the phone in a hot place. If the phone throttles, remove the case and let it cool.
+## Group Calls and Device Limits
+Group calls require each participant to send and receive more streams, so quality drops with more people. Limit group size for important calls, ask people to turn off video if bandwidth is poor and use audio for large groups. WhatsApp supports limited participants per call, so for bigger meetings use a meeting platform. See [[tech:opus-audio-codec-sampling-rate-nyquist-bitrate-latency|how audio codecs work]] for why audio holds up better than video.
+## Updates, Compatibility and Settings Checks
+Update WhatsApp, the phone system and camera drivers through updates. If one person uses an old phone, calls can be limited by their hardware. Check microphone and camera permissions, and disable battery saver during calls. If notifications from other apps interrupt calls, use Do Not Disturb. Check that you are not using a VPN that adds latency.
+## Travel and Public Networks
+Hotel and cafe Wi-Fi are often congested and may throttle video. Use mobile data or a personal hotspot for important calls. Test before the call, and keep a backup plan such as switching to audio. Airports and trains have variable coverage, so expect drops.
+## Checklist Before an Important Call
+Test speed, close uploads, sit near the router, charge the phone, clean the camera, turn off data saver, restart the app if needed and tell the other person your plan if quality drops. Save a backup contact method such as a voice call.
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+desc+: A worked example, a spam signal table and a recovery plan are included for creators.
+exc+: A worked blogger example, a spam signal table, appeal templates, advice on claiming sites and affiliate disclosure, a ninety day recovery plan and tracking tips help rebuild reach safely.
+lead+: A worked example, a spam signal table and a recovery plan follow below.
+## Spam Signals and Safer Behaviour
+| Risky behaviour | Safer behaviour |
+| Posting the same pin to many boards at once | Spread unique pins across relevant boards |
+| Mass saving others' pins with links to one site | Save varied, relevant content |
+| Cloaked or shortened affiliate links | Direct links with clear disclosure |
+| Misleading titles that do not match the page | Accurate titles and descriptions |
+| Many accounts promoting one domain | One well run account |
+| Rapid automated actions | Natural, steady posting |
+## Worked Example: A Food Blogger Loses Reach
+Leena runs a recipe blog and posts twenty pins a day using a scheduler that repeats the same images to dozens of boards. Her reach drops, then her account is limited, and some pins show a warning. She reads the notice, removes duplicates, deletes irrelevant boards, fixes broken links, claims her website and posts three fresh pins per day with unique images and honest titles. She sends a short appeal explaining the changes. After two weeks, her access returns and reach recovers slowly over a couple of months. The main change was quality over volume.
+## How Pinterest Judges Pins
+Pinterest wants fresh, relevant pins that people save and click. It looks at image quality, title and description match with the page, the reputation of the domain, user reactions and policy compliance. A pin that sends users to a page that looks different from the promise is penalised. Pins that are exact duplicates add little value. Pins with clear, helpful images and text perform better over time.
+## Reading the Suspension Notice
+Notices list the rule and sometimes example pins. Common rules cover spam, misleading content, unsafe items, intellectual property and fake accounts. Save a screenshot and the email. If the notice is vague, review your recent activity: new tools, bulk imports, scheduler settings and link changes. Look for pins flagged in your account and for any domains that were blocked.
+## Writing an Appeal That Works
+Be brief and factual. Include the account email, say that you read the rule, describe what you removed or changed and promise to follow guidelines. Do not blame the platform, and do not send many appeals at once. Wait for a reply, and keep the email thread. Example structure: I received a suspension for spam. I reviewed my account, removed duplicate pins and misleading links, and I will post original content in line with the guidelines. Please review my account.
+## Claiming Your Website and Rich Pins
+Claiming proves that you own the site, shows your name on pins and unlocks analytics. Rich pins pull extra details from page metadata such as recipe data or product price. Add correct structured data to your pages and check it with validation tools. Keep your site fast and mobile friendly, since pins that lead to slow or broken pages perform poorly.
+## Affiliate Links and Disclosure
+Pinterest allows affiliate links if they follow rules, but cloaked redirects and mass linking are risky. Use direct links where possible, disclose that links earn commission and ensure that the destination matches the pin. Avoid sending traffic to pages with only ads and little content. Follow local advertising rules about disclosure.
+## A Ninety Day Recovery Plan
+In the first two weeks, clean up, fix links, claim your site and appeal. In weeks three to six, post a small number of high quality original pins daily, with varied images for each page and accurate descriptions. In weeks seven to twelve, build themed boards, test formats such as idea pins or video pins, and track saves and outbound clicks. Do not rush, since trust returns slowly. See [[social:instagram-hashtags-keywords-seo-captions-alt-text|keyword and caption habits]] for ideas that also apply to Pinterest search.
+## Tracking What Works
+Use analytics to see impressions, saves, outbound clicks and top pins. Keep a sheet of topics, pin titles and results. Reuse winning ideas with fresh images instead of copying the same pin. Check your site analytics to see which pins send engaged visitors, not only clicks.
+## Security and Ongoing Care
+Use a unique password and two step verification. Remove unknown apps from your account. Review connected schedulers and delete tools you do not use. If someone else manages your account, give limited access and review their activity. Keep a backup of your images and descriptions outside Pinterest.
+=== social/snapchat-notifications-not-working-delayed-no-sound-fix-android-iphone-battery-saver-focus-mode
+exc+: It also covers Ghost Mode, group chats and a final test routine.
+lead+: A final test routine follows too.
+## Snapchat Features That Affect Alerts
+Several features change what you see. Chat settings let you mute a friend or group. Story notifications can be turned on for specific friends. Memories reminders and Spotlight alerts can be switched off to reduce noise. Snap Map and Ghost Mode do not block alerts, but location sharing settings may confuse what you expect. Review each chat and friend settings screen if only some people are silent. See [[social:snapchat-ghost-mode-location-map-privacy-telemetry|Ghost Mode and the map]] for privacy settings that people often mix up with notifications.
+## Group Chats and Mentions
+In groups, you can choose to be notified for all messages or only mentions. Large groups produce many alerts, so people mute them and later wonder why they missed important messages. Use mentions for urgent items, and ask others to do the same. If you manage a group for a school club or small business, move urgent announcements to a channel that people follow closely, and use Snapchat for casual chats.
+## Notifications and Wearables
+Smartwatches and earbuds mirror phone alerts only if the phone delivers them. If the phone is silent, the watch is silent too. Check the companion app settings and the phone's notification mirroring options. Disconnect and reconnect the watch if alerts stop after an update. Remember that some wearables show only the first line and hide content when locked, which is a privacy feature.
+## Android Brand Specific Hints
+Manufacturers hide settings under different names. Look for app launch, auto start, protected apps, sleeping apps, deep sleep and battery optimisation lists. On some phones you must lock the app in the recents screen so that it is not closed by cleaners. After a major update, check these lists again, because updates sometimes reset them. If you cannot find the setting, search the settings menu for battery and notifications.
+## When the Problem Is the App Version
+New releases occasionally break notifications, and a patch follows a few days later. Check the store page for recent reviews that mention alerts. If many people report the issue, wait for an update and keep your own settings correct. Avoid installing unofficial versions or older files from websites, since they may steal login details. Use only official store updates.
+## Final Test Routine
+Close the app, lock the phone, wait one minute, ask a friend to send a snap, a chat and a story reply, and note when each alert arrives. Try with Wi-Fi and with mobile data. If all arrive within a minute, you are done. Keep a short note of the settings that worked so that you can restore them after an update.
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+exc+: It also explains how to stay safe from fake alerts and a test routine.
+lead+: Safety against fake alerts and a test routine follow too.
+## Fake Notifications and Phishing Alerts
+Scammers send fake notifications and emails that look like Facebook alerts, asking you to click a link to avoid account closure or to see who viewed your profile. Real alerts open inside the app and do not ask for your password by link. Check the sender address, avoid clicking links in suspicious messages and open Facebook directly instead. In the app, review Security and login, Where you are logged in and Recent emails from Facebook, to confirm what is real. See [[social:facebook-two-factor-code-not-received-fix|code delivery help]] if you expected a code that never came.
+## Email and SMS as Backups
+If push alerts are unreliable, set email alerts for important events and keep your phone number current for security codes. Email alerts help for Marketplace and page messages. Check spam folders and add Facebook sender addresses to your safe list. Do not rely on one channel for work. Business owners can use Meta Business Suite on a desktop browser during working hours to avoid missing messages.
+## Using Facebook Lite and Web While You Troubleshoot
+Facebook Lite uses less memory and may deliver alerts differently on weak phones. Using facebook.com in a mobile browser with notification permission can also work. This is useful as a temporary workaround if the main app stays silent. Do not install modified clients that promise extra features, since they often steal accounts.
+## Managing Alerts for Pages and Businesses
+Page owners should set alerts for messages, comments and mentions, and assign roles to teammates. Use saved replies and set response expectations in the page settings, so customers know when to expect an answer. Review page quality and policy notices, since restrictions can reduce reach. See [[social:facebook-page-restricted-monetization-removed-content-policy|page restrictions]] for recovery steps. Schedule a weekly check of unread messages in the inbox even if alerts work.
+## A Short Testing Routine
+Lock the phone, ask a friend to send a Messenger message, comment on your post and invite you to a group. Check the delay. Then test the page inbox with a second account. Write down which alerts arrive, and adjust settings for those that do not. Repeat after phone updates or app updates.
+=== social/whatsapp-video-call-blurry-lagging-poor-quality-freezing-fix-wifi-data-saver-camera-settings
+exc+: It also covers router placement, bandwidth sharing and a pre call checklist.
+lead+: Router placement and a pre call checklist follow too.
+## Sharing Bandwidth at Home
+A busy home network divides bandwidth among many devices. Streaming in ultra high definition, game downloads, cloud backups and security cameras can use most of the upload capacity. Pause large uploads before important calls. If your router supports quality of service, give priority to video calls or to the phone you use. Use a wired connection for streaming boxes and desktop computers so that Wi-Fi has more capacity for phones. Check the number of connected devices in the router app and remove those you do not use.
+## Router Placement and Settings
+Place the router in an open, central position, away from metal shelves, mirrors and thick walls. Keep antennas upright and the firmware updated. Choose a clear channel, use WPA2 or WPA3 and name the two bands differently if devices cling to a weak band. If your house has dead spots, add a mesh node or wired access point instead of a cheap repeater, which halves speed. Restart the router when problems appear, and schedule a monthly restart.
+## Phone Settings That Reduce Quality
+Power saving modes lower processor speed and screen refresh and may limit the camera. Turn them off during calls. Adaptive battery and background app limits can interrupt apps. Disable Wi-Fi sleep policies that turn off Wi-Fi when the screen is dim. Make sure the phone has enough storage, since low storage slows the system. Grant camera and microphone permissions, and check that no other app is using the camera.
+## Pre Call Checklist
+Test speed, close uploads and streaming, sit near the router, charge the phone or plug it in, clean the lens, face a light source, turn off data saver, update the app and tell the other person to do the same. If the call is important, start a few minutes early and have audio only as a fallback. After the call, note what helped.
+## Using Other Apps for Special Cases
+For work meetings with many people, use a meeting platform with adaptive layouts. For friends and family, WhatsApp is fine at small group sizes. See [[how-to:how-to-fix-discord-zoom-google-meet-audio-echo-mic-cutting-out-windows-mac|meeting audio fixes]] for echo and microphone problems in other apps.
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+exc+: It also explains what to avoid while waiting and when to ask for professional help.
+lead+: What to avoid while waiting follows too.
+## What to Avoid While You Wait
+Do not delete your whole account in panic, since it removes evidence of good behaviour. Do not create new accounts to repost the same content, which looks like evasion. Do not use paid tools that promise to restore accounts, since many are scams. Do not argue in public posts. Pause bulk scheduling tools, and keep a log of what you changed. Use the time to improve your website and prepare better images.
+## Content Quality Checklist for New Pins
+Use vertical images with a clear subject, readable text overlay, good contrast and no clutter. Write a title that matches the page and a description with natural keywords. Link to a page that fulfils the promise, loads fast and works on mobile. Avoid watermarks that cover the image, misleading before and after claims and sensitive content. Provide alt text for accessibility.
+## Boards, Sections and Organisation
+Create boards around clear topics, give them descriptive names and fill them with a mix of your pins and quality pins from others, if relevant. Archive boards that no longer fit. Boards with a clear theme help the system understand your content and help users find it. Avoid creating dozens of near identical boards to repeat pins.
+## When to Ask for Professional Help
+If your income depends on Pinterest traffic, consider a consultant who understands platform policies, not one who promises quick tricks. Check references, ask for a clear plan and avoid anyone who offers to buy followers or use automation. Learn the basics yourself so that you can judge advice. See [[social:detecting-fake-social-media-accounts-bot-farms|how fake engagement is spotted]] to understand why such tricks fail.
+## Diversifying Traffic
+Pinterest should not be your only source. Build an email list, a search friendly website and other social channels. Use a link in bio page, and track sources with campaign parameters. If one platform restricts you, others keep your audience reachable.
+=== social/snapchat-notifications-not-working-delayed-no-sound-fix-android-iphone-battery-saver-focus-mode
+## Quick Summary Table
+| Step | Where | Result to look for |
+| App settings | Snapchat, Settings, Notifications | Alert types on |
+| Permission | Phone settings | Banners and sounds on |
+| Focus and DND | Phone settings | Snapchat allowed |
+| Battery | Phone settings | Unrestricted |
+| Data | Phone settings | Background data on |
+| Session | Log out and in | Fresh token |
+## Final Reminder
+Work through the layers in order and test after each one.
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+## Quick Summary Table
+| Layer | Setting | What to check |
+| Facebook | Notifications | Push on per type |
+| Messenger | Notifications and sounds | Not muted |
+| Phone | App notifications | Allowed, banners on |
+| Focus | Do Not Disturb | App allowed |
+| Power | Battery and data | Unrestricted |
+| Account | Security | No locks or restrictions |
+## Closing Advice
+Keep only the alerts that matter, test them and keep email backups for important messages and security warnings. A calm setup beats a noisy one, because you will not silence alerts you actually need, and you will notice what is important when it appears quickly and clearly.
+=== social/whatsapp-video-call-blurry-lagging-poor-quality-freezing-fix-wifi-data-saver-camera-settings
+## Quick Summary Table
+| Problem | Best first move |
+| Blurry on Wi-Fi | Test upload speed, move closer |
+| Freezing on data | Find stronger signal |
+| Only one side bad | Ask them to test their network |
+| Call drops often | Update, restart router |
+| Phone hot | Cool down, close apps |
+## Closing Advice
+Good calls need balanced networks on both sides. Share the checklist with the people you call often, so everyone prepares the same way. Small changes such as pausing uploads, sitting near the router and cleaning the camera lens often matter more than buying new devices, and they cost nothing at all.
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+## Quick Summary Table
+| Stage | Action |
+| Day 1 | Read notice, stop automation |
+| Days 2 to 7 | Clean pins, fix links, claim site |
+| Week 2 | Submit appeal |
+| Weeks 3 to 12 | Post original pins steadily |
+| Ongoing | Track results, keep site fast |
+## Closing Advice
+Pinterest rewards useful, original content and honest links. Recovery is slow but possible, and the habits you build while recovering usually produce better results than the shortcuts that caused trouble. Keep your site, your images and your descriptions aligned, and treat the platform as one part of a wider audience plan.
+=== social/snapchat-notifications-not-working-delayed-no-sound-fix-android-iphone-battery-saver-focus-mode
+## Notes for Parents and Teens
+If a teen's alerts do not arrive, check Screen Time or Digital Wellbeing limits and school mode schedules. Talk about healthy use, since constant alerts add pressure. Choose a few important alert types and keep the rest off.
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+## Alerts for Sellers, Admins and Small Businesses
+If Facebook brings you customers, treat alerts like a shop doorbell. Turn on Marketplace and Messenger alerts, set a clear sound, keep the phone charged and plan who answers when you are busy. Use quick replies for price and location questions and mark conversations that need follow up. Check the inbox on a schedule even when alerts work, because alerts can fail silently. Keep a note of response times, since quick replies increase sales and trust. For several staff, use Meta Business Suite roles so each person gets the right alerts without sharing a password.
+## Handling Alert Overload
+People who join many groups and follow many pages get hundreds of alerts. Review groups once a month and leave those you no longer read. Set group alerts to highlights, and mute pages you rarely open. Use notification categories in the phone settings to silence marketing style alerts while keeping messages. A smaller set of alerts makes it easier to notice what matters, and it saves battery and attention.
+=== social/whatsapp-video-call-blurry-lagging-poor-quality-freezing-fix-wifi-data-saver-camera-settings
+## Calls With Elders and Remote Family
+Set up older relatives with a simple routine: phone on a stand, charger plugged in, Wi-Fi tested, volume raised and the camera cleaned. Agree on a time when the network is quiet. If their Wi-Fi is weak, ask a younger relative to move the router or buy a small extender or mesh node. Use video for short check ins and audio for long chats if quality suffers. Patience and a simple routine matter more than technical details.
+## Business and Teaching Use
+Teachers, tutors and small shops use WhatsApp calls for lessons and demos. For reliable sessions, use a wired router connection where possible, a phone stand, a ring light and a second device as backup. Share materials as files beforehand so the call can focus on speaking. For recording needs, use tools designed for classes and keep consent in mind.
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+## Understanding Policy Areas
+Pinterest policies cover spam, misleading links, adult content, self harm, hate, medical misinformation, intellectual property and unsafe products. Read the current policy pages and note examples. Many creators run into trouble with health claims and before and after images, so avoid exaggerated promises. For product pins, ensure that prices, availability and shipping details match your site. When you republish others' images, check licences and credit sources.
+## Long Term Habits
+Plan content a month ahead, create images in batches with variations, and review analytics every Friday. Keep a style guide for fonts and colours, so your pins look consistent. Respond to comments politely. These habits build a reliable presence that both people and automated systems trust, and they reduce the risk of accidental violations when you grow.
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+## One More Check
+Open the Facebook app after changes, wait a minute and verify alerts again.
+=== social/whatsapp-video-call-blurry-lagging-poor-quality-freezing-fix-wifi-data-saver-camera-settings
+## One Last Tip
+Ask the other person to repeat the same checks, since both sides need them.
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+## Final Checklist
+Notice read, duplicates removed, links fixed, site claimed, appeal sent, original pins posted, analytics reviewed.
+=== social/facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings
+## Privacy and Alert Content
+Lock screen previews can show message text to anyone nearby. Choose to hide content when locked for sensitive chats, and keep banners on for general use. Review which apps may show notifications on the lock screen, and use a screen lock with a strong PIN. These settings protect privacy without removing the alerts you need, and they make shared spaces such as offices and classrooms more comfortable.
+=== social/pinterest-account-suspended-pins-not-showing-spam-flag-appeal-fix-board-limits
+## Working With Teams and Agencies
+If an agency or assistant manages your Pinterest account, agree on rules in writing: no bots, no mass duplicates, clear disclosure and approval of new tools. Give limited access, use a business account with roles where available and review activity monthly. A mistake by a contractor affects your account, so oversight matters. Ask for reports with pin counts, saves, clicks and any notices received.

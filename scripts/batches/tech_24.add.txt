@@ -1,0 +1,262 @@
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+desc+: Code level patterns and a safe load testing plan are included.
+exc+: Worked numbers, Redis lock patterns, stale serving rules and a staging load test plan show how to prevent database meltdowns before the next traffic spike.
+lead+: Worked numbers and Redis patterns follow below.
+## A Worked Example: The Homepage Query
+A news site caches its homepage query for sixty seconds. The query takes 800 milliseconds and the site receives 2,000 requests per second. At the moment the key expires, every request in the next 800 milliseconds misses, so about 1,600 identical queries hit the database at once. The database, sized for a handful of concurrent queries, slows down, so the rebuild now takes three seconds. In three seconds another 6,000 requests pile in, and the site falls over. With request coalescing, one request rebuilds while the others wait or receive the stale copy. The database sees one query, the page stays fast and the outage never happens.
+## Request Coalescing Patterns
+In a single process, use a map from key to an in flight promise or future. The first request creates it, later requests await it, and the entry is removed when done. Go has the singleflight package, and similar helpers exist in Java, Node and Python. Across many servers, a distributed lock in Redis serves the same purpose: set a lock key with a short expiry only if it does not exist, rebuild if you got the lock, otherwise wait briefly and read the cache again. Always set a lock timeout slightly longer than a normal rebuild, so a crashed worker does not block the key forever.
+## Locks Done Safely
+A lock that never expires can freeze a key. A lock that expires too soon lets many rebuilds start. Use unique lock values and compare before releasing, so a slow worker does not delete someone else's lock. Add a fallback: if the waiter cannot get the value after a short time, it should serve stale data or run the query with a concurrency limit instead of failing.
+## Stale Serving Rules
+Store two timestamps with each value: a soft expiry after which the value is stale but usable, and a hard expiry after which it is gone. When a request finds a stale value, it returns it immediately and triggers one background refresh. This gives users fast responses and keeps the origin calm. Decide per data type how stale is acceptable: a product description can be minutes old, a stock count seconds, and a bank balance should not be served stale at all.
+| Data | Reasonable staleness |
+| Static page fragments | Minutes to hours |
+| Product listings | Minutes |
+| Inventory counts | Seconds |
+| Account balances | Not allowed |
+## Probabilistic Early Refresh
+Instead of waiting for expiry, each request that reads a value near the end of its life decides randomly whether to refresh it. The chance rises as expiry approaches and as the rebuild cost grows. With many requests, one of them refreshes early and the key never expires under load. This approach needs no locks and works well for hot keys with expensive rebuilds.
+## Jitter in Practice
+If you load a thousand keys during a deployment and give them all a ten minute TTL, they expire together. Adding a random value of plus or minus ten to twenty percent spreads expiry across the window. The same idea applies to scheduled jobs and retries, which should never all start on the minute. Choose jitter ranges large enough to flatten the load but small enough to keep data fresh.
+## Cache Warming and Deployments
+Restarts and failovers produce empty caches, which cause cold start stampedes. Warm the cache by replaying the most popular queries, loading from a snapshot or gradually shifting traffic to new instances. Use canary releases so that only a small share of users hit a cold cache at first. See [[tech:feature-flags-canary-releases|canary releases]] for safe rollout patterns.
+## Negative Caching and Cache Penetration
+Attackers or buggy clients may request keys that do not exist, bypassing the cache every time. Cache the not found result for a short period, validate input before querying and use a Bloom filter of valid keys to reject impossible requests cheaply.
+## Hot Key Mitigation in Redis Clusters
+A single hot key lives on one shard and can overload it. Replicate the value under several key names such as key one to key eight and read a random one, or keep a short lived copy in local memory inside each application server. Monitor per key access with sampling tools, and watch for uneven shard load.
+## Load Testing the Protection
+In staging, create a hot key, make rebuild slow with an artificial delay, then expire it under steady traffic. Record origin queries per second, p99 latency and error rate with and without protections. Repeat after code changes. A single test like this often reveals missing timeouts or unbounded queues. Document the results and add alerts for sudden jumps in origin load after expiry.
+## Monitoring Signals
+Track hit ratio, miss rate by key group, rebuild duration, lock wait time, stale served count and origin concurrency. Alert when misses spike or rebuilds queue. Dashboards that show cache and database together make causes obvious during incidents.
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+desc+: Thresholds, indexing and privacy limits are explained with examples.
+exc+: A worked photo example, code level steps, threshold tuning, indexing choices, failure cases and privacy notes help you build duplicate detection that works on real image collections.
+lead+: A worked photo example and tuning steps follow below.
+## A Worked Example: Finding Duplicate Photos
+You have fifty thousand photos from several phones and a cloud backup, and many are resized or recompressed copies. A cryptographic hash finds only byte identical files. A perceptual hash finds more. For each image, resize to nine by eight pixels in grayscale, compare each pixel with its right neighbour and set a bit when the left is brighter. That gives 64 bits. Compare all pairs with Hamming distance. Pairs with distance up to five are listed as likely duplicates, and you review them in a gallery before deleting anything. The same process finds the same photo in different resolutions in a few minutes on a laptop when combined with an index.
+## Choosing a Hash for the Job
+Average hash is quick and good for obvious duplicates. Difference hash handles brightness and contrast shifts better. pHash uses frequency information and tolerates more compression and small edits. Wavelet and block based hashes add other trade-offs. Colour hashes help when colour matters, since all of the common methods drop colour. For your data, test on labelled pairs of true matches and non matches, and compare precision and recall.
+| Hash | Speed | Robustness |
+| Average | Very fast | Low |
+| Difference | Very fast | Medium |
+| pHash | Fast | Higher |
+| Wavelet | Moderate | Higher |
+## Tuning Thresholds With Data
+Gather a few hundred pairs that you know are the same and a few hundred that differ. Plot the distribution of Hamming distances. Choose a threshold where the curves separate, then check false matches visually. Different content types need different thresholds, since images with large flat areas such as logos and screenshots produce similar hashes even when they differ. Treat thresholds as a tunable setting, and store the hash version with each record.
+## Indexing for Large Collections
+Comparing every pair of a million images means half a trillion comparisons. Faster options exist. BK trees organise hashes by distance so that near neighbours are found by pruning. Multi index hashing splits the hash into chunks and uses exact lookups on chunks to find candidates, which are then checked fully. Locality sensitive hashing and vector databases work with longer embeddings. Pick the structure based on dataset size, query rate and the distance you need.
+## Beyond Simple Hashes: Learned Embeddings
+Neural networks produce embeddings that capture meaning and survive crops, rotations and heavy edits better than hand built hashes. They need more computation and storage, and they are compared with cosine distance in vector search. A common design uses perceptual hashes as a cheap first filter and embeddings for harder cases. See [[tech:vector-databases-hnsw-pq-diskann|vector databases]] for search structures.
+## Failure Cases to Expect
+Mirroring flips the structure and changes bits. Crops shift content so the grid no longer aligns. Rotations by small angles can still match, but large ones do not. Added borders, watermarks and text overlays change many pixels. Very simple images produce collisions. Plan for these by hashing flipped and rotated variants, cropping borders before hashing and verifying matches by other features.
+## Evasion and Adversarial Edits
+People who want to evade detection can apply small changes that move the hash across the threshold, and researchers have shown that images can be crafted to collide. Defence in depth helps: use several hash types, combine with metadata and models and keep humans in the loop for decisions with real consequences.
+## Privacy, Fairness and Governance
+Matching systems can protect people, for example by detecting known abusive material or copyright violations, but they can also be misused for surveillance. False positives can harm innocent users. Good practice includes clear policies, limited retention, audit logs, human review, appeal paths and independent oversight. Be transparent about what is matched and what is not.
+## Building a Small Tool
+Use a library such as imagehash in Python or a comparable package, hash a folder, store hashes in a database with file paths and sizes, query for pairs below a threshold, show side by side previews and move duplicates to a review folder instead of deleting. Keep the original files until you are sure. Log decisions so that you can undo mistakes.
+=== tech/diff-algorithms-myers-patience-histogram-git-merge-three-way-conflicts-explained
+desc+: Practical Git commands for clearer diffs and safer merges are included.
+exc+: A worked example, Git options for cleaner diffs, merge base explanations, conflict markers, rename detection and team habits show how to review changes and resolve conflicts with confidence.
+lead+: Practical Git options and a worked example follow below.
+## A Worked Example: Why the Diff Looks Wrong
+A developer wraps a block of code in a new if statement and indents it. Git shows every line as removed and added because indentation changed, hiding the real change. Running the diff with the option that ignores whitespace shows only the new if line and the closing brace. In another case, the developer moves a function lower in the file, and the default diff marks the whole function as deleted and added. A patience or histogram diff, or the moved lines colouring option, makes the structure clearer. The change did not alter; only the algorithm or options did.
+## Git Commands for Better Diffs
+Use the diff algorithm option with patience or histogram, set it as the default in configuration and choose the word diff or colour moved options for prose and refactors. The ignore all space option helps review reformatting. Stat and summary views show file level changes first. For large pull requests, review commit by commit, and use blame with the ignore revisions file so a formatting commit does not hide authorship.
+| Goal | Option |
+| Cleaner refactor diffs | patience or histogram algorithm |
+| Ignore indentation | ignore space change options |
+| Spot moved code | colour moved |
+| Prose changes | word diff |
+## How Myers Searches the Edit Graph
+Imagine a grid with the old file along the top and the new file down the side. A path from the top left to the bottom right is an edit script. Right and down steps cost one, diagonal steps are free when lines match. The algorithm explores paths by number of edits, extending the furthest reaching point on each diagonal, and stops when it reaches the end. Its running time grows with the product of the file length and the number of differences, so similar files diff very fast.
+## Why Histogram Often Wins on Code
+Histogram diff counts how often each line appears and anchors on the rarest lines that occur in both files. Braces, blank lines and imports appear many times and make poor anchors, while function signatures appear once. This leads to alignments that match how a human reads a change, and Git developers have made it popular for source code. If a diff looks confusing, try another algorithm before blaming your edit.
+## Merge Base and Three-Way Merge in Detail
+When you merge branch B into A, Git finds the best common ancestor, called the merge base. It runs diffs from the base to A and from the base to B. If a region changed only in A or only in B, that change is taken. If both changed the same region identically, it is taken once. If they changed it differently, Git writes conflict markers. Because the base shows what the original intent was, three-way merging is far more accurate than comparing two files alone.
+## Criss-Cross Merges and Merge Strategies
+When two branches have merged into each other, there may be several merge bases. Git's default strategy builds a virtual ancestor by merging the bases first. Other strategies include ours, which keeps one side, and options to prefer one side on conflicts. Use these deliberately, since they can drop changes silently. Rebasing replays your commits on top of another branch, which produces a linear history but changes commit identity, so avoid rebasing shared branches.
+## Reading Conflict Markers
+The markers show your side, an optional base section and their side. Edit the file to contain the correct final version, remove the markers, run tests and commit. Turn on the setting that shows the base in conflicts, since it explains the original intent. Merge tools with three panes reduce mistakes. After resolving, review the full diff once more, because automatic merges can compile but break behaviour.
+## Preventing Conflicts in Teams
+Keep branches short lived, merge or rebase from the main branch daily, split large files, avoid formatting entire files in feature commits, use automatic formatters consistently and communicate about hot files such as lock files and generated code. For lock files and generated artefacts, regenerate them after merge instead of editing by hand.
+## Beyond Text: Structured Merge
+Merging JSON, notebooks, spreadsheets and design files as plain text often fails. Structured merge tools understand the format. Collaborative editors use operational transforms or CRDTs to avoid conflicts entirely. See [[tech:crdt-conflict-free-replicated-data-types|CRDTs explained]] for that approach.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+desc+: Practical coding habits and counters to measure are included.
+exc+: A worked example, a pipeline diagram, counters to measure, coding habits that expose parallelism and notes on security risks such as speculation show how to reason about real CPU performance.
+lead+: A worked example and counters to measure follow below.
+## A Worked Example: Two Loops, Two Speeds
+Consider summing an array with one accumulator: each addition depends on the previous result, so the CPU must wait for each add to finish even though it could run several at once. Rewriting the loop with four accumulators and adding them at the end gives the processor four independent chains, which can execute in parallel across its arithmetic units. On a modern core this can run two to four times faster with identical results for integers. Compilers sometimes do this automatically, but floating point rules often stop them. The example shows how the window of independent work decides speed.
+## Anatomy of a Modern Core
+The front end fetches several instructions per cycle, decodes them into micro-operations and feeds them to the back end. The rename stage assigns physical registers. The scheduler holds operations until operands are ready. Execution ports serve integer, floating point, load and store units. The reorder buffer, with a few hundred entries in recent cores, tracks everything until retirement. Caches and the memory system feed data. Each part has limits, and the slowest limits throughput.
+| Component | Typical role |
+| Decoder | Turns instructions into micro-ops |
+| Rename | Removes false dependencies |
+| Scheduler | Picks ready operations |
+| Execution ports | Do arithmetic and memory work |
+| Reorder buffer | Retires in order |
+## Instruction-Level Parallelism and IPC
+Instructions per cycle measures how much work gets done each cycle. Wide cores can retire four to eight per cycle in ideal cases, but real code averages one to three because of dependencies, branches and misses. Improving IPC without raising clock speed is the main way CPU designers speed up software, so each generation widens the window and improves prediction.
+## Dependency Chains and Latency
+Operations have latency, the time until a result is ready, and throughput, how many can start per cycle. A multiply may have a latency of four cycles but a throughput of one per cycle. A chain of dependent multiplies runs at the latency rate, while independent multiplies run at throughput rate. Breaking chains, as in the four accumulator loop, moves code from latency bound to throughput bound.
+## Memory Level Parallelism
+Loads that do not depend on each other can be outstanding together, which overlaps their latency. Pointer chasing, such as walking a linked list, serialises loads because each address comes from the previous load, so it is much slower than scanning an array. This is one reason arrays and contiguous structures are fast in practice. See [[tech:cpu-cache-l1-l2-l3-cache-lines|cache lines and locality]].
+## Speculation and Security
+Because the CPU executes ahead on guesses, it can leave traces in caches that attackers measure. This is the basis of Spectre style attacks, which led to mitigations that cost some performance. Browsers and operating systems isolate sites and processes to limit the risk. See [[tech:browser-site-isolation-v8-sandbox-spectre-mitigation|site isolation]] for how browsers respond.
+## Measuring With Hardware Counters
+Tools such as perf on Linux, Instruments on macOS and vendor profilers expose counters for instructions, cycles, branch misses, cache misses and stalled cycles. Compute IPC, check branch miss rate and look at the share of cycles stalled on memory. These numbers show whether code is front end bound, back end bound, bad speculation or retiring useful work, using the top down method.
+## Coding Habits That Help
+Use contiguous arrays, process data in simple loops, avoid unpredictable branches in hot code by using arithmetic or conditional moves, reduce pointer chasing, batch small operations, and let the compiler vectorise with simple loop bodies. Measure after each change, since modern compilers and CPUs often surprise intuition. Readable code usually runs well, so optimise only hot spots.
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+desc+: Examples help.
+exc+: Tables and checklists are included for teams to reuse.
+lead+: Tables and checklists follow below.
+## Choosing the Right Defence
+| Situation | Best first defence |
+| Single hot key, expensive rebuild | Request coalescing |
+| Many keys loaded together | TTL jitter |
+| User facing pages | Stale while revalidate |
+| Cold start after deploy | Cache warming |
+| Missing key floods | Negative caching |
+Start with the cheapest option that fits. Jitter and stale serving are nearly free. Coalescing takes a little code. Warming needs a list of hot keys, which you can build from access logs.
+## Real World Incidents and Lessons
+Large sites have reported outages where a cache failure or restart sent all traffic to the database in seconds. The lessons repeat: protect the origin with limits so that it degrades instead of dying, keep the cache highly available with replicas, warm after restarts and practise failure drills. A cache is a performance tool, but systems often grow to depend on it, so test what happens when it is empty.
+## Application Level Examples
+In a web framework, wrap expensive queries in a helper that takes a key, a time to live and a loader function, and implements lock, stale and jitter in one place. This keeps developers from reinventing patterns incorrectly. Provide metrics for each wrapper so that teams see hit ratio and rebuild time, and add documentation with examples.
+## Database and Search Layers
+Databases have their own caches, and a flood of identical queries can also overload connection pools. Use pooling limits, query timeouts and read replicas. For search engines, cache popular queries and results, and prefer short TTLs with stale serving for trending terms. For GraphQL, cache by query and variables carefully, since personalised data must not leak between users.
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+desc+: Examples help.
+exc+: Tables, tips and cautions are included for builders.
+lead+: Tables and cautions follow below.
+## Comparing Approaches at a Glance
+| Approach | Handles resize | Handles crop | Cost |
+| Cryptographic hash | No | No | Very low |
+| Perceptual hash | Yes | Weak | Low |
+| Local features | Yes | Yes | Medium |
+| Neural embeddings | Yes | Yes | Higher |
+Use the simplest approach that solves the problem. Many products start with perceptual hashes and add embeddings only when crops and edits matter.
+## Video, Audio and Document Fingerprints
+The same idea applies beyond images. Video fingerprints hash key frames and motion. Audio fingerprints, used by music recognition apps, hash peaks in the spectrogram. Document fingerprints use shingling and MinHash to find near duplicate text. Each turns content into a compact signature that tolerates small changes and can be matched quickly.
+## Practical Pitfalls When You Build It
+Decode images consistently, because different libraries resize differently and change hashes slightly. Handle colour profiles and orientation metadata. Convert transparent backgrounds to a fixed colour before hashing. Skip corrupt files. Store the algorithm name and parameters with each hash so that you can migrate later. Test on real, messy data rather than clean samples.
+## Quick Checklist for Your Project
+Define what counts as a duplicate, collect labelled pairs, choose a hash, tune the threshold, add an index, build a review step and write down limits for users.
+=== tech/diff-algorithms-myers-patience-histogram-git-merge-three-way-conflicts-explained
+desc+: Examples help.
+exc+: Commands, tables and team habits are included for everyday use.
+lead+: Commands and team habits follow below.
+## Diff in Code Review Tools
+Review tools show side by side or unified diffs, collapse unchanged regions and highlight word level changes. Learn their options for ignoring whitespace and showing moves. For large changes, ask authors to split pull requests into reviewable parts, since reviewers miss problems in diffs that are too large. Tests and clear commit messages help reviewers trust the change.
+## Diff Beyond Source Code
+Documents, spreadsheets and configuration files also need comparison. Text diff works for configuration, but structured files such as JSON can be compared after sorting keys and formatting consistently. Tools compare databases schemas, infrastructure plans and images. Infrastructure as code tools use a plan, which is a diff between desired and actual state, and reading plans carefully prevents costly mistakes.
+## Patches and How They Apply
+A patch is a diff with context lines. When applying it, tools search near the expected location, so a patch can apply even if line numbers shifted. If the surrounding text changed, the patch fails and leaves reject files. Email based workflows in large open source projects use patches directly, and they work because diffs are small, readable and portable.
+## Quick Reference for Everyday Work
+Check changes with a status and diff before every commit. Stage hunks selectively to keep commits focused. Use stash to set aside work. Use the merge tool for conflicts. Use blame and log with patch output to understand history. These small habits make diffs and merges routine instead of stressful.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+desc+: Examples help.
+exc+: Tables, counters and tips are included for developers.
+lead+: Tables, counters and tips follow below.
+## Comparing In-Order and Out-of-Order Cores
+In order cores are smaller and use less power, so phones and efficiency cores use them or simplified out of order designs. Out of order cores spend area and energy on scheduling and tracking but run general code much faster. Hybrid processors combine both kinds, and the operating system places threads based on needs. See [[tech:intel-thread-director-hybrid-p-core-e-core|hybrid core scheduling]].
+| Core type | Strength | Cost |
+| In order | Low power, small | Slower on irregular code |
+| Out of order | High IPC | More area and power |
+## Vector Units and Parallelism
+Besides running instructions out of order, CPUs process several data items per instruction with vector units. Compilers can use them for simple loops. Combining vector instructions with independent chains gives large speedups for numeric code, image processing and compression.
+## Why Clock Speed Is Not Everything
+A processor at a lower clock with higher IPC can outperform one with a higher clock and a narrower core. Benchmarks that run real workloads tell more than frequency alone. Memory speed, cache size and thermal limits also matter.
+## Questions Developers Ask
+Why does adding a branch slow code? Mispredicted branches flush work. Why is a linked list slow? Each load waits for the previous one. Why did loop unrolling not help? The compiler may already do it, or the loop is memory bound. Why is performance noisy? Frequency scaling, other processes and caches vary, so repeat runs and use counters.
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+exc+: It adds a failure drill plan.
+lead+: A failure drill plan follows too.
+## Runbook for a Cache Incident
+When misses spike, check whether a hot key expired, a node restarted or a deployment flushed the cache. Reduce load first: enable stale serving, raise TTLs temporarily, turn off expensive features with flags and add rate limits. Once stable, warm hot keys, then investigate. Record what happened and add a test that reproduces it.
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+exc+: It adds a build checklist.
+lead+: A build checklist follows too.
+## Legal and Ethical Considerations for Builders
+Before matching user images, check consent, data protection duties and platform rules. Keep only what is needed, such as hashes instead of images where possible, protect the hash database, and document who may query it. Be clear about false positive handling and let people contest decisions. These steps protect users and your project alike, and they build trust that matters when you run image tools for communities, marketplaces or classrooms.
+## Performance Notes
+Hashing is cheap compared with decoding images, so decoding speed dominates. Use thumbnail decoding options in image libraries to decode at reduced size, and process files in parallel. Store hashes as integers for fast bit counting using hardware popcount instructions.
+=== tech/diff-algorithms-myers-patience-histogram-git-merge-three-way-conflicts-explained
+exc+: It adds a short command list.
+lead+: A short command list follows too.
+## A Short Conflict Resolution Walkthrough
+Run the merge and see which files conflict. Open the first file, read the base, ours and theirs sections, decide the final text, remove the markers and save. Run the tests. Stage the file, move to the next one and repeat. When all files are resolved, commit with a message that explains non obvious choices. If the merge went badly, abort and start again after talking to the author of the other change. It is faster to ask than to guess about intent in unfamiliar code.
+## Summary
+Diff is a search for a short edit script, merge is a comparison against a common base and good habits prevent most conflicts.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+desc+: Short examples are included for beginners.
+exc+: A glossary is included.
+lead+: A glossary follows too.
+## A Mental Model You Can Use Daily
+Picture a kitchen with many cooks. Orders arrive in sequence, but cooks start any dish whose ingredients are ready, and a manager hands plates to customers in the order they were placed. If a cook waits for a delivery from a far warehouse, others keep busy until the line is full, then everyone waits. Wider kitchens and larger order boards handle more, but a slow supplier still limits dinner. The mental model helps you remember why independent work, nearby data and predictable orders speed up programs.
+## Glossary
+A micro-op is a small internal operation. A physical register is a hardware storage slot. A reservation station holds waiting operations. Retirement is the in order commit of results. IPC is instructions per cycle. A misprediction is a wrong branch guess. A stall is a cycle with no useful work.
+## Practical Experiments You Can Run
+Write a loop that sums an array with one accumulator, then with four, and time both. Compare an array walk with a linked list walk of the same size. Compare a loop with a predictable branch to one with a random branch. Run each under a profiler that reports IPC and branch misses. The results make the theory concrete, and they show that structure and data layout matter as much as raw instruction counts.
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+## Capacity Planning Around Caches
+Size the database for the miss rate you can survive, not for the hit rate you hope for. If the cache fails, can the database handle even ten percent of traffic? Plan load shedding for the rest, and test it. Document which endpoints depend on the cache most and which can degrade gracefully, such as returning simpler pages. Review these assumptions each quarter, since traffic and data grow quietly and a cache that once hid a small database can hide a dangerous dependency for years.
+## Summary
+Coalesce rebuilds, spread expiry, serve stale data and warm caches. Then rehearse failure so the first real spike is boring.
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+desc+: Practical code steps are included.
+exc+: A glossary is included for beginners.
+## Glossary
+A hash is a fixed size fingerprint. A perceptual hash reflects appearance. Hamming distance counts differing bits. A threshold separates matches from non matches. Precision is the share of reported matches that are right, and recall is the share of true matches found. An embedding is a vector that represents meaning. A false positive is a wrong match, and a false negative is a missed match.
+## Testing Your Matcher Over Time
+Keep a small gold set of image pairs and run it whenever you change libraries or thresholds. Record precision and recall, and review a random sample of matches each month. Data changes, camera styles evolve and new edits become popular, so a matcher that worked last year may drift. Automated tests with a stable set catch regressions early, and fresh samples reveal new failure types.
+=== tech/diff-algorithms-myers-patience-histogram-git-merge-three-way-conflicts-explained
+exc+: A glossary is included for beginners.
+## Glossary
+A hunk is a contiguous block of changes. A merge base is the common ancestor. A conflict is an overlapping change that needs a decision. An edit script is a list of inserts and deletes. Context lines surround a change. A rebase replays commits on a new base. A fast forward moves a branch pointer without a new merge commit.
+## Practice Exercise
+Create a test repository, make two branches that edit the same function, merge them and resolve the conflict. Repeat with a moved function and compare diff algorithms. The exercise takes ten minutes and makes real conflicts less frightening later.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+exc+: A glossary is included.
+lead+: A short glossary follows too.
+## Reading Benchmarks Sensibly
+When a vendor reports a speedup, ask which workloads were used, whether the comparison used the same memory and cooling, and whether results are single or multi threaded. Real applications mix compute, memory and waiting, so a new core may help one program a lot and another little. Run your own tests on the software you use, and prefer measurements over claims.
+## Future Directions
+Cores keep growing wider and deeper, with larger windows, better predictors and more execution ports, while efficiency cores and accelerators take on specialised work. Security needs keep shaping designs, and software increasingly relies on profiling to expose parallelism. Understanding the basics lets you read new chip announcements with a critical eye.
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+## Final Reminder
+Test expiry under load.
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+## Sharing Results Responsibly
+When you report matches, show the evidence, such as both images and the distance, and say how sure you are. Avoid claims of certainty, since hashes indicate similarity. Provide a clear route for people to challenge errors, keep logs of review decisions and update thresholds from what reviewers find. Responsible reporting keeps trust high and mistakes small, especially when matches could affect someone's account, work or reputation.
+## Closing Thoughts
+Perceptual hashing is a simple, cheap and powerful idea, as long as you respect its limits and keep people in the loop.
+=== tech/diff-algorithms-myers-patience-histogram-git-merge-three-way-conflicts-explained
+## Closing Thoughts
+Choose clear diff settings, merge from a shared base and keep commits small, and conflicts become a short, routine task rather than a dreaded event. Teach new teammates these basics early, since shared understanding of diffs and merges speeds up reviews, reduces mistakes and makes version control feel like a helpful tool instead of an obstacle during busy weeks.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+## Closing Thoughts
+Modern CPUs hide delays by working ahead, but only when the program gives them independent work and nearby data. Write simple loops, keep data compact and measure with counters, and you will get most of the speed that the hardware offers without clever tricks that are hard to maintain, review or port to the next generation of processors.
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+## Team Habits
+Review cache designs together, document hot keys, and add alerts on origin load.
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+## Where Perceptual Hashing Is Used Today
+Marketplaces use it to spot reposted listings, photo libraries use it to group bursts and duplicates, news desks use it to trace the origin of viral pictures, and moderation teams use it to find known harmful images. Researchers use it to study how images spread. Each use has different tolerance for mistakes, so thresholds and review steps should match the consequences.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+## Summary Table of Limits
+| Limit | Typical cause | Remedy |
+| Dependency chain | Serial arithmetic | Split accumulators |
+| Cache miss | Scattered data | Contiguous layout |
+| Branch miss | Random conditions | Predictable code |
+| Port pressure | Too many of one operation | Mix instruction types |
+| Frontend stall | Large code, poor layout | Smaller hot paths |
+Use this table as a first guide when reading profiler output, then dig into the specific counters that match.
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+## One More Tip
+Log every rebuild with key and duration.
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+## Where to Learn More
+Read a processor optimisation manual from your CPU vendor, try the top down analysis method with a profiler and study open microarchitecture articles. Practice on small kernels, and compare predictions with measurements to build real intuition about cores.

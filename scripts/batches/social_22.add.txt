@@ -1,0 +1,230 @@
+=== social/whatsapp-edit-message-delete-for-everyone-unsend-time-limit-not-working-fix-what-others-see
+desc+: Worked examples and a table of what stays visible are included for everyday chats.
+exc+: Worked examples, a table of what recipients can still see, advice for groups, backups and notifications and a calm plan for sensitive mistakes help you act quickly and protect your privacy.
+lead+: Worked examples and a table of what stays visible follow below.
+## Worked Example: A Typo in an Address
+Neha sends a friend the address of a meeting, but types the wrong street number. Three minutes later she notices. She presses and holds the message, chooses Edit, corrects the number and sends. The friend sees the new text with a small Edited label, and no earlier version. Because she acted inside the time limit, the fix cost her ten seconds. If she had waited an hour, editing would not be available, and she would have to send a new message with the correction, ideally quoting the original so the friend knows which one to trust.
+## Worked Example: A Message to the Wrong Chat
+Arjun types a private complaint about a colleague and sends it to the team group by mistake. He immediately presses and holds the message and chooses Delete for everyone. The group sees a placeholder saying the message was deleted. A few members may have already read it, and one may have seen it in a notification preview. Arjun then sends a short, calm message acknowledging the mistake and moving on. This is the best path: delete fast, do not draw extra attention, and speak to the person directly if needed.
+## What Remains After You Delete
+| Where | Does a copy remain? |
+| Recipient's chat screen | Replaced by a placeholder |
+| Notification preview | May still show the text until cleared |
+| Screenshots | Yes, if taken |
+| Forwarded copies | Yes, if forwarded before deletion |
+| Phone backups | Possibly, until the next backup |
+| Notification history apps | Possibly, on Android |
+| Media in gallery | May remain if auto download saved it |
+Knowing these places explains why deletion should be treated as a way to limit harm, not as a guarantee that no one saw the content.
+## Time Limits and How They Change
+WhatsApp has changed the delete window several times, from minutes to about two days. The edit window is short, around fifteen minutes. Because limits may change with updates, check the options shown in your app. If your friend uses an older version, they may not see the Edited label or may see both messages. Update the app to get current features.
+## Why Edit or Delete May Be Missing
+The most common reason is that the time window has passed. Another reason is that the message has not left your phone yet, shown by a clock icon, so the option is replaced by delete for me. Messages that you forwarded, media in some formats and messages from others cannot be edited. If you are offline, the option may be unavailable until the phone reconnects. A very old app version may lack editing. Finally, messages in a chat with a business API may follow business rules.
+## Editing Rules in Detail
+You can edit your own text messages, and you can edit them more than once within the allowed time, depending on the version. Edited messages keep their position in the chat and do not trigger a new notification in most cases. Edits do not change which chat they belong to. If you made the mistake of sending to the wrong chat, delete rather than edit, since editing does not fix the recipient.
+## Groups, Communities and Admins
+In groups, delete for everyone removes your message for all members. Admins may have extra controls to delete other members' messages when the group allows it. In communities, announcement groups follow admin rules. If you are an admin, use this power carefully and explain moderation decisions to avoid mistrust. Members see placeholders showing that something was removed.
+## Privacy Plan After Sending Something Sensitive
+If you sent a password, bank detail, one time code or private photo, assume it may have been seen. Change the password, ask your bank to monitor the account if needed, and tell the recipient to delete saved copies. If you sent an intimate image, see [[social:remove-leaked-intimate-images-stopncii-take-it-down|help to remove leaked images]]. Turn on disappearing messages for sensitive chats, but remember that they also are not perfect. Use two step verification to protect your account from takeover.
+## Habits That Prevent Mistakes
+Check the chat name and profile photo before sending. Pause before replying in anger, use drafts and avoid sending sensitive data in chat when a call or a secure tool is better. Turn off message previews on the lock screen to protect notifications from prying eyes. Keep the app updated so that edit and delete features work.
+=== social/instagram-hashtags-keywords-seo-captions-alt-text-how-many-hashtags-reach-search-2026-guide
+desc+: A worked example, a keyword research method and a weekly routine are included.
+exc+: A worked caption example, a keyword research method, advice on hashtag mix, alt text templates, a weekly routine and a table of mistakes help you grow reach without spammy tags.
+lead+: A worked caption example and a research method follow below.
+## Worked Example: A Home Bakery Post
+Sita runs a home bakery in Pune. Her old caption said Yummy cake and thirty hashtags. Her new caption starts with the words eggless chocolate birthday cake in Pune, then describes the flavour, size and ordering time, and ends with four tags: one broad, two niche and one local. She adds alt text describing the cake and sets her profile name to Sita Bakes Eggless Cakes Pune. Over a month, her profile visits from search rise, and orders come from people who typed those words. The change took no extra cost, only clearer language.
+## How to Do Keyword Research Without Tools
+Start in the Instagram search bar and type a few words slowly to see suggestions. Search your main topic and see which accounts and posts appear. Look at the captions of posts that perform well in your niche. Check related searches and tags. Ask customers how they would describe your product. Note the exact words and add them naturally to your bio, name, captions and alt text. Free tools such as search suggestions on other platforms, keyword planners and community forums give more ideas.
+## Hashtag Mix That Works
+| Type | Example for a bakery | Purpose |
+| Broad | cakes | Wide topic grouping |
+| Niche | eggless cake | Specific audience |
+| Local | Pune bakery | Nearby customers |
+| Branded | your brand name | Collect your own posts |
+Use three to five tags, keep them relevant and rotate them by topic. Avoid tags with millions of posts where yours will vanish, and avoid tiny tags with no audience. Do not use tags unrelated to your post, since this confuses the system and viewers.
+## Writing Captions That Search Understands
+Put the key phrase in the first sentence in natural language. Use short paragraphs, add context such as location, price range or use cases and end with a clear call to action such as save this or message for orders. Avoid keyword stuffing, which reads badly and does not help. Write for a person first. Instagram also reads text inside video through captions and speech, so say your keywords aloud and add on screen text in Reels.
+## Alt Text Templates
+Alt text should describe what is in the image for people who cannot see it. Use a short sentence with the subject, setting and action, for example: A three layer eggless chocolate cake on a white plate with strawberries. Avoid starting with image of. You can write alt text under Advanced settings before posting or edit it later in some versions. Good alt text also makes content easier to understand for search.
+## Profile Name, Username and Bio
+The name field is searchable and different from the username. Include your main keyword and location if you serve a local area. Keep the username short and memorable. In the bio, state what you do, who you serve and how to contact you. Add a link and a category if you have a professional account. See [[social:creator-link-in-bio-trackers-linktree-utm-referral|link in bio options]].
+## Reels, Carousels and Stories
+Reels and carousels reach people beyond your followers. Put keywords in on screen text, spoken words and captions. Carousels perform well when they teach or list steps, because people save them. Stories help existing followers, and location and mention stickers add context. Use topic tags where available, and keep a consistent theme.
+## Measuring What Works
+Open Insights and compare reach by source such as home, hashtags, profile and other. Look at saves, shares and follows from each post. Keep a simple sheet with the post topic, keywords, tags, reach and saves. After a month, repeat what worked and drop what did not. See [[social:instagram-trial-reels-close-friends-notes-audience-leak|testing content with limited audiences]] for ways to test ideas.
+## Mistakes That Limit Reach
+| Mistake | Better approach |
+| Same thirty tags every post | Few tags that match each post |
+| Banned or misleading tags | Check tags before use |
+| No keywords in the name | Add your topic and city |
+| Tags in comments from other accounts | Keep your own caption clear |
+| Ignoring insights | Review monthly |
+Buying followers or using engagement groups harms reach, since the system learns from who actually responds. Focus on helping real people.
+=== social/tiktok-not-loading-network-error-feed-not-refreshing-videos-black-screen-fix-android-iphone
+desc+: A symptom table, worked example and device specific steps are included.
+exc+: A symptom table, a worked network example, device specific steps for Android and iPhone, carrier and DNS advice, storage tips and account checks help you find the real cause fast.
+lead+: A symptom table and device specific steps follow below.
+## Symptoms and Likely Causes
+| What you see | Likely cause | First fix |
+| Network error banner | Connection, VPN, DNS | Switch networks, disable VPN |
+| Black screen with sound | Video decoder or cache issue | Clear cache, update app |
+| Spinning circle on videos | Slow or throttled connection | Try Wi-Fi or lower quality |
+| For You feed will not refresh | App cache or account limit | Restart, log out and in |
+| Only some videos fail | Regional or content restrictions | Try another video, report |
+| Works on Wi-Fi only | Carrier or data saver | Change APN, disable saver |
+## Worked Example: Network Error on Mobile Data
+Vikram sees a network error whenever he uses TikTok on his mobile data, while Wi-Fi works. He opens his phone settings and finds Data Saver turned on, with TikTok restricted from background data. After disabling Data Saver for TikTok and toggling airplane mode, the feed loads. He also notices his phone date was set manually to the wrong day, so he switches to automatic. The two changes together fix the problem permanently, and he keeps Data Saver off for streaming apps.
+## Android Steps in Detail
+Open Settings, Apps, TikTok, Storage, and choose Clear cache. Check Mobile data and Wi-Fi settings, allow background data and unrestricted data usage. Check Battery, and set TikTok to unrestricted if it is limited. In Settings, Date and time, turn on automatic date and time and automatic time zone. If you use a private DNS, change it to automatic for testing. Update the app and Android System WebView in the Play Store. Restart the phone and test.
+## iPhone Steps in Detail
+Open Settings, TikTok, and make sure Mobile Data and Background App Refresh are on. In Settings, Mobile Service, turn off Low Data Mode for your network, or in Wi-Fi settings, turn off Low Data Mode there. Set date and time to automatic in Settings, General. Offload or delete the app in iPhone Storage and reinstall. Update iOS if an update is waiting. If you use a content blocker or a DNS profile, disable it temporarily.
+## DNS, Router and Carrier Issues
+Some routers and filters block social media domains, either by parental controls or by ad blocking lists. If TikTok works on mobile data but not Wi-Fi, check router filters, restart the router and try changing DNS to automatic or to a public resolver. If it works on Wi-Fi but not mobile data, reset network settings on the phone, check the APN settings and contact the carrier. Some carriers throttle video, so lower the quality or try later.
+## Storage, Permissions and Background Limits
+A phone with almost no free space cannot cache video. Free at least two gigabytes. Check that TikTok is allowed to run in the background, that battery saver does not block it and that permissions for storage and notifications are not denied. Security apps and cleaners may delete caches too aggressively or block connections, so exclude TikTok in their settings.
+## Region, Age and Account Restrictions
+TikTok features and content vary by country and age. If you travel, some videos may not play. If your account is under review or restricted, the feed may not refresh as usual. Check for notices in the inbox and in Settings, Support. See [[social:tiktok-videos-getting-zero-views|why videos get zero views]] for related account issues, and keep in mind that apps may be unavailable in some regions under local rules.
+## When to Reinstall and When to Wait
+If an outage is confirmed, wait. If you updated just before the problem, check for a newer patch release. If other apps and other accounts work normally, reinstall after clearing cache. Log in once and avoid repeated attempts. Keep your login method ready, such as email, phone number or linked accounts.
+## Prevent Future Problems
+Keep storage free, update on schedule, avoid unofficial mods that break after updates, keep date and time automatic and review network filters after changes. If you create content, save drafts and videos in your gallery so that errors never put work at risk.
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+desc+: A worked business account example and a licence checklist are included for creators.
+exc+: A worked business account example, a table of audio sources and their risks, steps for replacing audio, a licence checklist and advice for appeals help creators and brands stay audible.
+lead+: A worked business account example and a licence checklist follow below.
+## Worked Example: A Shop Switches to a Business Account
+Kavya runs a clothing shop and switches her TikTok account to a business account to access analytics and ads. Her older videos use trending songs. After the switch, several videos lose sound, and new videos cannot use the same songs. She learns that business accounts are limited to the commercial music library. She re-edits her best videos with library tracks and her own voiceover, reposts them and keeps a spreadsheet of the tracks with links to their terms. Views recover, and her account avoids further audio problems.
+## Where Audio Comes From and the Risks
+| Audio source | Typical risk | Best use |
+| Trending commercial songs | Not licensed for business use | Personal creators only |
+| Commercial music library | Limited selection | Business and brand videos |
+| Original voiceover | Low risk | Tutorials, product videos |
+| Royalty free libraries | Licence terms vary | Background music with proof |
+| Music you created | You hold rights | Full control |
+| Sounds from other videos | Unknown ownership | Check original terms |
+## Why Business Rules Exist
+Music rights are split between composers, publishers and recording owners. Licences for personal fun differ from those for promoting products. Platforms sign agreements that cover certain uses, and business accounts fall outside the personal use deals. If a brand uses popular music in an ad, the rights holders expect payment. That is why the library for businesses exists, and why careless use can lead to muting or claims.
+## Finding the Reason for Muting
+Open the notification and the video details. You may see that the sound was removed because of a rights claim, or that the audio is unavailable in your region or for your account type. If no notice appears, test by opening the video on another account or checking for the muted icon. Compare with other videos that still have sound, and note which song or sound they use.
+## How to Replace Audio in a Published Video
+TikTok may not let you change the sound of an existing post. The reliable method is to download or use your original file, edit it with approved sound, upload as a new video and delete the old one if needed. Keep your edited projects and original footage organised so that re-editing is quick. Before reposting, check that the new audio is allowed for your account.
+## Recording Better Original Audio
+Use a quiet room, hold the microphone close and use a simple lavalier microphone for better quality. Write a short script for the first five seconds and keep sentences clear. Add captions, since many people watch muted. Use ambient sounds from your own environment and mix them softly. Original audio helps you stand out and avoids rights problems.
+## Using Royalty Free and Licensed Music Properly
+Read the licence: some require credit, some forbid use in ads, some limit the number of views or the type of platform. Download the licence file or screenshot the terms and note the date. Keep the track name and link in a sheet. If a track says it is free for non commercial use only, do not use it on a business account. When in doubt, choose music with a clear commercial licence.
+## Appeals: When and How
+Appeal only when you are sure that you have the right to use the audio, such as your own music, a licence you can prove or a case of fair use under the law, which is hard to rely on. In the appeal, include evidence such as licence documents, project files and dates. Be polite and brief. Repeated false appeals can harm your standing. See [[social:youtube-shorts-creator-content-id-copyright-strike|how copyright strikes work on YouTube Shorts]] for a related process.
+## Licence Checklist for Creators and Brands
+Know your account type, check the sound's label before using it, keep proof of licences, avoid sounds from unknown sources, keep original files, use the commercial library for brand posts, review old videos after switching account type and teach your team the same rules. Treat music as a purchased input, like fonts and photos, with rules and costs.
+=== social/whatsapp-edit-message-delete-for-everyone-unsend-time-limit-not-working-fix-what-others-see
+exc+: It also covers business chats and a short checklist.
+lead+: Business chats and a short checklist follow.
+## Delete for Me Versus Delete for Everyone
+Delete for me removes the message only from your own phone. The other person keeps it. Delete for everyone asks WhatsApp to remove it from the chats of everyone who received it, and shows a placeholder. Many people choose delete for me by mistake when they meant to retract a message. Read the buttons carefully. If the delete for everyone button is missing, you can only clean your own screen, and you should explain or apologise if needed.
+## Business Chats and Customer Messages
+Businesses using WhatsApp Business should avoid sending prices, offers or personal data without checking, because customers can screenshot messages. If you must correct a price, edit quickly and send a note that the earlier text was wrong, so no one feels misled. Keep a record of corrections for orders. Do not delete messages that are part of a dispute, since evidence and trust matter. Train staff to review before sending and to use saved replies for common answers.
+## Legal and Evidence Considerations
+In some situations messages may be used as evidence, and deleting them could look suspicious. If you receive threats or abusive content, do not rely on the sender deleting it. Take screenshots, note the time and report. If you are asked to preserve messages, do not delete them. Local laws about evidence differ, so seek advice in serious matters. See [[social:handle-online-harassment-cyberbullying-evidence-block|keeping evidence of harassment]].
+## Edit History and Transparency
+WhatsApp shows only the Edited label and not what changed. If a message affects decisions, such as a meeting time, send a new message saying what changed, because someone may have read the old version already and acted on it. Clear communication avoids confusion more than any feature can.
+## Quick Checklist
+Check the chat, act fast, choose delete for everyone only when needed, think about notifications and backups, change any leaked passwords, add a short correction message and use disappearing messages for sensitive talks where suitable.
+=== social/instagram-hashtags-keywords-seo-captions-alt-text-how-many-hashtags-reach-search-2026-guide
+exc+: It also covers creators in India and a simple tracking sheet.
+lead+: Tips for small businesses and a tracking sheet follow.
+## Local Businesses and Creators in India
+Local search matters. Add your city and area to your name field, bio and captions, such as Jaipur, Andheri or Koramangala, because people search by place. Use Hindi, English or mixed words that your customers actually type, and test both scripts. Add location tags to posts and stories, since they connect you to nearby searches. If you offer services, put timings and booking methods in your bio and highlights. Reply to comments and messages quickly, because engagement signals interest.
+## A Simple Tracking Sheet
+| Date | Topic | Main keyword | Tags used | Reach | Saves | Profile visits |
+Fill one row per post. After four weeks, sort by saves and profile visits to see which keywords bring serious interest. Keep notes about format, such as Reel, carousel or image, and about the hook. This simple habit beats guessing, and it costs nothing.
+## Content Ideas That Match Searches
+People search for how to, best, price, near me, ideas, checklist and comparison. Turn customer questions into posts: how to choose a school bag, best cake flavours for a small party, price of home tutoring in your city. Posts that answer questions earn saves and shares, which tell the system that they are useful. Create series with consistent names so followers know what to expect.
+## Accessibility Benefits
+Alt text, captions and clear language help people who use screen readers or watch without sound. They also help people in noisy places. Accessibility improvements are good ethics and good marketing, since more people can use your content.
+## Avoiding Spam Signals
+Do not use the same comment on many posts, do not tag unrelated accounts, avoid follow and unfollow churn and do not buy engagement. See [[social:instagram-follower-count-dropping-suddenly-purge-bot|why follower counts drop]] for how cleanups affect accounts. Quality and consistency matter more than tricks.
+=== social/tiktok-not-loading-network-error-feed-not-refreshing-videos-black-screen-fix-android-iphone
+exc+: It also covers creators and slow connection tips.
+lead+: Creator tips and slow connection advice follow.
+## Slow Connections and Data Limits
+If your connection is slow, lower video quality in settings if the option exists, turn off autoplay on mobile data and download over Wi-Fi when possible. Avoid peak hours when networks are busy, and move closer to the router. Check whether your data plan has a fair use limit that slows speeds after a quota. Use a data usage monitor to see how much TikTok uses and set limits to avoid surprise bills.
+## Creators: Upload Stuck or Failed
+If uploads fail rather than feeds, the same checks apply, with extra care for file size, format and storage. Export videos at a normal resolution, keep the app updated, upload on stable Wi-Fi and avoid switching apps during upload. Save drafts, and if upload keeps failing, try posting from another network or device. See [[social:instagram-reels-upload-stuck-failed-low-quality|Reels upload fixes]] for comparable steps.
+## Device Age and Performance
+Older phones with little memory may struggle with high resolution video. Close other apps, restart the phone, remove unused apps and keep software updated. If the phone is no longer supported, the app may stop working properly, and using TikTok in a browser or upgrading may be the only option. Heat also slows playback, so avoid charging while streaming in direct sun.
+## Security Checks While Troubleshooting
+Do not install unofficial versions or tools that promise to fix TikTok or unlock features. They can steal your login or infect your phone. Use only the official store. If you see strange login alerts while troubleshooting, change your password and enable two step verification. Review linked devices and sessions in security settings.
+## Quick Reference
+Switch networks, disable VPN, set automatic time, clear cache, update, reinstall and report.
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+exc+: It also covers future planning and a tracking sheet for sounds.
+lead+: Planning tips and a sound tracking sheet follow.
+## A Sound Tracking Sheet for Teams
+| Video | Date | Sound name | Source | Licence link | Allowed for business |
+Keep one row per video. Share it with your team and review it before posting. If a rights claim appears later, the sheet shows where the sound came from. This is simple, and it saves hours when a brand or agency manages several accounts and many videos each week.
+## What to Do When a Brand Campaign Is Affected
+If a paid campaign uses muted videos, pause ads, replace the audio and relaunch with the new asset. Check that creators working with you use approved audio and that contracts say who is responsible for licences. Keep communication clear with partners, and avoid blaming people publicly. Learn from the issue and update your brief with a short rule: only approved music.
+## Understanding Fair Use Myths
+Many creators believe that using ten or fifteen seconds of a song is always allowed. This is not a rule. Copyright law does not set a safe number of seconds, and platforms rely on automated matching that does not consider the argument. Do not depend on fair use claims in social posts, unless you have legal advice and a clear purpose such as commentary or criticism.
+## Remixes, Covers and Duets
+Covers and remixes may need separate permissions for the composition and for the recording. Duets and stitches use another creator's video and sound, which follow the original creator's settings. Respect those settings. If you want to create music content, learn how licensing works, or collaborate with creators who hold rights.
+## Quick Summary
+Know your account type, use library music or original audio, keep proof, replace muted sounds and appeal only with evidence.
+=== social/whatsapp-edit-message-delete-for-everyone-unsend-time-limit-not-working-fix-what-others-see
+## Questions People Ask About Edit and Delete
+Can the other person know I edited a message? Yes, because the Edited label shows. Can I stop someone from seeing a message before it is delivered? Only by deleting quickly, and if the recipient is offline the delete may reach them first. Does deleting for everyone work if the other person blocked me? The chat is not delivered, so nothing changes for them. Does it work on old phones? Features depend on the app version on both sides. Can I recover a deleted message? Not from WhatsApp, though a backup made earlier may contain it. Does the sender see when someone deleted a message in a group? Yes, a placeholder shows who deleted it.
+## Using Drafts, Scheduled Replies and Pauses
+Write sensitive messages in a notes app first, read them aloud and copy them into the chat only when calm. For business tasks, use saved replies with reviewed text. For emotional conversations, wait before sending, since the best protection against unsending is not sending. These habits help families, teams and communities keep trust, and they cost nothing.
+## Teaching Teenagers and Elders
+Show younger users that deleting is not erasing and that screenshots exist. Show older relatives how to check the chat name before sending and how to turn off previews. A five minute lesson prevents many embarrassing mistakes and protects against scams where people send bank details by mistake.
+=== social/instagram-hashtags-keywords-seo-captions-alt-text-how-many-hashtags-reach-search-2026-guide
+## Examples of Strong and Weak Captions
+Weak: Loving this view, so pretty, hashtag list of thirty tags. Strong: Sunrise trek to Sinhagad Fort near Pune, a two hour easy hike for beginners with tips on timing and shoes. Then four relevant tags and a question inviting comments. The strong caption tells the system and the reader what the post is about, so it can match searches for easy treks near Pune. Use your own voice and facts, and add a useful detail in each post.
+## Alt Text Examples
+Product photo: A blue cotton kurta with white embroidery on a wooden hanger. Tutorial photo: Hands tying a knot in green rope, step two of a sailor's knot. Food photo: A bowl of poha with peanuts, lemon and coriander on a steel plate. Each example names the subject, material or action and a detail that helps. Skip decoration words and avoid repeating the caption.
+## Tags in Stories and Reels Descriptions
+Stories can use hashtag and location stickers, and Reels descriptions can carry a few tags, but the on screen text and spoken keywords matter more for understanding the video. Add short captions inside videos and say your main phrase in the first seconds. This helps viewers who watch without sound as well as the system that processes content.
+## What to Do If Reach Drops
+Check whether your tags are restricted, whether you posted off topic content, whether the audience is active at your posting time and whether your account has notices. Try a new format, ask a question and review insights. Avoid panic changes. See [[social:instagram-shadowban-mechanics-algorithm-recovery|shadowban facts]] before assuming a penalty, since drops often come from content or timing.
+=== social/tiktok-not-loading-network-error-feed-not-refreshing-videos-black-screen-fix-android-iphone
+## A Five Minute Triage Routine
+Open another app that uses the internet to confirm connectivity. Switch from Wi-Fi to data and back. Turn on airplane mode for ten seconds. Open TikTok and pull to refresh. If it fails, close the app fully, clear cache and open it again. If it still fails, restart the phone. Only then update or reinstall. This routine fixes most problems in minutes and saves you from changing settings that do not matter.
+## Parents and Family Settings
+If the app does not load on a teen's phone, check Family Pairing, screen time limits and parental controls on the router or the operating system. These may block the app at certain hours or restrict content, and the app can show errors that look like network issues. Review settings together and explain the reasons. See [[social:kids-social-media-safety-age-limits-parental-control|kids and social media safety]] for tips.
+## Public Wi-Fi and Workplace Networks
+Schools, offices and public Wi-Fi often block social media or video streaming. If TikTok fails only there, it is the network policy and not your phone. Use mobile data if allowed, or accept the limit. Do not install tools to bypass rules on managed networks, because it may break policies and expose your data.
+## When the Problem Is the App Version
+A new app version can introduce bugs. Check the store reviews for similar reports and wait for a patch. If you can, roll back only through official channels. Avoid downloading old versions from random websites, which are a common source of malware.
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+## Worked Example: Rebuilding a Muted Video
+Rahul posts a recipe Reel with a trending song on a business account, and the sound is removed. He opens his original footage, removes the song, records a voiceover explaining each step, adds soft library music at low volume and exports. He uploads the new video with a caption mentioning the recipe and the ingredients, deletes the muted one and keeps the new views separate. The new video holds viewers better because the voiceover adds clarity. The mistake became a better format.
+## Choosing Between Personal, Creator and Business Accounts
+A personal account has more music choices but fewer tools and may not allow commercial promotion. A business account has analytics and tools for brands but limits music. Some regions offer creator type settings with options in between. Choose by purpose: if you sell products or promote services, use business rules and plan around them. If you are a hobby creator, a personal account is simpler, but follow the guidelines on disclosures when you promote products.
+## Handling Claims From Rights Holders
+If a claim arrives, read it fully, check whether you used the sound, and decide to remove, replace or appeal. Do not argue publicly. If you used licensed music, send proof. If you did not, correct and learn. Keep your account in good standing, since repeated violations can limit features or lead to bans. See [[social:tiktok-account-banned-appeal-community-guidelines|ban and appeal guidance]] for next steps.
+## Summary
+Use safe sound sources, keep records, replace muted audio and build a repeatable workflow. Good sound planning makes videos reliable and protects the account from avoidable problems.
+=== social/instagram-hashtags-keywords-seo-captions-alt-text-how-many-hashtags-reach-search-2026-guide
+## Final Advice
+Be clear, be useful and be consistent. Write like your customer talks, use a few honest tags and review results monthly. Search rewards content that answers real questions, and audiences reward accounts that help them. Small, steady improvements in captions, names and alt text add up over months without any special tools, budget or tricks.
+=== social/tiktok-not-loading-network-error-feed-not-refreshing-videos-black-screen-fix-android-iphone
+exc+: Tips follow.
+## Final Notes
+Most TikTok loading problems are temporary and local. Work through the steps in order, record what changes, and avoid risky shortcuts. If the problem continues on every network and device, wait for an official fix and keep your account secure. Meanwhile, save drafts, keep backups of your videos and use other platforms to reach your audience.
+## Checklist
+Network tested, VPN off, date automatic, cache cleared, app updated, storage free, reinstall done, report sent.
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+## Quick Checklist Before Posting
+Check the sound label, confirm the account type, keep the licence, export a backup of the original video and preview with sound on. Posting with care prevents muted videos and keeps campaigns on schedule.
+## Where to Learn More
+Read the official music and copyright policies in the help centre, follow creator education pages and review licences before every campaign. Ask legal advice for large brand projects, since rules vary by country and contract.
+=== social/tiktok-not-loading-network-error-feed-not-refreshing-videos-black-screen-fix-android-iphone
+## Keeping a Troubleshooting Log
+Write down the date, the error text, the network, the steps tried and the result. A short log helps you spot patterns, such as errors only at night on Wi-Fi, and gives support teams useful details if you need help. Share screenshots with the time visible.
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+## Final Reminder
+Original audio and clear licences keep videos public.
+=== social/tiktok-sound-muted-copyright-audio-removed-commercial-music-library-business-account-fix
+## Educate Your Team
+Share a one page guide with allowed sound sources, steps to check licences and who approves music. Review it every quarter, since rules and libraries change over time.

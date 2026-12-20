@@ -1,0 +1,252 @@
+=== tech/event-sourcing-cqrs-event-store-projections-snapshots-replay-explained
+title: Event Sourcing and CQRS Explained: Event Stores, Projections, Snapshots, Replay and When Not to Use Them
+mt: Event Sourcing and CQRS Explained: Event Stores and Projections
+md: Learn event sourcing and CQRS: append-only event stores, projections, snapshots, replay, schema evolution, eventual consistency and when simple CRUD is better.
+kw: event sourcing, CQRS, event store, projections, snapshots, event replay, eventual consistency, domain events, schema evolution
+tags: Architecture; Event Sourcing; CQRS; Event Store; Databases; Microservices
+alt: Four-stage event sourcing flow from command to event, event store append, projection update and replayable read model
+badge: EVENT SOURCING
+t1: Event Sourcing
+t2: and CQRS Explained
+s1: Store every change as an event, build read models from them and know the
+s2: trade-offs.
+card: Events|Facts|Append only|Immutable|Ordered
+card: Projections|Read models|Rebuild|Queries|Eventual
+card: Costs|Versioning|Complexity|Replay time|Learning
+dt: State Is a Story of Events
+dsub: Instead of overwriting rows, the system records what happened and derives current state by replaying events
+step: 1. Command|A user asks for a change|and rules are checked|Validate
+step: 2. Event|Record a fact such as|OrderPlaced in the log|Append
+step: 3. Project|Update read models from|new events|Read model
+step: 4. Replay|Rebuild state or fix bugs|by replaying history|Rebuild
+take: Event sourcing keeps a permanent history of facts and builds views from it, which gives audit and flexibility at the cost of complexity and versioning work.
+desc: Most applications store only the latest state of each record, which loses the story of how it got there. Event sourcing stores every change as an immutable event and derives current state by replaying them, while CQRS separates the write model from read models. This guide explains event stores, aggregates, projections, snapshots, replay, eventual consistency, schema evolution, idempotent handlers, testing and monitoring, and the honest cases where ordinary CRUD is the better choice.
+exc: What if your database remembered every change, not just the result? This article explains events, event stores, aggregates, projections, snapshots and replay, shows how CQRS separates reads from writes, covers versioning, consistency and operations, and tells you when event sourcing is worth the added complexity.
+---
+**Event sourcing** stores **every change as an immutable event** in an **append-only event store** and rebuilds **current state by replaying events**. **CQRS** splits **commands that change state** from **queries that read it**, using **projections** as read models. Together they give **full audit history, replay and flexible views**, but add **eventual consistency, schema versioning and operational cost**, so use them where **history and traceability** truly matter.
+## State Versus Events
+A CRUD table stores the current balance. An event store stores deposits and withdrawals, and the balance is derived.
+| Style | Stores |
+| CRUD | Latest state |
+| Event sourcing | Every change as a fact |
+## Commands and Events
+A command asks for something and may be rejected. An event states something that happened and is never changed. Name events in past tense.
+## Aggregates and the Event Store
+An aggregate is a consistency boundary such as an order. To handle a command, load its events, rebuild state, check rules and append new events with an expected version to avoid conflicts.
+!fig Command, event, projection and replay.
+## CQRS and Projections
+Projections listen to events and update read models shaped for screens, such as a table in SQL or a search index. See [[tech:message-queues-kafka|message queues and logs]].
+## Snapshots
+Replaying thousands of events is slow, so store a snapshot every N events and replay only later ones.
+## Eventual Consistency
+Read models lag a little behind writes. Design interfaces to handle that, for example by showing pending states.
+## Idempotent Handlers
+Projections may see an event twice, so handlers must be safe to repeat. See [[tech:idempotency-keys-exactly-once|idempotency keys]].
+## Schema Evolution
+Events live forever, so versioning matters. Use upcasters to convert old events and avoid changing meaning.
+## Replay for Fixes and New Views
+When a bug corrupts a projection, fix the code and rebuild it. New reports can be built from old history.
+## When Not to Use It
+Simple CRUD apps, small teams and data without audit needs rarely benefit. See [[tech:database-transaction-isolation-levels|transactions]].
+## Testing and Monitoring
+Test with given events, when command, then events. Monitor projection lag and replay time. See [[tech:observability-logs-metrics-traces|observability]].
+## Common Mistakes
+Events that mirror table updates, storing secrets in immutable logs and skipping versioning.
+## Quick Checklist
+Start with one aggregate, keep events meaningful, plan versioning and measure lag.
+???
+What is event sourcing? :: Storing every change as an immutable event and deriving current state by replaying those events.
+What is CQRS? :: Command Query Responsibility Segregation, which separates models for changing state from models for reading it.
+Do I need event sourcing for every app? :: No. It suits domains needing history, audit or replay, while simple CRUD suffices for many apps.
+What is a projection? :: A read model built by processing events, shaped for fast queries.
+How do snapshots help? :: They store state at a point in time so replay starts from there instead of from the first event.
+How do I handle changing event formats? :: Version events and use upcasters to translate old versions when reading.
+
+=== tech/saga-pattern-two-phase-commit-distributed-transactions-compensation-microservices-explained
+title: Saga Pattern vs Two-Phase Commit Explained: Distributed Transactions, Compensation, Orchestration and Choreography in Microservices
+mt: Saga Pattern vs Two-Phase Commit: Distributed Transactions Explained
+md: Understand distributed transactions: two-phase commit, blocking, sagas, compensating actions, orchestration vs choreography, idempotency and failure handling.
+kw: saga pattern, two phase commit, distributed transactions, compensating transaction, orchestration vs choreography, microservices consistency, outbox pattern
+tags: Microservices; Saga; Two-Phase Commit; Distributed Transactions; Architecture; Consistency
+alt: Four-stage saga flow from step one to step two, failure and compensating actions that undo earlier steps
+badge: DISTRIBUTED TRANSACTIONS
+t1: Saga vs Two-Phase
+t2: Commit Explained
+s1: How services keep data consistent without one big transaction, using steps
+s2: and undo actions.
+card: 2PC|Prepare|Commit|Locks held|Coordinator risk
+card: Saga|Local steps|Events|Compensate|No global lock
+card: Control|Orchestrator|Choreography|Timeouts|Idempotent
+dt: Many Small Transactions, One Story
+dsub: A saga chains local transactions and undoes completed steps with compensating actions if a later step fails
+step: 1. Step|Each service commits its|own local transaction|Local
+step: 2. Next|An event or command starts|the next service|Trigger
+step: 3. Fail|A later step fails or|times out|Error
+step: 4. Undo|Run compensating actions in|reverse order|Compensate
+take: When one database transaction cannot span services, a saga keeps data consistent through local steps and compensation, trading isolation for availability.
+desc: When an order touches payment, inventory and shipping services, no single database transaction can cover them all. This guide explains why two-phase commit blocks and fails under partitions, how the saga pattern chains local transactions with compensating actions, how orchestration and choreography differ, why idempotency, timeouts and the outbox pattern are essential, what isolation anomalies sagas allow, and how to design, test and monitor distributed workflows in real microservice systems.
+exc: How do you keep an order, a payment and stock consistent when each lives in a different service? This article explains two-phase commit and its limits, sagas with compensation, orchestration versus choreography, the outbox pattern, idempotency, timeouts and the anomalies you must design for, with a worked order example.
+---
+**Distributed transactions** keep data consistent across services. **Two-phase commit** uses a coordinator to **prepare and commit** all participants but **blocks and holds locks** when failures occur. The **saga pattern** runs a sequence of **local transactions** and uses **compensating actions** to undo completed steps if a later one fails, driven by an **orchestrator** or by **choreography** through events. Design with **idempotency, timeouts and the outbox pattern**.
+## Why One Transaction Cannot Span Services
+Each service owns its database. A transaction in one cannot lock rows in another, and network calls can fail halfway.
+## Two-Phase Commit
+A coordinator asks all participants to prepare, and if all agree it tells them to commit. Participants hold locks while waiting. If the coordinator crashes after prepare, they may block.
+| Property | 2PC |
+| Consistency | Strong |
+| Availability | Reduced under failure |
+| Locks | Held across steps |
+## The Saga Pattern
+A saga is a series of local transactions. If step three fails, compensating actions undo steps two and one, such as refunding a payment.
+!fig Local steps, next step, failure and compensation.
+## Orchestration
+A central orchestrator tells each service what to do and tracks state. Clear to follow, with one place to monitor. See [[tech:kubernetes-control-plane|control loops]] for a related idea.
+## Choreography
+Services react to events and publish new ones. No central brain, but the flow is harder to see. See [[tech:message-queues-kafka|event logs and queues]].
+## Compensating Actions
+Compensation is a new business action, not a rollback. Cancelling a shipment may need a fee. Some steps cannot be undone, so place them last.
+## The Outbox Pattern
+Write the event to an outbox table in the same local transaction as the state change, then publish it reliably. This avoids losing messages. See [[tech:write-ahead-logging-wal-crash-recovery-fsync|write-ahead logging]].
+## Idempotency and Retries
+Messages repeat, so each step must tolerate duplicates. See [[tech:idempotency-keys-exactly-once|idempotency keys]] and [[tech:circuit-breakers-retries-timeouts-backpressure|resilience patterns]].
+## Isolation Anomalies
+Other transactions may see intermediate states. Use semantic locks, reservations and status fields.
+## Testing and Observability
+Simulate failures at each step and trace saga ids. See [[tech:observability-logs-metrics-traces|tracing]].
+## Common Mistakes
+Skipping compensation design, ignoring timeouts and treating events as exactly once.
+## Quick Checklist
+Define steps and compensations, use an outbox, make handlers idempotent and trace every saga.
+???
+What is a saga? :: A sequence of local transactions across services, with compensating actions to undo earlier steps if a later one fails.
+Why not use two-phase commit? :: It holds locks, can block when a coordinator fails and reduces availability, so many microservice systems avoid it.
+What is a compensating action? :: A business operation that semantically reverses a completed step, such as refunding a payment.
+Orchestration or choreography? :: Orchestration is easier to follow and monitor, while choreography reduces central coupling but makes flows harder to trace.
+What is the outbox pattern? :: Saving an event in the same database transaction as the state change, then publishing it reliably afterwards.
+Are sagas fully isolated? :: No. Other requests may see intermediate states, so design with reservations, statuses and semantic locks.
+
+=== tech/critical-rendering-path-browser-render-pipeline-dom-cssom-layout-paint-lcp-explained
+title: Critical Rendering Path Explained: How Browsers Turn HTML, CSS and JavaScript Into Pixels, and How to Speed Up LCP
+mt: Critical Rendering Path Explained: DOM, CSSOM, Layout, Paint and LCP
+md: How browsers render pages: HTML parsing, DOM and CSSOM, render blocking, layout, paint, compositing, JavaScript effects and ways to improve LCP and CLS.
+kw: critical rendering path, browser rendering pipeline, DOM, CSSOM, render blocking CSS, layout, paint, compositing, LCP, CLS
+tags: Browsers; Rendering; Web Performance; LCP; CSS; JavaScript
+alt: Four-stage browser rendering flow from HTML and CSS parsing to render tree, layout, paint and compositing
+badge: BROWSER RENDERING
+t1: Critical Rendering
+t2: Path Explained
+s1: Follow HTML, CSS and JavaScript through the browser pipeline and learn what
+s2: blocks first paint.
+card: Parse|HTML to DOM|CSS to CSSOM|Scripts block|Preload scan
+card: Render|Render tree|Layout|Paint|Composite
+card: Metrics|FCP|LCP|CLS|INP
+dt: From Bytes to Pixels
+dsub: The browser builds the DOM and CSSOM, combines them, lays out boxes, paints and composites layers
+step: 1. Parse|Build the DOM from HTML|and CSSOM from CSS|DOM, CSSOM
+step: 2. Combine|Merge into a render tree of|visible elements|Render tree
+step: 3. Layout|Compute size and position|of every box|Geometry
+step: 4. Paint|Draw pixels and composite|layers on screen|Pixels
+take: Pages appear faster when the browser can start painting early, so reduce render blocking CSS and scripts, size images and avoid layout shifts.
+desc: When a page feels slow, the cause usually lies in how the browser turns HTML, CSS and JavaScript into pixels. This guide explains the critical rendering path from parsing to the DOM and CSSOM, why CSS blocks rendering and scripts block parsing, how the preload scanner helps, what layout, paint and compositing do, how images and fonts affect first paint, and practical changes that improve first contentful paint, largest contentful paint and layout stability on real websites.
+exc: Why does a page stay blank for a second even on fast internet? This article explains HTML parsing, DOM and CSSOM construction, render blocking resources, layout, paint and compositing, how fonts and images change timing, and concrete steps that improve LCP, CLS and responsiveness with measurements you can repeat.
+---
+The **critical rendering path** is the sequence the browser follows to turn **HTML, CSS and JavaScript into pixels**: parse HTML into the **DOM**, parse CSS into the **CSSOM**, build a **render tree**, run **layout**, **paint** and **composite**. **CSS blocks rendering** and **synchronous scripts block parsing**, so reducing blocking resources, sizing images and loading fonts well improves **first contentful paint, largest contentful paint and layout stability**.
+## Step 1: Parsing HTML Into the DOM
+The browser reads bytes, decodes them and builds a tree of elements. A preload scanner looks ahead for resources while the main parser works.
+## Step 2: CSS and the CSSOM
+CSS becomes a style tree. The browser will not paint until it knows styles, so CSS is render blocking.
+| Resource | Effect |
+| CSS | Blocks rendering |
+| Sync script | Blocks parsing |
+| Async or defer script | Does not block parsing |
+## Step 3: JavaScript Interrupts Parsing
+A classic script pauses the parser and may wait for CSS. Use defer or async and keep scripts small. See [[tech:event-loop-async-await|the event loop]].
+## Step 4: The Render Tree
+The DOM and CSSOM combine into a tree of visible boxes. Hidden elements are left out.
+!fig Parse, build render tree, layout and paint.
+## Step 5: Layout
+The browser calculates size and position. Changing layout affecting properties forces recalculation, called reflow.
+## Step 6: Paint and Compositing
+Painting fills pixels, and compositing assembles layers, often on the GPU. See [[tech:gpu-graphics-rendering-pipeline|the GPU rendering pipeline]]. Animating transform and opacity avoids layout and paint.
+## Images, Fonts and Layout Shift
+Set width and height on images, preload the main image and use font display settings to avoid invisible text. See [[tech:jpeg-webp-avif-image-compression|image formats]].
+## Network and Caching
+Faster delivery helps rendering. See [[tech:http2-vs-http3-hpack-qpack|HTTP/2 and HTTP/3]] and [[tech:http-caching-headers|caching headers]].
+## Measuring
+Use lab tools and real user metrics for LCP, CLS and INP, and read waterfall charts.
+## Common Mistakes
+Huge CSS bundles, scripts in the head without defer and unsized images.
+## Quick Checklist
+Inline critical CSS, defer scripts, preload the hero, size media and test on mobile.
+???
+What is the critical rendering path? :: The steps a browser takes to convert HTML, CSS and JavaScript into pixels on screen.
+Why is CSS render blocking? :: The browser needs styles before painting, so it waits for CSS to avoid showing unstyled content.
+Do async scripts block rendering? :: They do not block HTML parsing while downloading, but they may run and delay work when they execute.
+What causes layout shift? :: Late loading images, ads, fonts or injected content that change element sizes after first paint.
+How can I improve LCP? :: Optimise and preload the largest element, reduce blocking CSS and scripts and serve fast from a cache or CDN.
+What is compositing? :: Combining separately drawn layers into the final image, often on the GPU.
+
+=== tech/lorawan-lpwan-spreading-factor-gateways-duty-cycle-low-power-iot-networks-explained
+title: LoRaWAN Explained: LPWAN, Spreading Factor, Gateways, Duty Cycle and How Low-Power IoT Sensors Reach Kilometres on Coin Cells
+mt: LoRaWAN Explained: Spreading Factor, Gateways and Low-Power IoT
+md: How LoRa and LoRaWAN work: chirp spread spectrum, spreading factor, data rate vs range, gateways, device classes, duty cycle, security and when to choose it.
+kw: LoRaWAN, LoRa, LPWAN, spreading factor, IoT gateway, duty cycle, class A device, low power wide area network, The Things Network
+tags: IoT; LoRaWAN; LPWAN; Wireless; Sensors; Networking
+alt: Four-stage LoRaWAN flow from sensor uplink with spreading factor to gateways, network server and application
+badge: LORAWAN IOT
+t1: LoRaWAN Explained
+t2: for Low-Power IoT
+s1: See how tiny sensors send small messages for kilometres and years on a small
+s2: battery.
+card: LoRa|Chirp spread|Long range|Low rate|Sub GHz
+card: Network|Gateways|Network server|Star layout|Many nodes
+card: Limits|Duty cycle|Payload size|Slow data|Class A
+dt: Far, Slow and Efficient
+dsub: Sensors send tiny messages that many gateways hear, trading speed for range and battery life
+step: 1. Sense|A node wakes, reads a|sensor and sends a packet|Uplink
+step: 2. Hear|Nearby gateways receive and|forward over the internet|Gateway
+step: 3. Route|The network server removes|duplicates and checks keys|Server
+step: 4. Deliver|The application gets data|and may queue a reply|App
+take: LoRaWAN suits sensors that send small readings rarely over long distances, trading data rate for range, battery life and very low cost.
+desc: Wi-Fi and cellular are too power hungry for many sensors that report a few bytes a few times a day, which is where LoRaWAN and other low power wide area networks fit. This guide explains chirp spread spectrum, spreading factor, data rate and range, gateways and the network server, device classes, adaptive data rate, duty cycle limits, security keys, payload design, coverage planning and how LoRaWAN compares with NB-IoT, Zigbee and Wi-Fi for farms, buildings and cities.
+exc: How can a sensor run for years on a coin cell and still reach a gateway kilometres away? This article explains LoRa modulation, spreading factor trade-offs, gateways, device classes, duty cycle rules, encryption, payload design and planning, and compares LoRaWAN with NB-IoT, Zigbee and Wi-Fi for real deployments.
+---
+**LoRaWAN** is a **low power wide area network** that uses **LoRa chirp spread spectrum** radio in **sub-gigahertz bands** to carry **small messages over kilometres** with **battery life of years**. **Sensors** send uplinks that nearby **gateways** forward to a **network server**. A higher **spreading factor** gives **longer range but slower data and more airtime**, and **duty cycle rules** limit how often devices may transmit.
+## What Problem LPWAN Solves
+Soil sensors, meters and trackers send tiny readings rarely. They need range and years of battery, not speed.
+| Technology | Range | Power | Data rate |
+| Wi-Fi | Tens of metres | High | High |
+| Zigbee | Tens of metres | Low | Low |
+| LoRaWAN | Kilometres | Very low | Very low |
+## LoRa Modulation
+LoRa uses chirps, signals sweeping across frequency, which receivers can detect even below the noise floor.
+## Spreading Factor
+A higher spreading factor uses longer chirps, which improves range but lowers data rate and increases airtime and battery use.
+## Gateways and the Network Server
+Devices do not pair with one gateway. Any gateway that hears a packet forwards it. The server removes duplicates and routes data. See [[tech:thread-border-router-ipv6-mle-child-table|border routers in mesh networks]].
+!fig Sensor uplink, gateways, server and application.
+## Device Classes
+Class A devices open short receive windows after sending, the lowest power option. Class B adds scheduled windows. Class C listens almost always.
+## Adaptive Data Rate
+The network adjusts spreading factor and power per device to save airtime and battery.
+## Duty Cycle and Fair Use
+Regions limit transmission time per hour. Plan payloads and intervals. Airtime grows quickly at high spreading factors.
+## Security
+Devices use keys for network and application encryption with frame counters against replay. Protect keys and use proper join procedures. See [[tech:end-to-end-encryption-signal-double-ratchet|encryption basics]].
+## Payload Design
+Send bytes, not text. Pack values in binary, send only changes and keep payloads small.
+## Coverage Planning
+Height and line of sight matter more than power. Test with a pilot and measure signal quality.
+## Comparing With NB-IoT and Others
+NB-IoT uses cellular networks and carriers, LoRaWAN lets you run private gateways. See [[tech:5g-sa-vs-nsa-india-jio-airtel-architecture|5G and cellular networks]].
+## Common Mistakes
+Sending too often, using high spreading factors everywhere and ignoring antenna placement.
+## Quick Checklist
+Budget airtime, design payloads, place gateways high and test coverage.
+???
+What is LoRaWAN? :: A low power wide area network protocol that lets small sensors send short messages over long distances using LoRa radio.
+What is spreading factor? :: A setting that trades data rate for range, where higher values reach farther but take more airtime.
+Why is there a duty cycle limit? :: Regulations in shared radio bands limit how long a device may transmit so that many devices can coexist.
+Can LoRaWAN stream video or audio? :: No. Data rates are very low, so it suits small readings and alerts only.
+How long can a LoRaWAN sensor run on a battery? :: Often several years, depending on message size, interval and spreading factor.
+Do I need a carrier subscription? :: Not necessarily. You can run your own gateways or use community or commercial networks.

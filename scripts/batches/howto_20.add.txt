@@ -1,0 +1,248 @@
+=== how-to/how-to-fix-hey-siri-not-working-iphone-siri-not-responding-listen-for-siri-microphone-language-reset
+desc+: Worked examples, a settings table and step by step checks for cars and headphones are included.
+exc+: A worked example, a settings table, steps for the microphone test, language and voice checks, car and headphone problems, Low Power Mode and restrictions, network checks and a safe reset order help you restore Hey Siri.
+lead+: A worked example and a settings table follow below.
+## Worked Example: Siri Ignores a Voice Command in the Kitchen
+Anjali asks her iPhone to set a timer while cooking, but nothing happens. She checks Settings and finds that Listen for Siri is off after an update. She turns it on, completes the voice setup and tests again, but Siri still responds only sometimes. She notices that the phone sits in a thick case with a raised lip on a counter, face down. She turns the phone face up, removes the case for a test and records a voice memo to hear the microphone clearly. Siri responds well. She keeps the case but cleans the microphone opening with a soft brush, and the problem stays fixed. The causes were a setting reset and a muffled microphone.
+## Settings That Control Siri
+| Setting | Where to find it | What to do |
+| Listen for Siri | Settings, Siri and Search | Choose the option that suits you |
+| Allow Siri when locked | Settings, Siri and Search | Turn on if you want it from the lock screen |
+| Siri language | Settings, Siri and Search, Language | Match the language you speak |
+| Siri voice | Settings, Siri and Search, Siri Voice | Pick a voice and make sure it downloads |
+| Screen Time restrictions | Settings, Screen Time, Content and Privacy | Allow Siri and dictation |
+| Low Power Mode | Settings, Battery | Turn off while testing |
+## Step by Step: Test the Microphone
+Open Voice Memos, record a short sentence and play it back. If the sound is quiet or muffled, remove the case and screen protector, check for dust or lint in the bottom holes and clean gently with a soft dry brush. Do not use needles or sharp tools. If the recording sounds fine, the microphone works, and the issue is in Siri settings or network. If it sounds bad, test with a call on speaker, then check for Apple repair options. Try the front microphone by recording with the phone in a quiet room, and compare with headphones to see whether the sound changes.
+## Step by Step: Language and Voice Checks
+Open Settings, Siri and Search and check that the language matches how you speak. Some accents work better with a specific variant, so try the closest option. After changing the language, wait for the voice to download, which needs internet. If you speak two languages, choose the one you use most for Siri and use the keyboard for the other. Check that dictation and Siri are not blocked in Screen Time restrictions, especially on a phone that someone else set up.
+## Low Power Mode, Face Down and Other Situations
+Some listening features reduce in power saving modes, and an iPhone placed face down may not hear well because the microphone is blocked. Place the phone face up and test at a normal distance. In noisy rooms, speak clearly and closer. If you use Hey Siri while charging, test on a different cable to rule out audio noise. After an iOS update, settings may reset, so check them again.
+## Cars, Headphones and Accessories
+If Siri works on the phone but not in a car or with headphones, check the accessory. For CarPlay, ensure the setting for Siri is on and that the car microphone is not muted. For wireless earbuds, check that they are paired, charged and have Siri enabled in their settings. Disconnect and reconnect Bluetooth, and test with one accessory at a time. If a speaker or watch interferes, switch it off while testing.
+## Network, Account and Privacy Checks
+Siri needs internet for many requests. Check that Wi-Fi or mobile data works by opening a web page. If a VPN or content filter is on, turn it off to test. Check that the date and time are set automatically. Sign in to your Apple account, since some features depend on it. For privacy, review Siri and dictation history settings and delete history if you prefer. Do not share account details with anyone who offers help on social media.
+## Retrain Hey Siri and Restart
+Turn Listen for Siri off, restart the phone, turn it back on and follow the prompts to train your voice again. Speak naturally in a quiet room. If the setup fails, check the microphone and try again. Restart the phone after the setup. Update iOS to the latest version if available, since voice assistant bugs are often fixed in updates. Keep at least a few gigabytes of free storage, since low storage can affect features.
+## Order of Resets
+Try the lightest fix first. First restart, then toggle Siri settings, then update, then reset network settings, then reset all settings and finally restore the phone only if needed. Back up before bigger resets. Resetting settings does not erase data but returns preferences to defaults, so write down important ones such as Wi-Fi passwords.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| No response to Hey Siri | Setting off or restrictions | Turn on, check Screen Time |
+| Responds only when close | Muffled microphone | Remove case, clean opening |
+| Says trouble connecting | Network issue | Check Wi-Fi, VPN, date |
+| Wrong language | Language mismatch | Change the language |
+| Fails in the car | Accessory settings | Check CarPlay and Bluetooth |
+| Stops after update | Settings reset | Review all options |
+=== how-to/how-to-fix-windows-11-phone-link-not-working-android-iphone-pairing-notifications-messages-calls-sync-fix
+desc+: Worked examples, a feature table and step by step permission checks are included for Android and iPhone.
+exc+: A worked example, a feature table for Android and iPhone, steps to update, sign in, grant permissions and remove battery limits, Bluetooth and calls checks, clearing data, re pairing and privacy advice help you restore sync.
+lead+: A worked example and a feature table follow below.
+## Worked Example: Notifications Stop After an Update
+Rahul uses Phone Link to read messages and answer calls from his laptop at work. After a phone update, notifications stop appearing, and the app says it is trying to connect. He opens the phone, finds that the companion app lost its notification access and that the battery manager put it to sleep. He turns on notification access, sets battery use to unrestricted and opens the app once. He checks that the PC and phone use the same account and that Bluetooth is on. Notifications return within a minute. He also checks the laptop's Phone Link settings, which still show his phone as linked. The fix was permissions and battery limits.
+## What Works on Android and iPhone
+| Feature | Android | iPhone |
+| Notifications | Yes, with permission | Limited |
+| Messages | Yes | Limited through Bluetooth features |
+| Calls | Yes, through Bluetooth | Yes, through Bluetooth |
+| Photos | Yes | Limited |
+| Apps and screen mirroring | On supported phones | Not available |
+| Clipboard sharing | On supported setups | Not available |
+Feature support depends on the phone model, system version, region and updates, so check the official support page for your device before troubleshooting something that may not be supported.
+## Step by Step: Updates and Account
+Update the Phone Link app on the PC from the store and the companion app on the phone. Restart both. Check that you are signed in with the same Microsoft account on both devices. If you use a work or school account, check whether your organisation allows the service. If the pairing screen fails, sign out on both devices and sign in again. Check the date and time on both devices, because wrong time can break secure connections.
+## Step by Step: Permissions on Android
+Open Settings, Apps, the companion app, Permissions, and allow contacts, phone, SMS, notifications, nearby devices and storage or photos as needed. Open Special app access and allow notification access. Open Battery and set the app to unrestricted, and remove it from sleeping apps lists. Allow background data. Check Do Not Disturb exceptions. On some phone brands, there is an auto start setting that you must enable. After granting permissions, open the app and test with a message.
+## Step by Step: Bluetooth and Calls
+Calls use Bluetooth. On the PC, open Bluetooth settings, make sure it is on and pair with the phone. On the phone, confirm the pairing request and allow contact and call access. If the call option does not appear, remove the Bluetooth pairing on both sides and pair again. Check that the PC's Bluetooth adapter works with other devices. See the Bluetooth fixes guide if the toggle is missing. Test with a short call and check the microphone and speakers.
+## Syncing Photos, Messages and Apps
+Photos need permission to media and enough storage on the PC. Messages need the default messaging app to be supported. If you use another messaging app as default, features may be limited. App mirroring needs a supported phone and a stable Wi-Fi connection. Keep both devices on the same network when testing, and avoid VPNs that isolate devices. If syncing is slow, close other heavy apps and restart both.
+## Unlink and Pair Again
+In Phone Link settings, open My devices and remove the phone. On the phone, remove the PC from the companion app's linked devices. Restart both. Open the apps and pair again using the QR code or code displayed, following the prompts. Allow all requested permissions. Test notifications, messages and calls one by one. If pairing still fails, clear the app data on the phone and sign in again.
+## Privacy and Safety
+Phone Link shows your messages and notifications on the PC, so lock your PC when you leave, and be careful on shared computers. Do not link your phone to a public or work PC unless allowed. Review which devices are linked, and remove old ones. Turn off notification previews on the PC if others can see your screen. If you lose your phone, unlink it from your account.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| App says connecting forever | Different account or network | Check account, restart both |
+| No notifications | Permission or battery limit | Allow notification access, unrestricted battery |
+| Calls missing | Bluetooth not paired | Pair again, allow contacts |
+| Photos not showing | Media permission | Allow photos and storage |
+| Messages missing | Default app not supported | Use the supported messaging app |
+| Link stops after sleep | Power settings | Disable adapter sleep and battery limits |
+=== how-to/how-to-fix-remote-desktop-cant-connect-windows-11-error-0x204-0x104-credssp-port-3389-nla-firewall-fix
+desc+: Worked examples, a checklist table and a secure access plan are included for home and small office users.
+exc+: A worked example, a checklist table, steps to enable Remote Desktop, test connectivity, set firewall and user rights, fix NLA and CredSSP errors, avoid sleep problems and set up secure remote access without exposing port 3389.
+lead+: A worked example and a checklist table follow below.
+## Worked Example: Reaching an Office PC From Home
+Vivek wants to reach his office PC from home. The Remote Desktop client shows error 0x204. He checks the office PC and finds that it runs a Home edition that cannot host connections, so he asks IT to move him to a Pro machine. On the new PC, he enables Remote Desktop in Settings, confirms that his account is allowed, and tests from another computer inside the office network, which works. From home, he connects through the company VPN instead of opening ports. He sets the PC to stay awake while plugged in and writes the PC's name in his notes. His remote work becomes reliable and safe.
+## Checklist by Layer
+| Layer | Check | Fix |
+| Edition | Pro, Enterprise or Education to host | Upgrade edition or use another tool |
+| Setting | Remote Desktop enabled | Turn on in system settings |
+| Power | PC is awake | Change sleep and hibernate settings |
+| Network | Same network or VPN path | Test by local address first |
+| Firewall | Rule for Remote Desktop on the right profile | Allow on private networks |
+| Users | Account in the Remote Desktop Users group | Add the user |
+| Security | NLA and updates match | Update both PCs |
+## Step by Step: Enable and Test on the Local Network
+On the host, open Settings, System, Remote Desktop and turn it on. Note the PC name and check which users have access. On another computer in the same network, open the Remote Desktop client and enter the PC name or IP address. If the name fails but the address works, fix name resolution by using the IP or fixing DNS. If neither works, check the network profile, which should be private, and check the firewall. Test with a ping to confirm the PC is reachable, bearing in mind that some firewalls block ping.
+## Understanding Errors 0x204 and 0x104
+Error 0x204 generally means the client could not reach the remote PC on the Remote Desktop port. Error 0x104 usually means the name could not be resolved or the host could not be found. In both cases, the cause is often the network path, the PC being asleep or off, a wrong name or address, a firewall or a router. Check these in order. If the PC changed address, use a reserved address in the router so that it stays stable.
+## Firewall, Network Profile and Router
+Open Windows Defender Firewall and check that the Remote Desktop rule is enabled for the private profile. If the network is set to public, change it to private if it is a trusted home or office network. Third party security software may have its own firewall, so check it. On the router, do not forward port 3389 to the internet. Keep forwarding off, and use a VPN. For access within a local network, no router change is required.
+## User Rights, Passwords and NLA
+Only members of allowed groups can connect. Add your account to the Remote Desktop Users group or choose it in the Remote Desktop settings. Accounts without passwords cannot sign in remotely by default, so use a strong password. Network Level Authentication checks your identity before a session opens, which is safer. If an older client cannot use it, update the client rather than turning NLA off.
+## CredSSP and Update Mismatches
+A CredSSP error mentions an encryption oracle and appears when one side has security updates and the other does not. The right fix is to install updates on both machines. Avoid weakening policies for convenience, except as a short, controlled step while you update, and then reverse it. Keep all Windows machines up to date to prevent this error.
+## Sleep, Hibernate and Wake
+If the host sleeps, you cannot connect. In power settings, set the PC to stay awake when plugged in, or use Wake on LAN where supported. For laptops, keep them powered and avoid closing the lid. Some network adapters turn off to save power, so disable that option. Test after leaving the PC idle for an hour to confirm the settings work.
+## Secure Remote Access Without Exposing Port 3389
+Exposed Remote Desktop ports are heavily attacked. Use a VPN or a secure tunnel service to reach your network, then connect to the PC by its internal address. Turn on multi factor authentication where possible, use strong unique passwords, limit users, keep systems updated and review logs. For occasional help, use a trusted remote support tool with consent. Never share access with strangers.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Error 0x204 | Cannot reach host or port | Check power, network, firewall |
+| Error 0x104 | Name not resolved | Use IP address or fix DNS |
+| Login fails | User not allowed | Add to Remote Desktop Users |
+| CredSSP message | Update mismatch | Update both PCs |
+| Black screen after login | Display driver or session issue | Update driver, disconnect and reconnect |
+| Works inside but not outside | Needs VPN | Set up a VPN, do not open the port |
+=== how-to/how-to-fix-windows-11-mobile-hotspot-not-working-cant-share-wifi-adapter-sharing-error-driver-fix
+desc+: Worked examples, a requirements table and step by step reset checks are included for laptops and desktops.
+exc+: A worked example, a requirements table, steps for checking the source, adapter and driver, band and power settings, sharing and firewall rules, VPN conflicts, network reset and phone tethering alternatives help you share a connection.
+lead+: A worked example and a requirements table follow below.
+## Worked Example: Sharing a Hotel Cable Connection
+Neha stays in a hotel with a wired connection in the room. She wants to connect her phone and tablet through her laptop. Windows shows the hotspot toggle but fails to turn it on. She checks that the laptop has working internet and finds that the Wi-Fi adapter driver is old. She updates the driver, sets the band to the supported option and turns off power saving for the adapter. The hotspot starts, but her phone shows connected with no internet. She opens the sharing settings and the firewall, and she turns off a VPN that was blocking sharing. The phone gets internet, and she saves the settings. She understands that the hotspot needs both a source and a working sharing path.
+## Requirements Table
+| Requirement | What to check |
+| Internet source | Ethernet, Wi-Fi or mobile broadband works on the PC |
+| Wi-Fi adapter | Supports hosting and has a current driver |
+| Band | Matches what devices can use |
+| Power | Adapter power saving off |
+| Sharing | Mobile hotspot sharing on and not blocked |
+| Security software | Does not block sharing |
+## Step by Step: Start the Hotspot
+Open Settings, Network and internet, Mobile hotspot. Choose the connection to share, such as Ethernet or Wi-Fi. Choose how to share, over Wi-Fi or Bluetooth. Set the network name, password and band. Turn on sharing. Connect a device and test by opening a web page. If the toggle is greyed out, check that a connection is available and that the adapter is enabled in Device Manager.
+## Check the Wi-Fi Adapter and Driver
+Open Device Manager, Network adapters and look at the Wi-Fi adapter. If there is a warning icon, update or reinstall the driver from the laptop maker's site. A generic driver may not support hosting. In a command window, you can check adapter capabilities with a network command, and look for hosted network support, though newer drivers use different features. If the adapter does not support hosting, use an external USB adapter that does, or share using Bluetooth or a phone.
+## Band, Channel and Compatibility
+Some devices only see the two point four band. If a device cannot find the hotspot, choose that band or an automatic option. Place devices near the laptop. Avoid crowded channels. Keep the network name simple. If an old device cannot connect, check the security type, and use WPA2 if needed. Do not use open networks.
+## Power Saving and Sleep
+Windows may turn off the adapter to save power, which stops the hotspot. In Device Manager, open the adapter properties, Power Management, and untick the option that allows the computer to turn off the device. Set power mode to balanced or best performance. Keep the laptop plugged in when sharing. The hotspot may turn off after no devices connect for a time, which is normal.
+## Sharing, DNS and Firewall
+If devices connect without internet, check that sharing is on for the right source. Restart the hotspot. Check DNS by trying a public DNS on the hotspot devices. Check the firewall, and temporarily turn off third party firewall features to test. Reset the network stack if needed, then turn the hotspot on again. See the connected no internet guide for DNS and reset steps.
+## VPN and Security Software Conflicts
+VPN clients can change routing and stop sharing. Try turning off the VPN, share the connection and then reconnect the VPN if it supports sharing. Security suites sometimes block internet sharing. Add an exception, or test with temporary protection off, then turn it on again. Do not leave protection off. Update both the VPN and security software.
+## Reset Network Settings Safely
+Use the network reset option in Settings. It removes and reinstalls network adapters and resets settings to defaults, so you may need to enter Wi-Fi passwords again. Restart the computer. Create the hotspot again. If the problem remains, run the network troubleshooter, check for Windows updates and consider a system restore point from before the problem.
+## Alternatives and Security
+If the laptop cannot host, use phone tethering, a travel router or a portable hotspot device. Use a strong password and WPA2 or WPA3 security, and limit the number of devices. Turn off the hotspot when you finish. Do not share sensitive networks without permission, and follow the rules of your hotel or workplace.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Toggle greyed out | No source or unsupported adapter | Check connection and adapter |
+| Hotspot turns off by itself | No devices or power saving | Turn off power saving, keep devices connected |
+| Devices see network but fail to join | Security or band mismatch | Change band and security |
+| Connected no internet | Sharing or DNS issue | Restart, check firewall, set DNS |
+| Works until restart | Settings not saved | Recreate, update driver |
+| Very slow | Weak source or interference | Use a better source, change band |
+=== how-to/how-to-fix-hey-siri-not-working-iphone-siri-not-responding-listen-for-siri-microphone-language-reset
+exc+: It also covers Apple Watch, HomePod and privacy settings.
+lead+: Watch and privacy notes follow too.
+## Apple Watch, HomePod and Other Devices
+If you have several Apple devices nearby, the nearest or most suitable one responds to Hey Siri, which can make it seem that your iPhone ignores you. Check which device answered. If your watch always responds, lift the phone closer or turn off Hey Siri on the watch. For a smart speaker, check the speaker's own setting and network. Make sure each device uses the same account and language. Update all devices, because mismatched versions sometimes cause confusion. If the wrong device answers, say the command nearer the intended device, or use the button on the phone to start Siri.
+## Using Siri Without Saying Hey Siri
+If voice activation stays unreliable, use the side button or the home button to start Siri, or type to Siri in accessibility settings. This helps people who cannot speak clearly, who are in quiet places or who prefer privacy. You can also create shortcuts for tasks you repeat, such as setting a timer or sending a message to a contact, and run them with a short phrase. Keep a list of the commands you use most, so that you learn which phrases work reliably, and avoid long sentences in noisy places.
+## Privacy, Data and Security
+Siri processes some requests on the device and sends others to servers. Check the privacy settings to see whether your recordings are stored and delete history if you prefer. Turn off Allow Siri when locked if you do not want someone to use your assistant to read your messages or control smart home devices from the lock screen. Review which apps can use Siri, and remove those you do not trust. Avoid sharing your Apple account or codes with anyone who offers support through messages.
+## Accessibility and Voice Settings
+If you have a speech difference or a strong accent, try other languages and voices, use Siri pause time and type to Siri. Voice Control is another accessibility tool with different behaviour. Spell out names if needed, and add nicknames for contacts, so Siri recognises them. Keep contact names simple and check that they are spelled correctly.
+## When to Contact Apple Support
+If the voice memo test shows a faulty microphone, if Siri fails on a clean restore or if the phone has water damage, contact Apple or an authorised service provider. Back up first, bring the purchase details and describe the steps you tried. Avoid unauthorised repair shops that may use unreliable parts, and ask for a clear estimate before accepting repairs.
+=== how-to/how-to-fix-windows-11-phone-link-not-working-android-iphone-pairing-notifications-messages-calls-sync-fix
+exc+: It also covers work devices, managed phones and a pre pairing checklist.
+lead+: A pre pairing checklist follows too.
+## Work Devices, Managed Phones and Restrictions
+If your laptop or phone is managed by a school or employer, administrators may block Phone Link or restrict features for security. Check with your IT team before spending time on troubleshooting. Personal devices on a company network may also face limits, such as blocked ports or filtered services. If you use a work profile on Android, the app may only see the personal profile or only the work profile, so notifications from one side may not appear. Do not try to bypass policies. Ask for approved tools instead, and keep work data separate from personal data.
+## Pre Pairing Checklist
+Before pairing, charge both devices, update Windows and the phone system, update both apps, turn on Bluetooth and Wi-Fi on both devices, connect them to the same network, sign in with the same Microsoft account, disable VPNs, close other pairing prompts and keep the phone unlocked. This checklist avoids most pairing failures. Note the model of your phone and the version of Windows, so that you can check feature support on the official page if something is missing.
+## Using Phone Link on a Metered Connection
+If your PC uses a metered connection, background sync may be limited. Turn off the metered setting for your home Wi-Fi if you have enough data. On the phone, allow background data for the companion app. If you use mobile data, check your plan and the app's data use, and restrict photos syncing to Wi-Fi if you want to save data.
+## Alternatives When Phone Link Is Not Enough
+If a feature is not supported on your phone, use other tools: a cloud photo service for photos, a web version of your messaging app for messages, a file transfer app for documents and Bluetooth for calls. For clipboard sharing, use a trusted clipboard sync tool with encryption. Choose tools that fit your privacy needs. See [[apps:best-cross-platform-clipboard-file-drop-apps-localsend-kde-connect|clipboard and file drop apps]] for options that work across devices.
+## Final Tips
+Keep both apps updated, check permissions after phone updates, avoid battery cleaners, and review linked devices every few months. If sync stops after changing your Microsoft account password, sign in again on both devices.
+=== how-to/how-to-fix-remote-desktop-cant-connect-windows-11-error-0x204-0x104-credssp-port-3389-nla-firewall-fix
+exc+: It also covers mobile clients, display problems and monitoring.
+lead+: Mobile clients and monitoring notes follow too.
+## Connecting From Phones, Tablets and Other Systems
+You can use Remote Desktop clients on Android, iPhone, Mac and Linux. Install the official client or a trusted one, and add the PC by name or address. Use the same troubleshooting order: host, network, firewall, user and updates. On mobile, a small screen and touch controls make work slower, so use a keyboard if possible. Keep your device locked, and do not save passwords on shared devices. For travel, test the connection before you leave, since hotel networks may block some traffic.
+## Display, Performance and Audio Problems
+If the screen is black after login, check the host's display driver, and disconnect and reconnect. If the picture is slow, lower the colour depth or turn off visual effects in the client's experience settings. If sound does not play, check the audio option in the client. For multiple monitors, choose to use all monitors only if both sides can handle it. If the session shows a lock screen, sign in again. Close unused remote sessions to avoid conflicts, because some editions allow only one active user.
+## Monitoring and Logging
+Check who connected using event logs on the host, and review failed login attempts. Turn on account lockout to slow down guessing. If you see many failed attempts from unknown addresses, make sure RDP is not exposed to the internet, change passwords and review firewall rules. Keep a small log of authorised users and review it monthly. For businesses, consider a gateway or a managed access service.
+## Alternatives to Remote Desktop
+For help sessions, use a remote support tool with consent and a one time code. For regular access without VPN, consider a secure mesh network service. For file access only, use a cloud folder or secure file transfer. For Home edition PCs, use a different remote tool. Pick the simplest tool that meets the need, and keep security in mind.
+## Final Checklist
+Edition supports hosting, setting on, PC awake, local test passes, firewall allows, user allowed, updates installed, VPN used for outside access, port 3389 closed to the internet, strong passwords set and logs reviewed.
+=== how-to/how-to-fix-windows-11-mobile-hotspot-not-working-cant-share-wifi-adapter-sharing-error-driver-fix
+exc+: It also covers speed, security and data use.
+lead+: Speed and data use tips follow too.
+## Speed, Range and Data Use
+A hotspot shares your connection among devices, so speed is divided. Keep the number of devices low, and place the laptop near them. Use the five gigahertz band for speed if devices support it, or two point four for range. Streaming and updates use a lot of data, so pause automatic updates on connected devices, and set them as metered connections. If you share a mobile data connection, check your plan limits and watch usage. Close heavy downloads before sharing. A wired source gives better speed than Wi-Fi to Wi-Fi sharing, which halves speed on the same radio.
+## Security Settings and Good Habits
+Choose a strong password with at least twelve characters, and avoid using personal details. Use WPA2 or WPA3 when available. Do not share the password with strangers. Turn the hotspot off when not needed. If you see unknown devices, change the password and restart the hotspot. Keep Windows updated and use a firewall. On public networks, avoid sharing sensitive accounts. If you share a company connection, check the policy first.
+## Using Bluetooth Sharing and USB Options
+If Wi-Fi sharing is not possible, try sharing over Bluetooth, where supported. It is slower, but works for basic browsing. Another option is connecting a device through a USB cable and using tethering from the phone. For a desktop with an Ethernet connection and no Wi-Fi, add a USB Wi-Fi adapter that supports access point mode, then share. Choose adapters with good Windows support and driver availability.
+## Event Logs and Advanced Checks
+If nothing works, look at Event Viewer for errors from the network and Wi-Fi services. Check that the required Windows services are running, including those for network connections and Wi-Fi configuration. Run the built in network troubleshooter and note the message. Search for the exact message together with your adapter name. Update the system and BIOS if the laptop maker provides updates. Take screenshots of settings before changing them.
+## Final Checklist
+Source works, adapter supports hosting, driver updated, band chosen, power saving off, sharing allowed, firewall and VPN checked, network reset if needed, strong password set and alternative plan ready.
+=== how-to/how-to-fix-hey-siri-not-working-iphone-siri-not-responding-listen-for-siri-microphone-language-reset
+## Step by Step: A Ten Minute Repair Routine
+Minute one: check that the phone is not muted or in a focus mode that limits features. Minutes two and three: open Siri and Search settings and review each option. Minutes four and five: record a voice memo and play it back. Minutes six and seven: toggle Listen for Siri and retrain. Minute eight: check the network and turn off any VPN. Minute nine: restart the phone. Minute ten: test in a quiet room, then in a noisy room, then with the case on. Write down the result of each step. If Siri works again, note which step fixed it, so that you can repeat it later. If it does not, move on to updating, resetting network settings and contacting support.
+## Questions People Ask
+Does Hey Siri work with the screen off? Yes, if enabled and the phone can hear you. Does it work while charging? Yes, usually. Why does it respond to other people? Voice matching is not a security feature, so lock sensitive actions. Does a screen protector matter? Sometimes, if it covers the earpiece microphone. Can I use another language for some commands? Check the language options.
+=== how-to/how-to-fix-windows-11-phone-link-not-working-android-iphone-pairing-notifications-messages-calls-sync-fix
+lead+: A short checklist follows too.
+## Worked Example: Calls Work But Messages Do Not
+Meera can answer calls from her laptop, but messages never appear. She checks that the phone uses a messaging app that is supported, and finds that she switched to a different default app after a phone update. She sets the supported app as default, grants SMS permission to the companion app, restarts both devices and sends a test message from another phone. The message appears on the PC. She learns that features can depend on the default apps and permissions, not only on the pairing. She also notes that call features use Bluetooth, while messages use the internet connection, so they can fail for different reasons.
+## Step by Step: Reading Error Messages
+When the app shows an error, write it down exactly and look at the step it mentions: sign in, pairing, permission, network or service. Errors about accounts need sign in checks. Errors about devices need pairing and Bluetooth checks. Errors about services may need time or a retry. Search for the exact message with the app name. If many people report the same message at the same time, the service may be down, and waiting can be the best fix. Check official status pages.
+## Keeping the Connection Stable
+Keep both devices charged, avoid aggressive battery savers, keep the PC awake while syncing and use a good Wi-Fi network. Avoid switching accounts often. Update both apps when new versions appear. Restart the phone and PC once a week. If the connection works only on one network, check the router for device isolation. Use the same network for pairing and daily use.
+## Final Notes
+Many Phone Link problems are permissions, accounts or battery limits. A calm, step by step check solves most of them without reinstalling Windows or resetting the phone.
+=== how-to/how-to-fix-remote-desktop-cant-connect-windows-11-error-0x204-0x104-credssp-port-3389-nla-firewall-fix
+exc+: Safety tips follow.
+## Worked Example: Fixing Access for a Small Office
+A small office has three PCs, and a staff member cannot connect to the shared design PC. The administrator checks that Remote Desktop is on, finds the user missing from the allowed group and adds the account. The staff member still sees error 0x204 from home, so the administrator explains that the office does not expose Remote Desktop to the internet. They set up a VPN, and the staff member connects to the VPN first, then to the PC by its internal name. The design PC stays awake during working hours, and a note explains how to connect. The office also schedules updates for all PCs, so CredSSP errors do not return. This approach is simple, safe and repeatable for new staff.
+## Documenting Your Setup
+Write down PC names, addresses, allowed users, VPN details, support contacts and steps to connect. Keep this document safe, because it contains sensitive information. Update it when machines change. New staff can follow it, and you can repair problems faster. Add screenshots of settings, and the date of the last check.
+=== how-to/how-to-fix-windows-11-mobile-hotspot-not-working-cant-share-wifi-adapter-sharing-error-driver-fix
+exc+: A short checklist follows.
+## Worked Example: Fixing a Hotspot After a Windows Update
+After a Windows update, Rahul's hotspot stops turning on. He checks Device Manager and sees that the Wi-Fi adapter now uses a generic driver. He downloads the manufacturer's driver, installs it and restarts. The toggle works again, but devices connect without internet. He finds that a security suite added a rule that blocks sharing. He adds an exception, tests again and confirms that his phone and tablet have internet. He writes down the steps, so he can repeat them after the next update. This example shows that updates can change drivers and rules, and that a careful check of each layer solves the problem.
+## Quick Questions
+Can I run a hotspot while connected to the same Wi-Fi? Some adapters can, and others cannot, so check support. Does the hotspot work without internet? Devices can connect, but they will not reach the web. Can I share a VPN connection? It depends on the client. Why does the hotspot turn off? Power saving and no devices are common reasons. How do I check connected devices? Use the hotspot settings page.
+=== how-to/how-to-fix-hey-siri-not-working-iphone-siri-not-responding-listen-for-siri-microphone-language-reset
+## Quick Reminder
+Check settings, microphone, language, network and restrictions, in that order, before any reset.
+=== how-to/how-to-fix-windows-11-phone-link-not-working-android-iphone-pairing-notifications-messages-calls-sync-fix
+## Last Word
+Keep a short note of what fixed your setup, so that you can repeat it after future updates and share it with family members who use the same tools.
+=== how-to/how-to-fix-remote-desktop-cant-connect-windows-11-error-0x204-0x104-credssp-port-3389-nla-firewall-fix
+## Common Questions
+Can I connect with a Microsoft account? Yes, using the account name and password with the right format. Does the host need a static address? A stable address or name helps. Can two people connect at once? Usually only one session on client editions. What if the password is blank? Set a strong password first. Does a laptop need to stay open? Keep it awake and powered, or use a docking setup.
+## Final Tip
+Test your remote access before you travel, with a second device on mobile data and the VPN on, so you know it works when you need it.
+=== how-to/how-to-fix-windows-11-mobile-hotspot-not-working-cant-share-wifi-adapter-sharing-error-driver-fix
+exc+: Tips included here too.
+## Final Tip
+Keep your driver installer file and a note of your settings, because updates can reset them, and a quick restore saves time when you travel.
+=== how-to/how-to-fix-windows-11-phone-link-not-working-android-iphone-pairing-notifications-messages-calls-sync-fix
+## Extra Reminder
+Test one feature at a time after every change, so that you know exactly which setting fixed the problem.
+=== how-to/how-to-fix-windows-11-mobile-hotspot-not-working-cant-share-wifi-adapter-sharing-error-driver-fix
+## Hotel and Travel Notes
+Hotels and public places may limit sharing or require login pages. Complete the login on the laptop first, then share. If devices still fail, use a travel router that handles login pages. Respect the venue's policies, and avoid sharing a connection that forbids it. Carry a short cable, a USB Wi-Fi adapter and your driver installer for emergencies, and keep your laptop updated before travelling so that changes do not surprise you far from home.
+## Home Office Notes
+For home offices, a hotspot from a PC is a temporary solution. A proper router or access point gives better speed and stability. If your main router fails, share the connection to keep working, and then repair or replace the router. Keep a record of your internet provider's support number, and the settings of your router, so that recovery is quick.

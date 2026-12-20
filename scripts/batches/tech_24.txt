@@ -1,0 +1,249 @@
+=== tech/cache-stampede-thundering-herd-request-coalescing-stale-while-revalidate-jitter-ttl-explained
+title: Cache Stampede and Thundering Herd Explained: Request Coalescing, Jittered TTLs, Stale-While-Revalidate and Locks That Protect Databases
+mt: Cache Stampede and Thundering Herd Explained: Fixes That Work
+md: Stop cache stampedes: why expiring hot keys overload databases, and fixes with request coalescing, TTL jitter, stale-while-revalidate, locks and early refresh.
+kw: cache stampede, thundering herd, request coalescing, stale while revalidate, TTL jitter, dogpile effect, cache warming, hot key
+tags: Caching; Cache Stampede; Thundering Herd; Redis; Performance; Reliability
+alt: Four-stage cache stampede defense from hot key expiry to coalesced requests, stale serving and jittered refresh
+badge: CACHE RELIABILITY
+t1: Cache Stampede and
+t2: Thundering Herd
+s1: Why one expiring hot key can flatten a database, and the patterns that stop
+s2: it.
+card: Cause|Hot key expires|Many misses|One query each|DB overload
+card: Coalesce|One loader|Others wait|Shared result|Fewer queries
+card: Soften|Jitter TTL|Serve stale|Refresh early|Warm cache
+dt: One Miss Should Not Become Thousands
+dsub: When a popular entry expires, only one request should rebuild it while others reuse or wait
+step: 1. Expire|A hot key reaches its|time to live|TTL
+step: 2. Miss|Thousands of requests find|no cached value|Herd
+step: 3. Guard|Let one request rebuild and|others wait or use stale|Coalesce
+step: 4. Refresh|Store the new value with|a randomised TTL|Jitter
+take: Protect the origin by letting one request rebuild an expired hot key, serving slightly stale data to the rest and spreading expiry times with jitter.
+desc: A cache protects your database until a very popular key expires and thousands of requests miss at once, each running the same expensive query. This guide explains why cache stampedes and the thundering herd happen, how to prevent them with request coalescing, locks, jittered time to live values, stale-while-revalidate, probabilistic early refresh and cache warming, how to detect hot keys, how CDNs and Redis help, and how to test the patterns safely before a traffic spike arrives.
+exc: One expiring key can turn a healthy cache into a database outage. This article explains the stampede mechanism, shows how locks, request coalescing, jitter, stale serving and early refresh reduce load, covers hot key detection, CDN and Redis tactics and gives a safe way to load test your own protections.
+---
+A **cache stampede**, also called the **thundering herd**, happens when a **popular cached entry expires** and **many requests miss together**, each rebuilding the same value and **overloading the database**. Prevent it with **request coalescing** so one loader rebuilds the value, **jittered TTLs** so keys do not expire together, **stale-while-revalidate** to serve slightly old data and **early refresh** before expiry. These patterns work in **Redis, CDNs and application caches**.
+## How a Stampede Starts
+A key serving ten thousand requests per second expires. During the one second needed to rebuild it, ten thousand requests miss and all query the database.
+| Condition | Result |
+| Hot key | Huge number of simultaneous misses |
+| Slow rebuild | Longer window for pile up |
+| Same TTL everywhere | Many keys expire together |
+## Fix 1: Request Coalescing
+Allow only one in flight rebuild per key and make other requests wait for its result. In process libraries call this single flight. In Redis you can use a short lock key.
+## Fix 2: Jittered TTLs
+Add random seconds to each expiry so a batch of keys does not die together. See [[tech:rate-limiting-algorithms|rate limiting]] for related smoothing ideas.
+!fig Expire, miss, guard with coalescing, refresh with jitter.
+## Fix 3: Stale-While-Revalidate
+Serve the old value while one background request refreshes it. HTTP supports this through cache headers. See [[tech:http-caching-headers|HTTP caching headers]].
+## Fix 4: Probabilistic Early Refresh
+Each request near expiry has a small chance to refresh the value early, so the rebuild happens before the key disappears.
+## Fix 5: Cache Warming
+Fill known hot keys after deployments, restarts and failovers, before real traffic arrives.
+## CDNs and Origin Shield
+CDNs collapse many identical requests into one origin fetch. See [[tech:cdn-edge-caching|CDN caching and origin shield]].
+## Negative Caching and Penetration
+Requests for missing keys bypass the cache each time. Cache not found results briefly and use filters. See [[tech:bloom-filters-explained|Bloom filters]].
+## Protecting the Database
+Add concurrency limits, circuit breakers and queues on the origin. See [[tech:circuit-breakers-retries-timeouts-backpressure|resilience patterns]].
+## Detecting Hot Keys
+Sample key access counts, watch miss ratio spikes and alert when origin queries jump after expiry.
+## Common Mistakes
+Identical TTLs, long locks without timeouts and rebuilding inside the request path without limits.
+## Quick Checklist
+Coalesce, jitter, serve stale, warm and load test.
+???
+What is a cache stampede? :: Many requests miss an expired popular key at the same time and all rebuild it, overloading the origin.
+What is the thundering herd problem? :: A large number of waiting processes or requests wake or retry together and compete for the same resource.
+How does jitter help? :: Random TTL variation spreads expirations over time so keys do not expire together.
+What is stale-while-revalidate? :: Serving an expired value while one request refreshes it in the background.
+Do locks always solve it? :: They help, but locks need timeouts and fallbacks so a failed loader does not block everyone.
+How can I test protection? :: Load test with an expiring hot key in staging and watch origin query rates and latency.
+
+=== tech/perceptual-hashing-phash-dhash-image-similarity-photodna-duplicate-detection-explained
+title: Perceptual Hashing Explained: pHash, dHash, Image Similarity, Duplicate Detection and How Platforms Match Images Without Storing Them
+mt: Perceptual Hashing Explained: pHash, dHash and Image Matching
+md: How perceptual hashes find similar images: pHash, dHash, Hamming distance, thresholds, duplicate detection, limits, adversarial edits and privacy trade-offs.
+kw: perceptual hashing, phash, dhash, image similarity, hamming distance, duplicate image detection, reverse image search, photodna
+tags: Images; Perceptual Hashing; pHash; Duplicate Detection; Similarity Search; Privacy
+alt: Four-stage perceptual hash flow from resizing and grayscale to frequency transform, bit hash and Hamming distance
+badge: IMAGE MATCHING
+t1: Perceptual Hashing
+t2: pHash and dHash
+s1: How tiny fingerprints find resized, compressed and edited copies of the same
+s2: image.
+card: Hash|Resize small|Grayscale|Transform|Bits
+card: Compare|Hamming distance|Threshold|Near match|Index
+card: Limits|Crops|Flips|Attacks|False matches
+dt: Fingerprints That Survive Edits
+dsub: Unlike cryptographic hashes, perceptual hashes change little when an image is resized or recompressed
+step: 1. Shrink|Resize to a tiny image|and drop colour|Small
+step: 2. Transform|Capture structure with a|frequency transform|DCT
+step: 3. Bits|Compare values to a median|to make a hash|64 bits
+step: 4. Match|Count differing bits to|find near copies|Hamming
+take: Perceptual hashes turn what an image looks like into a short fingerprint, so similar images get similar hashes and matching is a cheap bit comparison.
+desc: A cryptographic hash changes completely when one pixel changes, so it cannot find resized or recompressed copies of a picture. Perceptual hashing solves this by turning visual structure into a short fingerprint. This guide explains average hash, difference hash and pHash, how Hamming distance compares them, how to choose thresholds, how to index millions of hashes, where hashes fail on crops, rotations and deliberate edits, and the privacy and accuracy issues of platforms that match images at scale.
+exc: How can a site notice that a photo is a resized copy of another? This article explains average, difference and discrete cosine hashes, Hamming distance, thresholds, indexing for large collections, failure cases such as crops and attacks and the privacy questions around matching images at platform scale.
+---
+**Perceptual hashing** converts an image into a **short fingerprint** that stays **similar when the image is resized, compressed or lightly edited**. Algorithms such as **average hash, difference hash and pHash** shrink the image, convert to grayscale, capture structure and produce **64 bits**. Similar images differ by few bits, measured by **Hamming distance**. This powers **duplicate detection and reverse image search**, with limits for **crops, rotations and adversarial edits**.
+## Why Normal Hashes Fail
+A cryptographic hash such as SHA-256 changes completely if a single bit changes. A resized photo has no relationship to the original hash.
+| Hash type | Small edit effect |
+| SHA-256 | Totally different |
+| Perceptual | Few bits change |
+## Average Hash
+Shrink to 8 by 8, convert to gray and set each bit by whether a pixel is above the average. Fast but crude.
+## Difference Hash
+Compare each pixel with its right neighbour. This captures gradients and is more robust to brightness changes.
+## pHash and the Frequency Transform
+Resize to 32 by 32, apply the discrete cosine transform, keep the low frequencies and compare to the median. See [[tech:jpeg-webp-avif-image-compression|how DCT is used in JPEG]].
+!fig Shrink, transform, make bits and match with Hamming distance.
+## Hamming Distance and Thresholds
+Count differing bits. For 64 bit hashes, a distance of about 0 to 5 usually means the same image and above 10 means different, but tune with your data.
+## Indexing Millions of Hashes
+Brute force compares every pair. Use BK trees, multi index hashing or locality sensitive hashing. See [[tech:vector-databases-hnsw-pq-diskann|vector search]] and [[tech:hash-tables-collisions-load-factor|hash tables]].
+## Where Hashes Fail
+Crops, rotations, mirroring, heavy overlays and large colour changes break matches. Some systems hash several transformed versions.
+## Deliberate Evasion
+Attackers can modify images to change hashes or craft collisions. Layer additional signals and human review.
+## Privacy and Policy
+Matching images at scale raises questions about false positives, scanning and oversight. See [[tech:differential-privacy-randomized-response|privacy techniques]].
+## Uses You Can Build
+Duplicate photo cleaners, copyright checks, stock photo deduplication and moderation queues.
+## Common Mistakes
+Using one global threshold, ignoring flips and trusting hashes as proof of identity.
+## Quick Checklist
+Choose a hash, test thresholds on labelled pairs, index and add review steps.
+???
+What is perceptual hashing? :: Creating a fingerprint of an image's visual content so that similar images have similar hashes.
+How is it different from SHA-256? :: SHA-256 changes completely after tiny edits, while perceptual hashes change only a few bits.
+What is Hamming distance? :: The number of bit positions in which two hashes differ.
+Can perceptual hashes be fooled? :: Yes. Crops, rotations and deliberately crafted edits can break matching or create false matches.
+Which hash should I use? :: dHash is a good simple start, pHash is more robust, and you should test thresholds on your own data.
+Are matches proof that images are identical? :: No. They indicate similarity and should be verified, especially when consequences are serious.
+
+=== tech/diff-algorithms-myers-patience-histogram-git-merge-three-way-conflicts-explained
+title: How Diff Works: Myers, Patience and Histogram Algorithms, Edit Graphs, Git Merge and Three-Way Conflicts Explained
+mt: How Diff Works: Myers, Patience, Histogram and Three-Way Merge
+md: Understand how diff finds changes: longest common subsequence, Myers algorithm, patience and histogram diffs, Git merge bases and why conflicts happen.
+kw: diff algorithm, myers diff, patience diff, histogram diff, git merge, three-way merge, merge conflicts, longest common subsequence
+tags: Git; Diff; Algorithms; Merge; Version Control; Developer Tools
+alt: Four-stage diff flow from comparing sequences to edit graph, shortest edit script and three-way merge with a base
+badge: HOW DIFF WORKS
+t1: How Diff Works
+t2: and Merge Conflicts
+s1: The algorithms behind git diff, why different diffs look different and why
+s2: merges conflict.
+card: Myers|Edit graph|Shortest script|Fast|Default diff
+card: Patience|Unique lines|Anchors|Readable|Refactors
+card: Merge|Common base|Two sides|Auto merge|Conflicts
+dt: Finding the Smallest Change
+dsub: Diff searches for the longest shared sequence, and merge uses a common ancestor to combine two edits
+step: 1. Compare|Treat files as sequences|of lines|Lines
+step: 2. Search|Find a short edit script of|adds and deletes|Myers
+step: 3. Anchor|Use unique lines to keep|diffs readable|Patience
+step: 4. Merge|Combine two changes using|a common base|3-way
+take: Diff finds a short list of insertions and deletions, and three-way merge uses the common ancestor to decide which side changed what.
+desc: Every code review, pull request and commit view depends on a diff algorithm that decides which lines were added, removed or moved. This guide explains the longest common subsequence idea, how the Myers algorithm finds a short edit script on an edit graph, why Git also offers patience and histogram modes for readable diffs, how three-way merge uses a common ancestor, why conflicts happen, how rename detection works, and practical commands to produce cleaner diffs and resolve conflicts with confidence.
+exc: Why does git diff sometimes show a confusing change for a simple edit? This article explains longest common subsequence, the Myers algorithm, patience and histogram diffs, whitespace options, rename detection, three-way merge, conflict markers and habits that reduce conflicts in team repositories.
+---
+A **diff algorithm** finds a **short list of insertions and deletions** that turns one file into another by looking for the **longest common subsequence** of lines. **Myers diff** is the default in **Git**, while **patience and histogram** modes anchor on unique lines for **more readable output**. **Three-way merge** compares two edits against a **common ancestor**, merges non overlapping changes and reports **conflicts** when both sides changed the same region.
+## What a Diff Really Is
+A diff is a set of edits, not a unique truth. Many different edit scripts can describe the same change, so tools choose by rules.
+| Edit | Meaning |
+| Insert | Line exists only in new file |
+| Delete | Line exists only in old file |
+| Keep | Line is common |
+## Longest Common Subsequence
+Lines that appear in both files in the same order form a common subsequence. The longer it is, the fewer edits are needed.
+## The Myers Algorithm
+Myers views the problem as walking a grid called the edit graph. Moving right deletes, moving down inserts and diagonal moves match lines for free. It finds a path with the fewest edits efficiently.
+!fig Compare lines, search the edit graph, anchor and merge.
+## Why Diffs Look Odd
+Repeated lines such as braces and blank lines can align in many ways, so a diff may match the wrong brace and look confusing.
+## Patience and Histogram Diffs
+Patience diff anchors on lines that are unique in both files, then fills gaps. Histogram extends this by choosing low frequency lines. See [[tech:git-internals-objects-blobs-trees|Git internals]].
+## Whitespace and Moves
+Options ignore whitespace changes or detect moved blocks. Use them for review, not for applying patches blindly.
+## Rename Detection
+Git does not store renames. It compares content similarity between deleted and added files to guess them. See [[tech:content-addressable-storage-merkle-dags|content addressable storage]].
+## Three-Way Merge
+Git finds the merge base, then compares each side with it. If only one side changed a region, take that change. If both changed it differently, mark a conflict.
+## Resolving Conflicts
+Read both sides and the base, choose or combine, remove markers, build and test. Tools such as merge editors show three panes.
+## Reducing Conflicts
+Make small commits, pull often, avoid mass reformatting and agree on code style. See [[tech:feature-flags-canary-releases|feature flags]] for shipping incomplete work safely.
+## Common Mistakes
+Accepting one side without reading, committing conflict markers and mixing formatting with logic changes.
+## Quick Checklist
+Use patience for refactors, review with whitespace options, resolve with tests and keep changes small.
+???
+How does git diff decide what changed? :: It compares files as sequences of lines and finds a short set of insertions and deletions using algorithms such as Myers.
+What is the difference between Myers and patience diff? :: Myers minimises edits, while patience anchors on unique lines to give more readable results in many code changes.
+What is a three-way merge? :: A merge that compares two edited versions with their common ancestor to decide which changes to keep.
+Why do merge conflicts happen? :: Both sides changed the same region differently, so the tool cannot decide automatically.
+How does Git detect renames? :: By comparing content similarity between removed and added files rather than storing renames.
+How can I reduce conflicts? :: Keep commits small, integrate often, avoid unrelated reformatting and communicate about shared files.
+
+=== tech/out-of-order-execution-reorder-buffer-register-renaming-instruction-level-parallelism-cpu-explained
+title: Out-of-Order Execution Explained: Reorder Buffer, Register Renaming, Superscalar Pipelines and How CPUs Run Code Faster Than Written
+mt: Out-of-Order Execution Explained: Reorder Buffer and Renaming
+md: How CPUs run instructions out of order: pipelines, dependencies, register renaming, reservation stations, reorder buffer and instruction-level parallelism.
+kw: out of order execution, reorder buffer, register renaming, superscalar, instruction level parallelism, CPU pipeline, reservation station, IPC
+tags: CPU; Out-of-Order Execution; Pipeline; Microarchitecture; Performance; Hardware
+alt: Four-stage out-of-order CPU flow from fetch and decode to rename, issue when ready, execute and retire in order
+badge: CPU MICROARCHITECTURE
+t1: Out-of-Order
+t2: Execution Explained
+s1: How CPUs reorder, rename and retire instructions to keep every execution
+s2: unit busy.
+card: Front end|Fetch|Decode|Predict|Micro-ops
+card: Back end|Rename|Issue|Execute|Wait for data
+card: Retire|Reorder buffer|In order|Exceptions|Commit
+dt: Run When Ready, Commit in Order
+dsub: Instructions execute as soon as their inputs are ready, but results become visible in program order
+step: 1. Decode|Break instructions into|simple micro-ops|Micro-ops
+step: 2. Rename|Remove false dependencies|with spare registers|Rename
+step: 3. Issue|Start each op when its|inputs are ready|Ready
+step: 4. Retire|Commit results in original|program order|ROB
+take: Out-of-order CPUs keep execution units busy by running ready instructions early, while the reorder buffer makes the program appear to run in order.
+desc: A modern processor does not run your instructions in the order you wrote them. It looks ahead, finds instructions whose inputs are ready and executes them early to hide slow memory and long operations. This guide explains pipelines, data dependencies, register renaming, reservation stations, the reorder buffer, branch prediction, memory ordering, instruction-level parallelism, why cache misses still hurt, and how code layout, loop structure and data access patterns help or block the processor.
+exc: Why can two programs with the same instruction count run at very different speeds? This article explains pipelines, dependencies, register renaming, reservation stations, the reorder buffer and retirement, shows how branches and cache misses limit parallelism and gives practical coding habits that help CPUs overlap more work.
+---
+**Out-of-order execution** lets a CPU **run instructions as soon as their inputs are ready**, not in program order, to **hide delays from memory and slow operations**. **Register renaming** removes false dependencies, **reservation stations** hold waiting operations and the **reorder buffer** retires results **in original order** so software sees a correct program. The result is higher **instructions per cycle**, limited by **branches, dependencies and cache misses**.
+## Pipelines in One Minute
+A pipeline splits work into stages so several instructions overlap. A stall in one stage can idle the rest.
+## Dependencies Limit Speed
+True dependencies mean an instruction needs a previous result. False dependencies come from reusing register names.
+| Type | Example |
+| True | Add needs a loaded value |
+| False | Reusing a register name |
+## Register Renaming
+The CPU maps architectural registers onto a larger pool of physical registers, so unrelated uses of the same name no longer wait for each other.
+## Reservation Stations and Issue
+Decoded operations wait in queues until their inputs arrive, then issue to a free execution unit, regardless of original order.
+!fig Decode, rename, issue when ready, retire in order.
+## The Reorder Buffer
+It tracks every in flight instruction. Results commit only from the oldest, so exceptions and interrupts appear precise.
+## Branches and Speculation
+The CPU guesses branch directions and runs ahead. Wrong guesses flush work. See [[tech:branch-prediction-speculative-execution-tage|branch prediction]].
+## Memory Operations
+Loads and stores are tracked so that results respect memory ordering. See [[tech:cpu-cache-l1-l2-l3-cache-lines|CPU caches]].
+## Why Cache Misses Still Hurt
+Window size is finite. A miss to main memory takes hundreds of cycles, and the window fills before data returns.
+## Writing Code That Helps
+Keep data contiguous, avoid long dependency chains, unroll carefully and make branches predictable. See [[tech:how-compilers-work-lexer-parser|how compilers optimise]].
+## Hyper-Threading
+A second thread fills idle slots. See [[tech:intel-thread-director-hybrid-p-core-e-core|hybrid cores]].
+## Common Mistakes
+Assuming instruction count equals speed and optimising without profiling counters.
+## Quick Checklist
+Profile with hardware counters, check branch mispredictions and cache misses and restructure data.
+???
+What is out-of-order execution? :: A technique where the CPU executes instructions as soon as their inputs are ready rather than strictly in program order.
+What is register renaming? :: Mapping architectural registers to a bigger physical pool to remove false dependencies between instructions.
+What does the reorder buffer do? :: It tracks in flight instructions and retires them in program order so results and exceptions look sequential.
+Does out-of-order execution change program results? :: No. Hardware preserves the visible order of results, though memory ordering rules still matter for threads.
+Why are cache misses still slow? :: The reorder window fills while waiting for memory, so the CPU runs out of independent work.
+How can programmers help the CPU? :: Use contiguous data, predictable branches and shorter dependency chains, and profile with performance counters.

@@ -1,0 +1,239 @@
+=== how-to/how-to-fix-hey-siri-not-working-iphone-siri-not-responding-listen-for-siri-microphone-language-reset
+title: How to Fix Hey Siri Not Working on iPhone: Siri Not Responding, Listen for Siri Off, Microphone, Language and Voice Training Reset
+mt: Fix Hey Siri Not Working on iPhone: Settings and Reset Steps
+md: Fix Hey Siri not working on iPhone: check Listen for Siri, microphone, case, language, Low Power Mode, restrictions, voice retraining and network.
+kw: hey siri not working, siri not responding iphone, listen for siri, siri microphone fix, retrain hey siri, siri language settings, siri no internet
+tags: Siri; iPhone; Voice Assistant; Microphone; iOS Settings; Fix
+alt: Four-stage Siri fix from checking settings to testing the microphone, resetting voice training and testing the network
+badge: HEY SIRI FIX
+t1: Fix Hey Siri
+t2: Not Working
+s1: Check Siri settings and the microphone, then reset voice training and test
+s2: the network.
+card: Settings|Listen|Allow locked|Language|Voice
+card: Mic|Case|Dust|Test|Recording
+card: Reset|Retrain|Restart|Network|Update
+dt: Bring Hey Siri Back
+dsub: Check Siri settings, test the microphone, retrain Hey Siri and confirm network and restrictions
+step: 1. Settings|Turn on Listen for Siri|and check language|Settings
+step: 2. Mic|Remove the case and test|a voice memo|Mic
+step: 3. Retrain|Turn Listen off and on|and train your voice|Retrain
+step: 4. Network|Check connection and|content restrictions|Network
+take: Hey Siri usually fails because of a setting, a blocked microphone or a network or restriction problem, so check those in order before resetting.
+desc: When Hey Siri stops answering, the cause is often a disabled setting, a muffled microphone, the wrong language, Low Power Mode or a restriction that blocks Siri. This guide explains how to check Listen for Siri and Siri on lock screen, test the microphone, remove cases and dust, confirm language and voice settings, retrain Hey Siri, check network and content restrictions, update iOS, restart, handle car and headphone problems, and decide when to reset settings or contact Apple support.
+exc: Siri that ignores you wastes time. This article explains how to check Listen for Siri, language, microphone, case and dust, Low Power Mode, restrictions and network, how to retrain the voice, fix problems in cars and with headphones, update iOS and reset settings safely when nothing else works.
+---
+To **fix Hey Siri not working**, open **Settings, Siri and Search**, turn on **Listen for Siri** and **Allow Siri when locked**, check the **language and voice**, **test the microphone** with a voice memo, **remove the case or cover**, turn off **Low Power Mode** if it blocks listening, **retrain Hey Siri**, check **Screen Time restrictions** and **internet connection**, then **update iOS** and **restart**. Reset settings only if these steps fail.
+## Why Hey Siri Stops Working
+| Cause | Sign |
+| Listen setting off | No response to voice |
+| Muffled microphone | Siri hears wrongly |
+| Restrictions | Siri greyed out |
+| Network issue | Siri says trouble connecting |
+## Step 1: Check Siri Settings
+Open Settings, Siri and Search and review options.
+## Step 2: Test the Microphone
+Record a voice memo and play it back.
+!fig Settings, mic, retrain and network.
+## Step 3: Check Language and Voice
+Match the language to how you speak.
+## Step 4: Retrain Hey Siri
+Turn Listen off and on and repeat the phrases.
+## Step 5: Restrictions and Low Power Mode
+Check Screen Time. See [[how-to:how-to-fix-iphone-battery-draining-overnight-background-refresh-5g|iPhone battery settings]].
+## Step 6: Network
+Check Wi-Fi or data. See [[how-to:how-to-fix-iphone-personal-hotspot-not-showing-disconnecting-laptop|iPhone network fixes]].
+## Step 7: Cars and Headphones
+Check Bluetooth and CarPlay settings. See [[how-to:how-to-fix-iphone-carplay-not-connecting-usb-c-wireless-vpn-block|CarPlay fixes]].
+## Step 8: Update and Restart
+Update iOS and restart. See [[how-to:how-to-fix-airpods-not-connecting-to-iphone-pairing-failed-case-reset|AirPods fixes]].
+## Common Mistakes
+Ignoring cases and wrong language.
+## Quick Checklist
+Settings, mic, language, retrain and network.
+???
+Why is Hey Siri not working? :: A disabled setting, a blocked microphone, wrong language, restrictions or poor network are common causes.
+How do I turn on Hey Siri? :: Open Settings, Siri and Search, and turn on Listen for Siri.
+Does a phone case affect Siri? :: A case can muffle the microphone, so test without it.
+How do I retrain Hey Siri? :: Turn Listen for Siri off and on, then follow the prompts.
+Does Low Power Mode affect Siri? :: It can limit background features, so test with it off.
+When should I reset settings? :: Only after other steps fail, and back up first.
+
+=== how-to/how-to-fix-windows-11-phone-link-not-working-android-iphone-pairing-notifications-messages-calls-sync-fix
+title: How to Fix Windows 11 Phone Link Not Working: Android and iPhone Pairing, Notifications, Messages, Calls and Photos Not Syncing
+mt: Fix Windows 11 Phone Link Not Working: Pairing and Sync Fixes
+md: Fix Phone Link not working on Windows 11: pairing errors, notifications, messages, calls and photos not syncing, permissions, Bluetooth and battery limits.
+kw: phone link not working, windows 11 phone link fix, phone link notifications not syncing, phone link pairing failed, link to windows android, phone link bluetooth calls, phone link iphone
+tags: Phone Link; Windows 11; Android; iPhone; Sync; Fix
+alt: Four-stage Phone Link fix from updating apps and signing in to permissions, battery limits and re-pairing
+badge: PHONE LINK FIX
+t1: Fix Phone Link
+t2: Not Working
+s1: Update both apps, check accounts and permissions, remove battery limits and
+s2: pair again.
+card: Accounts|Same account|Sign in|Update|Region
+card: Permissions|Notifications|Contacts|Calls|Photos
+card: Reset|Unlink|Clear data|Pair|Test
+dt: Reconnect Phone and PC
+dsub: Update both apps, confirm the same account and permissions, remove battery limits and pair again
+step: 1. Update|Update Phone Link on|both devices|Update
+step: 2. Account|Confirm the same account|and Bluetooth|Account
+step: 3. Allow|Grant permissions and|remove battery limits|Allow
+step: 4. Re-pair|Unlink and pair again|then test|Pair
+take: Phone Link needs matching accounts, permissions and background access on the phone, so check those before reinstalling.
+desc: Phone Link can show notifications, messages, calls and photos from your phone on your PC, but pairing and sync often fail after updates or permission changes. This guide explains how to check requirements, update apps, confirm accounts and Bluetooth, grant notification, contacts, call and photo permissions, remove battery and data limits, handle Android and iPhone differences, clear data, unlink and pair again, and understand which features are limited by phone model, region and system.
+exc: Phone Link not showing notifications or calls? This article explains requirements, app updates, accounts, Bluetooth, permissions, battery limits, Android and iPhone differences, clearing data, unlinking and re-pairing, and which features depend on phone model and region so you know what to expect.
+---
+To **fix Phone Link not working** on Windows 11, **update Phone Link on the PC and the companion app on the phone**, sign in with the **same Microsoft account**, enable **Bluetooth** and **nearby device** access, grant **notification, contacts, call and photo permissions**, remove **battery optimisation** for the companion app, then **unlink and pair again**. Remember that **features differ between Android and iPhone** and by **phone model and region**.
+## What Phone Link Needs
+| Need | Why |
+| Same account | Pairs devices |
+| Bluetooth | Calls and nearby pairing |
+| Permissions | Notifications and data |
+| Background access | Keeps sync alive |
+## Step 1: Update Apps
+Update on both devices.
+## Step 2: Check Account
+Use the same Microsoft account. See [[how-to:how-to-fix-windows-11-default-apps-reset-class-not-registered-error|Windows app fixes]].
+!fig Update, account, allow and re-pair.
+## Step 3: Check Bluetooth
+Make sure Bluetooth is on. See [[how-to:how-to-fix-windows-11-bluetooth-missing-toggle-disappeared-device-manager|Bluetooth fixes]].
+## Step 4: Grant Permissions
+Allow notifications and contacts. See [[how-to:android-app-permissions-privacy-checkup|app permissions checkup]].
+## Step 5: Remove Battery Limits
+Allow background activity. See [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-f|delayed notification fixes]].
+## Step 6: iPhone Limits
+iPhone supports fewer features.
+## Step 7: Unlink and Re-pair
+Remove the device and pair again.
+## Step 8: Reset Apps
+Clear data if needed.
+## Common Mistakes
+Using different accounts and blocking background access.
+## Quick Checklist
+Update, account, Bluetooth, permissions and re-pair.
+???
+Why is Phone Link not syncing notifications? :: Missing permissions, battery limits or different accounts are common causes.
+Does Phone Link work with iPhone? :: It supports fewer features than Android, so check what your setup offers.
+Do I need Bluetooth for calls? :: Calls through Phone Link use Bluetooth, so enable and pair it.
+How do I pair again? :: Remove the linked device in settings, then link again with the QR code.
+Why do photos not show? :: Photo permission or storage limits may block them.
+Is Phone Link available in every region? :: Features vary by region and device.
+
+=== how-to/how-to-fix-remote-desktop-cant-connect-windows-11-error-0x204-0x104-credssp-port-3389-nla-firewall-fix
+title: How to Fix Remote Desktop Cannot Connect on Windows 11: Error 0x204, 0x104, CredSSP Encryption Oracle, Port 3389, NLA and Firewall Fixes
+mt: Fix Remote Desktop Cannot Connect: Errors 0x204, 0x104, CredSSP
+md: Fix Remote Desktop cannot connect on Windows 11: errors 0x204 and 0x104, CredSSP, port 3389, NLA, firewall, user rights and safe remote access tips.
+kw: remote desktop cannot connect, error 0x204, error 0x104, credssp encryption oracle, port 3389, rdp nla, windows 11 remote desktop fix
+tags: Remote Desktop; RDP; Windows 11; Firewall; CredSSP; Network
+alt: Four-stage Remote Desktop fix from checking edition and settings to firewall, user rights, NLA and safe remote access
+badge: REMOTE DESKTOP FIX
+t1: Fix Remote Desktop
+t2: Cannot Connect
+s1: Check edition, settings and firewall, then fix NLA and user rights and use
+s2: safe access.
+card: Host|Edition|Enabled|Awake|Name
+card: Network|Port 3389|Firewall|Router|VPN
+card: Login|NLA|Users|Updates|CredSSP
+dt: Reach Your PC Remotely and Safely
+dsub: Check host edition and settings, test network and firewall, fix login errors and avoid exposing port 3389
+step: 1. Host|Confirm edition, enabled|setting and sleep|Host
+step: 2. Network|Test reachability and the|firewall|Network
+step: 3. Login|Check users, NLA and|updates|Login
+step: 4. Secure|Use a VPN, not an open|port|Secure
+take: Most Remote Desktop errors come from the host edition, the firewall or login settings, and you should never expose port 3389 directly to the internet.
+desc: Remote Desktop is useful for reaching your Windows PC from another place, but errors such as 0x204, 0x104 and CredSSP messages stop many people at the first connection. This guide explains host requirements and settings, how to test the network and the Remote Desktop port, how to check Windows Firewall and router settings, how to fix user rights, network level authentication and update mismatches, how to avoid sleep problems, and how to use a VPN or a secure tunnel instead of exposing the port to the internet.
+exc: Remote Desktop refusing to connect? This article explains host editions, settings, sleep, network tests, port 3389, firewall and router checks, user rights, NLA and CredSSP update errors, and why you should use a VPN or secure tunnel instead of opening RDP to the internet.
+---
+To **fix Remote Desktop cannot connect**, confirm the **host runs a supported Windows edition** with **Remote Desktop enabled**, keep the **host awake**, test the **network path and port 3389** on the local network, check **Windows Firewall rules**, ensure your account is in the **Remote Desktop Users group**, fix **NLA and CredSSP update mismatches** and use a **VPN instead of exposing RDP to the internet**. **Errors 0x204 and 0x104** usually mean the **PC cannot be reached**.
+## Common Errors
+| Error | Usual meaning |
+| 0x204 | Cannot reach the PC or port |
+| 0x104 | Name or network problem |
+| CredSSP | Update or policy mismatch |
+## Step 1: Check the Host
+Home editions cannot host Remote Desktop.
+## Step 2: Enable and Keep Awake
+Turn on the setting and adjust sleep. See [[how-to:how-to-fix-windows-11-wont-wake-from-sleep-black-screen|sleep fixes]].
+!fig Host, network, login and secure.
+## Step 3: Test the Network
+Use the local address first. See [[how-to:how-to-fix-windows-11-wifi-connected-no-internet-dhcp-winsock-reset|network resets]].
+## Step 4: Firewall and Router
+Allow Remote Desktop on private networks. See [[how-to:how-to-secure-home-wifi-router-guest-iot-vlan-isolation-firewall|router security]].
+## Step 5: User Rights
+Add the user to the Remote Desktop Users group.
+## Step 6: NLA and CredSSP
+Update both machines.
+## Step 7: Use a VPN
+See [[how-to:how-to-configure-split-tunneling-vpn-windows-android-local-lan|VPN configuration]].
+## Step 8: Wake on LAN Options
+See [[how-to:how-to-enable-wake-on-lan-remote-boot-pc-over-internet|Wake on LAN]].
+## Common Mistakes
+Opening port 3389 to the internet.
+## Quick Checklist
+Edition, enabled, awake, firewall, user and VPN.
+???
+Why does Remote Desktop say cannot connect? :: The PC may be asleep, unreachable, blocked by a firewall or not set up for Remote Desktop.
+What does error 0x204 mean? :: The client could not reach the remote PC or port.
+Can Windows Home host Remote Desktop? :: No. It can connect to other PCs but cannot host.
+What is CredSSP error? :: A security update mismatch between client and host.
+Is it safe to open port 3389? :: No. Use a VPN or secure tunnel.
+Do I need to be on the same network? :: Not necessarily, but you need a secure path to the PC.
+
+=== how-to/how-to-fix-windows-11-mobile-hotspot-not-working-cant-share-wifi-adapter-sharing-error-driver-fix
+title: How to Fix Windows 11 Mobile Hotspot Not Working: Cannot Share Internet, Turn On Hotspot Greyed Out, Adapter, Driver and Sharing Error Fixes
+mt: Fix Windows 11 Mobile Hotspot Not Working: Sharing Errors
+md: Fix Windows 11 Mobile Hotspot not working: cannot turn on, greyed out, no internet on devices, adapter and driver checks, sharing settings and reset.
+kw: windows 11 mobile hotspot not working, cannot turn on hotspot, hotspot greyed out windows, share internet windows 11, hotspot no internet connected devices, wifi direct virtual adapter
+tags: Mobile Hotspot; Windows 11; Wi-Fi; Adapter; Driver; Network
+alt: Four-stage hotspot fix from checking connection type to adapter support, sharing settings and resetting the network
+badge: WINDOWS HOTSPOT FIX
+t1: Fix Windows 11
+t2: Mobile Hotspot
+s1: Check your connection type, adapter support and sharing settings, then reset
+s2: the network stack.
+card: Source|Wi-Fi|Ethernet|Cellular|VPN
+card: Adapter|Driver|Band|Support|Power
+card: Sharing|Hotspot|ICS|Firewall|Reset
+dt: Share Internet From Your PC
+dsub: Check the connection source, confirm adapter support, set the sharing options and reset networking if needed
+step: 1. Source|Confirm the PC has|working internet|Source
+step: 2. Adapter|Update the driver and|check band support|Adapter
+step: 3. Share|Turn on hotspot and|check sharing|Share
+step: 4. Reset|Reset network settings|if it still fails|Reset
+take: Windows hotspot depends on a working internet source and an adapter that supports hosting, so check those before resetting.
+desc: Windows 11 can share a connection as a mobile hotspot, but many users find the toggle greyed out, devices connect without internet, or the hotspot stops after a restart. This guide explains requirements, how to check the internet source, adapter and driver support, band and power settings, sharing options and firewall rules, how to handle VPN and security software conflicts, how to reset network components safely, and what to do when your adapter does not support hosting.
+exc: Hotspot refusing to start or sharing no internet? This article explains requirements, source checks, adapter and driver support, bands, power saving, sharing options, VPN and firewall conflicts, network reset steps and workarounds when the Wi-Fi adapter cannot host a network.
+---
+To **fix Windows 11 Mobile Hotspot not working**, confirm the **PC has working internet**, **update the Wi-Fi driver**, check that the **adapter supports hosting**, choose a **supported band**, turn off **power saving for the adapter**, check **internet sharing options and firewall**, turn off **VPN or security software** for testing and **reset network settings** if needed. If **devices connect without internet**, the **sharing or DNS settings** are usually the cause.
+## Common Symptoms
+| Symptom | Likely cause |
+| Toggle greyed out | No supported connection or adapter |
+| Devices connect, no internet | Sharing or DNS problem |
+| Hotspot stops after sleep | Power saving |
+## Step 1: Check the Source
+The PC needs working internet. See [[how-to:how-to-fix-windows-11-wifi-connected-no-internet-dhcp-winsock-reset|connected no internet fixes]].
+## Step 2: Check the Adapter
+Update drivers. See [[how-to:how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig|Wi-Fi adapter fixes]].
+!fig Source, adapter, share and reset.
+## Step 3: Power Saving and Band
+Turn off power saving and choose a band. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]].
+## Step 4: Sharing and Firewall
+Check sharing settings and firewall.
+## Step 5: VPN and Security Software
+Test with them off. See [[how-to:how-to-configure-split-tunneling-vpn-windows-android-local-lan|VPN settings]].
+## Step 6: Reset Network
+Reset adapters carefully.
+## Step 7: Alternatives
+Use phone tethering or a travel router.
+## Common Mistakes
+Using a hosting incapable adapter and forgetting power saving.
+## Quick Checklist
+Source, driver, band, sharing and reset.
+???
+Why is my Windows hotspot toggle greyed out? :: There may be no supported internet source, or the adapter may not support hosting.
+Why do devices connect with no internet? :: Sharing, DNS or firewall settings often block traffic.
+Can any Wi-Fi adapter host a hotspot? :: No. Some adapters or drivers do not support it.
+Does a VPN affect the hotspot? :: It can, so test with it off.
+How do I reset network settings? :: Use the network reset option in Windows settings, then reconnect.
+Is phone tethering a good alternative? :: Yes, if your phone plan allows it.

@@ -1,0 +1,231 @@
+=== how-to/how-to-fix-windows-11-cant-connect-to-this-network-wifi-forget-network-reset-adapter-security-type-fix
+desc+: Worked examples, a diagnosis table and a step by step order of checks are included for home and office Wi-Fi.
+exc+: A worked example, a diagnosis table, steps to forget and rejoin, check password and security type, reset the adapter and network stack, update or roll back drivers, test the router and handle public and work networks.
+lead+: A worked example and a diagnosis table follow below.
+## Worked Example: Laptop Fails While Phones Connect
+Sameer's laptop shows Can't connect to this network at home, but his phone and tablet join without trouble. He forgets the saved network and tries again, which fails. He checks the router label and finds that he had typed the password with the wrong letter case. He fixes it, but the laptop still fails after a minute. He turns off airplane mode, disables the adapter power saving setting and updates the Wi-Fi driver from the laptop maker's site. The laptop connects and stays connected. Later, he renames the router's Wi-Fi bands so that he can choose the right one deliberately. The error came from a typing mistake first and a driver issue second.
+## Diagnosis Table
+| What you see | Likely cause | First fix |
+| Works on phone, not on PC | PC profile or driver | Forget network, update driver |
+| Fails on all devices | Router or provider | Restart router, check provider |
+| Asks for password again and again | Wrong password or security mismatch | Retype carefully, check security type |
+| Connects then drops | Power saving or signal | Disable adapter sleep, move closer |
+| Fails only on five gigahertz | Band or driver issue | Try two point four, update driver |
+| Fails only on one network | Router filter or captive page | Check filters, open a browser |
+## Step by Step: Forget and Rejoin
+Open Settings, Network and internet, Wi-Fi, Manage known networks, choose the network and select Forget. Turn Wi-Fi off and on. Select the network again and type the password slowly. Show the password while typing to check it. If the network is hidden, enter the name exactly, with correct letter case. Wait a minute for the connection to finish, since the first connection may take longer. If it connects, open a website to test.
+## Check Password, Security Type and Router Labels
+The password is the Wi-Fi key, not the router admin password. Check the label on the router or the settings page. Some routers use similar looking characters, such as zero and the letter O. If the router uses WPA3 and your adapter or driver is old, it may fail to connect. Try a router mode that supports WPA2 and WPA3, or update the driver. Do not use open networks or old WEP security. After changing the router's password, forget the network on all devices and rejoin.
+## Airplane Mode, Wi-Fi Switch and Power Saving
+Check that airplane mode is off and Wi-Fi is on in quick settings. Some laptops have a function key that turns the radio off. In Device Manager, open the Wi-Fi adapter, Power Management, and untick the option that lets the computer turn off the device. Set the power plan to balanced. Restart the PC after changes. If you use a docking station, disconnect and test directly.
+## Reset the Adapter and Network Stack
+Open Device Manager, right click the adapter, disable it and enable it again. If that fails, uninstall the adapter and restart so that Windows reinstalls it. For a deeper reset, use the network reset option in settings, which reinstalls adapters and resets components. You may need to enter all Wi-Fi passwords again. See the connected no internet guide for commands to flush DNS and reset the stack.
+## Update, Reinstall or Roll Back the Driver
+Download the Wi-Fi driver from the PC maker or the adapter maker, not from unknown sites. Install it and restart. If the problem started after a driver update, open the adapter properties, Driver, and roll back the driver if the option exists. Update the system as well. For desktops with USB adapters, test another port. If the adapter shows errors, a replacement may be needed.
+## Test the Router and Provider
+Restart the router by switching it off for a minute. Check that other devices have internet. Look at router lights and the admin page for errors. Check the number of connected devices, since some routers limit devices. Check MAC filtering or parental controls, which may block your PC. Update the router firmware. If all devices fail, contact the provider. See the router admin guide if you cannot open the router page.
+## Public, Hotel and Work Networks
+Public networks may show a login page after you connect. Open a browser and visit a simple website to trigger it. Some networks block certain devices or require a code. Work and school networks may use special security and certificates, and need IT support. Do not try to bypass such rules. If the network blocks you, use mobile data or a hotspot as a backup.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Cannot see the network | Wrong band or distance | Move closer, check band support |
+| Password rejected | Typing error or changed password | Check label, retype |
+| Connected, no internet | DNS or router issue | Reset DNS, restart router |
+| Fails after update | Driver change | Roll back or update driver |
+| Wi-Fi option missing | Adapter disabled | Enable in Device Manager |
+| Works after restart only | Power saving | Disable adapter sleep |
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+desc+: Worked examples, a recovery table and a family plan are included for adults, parents and teens.
+exc+: A worked example, a recovery table, steps for own devices and child devices, what to do when the Apple account is not available, how to rebuild limits, choose a safe passcode and when to contact Apple support.
+lead+: A worked example and a recovery table follow below.
+## Worked Example: A Parent Forgets the Code
+Suman sets a Screen Time passcode on her own phone to limit social apps, then forgets it after a few months. When she tries to change a limit, the phone asks for the passcode. She updates iOS, opens Screen Time, selects Change Screen Time Passcode and chooses Forgot Passcode. She signs in with her Apple account, the same one she uses on the phone, and sets a new code. She writes the code in a password manager. She then reviews limits and content settings that she had set earlier and adjusts them. She avoids erasing the phone, and she keeps all her data. The reset worked because the account was available.
+## Recovery Table
+| Situation | Best route | Notes |
+| Your own device, signed in | Forgot Passcode with Apple account | Needs account password |
+| Child device in Family Sharing | Reset from parent device | Parent must be organiser or guardian |
+| Account password forgotten | Recover the Apple account first | Use account recovery |
+| Older iOS version | Update if possible | Older versions have fewer options |
+| Second hand device with passcode | Ask the previous owner | Do not bypass |
+| Nothing works | Contact Apple support | Back up before erasing |
+## How Screen Time Passcodes Work
+Screen Time can limit app use, block content and restrict settings changes. A passcode protects these settings from changes. On current iOS versions, you can set the passcode with recovery through the Apple account used for Screen Time, which makes resetting easier. If you set up the code without signing in, there may be no recovery route. For a child, parents manage settings from their own device through Family Sharing, so the child cannot change them.
+## Step by Step: Reset on Your Own Device
+Update iOS to the latest version. Open Settings, Screen Time, Change Screen Time Passcode, then choose Change Screen Time Passcode again, and tap Forgot Passcode. Enter your Apple account and password. Choose a new passcode and confirm it. If you do not see the option, check that the device is signed in to an account and that you are using a supported version. Restart and try again.
+## Step by Step: Reset for a Child Device
+On the parent iPhone, open Settings, Screen Time, find the child's name under Family, choose Change Screen Time Passcode and verify with biometrics or the device passcode. Set a new code for the child. Check that the child device is online, so the change syncs. If the child device is not linked, check Family Sharing settings and the organiser role. For a new child account, set it up with the right birth date and parental permissions.
+## If You Forgot the Apple Account Password
+Use the official account recovery process on the Apple website or in the settings, with trusted phone numbers, recovery keys or recovery contacts. Be patient, since recovery may need waiting time for security. Do not use third party services that promise to remove passcodes, which are often scams or unsafe. After recovering the account, return to the Screen Time reset steps. See the Apple account recovery guide for details on codes and trusted numbers.
+## Rebuilding Limits and Content Rules
+After a reset, review App Limits, Downtime, Communication Limits, Content and Privacy Restrictions and Always Allowed apps. Set limits that fit your goals, such as an hour for social media. For children, discuss rules together, set age appropriate content, and allow some flexibility for school work. Review the report weekly and adjust. Avoid making settings so strict that they cause conflict.
+## Choosing and Storing a Passcode
+Pick a code that you can remember but others cannot guess. Do not use birthdays or simple patterns. Store it in a password manager. Do not share it with children if it protects their limits, but keep a trusted adult able to recover it. Change the code if someone sees it. Use different codes for the device lock and Screen Time.
+## When Erasing Is the Last Resort
+If no recovery route works, Apple support may advise a reset or erasing the device. Back up data first, since erasing removes everything. Remember that backups may restore the Screen Time passcode, so after restoring as new, set up carefully. For second hand devices, ask the seller for the original account or proof of purchase. Do not buy devices that are still locked.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| No Forgot Passcode option | Older iOS or not signed in | Update, sign in |
+| Account rejected | Wrong account | Use the account used for Screen Time |
+| Child code does not change | Device offline | Connect to internet, retry |
+| Limits still active after reset | Settings not reviewed | Check each limit |
+| Cannot sign in to account | Forgotten password | Use account recovery |
+| Locked second hand device | Previous owner settings | Contact the seller |
+=== how-to/how-to-fix-android-smart-lock-trusted-places-devices-on-body-detection-not-working-unlock-loop-pixel-samsung
+desc+: Worked examples, a feature table and a safety plan are included for Pixel and Samsung users.
+exc+: A worked example, a feature table, steps for trusted places, trusted devices and on body detection, permission and battery checks, Pixel and Samsung menu differences, safety advice and a troubleshooting table.
+lead+: A worked example and a feature table follow below.
+## Worked Example: Phone Locks at Home Again
+Maya has set her home as a trusted place, so that her phone stays unlocked there. After an update, the phone asks for the PIN at home. She checks the lock settings and finds that the trust option is off. She turns it on, then checks that location is allowed all the time for the service that handles trusted places. She also finds that battery saver restricts the service. She removes the limit, then deletes the home place and adds it again, with the correct address. The phone stays unlocked in the house. She keeps a PIN for safety and does not add her office as a trusted place. This shows that updates, permissions and battery settings can all affect trust features.
+## Feature Table
+| Feature | Needs | Common problem |
+| Trusted places | Location on, accurate address | Location off or battery limits |
+| Trusted devices | Bluetooth on, paired device | Pairing lost, device out of range |
+| On body detection | Motion sensors | Phone put down is locked, as intended |
+| Voice match or similar | Microphone permission | Settings reset after update |
+| Unlock with watch | Watch paired and nearby | Watch connection drops |
+Names and availability differ between phone makers and Android versions. Open the lock screen settings and search for the words trust, extend unlock or smart lock.
+## Step by Step: Check the Basics
+Make sure a PIN, pattern or password is set. Smart Lock does not work with swipe or no lock. Update the system and the apps for Google services. Restart the phone. Open Settings, Security or Lock screen, and search for trust agents or extend unlock. Turn on the option. Some phones need you to enable a trust agent in advanced settings. Test by locking the phone and unlocking in a trusted situation.
+## Step by Step: Trusted Places
+Trusted places rely on location. Turn on location, and allow the service to access it, ideally all the time. Add your home with a correct address or a map pin. Check that location accuracy is high. Remove old places you no longer use. If your phone loses the place, check that Wi-Fi and Bluetooth scanning is allowed for location. Do not add public places, offices with many visitors or shared spaces.
+## Step by Step: Trusted Devices
+Pair the device by Bluetooth first. Open the trust settings and add it as a trusted device. Make sure the device stays connected, and that its battery lasts. A smartwatch or car kit works well. If the phone does not unlock near it, remove and add it again. Avoid trusting devices that someone else could use, such as a shared speaker. A thief near your trusted device could keep your phone unlocked, so choose with care.
+## On Body Detection
+On body detection keeps the phone unlocked while it is carried, then locks when it is put down. It may be delayed or unreliable in some cases, such as when you hold the phone still or carry it in a bag. If it locks too often, check motion permissions and battery settings. If it feels unsafe, turn it off, because someone could take the phone after you unlock it and keep it unlocked while they carry it.
+## Permissions, Battery and Background Limits
+Allow location, nearby devices and Bluetooth for the relevant services. Remove battery restrictions for Google services and for the trust service. Check that the phone is not in a strict battery saver mode. On some brands, you must lock the apps in the recent list or allow auto start. After a major update, check each setting again. See the permissions checkup guide for a safe review.
+## Pixel and Samsung Differences
+Pixel phones usually place the option under Security and privacy, Device unlock, Extend Unlock. Samsung phones may use Biometrics and security and Other security settings, and they may include Smart Lock under Lock screen settings. Brand names and menus change with versions. Use the search function in settings. If a feature is missing, your phone or version may not support it.
+## Safety and Privacy
+Smart Lock lowers security in trusted situations, so use it only where you accept the risk. Keep a strong lock, enable find my device and anti theft features and avoid trusting places that others can reach. Review trusted items every few months. If your phone is stolen, remote lock and erase options protect your data. Do not store sensitive data without extra app locks.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Option missing | No secure lock or unsupported phone | Set a PIN, check support |
+| Place not recognised | Location off or inaccurate | Allow location, re add place |
+| Device not unlocking | Bluetooth off or not paired | Re pair, add again |
+| Locks too soon | Battery or sensor limits | Remove battery limits |
+| Stopped after update | Settings reset | Review each option |
+| Works only sometimes | Weak signal | Move closer, update services |
+=== how-to/how-to-fix-chrome-file-cant-be-downloaded-securely-blocked-download-dangerous-safe-browsing-windows-android
+desc+: Worked examples, a warning table and a safe decision flow are included for Windows and Android users.
+exc+: A worked example, a warning table, steps to verify the source, check HTTPS, scan files, fix storage and network causes, use official alternatives, report false positives and handle downloads on Android and Windows safely.
+lead+: A worked example and a warning table follow below.
+## Worked Example: A Genuine Installer Blocked as Uncommon
+Pradeep downloads a small utility from the developer's official page, and Chrome shows a warning that the file is not commonly downloaded. He does not click keep immediately. He checks that the page uses HTTPS and that the developer's site matches the project's official links. He compares the file checksum with the one listed on the page, scans the file with his security tool and finds no issues. He then chooses to keep the file, since he trusts the source and the checksum matches. For another file from an ad link, the warning says dangerous, and he deletes it. The difference was source verification, not the warning alone.
+## Warning Types and What To Do
+| Warning | Meaning | Action |
+| Can't be downloaded securely | Insecure link or mixed content | Find an HTTPS source |
+| Dangerous file | Known or suspected threat | Delete and use an official source |
+| Uncommon file | Rarely downloaded | Verify source and checksum |
+| Blocked by policy | Organisation rule | Ask IT |
+| Failed network error | Not a security warning | Check network and storage |
+## Step by Step: Verify the Source
+Look at the address bar. Is the domain the official site? Be careful with look alike names and ads that pose as download buttons. Prefer links from the developer's main page, an official store or a trusted vendor. Search for the software name and read recent reviews. If the site asks you to disable security tools, stop. Real software does not need that.
+## HTTPS, Mixed Content and Why They Matter
+A secure page can link to a file over an insecure connection, which Chrome treats as risky because someone on the network could alter the file. If the site has an HTTPS version of the file link, use it. Report the problem to the site owner. Do not download executable files over insecure links. For documents, be careful too, since altered files may contain harmful content. See the certificate error guide for other secure connection warnings.
+## Safe Browsing and File Reputation
+Chrome checks files against lists of known threats and uses reputation data to flag rare files. New or small projects may be flagged because few people download them. This does not always mean they are harmful, but it means extra care. Keep Safe Browsing on. Enhanced protection gives more warnings. You can review the reason in the downloads page and choose to delete or keep after careful checks.
+## Scan, Checksum and Sandbox Options
+Scan the file with Windows Security or another trusted tool. Compare the checksum with the one published by the developer using a hash tool. For unknown files, test in a sandbox or virtual machine, not on your main PC. Check digital signatures on Windows installers in the file properties. Do not run files that fail any check.
+## Fix Failures That Are Not Security Warnings
+If a download fails with a network error, check free storage, the Downloads folder permissions, VPN or proxy settings and antivirus rules. Try another network. Clear the browser's cache if the download is stuck. On Android, check that storage permission is allowed and that the download location exists. Pause and resume large downloads on stable Wi-Fi.
+## Android Specific Steps
+On Android, Chrome may block APK files with warnings, and installing apps from outside the store needs permission for the source. Prefer the official store. Check Play Protect settings and scan. If a file is an APK from a website, verify the developer and the signature. Remove permission for installing unknown apps after the install. See the Play Protect guide for scans.
+## When the Warning Is Right
+Many dangerous downloads come from cracked software, fake updates, adult sites and ads. These often contain malware, adware or password stealers. If you ran a file and are unsure, disconnect from the network, run a full scan, change important passwords from another device and check browser extensions. See the hijacker removal guide for cleanup steps.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Blocked on a work PC | Policy | Ask IT for approved software |
+| Download stuck at zero | Network or storage | Check space, change network |
+| Warning for a known tool | Uncommon file | Verify checksum, then decide |
+| File vanishes after download | Antivirus quarantine | Review quarantine, restore only if verified |
+| Cannot open downloaded file | Corrupt or incomplete | Download again from official source |
+| Repeated warnings across sites | Possible adware | Scan and check extensions |
+=== how-to/how-to-fix-windows-11-cant-connect-to-this-network-wifi-forget-network-reset-adapter-security-type-fix
+exc+: It also covers router bands, channels and a pre call checklist for home offices.
+lead+: Router bands and checks for home offices follow too.
+## Router Bands, Channels and Network Names
+Most home routers broadcast two bands, two point four and five gigahertz. The two point four band reaches farther through walls but is slower and crowded. The five band is faster but weaker through walls. If your router uses the same name for both, Windows may choose the weaker one or switch back and forth. Give the bands different names, such as Home and Home 5G, then connect to the one that suits the room. If your laptop fails on one band only, the adapter or driver may have trouble with that band's channel. Try fixing the channel in the router to a common one, avoid channels that overlap with neighbours and leave channel width at its default. For routers that support the newest Wi-Fi standard, make sure the laptop adapter supports it, or enable a mixed mode that supports older devices. After you change router settings, forget the network on every device and join again.
+## Step by Step: A Complete Fifteen Minute Routine
+Minute one: confirm that other devices connect. Minutes two to three: forget the network and rejoin with the password visible. Minutes four to five: turn airplane mode on and off and restart the PC. Minutes six to eight: open Device Manager, check the adapter and disable power saving. Minutes nine to ten: update the driver from the maker site. Minutes eleven to twelve: run the network reset if the issue remains. Minutes thirteen to fourteen: restart the router and test again. Minute fifteen: if it works, write down what fixed it. If it does not, test the PC on another network, such as a phone hotspot. If it works there, the router or the router settings are the issue. If it fails everywhere, the adapter or Windows needs deeper repair. This way, you avoid random changes and know where the problem lives.
+## Home Office and Work From Home Checklist
+When Wi-Fi fails during work, have a backup. Keep a phone hotspot ready, with enough data for urgent calls. Keep a USB Wi-Fi adapter or an Ethernet cable and a dongle if your laptop has no port. Save your router and provider details in a note. Keep the driver installer on a USB drive, because you need internet to download it. Schedule updates outside working hours. Place the router in an open, central spot and keep it away from microwaves and cordless phones. If your video calls drop, move closer or use a wired connection. Tell your team if you need to reconnect, and avoid changing many settings during a meeting.
+## Security Notes When Troubleshooting
+Do not disable your firewall permanently to fix connection problems. Do not install random network repair tools that promise to fix everything, since many are unsafe or advertising programs. Use the built in troubleshooters, official driver pages and trusted guides. Avoid connecting to open networks with similar names to your own, because attackers create fake networks. If your router shows unknown devices, change the password and update the firmware. Use WPA2 or WPA3 with a long password, and keep the router admin password different from the Wi-Fi password.
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+exc+: It also covers teens, schools and shared family devices with practical rules.
+lead+: Advice for teens and shared devices follows too.
+## Talking With Teens About Limits
+A passcode that a teen cannot change is only one part of digital wellbeing. Explain why limits exist, such as sleep, school work and safety. Invite them to suggest limits and review them together every month. Use Downtime for night hours, App Limits for games and social media and Always Allowed for school apps and emergency contacts. When a teen asks for more time for a good reason, discuss it. Respect their privacy while keeping safety rules. If your teen finds a way around limits, treat it as a conversation, not only a technical fight. Teach them about healthy sleep, breaks and balance. Combine limits with offline activities and family time. Review content settings as they grow older, and relax rules gradually when they show responsibility.
+## Shared Family Devices and Schools
+If a family tablet is shared, create separate profiles through different accounts where supported, and set the right limits for each child. Use a parent only passcode for settings. Keep a written note of the code in a safe place, such as a password manager that a second parent can access. For school managed devices, administrators may control restrictions, and you cannot reset them yourself. Ask the school. Do not try to remove school profiles without permission, since it may break the device or violate policy. For second hand tablets, check that the previous owner has removed accounts and passcodes.
+## Common Mistakes to Avoid
+Setting the passcode without signing in to an account. Using the same passcode as the phone lock. Telling children the code. Trying many random guesses and getting delays. Using unknown tools that claim to bypass the code. Erasing the phone without a backup. Forgetting to update Family Sharing roles when parents separate or change phones. Fix these by planning: record the code safely, choose a recovery account and review settings twice a year.
+## Backups Before Big Changes
+Before any reset that could erase data, back up the iPhone to a computer or cloud. Check that the backup finished and that you can see its date. Know your Apple account password and have a trusted phone number available for codes. After restoring, review Screen Time settings, which may return from the backup. Keep a second copy of important photos and documents outside the phone.
+=== how-to/how-to-fix-android-smart-lock-trusted-places-devices-on-body-detection-not-working-unlock-loop-pixel-samsung
+exc+: It also covers smartwatches, cars, family phones and privacy tradeoffs.
+lead+: Smartwatches, cars and privacy trade offs follow too.
+## Smartwatches, Earbuds and Cars as Trusted Devices
+A smartwatch is a good trusted device because it stays on your wrist and disconnects when you take it off. Cars and speakers are riskier, since others can use them. Earbuds in a case may stay connected after you leave the room, so test the range. When you add a device, connect it, open trust settings and check that the phone unlocks only when the device is connected. Remove it from the list if you lose the device. If the watch disconnects often, update the watch and phone apps, and remove battery limits for the companion apps. Keep the watch charged. Do not use a device that other family members share, because anyone nearby may keep your phone unlocked. For cars, use only if the car stays with you and is locked when parked, and check the connection when you leave.
+## Family Phones, Children and Shared Devices
+If children use your phone, do not enable broad trust features, because they may open apps and make purchases. Use separate user profiles or a kids mode, and keep banking and payment apps locked with their own PIN or fingerprint. For older relatives, Smart Lock at home can reduce frustration, but keep a clear emergency information screen on the lock screen. Teach everyone to keep the PIN private. If a phone is shared at work, do not use trust features.
+## Privacy Trade Offs and Better Alternatives
+Trust features trade security for convenience. If the phone has fingerprint or face unlock that works well, you may not need Smart Lock. Tune biometrics by adding extra fingerprints and cleaning the sensor. Use a short but not obvious PIN, and keep the auto lock time short. App locks protect sensitive apps even when the phone is unlocked. Anti theft protection can lock the phone if it is snatched. Use find my device and keep it enabled. Review the settings every few months and decide whether convenience is worth the risk.
+## Testing After Changes
+After any change, lock the phone, wait a minute and test in each situation. Test at home, away from home and near the trusted device. Check that the phone locks when it should: when left alone, when carried away or when the trusted device is far. If the phone stays unlocked when it should not, remove the trusted item. Keep a note of your settings so that you can restore them after a reset or new phone.
+=== how-to/how-to-fix-chrome-file-cant-be-downloaded-securely-blocked-download-dangerous-safe-browsing-windows-android
+exc+: It also covers school and work networks, extensions and safe software habits.
+lead+: School and work networks and safe software habits follow too.
+## Work, School and Managed Browsers
+On a managed computer, an administrator may block certain file types or sites. The browser may show a message that policy blocks the download. In that case, do not try to bypass it. Ask your IT team for approved software or a safe way to transfer files. If you need a tool for work, request it with a reason and the official download link. Keep personal downloads off work devices. If a work PC repeatedly shows security warnings for legitimate tools, IT can add them to an allow list after checking.
+## Extensions, Ads and Fake Download Buttons
+Many risky downloads begin with fake buttons and ads that look like the real link. A page may show several large download buttons, and only one is genuine. Use the link on the project's official page or a trusted source. Remove extensions that inject ads or change search results. An ad blocker can reduce fake buttons, but you still need to verify the source. If a page opens new tabs repeatedly or claims that your device is infected, close the tab and do not follow its instructions.
+## Safe Software Habits
+Prefer official stores, package managers and developer sites. Keep a list of the tools you use and where each comes from, so that updates come from the same source. Use updaters built into trusted software. Avoid cracked software, key generators and unofficial mods, which are common malware carriers. Check file extensions, because an installer should not have a double extension that hides its type. Keep your system and browser updated. Back up important data regularly, so that you can recover from an infection.
+## What to Do If You Already Ran the File
+Disconnect from the network, close the file and run a full antivirus scan. Check running processes and startup items for unknown entries. Remove unknown extensions. Change important passwords from a clean device, and enable two factor authentication. Check bank statements and email forwarding rules. If the file was a work tool, tell your IT team immediately. If the system behaves strangely, consider restoring from a backup or reinstalling the system. Do not ignore the warning signs, and do not keep using accounts that may be compromised.
+## Reporting and Feedback
+If a trusted file is flagged incorrectly, report it through the browser's feedback option and tell the developer. Developers can improve reputation by signing their files and using official release pages. If you find a malicious file, report the site to Safe Browsing and to the hosting provider. Share your findings with friends, so that they avoid it.
+=== how-to/how-to-fix-windows-11-cant-connect-to-this-network-wifi-forget-network-reset-adapter-security-type-fix
+## Final Checklist
+Network forgotten and rejoined, password checked, airplane mode off, adapter power saving off, driver updated, network reset if needed, router restarted, another device tested and notes saved.
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+## Worked Example: A Teen's Device After a Phone Upgrade
+Arun gets a new phone for his daughter and restores from a backup. Screen Time settings return, but the passcode is not known to her. Arun opens his own phone, finds her name under Family in Screen Time, resets the passcode from his device and sets new limits that match her age. He explains the rules and writes the code in his password manager. They agree to review limits every month. This avoids a complicated reset and keeps trust. The key was Family Sharing and a calm conversation, not a technical trick.
+## Final Checklist
+Update iOS, sign in, use Forgot Passcode, use the parent device for children, recover the account if needed, rebuild limits, store the code safely and back up before any erase.
+=== how-to/how-to-fix-android-smart-lock-trusted-places-devices-on-body-detection-not-working-unlock-loop-pixel-samsung
+## Worked Example: Watch Stops Unlocking the Phone
+Kabir's smartwatch used to keep his phone unlocked, but now it does not. He finds that the watch shows as connected in Bluetooth, but the trusted device entry is missing after a software update. He removes the watch, pairs it again, adds it as a trusted device, allows the companion app to run in the background and tests by walking around the house. The phone stays unlocked near the watch and locks when the watch is out of range. He also sets a shorter lock timeout for extra safety. A quick re pairing fixed the issue, which shows that updates can remove trust entries without warning.
+## Final Checklist
+Secure lock set, trust agent on, location and Bluetooth allowed, battery limits removed, places and devices re added, system updated and risks reviewed.
+=== how-to/how-to-fix-chrome-file-cant-be-downloaded-securely-blocked-download-dangerous-safe-browsing-windows-android
+## Worked Example: Fixing a Failed Download That Was Not a Warning
+Pooja tries to download a large PDF, and Chrome shows failed network error. There is no security warning. She checks free space on her drive and finds that it is nearly full. She frees space, changes the download location, turns off a VPN that interrupts the connection and tries again. The download completes. She scans the file as a habit, since it came from an email link, and opens it safely. The lesson is to separate failures from security warnings, so that you do not turn off protection when the real problem is storage or the network.
+## Final Checklist
+Source verified, HTTPS used, warning read, checksum compared, file scanned, storage and network checked, official alternative used and protection left on.
+=== how-to/how-to-fix-windows-11-cant-connect-to-this-network-wifi-forget-network-reset-adapter-security-type-fix
+## Extra Tips for Shared Houses and Rentals
+In shared houses, several routers and many devices crowd the same channels. Ask housemates to choose different channels, or move to the five gigahertz band for your own devices. If the router is managed by a landlord, ask for the correct network name and password, and confirm whether guest isolation is on. Keep a copy of the settings. If the provider supplies a combined modem and router, ask about bridge mode only if you add your own router. Avoid cheap extenders that create duplicate network names. A wired access point in the main room often solves dead spots.
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+## Extra Notes for Adults Using Screen Time on Themselves
+Many adults use Screen Time to limit social apps or games. If you set a passcode that a partner or friend holds, agree on what to do when you need more time. Do not make the code so hard to recover that you lock yourself out. Use the account recovery option, review settings monthly and keep a written reason for each limit, so that the limits support your goals and not only restrict you. If limits cause stress, change them gradually. Combine Screen Time with other habits such as no phone at meals and a charging place away from the bed.
+=== how-to/how-to-fix-android-smart-lock-trusted-places-devices-on-body-detection-not-working-unlock-loop-pixel-samsung
+exc+: Tips follow.
+## Extra Notes for Travel and Work
+When travelling, remove trusted places that depend on location, because hotels and airports are not safe places to leave your phone unlocked. Use a strong lock and biometric unlock. At work, avoid trusted places for the office. If you use your phone for work email and approvals, keep it locked at all times. Turn on remote lock and wipe. Keep a backup of important data, and know your phone's IMEI in case you need to report a loss.
+=== how-to/how-to-fix-chrome-file-cant-be-downloaded-securely-blocked-download-dangerous-safe-browsing-windows-android
+exc+: Tips follow.
+## Extra Notes for Developers and Power Users
+If you publish downloads, serve them over HTTPS, sign installers, publish checksums and keep a clear release page. Avoid hosting files on sites with aggressive ads. Use stable URLs and version numbers. If your files are flagged, ask for a review through the browser's reporting tools and keep a record of your build process. If you download many tools, use a package manager to handle updates and signatures, which reduces risks from random downloads.
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+## Quick Reminder
+Write down where the code is stored, and who else may recover it.
+=== how-to/how-to-fix-chrome-file-cant-be-downloaded-securely-blocked-download-dangerous-safe-browsing-windows-android
+exc+: Safe tips included too.
+## Quick Rules to Remember
+Never disable protection to get one file. Never run files from ads. Never install cracked software. Verify the source, scan the file, and prefer official stores or package managers whenever they exist. When unsure, ask someone you trust or search for independent reviews first. A few minutes of checking saves hours of cleanup and protects your accounts, your photos and your money. Share these rules with family members who often download games, tools and documents, especially teenagers who like free versions of paid software.
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+## Closing Advice
+Keep recovery details current and review settings together as a family at least twice a year.

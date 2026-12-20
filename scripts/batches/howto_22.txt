@@ -1,0 +1,225 @@
+=== how-to/how-to-stop-chrome-notification-spam-push-ads-block-site-notifications-android-windows-mac-remove-permissions
+title: How to Stop Chrome Notification Spam: Block Push Ads, Remove Site Notification Permissions and Clean Up Fake Alerts on Android, Windows and Mac
+mt: Stop Chrome Notification Spam: Block Push Ads on Android and PC
+md: Stop Chrome notification spam: block push ads, remove site permissions, turn off prompts, clean fake virus alerts and check extensions on any device.
+kw: stop chrome notification spam, block push notifications chrome, remove site notification permission, fake virus alert notification, chrome notification settings, android push ads, notification spam windows
+tags: Chrome; Notifications; Push Ads; Privacy; Android; Windows
+alt: Four-stage notification cleanup from finding the source to removing site permissions, blocking prompts and scanning for adware
+badge: NOTIFICATION SPAM FIX
+t1: Stop Chrome
+t2: Notification Spam
+s1: Find the site, remove its permission, block new prompts and scan for
+s2: adware.
+card: Find|Source|Site|Long press|Settings
+card: Block|Remove|Prompts|Quiet|Default off
+card: Clean|Extensions|Adware|Scan|Reset
+dt: Remove Spam Notifications
+dsub: Find which site sends alerts, remove permission, block future prompts and check for adware
+step: 1. Find|Long press an alert to see|the site name|Source
+step: 2. Remove|Block the site in Chrome|notification settings|Remove
+step: 3. Prevent|Turn off new prompts|and use quiet mode|Prevent
+step: 4. Clean|Scan for adware and|remove extensions|Clean
+take: Notification spam comes from site permissions you allowed or from adware, so remove permissions, block prompts and scan.
+desc: Fake virus warnings, adult ads and shopping alerts that appear even when Chrome is closed are usually push notifications from sites that you allowed once, or from adware. This guide explains how web push works, how to find which site sends alerts, how to remove permissions on Android, Windows and Mac, how to stop new prompts, how to use quiet mode, how to check extensions and apps, how to scan for adware and what to do about fake alerts that ask for payment or personal information.
+exc: Annoying pop up alerts when Chrome is closed? This article explains web push, finding the sending site, removing permissions on Android, Windows and Mac, stopping prompts, checking extensions and adware, handling fake virus alerts and keeping notifications useful for the sites you actually trust.
+---
+To **stop Chrome notification spam**, **long press the alert to find the site**, open **Chrome site settings, Notifications** and **block or remove that site**, turn off **notification prompts** or use **quiet mode**, **review installed extensions and apps**, **scan for adware** and **clear site data** if needed. On **Android**, also check **app notification settings**. **Never click fake virus alerts** or **call numbers in them**.
+## How Push Spam Happens
+| Cause | Sign |
+| Allowed prompt | Alerts from a site |
+| Adware | Alerts from many sites |
+| Fake alerts | Virus or prize messages |
+## Step 1: Find the Source
+Long press the alert or open the notification details.
+## Step 2: Remove the Site Permission
+Open Chrome settings, Site settings, Notifications.
+!fig Find, remove, prevent and clean.
+## Step 3: Stop New Prompts
+Choose not to allow sites to ask. See [[how-to:disable-annoying-ai-summaries-shopping-bloat-chrome-edge-browsers|Chrome annoyance settings]].
+## Step 4: Check Extensions
+Remove unknown extensions. See [[how-to:remove-browser-hijacker-search-engine-changes-chrome-edge|browser hijacker removal]].
+## Step 5: Scan the Device
+Run a scan. See [[how-to:check-google-play-protect-status-fix-issues-2026|Play Protect checks]].
+## Step 6: Android Notification Channels
+See [[how-to:manage-android-notification-channels-priority-dnd-bypass|notification channels]].
+## Common Mistakes
+Calling numbers in fake alerts.
+## Quick Checklist
+Source, permission, prompts, extensions and scan.
+???
+Why do I get notifications when Chrome is closed? :: A site you allowed can send push alerts through the browser service.
+How do I block a site's notifications? :: Open site settings, notifications, and block the site.
+Are virus alert notifications real? :: Usually not. Do not click or call numbers in them.
+Can adware cause this? :: Yes, adware and extensions can cause repeated alerts.
+Will clearing data remove permissions? :: Clearing site data can remove them, but check settings.
+How do I stop new prompts? :: Choose to block sites from asking to send notifications.
+
+=== how-to/how-to-fix-printer-not-found-iphone-android-airprint-mopria-wifi-printer-setup-print-from-phone-guide
+title: How to Fix Printer Not Found on iPhone and Android: AirPrint, Mopria, Wi-Fi Printer Setup, Same Network, Wi-Fi Direct and Print From Phone Guide
+mt: Fix Printer Not Found on iPhone and Android: AirPrint and Mopria
+md: Fix printer not found on iPhone and Android: AirPrint and Mopria checks, same Wi-Fi network, router isolation, Wi-Fi Direct, print services and firmware.
+kw: printer not found iphone, airprint not working, mopria print service android, print from phone wifi printer, wifi direct printer, printer offline phone, add printer android
+tags: Printer; AirPrint; Mopria; Android; iPhone; Wi-Fi
+alt: Four-stage phone printing fix from checking printer support to joining the same network, enabling print services and testing
+badge: PRINTER NOT FOUND FIX
+t1: Fix Printer Not Found
+t2: on iPhone and Android
+s1: Check printer support, join the same network, enable print services and test
+s2: a page.
+card: iPhone|AirPrint|Same Wi-Fi|Printer on|Update
+card: Android|Mopria|Print service|Add|Plugin
+card: Network|Isolation|Band|Direct|Router
+dt: Print From Your Phone
+dsub: Check the printer supports AirPrint or Mopria, join the same network and enable the right print service
+step: 1. Support|Confirm AirPrint or|Mopria support|Support
+step: 2. Network|Join the printer network|and avoid isolation|Network
+step: 3. Service|Enable the print service|or plugin|Service
+step: 4. Test|Print a test page and|restart if needed|Test
+take: Phones find printers only on the same network with supported printing services, so check network, support and settings in that order.
+desc: Printing from a phone should be simple, but printer not found messages are common because of different networks, router isolation, missing print services, outdated firmware or unsupported printers. This guide explains AirPrint and Mopria, how to check printer support, how to join the same Wi-Fi network, how to fix guest network and band problems, how to use Wi-Fi Direct, how to enable Android print services and plugins, how to update printer firmware, how to handle firewall and router settings and how to test and troubleshoot.
+exc: Phone cannot see your printer? This article explains AirPrint and Mopria, support checks, same network rules, router isolation and bands, Wi-Fi Direct, Android print services, firmware updates, firewall and router settings, test pages and a troubleshooting table for home and office printers.
+---
+To **fix printer not found on iPhone or Android**, confirm the **printer supports AirPrint or Mopria**, put the **phone and printer on the same Wi-Fi network**, avoid **guest networks and router isolation**, check the **band**, enable the **print service or plugin** on Android, **update printer firmware**, **restart the printer, phone and router** and try **Wi-Fi Direct** if the network fails. Then **print a test page** from the **printer menu and from the phone**.
+## Printing Standards
+| Standard | Device |
+| AirPrint | iPhone, iPad, Mac |
+| Mopria | Android and other systems |
+| Wi-Fi Direct | Direct phone link |
+## Step 1: Check Printer Support
+Check the printer's specification page.
+## Step 2: Same Network
+Join the same network as the printer. See [[how-to:how-to-secure-home-wifi-router-guest-iot-vlan-isolation-firewall|router isolation settings]].
+!fig Support, network, service and test.
+## Step 3: Enable Print Services
+Turn on the service in Android settings.
+## Step 4: Wi-Fi Direct
+Use Wi-Fi Direct as a backup.
+## Step 5: Update Firmware
+Update the printer. See [[how-to:fix-printer-shows-offline-windows-11|printer offline fixes]].
+## Step 6: Windows Sharing
+See [[how-to:how-to-fix-windows-shared-network-printer-error-0x0000011b-0x00000709|shared printer errors]].
+## Step 7: Router and Band
+See [[how-to:fix-slow-wifi-one-device-only-mtu-power-saving-driver|Wi-Fi fixes]].
+## Common Mistakes
+Using the guest network and old firmware.
+## Quick Checklist
+Support, network, service, firmware and test.
+???
+Why can my phone not find my printer? :: The phone may be on a different network, the printer may not support AirPrint or Mopria, or the router may isolate devices.
+Do I need an app to print? :: Many printers work through built in services, and some need the maker's plugin.
+What is Wi-Fi Direct? :: A direct connection between phone and printer without a router.
+Does guest Wi-Fi block printing? :: Often yes, since devices are isolated.
+Should I update printer firmware? :: Yes, from the maker's site, since updates fix compatibility.
+How do I print a test page? :: Use the printer menu or the phone print option.
+
+=== how-to/how-to-fix-nvidia-control-panel-missing-geforce-experience-not-opening-windows-11-driver-reinstall-store-app
+title: How to Fix NVIDIA Control Panel Missing and GeForce Experience Not Opening on Windows 11: Driver Reinstall, Store App, Services and Clean Install Steps
+mt: Fix NVIDIA Control Panel Missing and GeForce Experience Not Opening
+md: Fix NVIDIA Control Panel missing or GeForce Experience not opening on Windows 11: driver type, Store app, services, clean install and display mode.
+kw: nvidia control panel missing, geforce experience not opening, nvidia driver reinstall, windows 11 nvidia fix, nvidia services, nvidia clean install, nvidia app missing
+tags: NVIDIA; Control Panel; GeForce; Drivers; Windows 11; Graphics
+alt: Four-stage NVIDIA fix from checking the GPU and driver type to restarting services, reinstalling the control panel and clean installing
+badge: NVIDIA PANEL FIX
+t1: Fix NVIDIA Control
+t2: Panel Missing
+s1: Check the GPU and driver type, restart services, reinstall the panel app and
+s2: clean install.
+card: Check|GPU|Driver|Display|Hide
+card: Services|NVIDIA|Restart|Auto|Logs
+card: Install|Clean|Store app|Reboot|DDU
+dt: Bring Back the NVIDIA Panel
+dsub: Confirm the GPU is active, restart services, install the control panel app and clean install if needed
+step: 1. Check|Confirm the NVIDIA GPU|and driver in Device Manager|Check
+step: 2. Services|Restart NVIDIA services|and show the panel|Services
+step: 3. Install|Reinstall the panel app|or driver package|Install
+step: 4. Clean|Use a clean install if|the problem remains|Clean
+take: The NVIDIA panel needs the right driver type, running services and a visible desktop menu, so check those before a clean install.
+desc: Many Windows 11 users see the NVIDIA Control Panel missing from the right click menu or the settings, or find that the companion app does not open after an update. This guide explains the difference between driver types, how the panel is delivered as a store app, how to check Device Manager, services and display connections, how to show the panel on the desktop menu, how to reinstall the driver package and panel, when to use a clean install and what to check on laptops with hybrid graphics.
+exc: Cannot find the NVIDIA Control Panel? This article explains driver types and the store app, Device Manager checks, services, display connections, desktop menu settings, driver reinstalls, clean installs and special steps for laptops with hybrid graphics, with a troubleshooting table for common failures.
+---
+To **fix NVIDIA Control Panel missing or GeForce Experience not opening**, confirm the **NVIDIA GPU appears in Device Manager**, check the **driver type and version**, **restart NVIDIA services**, make sure the **display is connected to the NVIDIA GPU where required**, turn on the **desktop context menu option**, **reinstall the panel app from the Microsoft Store**, **reinstall the driver** and use a **clean install** if problems remain. On **laptops**, check the **hybrid graphics mode**.
+## Common Causes
+| Cause | Sign |
+| Wrong driver type | Panel not installed |
+| Services stopped | App does not open |
+| Display on integrated GPU | Settings hidden |
+## Step 1: Check Device Manager
+Look for the NVIDIA adapter. See [[how-to:how-to-fix-windows-11-black-screen-cursor-only-explorer-ddu-gpu-driver|GPU driver cleanup]].
+## Step 2: Restart Services
+Restart NVIDIA services.
+!fig Check, services, install and clean.
+## Step 3: Show the Menu
+Turn on desktop context menu option.
+## Step 4: Reinstall the Panel App
+Install it from the store. See [[how-to:how-to-fix-microsoft-store-not-downloading-apps-stuck-pending-windows-11|Store download fixes]].
+## Step 5: Reinstall the Driver
+Download from the official site. See [[how-to:how-to-fix-video-tdr-failure-nvlddmkm-display-driver-crash|display driver crash fixes]].
+## Step 6: Laptops
+Check hybrid graphics mode.
+## Common Mistakes
+Using unknown driver sites.
+## Quick Checklist
+Device Manager, services, menu, app and driver.
+???
+Why is the NVIDIA Control Panel missing? :: The panel app may not be installed, services may be stopped or the display may use the integrated GPU.
+Can I reinstall just the panel? :: Yes, from the Microsoft Store if your driver type supports it.
+What is a clean install? :: A driver installation option that resets settings and removes older files.
+Does a laptop affect the panel? :: Hybrid graphics can hide settings depending on the display connection.
+Where should I download drivers? :: From the official maker site or Windows Update.
+Is GeForce Experience required? :: No. The driver works without it.
+
+=== how-to/how-to-fix-vpn-connected-but-no-internet-windows-11-dns-mtu-split-tunnel-ikev2-wireguard-l2tp-firewall
+title: How to Fix VPN Connected but No Internet on Windows 11: DNS, MTU, Split Tunneling, IKEv2, WireGuard, L2TP and Firewall Checks Step by Step
+mt: Fix VPN Connected but No Internet on Windows 11: DNS and MTU
+md: Fix VPN connected but no internet on Windows 11: DNS, MTU, split tunneling, protocol choice, firewall, kill switch and router checks step by step.
+kw: vpn connected no internet, vpn no internet windows 11, vpn dns fix, vpn mtu fix, split tunneling windows, wireguard no internet, l2tp ikev2 fix
+tags: VPN; Windows 11; DNS; MTU; Firewall; Network
+alt: Four-stage VPN fix from testing without VPN to DNS, MTU and protocol changes and checking firewall and kill switch
+badge: VPN NO INTERNET FIX
+t1: Fix VPN Connected
+t2: but No Internet
+s1: Test without the VPN, then check DNS, MTU, protocol and firewall rules in
+s2: order.
+card: Test|Without VPN|Another net|Ping|Trace
+card: Tune|DNS|MTU|Protocol|Split
+card: Block|Firewall|Kill switch|Router|ISP
+dt: Find Why Traffic Stops
+dsub: Test without the VPN, then check DNS, MTU and protocol, and finally the firewall and kill switch
+step: 1. Test|Check internet without|the VPN first|Test
+step: 2. DNS|Set VPN or public DNS|and flush the cache|DNS
+step: 3. Tune|Change MTU or protocol|and split tunneling|Tune
+step: 4. Allow|Check firewall, kill switch|and router rules|Allow
+take: VPN connected without internet usually means a DNS, MTU, routing or firewall problem, so test each layer instead of reinstalling blindly.
+desc: A VPN that shows connected but loads nothing is a common problem on Windows 11 and usually comes from DNS settings, packet size, routing, protocol blocks, firewall rules or a kill switch. This guide explains how to test the connection with and without the VPN, how to flush and set DNS, how to find a working MTU, how to switch protocols such as IKEv2, WireGuard and L2TP, how split tunneling affects routes, how to check firewall and kill switch settings, and how to test on another network.
+exc: VPN says connected but websites will not load? This article explains testing without the VPN, DNS flushes and settings, MTU, protocol changes, split tunneling, firewall and kill switch checks, router and provider blocks, and how to test on another network to isolate the cause.
+---
+To **fix VPN connected but no internet on Windows 11**, **test the internet without the VPN**, **flush DNS and try the VPN or a public DNS**, **change the protocol** such as WireGuard, IKEv2 or OpenVPN, **lower the MTU**, check **split tunneling and routes**, review **firewall and kill switch rules**, and **test on another network** or hotspot. If the VPN works elsewhere, the **router or network blocks it**.
+## Quick Diagnosis
+| Test | Meaning |
+| No internet without VPN | Base network problem |
+| Ping IP works, names fail | DNS problem |
+| Some sites load, others hang | MTU problem |
+## Step 1: Test Without the VPN
+Disconnect and test.
+## Step 2: DNS
+Flush DNS and set a resolver. See [[how-to:how-to-fix-windows-11-wifi-connected-no-internet-dhcp-winsock-reset|network stack reset]] and [[how-to:fix-dns-probe-finished-nxdomain-chrome|DNS error fixes]].
+!fig Test, DNS, tune and allow.
+## Step 3: Protocol
+Switch protocols. See [[tech:wireguard-noise-protocol-cryptokey-routing-vs-openvpn-ipsec-explained|WireGuard and OpenVPN compared]].
+## Step 4: MTU
+Lower the packet size. See [[how-to:fix-slow-wifi-one-device-only-mtu-power-saving-driver|MTU and Wi-Fi tuning]].
+## Step 5: Split Tunneling
+See [[how-to:how-to-configure-split-tunneling-vpn-windows-android-local-lan|split tunneling]].
+## Step 6: Firewall and Kill Switch
+Review rules.
+## Common Mistakes
+Reinstalling before testing.
+## Quick Checklist
+Test, DNS, protocol, MTU and firewall.
+???
+Why does my VPN connect but nothing loads? :: DNS, MTU, routing, protocol blocks or firewall rules often cause it.
+How do I test if it is DNS? :: Try pinging an IP address, then a name.
+What is MTU? :: The largest packet size, and a wrong value can stall some sites.
+Which protocol should I use? :: Try WireGuard or IKEv2 first, then another if blocked.
+Can a kill switch block internet? :: Yes, if the VPN fails to build the tunnel.
+What if it works on a hotspot? :: Your router or network may be blocking the VPN.

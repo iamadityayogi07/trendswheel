@@ -1,0 +1,247 @@
+=== social/discord-wont-open-update-failed-stuck-on-starting-update-loop-fix-windows-mac-cache-reinstall
+desc+: A worked example, folder paths and a symptom table are included for quick diagnosis.
+exc+: A worked example, exact folder locations, a symptom table, firewall and antivirus steps, a clean reinstall routine and advice for game overlays and drivers help you get back to your servers without losing data.
+lead+: A worked example and exact folder paths follow below.
+## Worked Example: A Gaming Night Blocked by an Update Loop
+Karan sits down to join friends for a game night. Discord shows Checking for updates and then Update failed, again and again. He opens the web version and confirms that his account and servers are fine, so the problem is the desktop app. He opens Task Manager, ends every Discord and Update process, restarts the PC, runs Discord as administrator and sees the same loop. He then clears the cache folders, allows Discord in his firewall, disables a proxy he had left on and reinstalls the app from the official site. Discord starts, updates and opens to his servers. The root cause was a stuck updater and a leftover proxy.
+## Symptoms and Likely Fixes
+| Symptom | Likely cause | First fix |
+| Checking for updates forever | Blocked network or stuck process | End processes, check proxy |
+| Update failed immediately | Permission or antivirus block | Run as admin, allow the updater |
+| Fatal JavaScript error | Damaged install files | Clean reinstall |
+| White or grey window | Cache or graphics issue | Clear cache, update drivers |
+| Opens then closes | Corrupt settings file | Reset app data |
+| Works in browser only | Local app problem | Reinstall desktop app |
+## Exact Folder Locations on Windows
+Discord keeps its program files and its cache in your user profile. Press Windows key plus R and type percent appdata percent to open the Roaming folder, then look for a folder named discord. Press Windows key plus R again and type percent localappdata percent to open the Local folder, then look for a folder named Discord. Before deleting anything, close Discord completely. Renaming the folders to discord old and Discord old is safer than deleting, because you can restore them. Do not touch other apps. Your servers, friends and messages are stored on Discord's servers, not in these folders, so you will not lose them, but you will need to log in again.
+## Exact Steps on Mac
+Quit Discord from the menu bar or force quit it from Activity Monitor. Open Finder, choose Go, Go to Folder and type tilde slash Library slash Application Support slash discord. Move that folder to the Desktop. Open Applications and drag Discord to the Trash, then download the latest version from the official site and install it. If macOS blocks the app, open System Settings, Privacy and Security and allow it. Restart the Mac if the app still hangs.
+## Firewall, Antivirus and Proxy Checks
+Security tools sometimes block the Update executable because it downloads and runs files. Open your antivirus quarantine list and restore Discord files if found, then add the Discord folder and the Update executable to the allowed list. Check Windows Security, Firewall and network protection, and allow Discord on private and public networks. Open Settings, Network and internet, Proxy and turn off manual proxy for testing. Turn off VPN or filtering tools for a few minutes to see whether the update works. If it does, set an exception instead of leaving protection off.
+## DNS, Date and Time Problems
+A wrong clock breaks secure connections, so set the date and time automatically. If DNS is slow or broken, switch temporarily to a public DNS provider and flush the cache with the ipconfig flush DNS command in a terminal. Reset the network stack only if other apps also fail. Public networks at schools or offices may block Discord or its update servers, so test with mobile data through a hotspot. If it works there, the network policy is the cause.
+## Graphics, Overlays and Hardware Acceleration
+Overlays from other apps can crash Discord. Close game launchers, screen recorders and monitoring tools before opening it. If Discord opens to a white window, update graphics drivers and, once it opens, disable hardware acceleration in Settings, Advanced. On very old computers, this setting prevents crashes. See [[how-to:how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup|Windows cleanup checks]] if the whole system is slow.
+## Clean Reinstall Routine
+Uninstall Discord from Installed apps, restart, delete leftover folders in AppData, download the installer from the official site only, run it and log in. Do not use downloads from forums, video descriptions or file sharing sites, since fake installers steal tokens. If Discord later asks you to scan a QR code or run a file you did not expect, stop. See [[social:discord-token-stealers-qr-login-scams-account-recovery|token stealer recovery]].
+## Using Discord While You Fix It
+Use the browser version for chats and voice, or the mobile app. Browser voice works in modern browsers if you allow the microphone. Share your screen from the browser when needed. For gaming, join the same server on your phone for text and use the browser for voice while the desktop client is being repaired.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+desc+: A worked example, a bell setting table and a test routine are included for creators and viewers.
+exc+: A worked example, a table of bell options, exact paths for Android and iPhone, digest and quiet hours settings, feed troubleshooting and a test routine help you receive alerts reliably.
+lead+: A worked example and a bell settings table follow below.
+## Bell Settings Compared
+| Bell state | What you receive | Best for |
+| All | Alerts for most uploads and live streams | Channels you never want to miss |
+| Personalized | Selected alerts chosen by YouTube | Channels you like but can skip |
+| None | No alerts, videos still appear in feed | Channels you only browse |
+| Scheduled digest | One daily summary | Reducing noise |
+## Worked Example: Missing a Favourite Creator
+Neha follows a cooking channel and notices that she sees new videos days late. She opens the channel and sees that the bell shows Personalized. She switches it to All. She then opens YouTube Settings, Notifications and sees Scheduled digest turned on, which bundles alerts into one daily message. She turns it off. In phone settings she finds that notifications for YouTube are allowed but battery use is optimised. She changes it to unrestricted. The next upload alert arrives within minutes. The three small settings together explained the delay.
+## Exact Paths on Android
+Open YouTube, tap your profile picture, Settings, Notifications. Check that Allow notifications is on and review each type: Subscriptions, Recommended videos, Activity on my channel and Replies to my comments. Open the phone's Settings, Apps, YouTube, Notifications and allow all categories. Open Battery and set YouTube to unrestricted. Check Do Not Disturb and sleeping apps lists. Turn off data saver for YouTube or allow background data.
+## Exact Paths on iPhone
+Open Settings, Notifications, YouTube and allow alerts with banners, sounds and badges. In the YouTube app, open Settings, Notifications and check each type. Check Focus modes and make sure YouTube is allowed. Check Background App Refresh for YouTube. Turn off Low Power Mode when testing, since it reduces background tasks.
+## Quiet Hours and Digest Options
+YouTube has a scheduled digest and a do not disturb window inside its notification settings. If alerts seem to arrive only at one time of day, the digest is on. If alerts do not arrive overnight, a quiet hours schedule may exist. Review these settings after updates, since some updates reset them. Setting the digest on is useful if you subscribe to many channels and want fewer interruptions.
+## Why the Subscriptions Feed Can Seem to Miss Videos
+The Subscriptions tab shows videos from channels you follow, but it may hide some items: watched videos if you filter them, Shorts if you hide them, and videos that are still processing. New uploads may appear after a short delay. Premieres and live streams show in different places. If you subscribed with a different account than the one you are using now, you will not see the same list. Check the account picture in the corner, and use the manage subscriptions page to see all channels you follow.
+## Account Types, Kids and Supervised Profiles
+Supervised accounts and YouTube Kids have limits on features including notifications. Work or school accounts may have admin policies that block alerts. If you use more than one Google account on a device, notifications may go to a different account. Check which account is active, and sign out of accounts you do not use. See [[social:youtube-kids-supervised-accounts-watch-history-algorithm-guardrails|supervised accounts]].
+## Browser Notifications on Desktop
+If you use YouTube in a browser, allow notifications for the site in browser settings. Chrome and Edge show them in Settings, Privacy and security, Site settings, Notifications. Operating system focus modes can silence them as well. If notifications still fail, check that the browser is allowed to send alerts in the system settings.
+## Test Routine
+Choose a channel that uploads often, set the bell to All, lock the phone and wait for an upload. Or have a friend with a test channel upload an unlisted video and share it. Record how long alerts take. Test on Wi-Fi and mobile data. If alerts arrive on one but not the other, check the network and data saver settings.
+## Creators: Making Sure Your Own Viewers Get Alerts
+Viewers only get alerts if they set the bell. Remind them in your videos, and explain what the bell does. Upload at consistent times, so alerts feel expected. Use community posts and live streams carefully, since too many alerts lead people to turn them off. See [[social:youtube-video-stuck-processing-or-low-quality-upload-fix|upload processing delays]] to avoid publishing before a video is ready.
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+desc+: A worked example, a filter table and a test routine with a second account are included.
+exc+: A worked example, a filter table, exact paths for Android and iPhone, advice on muted words and quality filter, account restriction checks and a second account test show how to restore alerts.
+lead+: A worked example and a filter table follow below.
+## Filters and Their Effects
+| Filter | Where to find it | Effect on alerts |
+| Quality filter | Settings, Notifications, Filters | Hides alerts that look low quality |
+| Muted words | Settings, Privacy, Mute and block | Hides alerts containing chosen words |
+| Muted accounts | Mute and block | Hides alerts from those accounts |
+| Only people you follow | Notification filters | Hides alerts from others |
+| Mentions only tab | Notifications tab | Shows only mentions |
+## Worked Example: Replies That Never Appear
+Arjun runs a small shop account and finds that customers complain that he ignores replies, but he never sees them. He opens Notifications, Settings, Filters and finds that Only people you follow is on. New customers do not appear. He turns it off, then checks muted words and finds that he had muted the word sale during a different campaign, which hides any alert containing that word. He removes it, enables push for replies and mentions and allows unrestricted battery use. Alerts appear within moments, and he replies to the backlog.
+## Exact Paths on Android
+Open X, tap the profile picture, Settings and privacy, Notifications. Review Filters, Preferences and Push notifications. Under Push notifications, enable the types you want. Then open the phone's Settings, Apps, X, Notifications and allow all categories. Open Battery and allow unrestricted use. Turn off data saver for the app, check Do Not Disturb and sleeping app lists.
+## Exact Paths on iPhone
+Open Settings, Notifications, X, allow notifications with banners and sounds. Inside X open Settings and privacy, Notifications, Push notifications and enable the types. Check Focus modes and Background App Refresh. Turn off Low Power Mode when testing alerts.
+## Muted Words, Mute Lists and Hidden Replies
+Muted words apply to notifications, timelines and replies. Open Privacy and safety, Mute and block, Muted words, and review the list, including words muted for a short time that may have been set to forever. Check that mute applies to people you do not follow only if you want that. Review muted accounts and blocked accounts, since a blocked account will not notify you. Replies may be hidden under a hidden replies option in conversations, so check there if a reply seems missing.
+## Quality Filter and Verified Only Settings
+The quality filter hides alerts from accounts that appear to be spam or low quality, but it may also hide real people who are new. If you run a business account and expect messages from new users, try turning the filter off for a few days to see whether more alerts appear. Some accounts also choose to see only verified users, which hides most alerts. Review the setting and decide based on how much spam you receive.
+## Account Restrictions and Limits
+Locked, limited or suspended accounts may have restricted alerts. If you recently changed your email or phone, verify the new details. Check your email for notices from X. If you were rate limited by posting or following too quickly, wait and avoid mass actions. See [[social:x-twitter-account-suspended-locked-appeal-reinstatement-guide|locked account recovery]] and [[social:x-twitter-rate-limit-exceeded-error-fix|rate limit errors]].
+## Cache, Update and Reinstall
+Update the app. On Android, clear cache from app settings. Log out and in to refresh your push token. If alerts still fail, uninstall and reinstall, then sign in and allow notifications again when prompted. Do not use modified clients that promise extra features, since they steal accounts and break notifications.
+## Test With a Second Account
+Create or use a second account, follow your main account and mention it. Check that the alert arrives while the app is closed. Then test a reply, a like and a direct message. If mentions arrive but likes do not, review preferences for each type. If nothing arrives, check phone settings. Keep notes of what you changed.
+## Reducing Noise Without Missing Important Alerts
+If you turned alerts off because they were overwhelming, try keeping only replies, mentions and direct messages. Turn off likes, reposts and recommendations. Use lists and bookmarks for reading later. This keeps the alerts that matter and cuts distraction. See [[social:facebook-notifications-not-working-delayed-messenger-alerts-missing-fix-android-iphone-settings|similar settings on Facebook]].
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+desc+: A worked example, a table of real tools versus myths and a safety checklist are included.
+exc+: A worked example, a table of real tools versus myths, how scams steal logins, what to do if you used a visitor app, privacy settings for unwanted attention and a safety checklist.
+lead+: A worked example and a table of real tools versus myths follow below.
+## Real Tools Versus Myths
+| Claim | Reality |
+| An app lists my profile visitors | Not possible, Instagram does not share it |
+| The first story viewers are my top stalkers | The order is not a visit ranking |
+| Insights show names of visitors | Insights show counts and audience data, not names |
+| A premium viewer tool works safely | It usually steals logins or shows fake names |
+| Screenshots of visitors prove it | Fake screenshots are common in scams |
+## Worked Example: A Fake Visitor App
+Pooja sees an advertisement for an app that shows who views her profile. She installs it, logs in with her Instagram password and sees a list of ten names. She pays for a premium plan to see more. The next day, friends receive spam messages from her account, and she is logged out. The names in the list were random, because the app had no access to real visitor data. She recovers the account using the official recovery flow, changes her password, enables two factor authentication, removes the app from connected apps and reports it. She learns that curiosity is the bait.
+## What Insights Can Tell You
+Professional accounts show accounts reached, profile visits, link taps, followers and their locations, age groups and active times. This helps you understand your audience without naming individuals. Story insights show views, replies, shares and exits. Reels insights show plays and watch time. Use trends over time to decide what to post. Remember that these are counts and groups, not lists of people. See [[social:instagram-professional-account-creator-vs-business-vs-personal-switch-back-insights-changes-guide|personal versus professional accounts]].
+## Story Viewers, Likes and Comments
+You can see who viewed your story for twenty four hours, plus a short time in the archive for the owner. You can see who liked and commented. You cannot see who visited your profile silently. Some people re view stories, and the list may reorder, so do not read meaning into position. Close friends stories show viewers from that list only.
+## How Scam Pages and Apps Steal Accounts
+Scammers use ads, comments and direct messages that promise secret viewer lists, free followers or verification. They send you to a login page that looks like Instagram, or to an app that asks for your password. Once they have it, they change your email and phone, lock you out and message your contacts. Some also ask for payment or personal information. Never type your password into a third party site, and check the address bar for the official domain.
+## If You Already Used a Visitor App
+Change your password immediately, from the official app, and sign out of all devices. Turn on two factor authentication with an authenticator app, not only SMS. Open Settings, Accounts Center, Password and security, Apps and websites, and remove unknown apps. Check your email for messages about changes. If you lost access, use the recovery flow. Warn your friends about spam messages sent from your account.
+## Dealing With Unwanted Attention
+If someone keeps contacting you, you can block, restrict or report them. Restrict hides their comments and DMs without telling them. Hidden words filters offensive comments and message requests. Making your account private limits who can view posts and stories. Save screenshots and links before blocking, in case you need to report to platforms or authorities.
+## Privacy Settings Checklist
+Make your account private if you do not need public reach. Review followers and remove those you do not know. Limit who can tag or mention you. Control story replies and sharing. Review close friends. Remove old linked accounts. Check your profile for personal details such as phone numbers and school names. Turn on login alerts. Use a strong, unique password.
+## Teaching Teens and Family
+Explain that no app can show visitors, that fake apps steal passwords and that they should talk to an adult before installing anything that asks for a login. Set up two factor authentication together and review privacy settings. Practise what to do if someone asks for photos or money. Keep communication open so that they report problems early.
+=== social/discord-wont-open-update-failed-stuck-on-starting-update-loop-fix-windows-mac-cache-reinstall
+desc+: Tips follow.
+exc+: It also covers permissions, system file checks and a final checklist.
+lead+: Permissions, system file checks and a checklist follow too.
+## Permission and Disk Problems
+Update failures can come from permissions on the install folder, a full disk or a damaged user profile. Check that the drive has several gigabytes free, since the updater downloads and unpacks files. If you installed Discord for another user account, or moved the folder, the updater may not be able to write. Right click the shortcut, open Properties and check that Run as administrator is not set permanently for no reason, since that can create files owned by the administrator that the normal user cannot change. Try running as a normal user after a clean reinstall. Test with another Windows account to see whether the problem belongs to your profile.
+## System File and Runtime Checks
+On Windows, damaged system files can break apps. Open a terminal as administrator and run the system file checker command, then the deployment image servicing command if errors appear. Restart afterwards. Make sure Windows is updated and that the Visual C plus plus runtime is present. If other Electron based apps such as Teams or Slack also fail, the problem is system wide, not Discord. Fix the system problem first.
+## Release Channels and Known Outages
+Discord has stable, PTB and Canary builds. If you installed a test build, it can break more often. Switch to stable for daily use. Check the official status page to see whether Discord has an outage, because Checking for updates can hang when their servers are down. In that case, wait, and do not delete anything while the service recovers.
+## Final Checklist
+Browser works, processes ended, cache folders renamed, security tools allow Discord, proxy off, date correct, drivers updated, official installer used, logged in again and two factor authentication active. Keep the installer for your own records, and avoid cleaner tools that remove app data without asking.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+exc+: It also covers email alerts, multiple devices and a final checklist.
+lead+: Email alerts, multiple devices and a checklist follow too.
+## Email Alerts and Multiple Devices
+YouTube can also send email updates, which you can control in Settings, Notifications, Email notifications. If you use the same account on several devices, alerts may show on one and be dismissed on another. Check each device. If you share a tablet, make sure that you are signed in to your own account. Log out of devices you no longer use from your Google account security page, which also stops stray alerts and improves security.
+## Third Party Blockers and Cleaners
+Battery savers, cleaner apps, ad blockers that filter network traffic and private DNS tools can block YouTube alerts. Remove cleaners that close background apps, and test with filters off. On some phones, a Game mode or Performance mode changes background limits, so check it. Parental control apps may also hide notifications for certain apps.
+## Region, Time and Account Health
+A wrong date and time breaks secure connections. If your Google account has a security warning, resolve it. If you recently changed passwords, sign in again so that tokens refresh. Check that you are not using a restricted account type.
+## Final Checklist
+Bell set to All for key channels, digest off, app notifications on, phone permission on, battery unrestricted, correct account, updated app, tested with a real upload. Review the checklist after phone updates. Keep important channels also in a saved playlist or a list so that you can find new videos manually if alerts fail.
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+exc+: It also covers lists, bookmarks and a final checklist.
+lead+: Lists, bookmarks and a checklist follow too.
+## Alerts for Specific Accounts
+If you need alerts from certain accounts, such as news sources, tick the bell icon on their profile to get notifications for their posts. Choose all posts or only live and spaces. This is separate from your general settings. If you follow many accounts, keep this for only a few so that alerts remain useful. Lists also help you read important accounts without alerts, by opening the list at set times.
+## Direct Messages and Message Requests
+Messages from people you do not follow may land in message requests, which do not always send alerts. Open Messages, then Requests, to check. Change who can send you direct messages in Privacy and safety, Direct Messages. Turn on message notifications. For business accounts, consider an email inbox backup and a clear policy on how quickly you respond.
+## Final Checklist
+Filters checked, muted words cleaned, push types on, phone permission on, battery unrestricted, Focus modes off, account in good standing, app updated, second account test passed. Revisit the list after updates, because settings sometimes reset, and keep a note of preferences for the next time.
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+exc+: It also explains reverse image tools, impersonation checks and a final checklist.
+lead+: Impersonation checks and a final checklist follow too.
+## Impersonation and Fake Accounts
+If someone copies your photos and name to create a fake account, report it from the profile menu using the impersonation option. Ask friends to report too. Save links and screenshots. Tell your followers through a story or post that the account is fake. Do not engage with the impostor, and do not pay anyone who offers to remove it. Review your public photos and limit what strangers can see.
+## Checking Connected Apps and Sessions
+Open Accounts Center, Password and security, Where you are logged in, and sign out of unknown devices. Open Apps and websites and remove tools you do not use. Reset your password if anything looks wrong. Keep a list of the apps you allowed, and review it every few months. This is the real way to see who has access to your account.
+## Final Checklist
+No visitor apps installed, two factor on, private account if needed, hidden words set, close friends reviewed, login activity clean, recovery email current. Remember that curiosity about who looks at your profile is common, but the safe answer is that Instagram does not share it, and the tools that matter are the privacy and security settings you control.
+=== social/discord-wont-open-update-failed-stuck-on-starting-update-loop-fix-windows-mac-cache-reinstall
+## Voice, Overlay and Startup Settings After the Fix
+Once Discord opens, open User Settings and review the settings that may have caused trouble. Under Advanced, check hardware acceleration. Under Windows Settings, decide whether Discord opens at startup, since a startup launch that runs before the network is ready can cause an update loop. Under Voice and Video, select the right input and output devices and run the mic test. Under Game Overlay, turn off the overlay for games where it conflicts. Keep a note of these settings so that you can restore them quickly if you need another reinstall.
+## Linux and Other Platforms in Brief
+On Linux, use the official package or a trusted package manager build, remove the config folder under the home directory if the app will not start and check that your graphics drivers work. On a Chromebook, use the web version, since desktop packages are limited. On phones, clear the app cache and update from the official store. The principles are the same: close, clear, allow and reinstall.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+exc+: Tips included here.
+## How YouTube Chooses Which Alerts to Send
+YouTube does not send every possible alert, even with settings on. For channels set to Personalized, it estimates which uploads you are likely to watch. For All, it sends alerts for most uploads, but very busy channels that upload many times a day may be limited. Live streams, premieres and Shorts have different alert rules, so a creator who mostly uploads Shorts may not trigger the same alerts as long videos. If you want every upload, use the Subscriptions feed on a schedule, or follow the channel with an RSS reader through its feed link if you prefer outside tools.
+## Fixes for Common Brand Quirks
+Some phone brands remove YouTube from allowed background apps after updates, so open the phone's battery list again after a system update and check the setting. On some devices, a Digital Wellbeing or Focus timer blocks alerts at night. On iPhone, Notification Summary may bundle YouTube alerts into a scheduled summary, so check Settings, Notifications, Scheduled Summary and remove YouTube if you want instant alerts. These small settings are easy to forget and cause many missing alert complaints.
+## Watch Later, Playlists and Alternatives
+If notifications remain unreliable, build a habit around the Subscriptions tab, or add new videos to Watch later from the feed. Create a playlist for must watch channels. You can also use a weekly reminder to visit favourite channels. This is a good backup for educational channels and creators whose videos you do not want to miss.
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+exc+: Tips follow.
+lead+: Test steps and examples follow.
+## Notification Types Explained
+Replies and mentions show when someone responds to or tags you. Likes, reposts and quotes show reactions. Follows show new followers. Recommendations push posts that X thinks you will like, which is why many people turn them off. Spaces and live alerts relate to audio and video events. Direct messages are separate and have their own settings. Decide which types matter for your goals. For example, creators may want replies and quotes, while casual users may want only direct messages and mentions.
+## Business and Creator Considerations
+Professional accounts should enable alerts for customer replies and messages, assign more than one person to monitor them and keep a response plan. Use saved replies or a shared inbox tool if available. Review notification filters when running campaigns, because high volume can trigger spam filters. Keep your recovery email and phone current, since account checks may also affect alerts.
+## When Alerts Are Delayed, Not Missing
+Delays come from background limits, weak signal, power saving and heavy load on the service. If alerts appear in a bunch when you open the app, the phone is blocking background activity. Allow background data, remove battery limits and avoid cleaner apps. If delays happen only at certain times, test another network, since some networks throttle push traffic.
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+## Why People Believe the Myth
+Several things make the myth feel real. Suggested accounts in search sometimes include people you interact with, which is not a visitor list. Story viewer lists show real viewers, so people assume profile views must be shown too. Social media accounts post screenshots that look like official tools. Advertisements show fake interfaces. Understanding why the belief spreads makes you less likely to click. When in doubt, check the official help pages and trust only the settings inside the app.
+## What To Do Instead of Chasing Visitors
+Focus on what you control. Post content that your audience values, check insights for reach and saves, reply to comments and messages, and use close friends for private sharing. If you worry about someone watching you, limit what you share publicly, review followers and use block and restrict. If you run a business, track link taps, messages and bookings instead of unknown visitors. These actions give you real information and real safety.
+## Reporting Scam Ads and Apps
+Report scam ads from the ad menu, report fake apps in the store and report phishing pages to the hosting or browser safety tools. Share warnings with friends and family. If you gave payment details, contact your bank and watch for charges. Keep records of messages and receipts in case you need to dispute a payment.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+## Final Note
+Check the three layers, test once and keep a backup plan for channels that matter.
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+## Extra Tips for Heavy Users
+If you follow thousands of accounts, alerts may feel endless. Use lists, mute conversations that become noisy and turn off recommendation alerts. Use bookmarks for later reading. Check the settings after every major update. If you travel, test alerts on the new network and time zone. Heavy users benefit most from a short, written settings checklist that they can repeat on a new phone in minutes.
+## Security Reminders
+Do not share your login with third party tools that promise better alerts. Use two factor authentication, review connected apps and remove those you do not use. A hacked account can change notification settings, so check them when you recover access.
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+## Frequently Seen Fake Features
+Be wary of claims such as ghost viewers, secret admirers, top stalkers, visitor history, profile spy, unblock any account or see private posts. None of these exist as official features. Scammers rename them over time, but the pattern is the same: a promise of hidden information in exchange for your login, a payment or a survey. Treat any such offer as a red flag, and report it.
+## When Someone Seems to Know Too Much
+If a person appears to know details from your account, remember that public posts, tagged photos, shared friends and old stories all leave clues. Review your public information, remove old tags and limit who can see your followers list. People may also learn things from mutual friends. Adjust privacy settings, and talk to a trusted adult or support service if you feel unsafe.
+## Using Insights Responsibly
+Insights are for understanding trends, not tracking people. Use them to plan content, not to guess who is watching. Respect others' privacy, and avoid sharing screenshots of audience data that includes personal details. If you work for a brand, document how you use data and follow local privacy rules.
+=== social/discord-wont-open-update-failed-stuck-on-starting-update-loop-fix-windows-mac-cache-reinstall
+## Quick Summary Table
+| Step | Action | Safe to skip |
+| 1 | Test web version | No |
+| 2 | End processes, restart | No |
+| 3 | Rename cache folders | No |
+| 4 | Allow in firewall and antivirus | Only if no security tool |
+| 5 | Check proxy, VPN, date | No |
+| 6 | Clean reinstall | After steps 1 to 5 |
+## When to Contact Support
+If the problem continues on a clean install, other networks and another user account, contact Discord support with your Windows version, the exact error message and the steps you tried. Include screenshots of the error and the log files if requested. Support can check account level issues, and they can tell you whether a wider outage is happening.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+## Summary Table of Fixes
+| Problem | Fix |
+| Bell on Personalized | Set to All |
+| Digest on | Turn off |
+| Permission off | Allow in phone settings |
+| Battery limited | Set unrestricted |
+| Wrong account | Switch account |
+| Feed missing items | Refresh, check filters |
+## Reminder for Creators and Viewers
+Alerts help only when both sides set things up. Creators should upload consistently and remind viewers about the bell. Viewers should review settings after updates and keep a backup routine for important channels.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+## Check After Every Update
+Open YouTube settings after each major app or phone update, confirm the bell and digest options and send a test. Small resets are common and easy to fix once you know where to look, which saves you from missing the videos you care about.
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+## Troubleshooting Table by Symptom
+| Symptom | Check first | Then |
+| No alerts at all | Phone permission | Push settings in X |
+| Only some alerts | Filters and muted words | Quality filter |
+| Alerts only in app | Battery and data limits | Background refresh |
+| Late alerts | Network and power saving | Try another network |
+| Missing replies | Hidden replies, blocked accounts | Account restrictions |
+| Stopped after update | Settings reset | Log out, log in, allow again |
+## Worked Example: A Student Who Missed Exam Updates
+Meera follows her university account for exam notices. After a phone update, alerts stopped. She checks the bell for the university account, which is still on, then sees that Notifications for X were reset in phone settings. She allows them, removes battery limits and asks a friend to mention her. The alert arrives instantly. She also adds the university account to a list as a backup. Small checks restored a useful service, and the list keeps notices visible even when alerts fail again.
+## Keeping a Settings Backup
+Take screenshots of your notification settings and filters once everything works. After an update or a new phone, compare the screens to restore your preferences. This takes five minutes and saves a long search later.
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+## Short Safety Script for Messages
+If a message offers to show your visitors, reply with nothing, block the sender and report it. If a friend sends such a link, tell them their account may be compromised. Never scan unknown QR codes or enter codes sent to your phone on unknown pages. Real support will not ask for your password, and real tools live inside the official app and settings.
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+## Last Check
+Test once more with a fresh upload and keep notes on what worked.
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+## Last Check
+Send a test mention again and confirm that the alert arrives within a minute on both networks.
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+## Last Check
+Review your login activity and connected apps one final time, and confirm that two factor authentication is active.

@@ -1,0 +1,231 @@
+=== how-to/how-to-fix-samsung-tv-wont-turn-on-red-light-blinking-standby-power-cycle-remote-hdmi-cec-reset-guide
+title: How to Fix Samsung TV Won't Turn On: Red Standby Light, Blinking Light, Clicking Sound, Power Cycle, Remote, HDMI CEC and Reset Steps
+mt: Fix Samsung TV Won't Turn On: Red Light and Power Cycle Steps
+md: Fix a Samsung TV that won't turn on: red standby light, blinking light, remote, power cycle, HDMI CEC, surge checks, software reset and when to call service.
+kw: samsung tv wont turn on, samsung tv red light blinking, tv standby light, tv power cycle, hdmi cec tv on, samsung tv clicking sound, tv remote not working
+tags: Samsung TV; Power; Standby Light; HDMI CEC; Remote; Fix
+alt: Four-stage TV fix from checking power and remote to power cycling, disconnecting devices and deciding on service
+badge: TV WON'T TURN ON
+t1: Fix Samsung TV
+t2: Won't Turn On
+s1: Check power and remote, power cycle, unplug devices and know when to call
+s2: service.
+card: Power|Outlet|Strip|Cable|Surge
+card: Remote|Batteries|Button|IR|Pair
+card: Reset|Cycle|HDMI|Update|Service
+dt: Wake a TV That Will Not Start
+dsub: Check power and the remote, power cycle, disconnect devices and decide when to call service
+step: 1. Power|Test the outlet and|try the TV button|Power
+step: 2. Remote|Replace batteries and|test the remote|Remote
+step: 3. Cycle|Unplug and hold the|power button|Cycle
+step: 4. Devices|Remove HDMI devices|and test again|Devices
+take: Most TVs that will not start have a power, remote or stuck standby problem that a power cycle fixes, while blinking patterns and clicking may point to hardware faults.
+desc: A Samsung TV that stays dark with a red standby light or a blinking light can be caused by a bad outlet, a weak remote, a stuck standby state, connected devices or an internal power fault. This guide explains how to check power and cables, test the TV button and remote, perform a safe power cycle, disconnect HDMI devices and turn off automatic features, check surge protectors, understand blinking and clicking signs, try a software reset, and know when to contact service or warranty support.
+exc: TV not responding? This article explains checking outlets and cables, the TV button and remote, power cycling, disconnecting HDMI devices and automatic features, surge protector checks, what blinking lights and clicks may mean, software reset steps and when to contact service or use your warranty.
+---
+To **fix a Samsung TV that will not turn on**, **test the outlet and cable**, try the **power button on the TV**, **replace remote batteries**, **unplug the TV for a few minutes and hold the power button** to drain stored power, **disconnect HDMI and USB devices**, check the **surge protector**, then try a **software reset** if the TV powers on briefly. **Blinking lights and clicking** may mean a **power board fault**, so contact **service** if basic steps fail.
+## Common Signs
+| Sign | Possible meaning |
+| Red light, no picture | Standby, power or panel issue |
+| Blinking light | Fault code or power problem |
+| Clicking sound | Power board or surge issue |
+## Step 1: Check Power
+Test the outlet with another device.
+## Step 2: Test the TV Button
+If the button works, the remote is the issue.
+!fig Power, remote, cycle and devices.
+## Step 3: Replace Remote Batteries
+Test with a phone camera for infrared light.
+## Step 4: Power Cycle
+Unplug, hold the button and wait.
+## Step 5: Disconnect Devices
+Remove HDMI devices. See [[how-to:how-to-fix-audio-video-sync-delay-bluetooth-tv-soundbar-lip-sync|soundbar and sync fixes]].
+## Step 6: Check HDMI CEC
+Turn off auto power features. See [[how-to:how-to-fix-hdmi-no-signal-black-screen-refresh-rate-edid-handshake|HDMI signal fixes]].
+## Step 7: Network and Updates
+See [[how-to:fix-smart-tv-wifi-slow-buffering-dns-5ghz-ethernet-usb-adapter|smart TV network fixes]].
+## Step 8: Service
+Contact support if the TV clicks or blinks.
+## Common Mistakes
+Opening the TV and using wrong adapters.
+## Quick Checklist
+Power, remote, cycle, devices and service.
+???
+Why is my Samsung TV red light on but not turning on? :: It may be in standby with a stuck state, a remote problem or a power board fault.
+What does a blinking light mean? :: It can indicate a fault code or power issue, so note the pattern and contact support.
+Does unplugging the TV help? :: Yes, a power cycle can clear a stuck standby state.
+Can HDMI devices stop a TV from starting? :: Sometimes, so unplug them for a test.
+Is clicking sound serious? :: It can point to a power board problem and needs service.
+Should I open the TV myself? :: No. It is unsafe and may void the warranty.
+
+=== how-to/how-to-fix-slow-file-copy-to-usb-drive-windows-11-usb-3-speed-write-cache-exfat-allocation-unit-size
+title: How to Fix Slow File Copy to USB Drive on Windows 11: USB 3 Speed, Write Cache, exFAT, Allocation Unit Size, Ports, Cables and Fake Capacity Checks
+mt: Fix Slow File Copy to USB Drive on Windows 11: Speed Checks
+md: Fix slow USB copy on Windows 11: USB 3 ports and cables, write cache, file system, allocation unit size, antivirus scans, drive health and fake capacity.
+kw: slow usb copy windows 11, usb 3 speed fix, usb write cache, exfat vs ntfs usb, usb allocation unit size, fake usb capacity, usb drive slow transfer
+tags: USB Drive; File Copy; Windows 11; exFAT; Performance; Storage
+alt: Four-stage USB speed fix from checking the port and cable to the file system, write policy and drive health tests
+badge: SLOW USB COPY FIX
+t1: Fix Slow USB
+t2: File Copy
+s1: Check the port and cable, file system and write policy, then test the drive
+s2: itself.
+card: Port|USB 3|Cable|Hub|Front panel
+card: Format|exFAT|NTFS|Unit size|Cluster
+card: Drive|Health|Heat|Fake|Test
+dt: Find the USB Bottleneck
+dsub: Check the port and cable, review the file system and write policy and test the drive's real speed
+step: 1. Port|Use a blue USB 3 port|and a good cable|Port
+step: 2. Format|Check file system and|allocation unit size|Format
+step: 3. Policy|Choose better performance|and avoid scans|Policy
+step: 4. Test|Test speed and check for|fake capacity|Test
+take: Slow USB copies usually come from the port, cable, file system, small file overhead or the drive itself, so test each step before buying a new drive.
+desc: Copying files to a USB drive can slow to a crawl because of the wrong port, a poor cable or hub, a file system or cluster size that does not suit your files, write policy settings, antivirus scanning, heat, a failing drive or even fake capacity. This guide explains how to check USB speed standards, how to find the right port, how to choose exFAT or NTFS, how to check allocation unit size, how to change write policy safely, how to test real speed, and when to replace the drive.
+exc: Slow USB transfers waste time. This article explains USB standards, ports and cables, file systems and cluster size, write policy, antivirus and indexing, small file overhead, heat, drive health and fake capacity checks, and how to test real speed and decide on replacement.
+---
+To **fix slow file copy to a USB drive on Windows 11**, **use a USB 3 port and a good cable**, avoid **hubs and front panel ports** for tests, check the **file system and allocation unit size**, choose **better performance write policy** with safe removal, **pause heavy antivirus scans**, **copy large files instead of many small files**, **test the drive's real speed** and check for **fake capacity**. A **worn or overheated drive** may need **replacement**.
+## Speed Limits
+| Cause | Effect |
+| USB 2 port | Very slow |
+| Many small files | Overhead |
+| Cheap flash | Low write speed |
+## Step 1: Use the Right Port
+Use a USB 3 port. See [[how-to:fix-usb-ports-not-working-windows-11|USB port fixes]].
+## Step 2: Check the Cable and Hub
+Test directly on the computer.
+!fig Port, format, policy and test.
+## Step 3: Choose a File System
+Use exFAT or NTFS. See [[how-to:mount-ntfs-ext4-exfat-drives-across-windows-mac-linux-safely|cross platform file systems]].
+## Step 4: Check Unit Size
+Match the cluster size to your files.
+## Step 5: Write Policy
+Use better performance and remove safely.
+## Step 6: Check Drive Health
+See [[how-to:check-ssd-hard-drive-failing-backup-before-data-loss|drive health checks]].
+## Step 7: Fake Capacity
+Test with a capacity tool.
+## Common Mistakes
+Pulling the drive out without ejecting.
+## Quick Checklist
+Port, cable, format, policy and test.
+???
+Why is my USB copy so slow? :: A USB 2 port, a poor cable, many small files, a slow drive or scanning can cause it.
+Is exFAT faster than NTFS? :: Not always, but exFAT is simple and works across systems.
+What is write cache on USB? :: A setting that speeds writes but needs safe removal.
+Can a fake drive be slow? :: Yes, fake capacity drives often fail and slow down.
+Does a hub slow transfers? :: It can, especially cheap or overloaded hubs.
+Should I copy a zip instead? :: Yes, one large file is often faster than thousands of small ones.
+
+=== how-to/how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated-space-recovery-partition-disk-management
+title: How to Fix Can't Extend C Drive on Windows 11: Extend Volume Greyed Out, Unallocated Space, Recovery Partition in the Way and Safe Resize Steps
+mt: Fix Can't Extend C Drive on Windows 11: Extend Volume Greyed Out
+md: Fix Extend Volume greyed out for the C drive on Windows 11: unallocated space, recovery partition, adjacent space, backups and safe resize tools.
+kw: extend volume greyed out, cant extend c drive, windows 11 disk management, unallocated space not adjacent, recovery partition in the way, resize partition windows, extend c drive safely
+tags: Disk Management; C Drive; Partition; Extend Volume; Windows 11; Storage
+alt: Four-stage partition fix from backing up and checking layout to freeing adjacent space and extending the C drive
+badge: EXTEND C DRIVE FIX
+t1: Fix Can't Extend
+t2: C Drive
+s1: Back up, read the disk layout, free adjacent space and extend the volume
+s2: safely.
+card: Layout|Disk map|Adjacent|Recovery|Unallocated
+card: Prepare|Backup|Delete|Shrink|Image
+card: Extend|Wizard|Tools|Check|Reboot
+dt: Add Space to the C Drive
+dsub: Back up, read the disk map, free space next to C and extend with Disk Management or a trusted tool
+step: 1. Backup|Back up important data|and note the layout|Backup
+step: 2. Map|Open Disk Management and|find unallocated space|Map
+step: 3. Free|Make space adjacent to|the C drive|Adjacent
+step: 4. Extend|Use Extend Volume or a|trusted tool|Extend
+take: Windows can extend a volume only into unallocated space directly to its right, so the fix is to free or move space next to C, with a backup first.
+desc: Many people see Extend Volume greyed out for the C drive after shrinking another partition or upgrading a disk, because Windows needs unallocated space directly after the volume. This guide explains disk layout, why a recovery partition or another volume can block expansion, how to back up safely, how to read Disk Management, how to delete or shrink the right volumes, how to use trusted partition tools when needed, what to check on dynamic disks and BitLocker and how to verify the result.
+exc: Extend Volume greyed out? This article explains disk layout, adjacent space rules, recovery partitions, backups, Disk Management steps, deleting or shrinking volumes, trusted partition tools, BitLocker and dynamic disk cautions and how to verify the result without losing data.
+---
+To **fix Can't extend C drive**, **back up your data**, open **Disk Management** and look at the **disk map**. Windows can extend the C drive only into **unallocated space directly to its right**. If a **recovery partition or another volume sits in the way**, **move data and delete or shrink the right volume** or use a **trusted partition tool**. Check **BitLocker, dynamic disk and RAID settings** first. **Verify the result** and keep the **recovery partition** unless you understand it.
+## Why Extend Is Greyed Out
+| Cause | What to do |
+| No unallocated space | Shrink or delete another volume |
+| Space not adjacent | Move or delete the blocking volume |
+| Recovery partition | Be careful, use a tool if needed |
+## Step 1: Back Up First
+Back up data. See [[how-to:clone-nvme-ssd-to-larger-drive-without-reinstalling-windows|disk cloning]].
+## Step 2: Read the Disk Map
+Open Disk Management and read the layout.
+!fig Backup, map, free and extend.
+## Step 3: Free Adjacent Space
+Delete or shrink the volume next to C. See [[how-to:free-up-c-drive-winsxs-hibernation-windows-old-cleanly|free up C drive space]].
+## Step 4: Extend
+Use Extend Volume.
+## Step 5: BitLocker and Special Disks
+See [[how-to:decrypt-bitlocker-drive-recover-lost-recovery-key|BitLocker recovery]].
+## Step 6: Use a Trusted Tool
+See [[apps:best-free-disk-partition-manager-tools-windows-linux|partition manager tools]].
+## Common Mistakes
+Deleting the wrong partition.
+## Quick Checklist
+Backup, map, adjacent, extend and verify.
+???
+Why is Extend Volume greyed out? :: There may be no unallocated space directly after the C drive.
+Can I extend into space on the left? :: Not with the built in tool.
+Is the recovery partition safe to delete? :: Only if you understand it and have a recovery option.
+Do I need a backup first? :: Yes, partition changes can cause data loss.
+Can I use a tool to move space? :: Trusted partition tools can move partitions, but back up first.
+What about BitLocker? :: Check status and keep the recovery key before changes.
+
+=== how-to/how-to-fix-word-document-locked-for-editing-by-another-user-read-only-protected-view-file-in-use-owner-file-windows
+title: How to Fix Word Document Locked for Editing by Another User: Read Only, Protected View, File in Use, Owner File, OneDrive and Network Share Fixes
+mt: Fix Word Document Locked for Editing: Read Only and In Use
+md: Fix a Word document locked for editing by another user: file in use, read only mode, Protected View, owner file, OneDrive sync, permissions and recovery.
+kw: word document locked for editing, word file in use, word read only fix, protected view word, delete owner file word, onedrive word locked, network share word lock
+tags: Microsoft Word; File Locked; Read Only; Protected View; OneDrive; Windows
+alt: Four-stage Word lock fix from checking who has the file open to closing processes, removing the owner file and saving a copy
+badge: WORD FILE LOCKED FIX
+t1: Fix Word Document
+t2: Locked for Editing
+s1: Find who has it open, close processes, check read only and sync and save a
+s2: copy.
+card: Open|Other user|Process|Preview|Sync
+card: Mode|Read only|Protected|Blocked|Attributes
+card: Fix|Owner file|Copy|Permissions|Recover
+dt: Unlock and Save Your Work
+dsub: Find who has the file open, close processes, check read only and sync, then save a copy if needed
+step: 1. Find|Check who or what has|the file open|Find
+step: 2. Close|End Word processes and|preview panes|Close
+step: 3. Check|Check read only, Protected|View and sync|Check
+step: 4. Save|Save a copy and replace|the original safely|Save
+take: Word locks a file when another process, user or sync client has it open, so find the holder before deleting anything and save a copy to protect your work.
+desc: When Word says a document is locked for editing by another user, it may be a real colleague, a stuck Word process, a preview pane, a sync client or a leftover owner file. This guide explains how Word locks files, how to find who has the document open, how to close processes safely, how to check read only and Protected View, how to deal with OneDrive and network shares, how owner files work, how permissions and attributes matter and how to save and recover your work without losing changes.
+exc: Word says someone else is editing? This article explains how Word locks files, how to find who or what holds the lock, how to close processes, check read only mode and Protected View, handle OneDrive and network share locks, remove leftover owner files safely and save a copy so you do not lose work.
+---
+To **fix a Word document locked for editing by another user**, **save a copy of your changes first**, **find who has the file open** on a shared drive or in the cloud, **close Word and Explorer preview panes**, check **read only mode and Protected View**, check **OneDrive or network sync status**, and remove a **leftover owner file** only if no one has the document open. Check **file permissions and attributes** if the file stays **read only**.
+## Why Word Locks Files
+| Cause | Sign |
+| Another user | Name shown in message |
+| Stuck process | Your own name appears |
+| Sync client | File in use |
+## Step 1: Save a Copy
+Use Save As to protect your changes.
+## Step 2: Find the Holder
+Check the name shown in the message.
+!fig Find, close, check and save.
+## Step 3: Close Processes
+Close Word and the preview pane. See [[how-to:fix-file-explorer-slow-not-responding-windows-11|File Explorer fixes]].
+## Step 4: Check Read Only and Protected View
+Enable editing only for trusted files.
+## Step 5: Cloud and Network Sync
+See [[how-to:how-to-fix-onedrive-not-syncing-windows-11|OneDrive sync fixes]].
+## Step 6: Owner File
+Remove only when safe. See [[how-to:recover-unsaved-or-overwritten-word-excel-files-windows|recover unsaved Word files]].
+## Step 7: Permissions
+Check file permissions and attributes.
+## Common Mistakes
+Deleting files others are using.
+## Quick Checklist
+Save copy, find holder, close, check and recover.
+???
+Why does Word say the document is locked? :: Another user, a stuck process or a sync client may have the file open.
+How do I find who has it open? :: The message often shows the name, or you can check shared folder tools.
+What is an owner file? :: A hidden file that marks a document as open.
+Can I delete the owner file? :: Only when no one has the document open.
+Why is the file read only? :: It may have a read only attribute, Protected View or permission limits.
+How do I avoid losing my changes? :: Save a copy with a new name first.

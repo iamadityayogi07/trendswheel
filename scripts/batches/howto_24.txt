@@ -1,0 +1,223 @@
+=== how-to/how-to-fix-microsoft-account-locked-suspicious-sign-in-activity-unlock-recover-security-code-verify-identity-guide
+title: How to Fix Microsoft Account Locked or Suspicious Sign-In Activity: Unlock, Security Codes, Recovery Form, Verify Identity and Secure the Account Again
+mt: Fix Microsoft Account Locked: Suspicious Sign-In and Unlock Steps
+md: Fix a locked Microsoft account or suspicious sign-in alert: unlock steps, security codes, recovery form, review activity, passkeys and two step checks.
+kw: microsoft account locked, suspicious sign in microsoft, unlock microsoft account, microsoft account recovery form, microsoft security code not received, microsoft passkey, microsoft two step verification
+tags: Microsoft Account; Account Recovery; Security; Two Step Verification; Passkey; Sign-In
+alt: Four-stage Microsoft account recovery from checking the alert and unlocking to recovery form and securing the account
+badge: ACCOUNT LOCKED FIX
+t1: Fix Microsoft Account
+t2: Locked or Suspicious
+s1: Check the alert, unlock with a code, use the recovery form and secure the
+s2: account.
+card: Check|Alert|Real mail|Site|Device
+card: Unlock|Code|Alternate|Form|Wait
+card: Secure|Activity|Passkey|2-step|Apps
+dt: Unlock and Secure the Account
+dsub: Verify the alert is real, unlock with a code, use the recovery form if needed and harden the account
+step: 1. Verify|Check the alert came from|the official site|Verify
+step: 2. Unlock|Use a security code or|alternate method|Unlock
+step: 3. Recover|Use the recovery form if|codes are not available|Recover
+step: 4. Secure|Review activity and add|a passkey|Secure
+take: Start from the official sign-in page, not from emails, unlock with a code or the recovery form, then review activity and strengthen security.
+desc: A locked Microsoft account or a suspicious sign-in alert can cut you off from email, files, Windows, Office and subscriptions. This guide explains why accounts get locked, how to tell real alerts from phishing, how to unlock with a security code or alternate contact, how the account recovery form works, what to do if codes do not arrive, how to review recent activity, how to remove unknown devices and apps, and how to add passkeys and two step verification so that the account stays safe.
+exc: Locked out of Microsoft services? This article explains why accounts lock, how to spot phishing alerts, unlocking with security codes, using the recovery form, fixing missing codes, reviewing activity and devices, adding passkeys and two step verification and building a safer recovery setup for later.
+---
+To **fix a locked Microsoft account or suspicious sign-in alert**, **open the official sign-in page yourself**, choose **unlock or forgot password**, **verify with a security code** sent to an **alternate email or phone**, use the **account recovery form** if codes fail, then **review recent activity**, **sign out unknown devices**, **change the password** and add a **passkey and two step verification**. **Never click links in alerts** that ask for passwords or codes.
+## Why Accounts Lock
+| Cause | Sign |
+| Unusual sign-in | Alert email |
+| Too many wrong passwords | Temporary lock |
+| Suspected abuse | Account suspended |
+## Step 1: Check the Alert
+Open the official site yourself. See [[how-to:how-to-spot-phishing-email-avoid-scams-2026|spot phishing emails]].
+## Step 2: Unlock With a Code
+Use the alternate contact.
+!fig Verify, unlock, recover and secure.
+## Step 3: Use the Recovery Form
+Provide details you know. See [[how-to:reset-forgotten-windows-11-password-local-microsoft-account|reset Windows account passwords]].
+## Step 4: Review Activity
+Sign out unknown devices.
+## Step 5: Add Passkeys and Two Step
+See [[how-to:two-factor-authentication-2fa-explained-secure-accounts-2026|two factor authentication explained]].
+## Step 6: Check Mail Rules
+See [[how-to:google-account-security-checklist-2026|account security checklist]].
+## Common Mistakes
+Using links in alerts.
+## Quick Checklist
+Official site, code, form, review and secure.
+???
+Why was my Microsoft account locked? :: Unusual sign-ins, many wrong passwords or suspected abuse can trigger a lock.
+Is the alert email real? :: Check by opening the official site yourself, not by clicking the email.
+What if I do not receive the code? :: Try another method, check spam and use the recovery form.
+What is the recovery form? :: A form where you give details so that support can verify you.
+Should I add a passkey? :: Yes, passkeys resist phishing.
+Do I need two step verification? :: It greatly reduces the risk of takeover.
+
+=== how-to/how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address-router-dns-reset-network-settings
+title: How to Fix iPhone Wi-Fi Keeps Disconnecting or Dropping: Private Wi-Fi Address, Router Bands, DNS, Wi-Fi Assist, Network Reset and Router Settings
+mt: Fix iPhone Wi-Fi Keeps Disconnecting: Private Address and Router
+md: Fix iPhone Wi-Fi that keeps disconnecting: private Wi-Fi address, forget network, router bands, DNS, Wi-Fi Assist, VPN, network reset and iOS updates.
+kw: iphone wifi keeps disconnecting, iphone wifi drops, private wifi address iphone, iphone network settings reset, wifi assist iphone, iphone wifi router settings, ios wifi problems
+tags: iPhone; Wi-Fi; iOS; Router; DNS; Network Reset
+alt: Four-stage iPhone Wi-Fi fix from toggling and forgetting the network to router settings, DNS and network reset
+badge: IPHONE WI-FI FIX
+t1: Fix iPhone Wi-Fi
+t2: Keeps Disconnecting
+s1: Forget the network, change the private address, check the router and reset
+s2: network settings.
+card: Phone|Forget|Private|Update|Restart
+card: Router|Band|Security|Channel|Firmware
+card: Reset|DNS|VPN|Network|Backup
+dt: Stop iPhone Wi-Fi Drops
+dsub: Forget the network, change the private address, tune router settings and reset network settings if needed
+step: 1. Phone|Restart, update iOS and|forget the network|Phone
+step: 2. Address|Turn off private address|for this network|Address
+step: 3. Router|Check band, security and|channel settings|Router
+step: 4. Reset|Reset network settings as|a last step|Reset
+take: Wi-Fi drops are usually caused by network memory, private address behaviour or router settings, so change one setting at a time.
+desc: An iPhone that keeps losing Wi-Fi can interrupt calls, streaming and downloads. Causes include a corrupted network profile, private Wi-Fi address behaviour on some routers, weak signal or crowded channels, mixed security settings, DNS trouble, VPN or content filters, Wi-Fi Assist switching to mobile data and old software. This guide explains how to restart and update, forget networks, adjust the private address, tune router bands, security and channels, check DNS, VPN and apps, and reset network settings safely.
+exc: iPhone Wi-Fi dropping? This article explains restarts and updates, forgetting networks, private Wi-Fi address behaviour, router bands, security and channel settings, DNS, VPN and Wi-Fi Assist, network reset steps and when to test another network or contact support for hardware faults.
+---
+To **fix iPhone Wi-Fi that keeps disconnecting**, **restart and update iOS**, **forget the network and rejoin**, turn off **private Wi-Fi address** for that network, check the **router band, channel and security mode**, **restart or update the router**, test **DNS**, turn off **VPN and content filters** for a test, review **Wi-Fi Assist** and use **Reset Network Settings** as a last step. **Test on another network** to find out if the **phone or router** is at fault.
+## Common Causes
+| Cause | Sign |
+| Corrupt profile | One network only |
+| Router settings | Many devices drop |
+| Hardware | All networks fail |
+## Step 1: Restart and Update
+Update iOS and restart.
+## Step 2: Forget and Rejoin
+Forget the network and join again.
+!fig Phone, address, router and reset.
+## Step 3: Private Wi-Fi Address
+Turn it off for trusted home networks. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi stability fixes]].
+## Step 4: Router Settings
+Check bands and security. See [[how-to:how-to-secure-home-wifi-router-guest-iot-vlan-isolation-firewall|router security settings]].
+## Step 5: DNS
+See [[how-to:how-to-fix-dns-probe-finished-nxdomain-chrome|DNS error fixes]].
+## Step 6: Reset Network Settings
+Back up first. See [[how-to:how-to-fix-iphone-storage-system-data-bloated-clear-cache|iPhone storage and system fixes]].
+## Common Mistakes
+Resetting before testing.
+## Quick Checklist
+Update, forget, address, router and reset.
+???
+Why does my iPhone Wi-Fi keep disconnecting? :: Network profile problems, private address behaviour, router settings or weak signals are common causes.
+What is private Wi-Fi address? :: A random address used per network, which some routers handle poorly.
+Will resetting network settings erase photos? :: No, but it removes saved networks and VPN settings.
+Should I use Wi-Fi Assist? :: It switches to mobile data on weak Wi-Fi, so check data limits.
+Can the router be the problem? :: Yes, test other devices and another network.
+Do I need to update the router? :: Updating firmware can fix drops.
+
+=== how-to/how-to-fix-onenote-not-syncing-windows-11-sync-pending-notebook-error-0xe0000024-cache-sign-in-onedrive
+title: How to Fix OneNote Not Syncing on Windows 11: Sync Pending, Notebook Errors, Cache, Sign-In, OneDrive Storage and Section Conflict Fixes
+mt: Fix OneNote Not Syncing on Windows 11: Sync Pending and Errors
+md: Fix OneNote not syncing on Windows 11: sync pending, notebook errors, sign in, OneDrive storage, cache reset, section conflicts and safe backup steps.
+kw: onenote not syncing, onenote sync pending, onenote error, onenote cache fix, onenote notebook conflict, onedrive storage onenote, onenote windows 11
+tags: OneNote; Sync; OneDrive; Windows 11; Notebook; Microsoft 365
+alt: Four-stage OneNote sync fix from checking status and sign-in to storage, cache and conflict resolution
+badge: ONENOTE SYNC FIX
+t1: Fix OneNote
+t2: Not Syncing
+s1: Check sync status and sign-in, free storage, reset the cache and resolve
+s2: conflicts.
+card: Status|Sync now|Errors|Sign-in|Network
+card: Storage|OneDrive|Quota|Files|Size
+card: Repair|Cache|Update|Conflict|Backup
+dt: Get OneNote Syncing Again
+dsub: Check status and sign-in, make sure storage is free, clear the cache and resolve section conflicts
+step: 1. Status|Check sync status and|sign in again|Status
+step: 2. Storage|Free OneDrive storage|and shrink big notebooks|Storage
+step: 3. Cache|Close notebooks and|rebuild the cache|Cache
+step: 4. Merge|Resolve conflicts and|keep a backup|Merge
+take: OneNote sync problems usually come from sign-in, storage, a stale cache or conflicting copies, so protect a backup and fix them in that order.
+desc: OneNote on Windows 11 can show sync pending, red warning icons or notebook errors when sign-in tokens expire, OneDrive storage is full, the cache is damaged, notebooks grow too large or two devices edit the same section. This guide explains how to read sync status, sign in again, free storage, reduce notebook size, close and reopen notebooks, rebuild the cache, update the app, resolve conflicts, export a backup, and keep notes safe across devices.
+exc: OneNote stuck on sync? This article explains reading sync status, sign in fixes, OneDrive storage, large notebooks, cache rebuilding, app updates, section conflicts, backups and exports, and habits that keep notes safe across phones and PCs without losing work.
+---
+To **fix OneNote not syncing on Windows 11**, **check the sync status** and press **Sync Now**, **sign out and in again**, make sure **OneDrive has storage space**, **close and reopen the notebook**, **update the app**, **rebuild the cache** if sections show errors, **resolve conflict copies** and **export a backup** before bigger fixes. **Large notebooks** and **weak networks** can also cause **sync pending** messages.
+## Common Sync Problems
+| Problem | Likely cause |
+| Sync pending | Network or sign-in |
+| Red warning | Storage or conflict |
+| Section error | Cache or size |
+## Step 1: Check Sync Status
+Right click the notebook for status.
+## Step 2: Sign In Again
+Sign out and sign in. See [[how-to:how-to-fix-onedrive-not-syncing-windows-11|OneDrive sync fixes]].
+!fig Status, storage, cache and merge.
+## Step 3: Free Storage
+Check quota. See [[how-to:how-to-free-up-google-account-storage-gmail-drive-photos-15gb|storage cleanup]].
+## Step 4: Rebuild the Cache
+Close notebooks and reopen.
+## Step 5: Resolve Conflicts
+Merge copies by hand.
+## Step 6: Back Up
+Export important sections. See [[how-to:recover-unsaved-or-overwritten-word-excel-files-windows|recover unsaved Office files]].
+## Common Mistakes
+Deleting notebooks before backup.
+## Quick Checklist
+Status, sign-in, storage, cache and backup.
+???
+Why is OneNote stuck on sync pending? :: Sign-in, network, storage or a large notebook may be the cause.
+Will I lose notes if I reset the cache? :: Not if the notebook is synced, but back up first.
+How do I fix conflicts? :: Open the conflict copy and merge the content by hand.
+Does OneDrive storage matter? :: Yes, a full quota blocks syncing.
+Should I use the Store or desktop version? :: Use the supported current version and keep it updated.
+Can I export a notebook? :: Yes, export sections to a file as a backup.
+
+=== how-to/how-to-fix-gmail-emails-going-to-spam-sender-reputation-spf-dkim-dmarc-filters-whitelist-inbox-placement
+title: How to Fix Gmail Emails Going to Spam: Sender Checks, SPF, DKIM, DMARC, Filters, Safe Sender Steps and Inbox Placement for Senders and Recipients
+mt: Fix Gmail Emails Going to Spam: SPF, DKIM, DMARC and Filters
+md: Fix Gmail emails going to spam: recipient filters, safe sender steps, SPF, DKIM and DMARC for senders, content checks, testing and inbox placement.
+kw: gmail emails going to spam, gmail spam filter fix, spf dkim dmarc gmail, not spam gmail, email deliverability, gmail inbox placement, gmail filter safe sender
+tags: Gmail; Spam; SPF; DKIM; DMARC; Email Deliverability
+alt: Four-stage Gmail spam fix from recipient filters and safe sender steps to sender authentication and reputation checks
+badge: GMAIL SPAM FIX
+t1: Fix Gmail Emails
+t2: Going to Spam
+s1: Mark not spam, add filters, authenticate the sender and improve content and
+s2: reputation.
+card: Receive|Not spam|Filter|Contacts|Labels
+card: Send|SPF|DKIM|DMARC|Domain
+card: Improve|Content|Links|Volume|Test
+dt: Get Mail Into the Inbox
+dsub: Teach Gmail what is safe, authenticate the sender domain and improve content and sending habits
+step: 1. Mark|Report not spam and|add a filter|Mark
+step: 2. Auth|Set up SPF, DKIM and|DMARC records|Auth
+step: 3. Content|Fix links, wording and|attachments|Content
+step: 4. Test|Send small batches and|check headers|Test
+take: Recipients can fix spam placement with filters, while senders need proper authentication, clean content and steady sending habits.
+desc: Important emails landing in Gmail spam can cost jobs, orders and trust. Whether you receive messages that should be in the inbox or send emails that go to spam, the causes differ. This guide explains how Gmail decides, how recipients can mark messages not spam and create filters, how senders set up SPF, DKIM and DMARC, how to fix content, links and attachment problems, how reputation and volume matter, how to read headers, test deliveries and recover when a domain has been flagged.
+exc: Emails stuck in the spam folder? This article explains how Gmail decides, recipient steps such as not spam and filters, sender steps such as SPF, DKIM and DMARC, content and link checks, reputation and volume, reading headers, testing and recovery after a domain is flagged.
+---
+To **fix Gmail emails going to spam**, **recipients** should open the message and choose **not spam**, **add the sender to contacts** and **create a filter that never sends it to spam**. **Senders** should set up **SPF, DKIM and DMARC** for the domain, avoid **spammy content and broken links**, **warm up volume slowly**, keep **complaint rates low**, and **test with headers** to confirm that **authentication passes**.
+## Why Mail Goes to Spam
+| Cause | Who fixes |
+| Failed authentication | Sender |
+| Spammy content | Sender |
+| Past spam reports | Recipient or sender |
+## Step 1: Mark Not Spam
+Choose not spam and add a filter.
+## Step 2: Add Contacts
+Save the sender in contacts.
+!fig Mark, authenticate, content and test.
+## Step 3: SPF, DKIM and DMARC
+Set the records. See [[how-to:how-to-set-up-custom-domain-email-spf-dkim-dmarc-cloudflare-free|custom domain email setup]].
+## Step 4: Check Headers
+See [[how-to:how-to-verify-email-headers-spf-dkim-spot-spoofed-bank-phishing|email header checks]].
+## Step 5: Content and Reputation
+Use clear subject lines and links.
+## Step 6: Other Mail Problems
+See [[how-to:fix-gmail-not-receiving-emails|Gmail not receiving mail]].
+## Common Mistakes
+Sending large bursts from a new domain.
+## Quick Checklist
+Not spam, filter, records, content and test.
+???
+Why do my emails go to Gmail spam? :: Failed authentication, spammy content, poor reputation or user spam reports can cause it.
+How do I stop good mail going to spam? :: Mark not spam, add contacts and create a filter.
+What are SPF, DKIM and DMARC? :: DNS based checks that prove a sender is allowed to use a domain.
+Can I whitelist a sender? :: Yes, use a filter to never send it to spam.
+How do I check authentication? :: Open the message headers and look for pass results.
+How long does reputation take to improve? :: It can take days to weeks of consistent good sending.

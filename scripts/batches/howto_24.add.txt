@@ -1,0 +1,219 @@
+=== how-to/how-to-fix-microsoft-account-locked-suspicious-sign-in-activity-unlock-recover-security-code-verify-identity-guide
+lead+: A worked example and a table of causes follow below.
+## Worked Example: Locked After a Trip Abroad
+Meera signs in to her Microsoft account from a hotel in another country, and the next morning she sees a message that her account is locked after unusual activity. She does not click the link in the email. Instead, she types the official account address into the browser, chooses the option to unlock, and requests a security code to her backup phone number. She enters the code, sets a new password and signs out of all devices. Then she opens the recent activity page, sees her hotel sign-in listed as hers and a second attempt from an unknown place that failed. She adds a passkey on her phone, turns on two step verification and updates her recovery email. The account is safe, and she knows how to recover it next time. The lock came from travel and an unrelated attack attempt, and she handled both calmly.
+## Real Alerts Versus Phishing
+Scammers send fake alerts that look like official warnings, with urgent wording and a button that opens a copy of the sign-in page. A real alert tells you what happened, but you can always verify it by opening the official site yourself. Check the sender address carefully, but do not trust it alone, since addresses can be faked. Never enter a password or code on a page you reached from an alert. Never share a code with anyone, including people who claim to be support. Microsoft will not ask you to pay to unlock an account. If the alert asks you to call a number, ignore it and use the official support page. See the phishing guide for more examples.
+## Step by Step: Unlock With a Security Code
+Open the official sign-in page in your browser. Enter your account email. If the account is locked, you will see an option to unlock or verify. Choose a method that you still have, such as an alternate email, a phone number or an authenticator app. Wait for the code, check spam folders and enter it carefully. After that, the account may ask you to change the password. Choose a long, unique password, ideally from a password manager. Sign out everywhere if the option is offered. If the code does not arrive, check that your phone has signal, that the email address is spelled correctly and that your mail provider is not delaying messages. Try another method before trying many times, since repeated requests can trigger limits.
+## Step by Step: The Account Recovery Form
+If you cannot use any security info, the recovery form lets you give details that support uses to judge whether you are the owner. Use a device and network that you normally use, because location helps. Provide an email address where you can be reached that is not the locked account. Fill in the details you remember: old passwords, names of folders and email subjects, contacts you wrote to, billing details for subscriptions and the dates you created the account. Be as exact as you can. Guessing wildly does not help. Submit the form once, and wait for the reply. Review the response, and try again with better details if needed. Recovery can take several days, so be patient. Keep notes of what you submitted.
+## What If the Account Was Compromised
+If someone else signed in, change the password, sign out all sessions, remove unknown devices and review security info for added emails or phone numbers that you did not add. Check mail rules and forwarding addresses, which attackers use to read your mail. Review recent purchases and subscriptions, and contact your bank if needed. Check apps and permissions that have access to your data and remove those you do not know. Run a security scan on your devices. Change passwords of other accounts that share the same password or that use this account for recovery. Tell contacts if scam emails were sent from your account.
+## Passkeys, Two Step Verification and Recovery Settings
+A passkey replaces the password with a secure key stored on your device, protected by your fingerprint, face or screen lock, and it resists phishing because it only works on the real site. Add a passkey on your main phone and keep a backup method. Turn on two step verification, using an authenticator app or security key where possible, and keep a printed copy of recovery codes in a safe place. Keep at least two recovery methods that are up to date, such as an alternate email and a phone number. Review them every few months, and remove old numbers. Use a different email for recovery that has its own strong protection.
+## Windows, Office and Subscriptions
+A locked account can affect Windows sign-in, Office apps, OneDrive and Xbox. Local data stays on your device, but cloud files may be unavailable. If you sign in to Windows with the account, you may need a local administrator account or the previous password to get in. After unlocking, sign in again in apps and check that subscriptions are active. For work or school accounts, ask the administrator, since the rules are different. Keep your important files backed up in more than one place, so that a lock does not block access to them.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| No code arrives | Wrong contact or filter | Try another method, check spam |
+| Account says locked again | Compromised or unusual use | Change password, check devices |
+| Recovery form rejected | Details not accurate | Add more detail, retry later |
+| Cannot sign in to Windows | Account locked | Unlock online, use another admin |
+| Alert asks for payment | Scam | Ignore and report |
+| Passkey not offered | Device or browser limits | Update software, use authenticator |
+=== how-to/how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address-router-dns-reset-network-settings
+lead+: A worked example and a table of causes follow below.
+## Worked Example: Wi-Fi Drops Every Evening
+Sanjay's iPhone loses Wi-Fi every evening, though his laptop stays connected. He restarts the phone and updates iOS, but the drops return. He forgets the home network, joins it again and turns off the private Wi-Fi address for this network only. The drops reduce, but one remains when he walks to the kitchen. He checks the router and finds that two bands share the same name and that the router uses an automatic channel that jumps. He fixes the five gigahertz channel, gives the bands separate names and moves the router to a more central spot. He also updates the router firmware. The phone stays connected for days. Several small changes together fixed what looked like a phone problem.
+## Where to Find the Settings
+| Setting | Path |
+| Forget network | Settings, Wi-Fi, tap the info button, Forget This Network |
+| Private Wi-Fi address | Settings, Wi-Fi, info button, Private Wi-Fi Address |
+| Wi-Fi Assist | Settings, Mobile Data, scroll down to Wi-Fi Assist |
+| VPN and filters | Settings, General, VPN and Device Management |
+| Reset network | Settings, General, Transfer or Reset iPhone, Reset, Reset Network Settings |
+| Software update | Settings, General, Software Update |
+## Step by Step: Restart, Update and Test Others
+Restart the phone and the router. Update iOS and carrier settings. Test whether other devices drop too. If everything drops, the router or provider is the problem. If only the iPhone drops, focus on the phone. Test the phone on another Wi-Fi network, such as a friend's home or an office. If it stays connected there, the home router is likely the cause. If it drops everywhere, a phone setting or hardware issue is more likely. Note when the drops happen, such as at certain times or places.
+## Step by Step: Forget and Rejoin
+Open Wi-Fi settings, tap the info button next to the network and choose Forget This Network. Restart, then join again and enter the password carefully. This clears a damaged profile. If you use a work or school profile, check with the administrator before removing profiles. Remove other saved networks you no longer use, so that the phone does not jump between similar names.
+## Private Wi-Fi Address and Tracking
+The private address changes the identifier that the phone shows to each network, which improves privacy. Some routers, parental controls and access lists get confused when the address changes, causing drops or blocked access. Turn it off for your trusted home network, and keep it on for public networks. After turning it off, rejoin the network. If your router uses address filtering, add the phone's current address. If you turn the setting back on, the address may rotate and cause trouble again.
+## Router Settings That Cause Drops
+Check that the router uses a modern security mode such as WPA2 or WPA3, and avoid mixed old modes. Give each band a separate name if your phone hops badly. Set a fixed channel on the two point four band, such as one, six or eleven, and a clear channel on the five band. Turn off settings that are aggressive about steering clients or power saving unless needed. Update the router firmware. Place the router high and in the open, away from metal and microwaves. Restart weekly if the router is old. If you use a mesh system, check that nodes are well placed and updated.
+## DNS, VPN, Content Filters and Wi-Fi Assist
+A slow or broken DNS can look like a dropped connection. Try a public DNS in the network settings, or the router default. Turn off VPNs and content filters for a test, because they can interrupt traffic. Wi-Fi Assist uses mobile data when Wi-Fi is weak, which can make the status look odd and use data, so turn it off if you want to see the true Wi-Fi state. Check that low power mode is not interfering during tests.
+## Reset Network Settings
+If nothing helps, back up the phone and reset network settings. It removes saved Wi-Fi networks, cellular settings and VPN configurations, but not photos or apps. Rejoin your networks afterwards and test. If problems return immediately, the cause may be the router or hardware. A full restore is a last resort and is rarely needed for drops alone.
+## Hardware, Cases and Support
+Cases with metal parts, magnets or heavy shielding can affect signals. Remove the case for a test. If the phone drops even next to the router on several networks, the Wi-Fi chip or antennas may be at fault, and you should contact the maker's support. Keep your proof of purchase, and note the tests that you did.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Drops on one network only | Profile or router | Forget network, update router |
+| Drops everywhere | Phone issue | Update, reset network settings |
+| Drops far from router | Weak signal | Move router, add access point |
+| Works but no internet | DNS or provider | Change DNS, restart router |
+| Joins slowly | Many bands or channels | Separate bands, fixed channel |
+| Disconnects with VPN on | VPN settings | Change protocol or turn off |
+=== how-to/how-to-fix-onenote-not-syncing-windows-11-sync-pending-notebook-error-0xe0000024-cache-sign-in-onedrive
+lead+: A worked example and a table of causes follow below.
+## Worked Example: Class Notes Missing on the Phone
+Divya takes class notes on her laptop, but the phone app shows older pages. The laptop notebook shows a red warning mark. She right clicks the notebook, checks the sync status and sees an error about a section. She presses Sync Now, which does nothing. She checks her OneDrive storage and finds that it is nearly full, because of large videos. She deletes old files, empties the recycle bin and syncs again. The red mark disappears, but one section still shows a conflict page. She opens it, copies the missing lines into the main page and deletes the conflict copy. Then she exports the notebook as a backup. The sync now works on both devices. Storage and a conflict were the causes.
+## Where to Look
+| Place | What it shows |
+| Notebook sync status | Each section and its state |
+| Account settings | Sign-in and storage |
+| OneDrive website | Files and storage quota |
+| File menu, Info | Notebook settings |
+| Conflict pages | Copies from different devices |
+## Step by Step: Read the Sync Status
+In OneNote, right click the notebook name and choose sync status, or open the notebook list from the File menu. You will see whether the notebook is up to date, syncing or has errors. Note the error text, because it can name a section. Press Sync Now and wait. If a section is red, open it and check for large attachments or printouts. Check the date of the last successful sync. If it is old, sign-in or network is the problem.
+## Step by Step: Sign In Again
+Open File, Account and sign out, then sign in with the right account. Make sure the notebook belongs to the account you are using, since a work and personal account can confuse things. If sign-in loops, check date and time, update Windows and the app, and try another network. If you use two step verification, approve the request on your phone. See the OneDrive guide, since OneNote uses the same cloud storage for notebooks in many cases.
+## Free Storage and Reduce Notebook Size
+A full cloud storage quota blocks sync. Check your storage on the cloud website, delete large files and empty the recycle bin. Large notebooks with many images, audio and file attachments can be slow and fail to sync. Move big attachments out of the notebook and link to them. Compress images where possible. Split a huge notebook into several smaller ones, one for each topic or year. Keep the notebook size reasonable to avoid timeouts.
+## Close, Reopen and Rebuild the Cache
+Close the notebook from the notebook list, wait, and open it again from the cloud. If sections still fail, close OneNote, rename or clear the cache folder as documented by Microsoft for your version, and restart. The app will rebuild the cache from the cloud copy. Do this only after confirming that your latest notes are synced or backed up, because unsynced changes in the cache could be lost. Do not delete other folders.
+## Update the App and Windows
+Update the app through the store or Microsoft 365 updates. Update Windows and check that your date and time are right. If you have both the desktop version and the store version, use the one you prefer and close the other, to avoid confusion. Repair the Office installation from Settings if the app misbehaves, which keeps your files.
+## Resolve Conflicts
+When two devices edit the same page while offline, OneNote can create conflict copies. Open each copy, compare it with the main page and move missing content. Delete the conflict page when you are done. To avoid conflicts, let one device finish syncing before editing on another, and avoid editing the same section in two places while offline.
+## Backups and Exports
+Export important sections or notebooks to a file as a backup. Keep a copy on an external drive. You can also print important pages to a document file. Check the cloud recycle bin for deleted pages, since OneNote keeps deleted pages for a while. Plan a monthly export of key notebooks. If you must recreate a notebook, open the backup and import it.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| Sync pending forever | Network or sign-in | Test network, sign in again |
+| Red cross on a section | Storage or size | Free space, shrink section |
+| Phone shows old pages | Not synced on PC | Sync Now, check errors |
+| Conflict pages appear | Edits on two devices | Merge by hand |
+| Notebook will not open | Cache issue | Close, reopen, rebuild cache |
+| Cannot find the notebook | Wrong account | Sign in with the right account |
+=== how-to/how-to-fix-gmail-emails-going-to-spam-sender-reputation-spf-dkim-dmarc-filters-whitelist-inbox-placement
+lead+: A worked example and a table of causes follow below.
+## Worked Example: A Small Shop Whose Order Mails Vanish
+Rahul runs a small online shop, and customers say that order confirmation emails land in spam. He checks the headers of a test message and sees that authentication fails, because he sends from his own domain through a hosting service but never set up proper records. He adds the SPF record that lists his mail provider, enables DKIM signing and publishes a simple DMARC policy that only monitors at first. He also changes the subject lines from all capitals to plain text, and removes a broken link. After a few days, his test emails reach the inbox, and the reports show that authentication passes. He keeps the volume steady and asks customers to add him to contacts. The fix was authentication and cleaner messages.
+## Receiver Steps and Sender Steps
+| Who | What to do |
+| Recipient | Mark not spam, add contact, create filter |
+| Sender | SPF, DKIM, DMARC, clean content |
+| Both | Check headers, avoid links that look suspicious |
+## Step by Step: If You Are the Recipient
+Open the spam folder, open the message and choose not spam. Add the sender to your contacts. Create a filter from the message that never sends it to spam and, if you like, applies a label. Check that you have not blocked the address by mistake. Check that other filters do not move the message. Reply to the sender, since replies teach Gmail that you want the mail. If the sender is a bank or an important service, check the address against the official site, because phishing also lands in spam for good reasons.
+## Step by Step: If You Are the Sender
+Use a proper domain, not a free mailbox, for business mail. Publish an SPF record that lists the servers allowed to send for your domain. Turn on DKIM signing with your mail provider. Publish a DMARC record, starting with a monitoring policy and moving to stricter policies when reports look clean. Make sure that the sending address and the visible name are consistent. Keep a working unsubscribe link for bulk mail and honour it quickly. Do not buy lists, and send only to people who asked for your mail.
+## Read the Headers
+Open a test message in Gmail, choose the option to show the original and look for results of the SPF, DKIM and DMARC checks. You want to see pass for each. If any show fail or neutral, fix the record that corresponds. Note the sending IP address and check whether it appears on public block lists. If your mail goes through several services, make sure that each is authorised.
+## Content, Links and Attachments
+Avoid subject lines in all capitals, excessive punctuation and misleading wording. Keep a good balance between text and images, and include plain text. Use links that point to your own domain and avoid link shorteners in cold mail. Do not attach risky file types. Keep the message personal and relevant. Check that your site and links are secure and not flagged. Do not hide the sender's identity. Send test messages to several mailboxes and compare.
+## Reputation, Volume and Engagement
+Gmail looks at how recipients react. Messages that get opened, replied to and moved out of spam improve reputation, while those marked as spam harm it. Start with small volumes from new domains and increase gradually. Send at regular times, remove addresses that bounce and people who never engage. Keep the complaint rate low. Do not send bursts of identical messages. Separate marketing mail from transactional mail by using different subdomains.
+## When a Domain Is Flagged
+If your mail suddenly goes to spam, check for a compromised account or website that sent spam, fix the cause, change passwords and review authentication. Check the domain reputation tools offered by the mailbox provider and public block lists. Request removal where the process allows it, and be patient. Do not switch domains quickly, since that repeats the problem. Keep monitoring reports.
+## Personal Accounts and Forwarding
+Forwarded mail can break authentication, and some forwarding services are treated with suspicion. If you forward mail to Gmail, consider using the provider's own fetching instead. If your mailing list or newsletters go to spam, ask the owner to review settings. Use labels and filters to keep important messages visible. Check the spam folder regularly for a few weeks after changing addresses. See the account security checklist to keep your mailbox safe from attackers who might send spam from your account.
+## Troubleshooting Table
+| Problem | Likely cause | Fix |
+| SPF fail | Missing or wrong record | Update record to include senders |
+| DKIM fail | Signing off or key missing | Enable signing, publish key |
+| DMARC fail | Misaligned domains | Align sender and signing domain |
+| Marked spam by users | Unwanted or unclear mail | Improve targeting, add unsubscribe |
+| New domain goes to spam | No reputation | Warm up slowly |
+| Mail only to Gmail goes to spam | Gmail specific rules | Check headers, content, volume |
+=== how-to/how-to-fix-microsoft-account-locked-suspicious-sign-in-activity-unlock-recover-security-code-verify-identity-guide
+desc+: Worked examples and tables help.
+exc+: Worked examples, a table of causes, steps for security codes and the recovery form, advice after a compromise, passkey and two step setup, effects on Windows and Office, and a troubleshooting table are included here.
+lead+: Practical steps follow below.
+## Extra Safety Habits for Account Owners
+Keep a short written record, stored safely offline, of which email addresses and phone numbers are linked to your important accounts. Update it whenever you change a number or an address. Avoid signing in on shared computers, and sign out when you finish. Use a password manager so that each account has a unique password. Do not reuse your main email password anywhere else. Check your account activity page monthly, which takes two minutes and catches problems early. Teach family members how to recognise fake alerts, because one careless click can lock many accounts.
+## Questions People Ask
+Can support unlock my account by phone? Usually only through the official online process. Does a lock delete my files? No, the files remain, but you cannot reach them until you recover the account. How long does a lock last? Some are temporary, and others last until you verify. Should I make a new account? Try to recover first, since a new account loses your history and purchases. Will changing the password stop attackers? It helps, but also sign out all sessions and check recovery info.
+## Step by Step: A Fifteen Minute Hardening Routine
+Minute one: open the official site and sign in. Minutes two to four: review the security info and remove anything unknown. Minutes five and six: change the password to a long unique one. Minutes seven and eight: add a passkey on your phone. Minutes nine and ten: set up an authenticator app and save recovery codes. Minutes eleven and twelve: review devices and sign out the ones you do not use. Minutes thirteen and fourteen: check mail rules, forwarding and connected apps. Minute fifteen: set a calendar reminder to repeat the review in three months. Keep the routine short so that you actually do it.
+=== how-to/how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address-router-dns-reset-network-settings
+desc+: Worked examples, a settings table and troubleshooting steps help.
+exc+: A worked example, a settings table, steps for restarts, forgetting networks, the private address, router bands and channels, DNS, VPN and Wi-Fi Assist, network reset, hardware checks and a troubleshooting table are included here.
+lead+: Practical steps follow below, along with a settings table and a worked example for home users.
+## Step by Step: A Fifteen Minute Routine
+Minute one: restart the phone and note the time and place of the last drop. Minutes two and three: update iOS and carrier settings. Minutes four and five: forget the network and rejoin it. Minutes six and seven: turn off the private address for this network. Minutes eight to ten: check the router bands, channels and security settings, and restart the router. Minutes eleven and twelve: turn off VPN and filters for a test. Minute thirteen: test another network. Minutes fourteen and fifteen: reset network settings only if the other steps failed. Write down which step helped, so that you can repeat it later. If you are not at home, skip the router steps and test the phone on another network.
+## Questions People Ask
+Why does Wi-Fi drop when the phone is locked? Power saving and weak signals can do it, and the router may also expire idle connections. Does a new phone fix it? Not if the router is the cause. Can an old router cause it? Yes, old firmware and weak hardware are common causes. Should I use a mesh system? In large homes it helps with coverage. Will an extender help? A poor extender can make things worse, so place it carefully.
+## Habits That Keep Wi-Fi Stable
+Keep the router updated, restart it from time to time, avoid placing it in a cabinet and keep a note of its settings. Use strong security and a long password. Remove old devices from the network. Keep the phone updated and avoid unknown profiles. If you work from home, consider a wired connection for your laptop, which leaves Wi-Fi for phones and tablets.
+=== how-to/how-to-fix-onenote-not-syncing-windows-11-sync-pending-notebook-error-0xe0000024-cache-sign-in-onedrive
+desc+: Worked examples, tables and a safe backup plan help.
+exc+: A worked example, a table of places to look, steps for reading sync status, signing in, freeing storage, reducing notebook size, rebuilding the cache, resolving conflicts, backups and exports, and a troubleshooting table are included here.
+lead+: Practical steps follow below, with a worked example and a troubleshooting table for students and professionals.
+## Habits That Keep Notes Safe
+Let OneNote finish syncing before closing the laptop. Keep the notebooks you use daily small and well organised. Use sections for topics and avoid putting huge files inside notes. Keep a monthly backup. Check the sync status before an important meeting or exam. When you travel, sync before you go offline and again when you return. Keep the app updated on every device.
+## Questions People Ask
+Does OneNote work offline? Yes, and it syncs when the connection returns. Can two people edit the same page? Yes, with shared notebooks, though conflicts may appear if both edit offline. Why is audio so large? Audio recordings take space, so store them elsewhere. What is the page limit? There is no small limit, but very large notebooks become slow. Can I move a notebook to another account? Export and import it, or copy sections.
+## Step by Step: Fifteen Minute Repair Routine
+Minute one: press Sync Now and read the status. Minutes two and three: sign out and in. Minutes four and five: check storage and delete large files. Minutes six to eight: close the notebook, wait and open it again. Minutes nine and ten: update the app and restart Windows. Minutes eleven and twelve: check for conflict pages and merge them. Minutes thirteen to fifteen: export a backup of the notebook. If errors remain, note the error text and search the official documentation for that exact message, since the solution may depend on the code. Keep your backup until you are sure that all devices show the same pages.
+=== how-to/how-to-fix-gmail-emails-going-to-spam-sender-reputation-spf-dkim-dmarc-filters-whitelist-inbox-placement
+desc+: Worked examples, tables, authentication steps and filter tips help both senders and recipients.
+exc+: A worked example, a table for recipients and senders, steps for filters, SPF, DKIM and DMARC, header reading, content and link checks, reputation, volume and recovery from a flagged domain, and a troubleshooting table are included here.
+lead+: Practical steps follow below, with a worked example for shops and a troubleshooting table.
+## Step by Step: A Fifteen Minute Sender Checklist
+Minute one: send a test message to a Gmail address you own. Minutes two and three: open the original message and read the authentication results. Minutes four to six: fix SPF if it fails by including your mail service. Minutes seven to nine: enable DKIM signing in your mail service and publish the key. Minutes ten and eleven: publish a monitoring DMARC record. Minutes twelve and thirteen: review the subject line, links and images. Minutes fourteen and fifteen: send again and compare. Keep notes. Repeat the test whenever you change mail providers or add a new tool that sends on your behalf, such as a newsletter service, a billing system or a helpdesk.
+## Questions People Ask
+Do I need all three records? Yes, together they give the best results. Can free mailboxes send bulk mail? It is risky, since they have limits and weaker authentication for your domain. Do emojis hurt? A few are fine, but overuse looks spammy. Does Gmail read my messages to decide? Automated systems analyse signals, so keep content honest. Can I pay to avoid spam? No, reputation comes from good practice.
+## Habits for Healthy Inboxes
+Unsubscribe from lists you do not read, report real spam, keep your own account secure and check your spam folder for a few days after signing up for important services. For businesses, keep a clean list, use double opt in where possible and monitor reports. Use a separate address for newsletters and purchases, so that critical mail stays easy to find.
+=== how-to/how-to-fix-microsoft-account-locked-suspicious-sign-in-activity-unlock-recover-security-code-verify-identity-guide
+exc+: It also covers family accounts, work accounts and backups for peace of mind.
+## Family, Child and Work Accounts
+Child accounts managed through a family group are unlocked by the parent organiser, who can review activity and reset access from the family settings. Make sure the organiser account itself is secure, because it controls the others. Work and school accounts are managed by an administrator, who can reset passwords and review sign-in logs, so contact the help desk and do not try to bypass controls. Shared accounts used by several people are a security risk, so give each person their own account and use groups for sharing. If a relative is locked out and cannot receive codes, help them set up a stable recovery method before they travel.
+## Worked Example: A Phone Number That No Longer Exists
+Anil's account asks for a code to an old phone number he no longer owns. He tries the alternate email, which still works, and unlocks the account. Inside, he removes the old number, adds his current one and sets up an authenticator app. He prints recovery codes and stores them in a folder with other important documents. He learns that outdated security info is the most common reason people get stuck, and that five minutes of maintenance each year saves days of recovery forms.
+## Backups That Reduce the Stress of Lockouts
+Keep copies of important documents and photos on an external drive or another service, so that a lock never blocks your work. Keep a list of your subscriptions, with renewal dates, so you know what to check after recovery. Keep device sign-in methods such as a local admin account or a PIN available. Save a copy of your authenticator setup using the app's backup option if it has one. Review these items twice a year.
+=== how-to/how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address-router-dns-reset-network-settings
+desc+: Router steps help.
+exc+: It also covers public networks, hotel logins, office networks and a final checklist.
+## Public Networks, Hotels and Offices
+Public Wi-Fi often uses a login page, which can expire after a time and make the phone seem disconnected. Open a browser and sign in again when this happens. Hotels and cafes may limit the number of devices or the time per session. Office networks may use profiles and certificates, and may block some features such as private addresses, so follow the policy of the administrator. In these places, avoid sensitive tasks without a VPN, and forget the network when you leave. If a network keeps dropping, use mobile data and report the issue.
+## Worked Example: Hotel Wi-Fi That Keeps Asking to Log In
+Isha's iPhone joins hotel Wi-Fi but returns to the login page every hour. She turns off the private address for this network, which the hotel recommended, joins again and logs in with her room number. The session lasts longer, but she also notices that her phone switches to mobile data when the signal is weak. She turns off Wi-Fi Assist for the trip to avoid data charges and uses the hotel network only for streaming. She forgets the network when she checks out. The fix combined the private address change, the hotel's session rules and a sensible data setting.
+## Final Checklist
+Restart done, iOS updated, network forgotten, private address set, router restarted and updated, bands separated, channels fixed, DNS tested, VPN checked, Wi-Fi Assist reviewed, network reset only if needed and notes saved for next time.
+=== how-to/how-to-fix-onenote-not-syncing-windows-11-sync-pending-notebook-error-0xe0000024-cache-sign-in-onedrive
+desc+: Backup steps help.
+exc+: It also covers shared notebooks, school accounts and a final checklist you can reuse.
+## Shared Notebooks, School and Work Accounts
+Shared notebooks need all editors to have permission and storage space under the owner's account. If a shared notebook does not sync for one person, check that their access has not been removed and that they are signed in with the invited account. School and work accounts may have retention policies or sync limits set by the administrator, so check with them. For team notes, agree on structure and naming, avoid editing the same page at the same time and keep large files in shared storage. If you read about recovery tips, see the <a href="/how-to/how-to-fix-outlook-not-receiving-emails-sync-stuck">sync stuck guide for Outlook</a>, which uses a similar approach to cached data.
+## Worked Example: A Shared Project Notebook
+Four students share a notebook for a group project. One student's changes never reach the others. She checks that she is signed in with the invited account, finds that her storage is full and clears it. She then closes and reopens the notebook, syncs and sees the pages update. The team agrees that each person edits their own section and that one person merges the final report. Sync works smoothly for the rest of the term. Clear roles and a little maintenance prevented further trouble.
+## Final Checklist
+Status read, signed in with the right account, storage free, notebook size sensible, cache rebuilt if needed, app updated, conflicts merged, backup exported and shared notebooks reviewed with the team.
+=== how-to/how-to-fix-gmail-emails-going-to-spam-sender-reputation-spf-dkim-dmarc-filters-whitelist-inbox-placement
+exc+: It also covers phishing cautions, bulk senders and a final checklist.
+## Phishing Cautions for Recipients
+Not every spam folder message is safe to rescue. Phishing emails pretend to be banks and delivery companies, and Gmail often hides them for good reason. Before moving a message to the inbox, check the sender address, hover over links without clicking and compare with the official website. Do not open attachments from unknown senders. The <a href="/how-to/how-to-spot-phishing-email-avoid-scams-2026">phishing guide</a> explains common signs. If you are expecting an invoice or code and it is in spam, go to the official site instead of using the email link.
+## Bulk Senders and Newsletters
+If you send newsletters to many people, follow the rules for bulk senders: authenticate your domain, include an easy unsubscribe link, keep spam complaints very low, send relevant content and keep your list clean. Use a reputable sending service that manages reputation and feedback loops. Warm up new sending domains by starting small and increasing slowly. Avoid sudden jumps in volume, especially around sales events. Monitor bounces and remove invalid addresses quickly. Keep a plain text version and a clear postal or contact detail in the footer where required.
+## Worked Example: A Newsletter Sudden Drop
+A writer's newsletter used to reach most readers, but opens fall suddenly and many messages land in spam. She checks authentication and finds that her service changed its sending servers, and her SPF record no longer includes them. She updates the record, checks DKIM and sends a smaller batch to engaged readers first. She asks readers to reply or add her to contacts and removes inactive subscribers. Within two weeks, delivery returns to normal. The cause was a change she had not noticed, and the fix was to review authentication after every provider change.
+## Final Checklist
+Not spam clicked, contact added, filter created, SPF, DKIM and DMARC passing, content clean, links working, volume steady, list clean, headers checked and reputation monitored.
+=== how-to/how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address-router-dns-reset-network-settings
+exc+: Extra tips included for homes.
+## Extra Notes on Signal Strength and Interference
+Walls, mirrors, aquariums and metal cabinets weaken signals. Cordless phones, baby monitors and microwave ovens can interfere with the two point four band. If you live in an apartment block, many neighbouring networks compete for the same channels, so choose the five gigahertz band where possible. Use a Wi-Fi analyser app to see crowded channels and pick a quiet one. If the phone shows full bars but pages load slowly, the problem may be the provider or the router and not the phone. Move closer to the router for a test, then move away slowly and note where the connection drops.
+=== how-to/how-to-fix-onenote-not-syncing-windows-11-sync-pending-notebook-error-0xe0000024-cache-sign-in-onedrive
+desc+: Tips help.
+exc+: Extra tips help.
+## Extra Notes on Large Images, Ink and Audio
+Handwriting, ink drawings, scanned pages and audio recordings make pages heavy. If sync is slow, check which pages hold large content and move it outside OneNote. Save scans as compressed documents and insert a link. Use the screen clipping tool sparingly with large screenshots. For lecture recordings, store the audio file in cloud storage and link it from the page. Remove duplicate printouts of the same document. Check that your connection can upload large changes, and avoid syncing on a metered or weak connection. After cleaning up, sync again and compare the notebook size.
+## Offline Work and Travel
+Before a flight or a trip with poor internet, open the notebooks you need and let them sync fully, then check that they show as up to date. While offline, keep edits modest and avoid editing the same pages on another device. When you reconnect, let the app sync before making more changes. If you see errors after a long offline period, read the status, update the app and merge conflicts by hand. Keep a recent backup in case the merge goes wrong.
+=== how-to/how-to-fix-gmail-emails-going-to-spam-sender-reputation-spf-dkim-dmarc-filters-whitelist-inbox-placement
+## Extra Notes for Small Teams
+If several people send mail from one domain, document which tools send on behalf of the domain, such as the helpdesk, billing system and newsletter service, and make sure each has SPF and DKIM set up. Review the DMARC reports monthly to find senders you did not know about. Use consistent sender names and reply addresses. Train staff not to send large attachments to many people at once, and to use shared links instead. Keep a short incident note on what to do if the domain is flagged, including who to contact and which settings to check first.
+=== how-to/how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address-router-dns-reset-network-settings
+## Closing Advice
+Be patient and change one setting at a time. Record each change, test for a day and keep what works. If nothing helps and the problem follows the phone to every network, ask the maker's support to test the hardware.
+=== how-to/how-to-fix-onenote-not-syncing-windows-11-sync-pending-notebook-error-0xe0000024-cache-sign-in-onedrive
+desc+: Backups included too.
+## Final Reminder
+Back up first, fix sign-in and storage next, and only then touch the cache, so that your notes stay safe throughout every step.

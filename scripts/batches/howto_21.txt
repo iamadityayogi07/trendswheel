@@ -1,0 +1,228 @@
+=== how-to/how-to-fix-windows-11-cant-connect-to-this-network-wifi-forget-network-reset-adapter-security-type-fix
+title: How to Fix Can't Connect to This Network on Windows 11: Forget Network, Wrong Password Loop, Security Type, Adapter Reset and Router Checks
+mt: Fix Can't Connect to This Network on Windows 11: Wi-Fi Steps
+md: Fix the Windows 11 error Can't connect to this network: forget the network, check password and security type, reset the adapter, update drivers, test router.
+kw: cant connect to this network windows 11, wifi cannot connect fix, forget wifi network, wifi security type mismatch, reset network adapter, wifi password loop
+tags: Windows 11; Wi-Fi; Network; Adapter; Router; Fix
+alt: Four-stage Wi-Fi fix from forgetting the network to checking the password and security, resetting the adapter and testing another device
+badge: CANNOT CONNECT FIX
+t1: Fix Can't Connect
+t2: to This Network
+s1: Forget the network, check password and security, reset the adapter and test
+s2: the router.
+card: Forget|Remove|Rejoin|Password|Type
+card: Adapter|Driver|Reset|Power|Airplane
+card: Router|Restart|Band|Security|Filter
+dt: Rejoin Wi-Fi Step by Step
+dsub: Forget the saved network, rejoin with the right password and security, reset the adapter and check the router
+step: 1. Forget|Remove the saved network|and rejoin|Forget
+step: 2. Check|Confirm password and|security type|Check
+step: 3. Reset|Reset the adapter and|update the driver|Reset
+step: 4. Router|Restart the router and|test another device|Router
+take: This error is usually a stale saved profile, a wrong password or security mismatch, a driver problem or a router setting, so check them in order.
+desc: When Windows 11 says Can't connect to this network, the cause is often a stale saved profile, a wrong password, a mismatch in security type, a driver or adapter problem or a router filter. This guide explains how to forget and rejoin the network, check password and security settings, turn off airplane mode and power saving, reset the adapter and network stack, update or roll back drivers, test other devices and the router, and handle special cases such as public and work networks.
+exc: Stuck on the Can't connect to this network message? This article explains forgetting and rejoining, password and security checks, airplane mode, adapter and driver resets, DNS and network stack reset, router restarts, filters and bands, and special cases for public and work networks.
+---
+To **fix Can't connect to this network on Windows 11**, **forget the saved network and rejoin**, type the **password carefully**, check that the **security type matches the router**, turn off **airplane mode** and **adapter power saving**, **reset the Wi-Fi adapter and network stack**, **update or roll back the driver**, then **restart the router** and test **another device**. If other devices connect, the problem is on the PC. If none connect, check the **router and internet provider**.
+## Common Causes
+| Cause | Sign |
+| Stale profile | Worked before, fails now |
+| Wrong password | Connects then asks again |
+| Security mismatch | Fails right after entering |
+| Driver issue | Adapter errors |
+## Step 1: Forget and Rejoin
+Open Wi-Fi settings, manage known networks and forget it.
+## Step 2: Check the Password
+Check caps lock and the router label.
+!fig Forget, check, reset and router.
+## Step 3: Check Airplane Mode and Power
+See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi disconnect fixes]].
+## Step 4: Reset the Adapter
+Disable and enable the adapter. See [[how-to:how-to-fix-windows-11-wifi-connected-no-internet-dhcp-winsock-reset|network stack reset]].
+## Step 5: Update the Driver
+See [[how-to:how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig|adapter and driver fixes]].
+## Step 6: Check the Router
+Restart and test another device. See [[how-to:how-to-open-router-admin-page-192-168-1-1-not-loading-reset-password|router admin access]].
+## Step 7: Special Networks
+Public and work networks may need login pages.
+## Common Mistakes
+Retyping the same wrong password and ignoring the router.
+## Quick Checklist
+Forget, password, adapter, driver and router.
+???
+Why does Windows say Can't connect to this network? :: A stale profile, wrong password, security mismatch, driver problem or router setting is usually the cause.
+Should I forget the network? :: Yes, forgetting and rejoining clears a stale saved profile.
+Can airplane mode cause this? :: Yes, so check that it is off.
+Do I need to reset the router? :: Restart it first, and factory reset only as a last step.
+Why do other devices connect but my PC does not? :: The PC may have a driver, profile or adapter issue.
+What if only public Wi-Fi fails? :: It may need a login page or block some devices.
+
+=== how-to/how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls-without-erasing
+title: How to Fix Forgot Screen Time Passcode on iPhone and iPad: Reset With Apple Account, Family Sharing, Parental Controls and When Erasing Is Needed
+mt: Forgot Screen Time Passcode on iPhone: Reset Without Erasing
+md: Forgot the Screen Time passcode on iPhone? Reset it with your Apple account, use Family Sharing for child devices and know when erasing is truly needed.
+kw: forgot screen time passcode, reset screen time passcode iphone, screen time passcode apple id, family sharing screen time, parental controls iphone, change screen time passcode
+tags: Screen Time; iPhone; Parental Controls; Apple Account; Family Sharing; Fix
+alt: Four-stage Screen Time recovery from checking account type to resetting with Apple account, Family Sharing and a new passcode
+badge: SCREEN TIME PASSCODE
+t1: Forgot Screen Time
+t2: Passcode Fix
+s1: Reset with your Apple account, use Family Sharing for child devices and set
+s2: a new passcode.
+card: Own|Apple account|Reset|New code|Backup
+card: Child|Family Sharing|Parent|Reset|Rules
+card: Last|Update|Support|Erase|Backup
+dt: Reset the Passcode Safely
+dsub: Use your Apple account to reset, use the parent device for children and erase only as a last step
+step: 1. Update|Update iOS and check|your Apple account|Update
+step: 2. Reset|Use Forgot Passcode and|the Apple account|Reset
+step: 3. Family|Reset from the parent|device if shared|Family
+step: 4. Last|Contact Apple support|before erasing|Support
+take: Most people can reset the Screen Time passcode with their Apple account, so avoid erasing the phone unless every other step fails.
+desc: Forgetting a Screen Time passcode can lock apps, limits and settings, and many people fear they must erase the phone. This guide explains how Screen Time passcodes work, how to reset with the Apple account on current iOS versions, how Family Sharing helps for child devices, what to do if the account is not signed in or the account password is lost, how to check and rebuild restrictions, how to set a memorable but private passcode and when erasing or contacting Apple support is the right choice.
+exc: Locked out of limits and restrictions? This article explains how Screen Time passcodes work, how to reset with your Apple account or a parent device, what to do when the account password is lost, how to rebuild restrictions and when contacting Apple support or erasing is truly necessary.
+---
+To **fix a forgotten Screen Time passcode**, **update iOS**, open **Settings, Screen Time, Change Screen Time Passcode**, choose **Forgot Passcode** and sign in with the **Apple account used for Screen Time**. For a **child device in Family Sharing**, **reset it from the parent device**. If the **Apple account password is lost**, recover the account first. **Erase the phone only as a last step**, after **backup and Apple support advice**.
+## Passcode Types
+| Type | How to reset |
+| Own device | Apple account |
+| Child in Family Sharing | Parent device |
+| Managed device | Administrator |
+## Step 1: Update and Check
+Update iOS and confirm the Apple account.
+## Step 2: Forgot Passcode
+Use the option in Screen Time. See [[how-to:how-to-fix-apple-id-verification-code-not-arriving-locked-account-trusted-phone-number-recovery|Apple account recovery]].
+!fig Update, reset, family and support.
+## Step 3: Family Sharing
+Reset from the parent device. See [[social:kids-social-media-safety-age-limits-parental-controls-instagram-youtube-snapchat-whatsapp-guide|kids and social media safety]].
+## Step 4: Rebuild Rules
+Review limits and content settings.
+## Step 5: Set a New Passcode
+Choose a code others cannot guess. See [[how-to:google-account-security-checklist-2026|account security checklist]].
+## Step 6: When Erasing Is Needed
+Back up first. See [[how-to:backup-iphone-to-external-ssd-directly-without-icloud-mac-windows|iPhone backup]].
+## Common Mistakes
+Guessing many times and erasing too soon.
+## Quick Checklist
+Update, reset, family, rebuild and backup.
+???
+Can I reset a Screen Time passcode without erasing? :: Yes, usually through the Apple account used for Screen Time or the parent device.
+What if I forgot the Apple account password? :: Recover the account first, then reset the passcode.
+How do I reset it for my child? :: Use the parent device in Family Sharing.
+Will resetting delete my data? :: No. It resets the passcode and may keep or ask to review limits.
+Should I try many guesses? :: No. Repeated wrong guesses can add delays.
+When should I contact Apple support? :: When reset options fail and before erasing the device.
+
+=== how-to/how-to-fix-android-smart-lock-trusted-places-devices-on-body-detection-not-working-unlock-loop-pixel-samsung
+title: How to Fix Android Smart Lock Not Working: Trusted Places, Trusted Devices, On-Body Detection, Unlock Loops and Safe Settings on Pixel and Samsung
+mt: Fix Android Smart Lock Not Working: Trusted Places and Devices
+md: Fix Android Smart Lock not working: trusted places, trusted devices, on-body detection, location and Bluetooth permissions, battery limits and safe settings.
+kw: android smart lock not working, trusted devices android, trusted places smart lock, on-body detection, smart lock bluetooth, extend unlock android, pixel samsung unlock settings
+tags: Smart Lock; Android; Trusted Devices; Unlock; Security; Fix
+alt: Four-stage Smart Lock fix from checking the lock screen method to permissions, battery limits and re-adding trusted devices
+badge: SMART LOCK FIX
+t1: Fix Android Smart
+t2: Lock Not Working
+s1: Check the screen lock, permissions and battery limits, then re-add trusted
+s2: places and devices.
+card: Lock|PIN|Pattern|Trust agent|Extend unlock
+card: Trust|Places|Devices|On body|Voice
+card: Fix|Location|Bluetooth|Battery|Re-add
+dt: Restore Smart Lock Safely
+dsub: Confirm a secure lock, enable trust features, allow location and Bluetooth and re-add trusted items
+step: 1. Lock|Use a PIN, pattern|or password|Lock
+step: 2. Enable|Turn on trust agents|and extend unlock|Enable
+step: 3. Allow|Grant location, Bluetooth|and battery access|Allow
+step: 4. Re-add|Remove and add trusted|places and devices|Re-add
+take: Smart Lock needs a secure lock, active trust settings and background permissions, and it should be used carefully for privacy and safety.
+desc: Smart Lock keeps your phone unlocked in trusted places or near trusted devices, but it can stop working after updates, permission changes, battery limits or location problems, leaving you typing the PIN again and again. This guide explains how trusted places, trusted devices and on body detection work, how to check the screen lock and trust agents, how to allow location and Bluetooth, how to remove battery limits, how to re add items, how to handle Pixel and Samsung differences and how to use Smart Lock without weakening security.
+exc: Phone asking for the PIN everywhere again? This article explains trusted places, trusted devices and on body detection, how to check lock settings, trust agents, permissions and battery limits, how to re add items, Pixel and Samsung differences and how to keep Smart Lock safe and private.
+---
+To **fix Android Smart Lock not working**, confirm a **PIN, pattern or password** is set, **turn on the trust agent or extend unlock option**, allow **location and Bluetooth**, remove **battery limits for the services involved**, **update the system and Google services**, then **remove and re add trusted places or devices**. Use Smart Lock **carefully**, because it **lowers lock security** in the trusted situation, and **Samsung and Pixel menus differ**.
+## How Smart Lock Works
+| Feature | Idea |
+| Trusted places | Stays unlocked at set locations |
+| Trusted devices | Stays unlocked near a paired device |
+| On body detection | Stays unlocked while carried |
+## Step 1: Check the Screen Lock
+Smart Lock needs a secure lock.
+## Step 2: Turn On Trust Features
+Find extend unlock or trust agents.
+!fig Lock, enable, allow and re add.
+## Step 3: Allow Location and Bluetooth
+See [[how-to:android-app-permissions-privacy-checkup|permission checkup]].
+## Step 4: Battery Limits
+See [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-fix|battery and doze fixes]].
+## Step 5: Re Add Items
+Remove old trusted items and add them again. See [[how-to:how-to-fix-weak-wifi-bluetooth-interference-android|Bluetooth interference]].
+## Step 6: Update the System
+Update Google services and the system.
+## Step 7: Use It Safely
+See [[how-to:enable-android-anti-theft-protection-2025-step-by-step-guide|anti theft protection]].
+## Common Mistakes
+Trusting public places and old devices.
+## Quick Checklist
+Lock, trust, permissions, battery and safety.
+???
+Why is Smart Lock not working? :: A missing secure lock, disabled trust settings, permissions, battery limits or updates are common causes.
+Is Smart Lock safe? :: It lowers security in trusted situations, so use it carefully.
+Why does the phone lock when I am at home? :: Location accuracy or permissions may be limiting trusted places.
+Do trusted devices need Bluetooth? :: Yes, Bluetooth must be on and paired.
+Can I use Smart Lock on Samsung? :: Features and menu names vary, so check your settings.
+Should I trust a public place? :: No, since others can pick up your phone.
+
+=== how-to/how-to-fix-chrome-file-cant-be-downloaded-securely-blocked-download-dangerous-safe-browsing-windows-android
+title: How to Fix Chrome File Can't Be Downloaded Securely: Blocked Download, Dangerous File Warning, Safe Browsing, HTTPS and Safe Ways to Keep Needed Files
+mt: Fix Chrome File Can't Be Downloaded Securely: Safe Steps
+md: Fix Chrome blocked downloads and the message file can't be downloaded securely: check HTTPS, Safe Browsing, source trust, storage and safe ways to keep a file.
+kw: chrome file cant be downloaded securely, chrome blocked download, dangerous file chrome, safe browsing download, chrome download failed fix, chrome insecure download warning
+tags: Chrome; Downloads; Safe Browsing; Security; Windows; Android
+alt: Four-stage download check from verifying the source and HTTPS to reviewing the warning, scanning the file and choosing a safe action
+badge: BLOCKED DOWNLOAD FIX
+t1: Fix Chrome Blocked
+t2: Download Warnings
+s1: Verify the source and HTTPS, read the warning, scan the file and decide
+s2: safely.
+card: Source|HTTPS|Official|Reviews|Hash
+card: Warning|Dangerous|Insecure|Uncommon|Reason
+card: Safe|Scan|Alternative|Report|Keep
+dt: Decide Before You Keep a File
+dsub: Check where the file comes from, read the warning type, scan the file and use an official source if possible
+step: 1. Source|Confirm the site and|use HTTPS|Source
+step: 2. Warning|Read why Chrome|blocked the file|Warning
+step: 3. Scan|Scan with security|tools and checksums|Scan
+step: 4. Decide|Keep, replace or delete|the file|Decide
+take: A blocked download is usually a safety signal, so verify the source and scan before you override anything.
+desc: Chrome sometimes blocks downloads with messages such as can't be downloaded securely, dangerous file or uncommon file, which frustrates people who need a legitimate file. This guide explains what the warnings mean, how HTTPS and mixed content cause blocks, how Safe Browsing and file reputation work, how to verify a source and a checksum, how to scan files, how to fix storage and network causes of failed downloads, when to use an official source or a different method and how to avoid unsafe overrides.
+exc: Chrome refusing a download? This article explains warning types, HTTPS and mixed content, Safe Browsing and reputation, how to verify sources and checksums, scan files, fix storage and network causes, find official alternatives and decide safely instead of overriding warnings blindly.
+---
+To **fix a Chrome blocked download**, first **read the warning type**: **insecure connection**, **dangerous file** or **uncommon file**. **Verify that the source is official and uses HTTPS**, **check the file with a security scan and a checksum**, **fix storage or network causes** if it simply failed and **use an official or alternative source** when possible. **Do not turn off Safe Browsing** or **override warnings** for files from unknown sites.
+## Warning Types
+| Warning | Meaning |
+| Insecure | Page or link uses HTTP |
+| Dangerous | Known or suspected threat |
+| Uncommon | Rarely downloaded file |
+## Step 1: Check the Source
+Is it the official site? See [[how-to:how-to-fix-your-connection-is-not-private-certificate-error|certificate error fixes]].
+## Step 2: Read the Warning
+Open the downloads list and read the reason.
+!fig Source, warning, scan and decide.
+## Step 3: Scan the File
+Scan with security tools. See [[how-to:how-to-fix-windows-defender-offline-scan-stuck-high-cpu-antimalware|Windows Defender scans]].
+## Step 4: Check Storage and Network
+Free space and test the connection. See [[how-to:how-to-fix-chrome-err-connection-reset-err-ssl-protocol-error-windows-11-antivirus-proxy-fix|connection error fixes]].
+## Step 5: Use Official Sources
+Prefer official sites and stores. See [[how-to:check-google-play-protect-status-fix-issues-2026|Play Protect checks]].
+## Step 6: Remove Browser Problems
+See [[how-to:remove-browser-hijacker-search-engine-changes-chrome-edge|browser hijacker removal]].
+## Common Mistakes
+Disabling protection and downloading cracked software.
+## Quick Checklist
+Source, warning, scan, space and official alternative.
+???
+Why does Chrome say the file can't be downloaded securely? :: The link may use an insecure connection or the file may look unsafe.
+Is it safe to keep a blocked file? :: Only after you verify the source and scan it.
+Should I turn off Safe Browsing? :: No. It protects you from many threats.
+How do I check a file is genuine? :: Compare the checksum from the official site and scan the file.
+Why does an official file show a warning? :: It may be rare, new or served over an insecure link.
+What if a download simply fails? :: Check storage, network and security software.

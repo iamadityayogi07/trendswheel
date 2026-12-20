@@ -1,0 +1,233 @@
+=== social/whatsapp-waiting-for-this-message-this-may-take-a-while-fix-end-to-end-encryption-session-restore
+desc+: Worked examples and a quick decision table are included for beginners.
+exc+: Real examples, a decision table, linked device repair, backup safety and privacy tips help you restore delivery without losing chats or sharing codes with anyone.
+lead+: Worked examples and a decision table follow below.
+## How WhatsApp Encryption Sessions Work
+Every WhatsApp chat uses end-to-end encryption based on keys that live on your device. When someone sends a message, their phone encrypts it for each of your devices using a session created earlier. If your phone no longer holds the matching key, for example because you reinstalled the app or restored an old backup, it cannot open the message. WhatsApp then shows the waiting notice and asks the sender's device to set up a new session. When the sender is online and the app can reach the servers, the new session is created and the message unlocks. This is a normal repair step, not a sign of hacking.
+## Worked Example: After Moving to a New Phone
+Asha buys a new phone and restores her chats from a backup made two weeks earlier. A friend sends her a message the same evening, and Asha sees Waiting for this message. The backup contained old chat history but not the live encryption sessions, so her friend's phone is still using a session that her new phone does not have. After Asha opens WhatsApp on mobile data and her friend sends a short new message, both phones set up a fresh session and the earlier message unlocks. If the first message does not open, the friend can resend it and the new copy opens normally.
+## Worked Example: Linked Device Problems
+Ravi uses WhatsApp on his phone and on a laptop through linked devices. On the laptop, a group chat shows waiting messages while the phone shows them normally. The laptop session has fallen out of sync. Ravi logs out from the laptop under Linked devices on his phone, links again with a new QR code and the history syncs. Messages that arrived during the gap appear after the refresh. This fix works whenever only one linked device is affected.
+## Decision Table
+| What you see | What to try first |
+| One contact only | Ask them to resend and update |
+| Many chats on a new phone | Stay online, update, then reinstall carefully |
+| Only on a linked device | Log out and link again |
+| After restoring a backup | Wait, then ask senders to resend |
+| Group messages only | Ask one member to send a new message |
+## Checks on Your Phone
+Confirm that the date and time are automatic, since wrong time can break secure connections. Free at least a gigabyte of storage so the app can write new keys and media. Turn off battery saver for WhatsApp on Android and allow background data, because the key exchange needs the app to run. Check that you are not using a VPN that blocks WhatsApp servers. Install the latest version from the official store, not from a website, because modified versions cannot take part in normal encryption.
+## What To Tell the Sender
+Send a short, clear request: please send the message again, and make sure your WhatsApp is updated. If the sender is using an old phone, ask them to restart it and keep the app open. If they use WhatsApp Business, the same steps apply. Do not ask them to send verification codes or screenshots of security settings, and never share the six digit code that WhatsApp sends to your number during registration.
+## Safe Reinstall Steps
+Back up chats first from Settings, Chats, Chat backup, using Google Drive on Android or iCloud on iPhone, and confirm the backup time. Uninstall the app, install it again, verify your number and choose to restore. After the restore completes, stay online for several minutes. If you also use a linked device, link it again afterwards. Do not delete the old backup until you confirm that important chats are present. If you changed your phone number, follow the proper change number flow instead of reinstalling.
+## When the Problem Is Not Encryption
+Sometimes messages show as waiting because the chat is very old, the media files were deleted or the sender used a client that does not support a feature. Messages with view once media, polls or newer features can appear as unsupported on old versions. Updating the app fixes these, and the notice is different from the waiting message.
+## Security and Privacy Notes
+The waiting notice never needs your password or a code. Scammers sometimes message people claiming that WhatsApp needs a verification code to unlock messages, and that is a trick to take over accounts. See [[social:recover-hijacked-whatsapp-account-stolen-verification-code|recovering a hijacked account]] if someone asked for your code. Keep two step verification on, and use a PIN you can remember.
+## Prevention Habits
+Keep backups current, update WhatsApp and the phone regularly, avoid modified apps, log out of linked devices you no longer use and avoid reinstalling without a reason. Keep a note of your phone number and recovery options. These habits make session problems rare and short.
+=== social/whatsapp-contacts-not-showing-names-only-numbers-missing-contact-sync-fix-android-iphone
+desc+: Step by step paths for Android and iPhone are included with examples.
+exc+: Exact menu paths for Android and iPhone, a worked example, country code advice, duplicate cleanup, dual SIM and work profile notes and privacy tips make contact problems easy to solve.
+lead+: Exact menu paths and a worked example follow below.
+## How WhatsApp Uses Your Contacts
+WhatsApp does not store your address book as a separate list. It reads the contacts on your phone, sends the numbers in a protected form to find which ones are registered and then shows the name you saved. If it cannot read contacts, you see only numbers. If a number is saved in an unusual format or in a hidden group, WhatsApp may not match it. That is why a person can appear in your phone but not in the new chat list.
+## Worked Example: Numbers Instead of Names After an Update
+Meera updates her phone and notices that all chats show phone numbers. She opens Settings, Apps, WhatsApp, Permissions and sees that Contacts is set to Deny after the update reset it. She allows it, opens WhatsApp, starts a new chat and chooses Refresh from the menu. Names return within a minute. Without the permission, no amount of reinstalling would have helped, which is why permission is the first check.
+## Exact Paths on Android
+Open Settings, Apps, WhatsApp, Permissions, Contacts and choose Allow. Then open the Contacts app, open Settings or the menu, find Contacts to display or Accounts, and make sure the Google account and the phone or SIM groups are visible. Open Settings, Accounts, Google, Account sync and make sure Contacts is turned on. Back in WhatsApp, start a new chat, tap the three dots and choose Refresh. If you use a work profile or a second user, remember that contacts there are separate.
+## Exact Paths on iPhone
+Open Settings, scroll to WhatsApp and make sure Contacts is on. Then open Settings, Contacts, Accounts and confirm that iCloud or Gmail contacts are enabled. In Settings, Apple ID, iCloud, switch contacts on if you rely on iCloud. In WhatsApp, open the new chat screen and pull down to refresh. If you restored a backup, wait for iCloud to finish syncing before testing.
+| Platform | Setting to check |
+| Android | App permission, account sync, visible groups |
+| iPhone | App permission, iCloud or account contacts |
+| Both | Number format, duplicates, refresh |
+## Why a Contact Is Missing
+The most common cause is that the person does not use WhatsApp on that number. The second is a typo or a missing country code. A number saved as zero followed by a local number may work at home but fail when you travel or use another SIM. Save numbers in international format, with a plus sign and the country code. Another cause is a contact saved only on a SIM or in an app that is hidden from the contact list, so check where the entry lives.
+## Dealing With Duplicates
+Duplicate entries confuse names, because WhatsApp may show the first one it finds. Use the merge or duplicates option in your contacts app, keep one entry per person and add all numbers to it. After merging, refresh WhatsApp. If you share one number between two phones, remember that each phone will show its own saved names.
+## Contacts, Privacy and Permissions
+Granting contact access lets WhatsApp upload numbers to find friends. If you prefer not to, you can deny it and add people by number, but you lose automatic names. Review which apps have contact access in your privacy settings and remove it from apps that do not need it. See [[social:whatsapp-privacy-settings-you-must-turn-on-now|WhatsApp privacy settings]] for related options.
+## Dual SIM, Work Profile and Clone Apps
+Phones with dual apps or work profiles run separate copies of WhatsApp, each with its own contact view. If names are missing in one copy, check that copy's permission and the profile that holds the contacts. Clone apps may not have access to the main contact list at all. If you use two numbers, make sure each copy is registered and has permission.
+## When to Reinstall
+If permissions, sync and refresh fail, back up chats, uninstall and reinstall WhatsApp, then verify your number and allow contacts when asked. Contacts are not lost because they live in your account. After reinstalling, wait for the restore to finish and refresh once more. If problems continue, clear the contacts storage or sync again by removing and adding the account.
+## Quick Troubleshooting Questions
+Does the contact appear in your phone's contact app? If not, the issue is in the phone. Does it appear in other messaging apps? If yes, it is a WhatsApp permission or format issue. Does it work after toggling airplane mode? If yes, the network was the cause. Write the answers down and you will know where to look.
+=== social/instagram-feed-not-loading-couldnt-refresh-feed-posts-not-showing-fix-cache-network-vpn
+desc+: Device specific steps and a symptom table help you choose the right fix quickly.
+exc+: A symptom table, device specific steps for Android and iPhone, DNS and VPN advice, date and time checks, account restriction signs and prevention habits help you solve feed loading problems.
+lead+: A symptom table and device specific steps follow below.
+## Symptoms and What They Usually Mean
+| What you see | Likely cause |
+| Couldn't refresh feed with a retry button | Network or temporary server error |
+| Blank white feed | Corrupt cache or outdated app |
+| Spinner that never ends | Slow connection, VPN or DNS issue |
+| Old posts only | Feed not refreshing, background data off |
+| Stories load but feed does not | Account limit or app bug |
+| Works on Wi-Fi, fails on data | Carrier or data saver setting |
+## Worked Example: Only Wi-Fi Fails
+Karan finds that Instagram loads on mobile data but not on home Wi-Fi. Other apps work on Wi-Fi, so the router is fine. He restarts the router and sets the phone to use automatic DNS instead of a custom entry that blocked some Instagram domains. The feed loads at once. The lesson is to test both networks, because a problem on one points to router, DNS or ad blocking settings, not to Instagram.
+## Network and DNS Checks
+Turn Wi-Fi off and on, forget the network and join again, and test another access point. If you use a private DNS or an ad blocking DNS, switch to automatic for a test, since some filters block Instagram content delivery domains. Check that your router firewall is not blocking social media for parental controls. If your internet is slow in general, run a speed test and restart the modem. See [[how-to:how-to-fix-slow-wifi-one-device-only-mtu-power-saving-driver|fixing slow Wi-Fi on one device]] for device level causes.
+## VPNs, Proxies and Data Saver
+VPN exit addresses are shared by many users and may be rate limited. Turn off the VPN, test and, if you need it, choose another server. On Android, disable Data Saver for Instagram under Mobile data and Wi-Fi, Data usage. On iPhone, turn off Low Data Mode for the network. Also check that Instagram is allowed background data, since restricted background data can leave an old feed.
+## Clearing Cache on Android and iPhone
+On Android, long press Instagram, open App info, Storage and cache, and choose Clear cache. Avoid Clear storage unless you are ready to log in again. On iPhone there is no cache button, so use Offload App in Settings, General, iPhone Storage, then reinstall it, which keeps your account data on Instagram's servers. After either step, open the app on a stable network and wait for the feed.
+## App Version and System Updates
+Old versions may stop working when Instagram changes its servers. Update from the Play Store or App Store, and check that your phone's system software is current, since some features need a recent system library. If you installed Instagram from outside the official store, replace it. If the update does not appear, you may be on a phone that is no longer supported, and using the mobile web version is the practical option.
+## Account Level Causes
+Rarely, a feed problem comes from the account: a temporary restriction after many actions, a pending security check, a deactivated account or a bug tied to your profile. Signs include messages about trying again later, forced logout or missing features. Wait a day, avoid mass following, and complete any security check. See [[social:instagram-suspicious-login-attempt-loop-cant-log-in|suspicious login loops]] if you are asked to confirm your identity repeatedly.
+## Reinstall Checklist
+Before uninstalling, make sure you know your password and have access to your email, phone number and any two factor method, because you will log in again. Save drafts if needed, since unsent drafts may be removed. Uninstall, restart the phone, install the latest version and log in once. Do not log in many times in a row, because repeated attempts can trigger security checks.
+## When to Contact Support
+If the problem continues on several networks and on another phone, use the app's help menu to report it with a screenshot and the time. Include your phone model and app version. This helps engineers find bugs that affect a group of users. Meanwhile, you can use Instagram in a browser.
+## Prevention Habits
+Keep the app and system updated, avoid beta or modified clients, review VPN and DNS settings after changes, keep enough storage free and restart the phone weekly. Such habits keep most loading errors away.
+=== social/meta-verified-instagram-facebook-requirements-cost-review-time-rejected-fix-impersonation-protection
+desc+: A comparison table, a worked example and alternatives for small creators are included.
+exc+: A comparison table, a worked rejection example, ID matching tips, impersonation response steps and alternatives such as strong profile security, linked websites and link in bio pages help you decide.
+lead+: A comparison table and a worked rejection example follow below.
+## Old Blue Tick Versus Meta Verified
+| Aspect | Notable account badge | Meta Verified subscription |
+| Who gets it | Public figures, brands, notable people | Anyone who meets identity rules |
+| Cost | Free, by application | Monthly or yearly fee |
+| Basis | Notability and authenticity | Government ID match and activity |
+| Extras | Limited | Impersonation protection, support access |
+| Changes to name | Restricted | May require review |
+Both show a badge, but the meaning differs. A subscription badge confirms identity, not importance, so audiences may treat it differently, and it should not be used to imply endorsement by a company.
+## Worked Example: A Rejected Request
+Priya, a food blogger, applies for Meta Verified. Her Instagram name is Priya Eats, while her ID shows her full legal name. The review rejects the request because the profile name does not match. She changes the display name to her legal name and adds the blog name in the bio, uploads a clear face photo and waits a few days. The second request passes. She learns that the badge relies on the name field and not on the username, so she keeps her handle unchanged.
+## Preparing a Strong Application
+Use a recent, clear profile photo showing your face, set your display name to match your ID, fill in a short bio, post a few real photos and keep the account active. Remove spam links and avoid names with symbols or titles that the ID does not show. Turn on two factor authentication before applying, because accounts with weak security can be limited. Check that your email and phone number are confirmed.
+## Business and Brand Accounts
+Businesses may need to verify with business documents, and some features depend on the country. Meta shows eligible options inside the app. Do not apply with a fake business, because a failed attempt may harm the account. If you run a page for a company, make sure the person applying has the right role.
+## Understanding Cost and Value
+Compare the price with what you receive: badge, protection, easier recovery and priority help. A creator whose name is often copied may value the protection, while a small shop owner may prefer to spend the money on ads or a website. Consider the yearly cost, set a review date and cancel if you do not use the perks. Subscription prices vary by country and platform, so check the current price shown in the app instead of relying on old figures.
+## Impersonation Response Plan
+Even with a badge, copycats appear. Save evidence with screenshots and links, report the fake account using the impersonation form, warn your followers in a story or pinned post and ask friends to report. If scammers message your audience, post a clear notice that you will never ask for money or codes. See [[social:instagram-giveaway-scam-fake-brand-ambassador-collab|giveaway scams]] for common tricks used by fake accounts.
+## Account Security Matters More Than the Badge
+A hacked verified account is harmful, because people trust it. Use a strong unique password, an authenticator app, backup codes and a recovery email you control. Review login activity monthly and remove old devices. See [[social:social-media-2fa-lockdown-hardware-security-keys-totp|two factor lockdown guide]] for advanced options.
+## Alternatives to Paying
+Build trust with a consistent profile, link your website and other platforms, use a custom domain email, keep an up to date link in bio page and collect testimonials. Search engines and audiences value consistency. See [[social:creator-link-in-bio-trackers-linktree-utm-referral|link in bio tools]] for a way to connect your channels.
+## What to Do If You Cancel
+Your badge may be removed at the end of the billing period. Keep your recovery information current and note any support tickets. If you plan to return, avoid changing your name in the meantime so the account stays eligible.
+=== social/whatsapp-waiting-for-this-message-this-may-take-a-while-fix-end-to-end-encryption-session-restore
+exc+: It also covers prevention habits and scams to avoid.
+lead+: Scam warnings and prevention habits follow too.
+## Special Cases: Groups, Communities and Channels
+In groups, each member's device keeps a separate session with yours, so the waiting notice may appear for messages from only one or two people. Ask one of them to send a fresh message, and the group usually repairs itself. Admins can also remove and add a member who has persistent trouble, but this should be a last resort. In communities and channels, the problem is rare because messages are handled differently, but an outdated app can still show unsupported or waiting notices.
+## Business Accounts and Customer Support
+Small businesses that use WhatsApp Business see this notice when customers reinstall the app. Reply with a polite request to resend the message, and keep a template ready: Please send your message again, your phone may have changed. For customers who use web tools or an API provider, make sure the provider's connection is healthy, since cloud based setups follow the same encryption rules. Keep notes of important orders outside the chat so that nothing is lost while messages wait.
+## Backup Safety Checklist
+Check the time of the last backup, the amount of free space in the cloud account and whether end-to-end encrypted backup is turned on. If you use an encrypted backup, keep the password or the sixty four digit key safe, because without it the backup cannot be restored. Test a restore on a spare phone if the chats are important. Never store the key in a chat or an email that others can read.
+## Troubleshooting Order Summary
+Wait online, ask for resend, update, fix date and storage, restart, relink devices, back up, reinstall and contact support. Follow this order and avoid skipping to reinstall, which is the step that can create new sessions and more waiting notices. Record the time you started each step so support can review your case if needed.
+=== social/whatsapp-contacts-not-showing-names-only-numbers-missing-contact-sync-fix-android-iphone
+exc+: It also explains privacy choices and a safe reinstall plan.
+lead+: Privacy choices and a safe reinstall plan follow too.
+## Importing and Exporting Contacts Safely
+If your contacts live only on an old SIM or in a file, import them into your Google or iCloud account so that all apps can use them. On Android, use the contacts app import option for SIM or a vCard file. On iPhone, import through iCloud or a contacts file. After importing, check for duplicates and refresh WhatsApp. Export a backup of your contacts file and keep it in a safe place, since contacts are as important as photos and often lack a second copy.
+## Business Numbers and Landlines
+Businesses sometimes save customers' numbers with extra spaces, brackets or extension codes that confuse matching. Clean the format, keep only digits and the plus sign, and remove notes from the number field. Landline numbers do not work with normal WhatsApp unless registered through the business app with a call verification option, so a landline contact will never show as a WhatsApp user in the normal app.
+## Troubleshooting Questions by Symptom
+| Symptom | Next step |
+| All names missing | Check contacts permission and account sync |
+| Some names missing | Check number format and visibility group |
+| Only new contacts missing | Refresh and check that sync is on |
+| Contact shows but cannot message | Number may not be on WhatsApp |
+| Names wrong | Merge duplicates, check old entries |
+## Privacy Choices Around Contact Access
+Contact access helps WhatsApp match friends, but it also shares phone numbers with the service in order to find matches. Decide what you are comfortable with. You can deny access and still message people by opening a chat with their number from a link, although you will not see saved names. Review your privacy settings regularly and remove contacts you no longer need so that your address book stays tidy and minimal.
+=== social/instagram-feed-not-loading-couldnt-refresh-feed-posts-not-showing-fix-cache-network-vpn
+exc+: It also covers prevention habits and web fallbacks.
+lead+: Prevention habits and web fallbacks follow too.
+## Instagram Lite, Web and Other Fallbacks
+While you fix the app, use Instagram in a mobile or desktop browser to stay in touch. The web version supports viewing the feed, posting from some devices and sending messages. On Android, a lighter version of the app may work better on weak phones. If you manage a business account, use Meta Business Suite in a browser to respond to messages and schedule posts so that work continues during the outage.
+## Reading Error Messages Carefully
+Messages such as Something went wrong, Try again later and Couldn't refresh feed differ in meaning. Something went wrong usually points to a server error. Try again later may indicate rate limits or action blocks. Couldn't refresh feed with a retry button is often a connection issue. Keep a note of the exact words, the time and any code, since support teams use them to find causes.
+## Battery Saver and Background Restrictions
+Aggressive battery saving can stop Instagram from loading in the background, so the feed looks old when you open the app. Allow background activity for Instagram, remove it from sleeping apps lists and keep enough storage free. These changes also fix delayed notifications. If you use a custom ROM or a very strict manufacturer skin, add Instagram to the allowed list.
+## Checking for Corrupt Downloads and Storage Problems
+A full phone can cause failures when the app cannot save images or caches. Free storage, remove large videos, and check for storage errors. If many apps misbehave, the issue is the phone, not Instagram. Restart in safe mode to see whether another app interferes, and uninstall recent apps that you do not trust.
+## Quick Summary
+Check outages, test networks, remove VPN, fix time, clear cache, update, log out and in, and reinstall last.
+=== social/meta-verified-instagram-facebook-requirements-cost-review-time-rejected-fix-impersonation-protection
+exc+: It also covers renewal, cancellation and safe use of the badge.
+lead+: Renewal, cancellation and safe use of the badge follow too.
+## Rules for Using the Badge Responsibly
+A verified badge should not be used to mislead people. Avoid claiming official status for a brand you do not represent, do not sell badges or offer to verify others and do not change your name to look like a company. Meta can remove the badge for impersonation, misleading claims or violations of community rules. Treat the badge as a proof of identity and keep behaviour consistent with it, since trust takes years to build and moments to lose.
+## Facebook Pages Versus Profiles
+On Facebook, the badge may apply to a personal profile, while pages have their own tools and verification options. Pages used for business may use separate steps and have roles that matter. Check that you are applying on the right surface, and that your page admin roles are correct, since a person without full control may not complete the process. Keep a second admin for safety.
+## Renewal, Billing and Cancellation
+Subscriptions renew automatically through the app store or Meta billing. Check the renewal date, keep payment details current and cancel before renewal if you do not want to continue. Read the refund terms, which differ by store and region. If a payment fails, the badge may be removed until payment resumes. Keep receipts in case you need to prove a purchase.
+## Frequently Asked Practical Questions
+Will the badge help me get monetised? No, monetisation has separate rules. Will it fix a hacked account? Support access helps but is limited, so security matters first. Can I verify two accounts? Rules vary, and each account is checked separately. Can minors apply? Age rules apply and vary by country. Is the review automated? It uses a mix of automation and human checks.
+=== social/whatsapp-waiting-for-this-message-this-may-take-a-while-fix-end-to-end-encryption-session-restore
+exc+: A short checklist is included.
+## Frequently Asked Practical Questions
+Can I read the message on WhatsApp Web while it waits on my phone? Sometimes, if the linked device has its own session, but do not rely on it. Does turning off disappearing messages help? No, that setting is unrelated. Can the sender see that I cannot read it? They may see delivered ticks but no reply, so tell them. Should I tap Learn more? It explains encryption, and it is safe, but it does not fix the message. Should I wait overnight? Often yes, if the other person is offline.
+## Final Checklist
+Stay online, request a resend, update, check storage and time, relink devices, back up, reinstall only if needed and never share codes.
+=== social/whatsapp-contacts-not-showing-names-only-numbers-missing-contact-sync-fix-android-iphone
+exc+: A final checklist is included.
+lead+: A final checklist is included too.
+## Group Chats and Unknown Numbers
+In groups you may see members as numbers if they are not in your contacts, which is normal. You can save them from the contact info screen, and the name appears afterwards. If you want to avoid saving strangers, rely on the group name and message context. In large groups, use caution with unknown numbers who send links or ask for money, and report spam from the group info page.
+## Contacts After Changing Phones or Accounts
+When you sign in to a new phone with the same Google account or Apple ID, contacts sync back after a few minutes, but WhatsApp may need a refresh. If you changed accounts, copy contacts to the new account first. If contacts were stored on the phone only, transfer them before wiping the old device. Always verify a few important contacts before resetting anything.
+## Final Checklist
+Permission on, accounts syncing, groups visible, numbers in international format, duplicates merged, refresh done and a backup made before any reinstall.
+=== social/instagram-feed-not-loading-couldnt-refresh-feed-posts-not-showing-fix-cache-network-vpn
+## Advanced Checks for Stubborn Cases
+If you have followed every step, test with a second Instagram account on the same phone, a different phone on the same network and your phone on a different network. If only one account fails, the account is the cause. If both accounts fail on your phone only, the phone or app is the cause. If both fail on every device on one network, the network is the cause. This method of changing one thing at a time isolates the problem faster than trying random fixes.
+## What Support Can and Cannot Do
+Support can confirm known outages and escalate bugs, but they rarely fix individual feeds directly. Provide a screen recording, device model, app version and time. Be polite and patient, and avoid sending sensitive information such as passwords. Third parties that promise to repair accounts for a fee are scams, so do not pay them.
+## Keep a Backup Plan
+Know how to reach important contacts through other apps, keep business information on a website and save important posts and photos outside Instagram. When a platform fails, preparation reduces stress.
+=== social/meta-verified-instagram-facebook-requirements-cost-review-time-rejected-fix-impersonation-protection
+exc+: A final checklist is included.
+## Checklist Before You Apply
+Check that your name matches your ID, your photo shows your face, your account is secure with two factor authentication, you meet the age and country rules and your profile has no violations. Read the current price and terms in the app, decide on a trial period and set a reminder to review the value after the first billing cycle. Keep screenshots of confirmations.
+## Summary
+Meta Verified confirms identity and adds support and protection. It is useful for creators and small businesses who are often copied or need faster help, and unnecessary for those who only want a badge. Match your details, secure your account and judge the subscription by its real benefits.
+=== social/whatsapp-waiting-for-this-message-this-may-take-a-while-fix-end-to-end-encryption-session-restore
+exc+: Tips follow.
+## When to Wait and When to Act
+Waiting a few hours is fine for casual chats. Act sooner for work or family messages by calling the person.
+=== social/whatsapp-contacts-not-showing-names-only-numbers-missing-contact-sync-fix-android-iphone
+## Contact Hygiene Routine
+Once a quarter, merge duplicates, delete old numbers, add country codes and export a backup. Check that sync is on after each system update, because updates sometimes reset permissions. A clean contact list makes WhatsApp, calls and messages work better, and it helps when you change phones.
+=== social/instagram-feed-not-loading-couldnt-refresh-feed-posts-not-showing-fix-cache-network-vpn
+## Safe Habits for Social Apps
+Avoid third party tools that ask for your password, since they cause login problems and security checks. Use official apps only and keep your phone updated. Close unused apps and keep storage free so that the system can run smoothly. Report persistent bugs through the app so that engineers see them. If you rely on Instagram for work, keep a second channel such as email or a website, so a failure never cuts you off from customers. Check status pages during major incidents before changing settings.
+## Quick Reference
+Test network, remove VPN, set time, clear cache, update, relog and reinstall.
+=== social/meta-verified-instagram-facebook-requirements-cost-review-time-rejected-fix-impersonation-protection
+## Questions to Ask Before Subscribing
+Do people copy my name? Do I need faster support? Is my account already secure? Can I afford the yearly cost? Will I keep my real name stable? Do I have a website that proves who I am? If most answers are yes, the subscription may help. If not, spend time on security, content quality and links that prove who you are.
+## How Audiences See the Badge
+Many followers recognise the badge as a sign of identity, but others know it can be bought, so trust still comes from content, honesty and track record. Explain who you are in your bio, link your website and respond to comments. A verified account that posts spam loses trust quickly, while an unverified account with a clear history can be trusted.
+## Final Advice
+Treat the badge as a tool, not a goal, and keep your account safe above all.
+=== social/whatsapp-waiting-for-this-message-this-may-take-a-while-fix-end-to-end-encryption-session-restore
+## One Last Tip
+Ask senders to send a short test message after you finish repairs, and confirm that it opens before you rely on the chat again.
+=== social/whatsapp-contacts-not-showing-names-only-numbers-missing-contact-sync-fix-android-iphone
+## Extra Tips for Families and Teams
+Share a simple rule: save numbers with the country code and a full name. For teams, keep a shared contact sheet and import it to every phone. Remove ex employees from shared lists, and keep personal and work numbers separated in groups so that sync and permissions remain easy to manage over time.
+=== social/instagram-feed-not-loading-couldnt-refresh-feed-posts-not-showing-fix-cache-network-vpn
+## When Everything Works Again
+Once your feed loads, turn the VPN back on only if needed, restore data saver gently and keep notes of what fixed it. If the issue returns, repeat the same step first, since problems often recur for the same reason.
+=== social/meta-verified-instagram-facebook-requirements-cost-review-time-rejected-fix-impersonation-protection
+## Reading the Terms Carefully
+Before paying, read the terms about refunds, name changes, support limits and what happens on cancellation. Take screenshots of the offer and billing dates. If anything is unclear, wait and check the help centre. Informed decisions avoid regret, and they keep your profile safe from rushed changes that could trigger reviews or limits.
+## Quick Recap
+Match identity details, secure the account, understand the perks and judge the cost over a year rather than a month.
+=== social/instagram-feed-not-loading-couldnt-refresh-feed-posts-not-showing-fix-cache-network-vpn
+## Notes for Creators and Businesses
+If your audience reports that your posts do not appear, check whether the issue is on your side or theirs. Ask a few followers to test, check your account status in settings and review recent content for rule violations that could limit distribution. Post again at another time and avoid deleting and reposting repeatedly. Keep a calm routine and document what changes so that you can tell support clearly.
+=== social/meta-verified-instagram-facebook-requirements-cost-review-time-rejected-fix-impersonation-protection
+## Privacy Considerations
+Verification requires submitting a government ID and possibly a selfie. Read how Meta stores and uses this data, and only submit documents inside the official app or website. Never send your ID to anyone claiming to be Meta support in a message or email. Scammers run fake verification offers on social platforms to steal documents and money. See [[social:detecting-fake-social-media-accounts-bot-farms|spotting fake accounts]] for warning signs.

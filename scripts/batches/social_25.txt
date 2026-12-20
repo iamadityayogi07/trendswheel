@@ -1,0 +1,255 @@
+=== social/discord-wont-open-update-failed-stuck-on-starting-update-loop-fix-windows-mac-cache-reinstall
+title: Discord Won't Open or Stuck on Update Failed Loop: Fix Starting, Checking for Updates and White Screen on Windows and Mac
+mt: Discord Won't Open or Update Failed Loop: Fixes for Windows
+md: Discord not opening or stuck on update failed? Fix processes, cache, antivirus blocks, permissions, proxy settings and clean reinstall on Windows and Mac.
+kw: discord wont open, discord update failed, discord stuck on checking for updates, discord white screen, discord reinstall clean, discord cache clear, discord javascript error
+tags: Discord; Update Failed; Windows; Mac; Fixes; Troubleshooting
+alt: Four-stage Discord fix from ending processes to clearing cache, allowing network access and clean reinstall
+badge: DISCORD STARTUP FIX
+t1: Discord Won't Open
+t2: Update Failed Fix
+s1: Break the update loop by ending processes, clearing cache and doing a clean
+s2: reinstall.
+card: Quick|End task|Restart|Run as admin|Check status
+card: Cache|Clear AppData|Roaming|Local|Reinstall
+card: Network|Firewall|Proxy|DNS|Antivirus
+dt: Reset the Desktop App Cleanly
+dsub: Close every Discord process, clear its cached files, allow network access and reinstall the latest version
+step: 1. Close|End every Discord process|in Task Manager|Processes
+step: 2. Clear|Delete cached app data|folders safely|Cache
+step: 3. Allow|Check firewall, proxy and|antivirus blocks|Network
+step: 4. Reinstall|Install the latest app from|the official site|Clean
+take: Most Discord start and update loops come from stuck processes, damaged cache or blocked network access, so close, clear, allow and reinstall in that order.
+desc: When Discord will not open, sticks on Checking for updates, shows Update failed or opens to a white or grey screen, the cause is usually stuck background processes, a damaged cache, blocked network access or a corrupted installation. This guide explains how the desktop updater works, how to end processes, how to clear app data safely, how to check firewall, antivirus, proxy and DNS settings, how to run as administrator, how to reinstall cleanly on Windows and Mac, and how to use the browser version while you fix it.
+exc: A Discord that loops on updates can lock you out of friends and communities. This article explains how the updater works, how to end processes, clear cache folders, fix permissions, firewall, antivirus and proxy blocks, reinstall cleanly and use the web version meanwhile, with careful steps that keep your account and servers safe.
+---
+If **Discord will not open or shows Update failed**, **end all Discord processes** in Task Manager, **restart the PC**, **run Discord as administrator**, **clear the Discord cache folders**, check **firewall, antivirus, proxy and DNS** blocks, then **uninstall and reinstall the latest version** from the official site. Meanwhile, use **Discord in a browser**. These steps fix most **update loops, white screens and startup failures** on **Windows and Mac**.
+## How the Desktop Updater Works
+Discord checks for updates on start, downloads files and restarts. If a process is stuck or files are damaged, it loops.
+| Symptom | Likely cause |
+| Checking for updates forever | Network or stuck process |
+| Update failed | Permission or antivirus block |
+| White or grey screen | Cache or GPU problem |
+## Step 1: Use the Web Version
+Open discord dot com in a browser and log in. This confirms your account is fine.
+## Step 2: End All Discord Processes
+Open Task Manager, end Discord and Update processes, and restart.
+!fig End processes, clear cache, allow network and reinstall.
+## Step 3: Run as Administrator
+Right click Discord and run as administrator once to fix permission problems.
+## Step 4: Clear the Cache
+Delete cache folders in AppData. Do not delete other apps. See [[how-to:how-to-fix-windows-11-slow-performance-high-disk-cpu-usage-task-manager-resource-monitor-cleanup|Windows cleanup checks]].
+## Step 5: Check Firewall, Antivirus and Proxy
+Allow Discord and Update in security software and turn off proxy or VPN for testing. See [[how-to:how-to-fix-ethernet-unidentified-network-no-internet-windows-11-dhcp-169-254|network fixes]].
+## Step 6: Check Date and Time
+Wrong time breaks secure connections.
+## Step 7: Update Windows and Drivers
+Install updates and graphics drivers if the screen is white. See [[how-to:how-to-fix-wifi-option-missing-no-wifi-adapter-windows-11-device-manager-driver-airplane-mode-wlan-autoconfig|Wi-Fi driver fixes]].
+## Step 8: Reinstall Cleanly
+Uninstall, delete leftover folders, download the installer from the official site and install.
+## Step 9: Check Account Safety
+If Discord asks to log in unexpectedly, check for token theft. See [[social:discord-token-stealers-qr-login-scams-account-recovery|token stealer recovery]].
+## Step 10: Try Other Builds
+Use the browser or mobile app while waiting for a fix.
+## Common Mistakes
+Downloading Discord from unofficial sites and deleting wrong folders.
+## Prevention Tips
+Keep the app updated and avoid cleaners that delete app data.
+???
+Why is Discord stuck on checking for updates? :: A stuck process, blocked network access or damaged cache often keeps the updater from finishing.
+Will clearing cache delete my servers? :: No. Servers and messages are stored on your account, not in the local cache.
+Should I reinstall Discord? :: Yes after ending processes and clearing cache, using the official installer.
+Is the browser version safe to use? :: Yes, if you use the official site and log in carefully.
+Can antivirus cause update failed? :: Yes. Some security tools block the updater, so allow it.
+Why is the screen white? :: Often graphics acceleration, cache or driver issues, so update drivers and clear cache.
+
+=== social/youtube-notifications-not-working-subscriptions-feed-missing-videos-bell-all-fix-android-iphone
+title: YouTube Notifications Not Working or Subscriptions Feed Missing Videos: Fix Bell Alerts, Push Settings and Delays on Android and iPhone
+mt: YouTube Notifications Not Working: Fix Bell Alerts and Feed
+md: YouTube notifications not working or subscription videos missing? Fix bell settings, All vs Personalized, permissions, battery limits and scheduled digest.
+kw: youtube notifications not working, youtube bell icon, youtube subscriptions feed missing videos, youtube scheduled digest, youtube push notifications, youtube notification settings
+tags: YouTube; Notifications; Subscriptions; Bell Icon; Fixes; Android
+alt: Four-stage YouTube notification fix from bell setting to app notification settings, system permission and battery limits
+badge: YOUTUBE ALERT FIX
+t1: YouTube Notifications
+t2: Not Working Fix
+s1: Fix bell alerts and a missing subscriptions feed with channel, app and
+s2: system settings.
+card: Channel|Bell icon|All|Personalized|None
+card: App|Notification types|Digest|Quiet hours|Sound
+card: Phone|Permission|Battery|Focus|Data
+dt: Check Three Layers of Settings
+dsub: Set the bell on each channel, allow notifications in YouTube settings and remove phone restrictions
+step: 1. Bell|Set the bell to All for|channels you care about|Channel
+step: 2. App|Check YouTube notification|settings and digest|Settings
+step: 3. Phone|Allow alerts and remove|battery limits|Permission
+step: 4. Feed|Refresh and check the|subscriptions tab|Feed
+take: YouTube only sends alerts you choose in three places, the channel bell, the app settings and the phone permissions, so check all three.
+desc: When YouTube stops notifying you about new videos, or the subscriptions feed seems to miss uploads, the cause is usually the bell setting on the channel, a scheduled digest, app notification types, phone permissions or battery limits. This guide explains the difference between All, Personalized and None, how to turn on alerts per channel, how to check notification types and quiet hours, how to fix Android and iPhone permissions, how to refresh the subscriptions feed, and how to handle account, supervised and Kids profile limits.
+exc: Missing YouTube alerts can mean missing videos from creators you follow. This article explains the bell icon options, notification digests, app and phone settings, battery rules, subscription feed refresh, account and region issues, and a simple test that confirms alerts now arrive when a channel uploads.
+---
+If **YouTube notifications are not working**, set the **bell to All** on the channels you care about, check **YouTube notification settings and scheduled digest**, allow **notifications in phone settings**, remove **battery and data limits**, turn off **Do Not Disturb** and **refresh the subscriptions feed**. The **bell icon has three states**: All, Personalized and None, and only **All** sends every upload alert. Check **account and supervised settings** if alerts are still missing.
+## Why YouTube Alerts Fail
+Alerts depend on channel level choices, app settings and phone permissions. Any one can block them.
+| Layer | Example issue |
+| Channel bell | Set to Personalized or None |
+| App settings | Scheduled digest on |
+| Phone | Notifications disabled |
+## Step 1: Set the Bell
+Open the channel, tap the bell icon and choose All.
+## Step 2: Check Notification Settings in YouTube
+Open Settings, Notifications and review subscriptions, recommended videos and scheduled digest.
+!fig Bell, app settings, phone permission and feed refresh.
+## Step 3: Turn Off Scheduled Digest
+If digest is on, alerts arrive once a day instead of instantly.
+## Step 4: Allow Phone Notifications
+Allow notifications for YouTube in system settings. See [[social:snapchat-notifications-not-working-delayed-no-sound-fix|a similar fix for Snapchat]].
+## Step 5: Battery and Data Limits
+Allow background data and remove battery limits. See [[how-to:how-to-fix-samsung-galaxy-battery-drain-after-one-ui-update|battery optimisation settings]].
+## Step 6: Refresh the Subscriptions Feed
+Pull to refresh and check that the channel is subscribed. See [[social:youtube-video-stuck-processing-or-low-quality-upload|new upload delays]].
+## Step 7: Check Account, Region and Kids Settings
+Supervised accounts and Kids profiles have limits. See [[social:youtube-kids-supervised-accounts-watch-history-algorithm|supervised accounts]].
+## Step 8: Clear Cache and Update
+Update the app and clear cache.
+## Step 9: Test With a New Upload
+Wait for a channel to upload and check the alert.
+## Step 10: Reinstall
+Reinstall if nothing works.
+## Common Mistakes
+Leaving the bell on Personalized and forgetting digest mode.
+## Prevention Tips
+Review settings after updates.
+???
+Why am I not getting YouTube notifications? :: The bell may be set to Personalized or None, digest may be on, or phone settings may block alerts.
+What is the difference between All and Personalized? :: All sends every upload alert, while Personalized sends only some based on YouTube's choices.
+Does scheduled digest delay alerts? :: Yes. It bundles alerts into one daily message.
+Will unsubscribing and subscribing again help? :: Rarely, but it can reset the bell setting.
+Why is the subscriptions feed missing videos? :: Videos may be hidden, delayed, filtered or not yet processed.
+Do alerts work for supervised accounts? :: Settings may be limited by parental controls.
+
+=== social/x-twitter-notifications-not-working-delayed-push-fix-android-iphone-quality-filter-muted-words
+title: X (Twitter) Notifications Not Working or Delayed: Fix Push Alerts, Quality Filter, Muted Words and Missing Mentions on Android and iPhone
+mt: X Twitter Notifications Not Working: Fix Push Alerts and Filters
+md: X notifications not working or late? Fix push settings, quality filter, muted words, phone permissions, battery limits, account issues and app problems.
+kw: x notifications not working, twitter notifications delayed, x quality filter, muted words, x mentions missing, x push notifications, x notification settings
+tags: X; Twitter; Notifications; Quality Filter; Fixes; Android
+alt: Four-stage X notification fix from app push settings to filters, phone permissions and battery limits
+badge: X ALERT FIX
+t1: X Notifications
+t2: Not Working Fix
+s1: Fix missing mentions and late alerts by checking filters, push settings and
+s2: phone limits.
+card: Filters|Quality|Muted words|Muted accounts|Mentions
+card: Push|Types|Sound|Preferences|Channels
+card: Phone|Permission|Battery|Focus|Data
+dt: Filters Can Hide Alerts Too
+dsub: Check X filters and push preferences first, then phone permissions and power limits
+step: 1. Filters|Review quality filter and|muted words|Filters
+step: 2. Push|Turn on push types you|want|Push
+step: 3. Phone|Allow notifications and remove|battery limits|Phone
+step: 4. Account|Check restrictions and|log out and in|Account
+take: Missing X alerts often come from filters you set yourself, push settings or phone limits, so check them in that order.
+desc: When X notifications stop or mentions seem to vanish, the reason may be a filter such as quality filter or muted words, push preferences, phone permissions or battery limits, not a bug. This guide explains how X decides what to notify, how to review the notifications tab and filters, how to turn on push types, how to allow permissions and remove battery and data limits on Android and iPhone, how to refresh login and cache, how account restrictions affect alerts, and how to test the result.
+exc: Are your replies missing or alerts late? This article explains X notification filters, quality filter and muted words, push preferences, phone permissions and power limits, account restrictions, cache and reinstall steps, and a simple test with a second account so you can confirm that alerts work again.
+---
+If **X notifications are not working**, open **Settings, Notifications** and check **filters**, including **quality filter, muted words and muted accounts**, turn on the **push notification types** you want, **allow notifications in phone settings**, remove **battery and data saver limits**, turn off **Focus modes**, then **log out and in** or **reinstall**. Remember that **muted words and filters can hide alerts** without any error message.
+## How X Decides What to Show
+Alerts depend on your filters, your preferences and who interacts with you.
+| Setting | Effect |
+| Quality filter | Hides low quality or spammy alerts |
+| Muted words | Hides alerts containing words |
+| Muted accounts | Hides alerts from those accounts |
+## Step 1: Check the Filters
+Open Settings and privacy, Notifications, Filters. Review quality filter and muted accounts.
+## Step 2: Review Muted Words
+Remove words that might hide mentions.
+!fig Filters, push, phone permissions and account checks.
+## Step 3: Enable Push Notifications
+Open Notifications, Preferences, Push notifications and turn on types.
+## Step 4: Allow System Permission
+Allow notifications for X in phone settings.
+## Step 5: Battery, Data and Focus
+Remove limits and allow background data. See [[social:facebook-notifications-not-working-delayed-messenger-alerts-missing-fix|a similar Facebook fix]].
+## Step 6: Check Account Restrictions
+Locked or limited accounts may not get alerts. See [[social:x-twitter-account-suspended-locked-appeal-reinstatement|locked accounts]] and [[social:x-twitter-rate-limit-exceeded-error-fix|rate limit errors]].
+## Step 7: Clear Cache and Update
+Update the app and clear cache.
+## Step 8: Log Out and In
+Refresh the push token.
+## Step 9: Test With Another Account
+Mention yourself from a second account.
+## Step 10: Reinstall
+Reinstall if the problem remains.
+## Common Mistakes
+Forgetting muted words and turning off all push types.
+## Prevention Tips
+Review filters monthly.
+???
+Why am I not getting X notifications? :: Push may be off, filters may hide alerts, or phone permissions and battery limits may block them.
+What is the quality filter? :: A setting that hides alerts from low quality or spam like accounts.
+Can muted words hide mentions? :: Yes. Muted words can hide any alert that contains them.
+Why are alerts late? :: Battery saver, data limits and weak networks delay push messages.
+Does a suspended account get alerts? :: Restricted accounts may have limited alerts.
+Will reinstalling help? :: It can refresh the push token after settings are checked.
+
+=== social/instagram-who-viewed-my-profile-myths-real-insights-profile-visitors-apps-scam-stalker-detect-guide
+title: Who Viewed My Instagram Profile? Myths, Real Insights, Fake Visitor Apps and How to See Profile Visits, Story Viewers and Stalkers Safely
+mt: Who Viewed My Instagram Profile? Myths, Insights and Scam Apps
+md: Can you see who views your Instagram profile? Learn what insights show, why visitor apps are scams, how story viewers work and how to stay private.
+kw: who viewed my instagram profile, instagram profile visitors, instagram stalker app scam, instagram story viewers, profile visits insights, instagram privacy, fake profile viewer apps
+tags: Instagram; Profile Views; Privacy; Scams; Insights; Story Viewers
+alt: Four-stage Instagram visitor check from knowing what is visible to using insights, story viewers and avoiding scam apps
+badge: PROFILE VIEWER MYTHS
+t1: Who Viewed My
+t2: Instagram Profile?
+s1: See what Instagram really shows, why visitor apps are scams and how to
+s2: protect your privacy.
+card: Real|Story viewers|Insights|Profile visits|Counts only
+card: Myths|Visitor apps|Secret lists|Top fans|Stalker
+card: Safe|Private account|Block|Restrict|Review
+dt: What You Can and Cannot See
+dsub: Instagram shows story viewers and visit counts, but never a list of people who viewed your profile
+step: 1. Know|Understand what Instagram|shows and hides|Facts
+step: 2. Check|Use insights for visit counts|and story viewers|Insights
+step: 3. Avoid|Do not use visitor apps|or share your login|Safety
+step: 4. Protect|Set privacy and block or|restrict people|Privacy
+take: Instagram does not show who viewed your profile, so apps that claim to are scams, and your real tools are insights, story viewer lists and privacy settings.
+desc: Many people want to know who is checking their Instagram profile, and scammers use that curiosity to steal accounts. This guide explains what Instagram actually shows, how profile visit counts and story viewer lists work, why profile visitor and stalker apps cannot work, how scams and fake login pages operate, how to read insights without being misled, how to review followers and blocks, and how to protect your account and privacy with practical settings.
+exc: Wondering who looks at your profile? This article explains what Instagram shows and does not show, how story viewers and profile visit counts work, how visitor apps and fake sites steal accounts, how to check suspicious activity and the privacy settings that really protect you from unwanted attention.
+---
+**Instagram does not show who visited your profile.** You can see **story viewers**, **profile visit counts in insights** on professional accounts and **followers or likes**, but no list of **profile visitors**. Apps and websites that claim to show visitors are **scams or data traps** that steal **logins**. Protect yourself with **two factor authentication, private account settings, blocking and restricting** unwanted people, and ignore **stalker app** offers.
+## What Instagram Really Shows
+Instagram shows who viewed your story, who liked or commented and total profile visits on professional accounts.
+| Feature | What you see |
+| Story viewers | List of accounts who viewed |
+| Profile visits | A count only |
+| Likes and comments | Names of interacting accounts |
+## Why Visitor Apps Cannot Work
+Instagram does not give this data to apps. Any tool claiming it is guessing or stealing.
+## How Scams Work
+Fake apps ask you to log in, then take your password or send spam. See [[social:recover-hacked-instagram-account-email-phone-changed|recovering a hacked account]].
+!fig Facts, insights, avoid scams and protect privacy.
+## Reading Profile Visit Counts
+Professional accounts show visits over time. See [[social:instagram-insights-reach-vs-impressions-views|reach and views explained]].
+## Story Viewers and Order
+The viewer list is not a ranking of who looks most. Do not trust apps that claim to rank top fans.
+## Unwanted Attention and Stalkers
+Block, restrict and report. See [[social:stop-abusive-comments-and-dm-requests-instagram-hidden-words|hidden words and DM controls]] and [[social:handle-online-harassment-cyberbullying-evidence-block|harassment evidence]].
+## Privacy Settings
+Make the account private, limit story replies and review close friends. See [[social:instagram-close-friends-story-privacy-screenshot-myths|close friends privacy]].
+## Check Login Activity
+Review devices and sessions regularly.
+## Stay Safe From Phishing
+Do not click links that claim to show visitors.
+## Common Mistakes
+Sharing passwords with apps and trusting screenshots from strangers.
+## Prevention Tips
+Enable two factor authentication and keep recovery details current.
+???
+Can I see who viewed my Instagram profile? :: No. Instagram does not provide a list of profile visitors, only story viewers and visit counts on professional accounts.
+Do profile viewer apps work? :: No. They cannot access that data and are usually scams that steal logins.
+How do I see who viewed my story? :: Open your story and swipe up or tap the viewer count to see the list.
+Does the order of story viewers mean anything? :: It is not a ranking of who visits your profile most.
+What should I do if I used a visitor app? :: Change your password, enable two factor authentication and remove the app from connected apps.
+How do I stop someone from viewing me? :: Make your account private, block or restrict them.
