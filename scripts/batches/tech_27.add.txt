@@ -1,0 +1,208 @@
+=== tech/service-mesh-envoy-istio-explained
+exc+: It includes a worked example, a comparison table, step by step guidance, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real clusters with checklists that help engineers, students and small teams review their own setups with confidence.
+lead+: You will also see a worked example, a comparison table and a checklist for applying a mesh to your own cluster.
+## The Problem a Mesh Solves
+In a monolith, a function call is reliable and private. When the same logic is split into dozens of services, every call becomes a network request that can fail, slow down or be intercepted. Teams then need encryption between services, timeouts and retries, load balancing, certificate rotation, metrics for every hop and a way to roll out new versions gradually. Implementing all of this inside each service means repeating the same code in several languages, and every library update becomes a coordinated project. A service mesh pulls these concerns out of the application and into a uniform infrastructure layer. The application keeps its business logic and calls another service by name, while proxies do the networking work.
+## Data Plane and Control Plane
+The data plane is the set of proxies that actually carry requests. In the common design, a proxy runs as a sidecar container in every pod, and iptables rules or a similar mechanism redirect all inbound and outbound traffic of the pod through it. Envoy is the most widely used proxy, and it supports HTTP, gRPC and plain TCP, with rich load balancing, health checking and telemetry. The control plane is a separate service that holds the desired configuration and pushes it to the proxies through a discovery API often called xDS. It also acts as a certificate authority, issuing short lived certificates to each workload. Istio and Linkerd are the best known control planes. Linkerd uses its own lightweight Rust proxy, while Istio uses Envoy.
+## Worked Example: Rolling Out a New Version Safely
+A shop runs a checkout service and wants to release version two without risking every customer. Without a mesh, the team would add a second deployment and juggle load balancer weights by hand. With a mesh, they define a routing rule that sends ninety percent of requests to version one and ten percent to version two. The proxies apply the rule instantly, and dashboards show error rate and latency for each version. After an hour with healthy numbers, the team shifts to fifty percent, then to one hundred. If errors rise, a single change returns all traffic to version one in seconds. The same rule can mirror a copy of traffic to a test version, or route requests that carry a special header to a canary, so engineers can test with real data without exposing customers.
+## Mutual TLS and Workload Identity
+Plain TLS proves the server to the client. Mutual TLS proves both sides. In a mesh, the control plane gives each workload a certificate tied to an identity such as a service account, often following the SPIFFE format. Proxies use these certificates to authenticate each other and encrypt traffic, and certificates rotate automatically, often every day, so stolen keys expire quickly. Authorization policies can then say that the payment service accepts calls only from the checkout service, which limits the damage from a compromised pod. Start in permissive mode so plain and encrypted traffic both work, check that all clients are mesh enabled, and then switch to strict mode.
+## Retries, Timeouts and Circuit Breaking
+Proxies can retry failed requests, but retries must be used carefully. Retrying a request that is not idempotent can duplicate payments, and retries without limits can multiply load on a struggling service. Good meshes support retry budgets, per try timeouts and outlier detection that ejects unhealthy instances from the pool for a while. Circuit breaking limits concurrent connections and pending requests, so a slow dependency cannot exhaust the caller. Set an overall deadline for each user request and keep it shorter than the sum of retries across the chain.
+## Observability Out of the Box
+Because every request passes through a proxy, the mesh can report request rate, error rate and latency per service pair without code changes. It can also propagate trace headers, so distributed traces show the path of a request across services, although the application must forward the headers for traces to connect. Access logs from proxies help debug mysterious failures. This gives teams the golden signals for every service on day one.
+## Mesh Versus API Gateway and Ingress
+An API gateway or ingress controller handles traffic entering the cluster from outside, with concerns such as public routing, authentication of users, rate limits per customer and TLS for external domains. A mesh handles traffic between services inside. Many mesh products include an ingress gateway built from the same proxy technology, which can blur the line, but the roles differ. You can use a gateway without a mesh, and that is the right choice for many teams.
+## Ambient Mesh and eBPF Designs
+Sidecars have costs: each pod needs a proxy that uses memory and CPU, upgrades require restarting pods and traffic redirection can confuse some applications. Ambient mesh, introduced in Istio, splits the work. A shared node level component handles layer four features such as mTLS and basic authorization, and optional waypoint proxies handle layer seven features for namespaces or services that need them. This reduces overhead for workloads that only need encryption. Cilium takes a different approach, using eBPF in the kernel to handle many functions without per pod proxies, with Envoy used where layer seven features are required. Each design trades isolation, features and maturity differently.
+## Costs and When Not to Use a Mesh
+A mesh adds latency of a millisecond or less per hop on typical setups, uses tens of megabytes of memory per sidecar and adds new components to upgrade and monitor. It also adds new failure modes, such as a misconfigured policy blocking traffic. Small teams with a handful of services often do better with a load balancer, a good client library and timeouts configured in the application. Consider a mesh when you have many services owned by different teams, need uniform mTLS and policy for compliance, or want fine grained traffic control for progressive delivery.
+## Comparison Table
+| Approach | Strength | Weakness |
+| Libraries in each service | No extra proxy | Repeated per language, hard to update |
+| Sidecar mesh | Uniform features, mature | Resource overhead, upgrades |
+| Ambient or node level mesh | Lower overhead | Newer, different failure modes |
+| eBPF based networking | Efficient layer four | Layer seven needs extra proxy |
+| Gateway only | Simple | No internal policy |
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Pod has no sidecar | Namespace not labelled for injection | Label and restart pods |
+| 503 with upstream connect error | mTLS mismatch or no healthy endpoints | Check policy mode and endpoints |
+| Traffic fails after strict mTLS | A client is outside the mesh | Add it or use an exception |
+| Traces do not connect | App does not forward headers | Propagate trace headers |
+| High latency | Too many hops or retries | Review timeouts and topology |
+| Job never finishes | Sidecar keeps pod alive | Use lifecycle settings to stop it |
+=== tech/iommu-dma-remapping-vt-d-explained
+exc+: It includes a worked example, a settings table, step by step checks for Windows and Linux, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real machines with checklists that help builders, admins and curious users verify their own protection.
+lead+: You will also see a worked example, a table of terms and a checklist for checking your own computer.
+## Why Devices Can Touch Memory at All
+A computer is faster when devices move data without the processor copying every byte. A network card receiving packets, an SSD returning a file or a graphics card fetching textures all use direct memory access, or DMA. The device becomes a bus master and reads or writes system memory using addresses supplied by the driver. Early systems trusted every device completely, because the driver was assumed to program it correctly. That trust is dangerous. A buggy driver can corrupt memory, a faulty device can scribble on kernel data and a malicious device plugged into an external port can read passwords and encryption keys straight out of RAM, all without running any software on the CPU.
+## What an IOMMU Does
+An input output memory management unit sits between devices and memory, much like the CPU memory management unit sits between processes and memory. Each device, or group of devices, gets its own set of page tables. When a device issues a DMA request with an IO virtual address, the IOMMU translates it to a physical address and checks the permissions. If the device tries to touch a page that was not mapped for it, the access is blocked and an error is logged. This provides isolation, because a device sees only the buffers that the driver chose to give it. It also allows devices that only understand narrow addresses to reach any memory by remapping, and it supports interrupt remapping, which prevents a device from forging interrupts.
+## Intel VT-d and AMD-Vi
+Intel calls its implementation VT-d, part of Intel virtualization technology for directed IO. AMD calls its implementation AMD-Vi, often shown in firmware as IOMMU. Both are described by ACPI tables that the firmware provides, named DMAR on Intel and IVRS on AMD. On ARM systems the equivalent is the SMMU, and Apple silicon includes a device address resolution mechanism as well. You turn the feature on in the firmware setup, usually under advanced CPU or chipset options, and the operating system uses it if its drivers support it.
+## Worked Example: Checking Your Own Laptop
+A user wants to know whether their Windows laptop resists external DMA attacks. They open System Information and look for Kernel DMA Protection in the summary. If it says on, the operating system uses the IOMMU to block DMA from external ports until a device is authorised, and new Thunderbolt devices are limited until the user unlocks the machine. If it says off, they check the firmware for VT-d and for a setting named kernel DMA protection, and enable them. On a Linux machine, they run a command that searches the kernel log for the strings DMAR or IOMMU and see lines that report that remapping is enabled. They also list the directory of IOMMU groups to confirm that devices are grouped. These two checks take a minute and show whether the protection is real or only in the specification.
+## Thunderbolt and External Port Attacks
+Thunderbolt and some USB4 ports tunnel PCI Express, so a connected device can issue DMA. Researchers have demonstrated attacks where a malicious device, or a modified dock, reads memory from a locked laptop. Operating systems respond with kernel DMA protection, which keeps external ports behind the IOMMU and delays enabling DMA until the user is logged in. Thunderbolt security levels let you require user approval or restrict devices to display and USB only. Treat unknown docks, chargers and public charging stations with the same caution as unknown USB drives, and keep firmware updated.
+## IOMMU Groups and Why They Matter
+The IOMMU can isolate devices only to the extent that the hardware stops them from talking to each other directly. PCI Express access control services decide whether traffic between devices on the same switch must go through the root complex. Devices that cannot be separated are placed in one IOMMU group, and for safety they must be assigned together. If a graphics card shares a group with other devices on a cheap motherboard, passing it to a virtual machine may require passing the neighbours too. Before building a passthrough system, search for reports of the motherboard's group layout, and choose boards that give each slot its own group.
+## PCIe and GPU Passthrough
+With a hypervisor such as KVM, the VFIO framework hands a physical device to a virtual machine. The IOMMU maps the guest memory so the device can DMA directly into the guest, with full isolation from the host. The steps are to enable the IOMMU in firmware, add the kernel option for Intel or AMD, bind the device to the VFIO driver, configure the virtual machine with the device and install the vendor driver in the guest. Some consumer GPUs have quirks that need extra settings. Passthrough gives near native graphics performance, which is why it is popular for Windows gaming guests and for machine learning labs.
+## Performance and Modes
+Translation adds a lookup, so the IOMMU keeps its own translation cache, the IOTLB. In strict mode the kernel invalidates entries as soon as a mapping is removed, which is safest. Lazy mode batches invalidations for speed but leaves a short window of stale mappings. Passthrough mode, set with a kernel option such as iommu equals pt, skips translation for devices owned by the host while still allowing it for virtual machines, which removes most overhead. Choose strict mode for security sensitive systems and passthrough mode for hosts that run trusted devices and many virtual machines.
+## Settings and Commands Overview
+| Task | What to do |
+| Enable in firmware | Turn on VT-d or IOMMU and kernel DMA protection |
+| Enable in Linux | Add intel_iommu=on or amd_iommu=on, optionally iommu=pt |
+| Check Linux | Search kernel log for DMAR, AMD-Vi or IOMMU |
+| List groups | Read the iommu_groups directory in sysfs |
+| Check Windows | Open System Information and read Kernel DMA Protection |
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No IOMMU groups listed | Disabled in firmware or kernel | Enable both |
+| Device shares a group | Board lacks isolation | Choose another slot or board |
+| Passthrough device resets badly | GPU reset quirk | Update firmware, use a reset workaround |
+| Boot hang after enabling | Driver or firmware bug | Update firmware, try passthrough mode |
+| Kernel DMA Protection off | Firmware setting missing | Update firmware, enable the option |
+=== tech/container-runtimes-runc-containerd-explained
+exc+: It includes a worked example, a layer table, step by step debugging, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real nodes with commands that help developers, operators and students inspect their own clusters with confidence.
+lead+: You will also see a worked example, a table of layers and debugging commands for your own cluster nodes.
+## A Container Is a Process With Boundaries
+A container is not a tiny machine. It is a normal Linux process that has been placed in separate namespaces, so it sees its own process list, network interfaces, hostname and mounts, and in cgroups that limit its CPU, memory and other resources. Its file system is assembled from image layers, usually with overlayfs. Because all containers share the host kernel, they start in milliseconds and use little overhead, but their isolation is weaker than a virtual machine. The runtime stack exists to build these boundaries repeatedly and correctly from a standard description.
+## The OCI Specifications
+The Open Container Initiative defines three standards. The image specification describes how images are stored: a manifest that lists layers, a configuration with environment variables and the default command and an index that can point to different platforms. The runtime specification describes a bundle: a root file system directory and a configuration file that lists the process, mounts, namespaces and cgroup limits. The distribution specification describes how registries serve images. Because these formats are standard, an image built with one tool runs under any compliant runtime.
+## Low Level Runtimes: runc and crun
+A low level runtime reads the bundle and creates the container. It creates the namespaces, sets up the root file system and mounts, applies cgroup limits and security settings such as capabilities, seccomp filters and AppArmor or SELinux labels, and then executes the process. runc is the reference implementation, written in Go, and crun is a faster implementation in C. These tools do not pull images or manage networks. They start a process and then step aside.
+## High Level Runtimes: containerd and CRI-O
+A high level runtime manages everything around that. containerd pulls images from registries, stores them in a content store, unpacks layers into snapshots using a snapshotter such as overlayfs, creates the bundle, calls the low level runtime and tracks the container lifecycle. It exposes a gRPC API and includes a plugin that implements the Kubernetes Container Runtime Interface. CRI-O is a runtime built only for Kubernetes, with a smaller feature set and the same overall design. Both use a small shim process for each container so that the container keeps running even if the runtime daemon restarts.
+## Where Docker Fits
+Docker Engine is a larger product. The dockerd daemon provides build tools, volumes, networks and a friendly command line, and it delegates container execution to containerd, which in turn uses runc. Kubernetes once talked to Docker through a built in adapter called dockershim, which was removed from Kubernetes in version one point twenty four, so clusters now talk to containerd or CRI-O directly. Images built with Docker still run, because they follow the OCI format.
+## How Kubernetes Starts a Pod
+The scheduler assigns a pod to a node. The kubelet on that node calls the runtime through the CRI to create a pod sandbox, which sets up the shared network namespace, usually with a small pause container. A network plugin then configures the interface. For each container in the pod, the kubelet asks the runtime to pull the image, create the container and start it. The runtime unpacks layers, builds the bundle and calls runc through the shim. The kubelet then watches status, runs probes and restarts containers according to policy.
+## Worked Example: Debugging an ImagePullBackOff
+A pod is stuck with ImagePullBackOff. The operator logs in to the node and uses crictl, a command line tool that talks to any CRI runtime. Listing images shows that the image is absent. Pulling it by hand with crictl pull returns an authentication error from the registry, which shows that the pull secret in the namespace is wrong. After correcting the secret, the pod starts. On another occasion, a pod reports CreateContainerError, and crictl inspect shows a message about a cgroup driver mismatch between the kubelet and the runtime, which the operator fixes by setting both to use systemd. Knowing which layer owns which step makes such problems quick to locate.
+## Sandboxed Runtimes
+Because containers share the kernel, a kernel bug can allow escape. Sandboxed runtimes add stronger isolation. gVisor interposes a user space kernel that handles system calls, reducing the exposure of the host kernel. Kata Containers runs each pod in a lightweight virtual machine with its own kernel. Kubernetes lets you choose these through runtime classes, so sensitive or untrusted workloads can use a stronger boundary while others use the default. The price is higher start time, memory use or compatibility limits.
+## Rootless and Security Settings
+Rootless containers run the runtime without root privileges using user namespaces, which limits the damage of an escape. Drop capabilities that the workload does not need, apply a restrictive seccomp profile, run as a non root user and mount the root file system read only when possible. Keep the runtime and kernel patched, because runtime vulnerabilities have allowed escapes in the past.
+## Layers Compared
+| Layer | Example | Job |
+| Orchestrator | kubelet | Decides what runs where |
+| High level runtime | containerd, CRI-O | Images, snapshots, lifecycle |
+| Shim | containerd-shim | Keeps containers alive |
+| Low level runtime | runc, crun | Creates the isolated process |
+| Sandbox | gVisor, Kata | Extra isolation |
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| ImagePullBackOff | Wrong name or credentials | Check image and pull secret with crictl pull |
+| CreateContainerError | Config or cgroup mismatch | Inspect with crictl, align cgroup drivers |
+| Pod stuck ContainerCreating | Network plugin problem | Check CNI logs and sandbox status |
+| Container exits at once | Bad command or missing file | Check logs and entrypoint |
+| Disk pressure on node | Old images and layers | Prune unused images |
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+exc+: It includes a worked example, a retention table, step by step care routines, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real drives with checklists that help photographers, students and admins protect their own archives with confidence.
+lead+: You will also see a worked example, a table of error sources and a checklist for protecting your own drives.
+## How a Flash Cell Stores a Bit
+A NAND flash cell is a transistor with a floating or charge trapping layer that can hold electrons. The amount of trapped charge changes the voltage at which the transistor turns on. A single level cell distinguishes two ranges and stores one bit. A multi level cell uses four ranges for two bits, a triple level cell uses eight ranges for three bits and a quad level cell uses sixteen ranges for four bits. More levels fit more data in the same silicon, but the voltage windows become narrow, so small shifts cause misreads. This is why QLC drives are cheaper and denser but need stronger error correction and have lower endurance than SLC or TLC.
+## Where Errors Come From
+Electrons slowly leak out of the storage layer, and the rate rises with temperature and with the number of program and erase cycles the cell has endured, because each cycle damages the insulating oxide. This is charge leakage and it shortens data retention. Reading a page applies a small voltage to neighbouring cells and can nudge them, which is read disturb. Programming a page can slightly shift neighbours, which is program disturb. Manufacturing variation means some cells are weaker than others from the start. Controllers assume that errors will happen and design every layer around correcting them.
+## BCH Codes and LDPC Codes
+Early flash used BCH codes, which can correct a fixed number of bit errors per chunk of data using parity bytes stored in the page's spare area. As cells shrank and errors rose, controllers moved to low density parity check codes, which come close to the theoretical limits of error correction. LDPC decoding is iterative: the decoder passes probability estimates between check nodes and bit nodes until they agree. It works best with soft information, which means that the controller reads the same page several times at slightly different voltages and tells the decoder not only whether each bit is zero or one but how confident the read was. Soft decoding recovers pages that hard decision decoding would lose, at the cost of extra reads and time.
+## Read Retry and Voltage Tuning
+When a normal read fails error correction, the controller does not give up. It re reads with shifted reference voltages from tables tuned by the manufacturer, because drift moves all levels in the same direction over time. Some controllers learn the best offsets for each block as it ages. If all attempts fail, higher level protection steps in, such as parity across dies, which works like a RAID layer inside the drive. Only when everything fails does the drive report an uncorrectable error to the operating system.
+## Worked Example: The Drawer Drive
+A photographer stores a backup of a wedding on a cheap USB drive and leaves it in a drawer for three years. When they plug it in, some files fail to open. The drive used QLC style flash that had been written to near its capacity, and had spent summers in a warm room. Charge leaked from many cells, the errors exceeded what the controller could correct and some pages became unreadable. A second backup on a hard drive that was powered on once a year opened normally. The lesson is not that flash is unreliable but that a single copy on unpowered flash is a poor archive, and that heat and wear shorten retention.
+## Data Retention in Practice
+| Condition | Retention idea |
+| New drive, moderate temperature | Many years |
+| Drive near end of rated endurance | Months to a year |
+| Storage in hot places | Much shorter |
+| Powered on regularly | Controller may refresh weak data |
+Industry standards for client drives describe retention of about one year at a moderate temperature at end of life, and enterprise drives are specified for shorter periods because they are expected to stay powered. Real results vary by drive and conditions, so treat these as rough guides.
+## Does Powering On Help?
+Powering a drive lets its controller run background tasks such as scanning for weak blocks and rewriting them, but only if the firmware does this and only while the drive is powered and idle for long enough. Merely connecting a drive for a few minutes may not refresh everything. For an archive, a more reliable approach is to read all files occasionally, verify them with checksums and copy them to fresh media every few years, while keeping at least two independent copies.
+## Wear Leveling, Over Provisioning and Garbage Collection
+Controllers spread writes across blocks so that no block wears out early, and they keep spare capacity for replacement and for garbage collection. These measures extend life but do not stop retention loss in an unpowered drive. A drive that is almost full has less room to manage wear, which is one more reason to leave free space on SSDs.
+## Practical Care Routine
+Keep important data in at least two places, one of which is not flash. Store drives in a cool, dry place. Check SMART data for percentage used and media errors on SSDs. Replace USB sticks and SD cards used for important work after a few years, and never trust them as the only copy. Use file systems or tools that store checksums so silent corruption can be detected. For long term archives, consider hard drives, tape or optical media, plus cloud copies, and test restores.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Files unreadable after long storage | Charge loss and errors | Restore from backup, replace the drive |
+| Slow reads of old files | Read retry and soft decoding | Copy data off and refresh |
+| SMART shows media errors | Wear or failing blocks | Back up and replace |
+| Drive reports full lifetime used | Endurance reached | Replace soon |
+| Random corrupt files | Silent bit errors | Use checksums and keep a second copy |
+=== tech/service-mesh-envoy-istio-explained
+## Step by Step: A Careful First Rollout
+Pick a small, non critical namespace and enable sidecar injection there. Deploy a pair of test services, confirm that each pod has two containers and that requests still work. Turn on mutual TLS in permissive mode, check the mesh dashboard to see which connections are encrypted and fix any clients that are not part of the mesh. Add default authorization that denies unknown callers, then allow the calls you expect. Configure timeouts and a small retry budget for one dependency and test by slowing it down on purpose. Add traffic splitting for one service during a normal release. Measure CPU, memory and latency before and after, and write down the results. Only then expand to further namespaces, and keep a rollback plan that removes injection labels and restarts pods.
+## Common Mistakes
+Enabling strict mTLS before every client is in the mesh. Setting retries on every route without checking idempotency. Forgetting that long running jobs and databases may not like proxies. Ignoring upgrade planning, because proxies and control plane versions must stay compatible. Treating the mesh as a substitute for application level security, since it protects the network path but not business logic.
+## Questions People Ask
+Does a mesh replace Kubernetes network policies? No, they work together, and network policies add a basic layer below the mesh. Can I use a mesh across clusters? Many support multi cluster setups with shared trust, but they need careful design. Does a mesh work with virtual machines? Some can include them as workloads. Which should I choose, Istio or Linkerd? Istio has more features and complexity, while Linkerd is smaller and simpler, so match the choice to your needs and team size.
+=== tech/iommu-dma-remapping-vt-d-explained
+## Step by Step: Setting Up Passthrough Safely
+Check that your CPU and motherboard support the IOMMU and interrupt remapping. Update the firmware. Enable VT-d or AMD IOMMU, and any related option such as above 4G decoding for large GPUs. Add the kernel option and reboot, then confirm in the log. List the IOMMU groups and check that the device you want sits alone or with harmless neighbours. Bind the device to the VFIO driver early in boot so the host does not claim it. Create the virtual machine with a UEFI firmware, add the device and install the guest driver. Test stability with a heavy workload, and keep a second graphics output or remote access for the host in case something goes wrong. Keep notes of the settings that worked.
+## Common Mistakes
+Forgetting to enable the IOMMU in firmware after a firmware update resets settings. Using an override that splits groups without understanding that it weakens isolation. Passing through a device that the host needs. Assuming that Windows or Linux protects external ports by default on older hardware. Plugging unknown docks into a locked work machine.
+## Questions People Ask
+Does enabling the IOMMU hurt gaming performance? Usually not measurably. Is the IOMMU the same as a hypervisor feature? It is hardware that hypervisors use, and operating systems also use it for protection. Do phones have an IOMMU? Most modern systems on chip include one for devices such as the GPU and modem. Can the IOMMU stop all DMA attacks? It blocks unauthorised access, but flaws in firmware or configuration can still leave gaps.
+=== tech/container-runtimes-runc-containerd-explained
+exc+: Tips included.
+## Step by Step: Inspecting a Node
+Log in to a worker node and find which runtime the kubelet uses from its configuration or from the node description. Use crictl with the runtime socket path to list pods, containers and images, and use inspect commands to read container configuration, mounts and restart counts. Read logs with the crictl logs command when the cluster API is unavailable. Check the runtime service logs with the system journal for pull and shim errors. Use the ctr tool, which talks to containerd directly, for lower level inspection in the Kubernetes namespace. Compare the cgroup driver in the kubelet and runtime settings, and check disk usage under the runtime data directory, since old layers can fill disks. After changes, restart the runtime and kubelet in the right order and watch pods recover.
+## Common Mistakes
+Mixing cgroup drivers between kubelet and runtime. Letting images pile up without garbage collection. Running every workload as root with default capabilities. Assuming that a container image build tool and the node runtime must match. Forgetting that deleting a pod does not always delete its volumes or logs immediately.
+## Questions People Ask
+Can I run containers without Docker? Yes, with containerd, CRI-O or Podman. Is Podman a runtime? It is a tool that uses OCI runtimes and works without a central daemon. Why are images split into layers? So common layers are shared and downloads are smaller. What does the pause container do? It holds the pod network namespace open while other containers come and go. Do containers need an init process? Some do, to reap child processes, and small init programs can be added.
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+## Step by Step: Building a Safe Archive
+Decide what must be kept for years, such as family photos and documents. Keep the originals on your computer or a network drive, then copy them to two separate external drives from different manufacturers, ideally one hard drive and one SSD. Add a cloud copy using client side encryption if the data is private. Generate checksums for the files and store them with the archive. Once or twice a year, connect the drives, verify the checksums and note any failures. Replace drives every few years, and keep them in a cool place away from sunlight. Label each drive with the date of its last check. This routine protects against flash retention loss, hard drive failure, accidental deletion and theft, because no single event destroys every copy.
+## Common Mistakes
+Using one USB stick as the only copy. Storing drives in a hot car or a sunny window. Assuming that new equals safe for decades. Ignoring SMART warnings. Filling an SSD to the last gigabyte. Trusting a copy that was never opened after being written.
+## Questions People Ask
+Do SD cards in cameras have the same issue? Yes, they use the same type of flash. Is a hard drive better for cold storage? Hard drives can fail mechanically, but data stays on the platters for years when stored well, so use both types. Can I recover data from a worn drive? Sometimes, if the controller still works, but stop writing to it at once. Does encryption change retention? No, but errors in encrypted data can make recovery harder, so keep good backups.
+=== tech/service-mesh-envoy-istio-explained
+## Final Checklist
+Start in one namespace, enable mTLS gradually, set deadlines and retry budgets, measure overhead and keep a rollback plan.
+=== tech/iommu-dma-remapping-vt-d-explained
+## Final Checklist
+IOMMU enabled in firmware and kernel, kernel DMA protection on, groups checked before passthrough, external ports treated with care and firmware kept current. Review the settings after every firmware update, because updates sometimes reset them, and keep a short note of the commands you used to verify protection so that you can repeat the checks quickly on other machines in your home or office.
+=== tech/container-runtimes-runc-containerd-explained
+desc+: Commands for crictl and ctr are included for debugging nodes.
+## Why Image Size and Layers Matter at Runtime
+When a node pulls an image, it downloads each layer once and stores it in the content store, so images that share base layers start faster and use less disk. Small images with few layers reduce pull time, cold start delays and the attack surface. Use multi stage builds, pin base image versions, remove build tools from final images and keep secrets out of layers, because layers are readable by anyone who can pull the image. Garbage collection in the runtime and kubelet removes unused images when disk pressure rises, so set thresholds that match your disk size. Registries and mirrors close to the cluster cut pull times further.
+## Final Checklist
+Know which runtime each node uses, align cgroup drivers, learn crictl, keep runtimes and kernels patched, drop unneeded capabilities, use sandboxed runtimes for untrusted code and clean old images regularly. Document the commands your team uses for debugging so that anyone on call can inspect a node without guessing, and test them on a staging node before you need them during an incident.
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+## Final Checklist
+Two or more copies, one not on flash, cool storage, yearly verification with checksums, SMART checks, free space on SSDs and replacement of old media. Write the schedule in a calendar so the routine happens even when life is busy, and teach family members where the archive lives and how to read it, because an archive nobody can find or open is no archive at all.
+## Quick Glossary
+Program and erase cycle means writing and clearing a block once. Over provisioning means spare capacity hidden from the user. Soft decoding means using confidence information from multiple reads. Scrubbing means reading and rewriting data in the background to fix drift. Parity means extra bits used to detect and correct errors.
+=== tech/service-mesh-envoy-istio-explained
+## Closing Note
+A mesh is a tool for scale, so adopt it when the pain of repeated networking code is greater than the cost of running it.
+=== tech/iommu-dma-remapping-vt-d-explained
+## Glossary
+DMA is direct memory access by a device. IOVA is the address a device uses. IOTLB is the translation cache of the IOMMU. ACS is access control services on PCI Express switches. VFIO is the Linux framework for safe device assignment to user space and virtual machines. SMMU is the Arm name for an IOMMU. Knowing these terms makes firmware menus and kernel logs much easier to read.
+=== tech/container-runtimes-runc-containerd-explained
+desc+: Examples help.
+## Glossary
+OCI is the Open Container Initiative. CRI is the Container Runtime Interface. Shim is the small per container supervisor process. Snapshotter is the component that prepares layered file systems. Namespace isolates what a process can see, and cgroup limits what it can use. Pause container holds the pod network namespace. Runtime class selects a runtime handler such as a sandbox for a pod. Learning these words helps when reading cluster logs.
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+## Why Controllers Keep Secrets About Flash
+Manufacturers rarely publish exact error rates, voltage tables or retention figures, because they depend on the flash generation and change with each process. This is why independent testing of drives left unpowered is rare, and why advice must stay cautious. Treat any single claim of guaranteed retention with suspicion, and rely on layered protection instead: good drives, backups, checksums and regular verification.
+=== tech/iommu-dma-remapping-vt-d-explained
+## Closing Note
+Hardware isolation works only when it is switched on, so verify it on every machine you care about and again after firmware updates.
+=== tech/container-runtimes-runc-containerd-explained
+## Closing Note
+Understanding the layers turns container problems from mysteries into a short list of places to look, which saves time during incidents and helps you design safer clusters.
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+## Closing Note
+Flash is wonderful for speed and convenience, and with sensible backups and checks it can hold your data safely, but never rely on one unpowered copy for things that matter.
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+## One More Habit
+Photograph or note the model and purchase date of each drive you rely on, so you know how old it is when the time comes to replace it.

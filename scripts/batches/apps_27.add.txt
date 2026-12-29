@@ -1,0 +1,220 @@
+=== apps/best-free-todo-apps-offline-sync
+exc+: It includes a comparison table, numbered setup steps, a one week trial plan, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your task list stays small, useful and portable between apps.
+lead+: A table, a trial plan and a checklist follow below.
+## Why Most To-Do Lists Fail
+People rarely fail because they picked the wrong app. They fail because adding a task takes too long, reminders do not fire, the list grows to hundreds of items and the app becomes a guilt pile. A good app removes friction at capture, keeps the visible list short and reminds you at moments that matter. The free options below differ in how they sync, what they cost for extras and how well they respect your data. Because switching later is painful, export support is as important as design.
+## The Main Free Choices
+Tasks.org is an open source Android app with lists, subtasks, tags, repeats, filters, widgets and sync through its own service or through standard calendar task servers. The free version covers the basics and some sync features are paid, so read the current offer. Microsoft To Do is free with a Microsoft account, syncs across phone, web and Windows, offers My Day planning, repeats and shared lists, and links with Outlook tasks. Todoist has a free tier with a limited number of projects and no advanced reminders, and a clean natural language input where typing tomorrow at five adds a due time. Open source and self hosted options such as Vikunja and Nextcloud Tasks suit people who want their data on their own server. Simple note apps with checkboxes can also work for very small lists.
+## Step 1: Describe How You Work
+Write three lines. Where do tasks come from: email, chat, meetings, your own head? When do you plan: morning, evening, weekly? Where do you need reminders: phone, laptop, watch? A student with assignments needs due dates and repeats. A shop owner needs recurring tasks such as ordering stock. A parent needs shared lists for groceries. Your answers decide whether sync and sharing matter more than advanced filters.
+## Step 2: Run a One Week Trial
+Install two apps. Use only one at a time for each day, or use one for work and one for home. Test capture speed: how many taps from the home screen to a saved task? Add the widget and the share sheet entry, so you can send a link or a message to the app. Add a task with a due time, a repeat and a reminder, and check that it rings when the phone is locked. Try voice input. At the end of the week, ask which one you opened more without effort.
+## Step 3: Make Reminders Reliable
+Reminders fail on phones for a simple reason: battery optimisation. In phone settings, set the app to unrestricted battery use, allow notifications and exact alarms where offered, and disable do not disturb for the app channel if you rely on it. Test with a reminder two minutes from now with the screen off. If it fails, read our guide to delayed Android notifications. On iPhone, check notification and focus settings.
+## Step 4: Keep the Structure Small
+Create a few lists at most: Today, This week, Waiting for and Someday. Add tags only when you will use them for filters, such as at home, calls or errands. Break big tasks into the next physical step, such as email the plumber, instead of fix kitchen. Put recurring chores on repeats with sensible intervals. Use priorities sparingly, because if everything is high, nothing is.
+## Step 5: Do a Short Daily Review
+Each morning, spend three minutes. Open Today, choose up to five tasks that matter, move others to later, and check the calendar. In the evening, tick off what is done and move leftovers with a reason, not guilt. Once a week, spend ten minutes clearing Waiting for, looking at Someday and deleting items that no longer matter. A review turns a pile into a plan.
+## Step 6: Back Up and Export
+Find the export or backup option in settings. Tasks.org can save backup files on a schedule to a folder, and many apps export CSV or JSON. Save a copy to cloud storage that you control every month. Test restoring on a spare phone or a clean install once, so you know the file works. If you leave an app, export first, then import into the new one, checking that dates and repeats came across.
+## Privacy Notes
+Tasks can hold sensitive details such as passwords, medical notes and names. Prefer apps with local storage or end to end encrypted sync for such items, or keep them out of task lists. Review sharing links, and remove people from shared lists when they no longer need access. Read the policy of any free cloud service, and note whether it uses data for advertising.
+## Worked Example: A Freelancer With Too Many Lists
+Nisha had five task apps, sticky notes and an email inbox she used as a list. She tried Tasks.org and Microsoft To Do for a week. She liked the speed of Tasks.org on her phone, but needed to see tasks on her work laptop, so she chose Microsoft To Do and set a short Today list. She moved all notes into it, set repeats for invoices on the first of each month and turned on reminders with unrestricted battery use. She now does a three minute morning review, exports a backup monthly and has deleted the other apps.
+## Common Mistakes
+Using many apps, keeping a huge inbox, adding vague tasks, ignoring battery settings, never reviewing, tagging everything and never exporting a backup.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Reminder silent | Battery limits | Set app unrestricted |
+| Tasks not syncing | Offline or account issue | Check login and network |
+| List too long | No review | Weekly cleanup |
+| Repeats wrong | Interval mix up | Edit the repeat rule |
+| Lost tasks | No backup | Restore and set auto backup |
+=== apps/best-free-pedometer-step-counter-apps
+exc+: It includes a causes table, numbered steps for Android and iPhone, an accuracy test, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your step count is believable and your data stays private.
+lead+: A table, an accuracy test and a checklist follow below.
+## How Phones Count Steps
+Most modern phones contain an accelerometer, a small sensor that measures movement. A low power processor watches the pattern of that signal. When it sees the regular up and down rhythm of walking, it increments a step counter, even when the screen is off and the main processor sleeps. Apps usually do not count steps themselves. They read the counter that the operating system provides, which is why a simple app can be as accurate as a complicated one. Differences come from how well the app stays alive in the background, how it stores history and which extras it adds, such as goals, charts and reminders.
+## Why the Count Can Be Wrong
+Where you carry the phone matters. In a trouser pocket the motion is clear. In a handbag, in your hand while looking at the screen or on a pram, the signal is weaker, so steps are missed or extra steps are added from shaking. Slow walking, shuffling and carrying loads change the pattern. Riding on a bumpy bus or a bike can add false steps. Two apps may differ because one resets at midnight in a different time zone or because one uses estimated steps from GPS. Watches count from wrist motion, so waving your arms can add steps, and pushing a trolley can remove them.
+## Step 1: Check the Sensor and Permissions
+On Android, the Physical activity permission must be allowed for the app. Go to Settings, Apps, the pedometer app, Permissions, Physical activity, and choose Allow. On iPhone, open Settings, Privacy and Security, Motion and Fitness and make sure Fitness Tracking is on, and the app is listed. Without these, the count stays at zero.
+## Step 2: Let the App Run in the Background
+Phone makers add battery savers that stop apps. Open Settings, Apps, the app, Battery, and choose Unrestricted or Not optimised. Disable adaptive sleeping for it, and lock it in the recent apps list if your phone allows. Some apps show a quiet notification to stay alive, so do not hide it. If you use a power saving mode all day, expect gaps.
+## Step 3: Run a Simple Accuracy Test
+Reset the counter or note the current count. Walk exactly one hundred steps at your normal pace, counting aloud, with the phone where you usually carry it. Check the difference. A error of three to five steps is normal. Repeat once at a slower pace and once while carrying a bag. If the app is far off, try another app and compare, or check the sensor with a free sensor test app. A measured walk, such as a track lap, also helps check distance.
+## Step 4: Compare With a Watch or Another Source
+Wear a fitness band or watch for a week and compare daily totals. Differences of ten percent are common. Pick one source as your main number and stick to it, because comparing trends over time matters more than exact counts. If you use a health service that merges data from several sources, check that it is not adding the same steps twice.
+## Step 5: Choose a Privacy Friendly App
+Steps look harmless, but combined with time and location they reveal routines. Some free apps show ads and send data to ad networks. Check the privacy policy and the tracker report of the app, as explained in our tracker detection guide. Prefer apps that store data locally, work without an account and offer export. Open source pedometers on Android keep it simple. Review what the app shares with other health services, and turn off sharing you do not need.
+## Step 6: Set a Sensible Goal
+A target such as ten thousand steps is popular, but health benefits start much lower, and more is not always necessary. Start from your current average and add five hundred to a thousand steps a week. Use short walks after meals, stairs and phone calls on foot. If you have a health condition, ask your doctor what suits you. Treat the app as a motivator, not a judge.
+## Worked Example: Steps Missing on a Budget Phone
+Karan notices that his phone counts only half of his walk to work. He checks permissions and finds Physical activity allowed, but the battery setting is optimised, so the app is stopped when the screen locks. He sets it to unrestricted, moves the phone from his bag to his pocket and does the hundred step test, finding a difference of two steps. His counts now match his old watch within a few percent. He deletes a second app that duplicated counts in his health service.
+## Common Mistakes
+Trusting a step count blindly, keeping the phone in a bag, ignoring permissions, running several apps, setting unrealistic goals and installing apps full of ads and trackers.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Zero steps | Permission missing | Allow Physical activity |
+| Stops when locked | Battery optimisation | Set unrestricted |
+| Doubled steps | Two sources merged | Choose one source |
+| Extra steps in vehicle | Vibration | Pause tracking when travelling |
+| Counter resets oddly | Time zone or reboot | Check app settings |
+=== apps/best-free-app-tracker-detection-apps
+exc+: It includes a tools table, numbered steps for beginners, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can see what your apps share and reduce it without breaking the apps you rely on.
+lead+: A tools table, numbered steps and a checklist follow below.
+## What Is an App Tracker
+Developers rarely write every feature themselves. They include libraries from other companies: crash reporters, analytics tools, advertising networks, attribution services and social login kits. Some of these libraries are useful and low risk. Others collect device identifiers, approximate location, installed app lists, usage patterns and advertising identifiers, then send them to servers that build profiles across apps. These libraries are called trackers. A free app with ads often contains several. A paid or open source app may contain none. Because the code is hidden inside the app, ordinary users cannot see it without tools.
+## Exodus Privacy: Reports Before You Install
+Exodus Privacy is a non profit project that analyses Android apps and publishes reports listing the known trackers and permissions found in the code. You can search an app by name on the website or use the companion Android app to scan your installed apps. A report shows the names of trackers, such as analytics and advertising companies, along with the permissions requested. A report does not prove that data was sent or how it is used, it shows what is present in the app. It is best used as a comparison: when choosing between two similar apps, pick the one with fewer trackers and permissions.
+## TrackerControl: See and Block Live Traffic
+TrackerControl is an open source Android app that creates a local VPN on your phone. It does not send your traffic to a remote server. It watches the network requests made by each app, matches the domains against a list of known trackers and shows you how many were contacted, with details. You can block trackers per app or globally. Because it sees real behaviour, it can reveal that an app contacts many advertising domains soon after launch. Running a local VPN means that you cannot use another VPN app at the same time on Android, so choose one approach.
+## Other Tools and Layers
+A DNS filter, such as the ones built into some private DNS services or apps like RethinkDNS and AdGuard, blocks known tracker domains for the whole phone. System settings also help: on Android, review Settings, Privacy, Permission manager and remove permissions that apps do not need, reset the advertising ID or delete it where offered, and turn off personalised ads. Choose apps from sources that review them, and favour open source apps from trusted repositories. No tool removes all tracking, but layers reduce it greatly.
+## Step 1: Audit Your Installed Apps
+List your apps and sort by how much you use them. Scan them with the Exodus app or look them up on the website. Note apps with many trackers or sensitive permissions, such as location, contacts, microphone and camera. Ask whether each really needs them. A torch app that asks for contacts is a red flag. Remove apps you no longer use.
+## Step 2: Monitor With TrackerControl
+Install the app from a trusted source, accept the local VPN prompt and let it run for a few days. Open its list of apps and check which contacted the most trackers. Tap a heavy app to see the domains and categories. Block advertising and analytics categories first, because they are the least likely to break features. Keep a note of what you changed.
+## Step 3: Test and Adjust
+After each block, use the app as normal. If it crashes, fails to log in or does not load content, allow the last blocked domain again or whitelist the app. Do not block essential services such as the domain for push notifications if you want alerts. Change one thing at a time so you know the cause of a problem.
+## Step 4: Tighten Permissions
+In phone settings, set permissions to Allow only while using the app, or Ask every time, for location, and remove microphone, camera and contacts access where not needed. Turn off background location. Check special access such as accessibility and device admin, which are powerful and used by malware. Our guide on hidden spy apps explains what to look for.
+## Step 5: Replace Heavy Apps
+For apps with many trackers, look for alternatives with fewer. Weather, flashlight, keyboards, games and scanners are common offenders. Open source stores list apps with no trackers and show anti features. Web versions in a browser with a blocker can replace some apps. Balance convenience and privacy, and do not panic about every tracker.
+## Worked Example: A Free Game and a Weather App
+Sana scans her phone and finds that a free puzzle game has seven advertising trackers and a weather app has four. TrackerControl shows the game contacting many domains each time it opens. She blocks advertising trackers for the game, and it still works, with fewer ads. For the weather app, blocking the analytics domain stops it from loading data, so she allows that domain again and then switches to a cleaner weather app with no trackers. She removes location permission from the game and sets the weather app to ask each time.
+## Limits and Honest Caveats
+Trackers can also be built into the app's own servers, where you cannot see or block them. Blocking known domains does not stop first party data collection. Some apps detect blocking and refuse to work. Scores and counts differ between tools. Treat results as clues, keep your system updated and make choices that match your comfort level.
+## Common Mistakes
+Blocking everything at once, running two VPN style tools, believing a report equals proof of misuse, granting permissions by habit, ignoring system updates and keeping dozens of unused apps.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| App will not load after blocking | Essential domain blocked | Allow last blocked domain |
+| Cannot use another VPN | Local VPN slot in use | Pick one tool |
+| Battery use rises | Monitoring overhead | Check settings, pause when not needed |
+| Ads still show | Server side ads | Use cleaner apps |
+| Many trackers in one app | Ad supported design | Replace the app |
+=== apps/best-free-wallpaper-apps-live-wallpapers
+exc+: It includes a quality table, numbered steps for choosing and setting wallpapers, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your home screen looks sharp, stays readable and does not drain the battery.
+lead+: A table, numbered steps and a checklist follow below.
+## What Makes a Good Wallpaper
+A wallpaper is the picture behind your icons, and it has more to do than look nice. It should be sharp at your screen size, leave space for icons and widgets so text stays readable, and suit how you use your phone. Busy photos with detail across the whole picture make icons hard to read. Calm images with a clear area, such as sky, water or soft gradients, work better. Dark and low contrast images are easier on the eyes at night, and on AMOLED screens, true black pixels switch off and use almost no power.
+## Resolution and Aspect Ratio
+Modern phones have tall screens, often around 2400 by 1080 pixels or more. Many launchers let the wallpaper scroll across home screen pages, so the image needs extra width. If you set a small image, the system stretches it and it looks blurry. As a rule, use a wallpaper with a height at least equal to your screen height and a width of about twice the screen width for scrolling wallpapers, or exactly the screen ratio for fixed ones. Check your phone's resolution in settings, and preview the crop before applying. Square or landscape images may cut off the subject.
+## Types of Free Wallpaper Apps and Sources
+Large community sites offer free photographs under open licences, and some have official apps. Manufacturers include wallpaper apps with curated sets and auto change features. Independent apps give categories such as nature, abstract, minimal and AMOLED. Open source apps exist that load from public collections. Beware of apps that fill the screen with ads, ask for contacts or location, or push other downloads. Websites with unclear licences may host stolen or copyrighted art. Prefer sources that show the author and the licence.
+## Step 1: Check Your Screen and Pick a Style
+Look up your phone's resolution. Decide on a style: minimal gradient for readability, a dark texture for AMOLED, a family photo for sentiment or art for personality. Think about your icon layout. If you keep many icons, choose a calm wallpaper. If you use a clean home screen with few icons, you can use a detailed image.
+## Step 2: Choose Dark Wallpapers on AMOLED
+If your phone has an AMOLED or OLED display, a mostly black wallpaper can reduce power use a little, especially at high brightness, and it looks sharp with dark mode. The saving is modest, and a bright wallpaper does not ruin your battery. On LCD screens, dark images save nothing. If you are not sure, search your phone model and check its display type.
+## Step 3: Be Careful With Live Wallpapers
+Live wallpapers animate with motion, depth or video. They look good but use the processor and graphics chip continuously when the home screen is visible, and some also use sensors. The cost can be small for simple animations and large for heavy ones. Memory use may slow older phones. If you try them, watch your battery stats for a day. Many people use live wallpapers only on the lock screen, where they run briefly, or keep static ones for daily use.
+## Step 4: Set Up Auto Change Wisely
+Auto change swaps wallpapers on a schedule, such as daily or on each unlock. Daily is gentle on resources. Changing on every unlock can add small battery and data use, especially if the app downloads new images each time. Choose a folder of your own images or a curated collection, and set it to use Wi-Fi only for downloads. Disable it if your phone feels slow.
+## Step 5: Make Your Own Wallpaper
+Pick a photo you took, crop it to your screen ratio and fix the brightness. Use a free editor to blur or darken the area behind icons. Add a vignette to keep edges calm. Export at your screen resolution. You can create plain colour or gradient images with a free tool, and AMOLED black ones in seconds. Before you share photos online, remove location data from them. Use your own pictures for sentimental ones, and respect copyright for others.
+## Step 6: Download Safely
+Use official app stores or trusted websites. Check permissions: a wallpaper app needs storage or photo access and perhaps network, not contacts, SMS or microphone. Read recent reviews for ads and bugs. Avoid apps that claim to boost battery or speed. If an app sends many notifications or opens ads outside the app, remove it. Keep downloaded images in a folder and delete files you no longer need.
+## Worked Example: A Readable AMOLED Home Screen
+Vikram has a dark mode phone with an AMOLED screen and a home screen full of widgets. His bright photo wallpaper makes widget text hard to read, and he uses a heavy live wallpaper that warms the phone. He finds the display resolution, downloads a dark abstract image with a clear centre from a trusted open licence source, crops it for scrolling and sets it for the home screen. For the lock screen, he uses a family photo. His battery stats improve slightly, text is clearer and the phone feels smoother.
+## Common Mistakes
+Using small images that blur, choosing busy backgrounds, running heavy live wallpapers all day, installing ad heavy apps, ignoring licences and sharing photos with location data.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Wallpaper looks blurry | Low resolution | Use a larger image |
+| Wrong crop | Aspect ratio mismatch | Preview and crop |
+| Phone warm or slow | Live wallpaper | Switch to static |
+| Ads outside app | Aggressive wallpaper app | Uninstall, use trusted source |
+| Auto change not working | Battery limits | Allow background activity |
+=== apps/best-free-todo-apps-offline-sync
+exc+: Readers also get short tests, tips and a final checklist.
+lead+: Quick tests, tips and a final checklist are included too for everyday use.
+## Questions People Ask
+Can I share a list with family? Yes, most apps support shared lists, which suits groceries and chores. Does a to-do app replace a calendar? No, put fixed time events on the calendar and flexible tasks on the list. Can I use voice assistants? Many apps connect to voice assistants for quick capture. Is paid worth it? Only if you hit a real limit such as reminders or file attachments. For a habit based approach, read our guide to [[apps:best-habit-tracker-apps-android-streak-privacy|habit tracker apps]].
+## Step by Step: Moving From One App to Another
+Export your tasks from the old app as CSV or backup. Open the file and clean it: delete finished tasks, merge duplicates and fix due dates. Import into the new app, or paste the most important ones by hand if the import is messy. Check repeats, since they often break during import. Keep the old app installed but unused for two weeks in case you missed something. Then export a final backup and uninstall. Tell family members who share lists about the change, and send fresh invitations.
+## Building a Weekly Plan
+On Sunday, spend ten minutes. Look at your calendar for fixed commitments. Pick three outcomes you want this week, such as submit the report, book the dentist and clean the garage. Break each into small tasks and schedule them on days with free time. Leave gaps for surprises. On each morning, pull only those tasks into Today. This keeps the list small and links your tasks to real days. If you miss something, move it deliberately, and ask if it still matters. Over time you will learn how much you can really do in a day, which makes plans more honest.
+## Glossary
+Inbox is the place where new tasks land before sorting. Subtask is a smaller step inside a task. Repeat rule sets how often a task returns. Tag is a label for filtering. Filter shows tasks that match rules. Widget is a home screen shortcut. Sync keeps devices matching. Backup is a saved copy of your data. Review is a short check of your list.
+## Final Checklist
+Describe how you work, trial two apps for a week, allow notifications and unrestricted battery, keep three or four lists, review daily and weekly, export a backup monthly and respect privacy in shared lists.
+=== apps/best-free-pedometer-step-counter-apps
+exc+: Readers also get short tests, tips and a final checklist.
+lead+: Quick tests, tips and a final checklist are included too for everyday use.
+## Questions People Ask
+Do steps count when I use a treadmill? Yes, the sensor feels the motion, though the distance may differ. Does carrying the phone in hand count? It often does, but less reliably. Can I count steps without a phone? A cheap band or clip on pedometer works. Do steps sync to health apps? Many apps can write to the system health service, which merges sources. For other fitness tools, read about [[apps:best-free-running-cycling-gps-apps|GPS running and cycling apps]].
+## Step by Step: Setting Up a Reliable Counter on Android
+Install one pedometer app from a trusted source. Open it and allow Physical activity. Go to Settings, Apps, the app, Battery, and choose Unrestricted. In the recent apps view, lock the app if your phone offers it. Turn off any aggressive memory cleaner on your phone. Carry the phone in the same pocket daily. After a day, compare the count with your estimate or a watch. After a week, check that history is saved and that the app does not reset after a restart. Set a modest goal, and turn on a gentle evening reminder rather than many alerts.
+## Setting Up on iPhone
+The iPhone counts steps through the motion coprocessor and shows them in the Health app. Open Health, Browse, Activity, Steps, and check the data sources. Turn on Fitness Tracking in Settings, Privacy and Security, Motion and Fitness. If you have an Apple Watch, the iPhone and the watch can both add steps, and the Health app tries to avoid double counting by prioritising sources. Open Sources and reorder them so that the one you trust most is first. Third party apps read from Health when you give permission.
+## Glossary
+Accelerometer measures motion. Step detector is a sensor event for each step. Step counter is a running total since boot. Stride length is the distance of one step. Cadence is steps per minute. Background restriction limits apps when the screen is off. Health service is the system store of fitness data. Goal is the daily target.
+## Final Checklist
+Allow permission, set unrestricted battery, carry the phone consistently, test with one hundred steps, choose one main source, protect privacy and set a goal that fits your health.
+=== apps/best-free-app-tracker-detection-apps
+exc+: Readers also get short tests, tips and a final checklist.
+lead+: Quick tests, tips and a final checklist are included too for everyday use.
+## Questions People Ask
+Do iPhones have trackers too? Yes, and iOS shows an app privacy report and tracking prompts that help. Is every tracker bad? No, crash reporting can help developers fix bugs, but advertising trackers deserve more caution. Does a VPN stop trackers? Not by itself, since apps still send data from your device. Can I trust the tool itself? Use open source tools from reputable sources and read their policies. For a wider look at app data, see [[social:how-to-download-your-data-from-instagram-facebook-google|downloading your data from big platforms]].
+## Step by Step: A One Hour Privacy Clean Up
+Spend ten minutes listing your apps and uninstalling those you have not opened in three months. Spend ten minutes scanning the rest with an Exodus style report and noting the heaviest. Spend twenty minutes in permission manager removing location, contacts, microphone and camera access where it is not essential, and switching to while using the app. Spend ten minutes installing a tracker monitor or DNS filter and letting it run. Spend ten minutes resetting your advertising ID and turning off personalised ads. Repeat every few months, and check new apps before you install them.
+## Reading a Report Calmly
+When you see a report with several trackers, do not panic. Look at categories: analytics, crash reporting, advertising, location and profiling. Ask what the app does and whether it needs them. A free game with advertising trackers is expected. A banking app with advertising trackers is worth questioning. A note taking app with location tracking is a concern. Compare with alternatives, and read the developer's privacy policy. If you cannot decide, use the web version, which you can control with a browser blocker.
+## Glossary
+Tracker is third party code that collects data. SDK is a software kit that developers add to apps. Advertising ID is a resettable identifier for ads. Local VPN is a connection on your own device for filtering. DNS filter blocks domains by name. Permission is access granted to a feature. Static analysis reads app code. Traffic analysis watches network use. Open source means code can be inspected.
+## Final Checklist
+Check reports before installing, monitor with a local tool, block advertising and analytics first, test changes one by one, trim permissions, reset your advertising ID, replace heavy apps and review every few months.
+=== apps/best-free-wallpaper-apps-live-wallpapers
+exc+: Readers also get short tests, tips and a final checklist.
+lead+: Quick tests, tips and a final checklist are included too for everyday use.
+## Questions People Ask
+Can I use a video as wallpaper? Some phones allow it for the lock screen, and it can use more battery. Why does my wallpaper change colours? Some systems extract colours from it for the theme, which is a feature. Do wallpapers slow down the phone? Static ones do not, while heavy live ones can. Can I set different wallpapers for lock and home? Yes, most phones allow it. For picking a launcher that suits your style, read about [[apps:best-open-source-android-launcher-apps-lawnchair-olauncher-kvaesitso|open source launchers]].
+## Step by Step: Creating a Clean Wallpaper From Your Own Photo
+Choose a photo with a calm area, such as a sunset or a hill. Open a free editor, set the canvas to your screen resolution, and place the photo so that the main subject sits in the lower or upper third, away from the clock area. Lower the exposure slightly and add a gentle blur on the area behind icons. Save as a high quality image, and set it from the gallery by choosing Set as wallpaper, then pick Home or Lock. Check that the clock, widgets and icons are readable in daylight. If not, darken the image more. Keep a copy of the file for later.
+## Wallpaper Ideas by Purpose
+For focus, use a plain dark or gradient background with no faces. For motivation, use a simple text reminder with large letters on a calm background. For battery saving on AMOLED, use pure black with a small accent. For family feeling, use a photo with space for icons. For seasonal change, keep a small folder of images and rotate them. For children, use bright but simple pictures. For accessibility, choose strong contrast between icons and background, and avoid flickering animations.
+## Glossary
+Resolution is the number of pixels. Aspect ratio is width compared with height. AMOLED is a screen type where each pixel makes its own light. Live wallpaper is an animated background. Lock screen is the screen before unlocking. Home screen is where icons live. Licence states how an image may be used. Crop cuts an image to a shape.
+## Final Checklist
+Check your resolution, choose calm images, use dark ones on AMOLED, limit live wallpapers, set auto change sensibly, download from trusted sources with licences, remove location data from your own photos and keep text readable.
+=== apps/best-free-todo-apps-offline-sync
+## Closing Note
+A task list is a tool for calm, not a record of everything you have ever meant to do. Keep it short, trust it enough to stop remembering things in your head and delete tasks that no longer matter without guilt. The best app is the one that disappears into your day.
+## Tips for Teams and Families
+Agree on one shared app and a few simple rules: who adds tasks, who ticks them off, and how often you review together. Use a shared grocery list that everyone can add to from the supermarket. Assign chores with names and due days. Avoid creating a task for every small request, because noise makes people stop looking. A short weekly family meeting of ten minutes, with the list on a screen, works better than any reminder. If someone prefers paper, let them, and appoint one person to copy the important items into the app so nothing is lost.
+=== apps/best-free-pedometer-step-counter-apps
+exc+: Short checks too.
+## Closing Note
+Step counts are a helpful nudge, not a precise measurement. Pick one source, make small steady improvements and spend your energy on walking, not on arguing with the number. Keep your data private and enjoy the habit.
+## Walking Ideas That Add Steps Easily
+Take a ten minute walk after lunch and dinner. Get off one stop early. Park farther away. Stand and walk during phone calls. Use stairs when you can. Walk to talk with a colleague instead of sending a message. Keep a pair of comfortable shoes ready. Invite a friend for a weekend walk, because company makes it easier to continue. Track a weekly total instead of a daily one, so a busy day does not feel like failure. Slowly raise the target, and rest when you are sick or sore.
+=== apps/best-free-app-tracker-detection-apps
+desc+: Tips included.
+exc+: Short checks too.
+## Closing Note
+You cannot make your phone invisible, but you can make it far less talkative. A few free tools, some careful permissions and the habit of checking before you install will cut a large share of tracking, and each cleaner app you choose also nudges the market in a better direction.
+## Teach Others
+Share what you learn with family, especially children and older relatives who install many free apps. Show them how to read a permission prompt and how to say no. Set up a family routine to review apps together every few months. Encourage them to prefer apps from known developers, to avoid sideloading from unknown sites and to keep the system updated. A short conversation can prevent far more trouble than any tool.
+=== apps/best-free-wallpaper-apps-live-wallpapers
+exc+: Short checks too.
+## Closing Note
+A good wallpaper is quiet, sharp and easy on the eyes. Spend a few minutes choosing the right size and source, keep animation modest and enjoy a home screen that feels like yours without ads, tracking or battery worries.
+## Accessibility and Comfort
+If you have trouble reading small text, pick a plain wallpaper with strong contrast. Avoid flashing or fast moving live wallpapers if they cause discomfort. Use the system dark mode in the evening, and a warmer, dimmer wallpaper to reduce glare. Increase icon label size in settings if needed. For children's phones, avoid images with ads or links, and pick calm pictures. Comfortable visuals make a phone easier to use for hours every day.
+=== apps/best-free-wallpaper-apps-live-wallpapers
+desc+: Tips included.
+## One More Tip
+Name your saved wallpapers by mood or season, so you can find the right one in seconds, and delete duplicates to save storage.
+=== apps/best-free-app-tracker-detection-apps
+## One More Tip
+Write down which apps you changed and why, so you can undo a block quickly if something stops working later.
+=== apps/best-free-pedometer-step-counter-apps
+## Using Your Data Wisely
+Look at weekly averages instead of single days, and note how sleep, mood and weather change your steps. If your count falls for several weeks, ask whether work, illness or the season is the reason, and plan a small change. Share goals with a friend if it helps, but keep detailed health data private. Delete old history you no longer need, and export a yearly copy before changing apps or phones. If you use a health service that syncs with other apps, review which apps may read your steps and remove access for ones that you no longer use. Data about your daily movement can reveal routines, so treat it with care even though it looks harmless. Finally, remember that rest days are part of healthy activity, so a lower count is sometimes the right choice.
+=== apps/best-free-wallpaper-apps-live-wallpapers
+## Storage and Backup
+Keep your favourite wallpapers in one folder and back it up with your photos. Large collections take space, so remove old downloads each season and keep only images you truly like. When you change phones, copy the folder across so your look moves with you. Check that images are not set to sync with cloud services if they include private family photos.
+=== apps/best-free-pedometer-step-counter-apps
+## Last Tip
+Charge your phone fully before long walks and keep it close to your body for better readings.

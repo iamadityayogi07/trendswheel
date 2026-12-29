@@ -1,0 +1,212 @@
+=== social/discord-screen-share-black-screen-fix
+exc+: It includes a causes table, numbered steps for Windows and Mac, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your next stream or study call starts with a clear picture and working sound.
+lead+: Numbered steps, a table and a checklist follow below.
+## How Discord Captures the Screen
+When you start a screen share or Go Live, Discord asks the operating system for a stream of pictures from your display or from a single window, compresses it and sends it to the call. On Windows, it can capture a window, a whole screen or, for supported games, the game itself. On macOS, the system requires you to give the app permission before it can record the screen at all. A black picture means that the capture step returned empty frames. The reasons are mostly about who owns the graphics output at that moment: the graphics card, the game, a protected video player or the permission system. Because the cause sits between Discord and your system, the fixes are mostly settings, permissions and drivers.
+## Step 1: Turn Off Hardware Acceleration
+Hardware acceleration lets Discord use your graphics card for drawing and encoding. On some machines it conflicts with drivers and gives black or frozen shares. Open Discord, click the gear icon for User Settings, choose Advanced on the left, and switch off Hardware Acceleration. Discord will ask to restart. After the restart, start a screen share again. If the picture works, you can leave it off, or try turning it on later after updating drivers.
+## Step 2: Run Discord With the Right Permissions
+On Windows, if the game or app you want to share is running as administrator, Discord may not be able to see it unless it also has the same level. Close Discord completely from the system tray, right click the Discord shortcut and choose Run as administrator. Test again. If this helps, you can set the shortcut properties, compatibility tab, to always run as administrator. Use this only if you trust the app. On a Mac, open System Settings, Privacy and Security, Screen Recording, and make sure the switch next to Discord is on. If it is missing, add it with the plus button. Quit and reopen Discord, because the permission applies after a restart. Also check Accessibility and Microphone permissions if you use push to talk or voice.
+## Step 3: Change What You Share
+Window capture can fail for games that use exclusive full screen or special graphics modes. Try sharing the entire screen instead. In the share dialog, open the Screens tab and select your display. If you have several monitors, pick the one that shows the game. In game settings, change the display mode to borderless windowed, which works better with capture tools and also makes it easier to switch to other windows. Avoid sharing protected video from streaming services, because they block capture to protect content, and this shows a black picture by design.
+## Step 4: Update Graphics Drivers and Windows
+Download the latest driver from the graphics card maker, such as NVIDIA, AMD or Intel, and install it. Restart the computer. On laptops with two graphics chips, open Windows Settings, System, Display, Graphics and set Discord to use the high performance or power saving option and test both. Keep Windows updated, since capture features depend on the system. If the problem started after a driver update, try rolling back through Device Manager, Display adapters, Properties, Driver, Roll Back Driver.
+## Step 5: Fix Audio Problems
+If friends see the screen but cannot hear the game, check that the Share audio option is turned on in the share dialog. In User Settings, Voice and Video, check the Output Device and Input Device. On Windows, open the volume mixer by right clicking the speaker icon, choose Open volume mixer and see that the game and Discord are not muted and are set to the right device. If the game outputs to headphones while Discord listens to speakers, change them to match. On macOS, system audio cannot be captured without extra virtual audio software, so use an app that supports it or share from a browser tab with tab audio. Echo can occur if the call and the game play on speakers and the microphone hears them, so use headphones.
+## Step 6: Try the Browser or Another Client
+If the desktop app still fails, use Discord in a browser such as Chrome or Edge. When you share, the browser asks to choose a tab, window or screen, and you can include tab audio. Browser sharing has limits on resolution and features, but it avoids many desktop app problems. Also try the Discord canary or public test build only if you are comfortable, since these may contain fixes but also bugs.
+## Step 7: Reset Voice and Video Settings
+In User Settings, Voice and Video, scroll down and choose Reset Voice Settings. This returns encoders, devices and sensitivity to defaults. Turn off the latest technology options for video, such as H.264 hardware acceleration if you see glitches. Lower the stream quality to 720p at thirty frames per second, which lowers the load on both the computer and the network.
+## Worked Example: A Study Group Sharing Notes
+Rohan wants to share lecture slides with friends during an online study session, but everyone sees a black rectangle. He opens User Settings, Advanced, turns off hardware acceleration and restarts Discord. The picture still fails when sharing the window, so he chooses Screens and picks his display. The slides appear. Friends cannot hear the video clip, so he checks the Share audio box and adjusts the mixer, where Discord was muted. He also uses headphones to remove echo. He writes the settings on a sticky note for the next session.
+## A Pre Call Test Routine
+Open Discord with a friend, share your screen and ask them to confirm the picture and sound before the real call. Check that the right display is selected, notifications are silenced so private pop ups do not appear and the microphone volume is suitable. Close private tabs and documents. Keep a note of your preferred settings, such as resolution and frame rate.
+## Privacy Reminders
+Be careful what you share. Close password managers, email and banking tabs before you start. Use Do Not Disturb mode so message previews do not show up. Do not share your screen with strangers, and be cautious of links or files sent by people in calls. If someone you do not know asks you to run a file, refuse and report them.
+## Common Mistakes
+Sharing a single window that the game blocks, ignoring Mac permissions, running Discord without matching rights, leaving a muted mixer entry, using speakers instead of headphones, skipping driver updates and showing private notifications during a stream.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Black picture | Hardware acceleration | Turn it off |
+| Game window black | Exclusive full screen | Share the screen or use borderless mode |
+| Mac blank share | Permission off | Allow Screen Recording |
+| No sound | Wrong device or mixer | Check device, mixer and share audio |
+| Choppy stream | Heavy load | Lower resolution and frame rate |
+=== social/whatsapp-stock-tip-group-sebi-fraud-india
+exc+: It includes a red flag table, numbered steps for checking advisers, worked examples, common mistakes, questions people ask, a troubleshooting table and a reporting checklist that helps you protect savings and respond fast if you or a relative has been trapped.
+lead+: Numbered checks, a table and a reporting checklist follow below.
+## Why These Scams Work So Well
+Many Indians are new to the stock market, and the idea of quick profit is attractive. Scammers use this hope. They start by sending a message that looks harmless, such as an invitation to a free stock market learning group, a free tip, a link to a webinar or an advertisement on social media that promises to teach how to earn from shares. Once you join, the group is full of accounts that post profit screenshots, thank the so called analyst, ask questions and show gratitude. Most of these are fake or controlled by the scammers. Over a few days or weeks, a person who sounds like an expert, often using the name and photo of a real financial figure, builds a bond with you. The conversation then moves to a private chat, where you are told about a special opportunity, such as IPO allotment at a discount, institutional trading or a premium account with guaranteed returns.
+## The Typical Stages
+First comes the lure, with free lessons and tips. Second comes the proof, with fake screenshots, fake testimonials and sometimes small tips that happen to be correct. Third comes the app: you are asked to open an account through a link and to download an app that looks like a trading platform, often with the name of a genuine firm or a similar name. The app shows your deposits and fast growing profits. Fourth comes the hook: you are encouraged to invest more, because a limited offer is about to end. Fifth comes the block: when you try to withdraw, the app says that you must pay a tax, a service charge, a security deposit or a fee to unlock the profit. Paying only leads to more demands, and finally the group disappears or blocks you. The money did not go into any market. It went to the scammers.
+## Step 1: Check Whether the Person Is Registered
+In India, the securities regulator keeps a public list of registered investment advisers, research analysts, stock brokers and other intermediaries. Visit the official regulator website by typing it yourself, find the section for intermediaries or registered entities and search for the name and registration number. If the person or firm is not on the list, or the details do not match, do not deal with them. Be careful with fake certificates and registration numbers, because scammers copy real numbers. Match the name, address, phone and email with the official record. Also check brokers on the websites of the stock exchanges.
+## Step 2: Spot the Red Flags
+Guaranteed returns, daily profit promises, fixed returns on trading, sure shot tips and zero risk are warnings, since markets carry risk. IPO allotment guaranteed with a payment is a lie, because allotment is decided through a fair process. Pressure to act quickly, requests to keep the group secret, links to apps outside the official stores, payments to personal accounts or to different accounts each time, fees to withdraw and tax to be paid in advance are all signs of fraud. A group that disables replies, or only admins can speak, is suspicious. A genuine broker lets you move money only between your own bank account and the broker's clearly named account, and you can check your holdings through the depository.
+## Step 3: Verify Your Holdings and Accounts
+Real shares are held in a demat account with a depository, and you can see them through official statements and portals. If an app claims that you hold shares, but you cannot see them in your depository statement or in the official broker's app, they do not exist. Do not rely on an app screenshot. Check the broker's website and phone number from the regulator list, and use only the official app from the app store, found by searching the broker name yourself.
+## Step 4: Learn Safely
+Learn from regulated sources such as exchange education pages, official investor awareness sites, reputable books and brokers' own tutorials. Start with paper trading or very small amounts. Keep an emergency fund and avoid borrowing to invest. Remember that nobody can predict the market, and a long term plan with diversification is safer than chasing tips.
+## Step 5: If You Have Lost Money
+Act in the first hours. Call your bank or payment app and report the fraudulent transaction, giving the account, time and amount. Call the national cybercrime helpline and file a complaint on the official cybercrime portal, with screenshots of chats, group links, app names, payment receipts, phone numbers and account details. Block the numbers and report the group in WhatsApp. Keep all evidence and do not delete chats. Inform the regulator through its complaint system about the unregistered adviser. Do not pay any more fees. Beware of recovery agents who contact you later, claiming that they can get the money back for a fee, because these are another scam. Confirm the current helpline numbers and steps on the official government portals, since they can change.
+## Worked Example: A Retired Teacher
+Mr Verma joins a free learning group after a social media advertisement. A woman who calls herself an analyst sends daily tips, and members share profits. She suggests an app for institutional accounts with guaranteed monthly returns. He deposits fifty thousand rupees and sees it grow to a lakh. Encouraged, he deposits three lakh more. When he tries to withdraw, he is asked to pay twenty percent as a tax. Instead of paying, he speaks to his nephew, who checks the regulator list and finds no such firm. They call the bank and the cybercrime helpline within an hour, and file a complaint with all evidence. They do not get everything back at once, but the bank is able to flag some accounts, and the family learns to verify before trusting.
+## Protect Family Members
+Talk to parents and elders about this fraud. Explain that real advisers do not add people to groups without consent and do not guarantee returns. Ask them to share any investment offer with a family member before paying. Turn on settings in WhatsApp so that only contacts can add them to groups. Teach them to leave suspicious groups, report and block.
+## Common Mistakes
+Trusting screenshots, installing a private trading app, paying fees to withdraw, borrowing money to invest, hiding the loss out of shame, trusting recovery agents and delaying the complaint.
+## Troubleshooting Table
+| Situation | What to do |
+| Added to a tip group | Leave, report and block |
+| Offered guaranteed returns | Do not engage |
+| Asked to install an app | Install only official broker apps |
+| Asked for fee to withdraw | Stop paying, report |
+| Already lost money | Call bank and cybercrime helpline now |
+=== social/x-twitter-lists-mute-words-filters-guide
+exc+: It includes a features table, numbered steps with menu paths for Android, iPhone and web, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your timeline shows useful posts instead of noise.
+lead+: Numbered steps, a table and a checklist follow below.
+## Why a Timeline Gets Noisy
+The main For you feed on X mixes accounts you follow with recommended posts, ads and trending topics, and the order is set by an algorithm that favours engagement. That can be useful for discovery, but it also pushes arguments, repeated topics and posts you did not ask for. The Following feed shows only accounts you follow, but if you follow hundreds of accounts, important posts can still scroll by unnoticed. Lists, mutes and filters give you tools to take control. They do not delete anything and they do not tell others what you do, except for public lists and a few notifications.
+## Lists: Your Own Curated Feeds
+A list is a group of accounts that you pick, and X shows a timeline with only their posts in time order. You can create lists for news sources, colleagues, friends, topic experts, local updates or sports teams. You do not need to follow an account to add it to a list, which is useful if you want to read someone without showing it in your Following count. Lists can be public or private. Public lists can be seen by others, and the members may be notified when added. Private lists are visible only to you and nobody is notified. Lists are also a way to follow people quietly, for example while researching a topic.
+## Step 1: Create a List
+On the web, click Lists in the left menu, then the new list icon. On the mobile app, open the side menu and choose Lists, then the plus icon. Give the list a name and a short description, choose to make it private if you wish, and tap Save. Next, tap Add members or search for accounts. You can add people from their profile too: open a profile, tap the three dots and choose Add or remove from Lists. Aim for lists of ten to fifty accounts that are truly useful. Name them clearly, such as AI news or Local traffic updates.
+## Step 2: Pin Lists and Use Them Daily
+Open Lists, find the list you use most and tap the pin icon. Pinned lists appear as tabs on your home screen next to For you and Following, so one swipe takes you to your work list or news list. Check lists at set times of the day, for example news in the morning and friends in the evening. Remove accounts that no longer post useful content.
+## Step 3: Mute Words, Phrases and Hashtags
+Go to Settings and privacy, Privacy and safety, Mute and block, Muted words. Tap Add and type a word, phrase or hashtag you want to avoid, such as the title of a show to avoid spoilers or a topic that upsets you. Choose where to mute it: from your Home timeline, from Notifications or both. Choose the duration: 24 hours, 7 days, 30 days or forever. Choose whether to mute from anyone or only from people you do not follow. Muted words are not case sensitive, and you can add variations. Muting does not tell anyone, and you can remove a mute at any time.
+## Step 4: Mute and Block Accounts
+To mute an account, open the profile, tap the three dots and choose Mute. Their posts will not appear in your timeline, but they can still follow you and see your posts. Muting is gentle, while blocking stops them from seeing your profile and interacting with you. Use block for harassment and mute for people you simply do not need to hear from. You can also mute a conversation, which stops notifications from a thread that you were mentioned in.
+## Step 5: Tune Notification Filters
+Go to Settings and privacy, Notifications, Filters. You can choose to mute notifications from people you do not follow, who do not follow you, who have a new account, who have a default profile photo, who have not confirmed their email or phone number or who are not verified, depending on the options currently offered. Turning on the quality filter limits low quality content from your notifications. Limit who can mention you by changing the Mentions option. These settings reduce spam and abuse without blocking many individual accounts.
+## Step 6: Control Replies and Visibility
+When you post, you can choose who can reply: everyone, accounts you follow or only people you mention. This limits abusive replies. Hide replies that are off topic by tapping the three dots on a reply and choosing Hide reply. Review your Protect your posts setting if you want only approved followers to see your posts. Be careful: protected accounts cannot be shared widely.
+## Step 7: Review Every Month
+Open your lists and prune dead accounts. Check muted words, remove ones that no longer matter and add new ones around events, shows or topics that flood your feed. Read your notification settings after app updates, because options change. Keep a note of your best lists, so you can recreate them if you switch devices.
+## Worked Example: A Journalist and Exam Season
+Anjali, a student reporter, follows four hundred accounts and drowns in posts. She creates private lists named Education policy, Campus news and Friends, adds ten to thirty accounts to each and pins them. She mutes the names of two reality shows and the word spoiler for thirty days. In notification filters, she hides alerts from accounts that do not follow her and from brand new accounts. Her home screen becomes a clean set of tabs, and she can find important announcements in minutes. At the end of exam season, she removes the mutes.
+## Privacy and Safety Notes
+Lists you make public are visible and searchable. Check the names and descriptions. If someone adds you to a list that you dislike, you can block the list owner or remove yourself from the list by blocking. Do not share personal information in list descriptions. Avoid clicking suspicious links in messages from accounts you do not know, and review third party apps that have access to your account under Settings, Security and account access.
+## Common Mistakes
+Adding hundreds of accounts to one list, forgetting to make a list private, muting only one spelling of a word, never reviewing mutes, using public lists for private research and expecting mutes to stop ads.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Still see muted words | Mute set only for notifications | Mute from Home too |
+| Cannot find a list | Not pinned | Open Lists and pin it |
+| Members notified | Public list | Use a private list |
+| Too many pings | No filters | Set notification filters |
+| Mute expired | Duration ended | Re add it |
+=== social/threads-topics-tags-reach-guide
+exc+: It includes a comparison table, numbered steps, a post checklist, worked examples, common mistakes, questions people ask, a troubleshooting table and a weekly routine so you can use topics well without spammy habits and learn what your audience wants.
+lead+: Numbered steps, a table and a checklist follow below.
+## What a Topic Is on Threads
+Threads, the text based network from Meta, handles discovery in a different way from older platforms. On many networks, people add long strings of hashtags at the end of a post. On Threads, a post can carry a single topic tag. The topic is a short phrase that becomes a clickable link, and tapping it opens a feed of posts that use the same topic. The idea is to put your post in a conversation, not to game search. Threads has also changed the interface over time, so the exact steps may differ, but the principle of one clear topic per post is the key point to remember.
+## Why Topics Matter
+Without a topic, your post depends on your followers and on the recommendation system. With a topic, people who are interested in that subject can find it through search or by browsing the topic. Topics also help the system understand what the post is about. Good topics are specific enough to be useful and common enough that people use them. A tag such as photography is broad. A tag such as street photography tips is clearer, if enough people use it. The best way to learn is to search the app for phrases and see what topics appear.
+## Step 1: Pick the Right Topic
+Before you post, ask what the post is about, in two or three words. Search the phrase in the Threads search bar, and see which topics are suggested. Choose the one that matches your post and has active posts. Avoid unrelated trending topics, since they annoy users and can reduce your reach. Keep a list of five or six topics that fit your profile, such as your profession, your hobby and your city, and rotate them.
+## Step 2: Add the Topic to Your Post
+When you compose a post, type the hash symbol followed by the phrase, for example a symbol and then street photography. Threads may show suggestions as you type. Select one, and it turns into a topic link. Only one topic can be used per post, so choose carefully. Place it naturally in the text or at the end, depending on the interface. Write the rest of the post in normal language.
+## Step 3: Write a Strong First Line
+Threads is a quick scrolling feed, so the first line decides whether people stop. Start with a clear point, a question, a surprising fact or a useful tip. Keep posts short, usually under three hundred characters, and use line breaks. If you have more to say, use a reply chain, with each reply adding a new point. Avoid vague teasers. Tell people why the post matters to them.
+## Step 4: Engage in the Topic
+Open the topic feed and read posts from others. Reply with thoughtful comments, not just praise or links. Follow people who share useful ideas. Replies are one of the strongest signals that people value your posts, and they build relationships. Do not spam replies with promotions. Aim for a few meaningful interactions every day.
+## Step 5: Use Other Discovery Features
+Threads offers search, trending items, suggested accounts and, depending on your region, links to the fediverse. Your Instagram follows can help your first followers. Use your Instagram bio to point to your Threads profile, and mention your Threads handle in other places. Share your best Threads posts as stories if it suits your audience. Consider a pinned post that explains what you post about.
+## Step 6: Review Insights
+Open your profile, tap the insights option and see views, likes, replies, reposts and follower trends. Find posts with the most replies, note their topic and style, and make more like them. Compare posting times. Try a simple experiment: post similar content with different topics for a week, and see which one gets more views. Keep a small table of results.
+## Worked Example: A Home Baker
+Meena runs a small baking business and posts on Threads with five hashtags each time, but gets few views. She learns that Threads accepts one topic. She searches for home baking tips and sees active posts. She starts to post short tips with a clear first line, such as why your cake sinks in the middle, and uses the topic home baking. She replies to others in the topic every evening and shares a behind the scenes photo once a week. After a month, her replies and followers grow, and a few customers message her to ask about orders. She notes that her tip posts beat promotions, and she plans more of them.
+## Avoiding Spammy Habits
+Do not use unrelated topics, repeat the same post many times, post only links, follow and unfollow in bulk or buy followers. These habits can reduce trust and reach. If your account looks spam like, posts may be shown to fewer people. Keep a calm schedule and focus on real conversations.
+## Privacy and Settings
+Check Settings, Privacy to choose who can mention you, who can reply and whether your profile is private. Review your link to Instagram, since the accounts share some data, and read the platform notes on connecting to other services. If you do not want your posts to appear on other networks, check the sharing options.
+## Common Mistakes
+Using many tags, choosing a topic only because it trends, posting long walls of text, ignoring replies, never checking insights and giving up after a week.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Topic not clickable | Typed incorrectly | Select the suggestion |
+| Low views | Weak first line | Rewrite the opening |
+| Few replies | No engagement from you | Reply to others |
+| Reach dropped | Spam like behaviour | Slow down, post useful content |
+| Can't add second topic | One topic limit | Choose the best one |
+=== social/discord-screen-share-black-screen-fix
+exc+: Short checks, tests and fixes too.
+lead+: Quick tests are included too.
+## Questions People Ask
+Does Discord share my webcam and screen together? Yes, you can turn on the camera and share the screen at the same time. How many people can watch? It depends on the server and the call type, and larger streams may need a boosted server. Can I share a game on a phone? The mobile app can share the phone screen, with a permission prompt. Why is the stream choppy? Heavy games and weak upload speed lower quality, so reduce resolution. Is Go Live safe? It is as safe as the people you invite, so share only with trusted friends.
+## Step by Step: Sharing a Game Cleanly on Windows
+Close extra apps and browser tabs. Set the game to borderless windowed mode. Start the game, switch to Discord with the alt and tab keys and join the voice channel. Click Share Your Screen, pick Applications or Screens, choose the game or the display, then pick resolution and frame rate that suit your connection, such as 720p at thirty frames per second. Tick the audio option, and start. Check the preview, then ask a friend if the picture and sound are right. If a notification shows on screen, turn on Do Not Disturb. When done, press Stop Streaming and close the share window, so that no one watches your desktop by accident.
+## Final Checklist
+Turn off hardware acceleration, grant permissions, run with matching rights, share the whole screen when windows fail, update drivers, set audio devices and the mixer, test with a friend and keep private tabs closed.
+=== social/whatsapp-stock-tip-group-sebi-fraud-india
+exc+: Short checks, tests and fixes too.
+lead+: Quick tests are included too.
+## Related Scams to Know
+The same gang may use other lures. One is the fake job scam, where you are paid small amounts for simple tasks and then asked to deposit larger amounts, which is explained in our guide to [[social:whatsapp-wedding-invitation-apk-rto-challan-fake-app-scam|fake app scams on WhatsApp]]. Another is the digital arrest scam, where callers claim that you are under investigation and demand money. Another is the loan app trap, where small loans lead to harassment. Others use cryptocurrency, forex or gold trading. In every case, the pattern is the same: trust is built quickly, a private app or account is pushed, money flows in only one direction and fees are demanded to release funds. Treat any offer that comes to you unasked as suspicious, and take time to talk with someone you trust.
+## Questions People Ask
+Is every tip group a scam? Not all, but many are unregistered, and you should still verify. Can I trust screenshots of profit? No, they are easy to fake. Do banks refund fraud losses? It depends on how and when you report and on the rules, so report immediately. Can I check a trading app? Look for it on the broker's official website and the regulator list, and install only from official stores. What if the scammer threatens me? Do not respond, keep evidence and report to the police and cybercrime portal.
+## Final Checklist
+Never pay to withdraw, verify every adviser on the official list, use only official broker apps, keep evidence, report within hours, warn family and avoid recovery agents who ask for money.
+=== social/x-twitter-lists-mute-words-filters-guide
+exc+: Short checks, tests and fixes too.
+lead+: Quick tests are included too.
+## Lists for Professionals and Creators
+Professionals can build lists of competitors, customers, journalists and industry voices to learn what matters and find chances to reply. Creators can keep a list of fans to thank and a list of peers to learn from. Teams can share a public list of official accounts. If you want to understand how visibility and reach work, read our explanation of [[social:x-community-notes-how-it-works-bridging-algorithm|community notes and ratings]], which shows how the platform surfaces context. Always respect people's privacy: do not use lists to harass or to collect personal details.
+## Questions People Ask
+Can I export a list? There is no simple export in the app, so keep notes. Can I use lists without an account? Public lists can often be viewed in a browser. How many lists can I make? There is a limit, which may change. Will muted words hide ads? Not usually. Can I schedule mutes? You can choose a duration, then they expire.
+## Final Checklist
+Make two or three private lists, pin the best, mute noisy words for a set time, tune notification filters, hide unhelpful replies and review settings once a month.
+=== social/threads-topics-tags-reach-guide
+exc+: Short checks, tests and fixes too.
+lead+: Quick tests are included too.
+## A Weekly Routine for Threads
+Spend ten minutes on Monday choosing five topics and drafting post ideas. Post one useful tip, one question, one short story and one behind the scenes update during the week. Reply to ten posts in your topics. On Friday, open insights, mark your best post and note why it worked. Keep a notebook of phrases that people use, and use them in future posts. If you are new, follow people who are active in your topics, and engage with them regularly. For account hygiene, read our guide on how to [[social:threads-delete-account-without-deleting-instagram-deactivate|manage or delete a Threads profile]] if you ever want to step back.
+## Questions People Ask
+Do I need to use a topic every time? No, but it helps discovery. Can I edit a topic after posting? Editing options are limited, so check before you post. Should I use brand names as topics? Only when relevant, and avoid misleading use. Do replies count as posts for reach? Replies can reach people who see the original thread. Are topics used for ads? Platforms use many signals, so review privacy settings.
+## Final Checklist
+One clear topic, a strong first line, short posts, real replies, steady habits and a weekly look at insights.
+=== social/discord-screen-share-black-screen-fix
+exc+: Readers also get practical checks, simple tables, common mistakes and a final checklist for quick reference.
+## Closing Note
+Screen sharing problems feel dramatic, but they are usually fixed by one of a few settings. Keep a short checklist, test before important calls and update your drivers from time to time.
+=== social/whatsapp-stock-tip-group-sebi-fraud-india
+## Closing Note
+The best protection against investment fraud is patience. Real wealth is built slowly, with registered advisers, official apps and money you can afford to put aside. Anyone who rushes you is not your friend, so pause, verify and talk to your family.
+=== social/x-twitter-lists-mute-words-filters-guide
+desc+: Tips for focus and privacy included here too.
+exc+: Readers also get practical checks, simple tables, common mistakes and a final checklist for quick reference.
+## Glossary
+List is a curated group of accounts with its own timeline. Mute hides content without telling anyone. Block stops contact between accounts. Muted word is a term you hide from view. Notification filter limits which accounts can alert you. Pinned list is a list shown as a tab. Quality filter reduces low quality notifications. For you is the recommended feed. Following is the chronological feed of accounts you follow.
+## Closing Note
+A calm timeline is not about silencing the world. It is about choosing what deserves your attention. Lists make the good parts easy to find, mutes remove the noise and filters protect your peace, so you can use the platform on your terms.
+## Building Healthy Habits
+Set a time limit for social media on your phone, and use lists during that time. Turn off notifications for likes, and keep alerts for direct messages or replies from important people. Check news from reliable sources, and use lists to separate news from opinion. When a topic makes you angry, mute it for a day and come back later. Look at your mood after a week, and adjust. The goal is a feed that informs and entertains without draining you.
+=== social/threads-topics-tags-reach-guide
+exc+: Readers also get practical checks, simple tables, common mistakes and a final checklist for quick reference.
+## Glossary
+Topic is a single clickable tag on a post. Thread is a chain of posts by one person. Reply is a response in a thread. Repost shares someone's post to your followers. Quote adds your comment to a post. Insights are the numbers about your account. Fediverse is a network of connected independent services. Feed is the stream of posts you see.
+## Closing Note
+Threads rewards conversation. A single sensible topic, a clear first line and a habit of replying will do more for you than any trick. Be patient, be useful and keep learning from your numbers.
+## Content Ideas for Four Weeks
+Week one: introduce yourself, share what you post about and ask readers what they want. Week two: share three practical tips from your field, each in a short post. Week three: tell a story about a mistake you made and what you learned. Week four: answer common questions from your replies and messages. Repeat the cycle with new topics. Keep a list of questions you receive, because they make the best posts, and write in simple language so that anyone can follow.
+## Etiquette
+Credit people whose ideas you share, avoid arguing with strangers, report abuse and keep your tone kind. A good reputation takes time to build and brings opportunities, from customers to collaborations. Keep your private life private, and avoid posting personal details like your address or travel dates.
+=== social/discord-screen-share-black-screen-fix
+## Last Tip
+If nothing else works, create a fresh Windows user profile and test Discord there, because a damaged profile can break capture. If the share works in the new profile, copy your files across and keep using it.
+=== social/whatsapp-stock-tip-group-sebi-fraud-india
+## Last Tip
+Write down a rule for yourself: no payment to any person who contacted me first. Share it with your family so everyone follows the same rule.
+=== social/threads-topics-tags-reach-guide
+## Last Tip
+Save your best performing posts in a note, and reuse the idea with fresh examples a month later. Many readers will not have seen the first version, and returning readers appreciate updates.
+=== social/discord-screen-share-black-screen-fix
+## One More Check
+Close overlay tools from other apps, since extra overlays can confuse capture and cause flicker.
+=== social/whatsapp-stock-tip-group-sebi-fraud-india
+## One More Check
+Ask yourself who gains if you say yes, and if the answer is a stranger, step back.
+=== social/threads-topics-tags-reach-guide
+## More Ideas for Posts
+Share a quick poll style question, a before and after example, a short checklist, a book or tool you use daily, a lesson from this week and a simple prediction about your field. Pair each with a clear topic, and invite people to reply with their own experience. Questions that can be answered in a sentence get the most replies, because they cost the reader almost no effort. Save the replies, since they show what your audience cares about and give you material for longer posts. Thank people who contribute, and mention them when you build on their ideas. This turns a quiet account into a small community.

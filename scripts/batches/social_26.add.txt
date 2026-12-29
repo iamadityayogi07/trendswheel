@@ -1,0 +1,206 @@
+=== social/whatsapp-icloud-backup-failed-fix
+exc+: It includes a comparison table, numbered steps with menu paths, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist you can follow today on your own iPhone before switching phones or resetting it.
+lead+: Numbered steps, a table and a checklist follow below.
+## How WhatsApp Backup on iPhone Really Works
+WhatsApp does not keep your chat history on its servers. Messages are stored on your phone, and the only copy that survives a lost or reset iPhone is the backup you make to your own iCloud account. The backup is a single large file that holds your chats, settings and, if you allow it, photos and videos. When you tap Back Up Now, WhatsApp first prepares the file on the phone, which needs free working space, then uploads it to iCloud Drive over the network. Any weak link breaks the process: not enough room on the phone to prepare the file, not enough room in iCloud to store it, an Apple ID that is signed out, iCloud Drive switched off for WhatsApp or a connection that drops partway through a very large upload. Understanding these stages tells you where to look when the progress bar does not move.
+## Step 1: Check iCloud Storage
+Open Settings, tap your name at the top, then iCloud. The bar at the top shows how much of your plan is used. Apple's free plan is only five gigabytes, shared by photos, device backups, mail and app data, so it fills quickly. WhatsApp needs space for the new backup while the old one still exists, so plan for roughly twice the size of your WhatsApp data. To see that size, open WhatsApp, go to Settings, Chats, Chat Backup and look at the size shown, or open Settings, General, iPhone Storage and find WhatsApp. If you are short, you can buy a larger plan, which usually costs a small monthly fee, or free space by deleting old device backups and large files you no longer need. Confirm the price in your own Apple account before agreeing to anything.
+## Step 2: Check Phone Storage
+The phone also needs free space to prepare the backup. If iPhone Storage shows it almost full, the backup can sit on Preparing for a long time. Clear space by deleting unused apps, old downloads and large videos. Inside WhatsApp you can open Settings, Storage and Data, Manage Storage and remove large files and forwarded media. Aim for several gigabytes free before you try again.
+## Step 3: Confirm the Apple ID and iCloud Drive
+Go to Settings, tap your name, then iCloud, then Drives or Apps Using iCloud, and make sure iCloud Drive is on. Scroll to the list of apps and confirm that WhatsApp is switched on. If you see a message that you must sign in again, do so with the same Apple ID that holds your earlier backups, because switching to a different account would create a new, empty backup history. If your Apple ID has two factor authentication, make sure you can receive the code on a trusted device. Also check Settings, Screen Time, Content and Privacy Restrictions, because some restrictions can block account changes.
+## Step 4: Use a Stable Network and Power
+Connect to a reliable Wi-Fi network, ideally at home rather than a public or office network that may block uploads. Keep the phone plugged in and unlocked with WhatsApp open on the screen, since iOS may pause background work to save battery. Turn off low power mode, which can pause uploads. If the network is slow, move closer to the router. An upload of several gigabytes can take a long time, and a stalled upload is often a connection issue, not a WhatsApp fault.
+## Step 5: Update iOS and WhatsApp
+Open Settings, General, Software Update, and install any available update, since old versions have known backup bugs. Update WhatsApp from the App Store as well. After updating, restart the phone by holding the side button and a volume button, then sliding to power off.
+## Step 6: Shrink the Backup
+If your backup is very large, the upload may never finish. Open WhatsApp, Settings, Chats, Chat Backup and turn off Include Videos. This often cuts the size sharply, because videos are the biggest part. Delete large old chats or clear media you no longer need through Storage and Data. You can still keep important videos by saving them to your photo library first. After shrinking, tap Back Up Now and watch the progress.
+## Step 7: Run a Manual Backup and Verify
+Tap Back Up Now and keep the app open. When it finishes, the screen shows the time of the last backup and the size. Do not leave until you see that, because closing the app early can interrupt it. To double check, go to Settings, your name, iCloud, Manage Account Storage, Backups or find WhatsApp in the list of apps, and confirm the size appears.
+## Worked Example: Backup Stuck for Two Days
+Meera has an iPhone with sixty four gigabytes, and her WhatsApp backup has stayed on Preparing for two days. She opens iPhone Storage and finds only one gigabyte free. She deletes unused apps and two large videos, freeing eight gigabytes. iCloud shows a free plan that is full, so she removes an old backup of her previous phone and turns off video backup for WhatsApp, which shrinks the size from twelve gigabytes to four. She connects to home Wi-Fi, plugs in the phone and taps Back Up Now. Within twenty minutes the screen shows the new time and size. A week later she restores the backup on a new iPhone with no losses.
+## Before You Move to a New iPhone
+Run a fresh backup the same day. On the new phone, install WhatsApp, verify the same phone number, sign in with the same Apple ID and choose Restore Chat History when asked. If you cannot receive the verification code, see our guide on that problem. Keep the old phone until you have checked that your chats are on the new one. If you change your number, use the change number feature before you move.
+## Common Mistakes
+Assuming that a backup exists because it did in the past, never checking the last backup time, using a different Apple ID on the new phone, closing the app mid backup, running backups on mobile data with a small cap, leaving low power mode on and keeping videos in the backup when space is tight.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Back Up Now does nothing | iCloud Drive off | Turn on iCloud Drive and WhatsApp |
+| Stuck on Preparing | Low phone space | Free several gigabytes |
+| Fails at the end | iCloud full | Free iCloud space or upgrade |
+| Progress freezes | Weak Wi-Fi | Use stable network and power |
+| Wrong data restored | Different Apple ID | Sign in with the original ID |
+=== social/whatsapp-suspicious-link-check-safely
+exc+: It includes a red flag table, numbered checks, worked examples, common scams in India and elsewhere, questions people ask, a troubleshooting table and a checklist so you and your family can decide in seconds whether to tap or delete.
+lead+: Numbered checks, a table and a checklist follow below.
+## Why WhatsApp Links Are Risky
+WhatsApp feels private, because messages come from your contacts, so people trust it more than email. Scammers know this. They send links that look like a courier delivery notice, a bank warning, a traffic fine, an electricity bill, a job offer, a gift voucher, a wedding invitation or a message from a relative with a new number. Some links lead to a page that asks for a password, card number or one time code. Others download a file that installs a hidden app, often named like a government service or a bank, which can read messages, forward one time codes and take over accounts. Because forwards spread fast in family groups, one careless tap can affect many people.
+## Step 1: Ask Who Sent It and Why
+Before you look at the link, look at the sender. Is it a saved contact or an unknown number? Does the message match how this person normally writes? Is it urgent, such as a fine that must be paid today, an account that will be blocked or a prize that expires in minutes? Urgency, fear and greed are the three levers scammers pull. If a known contact sends something odd, their account may have been hacked, so call them on a normal phone call and ask. Never reply to the message to ask, because the scammer may answer.
+## Step 2: Read the Real Domain
+A web address has a domain, and only the part right before the first single slash decides where you go. In an address like secure-bank.example.com/login, the real domain is example.com, and everything before it is just a prefix that anyone can invent. Scammers use lookalikes, such as a letter replaced with a similar one, an extra word like secure or refund, a different ending like top or xyz, or a long string of hyphens. Shortened links hide the destination completely, so treat them with extra care. Official organisations usually use a short, familiar domain, and government sites in India typically end in gov.in or nic.in. If you doubt, open the official website by typing its name yourself, and look for the same notice there.
+## Step 3: Never Install Apps From Chats
+A file ending in apk is an Android app installed outside the Play Store. Fake traffic fine apps, wedding invitation apps, bank reward apps and video player updates have been used to steal money. Android warns you before installing from unknown sources, and you should treat that warning as a stop sign. On iPhone, apps come from the App Store, but scam sites may still try to get you to install profiles or enter details. The rule is simple: install apps only from the official store, searching for the name yourself.
+## Step 4: Scan the Link Without Opening It
+Press and hold the link in the chat, choose Copy and then paste it into a reputable link scanner or a service that reports on suspicious pages. These tools check the address against lists of known bad sites and may show a preview of where it leads. Do not paste it into your browser address bar, because that opens it. A scanner is not perfect, since brand new scam pages may not be listed yet, so a clean result does not prove safety. Use it as one more signal, together with the sender and the domain.
+## Step 5: Report, Block and Delete
+If the link looks bad, open the chat, tap the sender name, choose Report and then block. Delete the message. If it came into a group, tell the admin and warn members not to tap. In India, you can report fraud at the national cybercrime portal or by calling the helpline, and for money lost you should call your bank immediately and act within the first hour, since quick reports improve the chance of stopping a transfer. Confirm the current numbers and steps on the official portal.
+## Step 6: If You Already Tapped
+Stay calm and check what happened. If you only opened the page and closed it, you are most likely fine, but clear the browser history and run a security scan. If you typed a password, change it at once on the real site, and on every other site where you used it, then turn on two step verification. If you entered card or bank details, call your bank, block the card and ask about recent transactions. If you installed an app, put the phone in airplane mode, uninstall the app through Settings, run a security scan and, if the problem continues, back up your photos and do a factory reset. Check which devices are linked to your WhatsApp under Linked Devices and log out any you do not know.
+## Worked Example: The Traffic Fine Message
+Arun receives a message from an unknown number saying a traffic challan of five hundred rupees is pending and will triple tomorrow, with a link and a file. He pauses, because he did not break any rule. The domain ends with a strange suffix and the message offers an app to pay. He copies the link into a scanner, which flags it, then reports and blocks the number. To be sure, he searches for the official parivahan service by typing it himself, enters his vehicle number and finds no pending challan. He then tells his family group to ignore such messages. The whole check took three minutes and saved him from installing a malicious app.
+## Teach the Family
+Older relatives are the most targeted. Give them three rules to remember: do not tap links from unknown numbers, never install anything from a chat and never share a one time code with anyone. Set up their WhatsApp privacy so that unknown people cannot add them to groups, and show them how to report a message. Pin a short reminder in the family group.
+## Common Mistakes
+Trusting a link because a friend forwarded it, judging by a padlock icon, tapping to see what happens, replying to scammers, installing a payment or video app from a chat, using the same password everywhere and not telling the bank quickly after a loss.
+## Troubleshooting Table
+| Situation | Do this |
+| Unknown number with link | Do not tap, report and block |
+| Known contact with odd link | Call them to confirm |
+| Opened but entered nothing | Close, clear history, scan |
+| Entered a password | Change it and turn on two step |
+| Entered bank details | Call the bank at once |
+| Installed an unknown app | Uninstall, scan, consider reset |
+=== social/whatsapp-broadcast-list-not-delivering
+exc+: It includes a rules table, numbered steps for Android and iPhone, worked examples for shops and teachers, common mistakes, questions people ask, a troubleshooting table and a checklist for sending updates without losing recipients or getting banned.
+lead+: Numbered steps, a table and a checklist follow below.
+## What a Broadcast List Is
+A broadcast list lets you write one message and send it to many people, with each person receiving it as a normal private message from you. Recipients do not see who else received it, and when they reply, the reply comes into your one to one chat. This makes it handy for a shop announcing a sale, a teacher sharing homework, a society committee sending notices or a family organising an event, because it avoids the noise of a group. But it comes with rules that surprise people, and most delivery problems come from those rules.
+## The Rule That Causes Most Problems
+WhatsApp delivers a broadcast message only to contacts who have your phone number saved in their address book. This is an anti spam measure. If someone does not have you saved, the message is sent but never reaches them, and you often see a single tick that does not turn into two. People usually discover this when a customer says they never got the offer. The fix is not technical: ask recipients to save your number with a clear name, such as the shop name, and then send again. A good habit is to put a line in your first welcome message or on a visiting card asking people to save the number.
+## Other Limits and Causes
+Each broadcast list can hold up to two hundred fifty six contacts, so larger audiences need more than one list. If a recipient has blocked you, they will not get messages. If someone's phone is off, has no internet or has an old WhatsApp version, delivery waits. If they have deleted their account or changed number, the message never arrives. Mass messaging that many users report can trigger warnings or a ban, so send only to people who want your messages.
+## Step by Step: Diagnose Delivery
+Open the chat of the broadcast list, press and hold the message, and choose Info on Android, or swipe the message and tap Info on iPhone. The info screen lists recipients under Delivered to, Read by and Remaining, with times. Anyone under Remaining did not receive it yet. Check a few of them. Are they in your contacts? Did they save you? Do they appear online? Ask one directly through a normal chat, which always works, and see if they have your number saved. Update WhatsApp to the latest version and restart your phone, in case the problem is on your side.
+## Step by Step: Fix the List
+Open WhatsApp, go to the Chats tab, tap the three dots on Android or Broadcast Lists on iPhone, and choose the list. Tap Edit recipients. Remove people who left your contact list, blocked you or never save numbers, and add the ones who confirmed. If the list is at the limit, create a second list, giving each a clear name, such as Customers A and Customers B. Rewrite the message to be short and useful. Send a short test to yourself and a friend first.
+## Worked Example: A Small Tailoring Shop
+A tailoring shop sends festival offers to three hundred customers with one broadcast list, but customers keep saying they did not get it. The owner finds that only two hundred fifty six fit, and the message info shows that sixty customers are under Remaining. Many of these customers had called the shop but never saved the number. The owner makes two lists, adds a card at the counter that says Save this number to get offers, and asks customers at the next visit. Delivery reaches nearly everyone who opted in. For people who never save the number, the owner offers to share offers through a WhatsApp channel, which anyone can follow without saving a number.
+## Better Tools for Larger Audiences
+A WhatsApp channel is a one way feed that people follow from a link or a search, without sharing phone numbers. It suits regular updates to a large group. A community groups several groups under one umbrella with announcement messages. The WhatsApp Business app adds labels, quick replies, catalog and its own broadcast tools with rules against spam, and the Business Platform lets larger firms send approved template messages through official partners, usually with costs, so check current pricing and policies. Choose by the relationship: channel for public updates, group for discussion, broadcast for personal one to one style notices to people who know you.
+## Keep Your Account Safe
+Do not send unsolicited promotions, forward chain messages or add people without permission. Offer a way to opt out, and honour it quickly. Do not use unofficial apps that promise bulk sending, because they violate the terms and can get your number banned. If your account is restricted, see our guide on appealing a ban.
+## Common Mistakes
+Sending to people who have not saved the number, expecting group like discussions, adding hundreds of strangers, using modified apps for bulk messages, sending long promotional messages every day, ignoring the info screen and blaming the app for a contact problem.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| One tick only | Recipient offline or no saved number | Ask them to save, retry |
+| Many remaining | Not saved or blocked | Review recipients |
+| Cannot add more | List limit | Create another list |
+| No replies visible | Replies are private chats | Check your normal chats |
+| Number restricted | Spam reports | Slow down, appeal |
+=== social/instagram-share-to-facebook-not-working
+exc+: It includes a comparison table, numbered steps with menu paths, worked examples for creators and shops, common mistakes, questions people ask, a troubleshooting table and a checklist so your posts reach both audiences without manual copying.
+lead+: Numbered steps, a table and a checklist follow below.
+## How Sharing Between Instagram and Facebook Works
+Instagram and Facebook are owned by the same company, and they connect through a shared settings area called Accounts Center. When you link accounts there, you can allow Instagram to share posts, stories and Reels automatically to a Facebook profile or a Facebook Page. Sharing is an option on each post and also a default you can set for each type of content. When something breaks, the cause is almost always in one of four places: the link itself, the default toggle, the permissions on the Facebook side or a temporary bug in the app.
+## Step 1: Check That the Accounts Are Linked
+On Instagram, tap your profile picture, open the menu, choose Accounts Center, then Accounts, and look for your Facebook account. If it is missing, tap Add accounts, choose Facebook and log in. If it is listed but shows a warning, tap it and log in again, because an expired login or password change often breaks the link. Linking also happens in the Facebook app under Settings and privacy, Accounts Center. Make sure you use the account you want, since many people have more than one profile.
+## Step 2: Turn On Sharing for Each Content Type
+In Accounts Center, open Share across profiles or Sharing across profiles. Select your Instagram account and your Facebook destination, then switch on sharing for the things you want: posts, stories and Reels. In some versions these appear in Instagram settings under Sharing to other apps, or on the composer screen as a toggle named Facebook before you tap Share. A toggle left off means that content never crosses over. Choose whether Reels go to your profile or Page where options are offered.
+## Step 3: Check Your Role on the Facebook Page
+To share to a Facebook Page, your Facebook profile needs a role on the Page that allows posting, such as admin or editor, and in newer Page experiences, access through the Page profile with full or partial control. If your role was removed or changed, sharing fails or the Page does not appear. Ask an admin to check Page access, or, if you lost admin rights, follow our Page access recovery guide. Business accounts using Meta Business Suite should check that both assets are connected in business settings.
+## Step 4: Review Privacy and Content Rules
+A private Instagram account can still share to Facebook, but the audience on Facebook follows its own settings. If the default audience on Facebook is Only me, posts will be shared but invisible to others. Some content, such as posts using licensed music in certain regions, may not crosspost to Facebook, and age or region rules can block features. Check the audience selector on the Facebook post, and look for a note on the Reel about music or rights.
+## Step 5: Update, Log Out and Log In
+Update both apps to the latest version. Clear the cache on Android by going to Settings, Apps, Instagram, Storage, Clear cache. Log out of Instagram, restart the phone and log in again. If you use several accounts, remove the extra ones temporarily. If the problem started right after an update, check if others report it and wait for a fix.
+## Step 6: Test With One Post
+Share a simple photo with the Facebook toggle on. Wait a minute, then open Facebook and check your profile or Page. If it appears, your link works. Next test a Reel and a story, because each has its own setting. If one type fails while others work, focus on that toggle.
+## Worked Example: A Bakery Page That Stopped Sharing
+A home bakery posts photos on Instagram and used to share to its Facebook Page automatically. After the owner changed the Facebook password, posts stopped appearing there. The owner opens Accounts Center and sees a warning beside Facebook. After logging in again and turning on Share across profiles for posts and Reels, a test post appears on the Page within a minute. But stories still stay on Instagram. Looking again, the owner finds the story toggle was separate and turns it on. Finally, the owner notes that older posts were not shared retroactively, and decides to copy two popular ones by hand.
+## Why Older Posts Do Not Share
+The setting applies when you publish. If you want an older post on Facebook, open it on Instagram, tap the three dots and look for a Share to Facebook option, where available, or download your own Reel and upload it directly to Facebook, which can also give better quality. Remember that deleting a post on one platform does not delete it on the other.
+## Privacy Points
+Linking accounts lets the platforms combine some information for features and ads. Review Accounts Center settings for connected experiences, ad preferences and logins, and unlink if you no longer need the connection. Do not share personal stories to a public Page by mistake, so check the destination each time until you trust the defaults.
+## Common Mistakes
+Assuming that all content types share with one switch, forgetting a password change breaks the link, mixing up a personal profile and a Page, sharing to Only me by default, expecting old posts to cross over and using a third party tool with a stale token.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No Facebook option | Accounts not linked | Add Facebook in Accounts Center |
+| Option greyed out | Account type, region or bug | Update, relink |
+| Posts share but stories do not | Story toggle off | Turn it on |
+| Page missing | No Page role | Ask an admin for access |
+| Shared but nobody sees it | Audience Only me | Change audience |
+=== social/whatsapp-icloud-backup-failed-fix
+## Step by Step: Restoring on a New iPhone Without Surprises
+Plan the move a day ahead. On the old phone, run a backup and confirm the time and size. Note your phone number and Apple ID. On the new phone, sign in to the same Apple ID and make sure iCloud Drive is on. Install WhatsApp, enter your number, type the code and, when asked, tap Restore Chat History. Keep the phone on Wi-Fi and plugged in until the restore finishes, which can take a while for large backups. Media may continue to download afterwards. Do not erase the old phone until you have scrolled through important chats on the new one, including old groups and shared documents. If you see no restore option, check that the Apple ID matches and that the backup is shown under Manage Storage.
+## Questions People Ask
+Can I back up to Google Drive from an iPhone? No, iPhone backups go to iCloud, and moving between Android and iPhone uses special transfer tools. Does the backup include disappearing messages? Messages that have already vanished are not recovered. Can I choose automatic backups? Yes, under Auto Backup you can pick daily, weekly or monthly, and a manual backup before important events is wise. Is the backup protected? You can turn on end to end encrypted backup with a password or a sixty four digit key, and you must keep that safe, because WhatsApp cannot recover it for you.
+## Final Checklist
+Check iCloud and phone space, confirm Apple ID and iCloud Drive, use steady Wi-Fi and power, update the software, turn off videos if needed, run a manual backup, read the confirmation and keep your recovery details safe.
+=== social/whatsapp-suspicious-link-check-safely
+desc+: Examples and fixes included.
+exc+: Quick tips included.
+## Questions People Ask
+Can a link hack my phone just by opening it? Most attacks need you to enter details or install something, but a rare bug in an outdated phone could be abused, so keep your system updated. Is a link from a blue tick business safe? Verified businesses are safer, but still check what the message asks for. Are QR codes risky too? Yes, treat them like links, because they open the same kind of page. Should I click Report spam? Yes, it helps the platform act and protects others. Where do I learn more about safe settings? See our guide to [[social:whatsapp-end-to-end-encryption-key|WhatsApp encryption and key checks]] and the [[social:whatsapp-group-admin-controls|group admin controls]] that stop strangers adding you to groups.
+## A Simple Rule for the Whole Family
+If a message makes you rush, stop. If it asks for money, a code or an install, call the person or the official number you already know. Real banks, couriers and government offices do not demand payments through chat links, and a few minutes of checking costs nothing compared with the money lost to a scam.
+## Final Checklist
+Check the sender, read the domain after the last dot before the slash, never install from chats, scan before you tap, report and block, change passwords after a mistake and tell your bank quickly if money or cards are involved.
+=== social/whatsapp-broadcast-list-not-delivering
+desc+: Examples included.
+exc+: Tips included.
+lead+: Steps and tips follow.
+## Writing Broadcasts That People Welcome
+Even a perfectly delivered broadcast fails if it annoys people. Keep messages short, useful and sent at sensible times, not late at night. Begin with who you are, because some recipients may not remember your number. Offer one clear action, such as a link to a catalog, a time for pickup or a date for a meeting. Use no more than a few messages a week, and give people a simple way to stop, such as replying with the word stop, and remove them promptly. Include your shop or organisation name in your profile so that the saved contact makes sense. For teachers and committees, repeat key notices in a group so that people who did not save the number still see them, and pin important messages for reference. For a business, the catalog and quick replies in the business app save time and look professional. Track which messages get replies, and drop those that do not.
+## Questions People Ask
+Does a broadcast count as spam? Not if people expect and want it, but mass unwanted messages can lead to reports and restrictions. Can I send images and documents? Yes, broadcast lists support media. Can people reply to everyone? No, replies go to you alone. Why do I see two ticks but no blue ticks? Read receipts may be off, or the person has not opened the chat yet. Can I schedule a broadcast? Not in the standard app, though the business tools offer some options. Why did my list disappear? It can be removed if the app is reinstalled without a backup, so keep backups.
+## Final Checklist
+Ask for saved numbers, keep each list under the limit, review recipients every month, use the message info screen, send helpful messages at fair times, offer an opt out and move large audiences to channels or the business tools.
+=== social/instagram-share-to-facebook-not-working
+exc+: Tips included.
+lead+: Steps and tips follow.
+desc+: Fixes included.
+## Step by Step: Posting to Both Platforms by Hand When Sync Fails
+When you need a post on both platforms right away and sharing is broken, do not wait. Save your finished Reel or photo to your phone from the Instagram menu, using the save to device option, or export it from your editing app before posting. Upload it directly in the Facebook app by choosing Reel or Photo, add a caption written for Facebook, which often reads better with a short opening line and fewer hashtags, choose the audience and publish. This also avoids the Instagram watermark on Reels, which Facebook may rank lower. Later, repair the link at your own pace using the steps above. Keep a note of which posts you uploaded by hand so you do not duplicate them.
+## Questions People Ask
+Does crossposting hurt reach? A copy with a watermark may be shown less, so upload clean versions where it matters. Can I share to more than one Page? Usually one connected destination at a time, depending on your settings. Does it work from a desktop? Meta Business Suite lets you plan and publish to both from a computer. Will unlinking delete my posts? No, content stays on each platform. Why does Facebook show a different caption? Hashtags and tags may render differently, so edit after sharing if needed.
+## Final Checklist
+Relink in Accounts Center, switch on posts, stories and Reels, confirm your Page role, check the audience, update the apps, test with one post and keep a manual upload ready as a backup plan.
+=== social/whatsapp-icloud-backup-failed-fix
+## Glossary
+iCloud Drive is Apple's storage service that WhatsApp uses for backups. Apple ID is the account tied to your iCloud. Preparing is the stage where the phone builds the backup file. End to end encrypted backup adds a password or key to protect the file. Chat Backup is the settings screen that shows the last backup time and size.
+## Closing Note
+A backup you have never checked is only a hope. Look at the last backup time once a month, and always before you travel, update the phone or hand it to a repair shop.
+=== social/whatsapp-suspicious-link-check-safely
+## Glossary
+Phishing is a fake page that steals details. APK is an Android app file installed outside the store. Short link is a compressed address that hides the real site. Typosquatting is a name that looks like a real brand with a small change. Two step verification adds a second proof when you log in. Sideloading means installing an app from outside the official store.
+## Closing Note
+You do not need technical skill to stay safe. A pause of ten seconds, one phone call to a known number and a habit of typing official addresses yourself stop most scams before they start.
+=== social/whatsapp-broadcast-list-not-delivering
+exc+: Short tips included.
+## Step by Step: Setting Up a Clean Broadcast List
+Open WhatsApp and go to the Chats tab. On Android tap the three dots and choose New broadcast. On iPhone tap Broadcast Lists, then New List. Select the contacts who asked to hear from you, tap Create, and name the list in a way you will remember. Open the list and send a short welcome message that says who you are, what you will send and how to stop. Review it monthly: remove people who never read your messages, add new subscribers and keep a spreadsheet of who joined and when, so that you can show consent if anyone asks. Keep your phone number consistent, because changing it forces everyone to save you again. Keep the app updated, and back up your chats so the lists survive a phone change.
+## Common Questions About Lists and Groups
+Which is better for a school class? A group suits discussion, while a broadcast suits notices without replies filling the chat. Which is better for customers? A broadcast keeps customer chats private, and a channel suits open updates. Can an admin see who read a broadcast? Only the sender sees read details, and only for people with read receipts on. If you need fuller control, the guide to [[social:whatsapp-communities-announcement-groups|communities and announcement groups]] explains another way to reach many people.
+=== social/instagram-share-to-facebook-not-working
+exc+: Short tips included.
+## Understanding What Happens Behind the Scenes
+Linking uses a permission token that the Facebook side hands to Instagram. If you change your Facebook password, log out of all devices, remove the Instagram app from the connected apps list or lose the Page role, that token becomes invalid, and sharing stops without a loud error. The app may even show the toggle as on while quietly failing. That is why logging in again in Accounts Center repairs most cases. Another quiet cause is a temporary restriction on either account after suspicious activity, which can pause cross features until the account is checked. If you see warnings about your account, handle those first, then relink. Business accounts managed in Meta Business Suite may need the Instagram account connected there as well as in Accounts Center, and the person who connected it must still have access.
+## Which Account Is Which
+Many people mix up three things: a personal Facebook profile, a Facebook Page and an Instagram professional account. Personal profiles show posts to friends. Pages are public identities for brands and creators, and they have roles. Instagram professional accounts, creator or business, can connect to a Page and unlock tools such as scheduling and insights. If sharing options look different from a tutorial you watched, check which of the three you are using, because menus differ. If you are not sure about your account type, our guide on [[social:instagram-professional-account-creator-vs-business|creator and business accounts]] explains the differences in plain language.
+## Planning a Simple Routine
+Decide what should cross over. Reels and photos with broad appeal usually do well on both platforms, while stories are short lived and often better kept native. Write captions with the audience in mind, add a call to action that suits each platform and check results weekly in the insights of each. If Facebook reach is poor for crossposted content, test a few clean uploads and compare. Keep your link in the account settings tidy, and review Accounts Center every few months so that old logins and unused accounts do not linger.
+=== social/instagram-share-to-facebook-not-working
+## Quick Reference
+| Where | What to check |
+| Instagram, Accounts Center | Linked accounts and logins |
+| Share across profiles | Posts, stories, Reels toggles |
+| Facebook Page settings | Roles and access |
+| Business Suite | Connected assets |
+| Facebook post | Audience setting |
+=== social/whatsapp-broadcast-list-not-delivering
+## Closing Note
+A broadcast works best when everyone on it chose to be there. Ask politely, keep messages useful, review the list often and use channels or groups when a list is the wrong tool. Doing so protects delivery, your reputation and your phone number.
+=== social/instagram-share-to-facebook-not-working
+exc+: Tips included.
+## Closing Note
+Crossposting saves time only when it is reliable. Check the link after password changes or role changes, keep a manual upload method ready and review your settings every few months so that your audience on both platforms always sees your newest work.
+=== social/whatsapp-broadcast-list-not-delivering
+## Another Tip
+Add your shop name to your WhatsApp profile so people see a trusted name.
+=== social/whatsapp-suspicious-link-check-safely
+## One More Habit
+Turn on two step verification in WhatsApp under Settings, Account, Two-step verification, so that even a stolen code cannot take over your account. Add a recovery email you can access, and never share the six digit registration code, which is the key to your account. Review Linked Devices regularly, and log out any session you do not recognise. These small settings protect you even when a scam link gets through, and they take only a few minutes to set up today.
+=== social/instagram-share-to-facebook-not-working
+exc+: Short checks, tests and fixes too.

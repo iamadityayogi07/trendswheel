@@ -1,0 +1,195 @@
+=== apps/best-free-todo-apps-offline-sync
+title: Best Free To-Do List Apps With Offline Sync: Tasks.org, Todoist Free, Microsoft To Do and Open Source Options Compared for Daily Planning
+mt: Best Free To-Do List Apps With Offline Sync Compared
+md: Compare free to-do list apps with offline sync: Tasks.org, Microsoft To Do, Todoist free and open source options, with reminders, repeats, widgets and export.
+kw: best free todo app, tasks.org vs todoist, offline to do app android, open source task manager, microsoft to do review, recurring reminders app, todo app export
+tags: To-Do; Task Manager; Productivity; Offline Apps; Open Source; Android
+alt: Four-stage guide to choosing a to-do app from needs and capture to reminders and export
+badge: TO-DO APPS
+t1: Best Free To-Do
+t2: List Apps Compared
+s1: Pick an app by capture speed, reminders, sync and export, then build a simple
+s2: daily routine.
+card: Capture|Quick add|Widgets|Voice input|Share sheet
+card: Remind|Due times|Repeats|Location alerts|Snooze rules
+card: Sync|Offline first|Cloud choice|Export CSV|Backup file
+dt: Choose a Task App That Sticks
+dsub: Match capture, reminders and sync to your habits, then keep one daily list
+step: 1. Needs|List how you capture|and plan tasks|Habits
+step: 2. Try|Test two apps for a|week|Trial
+step: 3. Set|Add repeats, tags and|reminders|Setup
+step: 4. Review|Do a short daily review|and backup|Routine
+take: The best to-do app is the one you actually open daily, and it should capture fast, remind reliably and let you export your lists.
+desc: A to-do app only helps if it captures tasks quickly, reminds you at the right time and keeps working offline. This guide compares free to-do list apps, including Tasks.org, Microsoft To Do, the free tier of Todoist and other open source choices, and explains quick capture, widgets, due dates, repeating tasks, subtasks, tags and lists, sync options, reminders that survive battery saving, privacy, export formats and migration. You also get a one week trial plan, a simple daily review method, common mistakes and a checklist for building a list system that stays small and useful.
+exc: Which free to-do app should you use? This article compares Tasks.org, Microsoft To Do, Todoist free and other options, explains capture, reminders, repeats, sync, privacy and export, gives a one week trial plan and a daily review method, and lists mistakes that make task lists fail.
+---
+**The best free to-do apps** let you **capture a task in seconds**, set **due times and repeats**, show a **widget**, **sync or work offline** and **export your lists**. Compare **Tasks.org**, **Microsoft To Do**, the **Todoist free tier** and other **open source apps** by testing each for **one week**, check that **reminders survive battery saver settings**, keep **one short daily list** and **back up** your tasks so you can switch apps later.
+## What to Compare
+| Feature | Why it matters |
+| Quick capture | You will actually add tasks |
+| Reminders | Tasks are not forgotten |
+| Sync | Phone and computer agree |
+| Export | You can switch later |
+## Capture and Widgets
+Make adding a task a two tap action. See [[apps:best-habit-tracker-apps-android-streak-privacy|habit tracker apps]].
+!fig Needs, try, set and review.
+## Reminders That Work
+Battery rules can block alerts. See [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-fix|delayed notification fixes]].
+## Sync and Backup
+See [[apps:best-self-hosted-kanban-project-management-apps-vikunja-planka|self hosted task tools]].
+## Quick Checklist
+Test one week, allow notifications, keep a short list and export monthly.
+???
+Which free to-do app is best? :: It depends on sync and privacy needs, so trial two apps for a week.
+Is Tasks.org free? :: It is open source with optional paid sync features.
+Why do my reminders not ring? :: Battery optimisation or notification settings may block them.
+Can I export my tasks? :: Many apps export to CSV or backup files.
+How long should a daily list be? :: Three to seven tasks works for most people.
+Should I use one list or many? :: A few simple lists beat dozens of folders.
+
+=== apps/best-free-pedometer-step-counter-apps
+title: Best Free Pedometer and Step Counter Apps: Accuracy, Battery Use, Privacy and Open Source Options Without Subscriptions or Ads
+mt: Best Free Pedometer and Step Counter Apps: Accuracy and Privacy
+md: Compare free pedometer and step counter apps: sensor accuracy, battery use, background tracking, privacy, open source options and how to test steps.
+kw: best free pedometer app, step counter app android, accurate step counter, pedometer battery use, open source step counter, google fit steps, step count not accurate
+tags: Pedometer; Step Counter; Fitness Apps; Privacy; Battery; Android
+alt: Four-stage guide to choosing a step counter covering sensor type, background rules, privacy and an accuracy test
+badge: STEP COUNTER APPS
+t1: Best Free Pedometer
+t2: and Step Counter Apps
+s1: Check the step sensor, allow background use, review privacy and test your
+s2: count.
+card: Sensor|Hardware step sensor|Low battery use|Works screen off|Phone placement
+card: Rules|Background allowed|Activity permission|Battery unrestricted|Notification on
+card: Privacy|Local data|No ad trackers|Export history|Account optional
+dt: Count Steps Accurately
+dsub: Use the built in step sensor, allow background tracking and check the count against a known walk
+step: 1. Sensor|Check the phone has a|step counter sensor|Hardware
+step: 2. Allow|Grant activity permission|and background use|Permissions
+step: 3. Test|Walk a counted path and|compare|Accuracy
+step: 4. Protect|Review sharing and|export history|Privacy
+take: Most phones count steps with a low power hardware sensor, so the best apps simply read it well, stay in the background and respect your privacy.
+desc: Step counters look simple, yet many users find that the count stops, doubles or differs from their watch. This guide compares free pedometer and step counter apps, explains how the phone motion sensor and the step detector work, why the count depends on where you carry the phone, how background limits, battery savers and permissions stop counting, how to test accuracy with a measured walk, how to compare with a watch, what data apps collect, privacy and ad concerns, open source options, export, and a troubleshooting checklist for missing or wrong steps.
+exc: Why is your step counter wrong? This article compares free pedometer apps, explains the step sensor, phone placement, background and battery limits, an accuracy test, comparison with a watch, privacy and ads, open source choices, export and a troubleshooting checklist.
+---
+**A free step counter app works best when it reads the phone's hardware step sensor,** keeps running in the **background**, has the **Physical activity permission** and is excluded from **battery optimisation**. Test it by **walking 100 steps and counting by hand**, carry the phone **consistently**, compare with a **watch** and prefer apps with **local data, no ad trackers and export**. Wrong counts usually come from **background limits, phone placement or sensor settings**.
+## Why Counts Differ
+| Cause | Effect |
+| Phone in a bag | Misses small steps |
+| Battery saver | Counting pauses |
+| Permission off | Zero steps |
+| Two apps | Different numbers |
+## Fix Counting Problems
+Allow background use. See [[apps:best-free-android-battery-health-monitor-apps|battery health tools]].
+!fig Sensor, allow, test and protect.
+## Test Your Accuracy
+See [[apps:best-free-running-cycling-gps-apps|GPS fitness apps]].
+## Privacy
+See [[how-to:how-to-protect-phone-from-juice-jacking-public-usb-charging-stations|phone safety habits]].
+## Quick Checklist
+Allow permissions, test with a walk and protect your data.
+???
+How does a phone count steps? :: A motion sensor detects the rhythm of walking and a low power chip counts it.
+Why does my step count stop? :: Battery saving or missing permission can pause the sensor reading.
+Is a watch more accurate? :: A watch worn on the wrist is often better for walking, but both can be off.
+Are step counter apps private? :: Many keep data locally, but some send it to servers, so read the policy.
+Can I export steps? :: Some apps export to files or sync to a health service.
+How many steps do I need? :: Targets vary, so set a realistic goal that suits your health.
+
+=== apps/best-free-app-tracker-detection-apps
+title: Best Free App Tracker Detection Apps: Exodus Privacy, TrackerControl and Open Source Tools to Find Hidden Trackers in Android Apps
+mt: Best Free App Tracker Detection Apps: Exodus and TrackerControl
+md: Find hidden trackers in Android apps with free tools: Exodus Privacy reports, TrackerControl, DNS blockers and permission checks, plus how to act.
+kw: app tracker detection, exodus privacy, trackercontrol android, find trackers in apps, android privacy tools, block app trackers, app permissions audit
+tags: Privacy; Trackers; Android; Exodus Privacy; TrackerControl; App Permissions
+alt: Four-stage guide to finding app trackers by checking a report, monitoring traffic, blocking and reviewing permissions
+badge: TRACKER DETECTION
+t1: App Tracker Detection
+t2: Apps and Tools
+s1: Check tracker reports, watch app traffic, block the worst and trim permissions
+s2: you do not need.
+card: Report|Exodus reports|Tracker names|Permissions list|Before installing
+card: Monitor|Local VPN view|Domains contacted|Per app logs|No root needed
+card: Block|Block tracker domains|DNS filtering|Remove permissions|Replace apps
+dt: Find and Limit App Trackers
+dsub: Read tracker reports, watch real traffic, block the worst domains and trim permissions
+step: 1. Report|Check an app before|installing|Exodus
+step: 2. Watch|See which domains|apps contact|TrackerControl
+step: 3. Block|Block trackers and trim|permissions|Reduce
+step: 4. Replace|Swap heavy apps for|cleaner ones|Choose better
+take: Most free apps include tracking libraries, and a few free tools can show them, block many and help you pick cleaner apps.
+desc: Many free Android apps contain trackers that collect device details, usage and advertising identifiers, often in code from third parties. This guide explains how trackers work, how free tools such as Exodus Privacy and TrackerControl help you find them, how static reports differ from live traffic monitoring, how to read tracker names and permission lists, how DNS filters and permission changes reduce tracking, what you cannot fully stop, how to test a block without breaking apps, and how to choose cleaner alternatives. It gives a safe routine and checklist for ordinary users.
+exc: How can you find trackers inside Android apps? This article explains tracker libraries, Exodus Privacy reports, TrackerControl monitoring, DNS filtering, permission audits, how to read results, how to block without breaking apps and how to pick cleaner alternatives, with a routine for ordinary users.
+---
+**To find trackers in Android apps,** check the **Exodus Privacy report** before installing, use **TrackerControl**, a **local VPN based monitor**, to see which **domains apps contact**, then **block known tracker domains**, use a **DNS filter** and **remove permissions** you do not need. **Blocking can break some apps**, so test one change at a time, and replace **tracker heavy apps** with **cleaner alternatives** where you can.
+## Tools Compared
+| Tool | What it shows |
+| Exodus Privacy | Trackers and permissions in an app |
+| TrackerControl | Live traffic and blocking |
+| DNS filter | Network wide blocking |
+| System settings | Permission control |
+## Check Before Installing
+Reports list known tracker names. See [[apps:best-dns-content-filter-apps-android-adguard-rethinkdns|DNS filter apps]].
+!fig Report, watch, block and replace.
+## Watch Live Traffic
+See [[apps:best-privacy-focused-weather-apps-breezy-weather-open-meteo|cleaner app examples]].
+## Trim Permissions
+See [[how-to:how-to-detect-hidden-spy-apps-parental-trackers-android|spy app checks]].
+## Quick Checklist
+Check, monitor, block, test and replace.
+???
+What is a tracker in an app? :: A third party code library that collects data for ads, analytics or other uses.
+What does Exodus Privacy do? :: It scans app code and lists known trackers and permissions.
+Does TrackerControl need root? :: No, it uses a local VPN connection.
+Will blocking trackers break apps? :: Sometimes, so test and allow when needed.
+Is a DNS filter enough? :: It helps but cannot see inside apps.
+Can I remove all tracking? :: No, but you can reduce it a lot.
+
+=== apps/best-free-wallpaper-apps-live-wallpapers
+title: Best Free Wallpaper Apps for Android and iPhone: High Resolution Backgrounds, AMOLED Dark Walls, Live Wallpapers and Battery Friendly Choices
+mt: Best Free Wallpaper Apps: HD, AMOLED and Live Wallpapers
+md: Best free wallpaper apps for Android and iPhone: high resolution backgrounds, AMOLED dark walls, live wallpapers, battery impact, licences and safe downloads.
+kw: best free wallpaper apps, amoled wallpapers, live wallpaper battery, hd wallpaper app android, auto change wallpaper, free wallpapers no ads, wallpaper licence
+tags: Wallpapers; Android; iPhone; AMOLED; Customisation; Apps
+alt: Four-stage guide to choosing wallpapers covering resolution, dark walls for AMOLED, live wallpaper cost and safe sources
+badge: WALLPAPER APPS
+t1: Best Free Wallpaper
+t2: Apps Compared
+s1: Pick the right size, use dark walls on AMOLED, mind battery use and download
+s2: safely.
+card: Quality|Match screen size|HD and 4K sets|Aspect ratio|Crop preview
+card: Battery|AMOLED dark walls|Live wallpaper cost|Auto change timing|Static is best
+card: Safety|Trusted sources|Licence info|Ad heavy apps|Permissions
+dt: Find Wallpapers That Look Good and Last
+dsub: Match resolution, use dark images on OLED screens, limit live wallpapers and download safely
+step: 1. Match|Choose an image sized|for your screen|Resolution
+step: 2. Save|Use dark walls on|AMOLED displays|Battery
+step: 3. Limit|Use live wallpapers|sparingly|Power
+step: 4. Source|Download from trusted|sources with licences|Safe
+take: A sharp image sized for your screen, a dark background on OLED and trusted sources give good looks without ads, trackers or battery drain.
+desc: Wallpaper apps promise endless choices, but many are full of ads, low resolution copies or unclear licences. This guide compares free wallpaper apps and sources for Android and iPhone, explains resolution and aspect ratio, how dark wallpapers can save a little power on AMOLED screens, the real battery cost of live wallpapers, auto change settings, how to find images with clear licences, how to avoid apps that ask for odd permissions, how to make your own wallpaper from a photo, and how to keep text readable on home screens.
+exc: How do you choose wallpaper apps that look good and stay safe? This article explains resolution, aspect ratio, AMOLED dark walls, live wallpaper battery cost, auto change, licences, trusted sources, permissions and how to make your own wallpaper from a photo.
+---
+**The best free wallpaper apps** offer **high resolution images sized for your screen**, **clear licences**, **few ads** and options such as **dark AMOLED backgrounds** and **auto change**. Choose images that match your **screen resolution and aspect ratio**, use **dark wallpapers on OLED screens** to save a little power, limit **live wallpapers**, which use **battery and memory**, and download only from **trusted sources** that do not ask for **unnecessary permissions**.
+## Quality and Battery
+| Choice | Effect |
+| Right resolution | Sharp without blur |
+| Dark on AMOLED | Small power saving |
+| Live wallpaper | More battery and memory |
+| Auto change | Light cost if set sensibly |
+## Match Your Screen
+Use images at or above your screen size. See [[apps:best-free-batch-image-compressor-webp-converter-apps|image size tools]].
+!fig Match, save, limit and source.
+## Safe Sources
+See [[apps:best-open-source-android-launcher-apps-lawnchair-olauncher|launcher apps]].
+## Make Your Own
+See [[how-to:how-to-strip-exif-gps-location-metadata-photos-videos-before-sharing|photo privacy before sharing]].
+## Quick Checklist
+Right size, dark for OLED, trusted source and clear licence.
+???
+What size should a wallpaper be? :: At least your screen resolution, and larger if the phone scrolls the wallpaper.
+Do dark wallpapers save battery? :: On AMOLED screens they save some power, on LCD they do not.
+Do live wallpapers drain battery? :: Yes, they use extra processing, so use them sparingly.
+Are wallpaper apps safe? :: Many are ad heavy, so check permissions and reviews.
+Can I use any image as wallpaper? :: For personal use mostly yes, but check licences before sharing.
+How do I stop blurry wallpapers? :: Use a higher resolution image and preview the crop.

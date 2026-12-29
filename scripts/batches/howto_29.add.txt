@@ -1,0 +1,216 @@
+=== how-to/fix-raspberry-pi-wont-boot-sd-card
+exc+: It includes an LED table, numbered steps with commands, power and card checks, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist. Readers also learn how to avoid card corruption in future projects.
+lead+: Numbered steps, a table and a checklist follow below.
+lead+: Work through them in order.
+## What Happens When a Pi Boots
+A Raspberry Pi has no built in hard drive. When you give it power, the processor runs a small piece of code stored in the board, which looks for boot files on the SD card, or on USB or the network on models that support it. It loads firmware, then the kernel, and then the operating system. If any step fails, the Pi stops, and the only signs are the two small LEDs and a blank screen. A red light shows that power is present. A green light shows activity, usually from the card. Understanding this chain shows why the problem is usually power, the card, the image or the display, and not the board itself. Most Pis that seem dead are alive and waiting for a good card and a stable supply.
+## Step 1: Check Power First
+Weak power causes many mysterious failures. Use the official power supply for your model or one that gives the rated voltage and current, such as five volts and three amps for newer models. Phone chargers vary in quality, and thin cables lose voltage. Use a short, thick cable. If the red LED is dim, flickers or turns off when the Pi starts, the supply is too weak. On Windows or Linux you cannot see this before boot, but after boot the system shows a low voltage warning in the logs. Avoid powering through a computer USB port. Try another supply and another cable before anything else.
+## Step 2: Read the LEDs
+If no light appears, there is no power or the board has a power fault. If only the red LED is on and the green LED never blinks, the Pi does not detect a bootable card. If the green LED blinks in a repeating pattern, the firmware is reporting an error, and the number of blinks depends on the model, such as missing boot files or a damaged file. If the green LED blinks irregularly for a while and then stops with no picture, the boot may be proceeding but the display is not set up. Consult the official documentation for your model's LED table, since patterns differ between versions. Note the pattern you see.
+## Step 3: Inspect and Reseat the Card
+Turn off the Pi and remove the card. Check the card for cracks or bent contacts. Check the slot for dust. Insert the card firmly until it clicks or sits fully. Try the card in a computer using a good reader. If the computer cannot read it or asks to format it, it may be damaged or may not contain a valid boot partition. A readable card shows a small partition with boot files. If it shows nothing, the card needs to be written again.
+## Step 4: Reimage the Card
+Download Raspberry Pi Imager from the official site. Choose your Pi model, choose the operating system, choose the card, and use the settings option to set the hostname, user name, password, Wi-Fi and SSH before writing. Write the image and let it verify. This is the most reliable fix for corruption. Use a good quality card from a known brand, preferably rated for apps, with at least sixteen gigabytes. Avoid unknown cards that claim huge sizes for a tiny price, since fake capacity cards fail quickly. If writing fails or verification fails, try another card or another reader.
+## Step 5: Check the Boot Order and Firmware
+Newer Pi models can boot from USB or network and may have a boot order setting stored in the board. If you changed this or used a different boot method, the Pi may ignore the card. Use the imager to create a recovery card that resets the bootloader, boot from it and check the result, as described in the official documentation. For older models, the card is the only boot source. If you use a USB drive, remove it for a test and try the card alone.
+## Step 6: Check HDMI and Display Settings
+A Pi that boots but shows nothing may have a display problem. Connect the display before power, use the HDMI port nearest the power port on newer models, and try another cable and another screen. Some screens need a specific resolution, which can be set in the configuration file on the boot partition. Edit config text carefully, and keep a backup copy. If the picture flickers, check the supply. If you use a small display with a driver, remove it for a test.
+## Step 7: Use Headless Mode to Test
+If you set Wi-Fi and SSH in the imager, the Pi may connect to the network and appear in your router's device list. Check the list for a new device named with the hostname you chose. If it shows up, the Pi is booting, and the display is the problem. Connect by SSH from a computer and check logs. If it does not appear, test with an Ethernet cable to remove Wi-Fi problems.
+## Step 8: Check Logs on the Card
+After a failed boot, put the card in your computer and check files on the boot partition. A file with an error or a missing kernel can be a clue. If you edited configuration text files, a typo can stop the boot, so restore the backup. Do not edit the files with a program that adds odd characters, and do not rename the files.
+## Step 9: Prevent Corruption
+SD cards wear out and can be corrupted by sudden power loss. Shut down properly with the shutdown command before removing power. Use a good supply. Consider using a USB SSD for heavy writing projects. Reduce writes by moving logs to memory when appropriate. Keep a backup image of the card after you finish setting up. Label the card. Keep spare cards.
+## Step 10: Know When It Is Hardware
+If a known good card, a known good supply and a fresh image still give no boot and no LED activity, the board may be faulty. Check for damage, burn marks or a bent card slot. Contact the seller or the maker. Do not open or modify the board while it is powered.
+## Worked Example: A Pi Stuck With a Red Light
+Kabir's Raspberry Pi shows only a red LED and a black screen. He tries a different cable, and the red light is steadier. The green LED never blinks. He removes the card, tries it in a computer and sees it needs formatting. He uses Raspberry Pi Imager to write a fresh image with Wi-Fi and SSH set, and the Pi boots. He backs up the image after setting up his project and moves heavy logs off the card.
+## Common Mistakes
+Using a weak charger, trusting a fake card, editing configuration files without a backup, removing power without shutting down and blaming the board too soon.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No lights | No power | Check supply and cable |
+| Red only | Card not read | Reseat, reimage |
+| Green blinks in pattern | Boot error | Check LED table, reimage |
+| Boots but no screen | Display settings | Try another cable or port |
+| Fails after power loss | Corrupt card | Reimage, use shutdown |
+=== how-to/check-call-forwarding-ussd-codes-android-iphone
+exc+: It includes a forwarding types table, numbered steps with menu paths and codes, security checks, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist. Codes and rules differ by carrier, so confirm with your provider.
+lead+: Numbered steps, a table and a checklist follow below.
+lead+: Check each place in order.
+## What Call Forwarding Does
+Call forwarding is a mobile network feature that sends incoming calls to another number under certain conditions. It is useful when you are travelling, when your phone is off or when you want your office calls to ring on your mobile. There are several types. Unconditional forwarding sends every call to the other number. Busy forwarding sends calls when you are on another call. No answer forwarding sends calls when you do not pick up after some seconds. Unreachable forwarding sends calls when your phone is switched off or has no signal. These settings live in the network, not only in the phone, so a factory reset does not always clear them. That is why a person can buy a used phone, put in a SIM and find that calls vanish because the setting belongs to the SIM account. Knowing where the settings live helps you check them properly.
+## Step 1: Check in the Phone App on Android
+Open the Phone app, tap the three dots or Settings, then Supplementary services, Call forwarding, or Calls, Call forwarding on some phones. Choose the SIM if you have two. You will see options such as Always forward, Forward when busy, Forward when unanswered and Forward when unreachable, each with a number or Disabled. Wait while the phone fetches the status from the network. If a number you do not know is shown, turn it off. Menu names differ between makers.
+## Step 2: Check in the Settings on iPhone
+Open Settings, Phone, Call Forwarding. Wait for the status to load. If forwarding is on, a number appears. Turn off the switch. iPhone shows only the unconditional setting in this menu on many carriers. To check conditional forwarding, use the carrier codes below or contact the carrier. If the menu is missing, the carrier may not support it in the phone, and codes will be needed.
+## Step 3: Use Standard Codes to Check Status
+Many carriers support standard GSM codes that you type in the dialler and press call. The code star hash twenty one hash checks unconditional forwarding. The code star hash sixty seven hash checks forwarding when busy. The code star hash sixty one hash checks forwarding when unanswered. The code star hash sixty two hash checks forwarding when unreachable. The code star hash star hash 002 hash style cancel code, written as hash hash 002 hash, usually cancels all forwarding. Carriers vary, and some use their own codes or do not support standard ones, so check your carrier's official help page. A result window shows the status. Do not enter codes you got from a stranger or a message, because some codes turn forwarding on to a number controlled by a scammer.
+## Step 4: Cancel All Forwarding
+In the Phone settings, turn off each option. Or dial hash hash 002 hash and press call, and wait for the confirmation message. Check again with the status codes. Make a test call from another phone to see that it rings. Test busy, unanswered and unreachable cases if you can by switching off the phone or by letting the call ring. If it still goes to voicemail, check the next sections.
+## Step 5: Check Voicemail and Do Not Disturb
+Voicemail is itself a type of forwarding. If you set unanswered forwarding to the voicemail number, calls go there after a few rings. That is normal. Check the voicemail number in the phone settings. Check Focus and Do Not Disturb, which can silence calls or send them to voicemail. On iPhone, check Silence Unknown Callers. On Android, check Do Not Disturb exceptions. Check that blocked numbers do not include the caller. Our guide on call failures covers more network causes.
+## Step 6: Consider Fraud and SIM Takeover
+Fraudsters use call forwarding to receive one time passwords that banks speak by voice call. They may trick you into dialling a code, or get your SIM details through social engineering, and forward calls to a number that they control. Warning signs include calls that stop arriving, a message from the carrier about a setting change, unknown forwarding numbers, bank alerts you did not cause and a phone that loses service suddenly. If you find an unknown forwarding number, cancel it at once and call your carrier on the official number printed on your bill or on the official app, and ask about SIM swap and account changes. Change your email and banking passwords from a safe device. Tell your bank and report the incident to the cybercrime portal. Our guide on fake helpline scams shows how criminals build trust.
+## Step 7: Protect the SIM and Account
+Set a PIN on your SIM, and a password or a PIN on your carrier account if offered. Do not share OTPs with anyone. Do not dial codes that a caller asks you to dial. Turn on alerts for account changes. Keep your personal details private on social media. If you lose a phone, ask the carrier to block the SIM. When you sell a phone, remove the SIM and check forwarding on your account.
+## Step 8: Use Forwarding Legitimately
+If you want to forward calls, set it up from the settings, using a number you trust. Check the cost, since calls forwarded to another number are charged to you in many plans. Set a reminder to turn it off when you return. For business, use a proper virtual number or call routing service instead.
+## Worked Example: Calls That Never Arrive
+Riya notices that people say her phone is busy or goes to voicemail, but the phone shows full signal. She opens the Phone settings and finds forwarding when unreachable set to a number she does not recognise. She cancels it, dials the status codes to confirm and checks her bank for unusual alerts. She calls her carrier on the number on her bill, learns that there was no SIM swap and finds that she had accidentally dialled a code from a message. She changes her passwords and keeps the carrier's official number saved.
+## Common Mistakes
+Dialling codes from strangers, forgetting conditional forwarding, ignoring unknown numbers, skipping tests and leaving forwarding on after a trip.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Calls go to voicemail | Forwarding or Focus mode | Check settings and codes |
+| Unknown forwarding number | Fraud or mistake | Cancel, call carrier |
+| Codes not working | Carrier differences | Use carrier help page |
+| Forwarding returns | SIM account setting | Check account with carrier |
+| No menu on phone | Carrier support | Use codes |
+=== how-to/turn-off-ads-recommendations-xiaomi-hyperos-miui
+exc+: It includes a places table, numbered steps with menu paths, notification and folder controls, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist. Menus differ by version and region, so use Settings search.
+lead+: Numbered steps, a table and a checklist follow below.
+lead+: Check each place in order.
+## Why Xiaomi Phones Show Ads
+Xiaomi sells many phones at low prices, and one way it covers costs is by showing ads and recommendations in its system apps. These appear as banners in the Security app, suggestions in the Cleaner, promoted themes in the Themes app, sponsored apps in the folders on the home screen, cards in the file manager, ads inside the download manager and suggestions in the browser. They may also arrive as notifications. The amount differs by country, version and sometimes by the phone model. Some regions, especially those with stricter privacy rules, show fewer. The good news is that most ads in system apps have a toggle, and you can reduce them a lot without risky tricks. The only trouble is that the toggles live in many different places.
+## Step 1: Turn Off Personalised Ads
+Open Settings, then use the search bar and type Ad services, or open Passwords and security, Privacy, Ad services. Turn off Personalised ad recommendations. In some versions, the menu is under Additional settings, Privacy, Ad services. Also look for Reset advertising ID or Reset ad ID and use it to start fresh. Turning this off does not remove all ads, but it stops targeting using your data, which is a privacy improvement.
+## Step 2: Turn Off Recommendations in Each System App
+Open the Security app, tap the gear icon, and look for Receive recommendations or Recommendations. Turn it off. Open the Cleaner and do the same in its settings. Open Themes, tap Profile, Settings, and turn off Recommendations and push messages. Open File Manager, Settings, and turn off Recommended content or Show recommendations. Open Downloads, Settings, and switch off recommendations. Open Music, Video or Gallery apps and look for similar toggles, or consider replacing them with other apps. Check Mi Browser or the default browser settings for Show recommended content, News feed and Suggested sites. Menu names change slightly, so look for the words recommend, suggest, push, or content.
+## Step 3: Block Promotional Notifications
+Open Settings, Notifications and status bar, App notifications. Find the system apps that send promotions, such as Themes, Security, Mi Video, GetApps and Mi Browser. Open each one and turn off the categories that look promotional. Keep important categories such as security alerts. In some versions, you can long press a notification and choose Turn off notifications for this type. Our guide on notification channels explains how to manage them in detail.
+## Step 4: Clean Home Screen Folders
+Open the folders on your home screen. In a folder named Tools or Recommended, long press and look for a setting that turns off Recommended apps or Suggestions. Some versions show a small settings icon in the folder. Turn off the suggestions, or move your apps out of the folder and delete the folder. Check the app drawer and the lock screen for similar suggestions. Our guide on lock screen ads explains the glance style content.
+## Step 5: Control the Lock Screen and Wallpaper Carousel
+Open Settings, Lock screen, Wallpaper carousel or Lock screen magazine, and turn off features that show images, news or ads. Choose a fixed wallpaper from your gallery. If you see a Discover or Glance feature, turn it off if possible, and check the privacy note of the feature. Do not install random replacements without checking reviews.
+## Step 6: Review App Permissions and Autostart
+Open Settings, Apps, Permissions, and check which system apps can show over other apps and send notifications. Check Autostart in Security, and see whether ad related apps start automatically. Do not disable core services that keep the phone working, such as system services and the dialler. If you are not sure what a service does, leave it. Use official toggles rather than removal.
+## Step 7: Consider Debloating Carefully
+Some people remove system apps using advanced tools. This can break features, stop updates, remove warranty protection and cause boot loops. Disabling is safer than removing. Only disable apps that you understand, and keep a backup. If you want fewer ads without risks, use the toggles above, switch to alternative apps for browsing and files, and update the system, since some updates add new switches. If you are happy to use another interface, consider a clean launcher. Our guide on app locking on Xiaomi shows other privacy tools.
+## Step 8: Check Again After Updates
+System updates can turn some toggles back on or add new recommendation features. After each major update, repeat the key steps. Keep a list of the places you changed. Read the permission and privacy prompts that appear after updates and decline marketing offers. Choose Region or language options carefully, since some regions show fewer ads.
+## Worked Example: A New Redmi With Many Ads
+Tara buys a new Redmi phone and sees ads in the Security app, the Themes app and a folder named Recommended. She turns off personalised ads in the privacy menu, switches off recommendations in each system app, turns off promotional notification channels and deletes the Recommended folder after moving the apps. A week later, a system update adds a banner in the file manager, and she turns it off in the app settings. She keeps a short list of steps in a note.
+## Common Mistakes
+Removing system apps with risky tools, turning off useful security alerts, expecting personalised ads off to remove all ads, ignoring updates and installing unknown ad blocker apps.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Ads in Security app | Recommendations on | Turn off in app settings |
+| Folder suggestions | Recommended apps on | Disable in folder or delete folder |
+| Promotional notifications | Channel enabled | Block category |
+| Ads return after update | Setting reset | Repeat the steps |
+| Cannot find toggle | Version difference | Use Settings search |
+=== how-to/fix-webcam-dark-grainy-blurry-windows-11
+exc+: It includes a causes table, numbered steps with menu paths, a simple lighting setup, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you look clear on calls without buying expensive gear.
+lead+: Numbered steps, a table and a checklist follow below.
+lead+: Start with the light.
+## Why Webcams Look Bad
+A webcam has a small lens and a small sensor, so it captures much less light than a phone camera or a dedicated camera. In dim rooms, the camera raises its sensitivity and slows its shutter, which creates grain and blur. In a room with a bright window behind you, the camera exposes for the bright background and leaves your face dark. A smudged lens adds a milky haze. A low resolution setting, a compressed video call and a weak USB connection all reduce quality further. Software settings can help, but light is the main factor, and a cheap lamp can improve the picture more than an expensive camera. That is why the first steps below are about light, not settings.
+## Step 1: Fix the Light
+Face a window so the light falls on your face, with the camera between you and the light. Avoid sitting with a window behind you. If you work at night, place a soft lamp behind the monitor, pointing at a wall or a white sheet, or use a lamp with a diffuser. Place the light at or slightly above eye level, and a little to the side. A light that is too close and bright makes shadows and glare, so use diffused light. Avoid mixing very warm and very cool lights. Turn on the room light so that the camera does not rely on one source. Check the preview and adjust.
+## Step 2: Clean and Position the Camera
+Wipe the lens with a clean microfibre cloth. If it is greasy, use a cloth slightly dampened with lens cleaner. Do not use rough paper. Put the camera at eye level, since a camera looking up from a laptop shows shadows under the chin. Use a stand or a stack of books under the laptop. Check that a privacy cover is fully open. Remove any protective film from a new webcam.
+## Step 3: Check Windows Camera Settings
+Open Settings, Bluetooth and devices, Cameras, choose your camera, and look at the camera settings. You can adjust brightness and contrast, and on some cameras you can turn on automatic image enhancement. Some cameras offer Eye contact and Background effects through the Windows Studio effects if your device supports them. Open the Camera app and check the preview. If the picture is dark, increase brightness slightly and avoid extreme settings, which add noise. If the picture flickers, check the power line frequency setting in the camera driver software, since a wrong setting causes banding under artificial light.
+## Step 4: Use the Maker's Camera App or Driver Controls
+Many external webcams have their own software with controls for exposure, white balance, field of view, autofocus and low light compensation. Install the official software from the maker's site. Turn on autofocus or set manual focus if the camera hunts. Choose automatic white balance. Set the frame rate to thirty frames per second for brighter video, since lower frame rates allow longer exposure and a brighter picture, though sometimes at the cost of motion smoothness. Save a preset for your room.
+## Step 5: Set the Video Options in Teams, Zoom and Meet
+In Microsoft Teams, open Settings, Devices, and check the camera and the preview. Turn on Adjust brightness and Soften my appearance if you like, and check low light options. In Zoom, open Settings, Video, and turn on HD, Touch up my appearance and Adjust for low light, set to Auto. In Google Meet, open Settings, Video, and choose the camera and the resolution, and turn on low light options if offered. Avoid heavy filters and virtual backgrounds in a dark room, since they make the picture worse. Our guide on virtual camera apps explains how to use backgrounds well.
+## Step 6: Update or Reinstall the Driver
+Open Device Manager, Cameras or Imaging devices, right click the camera, Update driver. Check the maker's site for a newer driver. If the problem began after a Windows update, choose Properties, Driver, Roll Back Driver. If the camera shows an error code, our guide on the camera not working error helps. Restart afterwards.
+## Step 7: Check the Connection
+For external cameras, use a USB port on the computer itself, not a hub, and prefer a USB three port for high resolution. Use the cable provided. A weak connection can reduce resolution or frame rate. Close apps that use the camera, such as another call app or a screen recorder. Check the privacy setting in Settings, Privacy and security, Camera, and make sure apps can use the camera.
+## Step 8: Consider Better Options
+If your laptop camera is weak, use an external webcam with a larger sensor, or use a phone as a webcam with an app or built in feature, which often gives a much better picture. Our guide on phone webcam apps explains the options. Add a small softbox light or a ring light if you often work in dim rooms. A budget setup can bring a big improvement.
+## Worked Example: A Dark Face on Evening Calls
+Arun looks like a silhouette on evening calls. His camera is fine, but a bright monitor and a dark room are the only light. He places a lamp behind his laptop facing a white wall, which gives soft light, cleans the lens and raises the camera to eye level. In Zoom, he sets Adjust for low light to Auto and HD on. The picture becomes clear, with less grain, and he does not buy a new camera.
+## Common Mistakes
+Sitting with a window behind, using extreme brightness settings, ignoring the lens, using a hub for the camera and relying on filters instead of light.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Dark face | Backlight | Light your face |
+| Grainy | Low light | Add light, lower filters |
+| Blurry | Dirty lens or focus | Clean, set focus |
+| Flicker bands | Power line frequency | Adjust setting |
+| Low resolution | Call app or USB port | Enable HD, use direct port |
+=== how-to/fix-raspberry-pi-wont-boot-sd-card
+exc+: Readers also get short tests, tips and a final checklist for stable projects.
+exc+: Plus quick power checks.
+## Questions People Ask
+Can I boot a Pi from a USB drive? Newer models can, with the right boot order. Why does my Pi work for weeks and then fail? Card wear or power loss may corrupt files. Do I need a heat sink? Often helpful for heavy use. Can I recover files from a failed card? Sometimes, using a computer and recovery tools, so keep backups. For network projects on a Pi, read [[how-to:how-to-set-up-adguard-home-local-dns-filtering-mini-pc-raspberry-pi|AdGuard Home on a Pi]].
+## Step by Step: A Fifteen Minute Boot Rescue
+Minute one: unplug and replug a known good supply with a short cable. Minutes two and three: note the LED pattern. Minutes four to six: remove the card, check it in a computer and look at the boot files. Minutes seven to eleven: write a fresh image with the imager and set Wi-Fi and SSH. Minutes twelve to fourteen: insert the card, connect the display first and power on. Minute fifteen: check the router for the Pi's name. Write down what you changed.
+## Glossary
+SD card is the storage that holds the system. Imager is the official tool for writing images. Boot partition holds startup files. Bootloader is the first code that runs. Headless means no display. SSH is remote command line access. Under-voltage means power is too low. Image is a copy of a system on a card.
+## Final Checklist
+Use proper power, read the LEDs, reseat and test the card, reimage with the official tool, check the boot order, test the display and cable, try headless mode, shut down properly and keep a backup image.
+=== how-to/check-call-forwarding-ussd-codes-android-iphone
+exc+: Readers also get short tests, tips and a final checklist for safe calling.
+exc+: Plus quick SIM checks.
+## Questions People Ask
+Does a factory reset clear call forwarding? Not always, since it lives in the network. Can forwarding make my phone bill higher? Yes, on some plans. Can I forward only some contacts? Not with standard forwarding. Is voicemail the same as forwarding? It is a similar network feature. For other call problems, read [[how-to:fix-iphone-call-failed-dropped-calls|call failed fixes]].
+## Step by Step: A Ten Minute Forwarding Audit
+Minute one: open phone call settings. Minutes two and three: check each forwarding type. Minutes four and five: run the status codes and compare. Minutes six and seven: cancel anything you did not set. Minutes eight and nine: test with another phone. Minute ten: save the carrier's official number and check your account alerts. Repeat the audit if you see odd bank alerts or lose service suddenly.
+## Glossary
+USSD is a short code sent through the network. Forwarding redirects calls. Conditional forwarding depends on the call state. Unconditional means always. Voicemail stores messages. SIM swap moves your number to another SIM. OTP is a one time password. Carrier is your mobile network company.
+## Final Checklist
+Check phone settings, run status codes, cancel unknown forwarding, test calls, check voicemail and Focus, protect the SIM, avoid codes from strangers and contact the carrier through official channels.
+=== how-to/fix-raspberry-pi-wont-boot-sd-card
+## Closing Note
+A Pi that will not boot almost always has a simple cause. Fix power, trust the LEDs, rewrite the card and test the display. After it works, make an image backup and shut it down properly, so your next project starts without stress.
+=== how-to/check-call-forwarding-ussd-codes-android-iphone
+## Closing Note
+Call forwarding is a helpful feature that sometimes hides a problem. Check it after odd call behaviour, cancel anything unknown, protect your SIM and use only official codes and numbers. A small audit takes minutes and can stop fraud early. Codes and rules differ by carrier, so confirm with yours.
+## Tips for Travellers and Dual SIM Users
+When you travel, check forwarding on each SIM separately, since settings belong to each line. Turn off forwarding to numbers abroad that may cost more. Use Wi-Fi Calling to receive calls instead of forwarding where possible. Save the carrier's official contact details before you leave, and avoid giving your number to unknown services that may later trigger risky requests.
+=== how-to/check-call-forwarding-ussd-codes-android-iphone
+## What to Tell Your Carrier
+When you call, have your number, your account details and a note of what you found ready. Say which forwarding type was set, to which number, and when you first noticed missed calls. Ask whether any SIM replacement, number port or account change happened recently. Ask them to clear all forwarding on the account, and to add a note or a PIN for changes. Request a reference number and write it down, along with the name of the person you spoke to.
+## When Forwarding Is Not the Cause
+If forwarding is clear but calls still fail, check airplane mode, signal and Focus modes. Check the blocked list. Restart the phone and update carrier settings. If only some people cannot reach you, ask them whether their carrier shows any error. Test with a second phone from another network. If nothing works, ask the carrier about network faults in your area.
+=== how-to/turn-off-ads-recommendations-xiaomi-hyperos-miui
+exc+: Readers also get short tests, tips and a final checklist for a cleaner phone.
+exc+: Plus quick privacy checks.
+lead+: Quick tips and a checklist are included too.
+## Questions People Ask
+Will I lose features if I turn off recommendations? Usually not, only the promoted content. Can I install a clean launcher? Yes, and it hides many promotions on the home screen. Do ads come back after a reset? Some settings return to default, so repeat the steps. Is it safe to disable GetApps? Disabling is safer than removing, but check what it does for updates. For lock screen ads, read [[how-to:how-to-disable-glance-lock-screen-ads-samsung-realme-xiaomi|the lock screen ads guide]].
+## Step by Step: A Twenty Minute Ad Cleanup
+Minutes one to three: turn off personalised ads and reset the ad ID. Minutes four to ten: open each system app and turn off recommendations. Minutes eleven to fifteen: block promotional notification channels. Minutes sixteen to eighteen: clean the folders and lock screen. Minutes nineteen and twenty: restart and note what you changed. Check again after the next update. Keep the list in a note so that you can repeat it on a new phone.
+## Privacy Benefits Beyond Fewer Ads
+Turning off personalised ads reduces the amount of data used for targeting. Declining optional data sharing in the setup screens, turning off diagnostic uploads and limiting app permissions further improve privacy. Review which apps can read your location, contacts and storage, and remove what is not needed. Use a privacy focused browser and a private DNS if you want a network level filter, as our guide on DNS filtering apps explains.
+## Glossary
+HyperOS is Xiaomi's newer system interface. MIUI is the older interface. Ad ID is the advertising identifier. Personalised ads use your data for targeting. Recommendation is a promoted suggestion in an app. Notification channel is a category of alerts. Debloating is removing preinstalled apps. Autostart lets apps start by themselves.
+## Final Checklist
+Turn off personalised ads, reset the ad ID, switch off recommendations in each system app, block promotional notifications, clean folders and lock screen, avoid risky debloating and repeat after updates.
+=== how-to/fix-webcam-dark-grainy-blurry-windows-11
+exc+: Readers also get short tests, tips and a final checklist for clear video.
+exc+: Plus quick lighting checks.
+lead+: Quick tips and a checklist are included too.
+## Questions People Ask
+Does a ring light help? It gives even light on your face, but a soft lamp can also work. Is 1080p always better than 720p? Only with enough light. Why does my camera look different in each app? Each app applies its own settings and compression. Can I fix a blurry camera with software? Only partly, since focus and light matter most. For camera errors, read [[how-to:how-to-fix-windows-11-camera-not-working-error-0xa00f4244-privacy-switch|camera not working fixes]].
+## Step by Step: A Ten Minute Webcam Tune Up
+Minute one: clean the lens. Minutes two and three: move the light in front of you, and remove backlight. Minutes four and five: raise the camera to eye level. Minutes six and seven: open the camera settings and adjust brightness slightly. Minutes eight and nine: set HD and low light in the call app. Minute ten: record a test clip, watch it and adjust. Save settings, and repeat the setup before important calls.
+## Background and Framing Tips
+Keep the background tidy and slightly dim, so your face is the brightest part. Frame yourself with your eyes near the top third of the picture. Sit about an arm's length from the camera. Avoid patterned clothing that causes shimmer. Use a neutral wall or a bookshelf with soft light. Test the sound too, since good video with poor audio still feels unprofessional.
+## Glossary
+Exposure is the amount of light captured. Grain is visible noise in the picture. Backlight is light behind the subject. White balance sets colour accuracy. Autofocus keeps the subject sharp. Resolution is the picture size. Frame rate is pictures per second. Diffuser softens light.
+## Final Checklist
+Light your face, remove backlight, clean the lens, raise the camera, adjust Windows camera settings, set HD and low light in the call app, update drivers, use a direct USB port and test before calls.
+=== how-to/turn-off-ads-recommendations-xiaomi-hyperos-miui
+## Closing Note
+Ads on a budget phone are a trade off, but you control more than you think. Work through the toggles, keep your list of changes and recheck after updates. If the ads still bother you, a cleaner launcher and better apps can make the phone feel calmer and more private.
+## Region and Language Notes
+Some regions show fewer ads because of local rules, and the setup screens may offer a choice about personalised content. If you changed the region to get features, remember that it can also change the recommendations. Keep your system language consistent with your region, update the system apps from the official store and avoid unofficial builds that remove ads but may break security updates or banking apps.
+## Check Your Installed Apps
+Open Settings, Apps, Manage apps, and sort by recently installed. Remove apps that you did not choose. Look at what shows over other apps. Check the permissions of any cleaner or booster app and remove it if it shows ads. Prefer the built in options for storage and cleaning. A tidy list of apps means fewer notifications, fewer ads and better battery life.
+=== how-to/fix-webcam-dark-grainy-blurry-windows-11
+## Closing Note
+A good picture is mostly a lighting job. Fix the light first, keep the lens clean, set the camera and the call app properly and test before important meetings. Small changes cost very little and make you look clear and confident on every call.
+## Working Setups for Different Rooms
+In a bright room, sit facing the window and use a sheer curtain to soften harsh sun. In a dim room, use one soft lamp at the front and another weaker one at the side. In a shared space, use a small clip light on the monitor. For video interviews, test your setup at the same time of day as the call, since daylight changes. Keep a printed checklist beside your desk so that you can prepare in five minutes.
+## Troubleshooting Software Conflicts
+If your picture changes when you open a second app, check that only one app is using the camera, and close extra ones. Some apps apply their own filters, so turn off effects in apps that you do not use. If a background blur makes edges flicker, turn it off in a dark room. If the preview looks fine but the call looks poor, the call app may be reducing quality because of a slow connection, so test your internet and close heavy downloads.
+=== how-to/turn-off-ads-recommendations-xiaomi-hyperos-miui
+## Keep Updates Safe
+Install system updates from the official update screen only, and read the release notes. After an update, check the privacy menu and the app settings for new toggles. Keep a backup of your data before large updates. If an update adds a new promotional app, disable it from the app info page. Do not download modified system packages, because they can contain malware and break security patches.

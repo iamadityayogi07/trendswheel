@@ -1,0 +1,208 @@
+=== tech/ecmp-flow-hashing-leaf-spine-explained
+exc+: It includes a worked example with four spines, a comparison table, step by step testing with iperf3 and interface counters, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real networks with checklists that help engineers and students review their own fabrics.
+lead+: You will also see a worked example with four spines, a comparison table and tests for your own network.
+## Why Networks Have More Than One Path
+A single link is a single point of failure and a single limit on bandwidth. Network designers therefore build topologies where many paths of the same length connect any two points. In a leaf spine data center, every leaf switch connects to every spine switch, so traffic between servers on different leaves can take any spine. If there are four spines, there are four equal paths. Routing protocols such as BGP or OSPF see these paths as equal cost and install all of them as next hops. ECMP is the forwarding feature that uses them all instead of choosing one and leaving the rest idle. Without it, the extra links would exist only as expensive backups.
+## How the Hash Works
+Per packet balancing would be simple, but it would send packets of one connection over different paths with different delays, so they would arrive out of order. TCP interprets reordering as loss, shrinks its window and slows down. Switches therefore balance per flow. For each packet, the hardware builds a key from header fields, usually the source and destination address, the protocol and the source and destination ports, which is the five tuple. It runs a hash function over the key, often a CRC variant, and uses the result modulo the number of next hops to choose one. Every packet of the same flow produces the same hash and therefore the same path, while different flows spread across the paths statistically. Some switches also include VLAN, IPv6 flow label or inner headers of tunnels in the key.
+## Worked Example: Eight Flows over Four Spines
+Imagine a leaf with four uplinks and eight equal sized flows from servers to another rack. If the hash spread them perfectly, each uplink would carry two flows. In practice, a hash is random, so the flows may land as three, one, two and two, and one uplink carries one and a half times the average. With only eight flows, such imbalance is normal. With eight thousand small flows, the law of large numbers evens things out and each uplink carries close to a quarter. Now suppose two of the eight flows are large backups and the other six are small web requests. If the two backups hash to the same uplink, that link saturates while the others are nearly idle, and the backups run at half their potential speed. The network has plenty of capacity, but the hash used it badly. This is the central weakness of ECMP.
+## Elephants, Mice and Collisions
+Network traffic has many mice, small short flows, and a few elephants, large long lived flows such as storage replication, machine learning gradients and backups. Elephants carry most of the bytes. Because ECMP balances flows rather than bytes, a few elephants can collide on the same link. The more uneven the flow sizes and the fewer the flows, the worse the balance. Data center workloads with a few huge flows between a small number of hosts, such as distributed training, are especially exposed.
+## Hash Polarization
+In a multi tier network, if every switch uses the same hash function and the same seed, the choice made at the first tier correlates with the choice at the next. Flows that went to the same uplink at the leaf arrive together at a spine and are hashed identically again, so they all go to the same downlink, leaving other links unused. This is polarization. The cure is to give each tier or each switch a different hash seed, or to include different fields at different tiers. Many vendors do this by default using a device specific seed, but it should be verified in designs that mix vendors or use identical templates.
+## Failures and Resilient Hashing
+When a path fails and a plain modulo hash is used, the number of next hops changes, so almost every flow gets remapped to a different path. Mid flow path changes cause reordering and, in stateful systems such as load balancers or firewalls, break connections. Resilient hashing, also called consistent hashing in the switch, keeps a table of buckets mapped to next hops. When a path disappears, only the buckets that pointed to it are reassigned, and flows on healthy paths do not move. The same idea reduces disruption when adding capacity. Combine it with fast failure detection such as bidirectional forwarding detection so traffic leaves a dead link within milliseconds.
+## Better Balancing: Weights, Flowlets and Spraying
+Weighted ECMP gives unequal links proportional shares, which helps when uplinks have different speeds or when some paths are partly used. Flowlet switching exploits gaps inside a flow. If a flow pauses longer than the difference in path delays, the next burst, called a flowlet, can be sent on a different path without causing reordering. Systems based on this idea react to congestion by moving flowlets to less loaded paths. Packet spraying sends packets of one flow across all paths and relies on the receiver to reorder them, which works for protocols and hardware designed for it, such as modern high performance computing fabrics and newer Ethernet transports. Dynamic load balancing features in switch chips choose paths by observed queue depth instead of a fixed hash.
+## Entropy and Tunnels
+Overlay networks such as VXLAN wrap packets in an outer UDP header. If the outer ports were constant, all traffic between two tunnel endpoints would look like one flow and use one path. Implementations therefore compute the outer UDP source port from a hash of the inner headers, adding entropy so the underlay can spread traffic. The same trick appears in other tunnels and in load balancers.
+## Linux and Home Network Examples
+Linux supports multipath routes with several next hops, and a sysctl controls which fields feed the hash, from addresses only to full layer four information. Setting layer four hashing helps when many connections go to the same destination. Home users meet similar ideas in link aggregation, where a hash decides which physical link a conversation uses, so a single download never exceeds one link speed even if two are bonded. Understanding this explains why speed tests with one stream do not show the combined capacity.
+## Step by Step: Testing Balance
+Start by drawing the topology and listing the paths between two hosts. Generate many parallel flows with a tool such as iperf3, using the parallel option, and change the destination port range so the hash varies. Watch interface counters on the uplinks, or use telemetry, and compare bytes per link. Repeat with a few large flows to see the elephant effect. Check that the hash fields and seeds are configured as intended. Fail a link on purpose in a lab and measure the time to recover and how many flows were disturbed. Record the results and compare them after each configuration change.
+## Comparison Table
+| Method | Balances | Reordering risk | Notes |
+| Per flow hash | Flows | None | Default in most networks |
+| Weighted ECMP | Flows by weight | None | Handles unequal links |
+| Flowlet switching | Bursts | Low | Reacts to congestion |
+| Packet spraying | Packets | Needs receiver support | Best balance for big flows |
+| Dynamic load balancing | Flows by load | Low | Uses queue information |
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| One uplink hot, others idle | Elephant flows collide | Add entropy, use flowlets or dynamic balancing |
+| Same links used at every tier | Polarization | Use different seeds per tier |
+| Connections reset after a link failure | Plain modulo hash | Enable resilient hashing |
+| Single stream cannot use bonded links | Per flow hashing | Use parallel streams |
+| Tunnel traffic uses one path | No entropy in outer header | Hash inner fields into outer ports |
+=== tech/redis-internals-rdb-aof-eviction-explained
+exc+: It includes a worked example of a session store, a persistence comparison table, step by step tuning, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real services with checklists that help developers and operators review their own deployments.
+lead+: You will also see a worked example of a session store, a persistence comparison table and tuning steps.
+## Why a Single Thread Can Be Fast
+It seems odd that a database famous for speed runs commands on one thread. The reason is that the work per command is tiny, usually a hash lookup in memory, so the cost is dominated by network handling, not computation. Redis uses an event loop built on epoll, kqueue or similar, which waits for many sockets at once and processes ready ones in turn. Because only one thread touches the data, there are no locks, no context switches between threads and no cache line contention, which are the same costs that make shared counters slow on many cores. Each command runs to completion before the next starts, which makes every command atomic and makes operations such as increment safe without extra coordination. Newer versions can use extra threads to read and write sockets and to free memory in the background, but command execution remains single threaded.
+## The Cost of One Slow Command
+The same design means that one slow command blocks everyone. Commands that walk large collections, such as listing all keys, reading a set with millions of members or sorting a large list, can freeze the server for seconds. Use incremental cursors such as SCAN instead of KEYS, split big collections into smaller keys, and use the slow log to find offenders. Lua scripts and transactions are also single threaded, so a long script has the same effect. Keep scripts short.
+## Data Structures Under the Hood
+Strings are stored as simple dynamic strings that keep their length, making length checks constant time and making them binary safe. Small hashes, lists and sets use compact encodings, such as listpack or intset, which store elements in one contiguous block to save memory, and switch to hash tables or linked structures when they grow past configured thresholds. Larger lists use quicklists, which are linked lists of compact nodes. Sorted sets combine a hash table for member lookup with a skip list for ordered traversal. A skip list is a linked list with extra levels of forward pointers chosen randomly, which gives logarithmic search without the rebalancing complexity of trees. Streams use radix trees of compact blocks, and bitmaps and HyperLogLog are special encodings on strings. Knowing the encoding explains memory behaviour: ten thousand small hashes can use much less memory than ten thousand separate string keys.
+## Worked Example: A Session Store
+A web application stores user sessions in Redis with a thirty minute expiry. The team wonders about persistence. Losing sessions would log users out, which is annoying but not disastrous, so they choose a snapshot every few minutes and no append only file, which keeps writes cheap. Later they add a shopping cart in the same instance, and losing carts costs money, so they move carts to a separate instance with the append only file enabled and a one second fsync policy, accepting up to a second of lost writes. They also set a memory limit with the allkeys LRU policy on the session instance, so it evicts old sessions instead of failing when full, and set the cart instance to refuse writes rather than evict. Splitting instances by durability need is a simple and effective pattern.
+## Persistence: RDB and AOF
+An RDB snapshot is a compact point in time copy of the data written to disk. Redis forks a child process, which sees a frozen copy of memory through copy on write, and the child writes the file while the parent keeps serving. Snapshots are small and fast to load, but anything written after the last snapshot is lost in a crash. The append only file logs every write command and can be replayed to rebuild the data. The fsync policy controls durability: always flushes after every command and is slowest, every second loses at most about a second of writes, and never leaves flushing to the operating system. The file grows, so Redis rewrites it in the background to a compact form. Many deployments use both, with a hybrid format that stores a snapshot followed by recent commands. Remember that fork can pause the server briefly on large datasets and double memory use in the worst case if many pages change.
+## Persistence Comparison
+| Option | Durability | Speed | Restart time |
+| None | Data lost on restart | Fastest | Instant, empty |
+| RDB only | Lose data since last snapshot | Fast | Fast load |
+| AOF everysec | Lose about one second | Good | Slower replay |
+| AOF always | Minimal loss | Slowest | Slower replay |
+## Memory Limits and Eviction
+The maxmemory setting caps data memory. When the limit is reached, the eviction policy decides what happens. Noeviction rejects writes. Allkeys LRU removes the least recently used keys from all keys, and volatile LRU considers only keys with an expiry. LFU variants favour frequently used keys. Volatile TTL removes keys that are closest to expiring, and random policies pick arbitrary keys. Redis uses an approximate LRU that samples a few keys, which saves memory and is accurate enough in practice. Expired keys are removed lazily when accessed and by a periodic background sampler, so memory may stay in use for a while after expiry. Leave room above maxmemory for replication buffers and fragmentation.
+## Replication, Sentinel and Cluster
+A replica connects to a primary, receives a snapshot and then a stream of writes. Replication is asynchronous by default, so a failover can lose the last writes. Sentinel monitors primaries, elects a replacement and tells clients where to connect. Cluster splits the key space into sixteen thousand three hundred eighty four hash slots spread across primaries, each with replicas, and clients are redirected to the node that owns a slot. Multi key operations work only when keys share a slot, which hash tags can control. Managed services hide much of this, but the behaviour is the same.
+## Operating Redis Safely
+Bind to private interfaces and enable authentication and access control lists, because exposed Redis instances are a common target. Disable dangerous commands you do not need. Monitor memory use, fragmentation, evictions, hit rate, replication lag and latency. Use the slow log and the latency monitor. Avoid very large keys and values. Set timeouts and connection limits. Test restores from RDB and AOF files, since untested backups are a gamble.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Latency spikes | Slow command or big key | Check slow log, split data |
+| Memory climbs | No limit or fragmentation | Set maxmemory, restart or defrag |
+| Writes refused | Noeviction at limit | Change policy or add capacity |
+| Data lost after crash | Snapshot or fsync gap | Enable AOF with suitable fsync |
+| Replica far behind | Slow network or big writes | Check bandwidth and backlog size |
+=== tech/cpu-c-states-p-states-power-management-explained
+exc+: It includes a worked example of audio crackle on a laptop, a state table, step by step measurements, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real machines with checklists that help builders, gamers and administrators tune their own systems.
+lead+: You will also see a worked example of audio crackle, a table of states and measurements for your own machine.
+## Why CPUs Need Power Management
+A modern processor can draw more than a hundred watts when fully loaded and only a few watts when idle, and most computers are idle most of the time. Without power management a laptop battery would last a fraction as long and a data center would pay far more for electricity and cooling. Power management is therefore a set of cooperating mechanisms in hardware, firmware and the operating system. Two ideas organise them. P-states control how fast a running core operates. C-states control how deeply an idle core sleeps.
+## DVFS and the Physics of Power
+Dynamic power in a chip is roughly proportional to capacitance times voltage squared times frequency. Raising frequency usually requires a higher voltage to keep transistors switching reliably, so power rises faster than linearly with speed. Running at eighty percent of the frequency can need far less than eighty percent of the power, which is why a slower, cooler core is much more efficient per operation. Dynamic voltage and frequency scaling lowers both when demand is low and raises both when demand is high. A P-state is one pair of voltage and frequency, and the processor can hop between them in microseconds to milliseconds.
+## C-states: How Deep Is the Sleep
+C0 is the running state. C1 halts the core clock but keeps caches and state ready, and wake up takes very little time. Deeper states such as C3, C6 and beyond stop more clocks, lower voltage, flush caches and may power gate the whole core, saving more power but needing more time and energy to return. Package C-states apply when all cores and shared parts such as the memory controller are idle, giving the biggest savings. Each state has an exit latency, from around a microsecond for shallow states to tens or hundreds of microseconds for the deepest, and a target residency, the minimum idle time that makes entering worthwhile. The operating system idle governor predicts how long the core will stay idle and chooses a state that fits.
+## Turbo Boost and Power Limits
+Base frequency is the speed the chip guarantees under sustained load within its rated power. Turbo lets one or a few cores run faster when power, current and temperature allow. Chips have long term and short term power limits, often called PL1 and PL2 on Intel, and a time window over which short bursts are allowed. A laptop may boost for tens of seconds and then settle to a lower sustained speed as it heats. Cooling quality, power adapter, firmware settings and the manufacturer power profile all decide how much turbo is available. This is why identical processors perform very differently in different laptops.
+## Who Decides: Hardware, Firmware and the OS
+In older designs the operating system chose a P-state and the processor obeyed. Modern processors have hardware managed performance states, called Speed Shift or HWP on Intel and collaborative power performance control on AMD. The operating system gives hints, such as a minimum, a maximum and an energy performance preference, and the hardware picks the exact frequency many times faster than software could. On Linux, drivers such as intel_pstate and amd_pstate expose these controls, and governors define the policy. The performance governor favours speed, powersave favours efficiency, and schedutil ties frequency to scheduler utilization. Windows offers power plans and sliders that adjust similar hints, including processor boost mode and minimum and maximum processor state.
+## Worked Example: Audio Crackle on a Laptop
+A musician uses a laptop for a software synthesizer and hears crackles when the machine is lightly loaded, yet not when a heavy video render runs in the background. The cause is wake latency. Under light load, cores drop into deep C-states between audio buffers, and a delay in waking, combined with a low clock after sleep, makes the audio thread miss its deadline. Under heavy load, cores stay awake and fast. The fix is to choose a high performance power plan while working, raise the minimum processor state, avoid battery saver mode, increase the audio buffer size slightly and, on Linux, request low latency through the CPU latency interface or limit the deepest idle state. The cost is higher power use, so the musician switches back to the balanced plan afterwards.
+## Tuning for Different Goals
+| Goal | Suggested approach |
+| Laptop battery life | Balanced or power saver, allow deep C-states, moderate boost |
+| Quiet and cool | Lower power limits, cap boost |
+| Gaming | Performance plan, good cooling, limit background tasks |
+| Real time audio or trading | Disable deepest C-states, fixed or high minimum frequency |
+| Server efficiency | Use vendor profile, balanced governor, review at scale |
+| Virtual machine hosts | Balance power with predictable latency |
+## Step by Step: Measure Before Changing
+On Linux, use turbostat to see per core frequency, C-state residency, package power and temperature. Use powertop to find software that wakes the processor often. Read the sysfs files for cpufreq and cpuidle to see the current governor and idle states. On Windows, use the built in performance monitor counters for processor frequency and idle states, or vendor tools. Record idle power with the screen at a fixed brightness. Change one setting at a time, repeat the same test and compare. Remember that the firmware may override operating system choices.
+## Common Mistakes
+Locking the CPU at maximum frequency all the time on a laptop, which wastes battery and heat. Disabling C-states on servers without measuring the benefit. Judging a laptop by a single benchmark run that uses turbo for ten seconds. Ignoring cooling and dust. Assuming that more megahertz always means more speed, when memory and caches also matter.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Stutter at low load | Deep idle wake latency | Raise minimum state, limit C-states |
+| Performance drops after seconds | Power or thermal limit | Improve cooling, review limits |
+| Fan runs at idle | Background wakeups | Find them with powertop |
+| Battery life poor | Aggressive power plan or wake sources | Use balanced plan, close wake sources |
+| Frequency stuck low | Power saver or firmware limit | Check plan, governor and BIOS |
+=== tech/android-art-runtime-baseline-profiles-explained
+exc+: It includes a worked example of a slow first launch, a compilation filter table, step by step adb checks, common mistakes, questions people ask and a troubleshooting table so you can apply the ideas to real apps with checklists that help developers and curious users review their own phones and builds.
+lead+: You will also see a worked example of a slow first launch, a table of compiler filters and adb checks.
+## From Source Code to Running Code
+An Android app written in Kotlin or Java is first compiled to Java bytecode, then converted to DEX, the Dalvik Executable format designed for small memory and fast loading on mobile devices. An optimiser such as R8 shrinks and rewrites the code during the build. The APK or app bundle carries the DEX files. On the phone, the Android Runtime must turn that bytecode into instructions that the processor can run. Interpreting each bytecode in software is simple but slow. Compiling to native machine code is fast to run but takes time and storage. The history of Android runtimes is a search for the best balance between these costs.
+## Dalvik, Early ART and the Hybrid Design
+The original Dalvik runtime used a just in time compiler that translated hot code while the app ran, keeping memory use low but spending battery on repeated compilation each launch. Android five replaced it with ART, which compiled the whole app ahead of time at install. Apps ran faster, but installs and system updates became slow and used more storage. Android seven introduced the hybrid approach used since. Apps install quickly with little compilation. ART interprets and uses JIT at first, records which methods are hot in a profile and, when the device is idle and charging, compiles those methods ahead of time in the background. Later launches use native code for the parts that matter, and rarely used code stays in bytecode.
+## Compiler Filters
+| Filter | Meaning |
+| verify | Only verifies bytecode, nothing compiled |
+| speed profile | Compiles methods listed in the profile |
+| speed | Compiles everything |
+| everything | Also compiles startup and rarely used code |
+Most apps run with the profile guided filter, which gives most of the speed with moderate storage. Fully compiled apps start faster but take more space and more time to install.
+## What dex2oat Writes
+The tool dex2oat does the compilation on the device or sometimes at install. Its output includes a vdex file that stores verified DEX code, an odex or oat file with native code, and an art file, called an app image, that preloads commonly used classes and objects to speed startup. They live next to the installed app in an oat directory for each architecture. When an app updates, these files are discarded and rebuilt, which is why a freshly updated app can feel slower until background compilation finishes.
+## Profiles, Cloud Profiles and Baseline Profiles
+ART collects a profile on the device while the app runs, listing methods and classes used. Because a new install has no profile, early launches are slower. Google Play can collect profiles from many users and deliver a cloud profile with the install, so new users start with compilation hints from similar devices, after enough data exists. Developers can go further by shipping a baseline profile inside the app, generated with a macrobenchmark that exercises important journeys such as startup and scrolling. The profile installer library hands the profile to ART at install, so critical code is compiled right away. Google reports that baseline profiles can reduce startup time and reduce jank noticeably, especially for apps that use large frameworks. Startup profiles go further by arranging code in the DEX files so that startup classes load together.
+## Worked Example: The Slow First Launch
+A developer notices that a shopping app takes nearly three seconds to show its first screen after installation but under two seconds after a day of use. Tracing shows that early launches spend time interpreting and loading classes. The team adds a macrobenchmark module that launches the app, scrolls the home feed and opens a product, generates a baseline profile and includes it in the release build. After the change, a clean install on a test phone starts noticeably faster, and scroll frames drop less often in the first minutes. The team keeps the benchmark in continuous integration so the profile is regenerated as the app changes. Users did not need to do anything.
+## Checking Status with adb
+With developer options and a connected computer, the package service can report the compilation state of an installed app, including the compiler filter and the reason, such as install, background dexopt or first boot. You can ask the package manager to compile an app with a chosen filter, which is useful when benchmarking: compile to the profile filter for realistic results, or to the full speed filter to measure the upper bound. You can also reset the compiled state to simulate a fresh install. These commands are for developers and testers, and changing filters on a normal phone offers little benefit.
+## Practical Tips for Users
+Leave the phone charging and idle overnight with the screen off after big updates, so background compilation can finish. Do not clear app data just to speed up an app, because it also removes the profile that helps performance. Keep storage from filling completely, since compilation needs space. Keep the system and Play services updated, because the runtime is updated through system modules on newer versions. If an app feels slow right after an update, give it a day before judging.
+## Practical Tips for Developers
+Use R8 with full mode and remove unused code. Generate baseline profiles for startup and key journeys, and test on real devices. Avoid heavy work in application start. Use lazy initialisation and the startup library. Measure with macrobenchmarks, not stopwatches, and track cold, warm and hot start separately. Keep dependencies lean, because each library adds classes to load.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Slow launch after install | No profile yet | Ship a baseline profile |
+| Slow after update | Compiled code rebuilt | Wait for background compile |
+| Jank in first scroll | Interpreted or uncompiled code | Include scroll in profile |
+| Large storage use | Full compilation filter | Use profile guided filter |
+| Benchmarks vary widely | Compilation state differs | Reset and compile to a known filter |
+=== tech/ecmp-flow-hashing-leaf-spine-explained
+desc+: Worked examples and tables help.
+## Questions Network Engineers Ask
+Does ECMP work with IPv6? Yes, with the flow label and addresses in the hash. Can two paths with different bandwidth be used? Use weighted ECMP. Why does a speed test show only one link of a bond? A single flow uses one link. Does adding spines fix elephant flows? It helps with capacity but not with collisions. Should I enable per packet balancing? Only if the hardware and endpoints are designed for reordering.
+## Final Checklist
+Draw the paths, check hash fields and seeds, enable resilient hashing, test with parallel and single large flows, watch per link counters and document the results so changes can be compared. Revisit the design when workloads change, because machine learning and storage traffic behave very differently from web requests.
+=== tech/redis-internals-rdb-aof-eviction-explained
+desc+: Worked examples and tables help.
+## Questions Developers Ask
+Is Redis good as a primary database? It can be, if you accept its memory limits and tune persistence, but many teams use it as a cache or secondary store. Does Redis support transactions? MULTI and EXEC group commands, though there is no rollback of logic errors. Why is my memory use larger than my data? Overhead, fragmentation and buffers add to it. Can I run Redis on multiple cores? Run several instances or use Cluster. How do I find big keys? Use the memory usage and scan tools carefully on replicas.
+## Final Checklist
+Set maxmemory and a policy, choose persistence deliberately, separate caches from stores that need durability, secure the instance, monitor latency and test restores regularly.
+=== tech/cpu-c-states-p-states-power-management-explained
+desc+: Worked examples and tables help.
+## Questions People Ask
+Does disabling C-states make a PC faster? It can lower wake latency, but it raises power use and heat, so benefits are small for most users. Is turbo boost bad for battery life? It speeds short tasks and can finish them sooner, but long boosts use more power. Why does my laptop run slower on battery? The plan limits power. Do virtual machines see C-states? The host controls them. Is a fixed frequency better for benchmarking? It makes tests repeatable but does not show real use.
+## Final Checklist
+Measure first, pick a plan that matches the task, limit C-states only for latency sensitive jobs, keep cooling clean, update firmware and revisit settings after hardware or workload changes.
+=== tech/android-art-runtime-baseline-profiles-explained
+desc+: Worked examples and tables help.
+## Questions Developers Ask
+Do baseline profiles work on all devices? They work on supported Android versions through the profile installer, with the best results on newer ones. Does R8 make profiles obsolete? No, they complement each other. How big is a profile? Usually small, a few kilobytes to megabytes. Can I test profile effects? Yes, with macrobenchmarks comparing no compilation and profile compilation. Does Kotlin matter? Both languages compile to DEX, so the runtime treats them alike.
+## Final Checklist
+Generate a baseline profile, include startup and scrolling journeys, rebuild it with releases, test on mid range phones, track startup in production and keep dependencies small.
+=== tech/ecmp-flow-hashing-leaf-spine-explained
+desc+: Fixes included too.
+## Glossary
+Flow means packets sharing the same five tuple. Spine is a core switch that connects leaves. Leaf is a top of rack or access switch. Entropy means the variety in header fields that lets a hash spread traffic. Next hop is the neighbour that receives the packet next. Oversubscription means offering more server bandwidth than uplink bandwidth. Clos fabric means a multi stage network built from identical small switches.
+=== tech/redis-internals-rdb-aof-eviction-explained
+## Worked Example: A Leaderboard With Sorted Sets
+A game stores player scores in a sorted set, using the player identifier as the member and the score as the value. Adding or updating a score takes logarithmic time because the skip list keeps members ordered, and the dictionary finds the member quickly. Asking for the top ten players walks the first ten entries of the skip list, which is very fast even for millions of players. Asking for a player's rank uses the span information stored in the skip list levels. The team keeps one sorted set per season and sets an expiry on old seasons, so memory is released automatically. This pattern shows why picking the right data structure beats storing everything as JSON strings.
+## Glossary
+Keyspace is the set of all keys. Expire is a time to live on a key. Fork is the process creation call used for snapshots. Copy on write means pages are copied only when changed. Backlog is a buffer of recent writes for replicas. Hash slot is one of the sixteen thousand three hundred eighty four buckets used by Cluster.
+=== tech/cpu-c-states-p-states-power-management-explained
+## Worked Example: A Server That Wastes Power at Night
+An administrator notices that a group of web servers draw almost the same power at three in the morning as at noon. Measurements with turbostat show that the cores sit in shallow idle states because a tuning profile set to maximum performance limits deep sleep. After testing, the team switches to the vendor balanced profile, checks that response times at peak are unchanged and keeps a separate low latency profile for a pair of trading gateways that need predictable wakeups. Across the fleet, the change lowers the electricity bill and the heat load, with no visible effect on users. The lesson is that defaults chosen for one workload may be costly for another, and that measurement tells you where the trade off lies.
+## Glossary
+Residency is the share of time spent in a state. Exit latency is the time to leave a sleep state. Package C-state means the whole processor socket is idle. HWP is hardware managed performance states. EPP is the energy performance preference hint. Throttling means reducing speed to avoid exceeding limits.
+=== tech/android-art-runtime-baseline-profiles-explained
+## Worked Example: Reading the Compilation State
+A tester wants to know why a banking app seems slow on a phone that was just updated. They connect the phone to a computer, ask the package service for the app's dexopt state and see that the filter is verify, which means nothing is compiled yet. They leave the phone charging overnight, and the next morning the filter reads speed profile, meaning the background job has compiled the hot methods. The app now opens quickly. The tester notes the time the job took and shares the finding with the team, who decide to add a baseline profile so that new installs do not start in the verify state at all.
+## Glossary
+DEX is the Dalvik Executable bytecode format. OAT is the compiled native code file format. VDEX stores verification data. App image preloads classes. Dexopt is the process of optimising DEX code. Macrobenchmark measures app behaviour from outside the app. Jank means dropped or late frames.
+=== tech/redis-internals-rdb-aof-eviction-explained
+## Closing Note
+Pick data structures for the questions you ask, and set memory and persistence limits before production traffic arrives, so Redis stays fast and predictable.
+=== tech/cpu-c-states-p-states-power-management-explained
+## Step by Step: A Safe Tuning Routine for a Home PC
+First, note idle power and a simple benchmark score under the default plan. Second, select the high performance plan for a day and repeat both measurements, watching temperature and fan noise. Third, return to balanced and adjust only the minimum processor state in small steps if you hear audio glitches. Fourth, update chipset drivers and firmware, since power management bugs are common in older releases. Fifth, keep dust filters clean and fans working, because heat reduces turbo headroom more than any software setting. Sixth, write down the final settings so you can restore them after a reinstall. This approach finds a comfortable middle ground without permanent high power draw.
+=== tech/android-art-runtime-baseline-profiles-explained
+## Step by Step: Adding a Baseline Profile in an App
+Create a macrobenchmark module in the project, write a test that launches the app and walks through the main journeys such as the home screen, search and checkout, and run the generator on a rooted or supported test device or emulator. The tool produces a profile file that is merged into the release build through the Gradle plugin. Add the profile installer library so older devices can apply it. Build a release variant and compare cold start time with and without the profile using the benchmark, on a mid range phone. Commit the profile, regenerate it when major screens change and watch startup metrics in production dashboards after release. The work takes hours, and the gain reaches every user.
+=== tech/redis-internals-rdb-aof-eviction-explained
+## Security Reminder
+Never expose Redis directly to the internet, use strong credentials and access control lists, and keep the server updated, since open instances are scanned and abused within minutes of appearing online.
+=== tech/cpu-c-states-p-states-power-management-explained
+## Closing Note
+Power settings are a trade between speed, heat, noise and battery, so choose them for the task in front of you instead of searching for one perfect setting.
+=== tech/android-art-runtime-baseline-profiles-explained
+## Common Mistakes
+Generating profiles from unrealistic tests, forgetting to update them after redesigns, measuring on flagship phones only, clearing app data to chase speed and judging performance right after an update before background compilation finishes. Avoid these and your startup numbers will be trustworthy and your users happier.
+## Closing Note
+ART quietly decides how fast every app feels, and baseline profiles are the most practical way for developers to help it.
+=== tech/redis-internals-rdb-aof-eviction-explained
+## One More Tip
+Test your failover plan on a staging copy before you need it.
+=== tech/cpu-c-states-p-states-power-management-explained
+## One More Tip
+Check for firmware updates, since power management fixes arrive often.
+=== tech/android-art-runtime-baseline-profiles-explained
+## One More Tip
+Test on slower phones, because that is where startup improvements are most visible and valuable to users.

@@ -1,0 +1,195 @@
+=== how-to/fix-iphone-call-failed-dropped-calls
+title: How to Fix iPhone Call Failed and Dropped Calls: Carrier Settings, SIM, Wi-Fi Calling, VoLTE, Network Reset and Signal Checks
+mt: Fix iPhone Call Failed and Dropped Calls: SIM and Network Fixes
+md: Fix iPhone Call Failed and dropped calls: check signal, airplane mode, carrier settings, SIM, Wi-Fi Calling, VoLTE, software updates and network reset in order.
+kw: iphone call failed, iphone dropped calls, iphone calls dropping, wifi calling iphone, carrier settings update iphone, reset network settings iphone, iphone no service fix
+tags: iPhone; Call Failed; Dropped Calls; Carrier Settings; SIM; Wi-Fi Calling
+alt: Four-stage iPhone call fix covering signal check, carrier settings, SIM and Wi-Fi Calling and network reset
+badge: CALL FAILED FIX
+t1: Fix iPhone Call Failed
+t2: and Dropped Calls
+s1: Check signal, update carrier settings, reseat the SIM, try Wi-Fi Calling and
+s2: reset.
+card: Signal|Bars and coverage|Airplane mode|Other phone test|Location check
+card: Settings|Carrier update|iOS update|VoLTE switch|Wi-Fi Calling
+card: Hardware|Reseat SIM|Try another SIM|Remove case|Network reset
+dt: Fix Calls in Order
+dsub: Check coverage, update carrier and iOS settings, test the SIM and use Wi-Fi Calling or reset the network
+step: 1. Signal|Check bars, airplane mode|and another location|Coverage
+step: 2. Update|Install carrier settings|and iOS updates|Software
+step: 3. SIM|Reseat the SIM and test|another SIM|Hardware
+step: 4. Reset|Turn on Wi-Fi Calling or|reset network settings|Network
+take: Call Failed usually comes from weak coverage, outdated carrier settings, a poorly seated SIM or a network state that a reset can clear.
+desc: When an iPhone shows Call Failed or drops calls in the middle of a conversation, the cause is often not the phone alone. This guide explains how to separate coverage problems from software and SIM faults, how airplane mode and restarts help, how to install carrier settings and iOS updates, how VoLTE, Wi-Fi Calling and the data roaming switch affect calls, how to reseat or replace a SIM and eSIM, how to check for blocked numbers and call forwarding, when to reset network settings, and when to contact the carrier or Apple, with a troubleshooting table.
+exc: Why does an iPhone show Call Failed or drop calls? This article explains coverage, airplane mode, carrier settings, iOS updates, VoLTE, Wi-Fi Calling, SIM and eSIM, call forwarding, blocked numbers and network reset, with numbered steps and menu paths.
+---
+**If your iPhone shows Call Failed or drops calls,** check **signal bars and coverage**, toggle **airplane mode**, **restart**, install **carrier settings and iOS updates**, confirm **VoLTE** or **Wi-Fi Calling** is on, **reseat the SIM**, check **call forwarding and blocked numbers** and, as a last software step, **reset network settings**. Test with **another SIM** or **another place** to know whether the **phone, SIM or network** is at fault.
+## Quick Causes
+| Cause | Sign |
+| Weak coverage | Few bars, calls drop in places |
+| Old carrier settings | Failures after a move or update |
+| SIM seating | No service randomly |
+| Call forwarding | Calls go elsewhere |
+## Signal and Settings
+Test in an open area. See [[how-to:how-to-enable-volte-vowifi-fix-call-drops-android-apn|VoLTE and Wi-Fi Calling basics]].
+!fig Signal, update, SIM and reset.
+## Network Reset
+See [[how-to:how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address|iPhone network settings]].
+## Scam Calls
+See [[social:fake-customer-care-number-scam-india|fake helpline scams]].
+## Quick Checklist
+Signal, updates, SIM, forwarding and reset.
+???
+Why does my iPhone say Call Failed? :: It could not connect to the network, often due to weak signal, SIM or carrier settings.
+Will resetting network settings delete data? :: No, but it removes Wi-Fi passwords.
+Does Wi-Fi Calling help? :: Yes, where mobile signal is weak.
+Should I replace my SIM? :: If another SIM works in the phone and yours does not, ask the carrier.
+Can a case block signal? :: Metal cases can.
+When should I visit Apple? :: If another SIM also fails in your phone.
+
+=== how-to/fix-xbox-app-game-pass-error-0x80073d26
+title: How to Fix Xbox App and Game Pass Error 0x80073D26 on Windows 11: Gaming Services, Microsoft Store, Drives and Repair Steps
+mt: Fix Xbox App Game Pass Error 0x80073D26 on Windows 11
+md: Fix Xbox app and Game Pass error 0x80073D26 on Windows 11: repair Gaming Services, reset Microsoft Store, check drives and reinstall the game cleanly.
+kw: xbox error 0x80073d26, game pass install error, gaming services repair, xbox app not installing games, microsoft store reset, windows 11 gaming services, xbox app install failed
+tags: Xbox App; Game Pass; Windows 11; Gaming Services; Microsoft Store; Errors
+alt: Four-stage Xbox error fix covering updates, Gaming Services repair, Store reset and clean reinstall
+badge: XBOX ERROR FIX
+t1: Fix Xbox App Error
+t2: 0x80073D26
+s1: Update Windows, repair Gaming Services, reset the Store and reinstall on a
+s2: healthy drive.
+card: Update|Windows Update|Store updates|Xbox app update|Restart PC
+card: Repair|Gaming Services|Store reset|wsreset|Re-register apps
+card: Reinstall|Clear game folder|Healthy drive|Install again|Check permissions
+dt: Repair the Xbox Install Chain
+dsub: Update Windows, repair Gaming Services, reset the Microsoft Store and install the game again
+step: 1. Update|Update Windows, Store and|the Xbox app|Latest
+step: 2. Repair|Reinstall Gaming Services|from an admin console|Repair
+step: 3. Reset|Reset the Microsoft Store|and sign in again|Reset
+step: 4. Reinstall|Clear leftovers and install|on a healthy drive|Fresh
+take: The error usually points to damaged Gaming Services, a broken Store cache or a bad install folder, and the fixes follow that order.
+desc: Error 0x80073D26 stops Xbox app and Game Pass games from installing or launching on Windows, and it often follows an update, a drive change or a half finished install. This guide explains what the code means in practice and how to fix it: updating Windows, the Store and the Xbox app, repairing Gaming Services using PowerShell, resetting the Microsoft Store cache, checking the install drive and folder permissions, removing leftover game folders, signing out and in, and reinstalling the game, with notes on drive format, storage, and when to use a repair or reset of Windows.
+exc: How do you fix Xbox app error 0x80073D26 on Windows 11? This article explains updates, Gaming Services repair, Microsoft Store reset, drive and permission checks, leftover folders and clean reinstalls, with PowerShell steps and a troubleshooting table.
+---
+**To fix Xbox and Game Pass error 0x80073D26 on Windows 11,** install **Windows, Microsoft Store and Xbox app updates**, **restart**, **repair or reinstall Gaming Services** with **PowerShell as administrator**, **reset the Microsoft Store** with **wsreset**, check that the **install drive is healthy NTFS** with enough space, **remove the leftover game folder** and **install again**. **Sign out and sign in** to the Xbox app if the **licence** looks wrong.
+## Likely Causes
+| Cause | Sign |
+| Gaming Services damaged | Error on many games |
+| Store cache broken | Downloads fail |
+| Drive problem | Fails on one drive |
+| Leftover folder | Error after uninstall |
+## Updates First
+Check Windows Update. See [[how-to:how-to-fix-windows-11-black-screen-cursor-only-explorer-ddu-gpu-driver|Windows 11 display fixes]].
+!fig Update, repair, reset and reinstall.
+## Drive and Permissions
+See [[how-to:how-to-fix-cant-extend-c-drive-windows-11-extend-volume-greyed-out-unallocated|drive space problems]].
+## Gaming Performance
+See [[how-to:fix-wifi-keeps-disconnecting-windows-11|network drops during downloads]].
+## Quick Checklist
+Update, repair, reset, check the drive and reinstall.
+???
+What does 0x80073D26 mean? :: A problem installing or starting a Store or Game Pass title, often tied to Gaming Services or the install folder.
+Will resetting the Store delete my games? :: No, but it may need sign in again.
+Should I use another drive? :: Try the system drive if the other drive is external or not NTFS.
+Is Gaming Services safe to reinstall? :: Yes, it is a Microsoft component.
+Do I need administrator rights? :: Yes for the repair commands.
+When should I reset Windows? :: Only after every other fix fails.
+
+=== how-to/fix-laptop-overheating-loud-fan-windows-11
+title: How to Fix Laptop Overheating and Loud Fan on Windows 11: Dust, Thermal Paste, Power Plans, Background Apps and Safe Temperature Checks
+mt: Fix Laptop Overheating and Loud Fan on Windows 11 Safely
+md: Fix laptop overheating and a loud fan on Windows 11: check temperatures, close heavy apps, clean vents, adjust power plans and know when to repaste.
+kw: laptop overheating, laptop fan loud windows 11, high cpu temperature, laptop thermal throttling, clean laptop fan, power plan windows 11, thermal paste laptop
+tags: Laptop; Overheating; Windows 11; Fan Noise; Thermal Throttling; Maintenance
+alt: Four-stage laptop cooling fix covering temperature check, software load, cleaning and power settings
+badge: LAPTOP COOLING FIX
+t1: Fix Laptop Overheating
+t2: and Loud Fan
+s1: Measure temperatures, stop heavy apps, clean the vents and tune power settings
+s2: safely.
+card: Measure|CPU temperature|Task Manager|Idle versus load|Throttling signs
+card: Reduce|Background apps|Power plan|Browser tabs|Startup items
+card: Clean|Vents and fan|Hard surface|Thermal paste|Service visit
+dt: Cool the Laptop Step by Step
+dsub: Measure temperatures, find the heavy process, clean airflow and tune power settings
+step: 1. Measure|Check temperature and CPU|use at idle|Baseline
+step: 2. Reduce|Close heavy apps and|set a balanced plan|Lower load
+step: 3. Clean|Clear vents and use a|hard surface|Airflow
+step: 4. Service|Update BIOS, repaste or|repair if still hot|Hardware
+take: Laptop heat is a mix of software load and blocked airflow, so measure first, reduce load, clean the vents and only then consider repasting.
+desc: A laptop that gets hot and runs its fan loudly is telling you something, and ignoring it can shorten battery life and cause slowdowns. This guide explains how to measure temperature and CPU load on Windows 11, find background processes and startup items that keep the processor busy, adjust power mode and maximum processor state, update BIOS and drivers, clean vents and fans safely, improve airflow with a hard surface and a stand, understand thermal throttling, and know when thermal paste or a fan replacement is needed, with safe limits and a troubleshooting table.
+exc: Why is your laptop overheating with a loud fan? This article explains measuring temperature, finding heavy processes, power mode settings, BIOS and driver updates, safe cleaning, airflow, thermal throttling and when to repaste or repair, with steps and a troubleshooting table.
+---
+**To fix laptop overheating and a loud fan on Windows 11,** **measure the temperature** and **CPU use at idle**, **close heavy apps and browser tabs**, **trim startup items**, choose a **balanced power mode**, **clean the vents** with compressed air while the laptop is **off**, use it on a **hard surface or stand**, update **BIOS and drivers** and, if it still **throttles**, consider **fresh thermal paste** or a **fan repair** from a **qualified technician**.
+## Typical Causes
+| Cause | Sign |
+| Background load | High CPU at idle |
+| Dust | Hot after cleaning-free years |
+| Soft surface | Heat on bed or sofa |
+| Old paste | Hot under load only |
+## Measure First
+Open Task Manager. See [[how-to:how-to-check-used-laptop-battery-ssd-health-before-buying-windows-mac|laptop health checks]].
+!fig Measure, reduce, clean and service.
+## Power and Updates
+See [[how-to:how-to-fix-dpc-watchdog-violation-bsod-windows-11|driver and update problems]].
+## Phone Heat Too
+See [[how-to:fix-android-phone-overheating-while-charging-gaming|phone overheating fixes]].
+## Quick Checklist
+Measure, reduce load, clean, update and service.
+???
+What temperature is too hot for a laptop? :: Sustained temperatures near the maximum listed by the maker are a concern, so check your model.
+Is compressed air safe? :: Yes, in short bursts with the laptop off and fan held still.
+Should I repaste? :: Only if cleaning and software fixes fail, ideally by a technician.
+Does a cooling pad help? :: It can help a little.
+Why is the fan loud at idle? :: Background load or dust.
+Can heat damage the battery? :: Yes, it ages batteries faster.
+
+=== how-to/fix-itr-refund-not-received-india
+title: How to Fix ITR Refund Not Received in India: Check Status, Bank Validation, Refund Failure Reasons, Reissue Request and Scam Warnings
+mt: Fix ITR Refund Not Received in India: Status and Reissue Steps
+md: ITR refund not received in India? Check status, e-verification, bank validation, PAN link, refund failure and reissue steps. Confirm on the official portal.
+kw: itr refund not received, income tax refund status, refund reissue request, bank account validation income tax, itr refund failed, refund delayed india, income tax refund scam
+tags: ITR Refund; Income Tax; India; Refund Status; Bank Validation; Tax Filing
+alt: Four-stage ITR refund fix covering status check, e-verification, bank validation and reissue request
+badge: ITR REFUND FIX
+t1: Fix ITR Refund Not
+t2: Received in India
+s1: Check status, confirm e-verification, validate your bank account and request a
+s2: reissue.
+card: Status|Return verified|Processed|Refund issued|Failure reason
+card: Bank|Account validated|PAN linked|Name matches|IFSC correct
+card: Reissue|Portal request|Updated account|Wait period|Support channel
+dt: Trace a Missing Refund
+dsub: Check processing status, verify the return, validate the bank account and request a reissue if it failed
+step: 1. Status|Check return and refund|status on the portal|Track
+step: 2. Verify|Confirm e-verification and|processing|Done
+step: 3. Bank|Validate and link the refund|account|Account
+step: 4. Reissue|Request a refund reissue|if it failed|Resolve
+take: Most missing refunds trace to an unverified return, a bank account that is not validated or an outstanding demand, and the portal status tells you which.
+desc: A missing income tax refund is stressful, but the cause is usually findable on the portal. This guide explains how to check the status of your return and refund, how to confirm that the return was e-verified and processed, why refunds fail because of an unvalidated bank account, PAN and name mismatch or a wrong account number, how outstanding demands and adjustments can reduce or hold a refund, how to update bank details and request a refund reissue, expected timelines, and how to avoid fake refund messages. Rules and timelines change, so confirm each step on the official income tax portal.
+exc: Why has your ITR refund not arrived? This article explains status checks, e-verification, processing, bank validation, PAN and name mismatch, demands and adjustments, reissue requests, timelines and scam warnings. Confirm all steps on the official portal.
+---
+**If your ITR refund has not arrived,** log in to the **official income tax portal** and check the **return status**, confirm it was **e-verified and processed**, read any **intimation** for **demand or adjustment**, make sure the **bank account is validated and linked to your PAN** with the **correct name and IFSC**, and, if the refund **failed**, **request a reissue** after updating the account. **Never click refund links in messages**. **Confirm current steps on the official portal.**
+## Common Reasons
+| Reason | Fix |
+| Not e-verified | Verify the return |
+| Account not validated | Validate bank account |
+| Demand or adjustment | Respond to notice |
+| Wrong details | Update and reissue |
+## Check Status
+Use the portal only. See [[how-to:how-to-e-verify-income-tax-return-itr-aadhaar-otp-net-banking-evc-not-working-fix|e-verification fixes]].
+!fig Track, verify, bank and reissue.
+## Avoid Scams
+See [[social:fake-customer-care-number-scam-india|fake helpline scams]].
+## Tax Tools
+See [[apps:best-free-income-tax-calculator-itr-apps-india|tax calculator and ITR apps]].
+## Quick Checklist
+Check status, verify, validate the bank, respond to notices and reissue.
+???
+How long does an ITR refund take? :: It varies, so check the portal for your status.
+Why did my refund fail? :: Often because of bank account or name mismatch.
+How do I request a reissue? :: Through the refund reissue option on the portal after updating bank details.
+Can an old demand reduce my refund? :: Yes, adjustments can apply.
+Should I pay someone to get my refund? :: No, be wary of agents who promise quick refunds.
+Is this tax advice? :: No, confirm with the portal or a professional.

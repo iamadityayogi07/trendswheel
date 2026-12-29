@@ -1,0 +1,197 @@
+=== social/discord-screen-share-black-screen-fix
+title: Discord Screen Share Black Screen or No Audio: Fix Hardware Acceleration, Game Capture, Permissions and Browser Sharing on Windows and Mac
+mt: Discord Screen Share Black Screen or No Audio: Fix Guide
+md: Discord screen share black screen or no sound? Fix hardware acceleration, admin rights, capture mode, Mac permissions, drivers and audio settings step by step.
+kw: discord screen share black screen, discord screen share no audio, discord stream black screen, discord go live not working, discord hardware acceleration, discord screen share mac permission
+tags: Discord; Screen Share; Black Screen; Audio; Windows; Mac
+alt: Four-stage Discord screen share fix covering hardware acceleration, permissions, capture mode and audio
+badge: SCREEN SHARE FIX
+t1: Discord Screen Share
+t2: Black Screen Fix
+s1: Turn off hardware acceleration, grant permissions, change capture mode and fix
+s2: audio.
+card: Video|Hardware acceleration|Run as admin|Window or screen|Update drivers
+card: Mac|Screen Recording|Privacy settings|Restart app|Audio driver
+card: Audio|Game audio|Device choice|Volume mixer|Browser option
+dt: Fix a Black Screen Share
+dsub: Change acceleration, permissions and capture mode, then check the audio source
+step: 1. Disable|Turn off hardware|acceleration in Discord|App setting
+step: 2. Permit|Run as admin or grant|screen recording|Permissions
+step: 3. Capture|Share the full screen|instead of a window|Mode
+step: 4. Audio|Pick the right device and|check the mixer|Sound
+take: A black Discord screen share usually comes from hardware acceleration, missing permissions or a capture mode that the game does not allow.
+desc: Sharing your screen on Discord with friends, classmates or a team should be simple, so a black screen or missing game audio is frustrating. This guide explains why Discord shows a black picture, including hardware acceleration conflicts, protected video, missing administrator rights, wrong capture mode, graphics driver problems, Mac screen recording permission and browser limits. You will also fix silent shares with audio device settings, the Windows volume mixer, push to talk issues and the lack of system audio on some platforms. Numbered steps include menu paths and a quick test routine.
+exc: Why does Discord screen share show a black screen or no sound? This article explains hardware acceleration, administrator rights, capture modes, driver updates, Mac permissions, protected content, audio devices and mixer settings, with a routine to test the stream before a call.
+---
+**When Discord screen share shows a black screen,** the common fixes are to **turn off hardware acceleration** in **User Settings, Advanced**, **run Discord as administrator** on Windows, share the **entire screen** instead of a single window, **update graphics drivers** and, on a Mac, allow **Screen Recording** in **System Settings, Privacy and Security**. For **no sound**, check the **audio device**, the **volume mixer** and the **share audio** option, then restart Discord and test again.
+## Common Causes
+| Cause | Result |
+| Hardware acceleration | Black or frozen picture |
+| No admin rights | Game window not captured |
+| Mac permission off | Black or blank share |
+| Protected video | Blocked by design |
+## Quick Fixes First
+Turn off acceleration and restart. See [[social:discord-wont-open-update-failed-stuck-on-starting|startup and cache fixes]].
+!fig Disable, permit, capture and audio.
+## Capture Modes
+Entire screen works when window capture fails. See [[social:discord-rtc-connecting-no-route-voice-fix|voice connection fixes]].
+## Audio Fixes
+See [[social:discord-voice-end-to-end-encryption-dave-protocol|voice privacy features]].
+## Safety
+See [[social:discord-token-stealers-qr-login-scams|account safety]].
+## Quick Checklist
+Disable acceleration, grant permissions, share the full screen and verify audio.
+???
+Why is my Discord screen share black? :: Hardware acceleration, missing permissions or a game that blocks capture are the usual causes.
+Does Discord share audio from the whole computer? :: It can share game or app audio on supported systems, and Mac needs extra tools.
+Why can friends not hear my game? :: The wrong audio device or a muted mixer entry may be selected.
+Does protected video share? :: Streaming services often block capture by design.
+Should I run Discord as administrator? :: It can help when the game runs with higher rights.
+Is a browser share different? :: Yes, the browser asks which tab or window and may offer tab audio.
+
+=== social/whatsapp-stock-tip-group-sebi-fraud-india
+title: WhatsApp Stock Tip Group and SEBI Fraud in India: Fake Brokers, Guaranteed Returns, Trading App Traps and What to Do If You Lost Money
+mt: WhatsApp Stock Tip Group Fraud in India: Red Flags and Reporting
+md: WhatsApp stock tip group fraud in India explained: fake SEBI claims, guaranteed returns, fake trading apps, IPO lures, red flags and how to report losses.
+kw: whatsapp stock tip group fraud, sebi registered advisor check, fake trading app india, ipo allotment scam, guaranteed returns scam, cybercrime report investment fraud, whatsapp investment scam
+tags: WhatsApp; Investment Fraud; SEBI; India; Scams; Stock Market
+alt: Four-stage guide to WhatsApp stock tip fraud covering the lure, fake app, withdrawal block and reporting steps
+badge: INVESTMENT FRAUD
+t1: WhatsApp Stock Tip
+t2: Group Fraud in India
+s1: Verify advisers on the regulator list, avoid guaranteed returns, report losses
+s2: quickly.
+card: Lure|Free tips|Guaranteed profit|Fake experts|VIP group invite
+card: Trap|Fake trading app|Fake profits shown|More deposits asked|Withdrawal blocked
+card: Act|Check registration|Stop paying|Call helpline|File complaint
+dt: How the Stock Tip Fraud Works
+dsub: Free tips build trust, a fake app shows profits, and fees or taxes are demanded before withdrawals
+step: 1. Lure|Added to a group with|fake experts and winners|Trust built
+step: 2. App|Told to install a fake|trading app|Fake profits
+step: 3. Block|Asked for fees or tax|to withdraw funds|Money lost
+step: 4. Report|Call helpline and bank,|file a complaint|Act fast
+take: No genuine adviser guarantees returns, and any group that pushes you to a private app or asks for fees to release profit is a scam.
+desc: Investment fraud through WhatsApp stock tip groups has cost many people in India large sums. Scammers add victims to groups that look like learning communities, show fake profit screenshots, use stolen names of known firms and push a private trading app with imaginary gains, then block withdrawals unless more money is paid. This guide explains each stage, the red flags of guaranteed returns and IPO allotment promises, how to check registered advisers and brokers on the regulator website, safe ways to learn about investing, and exact steps to report losses to your bank and cybercrime channels.
+exc: How does the WhatsApp stock tip group scam work in India? This article explains the lure, fake experts, fake apps and blocked withdrawals, red flags, how to verify advisers on the regulator site, safe learning options and the steps to report losses to your bank and cybercrime authorities.
+---
+**A WhatsApp stock tip group scam** adds you to a group of **fake experts and fake winners**, promises **guaranteed or very high returns**, pushes a **private trading app or website** that shows **imaginary profits** and then demands **fees, tax or deposits** before you can withdraw. **No registered adviser guarantees returns.** Check any adviser or broker on the **official SEBI website**, use only **regulated brokers through official apps**, and if you lost money, **call your bank and the national cybercrime helpline immediately** and file a complaint on the **official portal**.
+## Red Flags
+| Sign | Why it is a warning |
+| Guaranteed returns | Markets are never guaranteed |
+| Private app link | Not an official broker app |
+| Pressure and deadlines | Stops careful thought |
+| Fees to withdraw | Classic exit trap |
+## How Victims Are Pulled In
+Friendly messages and fake classes build trust. See [[social:whatsapp-job-task-part-time-review-scams|task scam patterns]].
+!fig Lure, app, block and report.
+## Verify Before You Trust
+Check names on the official regulator list. See [[social:whatsapp-suspicious-link-check-safely|checking suspicious links]].
+## If You Lost Money
+See [[social:whatsapp-account-ban-appeal-grievance-officer|reporting and escalation]]. Confirm current helplines on the official portal.
+## Quick Checklist
+Verify, never pay to withdraw, use official apps and report quickly.
+???
+Are WhatsApp stock tip groups legal? :: Anyone giving paid advice must be registered, and many groups are unregistered or fraudulent.
+How do I check an adviser? :: Search the name on the official SEBI website list of registered intermediaries.
+Can returns be guaranteed? :: No, legitimate advisers cannot guarantee returns.
+What if I already paid? :: Call your bank and the cybercrime helpline at once and file a complaint.
+Is an IPO allotment promise real? :: Allotment is decided by the process, so promises of guaranteed allotment are a red flag.
+Will I get my money back? :: Recovery is not certain, but fast reporting improves the chance of freezing funds.
+
+=== social/x-twitter-lists-mute-words-filters-guide
+title: X Lists, Mute Words and Filters Guide: Build a Calm Timeline With Private Lists, Muted Keywords, Notification Filters and Quality Controls
+mt: X Lists, Mute Words and Filters: Build a Calmer Timeline
+md: X lists, muted words and filters explained: create private lists, mute keywords and accounts, tune notification filters and cut noise on any device.
+kw: x twitter lists, x mute words, twitter notification filters, x private list, mute keyword twitter, x timeline calm, x quality filter
+tags: X; Twitter; Lists; Mute Words; Filters; Timeline
+alt: Four-stage X timeline guide covering lists, mute words, notification filters and review
+badge: X TIMELINE CONTROL
+t1: X Lists, Mute Words
+t2: and Filters Guide
+s1: Use private lists, muted words and filters to follow what matters and
+s2: skip noise.
+card: Lists|Public or private|Add accounts|Pin to tabs|Follow by topic
+card: Mute|Words and phrases|Accounts|Hashtags|Duration choices
+card: Filter|Quality filter|Notification limits|Unverified options|Replies control
+dt: Build a Calm Timeline
+dsub: Group accounts into lists, mute noise and tune notifications so important posts stand out
+step: 1. List|Create private lists by|topic or person|Curated
+step: 2. Mute|Add words, phrases and|accounts you skip|Less noise
+step: 3. Filter|Set notification and|reply filters|Fewer pings
+step: 4. Review|Check lists and mutes|every month|Maintain
+take: Lists show what you want, mutes hide what you do not, and filters keep notifications under control, so the timeline serves you.
+desc: A busy X timeline can bury the accounts you care about under trends, repeated arguments and spoilers. This guide explains how to create public and private lists, add or remove members, pin lists as tabs, and use them for news, work and learning without following everyone. You will learn how to mute words, phrases, hashtags and accounts, choose how long a mute lasts, set notification filters, control who can reply, and review settings regularly. Steps cover Android, iPhone and web, with tips for creators and professionals.
+exc: How do you calm a busy X timeline? This article explains public and private lists, adding members, pinning lists, muting words and accounts, notification filters, reply controls, privacy points and a monthly review routine for Android, iPhone and web.
+---
+**X lists** let you **group accounts** into a **curated timeline**, **mute words** hide **keywords, phrases, hashtags and accounts** you do not want to see, and **notification filters** reduce pings. Create a **private list** from **Lists, New list**, add members, **pin it as a tab**, then open **Settings, Privacy and safety, Mute and block, Muted words** to add terms and choose **duration**. Review these controls every month to keep your **timeline calm** and useful.
+## Lists at a Glance
+| Feature | Use |
+| Private list | Follow people quietly |
+| Public list | Share a curated group |
+| Muted words | Hide spoilers and noise |
+| Notification filters | Limit who can alert you |
+## Create a List
+Open Lists from the menu and choose New list. See [[social:x-twitter-notifications-not-working-delayed-push|notification fixes]].
+!fig List, mute, filter and review.
+## Mute Words and Accounts
+See [[social:x-twitter-search-suggestion-ban-reply-deboosting|visibility and reply limits]].
+## Privacy and Safety
+See [[social:x-twitter-bookmarks-likes-list-visibility-analytics|what others can see]].
+## Quick Checklist
+Create two lists, mute five noisy terms and review monthly.
+???
+Can others see my private list? :: No, private lists are visible only to you.
+Do people know when I add them to a list? :: Public lists notify members, while private lists do not.
+How long can a mute last? :: You can choose a duration such as 24 hours, 7 days, 30 days or forever.
+Do muted words hide replies? :: You can choose whether to mute from the timeline, notifications or both.
+Can I pin a list? :: Yes, pinned lists appear as tabs on your home screen.
+Does muting alert the person? :: No, muted accounts are not told.
+
+=== social/threads-topics-tags-reach-guide
+title: Threads Topics and Tags Guide: How to Use One Topic Tag Per Post, Find Communities and Grow Reach Without Hashtag Stuffing
+mt: Threads Topics and Tags Guide: Use One Tag to Grow Reach
+md: Threads topics and tags guide: how the single topic tag works, how to pick topics, write better first lines, find communities and avoid spammy posting habits.
+kw: threads topics tags, threads topic tag how to use, threads hashtags, threads reach growth, threads communities, threads search topics, threads post tips
+tags: Threads; Topics; Tags; Reach; Growth; Social Media
+alt: Four-stage Threads topic guide covering choosing a topic, writing a hook, adding the tag and reviewing results
+badge: THREADS TOPICS
+t1: Threads Topics
+t2: and Tags Guide
+s1: Pick one clear topic tag, write a strong first line and learn from which posts
+s2: travel.
+card: Tag|One per post|Clickable topic|Plain phrase|No stuffing
+card: Hook|First line matters|Clear point|Short post|Ask a question
+card: Learn|Check insights|Reply to others|Join topics|Repeat winners
+dt: Use Topics to Reach New People
+dsub: Choose one clear topic tag, write a strong opening and watch which posts earn replies
+step: 1. Choose|Pick one plain topic|that fits the post|Single tag
+step: 2. Hook|Open with a clear first|line or question|Attention
+step: 3. Engage|Reply to others in the|same topic|Community
+step: 4. Review|Check insights and repeat|what works|Learn
+take: On Threads, a single well chosen topic tag helps people find your post, and replies and useful writing matter more than adding many tags.
+desc: Threads uses topic tags in a different way from the hashtags on older networks, and many users add them wrongly or ignore them. This guide explains how a post can carry one clickable topic, how to pick a plain phrase that people search, where to add it, how topics help discovery, how to find communities and replies, and how to write short posts with a clear first line. It also covers common mistakes such as stuffing, using unrelated topics and ignoring replies, and shows how to check insights and refine your routine.
+exc: How do topics and tags work on Threads? This article explains the single topic tag, choosing plain phrases, adding them to posts, finding communities, writing better first lines, replying to others, reading insights and avoiding spammy habits that limit reach.
+---
+**On Threads, a post can carry one topic tag,** a **clickable phrase** that places it in a **topic feed** where people can find it. Choose a **plain, specific phrase**, add it to the post with the **hash symbol** or the topic option, write a **clear first line**, and **reply to others** in the same topic. **Stuffing many tags** does not help. Check **insights** to see which topics and formats bring **views and replies**, then repeat what works.
+## How Topics Differ From Hashtags
+| Point | Threads topic |
+| Number per post | One |
+| Style | Plain words with spaces |
+| Purpose | Discovery and community |
+| Best habit | Specific and relevant |
+## Choose the Topic
+Pick a phrase people search. See [[social:instagram-hashtags-keywords-seo-captions|keyword habits on Instagram]].
+!fig Choose, hook, engage and review.
+## Write the Post
+Short posts with a clear first line perform best. See [[social:threads-posts-not-showing-low-reach-views-followers|low reach causes]].
+## Privacy
+See [[social:threads-fediverse-activitypub-federation-privacy|fediverse privacy points]].
+## Quick Checklist
+One tag, a strong opening, helpful replies and a weekly review.
+???
+How many topics can a Threads post have? :: One topic tag per post.
+Do topic tags need a hash symbol? :: They can be added with the hash symbol, and Threads turns the phrase into a clickable topic.
+Do topics increase reach? :: They can help people find posts, but writing quality and replies matter.
+Can I follow a topic? :: Topic feeds can be browsed and searched in the app.
+Should I use trending topics? :: Only if they truly fit your post.
+Can topics be spammy? :: Yes, unrelated topics can lower trust and reach.

@@ -1,0 +1,195 @@
+=== apps/best-free-notification-history-apps-android
+title: Best Free Notification History Apps for Android: Recover Deleted Notifications, Read Dismissed Alerts and Log Messages Without Leaking Privacy
+mt: Best Free Notification History Apps for Android: Recover Alerts
+md: Best free notification history apps for Android: recover dismissed alerts, read message previews, set filters and protect privacy with local storage.
+kw: notification history android, recover deleted notifications, notification log app, read dismissed notifications, notification access permission, deleted whatsapp message preview, notification history settings
+tags: Notifications; Android; Privacy; Notification Log; Apps; Permissions
+alt: Four-stage guide to notification history covering built in log, app choice, access permission and privacy review
+badge: NOTIFICATION LOG
+t1: Notification History
+t2: Apps for Android
+s1: Turn on the built in log or add an app, grant access carefully and review what
+s2: it stores.
+card: Built in|Settings log|Recent 24 hours|No app needed|Android 11 plus
+card: Apps|Long history|Filters by app|Search text|Export options
+card: Privacy|Notification access|Local storage|Delete logs|Trust the source
+dt: Get Back a Dismissed Notification
+dsub: Use the built in history first, then add a trusted app with local storage if you need more
+step: 1. Built in|Turn on notification|history in settings|Android log
+step: 2. App|Choose a trusted app|for longer history|Extra features
+step: 3. Access|Grant notification access|only to it|Permission
+step: 4. Review|Check storage and clear|logs often|Privacy
+take: Android can keep a short notification history itself, and a trusted local app can extend it, but access to notifications is sensitive and should be limited.
+desc: Swiping away a notification by mistake can hide an important code, address or message preview. This guide explains how notification history works on Android, how to turn on the built in log, which free apps keep longer history with search and filters, what the notification access permission allows, why deleted message previews sometimes appear and the limits of that trick, how to store logs locally, how to filter noisy apps, how to delete logs, and which risks to avoid such as unknown apps asking for notification access. Steps are included for common phones.
+exc: How do you read a notification you dismissed? This article explains Android's built in notification history, free apps that keep longer logs, the notification access permission, deleted message previews and their limits, filters, local storage, deleting logs and privacy risks to avoid.
+---
+**To recover a dismissed notification on Android,** open **Settings, Notifications, Notification history**, turn it **on** and check the list. The built in log shows **recent notifications for about 24 hours** after it is enabled. For **longer history, search and filters**, install a **trusted notification history app** and grant **Notification access** only to it. Keep logs **on the device**, **exclude sensitive apps**, **clear history regularly** and never give access to **unknown apps**.
+## Built In Versus Apps
+| Option | Good for |
+| Built in history | Quick recovery, no extra app |
+| Third party app | Longer history and search |
+| Export | Keeping a record |
+| Clear logs | Privacy |
+## Turn On the Log
+Path names vary by maker. See [[how-to:how-to-manage-android-notification-channels-priority-dnd-bypass|notification channels and priorities]].
+!fig Built in, app, access and review.
+## Permission Risks
+Notification access shows message text. See [[how-to:how-to-detect-hidden-spy-apps-parental-trackers-android|spy app checks]].
+## Missing Alerts
+See [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-fix|delayed notification fixes]].
+## Quick Checklist
+Turn on history, limit access, filter apps and clear logs.
+???
+How do I see old notifications on Android? :: Turn on Notification history in settings and open the list.
+How long does the log keep them? :: The built in log keeps roughly the last day.
+Can an app read deleted WhatsApp messages? :: It may show preview text that arrived before deletion, but not messages you never received as notifications.
+Is notification access safe? :: Only for trusted apps, since it can read message content.
+Can I export the log? :: Some apps allow it.
+How do I stop logging an app? :: Exclude it in the app or turn off its notifications.
+
+=== apps/best-free-old-photo-scanner-apps
+title: Best Free Old Photo Scanner Apps: Digitise Prints Without Glare, Fix Colours, Straighten Edges and Organise Family Albums Safely
+mt: Best Free Old Photo Scanner Apps: Digitise Family Prints
+md: Best free old photo scanner apps: digitise prints without glare, fix colours and edges, restore faded pictures, add dates and back up family albums safely.
+kw: old photo scanner app, digitize old photos, photo scan without glare, restore faded photos, scan family albums, photo scanning tips, organize old photos
+tags: Photo Scanner; Digitising; Family Photos; Restoration; Backup; Apps
+alt: Four-stage guide to scanning old photos covering preparation, scanning without glare, colour fixes and backups
+badge: PHOTO SCANNING
+t1: Best Free Old Photo
+t2: Scanner Apps
+s1: Clean the prints, scan without glare, fix colours and back up with names and
+s2: dates.
+card: Prepare|Clean prints|Flat surface|Soft light|No sun glare
+card: Scan|Phone scanner apps|Flatbed option|Edge detect|High resolution
+card: Keep|Name and date|Fix colour|Backup copies|Private storage
+dt: Digitise Old Prints Properly
+dsub: Clean the print, scan evenly without glare, fix colour and edges and back up with names
+step: 1. Prepare|Dust the print and use|even indirect light|Clean
+step: 2. Scan|Use a scanner app or|flatbed at good size|Capture
+step: 3. Fix|Crop edges, restore colour|and contrast|Restore
+step: 4. Keep|Name, date and back up|in two places|Safe
+take: Even phone scanning can preserve old prints well if the light is even, the print is flat and every file is named and backed up twice.
+desc: Old family photos fade, stick together and get lost, so digitising them is one of the most valuable small projects you can do. This guide compares free old photo scanner apps and methods, explains how to avoid glare and shadows, how to scan with a phone or a flatbed scanner, what resolution to use, how to straighten and crop, how to restore faded colour, how to handle fragile or stuck prints, how to add names and dates, how to organise albums, how to back up safely and keep private images secure, and a plan to finish a whole box.
+exc: How do you digitise old photos well? This article compares phone scanner apps and flatbed scanners, explains glare control, resolution, cropping, colour restoration, fragile prints, naming and dating, organising, backups and privacy, with a plan to finish a whole box of prints.
+---
+**To digitise old photos,** **dust the print**, place it **flat in even indirect light**, scan with a **photo scanner app or a flatbed scanner at a good resolution**, **crop and straighten**, **fix colour and contrast** gently and **name each file with a date and people**. **Avoid glare** from windows and flash, handle **fragile prints** carefully and **back up in two places**, keeping **private family photos** out of unknown online services.
+## Phone Versus Flatbed
+| Method | Strength |
+| Phone scanner app | Fast and portable |
+| Flatbed scanner | Best quality and even light |
+| Photo lab | For large or fragile sets |
+| Slide scanner | For film and slides |
+## Prepare Prints
+Clean gently and avoid glue or tape. See [[how-to:how-to-archive-family-old-hdd-cd-dvd-photos-bitrot-checksums-par2|archiving family photos long term]].
+!fig Prepare, scan, fix and keep.
+## Scan and Fix
+See [[apps:best-document-scanner-apps-android-camscanner-alternatives|document scanner apps]].
+## Organise and Back Up
+See [[apps:best-open-source-photo-organizer-dam-apps-digikam-immich-ente|photo organiser apps]].
+## Quick Checklist
+Even light, flat print, good resolution, names and two backups.
+???
+What resolution should I scan old photos at? :: Around 600 dpi for small prints and at least 300 dpi for larger ones.
+Can a phone scan photos well? :: Yes, with even light and a steady hand.
+How do I avoid glare? :: Use indirect daylight and avoid flash and shiny surfaces.
+Can I fix faded colours? :: Often, with auto colour and contrast tools.
+How should I name files? :: Use year, event and names, such as 1984 wedding Ravi and Mina.
+Should I upload family photos online? :: Use trusted private storage and avoid unknown free services.
+
+=== apps/best-free-train-pnr-live-status-apps-india
+title: Best Free Train PNR Status and Live Running Status Apps in India: Check Seat Confirmation, Delays, Platform and Official Alternatives
+mt: Best Free Train PNR and Live Status Apps in India Compared
+md: Best free train PNR and live running status apps in India: check seat status, delays, platform and coach position, with tips on official sources.
+kw: train pnr status app india, live train running status, irctc alternatives, train delay app, coach position app, confirmation chance waitlist, indian railways app
+tags: Indian Railways; PNR Status; Live Train Status; Travel Apps; India; IRCTC
+alt: Four-stage guide to checking train status covering PNR, live running status, platform and official source checks
+badge: TRAIN STATUS APPS
+t1: Train PNR and Live
+t2: Status Apps in India
+s1: Check the PNR, follow live status, confirm platform details and verify with
+s2: official sources.
+card: PNR|Booking status|Waitlist moves|Chart prepared|Seat and coach
+card: Live|Running status|Delay estimates|Station alerts|Offline caching
+card: Verify|Official channels|Platform boards|Helpline numbers|Avoid fake apps
+dt: Track Your Train Without Stress
+dsub: Check PNR, follow live status, confirm platform and coach details and verify with official sources
+step: 1. PNR|Enter the 10 digit PNR|to see status|Booking
+step: 2. Live|Follow running status|and delay|Train position
+step: 3. Station|Check platform, coach|position and alerts|Arrival
+step: 4. Verify|Confirm key details on|official sources|Safe
+take: Free apps make train tracking easy, but always confirm critical details such as platform and chart status on official Indian Railways sources.
+desc: Millions of travellers in India check PNR status and live train running information every day, and many free apps offer these features alongside ads and extra services. This guide explains how PNR status, waitlist movement and chart preparation work, how live running status is estimated, how to read delay information and station alerts, how coach position and platform details are found, how to use offline features in poor network areas, which privacy and scam risks to avoid, how fake booking apps cheat travellers, and how to verify important details with official channels. Details change, so confirm on official portals.
+exc: How do you check train PNR and live status in India? This article explains PNR status and waitlist movement, chart preparation, live running status and delays, coach position and platform, offline use, scam apps and privacy, with steps to verify on official Indian Railways sources.
+---
+**To check a train in India,** enter the **10 digit PNR** in an app or on the **official Indian Railways site** to see **booking status, coach and seat**, and follow **live running status** for **delays and expected arrival**. Check **chart preparation** for waitlisted tickets, look at **platform and coach position** near the time and **verify critical details on official sources**. Avoid **fake booking apps**, never share **OTPs or card details**, and **confirm everything on the official portal or helpline**.
+## What to Check
+| Item | Why it matters |
+| PNR status | Confirmed, RAC or waitlist |
+| Chart prepared | Final seat allocation |
+| Live status | Delay and position |
+| Platform and coach | Easy boarding |
+## Read PNR Correctly
+Waitlist numbers can change until the chart. See [[how-to:fix-wifi-keeps-disconnecting-windows-11|connection fixes for travel laptops]].
+!fig PNR, live, station and verify.
+## Offline Use
+Poor network is common. See [[apps:free-offline-gps-navigation-apps-no-mobile-data|offline map apps]].
+## Stay Safe
+See [[social:whatsapp-suspicious-link-check-safely|checking suspicious links]].
+## Quick Checklist
+Check PNR, follow live status and confirm on the official portal.
+???
+What is a PNR number? :: A 10 digit passenger name record that identifies your booking.
+When is the chart prepared? :: Shortly before departure, so check the official rules for timing.
+Is live running status exact? :: It is an estimate based on reported positions and can change.
+Can I trust any train app? :: Use well known apps, and verify key details on official sources.
+Why does my waitlist not move? :: Cancellations decide movement.
+Are booking apps safe? :: Book only on the official portal or app and avoid links from strangers.
+
+=== apps/best-free-ev-charging-finder-apps-india
+title: Best Free EV Charging Station Finder Apps in India: Compare Charger Maps, Connector Types, Live Availability and Payment Safety
+mt: Best Free EV Charging Finder Apps in India: Maps and Payments
+md: Best free EV charging station finder apps in India: compare charger maps, connector types, live availability, route planning and payment safety before travel.
+kw: ev charging app india, charging station finder, ev charger map, ccs2 charger india, ev route planner, charging app payment, ev charging etiquette
+tags: EV Charging; India; Charger Maps; Route Planning; Electric Vehicles; Apps
+alt: Four-stage guide to EV charging apps covering connector match, live availability, route planning and payment checks
+badge: EV CHARGING APPS
+t1: EV Charging Finder
+t2: Apps in India
+s1: Match your connector, check live availability, plan the route and pay on
+s2: trusted apps.
+card: Match|Connector type|Charging speed|Vehicle support|Adapters
+card: Check|Live status|Recent reviews|Working hours|Backup chargers
+card: Pay|App wallets|UPI or card|Receipts|Support number
+dt: Find a Charger You Can Actually Use
+dsub: Match the connector, check live availability and reviews, plan a backup and pay safely
+step: 1. Match|Know your connector|and speed needs|Compatible
+step: 2. Check|Read live status and|recent reviews|Working
+step: 3. Plan|Keep a backup charger|and buffer charge|Route
+step: 4. Pay|Pay in trusted apps and|keep receipts|Safe
+take: A good charging trip starts with the right connector, live status checks and a backup plan, since chargers can be busy or offline.
+desc: Electric vehicle owners in India often discover that charger maps show stations that are offline, busy or incompatible with their car. This guide compares free EV charging finder apps and network apps, explains connector types such as CCS2, Type 2, CHAdeMO and Bharat standards, charging speeds, how live availability and user reviews help, how to plan a route with buffer charge, how to prepare for slow or broken chargers, what payment methods work, how to avoid fake apps and overcharging, and basic charging etiquette. Details change, so check current network information.
+exc: How do you find reliable EV chargers in India? This article compares charger finder apps, explains connector types and speeds, live status and reviews, route planning with buffer, backup plans, payments, scams and etiquette, with a checklist for city trips and highway journeys.
+---
+**For EV charging in India,** pick a **free charger finder or network app**, check that the **connector matches your car**, such as **CCS2 for most newer cars**, read **live status and recent reviews**, plan routes with a **buffer of at least 20 percent charge** and a **backup charger**, and **pay only inside trusted apps** with **receipts**. Chargers can be **offline, busy or slow**, so call the helpline when unsure, and confirm **current network details** before travelling.
+## Connector and Speed Basics
+| Item | Meaning |
+| CCS2 | Common fast connector on newer cars |
+| Type 2 | AC charging connector |
+| CHAdeMO | Older fast standard |
+| kW rating | Charging speed limit |
+## Match Your Car
+Check the manual or charge port. See [[tech:fast-charging-standards-usb-pd-pps-supervooc-hypercharge-explained|how fast charging standards work]].
+!fig Match, check, plan and pay.
+## Plan the Route
+See [[apps:best-offline-navigation-dashcam-obd2-car-diagnostic-apps-torque-car-scanner|navigation and car apps]].
+## Pay Safely
+See [[social:fake-customer-care-number-scam-india|fake helpline scams]].
+## Quick Checklist
+Match the connector, check live status, keep a buffer and a backup.
+???
+Which connector does my EV use? :: Check the charge port and manual, since many newer cars use CCS2.
+Why is a charger on the map not working? :: It may be offline, under repair or busy, so check live status.
+How much battery should I keep in reserve? :: Many drivers plan to arrive with at least 15 to 20 percent.
+Can I use any app to pay? :: Use the network's official app or accepted methods.
+Is home charging cheaper? :: Often, but check your tariff.
+What if a charger fails? :: Call the helpline on the charger and move to a backup.

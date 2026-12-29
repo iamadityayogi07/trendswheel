@@ -1,0 +1,202 @@
+=== tech/service-workers-pwa-caching-explained
+title: Service Workers Explained: Lifecycle, Fetch Interception, Cache Storage Strategies, Offline PWAs, Push Notifications and Update Pitfalls
+mt: Service Workers Explained: Lifecycle, Caching and Offline PWAs
+md: Service workers explained: install, activate and fetch events, cache first and stale while revalidate, offline PWAs, updates, scope rules and debugging.
+kw: service workers explained, pwa offline caching, service worker lifecycle, cache storage api, stale while revalidate, workbox strategies, service worker update problems
+tags: Service Workers; PWA; Caching; Offline Web; JavaScript; Web Performance
+alt: Four-stage diagram of a service worker showing registration, install with precaching, fetch interception and a cache first response
+badge: SERVICE WORKERS
+t1: Service Workers
+t2: Caching and Offline
+s1: A background script intercepts requests and answers from cache or network
+s2: by rule.
+card: Lifecycle|Register and install|Waiting then active|Skip waiting option|Per scope control
+card: Strategies|Cache first|Network first|Stale while revalidate|Choose per route
+card: Risks|Stale content|Update confusion|Storage limits|HTTPS only
+dt: How a Service Worker Serves Pages
+dsub: It installs and precaches files, then intercepts fetches and answers from cache or network by strategy
+step: 1. Register|Page registers a worker|script for a scope|HTTPS required
+step: 2. Install|Worker precaches the|app shell files|Cache filled
+step: 3. Intercept|Fetch events pass through|the worker|Strategy chosen
+step: 4. Update|New version waits, then|takes control safely|No broken tabs
+take: Service workers give websites app like offline behaviour, and the real work is choosing caching strategies and update rules carefully.
+desc: Service workers let a website work offline, load instantly on repeat visits and receive push messages, but they also cause some of the most confusing bugs on the web. This guide explains the registration and lifecycle, scope and HTTPS rules, what the install, activate and fetch events do, how the Cache Storage API works, which strategies fit which content, how updates reach users, how Workbox helps, how push and background sync fit in, how to debug with browser tools, and mistakes that leave users stuck on old versions.
+exc: Why does my site keep showing old content after a deploy? This article explains the service worker lifecycle, scope and HTTPS rules, install and fetch events, Cache Storage, strategies such as cache first and stale while revalidate, safe updates, Workbox, push and background sync and debugging tools, with a checklist for avoiding stuck versions.
+---
+A **service worker** is a **JavaScript file that runs in the background** of a browser, sits between a web page and the network and handles **fetch events**, so a site can **work offline** and load fast. It follows a **lifecycle** of **register, install, wait and activate**, stores files with the **Cache Storage API** and answers requests using strategies such as **cache first, network first and stale while revalidate**. It needs **HTTPS** and controls only pages inside its **scope**. Bad **update handling** and caching mistakes are the usual cause of **stale or stuck sites**.
+## Lifecycle Stages
+| Stage | What happens |
+| Register | Page asks the browser to install a worker |
+| Install | Worker precaches files |
+| Waiting | New worker waits for old tabs to close |
+| Activate | Worker takes control and cleans old caches |
+## Scope and Security
+Workers need HTTPS and control a path. See [[tech:cors-explained-preflight-requests-access-control|CORS and cross origin rules]].
+!fig Register, install, intercept and update.
+## Caching Strategies
+Match the strategy to the content. See [[tech:http-caching-headers-cache-control-etag-stale-wh|HTTP caching headers]].
+## Updates
+Plan how new versions replace old ones. See [[tech:cdn-edge-caching-origin-shield-cache-keys-explained|CDN edge caching]].
+## Push and Background Sync
+See [[tech:websockets-vs-server-sent-events-vs-long-polling|real time delivery options]].
+## Quick Checklist
+Version caches, handle updates and test offline behaviour on real devices.
+???
+What is a service worker? :: A script that runs in the browser background and can intercept network requests, cache responses and receive push messages.
+Why does a service worker need HTTPS? :: Because it can intercept traffic, so browsers allow it only on secure origins, with localhost as an exception for development.
+What is stale while revalidate? :: A strategy that returns the cached copy immediately and updates the cache from the network in the background.
+Why do users see old versions? :: The new worker may be waiting until old tabs close, or the cached files were not versioned.
+Can service workers run forever? :: No, the browser starts and stops them as needed, so state should not be kept in memory.
+What is Workbox? :: A library of tools and strategies that simplifies service worker caching.
+
+=== tech/core-web-vitals-lcp-inp-cls-explained
+title: Core Web Vitals Explained: LCP, INP and CLS, Field Data vs Lab Data, How Google Measures Them and Practical Fixes for Slow Pages
+mt: Core Web Vitals Explained: LCP, INP and CLS With Practical Fixes
+md: Core Web Vitals explained: LCP, INP and CLS thresholds, field versus lab data, CrUX, Lighthouse, causes of slow pages and fixes for images and scripts.
+kw: core web vitals explained, lcp inp cls, largest contentful paint, interaction to next paint, cumulative layout shift, crux field data, improve core web vitals
+tags: Core Web Vitals; LCP; INP; CLS; Web Performance; SEO
+alt: Four-stage diagram of Core Web Vitals showing loading measured by LCP, interaction by INP, layout stability by CLS and field data collection
+badge: CORE WEB VITALS
+t1: Core Web Vitals
+t2: LCP, INP and CLS
+s1: Loading, responsiveness and visual stability are measured on real users and
+s2: scored.
+card: LCP|Loading speed|Largest element|Good under 2.5 s|Fix images and servers
+card: INP|Responsiveness|Slowest interactions|Good under 200 ms|Fix long tasks
+card: CLS|Layout shift|Unexpected movement|Good under 0.1|Reserve space
+dt: What Core Web Vitals Measure
+dsub: Three metrics score loading, interaction delay and layout stability using data from real visitors
+step: 1. Load|LCP times the largest|visible element|Under 2.5 s
+step: 2. Interact|INP tracks delay after|taps and clicks|Under 200 ms
+step: 3. Stable|CLS adds up unexpected|layout shifts|Under 0.1
+step: 4. Judge|75th percentile of field|data decides pass|Real users
+take: Core Web Vitals reward pages that load their main content fast, respond quickly and stay still, and they are judged on real user data.
+desc: Core Web Vitals are Google's measures of real world page experience, and they influence both user satisfaction and search visibility. This guide explains Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift, what counts as good, how the Chrome User Experience Report gathers field data, how it differs from Lighthouse lab tests, how to read PageSpeed Insights and Search Console reports, the usual causes of slow loading, long tasks and shifting layouts, and a prioritised list of fixes for images, fonts, scripts, ads and servers.
+exc: Why does Lighthouse say 95 while Search Console says poor? This article explains LCP, INP and CLS, thresholds, field data from CrUX versus lab tests, how to read PageSpeed Insights and Search Console, the main causes of slow pages and a prioritised list of fixes for images, fonts, scripts, ads, caching and servers.
+---
+**Core Web Vitals** are three metrics of page experience: **LCP, Largest Contentful Paint**, which measures **loading** and should be **under 2.5 seconds**, **INP, Interaction to Next Paint**, which measures **responsiveness** and should be **under 200 milliseconds**, and **CLS, Cumulative Layout Shift**, which measures **visual stability** and should be **under 0.1**. Google judges them on **field data from real Chrome users** at the **75th percentile**, available in **CrUX, PageSpeed Insights and Search Console**. **Lab tools** such as Lighthouse help you find and fix the causes.
+## The Three Metrics
+| Metric | Good | Measures |
+| LCP | Under 2.5 s | When the main content appears |
+| INP | Under 200 ms | How fast the page reacts to input |
+| CLS | Under 0.1 | How much the layout jumps |
+## Field Data Versus Lab Data
+Real users differ from test machines. See [[tech:cheapest-way-to-host-blog-in-india-2026|hosting choices for speed]].
+!fig Load, interact, stable and judge.
+## Fixing LCP
+Optimise the main image and server response. See [[tech:jpeg-webp-avif-image-compression-chroma-subsampl|image formats]].
+## Fixing INP
+Break up long tasks. See [[tech:event-loop-async-await-explained|the event loop]].
+## Fixing CLS
+Reserve space for images, ads and fonts. See [[tech:critical-rendering-path-browser-render-pipeline-|the rendering pipeline]].
+## Quick Checklist
+Check field data first, fix the worst template and recheck after twenty eight days.
+???
+What are Core Web Vitals? :: Three metrics, LCP, INP and CLS, that measure loading, responsiveness and visual stability for real users.
+What is a good LCP? :: Under 2.5 seconds at the 75th percentile of page loads.
+What replaced FID? :: INP, Interaction to Next Paint, which looks at all interactions during a visit.
+Why do field and lab results differ? :: Field data comes from real devices and networks, while lab tests use a fixed simulated setup.
+How long until improvements show in Search Console? :: Data covers a rolling twenty eight day window, so changes appear gradually.
+Do Core Web Vitals affect ranking? :: They are one of several page experience signals, and relevance still matters most.
+
+=== tech/time-series-databases-gorilla-compression-explained
+title: Time Series Databases Explained: Gorilla Compression, Downsampling, Cardinality, Retention Policies, InfluxDB, Prometheus and TimescaleDB Compared
+mt: Time Series Databases Explained: Compression, Cardinality, Retention
+md: Time series databases explained: append only writes, Gorilla compression, downsampling, retention, high cardinality, InfluxDB, Prometheus and TimescaleDB.
+kw: time series database explained, gorilla compression, high cardinality metrics, influxdb vs prometheus, timescaledb hypertable, downsampling retention, tsdb architecture
+tags: Time Series Database; Prometheus; InfluxDB; TimescaleDB; Compression; Observability
+alt: Four-stage diagram of a time series database showing timestamped writes, columnar compression, downsampling and retention deletion
+badge: TIME SERIES DATABASES
+t1: Time Series Databases
+t2: Explained Simply
+s1: Timestamped points are appended, compressed, downsampled and expired by
+s2: policy.
+card: Writes|Append only|Timestamp and value|Labels or tags|Batch ingest
+card: Storage|Compression|Delta of delta times|XOR of values|Chunks per time range
+card: Cost|Cardinality|Unique label combos|Memory and index size|Main scaling limit
+dt: Why Time Series Data Is Special
+dsub: Ordered timestamped points compress extremely well, but too many unique series overwhelm indexes
+step: 1. Ingest|Points arrive in time|order with labels|Append only
+step: 2. Compress|Delta of delta and XOR|shrink each point|Few bits each
+step: 3. Roll up|Old data is averaged into|coarser buckets|Downsampled
+step: 4. Expire|Retention policy drops|data past its age|Disk bounded
+take: Time series databases exploit ordered data to store far more for less, and the main trap is letting label cardinality grow without limit.
+desc: Metrics, sensor readings, prices and logs all arrive as values over time, and general purpose databases struggle with the volume. Time series databases are designed for it. This guide explains the data model of timestamps, values and labels, why append only writes and time partitioned chunks are fast, how Gorilla style delta of delta and XOR compression shrinks points to a few bits, how downsampling and retention control cost, what high cardinality means and why it hurts, how Prometheus, InfluxDB and TimescaleDB differ, how queries and alerts work, and how to choose and size a system.
+exc: Why not store metrics in an ordinary SQL table? This article explains the time series data model, append only writes and time partitions, Gorilla compression, downsampling and retention, high cardinality problems, differences between Prometheus, InfluxDB and TimescaleDB, query and alert patterns, sizing advice and how to choose for your project.
+---
+A **time series database** stores **timestamped values**, such as **metrics, sensor readings and prices**, in **append only, time partitioned chunks** that compress extremely well using **delta of delta timestamps and XOR encoded values** known as **Gorilla compression**. **Retention policies** delete old data and **downsampling** keeps coarser summaries. The main limit is **cardinality**, the number of **unique label combinations**, which drives **memory and index size**. **Prometheus, InfluxDB and TimescaleDB** are common choices with different trade offs.
+## The Data Model
+| Part | Example |
+| Series | CPU usage of one server |
+| Timestamp | Time of the sample |
+| Value | The measurement |
+| Labels or tags | Host, region, service |
+## Why Ordinary Tables Struggle
+Constant inserts and range scans suit special layouts. See [[tech:b-tree-vs-lsm-tree-database-storage-engines-writ|B trees versus LSM trees]].
+!fig Ingest, compress, roll up and expire.
+## Compression
+Timestamps are regular and values change little. See [[tech:columnar-storage-apache-parquet-arrow-orc-olap-v|columnar storage]].
+## Cardinality
+Each unique label set is a series. See [[tech:hash-tables-collisions-load-factor-explained|hash tables and load]].
+## Observability Use
+See [[tech:observability-logs-metrics-traces-opentelemetry-|logs, metrics and traces]].
+## Quick Checklist
+Limit labels, set retention, downsample and size for series count.
+???
+What is a time series database? :: A database optimised for timestamped data that arrives in order and is queried by time range.
+What is cardinality? :: The number of unique series, usually combinations of label values, which strongly affects memory and speed.
+What is downsampling? :: Replacing old detailed data with averages or other summaries over larger time buckets.
+How does Gorilla compression work? :: It stores timestamps as deltas of deltas and values as XOR differences, using few bits per point.
+Is Prometheus a database for long term storage? :: It stores recent data locally, and long term storage usually uses remote systems.
+When should I use TimescaleDB? :: When you want SQL and time series features on top of PostgreSQL.
+
+=== tech/graph-databases-index-free-adjacency-explained
+title: Graph Databases Explained: Property Graphs, Index-Free Adjacency, Cypher Queries, When Joins Fail in SQL and How Neo4j Compares to Relational Systems
+mt: Graph Databases Explained: Property Graphs, Cypher and Neo4j
+md: Graph databases explained: nodes, relationships, index free adjacency, Cypher queries, traversals versus SQL joins, use cases, scaling limits and when to skip.
+kw: graph database explained, neo4j cypher, index free adjacency, property graph model, graph vs relational database, graph traversal queries, knowledge graph
+tags: Graph Database; Neo4j; Cypher; Data Modeling; SQL; Knowledge Graph
+alt: Four-stage diagram of a graph database showing nodes, relationships with properties, a pointer based traversal and a Cypher pattern query
+badge: GRAPH DATABASES
+t1: Graph Databases
+t2: Explained Simply
+s1: Nodes and relationships store direct links, so traversals follow pointers not
+s2: joins.
+card: Model|Nodes and edges|Labels and types|Properties on both|Directed links
+card: Query|Cypher patterns|Match shapes|Variable depth paths|Readable syntax
+card: Engine|Index free|Direct pointers|Local traversals|Cost follows the graph
+dt: How Graph Databases Answer Questions
+dsub: A query finds start nodes, then follows stored relationships directly instead of joining tables
+step: 1. Model|Entities become nodes and|links become edges|Property graph
+step: 2. Match|Query describes a pattern|of nodes and edges|Cypher
+step: 3. Traverse|Engine follows direct|pointers between records|Index free
+step: 4. Return|Matching paths or|aggregates come back|Fast local work
+take: Graph databases shine when questions follow relationships several hops deep, and they are a poor fit for simple tabular reporting.
+desc: Social networks, fraud rings, recommendation engines and knowledge graphs all ask questions about how things connect, and relational databases handle those questions with expensive chains of joins. Graph databases store relationships directly. This guide explains nodes, relationships and properties, how index free adjacency makes traversals cost depend on the neighbourhood rather than the table size, how Cypher patterns read, when SQL recursive queries are enough, real use cases, how graphs scale and shard, how Neo4j and others differ, and when not to use one.
+exc: When is a graph database better than SQL? This article explains the property graph model, index free adjacency, Cypher pattern queries, how traversals compare with multi table joins, typical use cases such as fraud and recommendations, scaling limits, alternatives such as recursive SQL and when a graph is the wrong tool.
+---
+A **graph database** stores **nodes, relationships and properties** and links records with **direct references**, a design called **index free adjacency**, so a **traversal** follows pointers instead of performing **table joins**. Queries are written as **patterns**, for example in **Cypher**, and the cost of a query depends on the **part of the graph it touches**, not on total size. Graphs suit **social networks, fraud detection, recommendations and knowledge graphs**, but are a **poor fit for simple reporting**, and **sharding** large graphs is hard.
+## The Property Graph Model
+| Element | Role |
+| Node | An entity such as a person or account |
+| Relationship | A directed, typed link between nodes |
+| Property | A key and value on a node or relationship |
+| Label | A group name such as Person |
+## Joins Versus Traversals
+Each join needs an index lookup. See [[tech:database-b-tree-index-explained-query-planner-co|B tree indexes and query plans]].
+!fig Model, match, traverse and return.
+## Cypher in Plain Words
+Patterns describe shapes. See [[tech:sql-injection-parameterized-queries-explained|safe parameterized queries]].
+## Use Cases
+See [[tech:collaborative-filtering-recommendation-algorithm|recommendation algorithms]].
+## Scaling
+See [[tech:database-sharding-vs-replication-vs-partitioning|sharding and replication]].
+## Quick Checklist
+Model the questions first, test hop depth and keep graphs for relationship heavy work.
+???
+What is a graph database? :: A database that stores entities as nodes and their connections as relationships, optimised for traversals.
+What is index free adjacency? :: Each node holds direct references to its neighbours, so following a relationship does not need an index lookup.
+Is a graph database faster than SQL? :: For deep relationship queries yes, and for simple tabular queries usually no.
+What is Cypher? :: A declarative query language for property graphs that describes patterns with ASCII art style syntax.
+Can I use a graph in PostgreSQL? :: You can model graphs with tables and recursive queries, or use extensions.
+Do graph databases scale horizontally? :: It is harder than for key value stores because relationships cross partitions.

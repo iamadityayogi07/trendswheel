@@ -1,0 +1,201 @@
+=== tech/android-binder-ipc-explained
+title: Android Binder IPC Explained: Kernel Driver, Transactions, Parcels, AIDL, Service Manager and How Apps Talk Securely to System Services
+mt: Android Binder IPC Explained: Transactions, AIDL and Security
+md: Android Binder explained: the kernel driver, transactions and parcels, AIDL interfaces, the service manager, caller identity checks and ANR causes.
+kw: android binder explained, binder ipc, aidl android, binder transaction, android service manager, binder thread pool, android anr binder
+tags: Android; Binder; IPC; AIDL; Kernel; Security
+alt: Four-stage diagram of an Android Binder call showing a client proxy, a parcel sent through the kernel driver and a service stub returning a result
+badge: ANDROID BINDER
+t1: Android Binder IPC
+t2: Explained Step by Step
+s1: A client proxy sends a parcel through Binder to a service that checks
+s2: the caller.
+card: Driver|Kernel module|One copy of data|Tracks references|Passes caller identity
+card: Interface|AIDL and stubs|Proxy on client|Stub on server|Parcels carry data
+card: Security|UID and PID|Permission checks|SELinux rules|Death notifications
+dt: How Apps Call System Services
+dsub: A proxy marshals arguments into a parcel, the kernel driver delivers it and the service checks who called
+step: 1. Call|Client calls a proxy|method like a local one|AIDL proxy
+step: 2. Marshal|Arguments go into a|parcel buffer|Parcel
+step: 3. Transact|Driver copies once and|wakes a binder thread|Kernel hop
+step: 4. Reply|Service checks caller,|runs and replies|Result returned
+take: Binder is the Android mechanism that lets apps and system services call each other safely, with the kernel attaching verified caller identity.
+desc: Almost everything on Android, from starting an activity to reading a sensor, travels through Binder. This guide explains why Android uses Binder instead of sockets or pipes, how the kernel driver moves data with one copy, how AIDL generates proxies and stubs, what parcels and transactions are, how the service manager lets apps find system services, how caller identity and permission checks protect services, how binder threads and oneway calls affect performance, why transaction limits and slow services cause ANRs, and how to inspect Binder activity with adb tools.
+exc: How does an Android app talk to the system without breaking security? This article explains Binder, the kernel driver and its single copy design, AIDL proxies and stubs, parcels, the service manager, UID based permission checks, thread pools and oneway calls, the one megabyte limit, ANR causes and tools for inspecting calls.
+---
+**Android Binder** is the inter process communication system that lets **apps and system services call each other** across process boundaries. A **kernel driver** moves each **transaction** with a **single data copy**, **AIDL** generates the **proxy and stub** code, **parcels** carry the arguments, and the **service manager** helps clients find services. Because the driver attaches the **caller's UID and PID** to every transaction, services can enforce **permissions**. Slow services, **full thread pools** and the **transaction size limit** are common causes of **ANRs and crashes**.
+## Binder Parts
+| Part | Role |
+| Driver | Kernel module that moves transactions |
+| Proxy and stub | Generated client and server code |
+| Parcel | Container for marshalled data |
+| Service manager | Directory of named services |
+## Why Not Sockets
+Binder was built for object references and identity. See [[tech:android-project-treble-gki-verified-boot-avb-par|Android platform architecture]].
+!fig Call, marshal, transact and reply.
+## Security Checks
+The kernel supplies UID and PID. See [[tech:android-strongbox-keymaster-tee-hardware-backed-|hardware backed keys]].
+## Threads and Performance
+Each service has a pool of binder threads. See [[tech:event-loop-async-await-explained|event loops and async work]].
+## Limits and ANRs
+See [[tech:race-conditions-deadlocks-explained|deadlocks and race conditions]].
+## Quick Checklist
+Keep calls small, avoid blocking the main thread and check permissions on the server side.
+???
+What is Binder in Android? :: The inter process communication mechanism used by apps and system services, built around a kernel driver.
+What is AIDL? :: The Android Interface Definition Language, which generates proxy and stub code for Binder calls.
+Why is there a transaction size limit? :: The driver uses a shared buffer of about one megabyte per process, so large payloads can fail.
+How does Binder know who called? :: The kernel driver attaches the caller UID and PID to each transaction.
+What is a oneway call? :: A call that returns immediately without waiting for the service to finish.
+Can Binder cause ANRs? :: Yes, a slow service or a blocked thread pool can make callers wait too long.
+
+=== tech/arm-mte-pointer-authentication-explained
+title: ARM Memory Tagging Extension and Pointer Authentication Explained: MTE, PAC, BTI, Tag Mismatches and How Phones Block Memory Exploits
+mt: ARM MTE and Pointer Authentication Explained: PAC, BTI and Tags
+md: ARM MTE and pointer authentication explained: memory tags, tag checks, sync and async modes, PAC signatures, BTI, ROP attacks and phone support today.
+kw: arm mte explained, pointer authentication pac, arm bti, memory tagging android, return oriented programming defense, memory safety hardware, pixel mte
+tags: ARM; MTE; Pointer Authentication; Memory Safety; Android; Security
+alt: Four-stage diagram of ARM memory tagging showing a pointer tag, a memory tag, a check on access and a fault when tags differ
+badge: ARM MTE AND PAC
+t1: ARM MTE and Pointer
+t2: Authentication Explained
+s1: Tags on pointers and memory catch use after free, and signed pointers stop
+s2: hijacks.
+card: MTE|Memory tags|4 bit tag per 16 bytes|Match on every access|Catches overflows
+card: PAC|Signed pointers|Signature in unused bits|Checked before use|Stops ROP chains
+card: BTI|Branch targets|Landing pad markers|Blocks jump gadgets|Pairs with PAC
+dt: Hardware Against Memory Bugs
+dsub: Tags catch bad memory accesses, signatures protect return addresses and BTI limits jump targets
+step: 1. Allocate|Allocator tags memory|and the returned pointer|Tag assigned
+step: 2. Access|Hardware compares the|pointer tag and memory tag|Every access
+step: 3. Mismatch|Different tags raise a|fault or report|Bug caught
+step: 4. Sign|PAC signs return|addresses, BTI marks targets|Hijack blocked
+take: Arm hardware features cannot fix unsafe code, but they turn many silent memory bugs into crashes or blocked exploits.
+desc: Memory safety bugs in C and C++ remain a leading source of serious security vulnerabilities, and new Arm hardware features aim to catch them at runtime. This guide explains how the Memory Tagging Extension attaches small tags to pointers and memory, how mismatches reveal use after free and buffer overflows, what synchronous and asynchronous modes cost, how pointer authentication signs return addresses, how branch target identification limits code reuse attacks, how Android, Pixel phones and Apple silicon use them, what they cannot protect against, and how developers can enable them.
+exc: Can hardware stop buffer overflows and use after free bugs? This article explains Arm MTE tags, tag checks and the sync and async modes, pointer authentication signatures, BTI landing pads, how return oriented attacks are blocked, how Android and Apple platforms use these features, their limits and how developers enable them.
+---
+**ARM MTE, the Memory Tagging Extension,** gives each **16 byte block of memory** a **4 bit tag** and puts a matching tag in the **pointer**, so the hardware can **detect use after free and buffer overflow** when tags differ. **Pointer Authentication (PAC)** adds a **cryptographic signature** to pointers such as **return addresses**, and **BTI** restricts where indirect jumps may land. Together they make **memory corruption exploits much harder**. They work best with **memory safe code** and do not replace **fixing bugs**, but they are now used on **Android and Apple devices**.
+## The Three Features
+| Feature | Protects against |
+| MTE | Use after free, overflow, out of bounds |
+| PAC | Forged return addresses and pointers |
+| BTI | Jumping into the middle of code |
+## How Tags Work
+Allocators assign random tags. See [[tech:memory-allocators-malloc|memory allocators]].
+!fig Allocate, access, mismatch and sign.
+## Pointer Signatures
+PAC stores a signature in unused address bits. See [[tech:aslr-dep-stack-canaries-control-flow-integrity-e|ASLR, canaries and CFI]].
+## Sync and Async Modes
+Synchronous mode reports at the faulting instruction. See [[tech:memory-safe-languages-rust-vs-cpp|memory safe languages]].
+## Platform Support
+See [[tech:arm-v9-architecture-mobile-processors-cortex-x4-|Arm v9 mobile processors]].
+## Quick Checklist
+Enable MTE in testing, build with PAC and BTI and keep fixing the underlying bugs.
+???
+What is ARM MTE? :: A hardware feature that tags memory and pointers so mismatched accesses are detected.
+What does pointer authentication do? :: It signs pointers with a key so forged return addresses fail a check.
+What is BTI? :: Branch target identification, which marks valid jump targets so other jumps fault.
+Does MTE stop all memory bugs? :: No, it catches many with high probability but not every bug.
+What is the difference between sync and async MTE? :: Sync reports at the exact instruction, while async is faster and reports later.
+Do I need special code? :: Often only compiler flags and allocator support, though testing may reveal hidden bugs.
+
+=== tech/wifi-roaming-802-11k-v-r-explained
+title: Wi-Fi Roaming Explained: 802.11k, 802.11v, 802.11r Fast Transition, Sticky Clients, Mesh Handoff and Why Your Phone Clings to a Weak Access Point
+mt: Wi-Fi Roaming Explained: 802.11k, 802.11v and 802.11r Fast Roaming
+md: Wi-Fi roaming explained: 802.11k neighbor reports, 802.11v steering, 802.11r fast transition, sticky clients, RSSI limits, mesh handoff and router settings.
+kw: wifi roaming explained, 802.11r fast transition, 802.11k neighbor report, 802.11v bss transition, sticky client wifi, mesh wifi handoff, wifi roaming settings
+tags: Wi-Fi; Roaming; 802.11r; Mesh Wi-Fi; Networking; Router Settings
+alt: Four-stage diagram of Wi-Fi roaming showing a client moving away, a neighbor report, a steering request and a fast transition to a new access point
+badge: WI-FI ROAMING
+t1: Wi-Fi Roaming
+t2: 802.11k, v and r
+s1: The client decides when to move, and k, v and r help it pick and join a better
+s2: access point.
+card: 802.11k|Neighbor list|AP shares nearby APs|Less scanning|Faster choice
+card: 802.11v|Steering hints|AP suggests a move|Client may agree|Helps sticky clients
+card: 802.11r|Fast transition|Skips full handshake|Quick rekeying|Good for calls
+dt: How Devices Move Between Access Points
+dsub: The client decides to roam, and the standards supply a neighbor list, steering hints and a quick handshake
+step: 1. Weaken|Signal drops below the|client roam threshold|RSSI falls
+step: 2. Learn|Neighbor report lists|nearby access points|802.11k
+step: 3. Steer|AP suggests a better|access point to the client|802.11v
+step: 4. Join|Fast transition rekeys|in milliseconds|802.11r
+take: Roaming is the client's decision, so good coverage plus 802.11k, v and r support makes handoffs fast, but sticky clients remain a device issue.
+desc: Walking through a house with mesh Wi-Fi often reveals a phone clinging to a distant access point while a closer one sits idle. This guide explains how roaming works, why the client makes the final decision, what 802.11k neighbor reports, 802.11v BSS transition steering and 802.11r fast transition do, how signal thresholds and band choices cause sticky clients, how mesh systems and controllers help, which router settings improve roaming, which settings can break old devices, how to test roaming with a phone and a call, and how to place access points.
+exc: Why does my phone stay on a weak access point? This article explains roaming, the client decision, 802.11k neighbor reports, 802.11v steering, 802.11r fast transition, sticky clients, band and threshold effects, mesh handoff, router settings that help or hurt, access point placement and a simple test for your home.
+---
+**Wi-Fi roaming** is a device moving from one **access point** to another while keeping its connection. The **client decides** when to move, usually when **signal strength** falls below a threshold, and three standards help: **802.11k** gives a **neighbor list**, **802.11v** lets the access point **suggest a better access point**, and **802.11r** makes the **handshake fast** by reusing keys. **Sticky clients**, poor placement and mismatched settings cause **drops during calls**. Good coverage, matching names and **compatible roaming settings** fix most problems.
+## The Roaming Standards
+| Standard | Helps with |
+| 802.11k | Finding candidate access points |
+| 802.11v | Steering clients to better access points |
+| 802.11r | Joining the new access point quickly |
+## Who Decides to Roam
+The client chooses. See [[tech:wifi-beamforming-mu-mimo-ofdma-explained|beamforming and Wi-Fi basics]].
+!fig Weaken, learn, steer and join.
+## Sticky Clients
+Devices hold on to a weak signal. See [[tech:wi-fi-7-vs-wi-fi-6e-320mhz-mlo-latency-explained|Wi-Fi 7 features]].
+## Mesh and Controller Systems
+See [[tech:mac-address-randomization-private-wifi-address-t|private addresses and roaming]].
+## Router Settings
+See [[tech:wpa3-sae-vs-wpa2-psk-wifi-security-krack-pmf-exp|WPA3 and security modes]].
+## Quick Checklist
+One network name, wired backhaul, moderate power and fast transition only when devices support it.
+???
+What is Wi-Fi roaming? :: A device moving from one access point to another while staying connected.
+Who decides when to roam? :: The client device, based on its own signal thresholds and algorithms.
+What does 802.11r do? :: It speeds up reauthentication when moving between access points.
+What is a sticky client? :: A device that stays on a distant access point even though a closer one is available.
+Should I turn on 802.11r? :: Try it if your devices support it, and turn it off if older devices fail to connect.
+Does mesh Wi-Fi fix roaming? :: It helps with coverage and steering, but clients still choose when to move.
+
+=== tech/aead-aes-gcm-chacha20-poly1305-explained
+title: AEAD Encryption Explained: AES-GCM vs ChaCha20-Poly1305, Nonces, Authentication Tags, Nonce Reuse Disasters and Which Cipher to Choose
+mt: AEAD Explained: AES-GCM vs ChaCha20-Poly1305 and Nonce Rules
+md: AEAD encryption explained: AES-GCM and ChaCha20-Poly1305, nonces, authentication tags, associated data, nonce reuse failures and which cipher to choose.
+kw: aead encryption explained, aes-gcm vs chacha20-poly1305, nonce reuse aes-gcm, authentication tag, associated data, xchacha20, tls 1.3 ciphers
+tags: Cryptography; AEAD; AES-GCM; ChaCha20; Encryption; Security
+alt: Four-stage diagram of AEAD encryption showing a key, a unique nonce, encryption with authentication and a tag check on decryption
+badge: AEAD ENCRYPTION
+t1: AEAD Encryption:
+t2: AES-GCM vs ChaCha20
+s1: One key and a unique nonce encrypt data and make a tag that proves nothing was
+s2: changed.
+card: Inputs|Key and nonce|Plaintext|Associated data|Never reuse a nonce
+card: Outputs|Ciphertext|Authentication tag|Checked on decrypt|Reject if altered
+card: Choice|AES-GCM|ChaCha20-Poly1305|Hardware or software|Both are strong
+dt: Encrypt and Authenticate Together
+dsub: AEAD encrypts data and produces a tag, so any change to ciphertext or headers is detected
+step: 1. Input|Key, unique nonce and|optional header data|Setup
+step: 2. Encrypt|Cipher turns plaintext|into ciphertext|Confidential
+step: 3. Tag|Authenticator covers data|and associated header|Integrity
+step: 4. Verify|Receiver checks tag first|and rejects changes|Tamper proof
+take: AEAD gives confidentiality and integrity in one primitive, and the one rule you must never break is to avoid reusing a nonce with the same key.
+desc: Modern encryption protocols such as TLS 1.3, WireGuard, Signal and disk encryption rely on authenticated encryption with associated data. This guide explains why encryption without authentication is dangerous, how AEAD combines both, what a nonce and an authentication tag are, how associated data protects headers, how AES-GCM and ChaCha20-Poly1305 work at a high level, why nonce reuse can break confidentiality and forgery protection, how XChaCha20 and misuse resistant modes help, how hardware acceleration affects the choice, and practical rules for developers.
+exc: Which cipher should you use, AES-GCM or ChaCha20-Poly1305? This article explains why plain encryption is unsafe, what AEAD gives you, nonces and tags, associated data, how both ciphers work in outline, nonce reuse failures, extended nonces, hardware speed differences, key rotation limits and simple rules for developers and administrators.
+---
+**AEAD, authenticated encryption with associated data,** encrypts data and produces an **authentication tag** in one step, so the receiver can detect any change to the **ciphertext** or to the **associated header data**. **AES-GCM** and **ChaCha20-Poly1305** are the two standard choices, used by **TLS 1.3, WireGuard and Signal**. Each message needs a **unique nonce** for a given **key**, and **reusing a nonce** can leak plaintext and allow **forgeries**. Pick **AES-GCM** on hardware with AES instructions and **ChaCha20-Poly1305** where software speed matters.
+## What AEAD Provides
+| Property | Meaning |
+| Confidentiality | Others cannot read the data |
+| Integrity | Changes are detected |
+| Authenticity | Data came from a key holder |
+| Associated data | Headers are authenticated but not hidden |
+## Why Plain Encryption Is Not Enough
+Attackers can flip bits. See [[tech:end-to-end-encryption-signal-double-ratchet-pqxd|end to end encryption]].
+!fig Input, encrypt, tag and verify.
+## Nonces
+A nonce must never repeat for a key. See [[tech:tls-handshake-certificate-chain-session-resumpti|the TLS handshake]].
+## AES-GCM Versus ChaCha20-Poly1305
+See [[tech:wireguard-noise-protocol-cryptokey-routing-vs-op|WireGuard design]].
+## Key Management
+See [[tech:argon2id-vs-bcrypt-scrypt-pbkdf2-memory-hard-pas|password based key derivation]].
+## Quick Checklist
+Use a vetted library, generate nonces correctly and rotate keys on schedule.
+???
+What does AEAD mean? :: Authenticated encryption with associated data, which encrypts and authenticates in one operation.
+What is a nonce? :: A number used once per message with a key, so repeated messages produce different ciphertext.
+What happens if a nonce is reused? :: An attacker can learn about plaintext and may forge messages, especially with AES-GCM.
+Is ChaCha20-Poly1305 as secure as AES-GCM? :: Yes, both are considered strong, and the choice depends on hardware and library support.
+What is associated data? :: Extra data such as headers that is authenticated but sent in the clear.
+Can I roll my own mode? :: No, use a vetted library and standard constructions.

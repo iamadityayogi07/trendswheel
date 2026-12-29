@@ -1,0 +1,195 @@
+=== how-to/fix-chromecast-not-casting-google-tv
+title: How to Fix Chromecast and Google TV Casting Not Working: Same Wi-Fi Checks, Guest Network, Router Settings, Cast Icon Missing and Reset Steps
+mt: Fix Chromecast Not Casting: Cast Icon Missing and Wi-Fi Fixes
+md: Fix Chromecast and Google TV casting not working: confirm the same Wi-Fi, fix a missing cast icon, check router isolation, update apps and reset.
+kw: chromecast not casting, cast icon missing, google tv casting not working, chromecast same wifi, ap isolation router, chromecast reset, chromecast cannot find device
+tags: Chromecast; Google TV; Casting; Wi-Fi; Router; Troubleshooting
+alt: Four-stage casting fix covering same network, router isolation, app updates and device reset
+badge: CAST FIX
+t1: Fix Chromecast and
+t2: Google TV Casting
+s1: Join the same Wi-Fi, switch off isolation, update apps and reset the device if
+s2: needed.
+card: Network|Same Wi-Fi|Not guest network|Same band|VPN off
+card: Router|AP isolation|Multicast|Firmware|Restart
+card: Device|Update apps|Restart TV|Reset Chromecast|Re-add device
+dt: Get Casting Working Again
+dsub: Put phone and device on the same network, fix router settings, update apps and reset if needed
+step: 1. Network|Join the same Wi-Fi and|turn off VPN|Same network
+step: 2. Router|Turn off client isolation and|restart|Router
+step: 3. Update|Update the Google Home|app and TV|Software
+step: 4. Reset|Restart or reset the device|and add it again|Fresh start
+take: Casting needs the phone and the device on the same local network, and most failures come from a guest network, router isolation or a VPN.
+desc: When the cast icon vanishes or a Chromecast is not found, the cause is almost always the network. This guide explains how casting finds devices on the local network, why guest networks, client isolation, VPNs and different Wi-Fi bands break discovery, how to check that the phone and the device share a network, how to restart the router and update firmware, how to update the Google Home app, the streaming app and the TV software, how to clear app data, reset and set up the Chromecast again, and how to use wired alternatives. It includes menu paths and a troubleshooting table.
+exc: Why is Chromecast casting not working? This article explains local discovery, same network checks, guest networks, router isolation, VPNs, bands, updates, app data, reset and setup, and wired alternatives, with numbered steps and a troubleshooting table.
+---
+**If Chromecast or Google TV casting is not working,** make sure the **phone and the device are on the same Wi-Fi network**, not a **guest network**, turn off any **VPN**, **restart the router** and check that **AP or client isolation** is **off**, update the **Google Home app**, the **streaming app** and the **TV software**, **restart the device** and, if needed, **factory reset the Chromecast** and **add it again**. A **missing cast icon** usually means the **phone cannot see the device**.
+## Quick Causes
+| Cause | Sign |
+| Different network | No cast icon |
+| Guest network | Device not found |
+| VPN on | Discovery fails |
+| Router isolation | Works on some devices only |
+## Same Network
+Check both devices. See [[how-to:how-to-connect-android-to-tv-screen-mirroring-no-delay-wired-chromecast|mirroring and wired options]].
+!fig Network, router, update and reset.
+## Router Settings
+See [[how-to:how-to-fix-smart-tv-wifi-slow-buffering-dns-5ghz-ethernet-usb-adapter|slow TV Wi-Fi]].
+## Advanced Setups
+See [[how-to:how-to-install-custom-dns-adblocker-on-android-tv-chromecast-adb|custom DNS on Android TV]].
+## Quick Checklist
+Same network, no VPN, router check, updates and reset.
+???
+Why is the cast icon missing? :: The phone cannot see the device, often due to a different network or VPN.
+Can I cast on a guest network? :: Usually not.
+Does the phone need internet? :: Yes for most apps, and the same local network.
+How do I reset Chromecast? :: Use the reset button on the device or the Google Home app.
+Why does it work on one phone only? :: That phone may be on the right network.
+Is a wired option available? :: Yes, with an HDMI cable.
+
+=== how-to/fix-wireless-earbuds-one-side-not-working
+title: How to Fix Wireless Earbuds Where One Side Is Not Working: Re-Pairing, TWS Reset, Charging Contacts, Audio Balance and Firmware Checks
+mt: Fix Wireless Earbuds One Side Not Working: TWS Reset Steps
+md: Fix wireless earbuds with one side not working: clean charging contacts, reset and re-pair TWS buds, check audio balance, firmware and warranty claims.
+kw: earbuds one side not working, tws earbud reset, left earbud not working, right earbud no sound, earbuds not charging case, bluetooth earbuds pairing fix, audio balance android
+tags: Earbuds; TWS; Bluetooth; Reset; Charging Case; Audio
+alt: Four-stage earbud fix covering clean contacts, reset, re-pair and audio balance check
+badge: EARBUD FIX
+t1: Fix One Earbud Not
+t2: Working
+s1: Clean contacts, charge, reset both buds, pair again and check audio balance
+s2: settings.
+card: Clean|Charging contacts|Ear tips|Mesh|Case pins
+card: Reset|Forget device|Factory reset|Both buds|Re-pair
+card: Check|Audio balance|Mono audio|Firmware|Warranty
+dt: Bring Back the Silent Earbud
+dsub: Clean and charge, reset and pair both buds again and check audio balance and firmware
+step: 1. Clean|Clean contacts and the|speaker mesh|Contacts
+step: 2. Charge|Charge both buds in the|case for an hour|Power
+step: 3. Reset|Forget, reset and pair|both buds again|Reset
+step: 4. Check|Check audio balance and|firmware|Settings
+take: One silent earbud is usually dirty contacts, a pairing mismatch or an audio balance setting, and only rarely a dead driver.
+desc: When one wireless earbud has no sound, the fix is often simple. This guide explains the common causes in true wireless earbuds: dirty charging contacts, clogged speaker mesh, a drained bud, the two buds failing to sync, a damaged pairing record, wrong audio balance or mono settings on the phone, firmware bugs, and water or physical damage. It gives numbered steps to clean safely, charge, forget the device, reset both buds with the typical button method, pair again, test on another phone, update firmware and decide when to claim warranty, with safe cleaning tips and a troubleshooting table.
+exc: Why does one wireless earbud not work? This article explains dirty contacts, clogged mesh, drained batteries, sync failures, pairing records, audio balance, mono settings, firmware and damage, with numbered steps, safe cleaning, resets and a troubleshooting table.
+---
+**If one wireless earbud is not working,** **clean the charging contacts and speaker mesh** gently, **charge both buds in the case**, **forget the earbuds** in Bluetooth settings, **reset both buds** using the maker's method, **pair them again**, check **audio balance and mono audio** on your phone, test on **another device**, update **firmware** and, if it stays silent, use the **warranty**. A bud that **does not charge** often has **dirty or bent contacts**.
+## Likely Causes
+| Cause | Sign |
+| Dirty contacts | One bud not charging |
+| Sync failure | One plays, other silent |
+| Balance setting | Sound only on one side |
+| Water damage | Crackle or no sound |
+## Clean and Charge
+Use a dry soft brush. See [[how-to:how-to-fix-android-camera-failed-busy-black-screen-cache-sensor-privacy|phone setting checks]].
+!fig Clean, charge, reset and check.
+## Reset and Pair
+See [[apps:best-free-android-battery-health-monitor-apps|battery health apps]].
+## Audio Settings
+See [[how-to:how-to-manage-android-notification-channels-priority-dnd-bypass|Android sound and alert settings]].
+## Quick Checklist
+Clean, charge, reset, pair and test.
+???
+Why does only the right earbud work? :: The buds may be out of sync, dirty or the balance may be off.
+How do I reset earbuds? :: Forget the device, then follow the maker's button sequence with both buds in the case.
+Can I clean the speaker mesh? :: Yes, gently with a dry brush.
+Is the balance slider the cause? :: It can be, so check accessibility settings.
+Will warranty cover it? :: Often, within the period.
+Should I use alcohol? :: Use a little on a swab for contacts only, dry fully.
+
+=== how-to/fix-excel-na-ref-value-errors
+title: How to Fix Excel #N/A, #REF!, #VALUE! and #NAME? Errors: Causes, Formula Fixes, IFERROR Use and Lookup Troubleshooting Examples
+mt: Fix Excel #N/A, #REF!, #VALUE! and #NAME? Errors Step by Step
+md: Fix Excel #N/A, #REF!, #VALUE! and #NAME? errors: find the cause, correct lookups and references, clean text and spaces and use IFERROR safely too.
+kw: excel n/a error, excel ref error, excel value error, excel name error, iferror excel, vlookup n/a fix, trace error excel
+tags: Excel; Formula Errors; VLOOKUP; IFERROR; Spreadsheets; Fixes
+alt: Four-stage Excel error fix covering reading the error, tracing the cell, correcting data and handling errors safely
+badge: EXCEL ERROR FIX
+t1: Fix Excel #N/A, #REF!
+t2: and #VALUE! Errors
+s1: Read the error, trace the cell, clean the data and use IFERROR only when the
+s2: cause is known.
+card: Read|#N/A|#REF!|#VALUE!|#NAME?
+card: Trace|Error checking|Trace precedents|Evaluate formula|Check inputs
+card: Fix|Clean spaces|Match types|Fix ranges|Use IFERROR
+dt: Debug Excel Errors
+dsub: Read the error type, trace precedent cells, clean data and handle errors with care
+step: 1. Read|Identify which error code|you see|Code
+step: 2. Trace|Use Evaluate Formula and|trace precedents|Trace
+step: 3. Fix|Correct ranges, types and|spaces|Fix
+step: 4. Handle|Use IFERROR only after|the cause is known|Handle
+take: Each Excel error code points to a different kind of problem, so read the code, trace the inputs and fix the cause before hiding it with IFERROR.
+desc: Excel formula errors look alike but mean different things. This guide explains #N/A as a missing lookup match, #REF! as a broken reference, #VALUE! as a wrong data type or argument, #NAME? as an unknown name or typo, and #DIV/0!, #NUM! and #SPILL! as related cases. It shows how to use Evaluate Formula, Trace Precedents and Error Checking, fix hidden spaces and text numbers, correct lookup ranges and match modes, repair deleted rows or columns, handle spilled ranges, and use IFERROR and IFNA without hiding real problems, with worked examples and a troubleshooting table.
+exc: How do you fix Excel #N/A, #REF!, #VALUE! and #NAME? errors? This article explains each code, tracing tools, hidden spaces, text numbers, lookup ranges, deleted references, spill errors and safe use of IFERROR, with worked examples and a table.
+---
+**To fix Excel errors,** read the **code first**: **#N/A** means a **lookup found no match**, **#REF!** means a **reference was deleted or is invalid**, **#VALUE!** means a **wrong data type**, and **#NAME?** means an **unknown function or name**. Use **Formulas, Error Checking, Evaluate Formula and Trace Precedents**, remove **hidden spaces**, convert **text numbers**, correct **ranges and match type** and use **IFERROR or IFNA** only after you know the cause.
+## Error Codes
+| Error | Usual cause |
+| #N/A | Lookup value not found |
+| #REF! | Deleted or invalid reference |
+| #VALUE! | Wrong type or argument |
+| #NAME? | Typo or unknown name |
+## Lookup Errors
+See [[how-to:how-to-use-xlookup-remove-duplicates-excel-replace-vlookup-fast-lookup-guide|XLOOKUP and lookups]].
+!fig Read, trace, fix and handle.
+## Formula Display Problems
+See [[how-to:how-to-fix-excel-formula-showing-as-text-not-calculating-result-cell-format-show-formulas|formulas showing as text]].
+## Recover Files
+See [[how-to:recover-unsaved-or-overwritten-word-excel-files-windows|recovering unsaved files]].
+## Quick Checklist
+Read the code, trace, clean, fix and handle.
+???
+What does #N/A mean? :: A lookup or function could not find a value.
+Why do I get #REF! after deleting a column? :: A formula pointed to a removed cell.
+How do I fix #VALUE!? :: Check that inputs are the right type, such as numbers not text.
+Is IFERROR a fix? :: It hides errors, so use it after finding the cause.
+What is #SPILL!? :: A dynamic result has no empty room to spill.
+Why does a lookup fail with matching values? :: Hidden spaces or text numbers.
+
+=== how-to/fix-ubuntu-wifi-adapter-not-found
+title: How to Fix Wi-Fi Adapter Not Found on Ubuntu: Driver Check, rfkill, Broadcom and Realtek Packages, Kernel Updates and Offline Install
+mt: Fix Wi-Fi Adapter Not Found on Ubuntu: Driver and rfkill Fixes
+md: Fix Wi-Fi adapter not found on Ubuntu: check hardware with lspci, clear rfkill blocks, install Broadcom or Realtek drivers and update the kernel.
+kw: ubuntu wifi adapter not found, ubuntu no wifi, rfkill unblock wifi, broadcom wifi ubuntu, realtek wifi driver ubuntu, lspci network ubuntu, ubuntu wifi driver offline
+tags: Ubuntu; Linux; Wi-Fi; Drivers; Broadcom; Realtek
+alt: Four-stage Ubuntu Wi-Fi fix covering hardware detection, rfkill, driver packages and kernel update
+badge: UBUNTU WI-FI FIX
+t1: Fix Wi-Fi Adapter Not
+t2: Found on Ubuntu
+s1: Detect the hardware, clear rfkill blocks, install the right driver, update the
+s2: kernel.
+card: Detect|lspci and lsusb|Chipset name|dmesg lines|BIOS switch
+card: Unblock|rfkill list|Airplane key|Soft block|Hard block
+card: Driver|Additional Drivers|Broadcom package|Realtek DKMS|Kernel update
+dt: Find and Fix the Missing Adapter
+dsub: Detect the chipset, clear blocks, install the matching driver and update the kernel
+step: 1. Detect|Identify the Wi-Fi chipset|with lspci or lsusb|Hardware
+step: 2. Unblock|Check rfkill and the|airplane switch|Blocks
+step: 3. Driver|Install the matching driver|package|Install
+step: 4. Update|Update the kernel and|firmware|Update
+take: Ubuntu cannot use a Wi-Fi chip without the right driver, so identify the chipset, clear blocks and install the matching package.
+desc: A laptop that shows no Wi-Fi in Ubuntu usually has a driver or a block problem, not a dead card. This guide explains how to identify the wireless chipset with lspci, lsusb and dmesg, how to check hardware and software blocks with rfkill, how to use Additional Drivers, how to install Broadcom and Realtek drivers, why Secure Boot can stop third party modules, how to update the kernel and firmware packages, how to install drivers offline using a phone with USB tethering or an Ethernet cable, and how to test the connection, with a troubleshooting table.
+exc: Why does Ubuntu not find your Wi-Fi adapter? This article explains detecting the chipset, rfkill blocks, Additional Drivers, Broadcom and Realtek packages, Secure Boot, kernel and firmware updates and offline installation, with commands and a table.
+---
+**If Ubuntu cannot find your Wi-Fi adapter,** run **lspci -nnk | grep -A3 -i network** or **lsusb** to identify the **chipset**, check **rfkill list** for **soft or hard blocks**, open **Software and Updates, Additional Drivers** for a **proprietary driver**, install the **Broadcom or Realtek package** that matches the chip, consider **Secure Boot**, **update the kernel and firmware** and use **USB tethering or Ethernet** to download packages if you are **offline**.
+## Common Cases
+| Chip | Typical fix |
+| Broadcom | bcmwl or broadcom-sta package |
+| Realtek | DKMS driver |
+| Intel | firmware and kernel update |
+| Blocked radio | rfkill unblock |
+## Detect Hardware
+See [[how-to:how-to-fix-ubuntu-linux-apt-held-back-broken-packages-dpkg-lock|apt and package fixes]].
+!fig Detect, unblock, driver and update.
+## Dual Boot Issues
+See [[how-to:how-to-dual-boot-ubuntu-linux-with-windows-11-bitlocker-secure-boot|Secure Boot and dual boot]].
+## Network Basics
+See [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi drop fixes]].
+## Quick Checklist
+Detect, unblock, install the driver, update and test.
+???
+How do I find my Wi-Fi chipset? :: Run lspci or lsusb and read the network device line.
+What does rfkill do? :: It shows and clears software and hardware radio blocks.
+Why does Secure Boot matter? :: It can block unsigned third party drivers.
+How do I install drivers offline? :: Use Ethernet or USB tethering from a phone.
+Is Intel Wi-Fi easier? :: Usually, since the drivers are in the kernel.
+Should I update the kernel? :: Newer kernels support newer chips.

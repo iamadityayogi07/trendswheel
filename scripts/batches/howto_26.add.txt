@@ -1,0 +1,234 @@
+=== how-to/fix-iphone-call-failed-dropped-calls
+exc+: It includes a causes table, numbered steps with menu paths, carrier and SIM checks, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist. Readers also learn when the fault is the network and not the phone.
+lead+: Numbered steps, a table and a checklist follow below.
+## What Call Failed Really Means
+When an iPhone shows Call Failed, it means the phone asked the mobile network to set up a voice call and the request did not complete. The network may have been unreachable, the SIM may not have registered, the carrier's settings on the phone may not match the network or the number you dialled may not have been reachable. Dropped calls are different: the call started but the connection broke, usually because the signal faded, the phone moved between towers badly or the network handled the handover poorly. The phone is only one of several parts. The tower, the carrier's core network, your SIM or eSIM, the phone's modem and software, and the person on the other end all matter. Good troubleshooting separates these parts one at a time.
+## Step 1: Test Where and When It Happens
+Note whether failures happen everywhere or in certain rooms, buildings or routes. Note whether they happen with every number or only one. Note whether other phones on the same carrier work in the same spot. Check signal bars, though bars are only a rough guide. Open Settings, Cellular, and see whether the carrier name shows. If the problem happens only inside your home, the cause is likely coverage, and Wi-Fi Calling can fix it. If it happens everywhere, look at settings and the SIM.
+## Step 2: Toggle Airplane Mode and Restart
+Open Control Centre, turn on airplane mode for fifteen seconds, then turn it off. This forces the phone to find the network again. Then restart the phone fully, by turning it off and on. These steps fix many temporary registration errors. Try a call to a different number after each step.
+## Step 3: Check Basic Settings
+Open Settings, Cellular, and make sure cellular data and the correct line are on. If you have two lines, check that the right line is used for calls. Open Settings, Phone, and check Call Forwarding, Call Waiting and Silence Unknown Callers. A forwarding setting that sends all calls elsewhere can look like a failure. Open Settings, Phone, Blocked Contacts to confirm that the number is not blocked. Check that Do Not Disturb or a Focus mode is not hiding calls. Check that the date and time are set automatically.
+## Step 4: Update Carrier Settings and iOS
+Open Settings, General, About. Wait a few seconds. If a carrier settings update is available, a message appears, so tap Update. Then open Settings, General, Software Update, and install the latest iOS version after backing up. Carrier settings tell the phone how to use the network, including voice over LTE and Wi-Fi Calling. After moving to a new country or changing plans, an update may be needed. Updates often fix call quality problems.
+## Step 5: Check VoLTE and Wi-Fi Calling
+Open Settings, Cellular, Cellular Data Options, and see Voice and Data. Many carriers use voice over LTE or 5G, so choose the option your carrier recommends. If calls fail on 5G, try LTE for a test. Open Settings, Phone, Wi-Fi Calling, and turn it on, confirm your emergency address and test a call over Wi-Fi. Wi-Fi Calling uses your internet connection, and it often solves poor indoor coverage. If Wi-Fi Calling causes echo or drops, check your router and try mobile again.
+## Step 6: Reseat the SIM or Check the eSIM
+Turn off the phone, use the SIM tool to open the tray, and remove the SIM. Check that it is clean and not bent or cracked. Place it back in the right direction and slide the tray in firmly. If you use an eSIM, open Settings, Cellular, tap the plan and confirm it is active. Contact the carrier if the plan shows a problem. Try your SIM in another phone, or another working SIM in your phone. If your SIM works elsewhere and the other SIM fails in your phone, the phone may need service. If your SIM fails in both, ask the carrier for a replacement.
+## Step 7: Check the Case and Physical Damage
+Metal cases, magnetic metal plates and thick wallet cases can weaken the signal. Remove the case and test. If the phone has been dropped or exposed to water, antennas or the modem may be damaged. Look for liquid indicators and a cracked frame. If the problem appeared after a drop, visit an authorised service provider.
+## Step 8: Reset Network Settings
+Back up your phone. Open Settings, General, Transfer or Reset iPhone, Reset, Reset Network Settings. This clears saved Wi-Fi networks, passwords, VPN settings and cellular settings, and restores network defaults. After the restart, rejoin Wi-Fi, check Cellular and test calls. It is safe for your photos and apps. It is a strong step, so use it after the earlier ones.
+## Step 9: Contact the Carrier Properly
+If calls still fail, call the carrier using the number printed on your bill, or the official app. Ask about outages, account status, SIM status, network changes and whether your number is flagged. Do not call numbers from search results, and never share OTPs with a person who calls you claiming to be a carrier agent. Our guide to fake helpline scams explains the risk. Ask for a ticket number. If the carrier finds no fault, take the phone to an authorised service centre with your findings.
+## Worked Example: Dropped Calls Only at Home
+Rina has no trouble outside, but calls drop in her flat. Her carrier settings are updated, and the SIM is fine. She turns on Wi-Fi Calling after confirming her address, and the calls become clear. She also finds that her metal phone case weakens the signal a little, so she changes it to a thin one. A month later, she reports a weak tower to the carrier using the official app, and the signal improves.
+## Common Mistakes
+Blaming the phone first, calling fake helpline numbers, skipping carrier settings updates, forgetting call forwarding, using a metal case, leaving Wi-Fi Calling off and resetting everything before simple checks.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Call Failed everywhere | SIM or network registration | Airplane mode, reseat SIM |
+| Drops indoors | Weak coverage | Wi-Fi Calling |
+| Only one number fails | Blocked or unreachable | Check blocked list, call another phone |
+| Calls go to voicemail | Forwarding or Focus | Check settings |
+| Fails after travel | Carrier settings | Update and check roaming |
+=== how-to/fix-xbox-app-game-pass-error-0x80073d26
+exc+: It includes a causes table, numbered steps with PowerShell commands, drive and permission checks, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can install your game without reinstalling Windows.
+lead+: Numbered steps, a table and a checklist follow below.
+## What the Error Tells You
+Error 0x80073D26 appears when the Xbox app, the Microsoft Store or Game Pass cannot install, update or start a game. Games from the Store use a special packaging system, a service called Gaming Services and a protected folder to keep files secure. If any part is damaged, outdated or in the wrong place, Windows refuses to continue and shows a code. The code is a hint, and online forums often list several different causes. In practice, the most common causes are a damaged or outdated Gaming Services component, a corrupted Store cache, a problem with the drive chosen for installation, such as a wrong file system or a missing permission, and leftover folders from a failed install. The fixes below go from light to heavy.
+## Step 1: Update Everything
+Open Settings, Windows Update, and install all updates, then restart. Open the Microsoft Store, Library, Get updates, and update the Store, the Xbox app and Gaming Services. A mismatch between versions can cause the error. Check that your date, time and region are correct and that you are signed in to the same Microsoft account in the Store and the Xbox app. Make sure your subscription is active in the Xbox app.
+## Step 2: Check Storage and the Install Drive
+Open Settings, System, Storage, and check free space on the drive used for games. Games need space for the download and for unpacking, so keep at least double the game size free. Check that the drive uses NTFS, which you can see in File Explorer, right click the drive, Properties. Games from the Store do not install well on drives formatted as exFAT or FAT32, and external drives need care. If you use a secondary drive, check Settings, System, Storage, Advanced storage settings, Where new content is saved, and try installing to the main drive as a test. Run a disk check if the drive has errors.
+## Step 3: Reset the Microsoft Store
+Press the Windows key, type wsreset and press Enter. A blank window opens and the Store opens by itself after some seconds. This clears the Store cache without touching your apps. If it does not help, open Settings, Apps, Installed apps, find Microsoft Store, Advanced options, then Repair, and if needed Reset. Sign in again afterwards.
+## Step 4: Repair Gaming Services
+Gaming Services is a background component. Open PowerShell as administrator by right clicking Start and choosing Terminal, Admin. Run the commands one at a time and wait for each to finish. The first command removes the current package: get-appxpackage Microsoft.GamingServices | remove-appxpackage -allusers. Then remove the registry entries for the service only if instructed by the official support guide, because editing the registry carries risk. Next, restart the computer, open the Store, and search for Gaming Services, and install it again, or follow the link that the Xbox app provides. Then restart again. Do not run commands from sources you do not trust. Back up important data before changing system components.
+## Step 5: Re-register Store Apps
+If other Store apps also fail, open PowerShell as administrator and re-register the Store with the command Get-AppxPackage -allusers Microsoft.WindowsStore | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}. Run the same for the Xbox app if needed. This refreshes the package registration. Restart afterwards.
+## Step 6: Remove Leftover Game Folders
+A failed install may leave a folder that blocks a new one. Uninstall the game from Settings, Apps. Then check the games folder on the install drive. The folder is often hidden, so enable Show hidden items in File Explorer. Do not delete system folders that you do not understand. If the game folder remains, you may need to take ownership or remove it from a safe mode session, but ask for guidance if unsure. Then install the game again.
+## Step 7: Sign Out and Sign In
+Open the Xbox app, click your profile picture, Sign out, close the app and open it again, then sign in. In the Store, do the same. This refreshes the licence. If you have several Microsoft accounts, make sure that the one with Game Pass is the one in use. Check the Microsoft account page for subscription status and device limits.
+## Step 8: Check Security Software and Network
+A third party antivirus or a firewall can block the Gaming Services. Turn off extra security software for a test and retry. Disable VPNs and proxies. A poor connection can corrupt downloads, so use a wired connection if you can. Our guide on Wi-Fi drops covers laptop network faults.
+## Step 9: System Repair
+Open Terminal as administrator and run sfc /scannow, then DISM /Online /Cleanup-Image /RestoreHealth. These repair system files. Restart. As a last step, consider an in place repair install of Windows from the official media, which keeps your files, but make a backup first.
+## Worked Example: The Error on a Second Drive
+Vikram installs a large game on an external drive formatted as exFAT, and sees 0x80073D26. He moves the install location to the main NTFS drive, clears space and uses wsreset. The game installs. Later, he formats a spare internal drive as NTFS, moves games there and keeps the external drive for backups.
+## Common Mistakes
+Using exFAT drives, running commands from unknown sources, forgetting to restart, deleting protected folders and ignoring Windows updates.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Error on all games | Gaming Services | Repair or reinstall |
+| Only on one drive | File system or permissions | Use NTFS system drive |
+| Fails after uninstall | Leftover folder | Remove safely, reinstall |
+| Store will not open | Cache issue | wsreset, repair |
+| Subscription not found | Wrong account | Sign in with correct account |
+=== how-to/fix-laptop-overheating-loud-fan-windows-11
+exc+: It includes a causes table, numbered steps with menu paths, safe cleaning advice, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your laptop stays cool and quiet.
+lead+: Numbered steps, a table and a checklist follow below.
+## Heat Is Normal, Too Much Is Not
+Every laptop produces heat, because the processor and graphics chip convert power into computing and warmth. The fan and heat pipes move heat to the vents. When the system is busy, temperatures rise and fans speed up. That is normal. Problems start when the fan runs loudly during light use, the case becomes uncomfortably hot, the laptop slows down due to thermal throttling, or it shuts down to protect itself. Causes include heavy background software, a blocked vent, dust inside, a soft surface, old thermal paste, a failing fan, high ambient temperature, a bad power plan or a battery problem. Sorting out software load first is safe and free, and then you can move to physical cleaning.
+## Step 1: Measure the Baseline
+Open Task Manager with Ctrl, Shift, Escape, and look at the Performance tab. At idle, CPU use should be low, often under ten percent. Open the Processes tab and sort by CPU. A browser, an antivirus scan, an update, a sync tool or a stuck app may use a lot. For temperatures, use a trusted free monitoring tool from a reputable source, and note idle and load temperatures. Check the maker's documentation for safe limits for your model. Temperatures above ninety degrees Celsius for long periods are a concern for most laptops, though limits vary.
+## Step 2: Reduce Software Load
+Close unused browser tabs, and use a lightweight browser profile if needed. Open Task Manager, Startup apps, and disable apps you do not need at start. Check Settings, Apps, Installed apps, and remove unused software. Pause cloud sync during heavy tasks. Let Windows Update finish. Run a scan for malware, since hidden miners use CPU and heat. Check for runaway processes and update or reinstall the app that causes it.
+## Step 3: Set a Better Power Mode
+Open Settings, System, Power and battery, Power mode, and choose Balanced or Best power efficiency for light work. On battery, the performance is limited anyway. In the Control Panel, Power Options, Change plan settings, Advanced, Processor power management, set the maximum processor state to ninety nine percent to disable turbo boost for a test, which can reduce heat a lot with a small speed loss. Only change what you understand, and note the original values. Check the maker's control app, which may offer quiet and performance profiles.
+## Step 4: Update BIOS, Drivers and Firmware
+Open the maker's support site and update the BIOS, the chipset, the graphics driver and the thermal management driver. Fan curves are often fixed in BIOS updates. Follow instructions carefully, keep the charger connected and do not interrupt a BIOS update. Windows Update also delivers driver updates. If heat began after an update, check the update history and consider rolling back a driver.
+## Step 5: Improve Airflow
+Use the laptop on a hard, flat surface. Beds, sofas and laps block the vents and trap heat. Raise the back with a stand to improve airflow. Keep the vents free from walls and books. A cooling pad with fans can help a little for gaming. Keep the room cooler if you can, and avoid direct sun.
+## Step 6: Clean the Vents Safely
+Turn off the laptop and unplug it. Hold the fan blades still with a soft tool so they do not spin too fast, and blow short bursts of compressed air through the vents. Do not use a vacuum cleaner on the vents, because static and spinning fans can cause damage. If you are comfortable and your warranty allows, open the back panel by following a service guide for your model, and brush dust from the fan and heat sink with a soft brush. If you are not comfortable, ask a technician. Check warranty terms before opening the case.
+## Step 7: Consider Thermal Paste and Fans
+If the laptop is two or three years old and gets hot under load only, dried thermal paste may be the cause. Replacing paste needs careful removal of the heat sink and the right amount of new paste. It is best done by an experienced person. A fan that rattles, grinds or does not spin needs replacement. Use parts compatible with your model. Do not run the laptop with a failed fan.
+## Step 8: Check the Battery
+A swollen battery is dangerous. If the case bulges, the trackpad lifts or the lid does not close, stop using and charging the laptop and take it to a technician. A worn battery can also create heat. Check battery health with the maker's tool or a battery report command, and see our guide on checking laptop battery health.
+## Step 9: Know the Limits
+Gaming and rendering will heat any laptop, so lower graphics settings, cap the frame rate and use a quiet profile. If the laptop shuts down suddenly at high temperature, stop using it until the cause is found. Keep a record of temperature data to show a technician.
+## Worked Example: A Loud Fan While Browsing
+Aman's laptop fan runs loudly while he browses. Task Manager shows a browser extension and a sync tool using a lot of CPU. He removes the extension, pauses the sync and sets Balanced power mode. The fan quiets. Then he blows dust from the vents and uses a stand. The idle temperature falls by fifteen degrees, and the laptop stays comfortable during video calls.
+## Common Mistakes
+Using a vacuum on vents, blocking airflow, ignoring background apps, opening the case without checking warranty, applying too much paste, using a swollen battery and installing random cooling tools.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Hot at idle | Background load | Close apps, scan for malware |
+| Loud fan, cool case | Fan curve or dust | Update BIOS, clean vents |
+| Slows when hot | Throttling | Improve airflow, power mode |
+| Shuts down | Overheating | Stop use, service |
+| Grinding fan | Failing fan | Replace fan |
+=== how-to/fix-itr-refund-not-received-india
+exc+: It includes a reasons table, numbered steps for the portal, bank validation checks, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist. Rules and timelines change, so confirm each step on the official portal.
+lead+: Numbered steps, a table and a checklist follow below.
+## How Refunds Work
+When your tax paid or deducted is more than the tax you owe, you can claim a refund by filing a return. After you file, the return must be verified, usually by e-verification. The department then processes the return, which may include checking income and tax credits against its records. If the processing shows a refund, the department issues it to your bank account that is validated on the portal. If anything in that chain fails, the refund waits or fails. Processing times differ from year to year and case to case. The portal shows each stage, so you do not have to guess. Treat any specific number of days you read online as a rough guide, and confirm with the portal.
+## Step 1: Check the Status on the Official Portal
+Log in to the official income tax portal with your PAN and password. Open the e-file menu, Income tax returns, View filed returns, and find the assessment year. Open the details and see the status: filed, verified, processed, refund issued or refund failed, with dates. If you also use the refund status option from the tax information network, compare the result. Do not use third party sites that ask for your password. If you cannot log in, recover the password through the official reset flow.
+## Step 2: Confirm E-Verification
+A return that is not verified is treated as not filed, so no refund is processed. If the status shows that verification is pending, e-verify now using Aadhaar OTP, net banking, a demat account or another option, within the time allowed. If verification fails, read our guide on e-verification fixes. Keep the acknowledgement.
+## Step 3: Read the Intimation
+After processing, the department sends an intimation to your registered email. Read it carefully. It shows your declared income, the computed tax, the refund, interest and any demand or adjustment. If the computed refund differs from what you expected, the reason is listed. If there is a demand for another year, the department may adjust the refund against it, and you can respond on the portal. If you disagree, use the response options within the time given.
+## Step 4: Validate the Bank Account
+Open My profile, My bank account on the portal, and check that the account you want is added, validated and marked for refund. The account must be in your name, linked to your PAN, active, and it needs a correct IFSC code. Joint accounts need your name as first holder in many cases. Dormant or closed accounts fail. If the account is not validated, add or validate it. Validation can take some time, and the status shows. Avoid typing mistakes in the account number.
+## Step 5: Check Personal Details
+Check that your name, date of birth and PAN match across the bank and the portal. Link PAN with your identity number if required, and see that your mobile number and email are current. A mismatch can cause failures. Update the details on the portal or at the bank as needed.
+## Step 6: Understand Refund Failure Reasons
+A refund can fail when the account is closed, the name does not match, the IFSC has changed after a bank merger, the account is not validated or the bank returns the payment. The portal may show a message for the reason. Fix the cause before asking for a reissue.
+## Step 7: Request a Reissue
+If the status shows refund failed, log in, and open Services, Refund Reissue Request, then choose the assessment year and the validated account, and submit with the required verification. Then track the request. Keep the reference number. If there is a demand, respond first. Reissue processing takes time, so be patient and check the status regularly.
+## Step 8: Use Official Support
+If the status is unclear, use the helpdesk options on the official portal, such as a service request or a call to the official helpline listed there. Keep your acknowledgement number and PAN ready. If you filed through a professional or an authorised partner, ask them to check. Do not pay anyone who offers to release your refund quickly.
+## Step 9: Protect Yourself From Scams
+Fraud messages claim you have a refund and ask you to click a link and enter card details, or to download an app. The real department does not ask for card PINs or OTPs to give you money. If you shared details, contact your bank at once and report the fraud on the official cybercrime portal. Our guide to fake helpline numbers explains the common tricks. Type the portal address yourself.
+## Worked Example: A Failed Refund After a Bank Merger
+Sneha files her return and e-verifies it. Weeks later, the status shows refund failed. She checks the bank account and finds that her bank merged, and the IFSC code changed. She updates the account on the portal, validates it and submits a reissue request. A few weeks later, the refund arrives. She saves the intimation and screenshot for records. She treats the timeline as an example, since processing varies.
+## Common Mistakes
+Forgetting to e-verify, using an unvalidated account, ignoring the intimation, clicking refund links, paying agents and giving the wrong IFSC.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Status verification pending | Return not verified | E-verify |
+| Refund failed | Bank mismatch | Update account, reissue |
+| Refund less than expected | Adjustment or demand | Read intimation, respond |
+| Cannot find status | Wrong year | Select the correct assessment year |
+| Message asks card details | Scam | Ignore and report |
+=== how-to/fix-iphone-call-failed-dropped-calls
+exc+: Readers also get short tests, tips and a final checklist for clear calls.
+lead+: Quick tests and tips are included too for clear calls.
+lead+: Work through them in order.
+## Questions People Ask
+Does Call Failed mean my SIM is dead? Not always, since coverage and settings are common causes. Will Wi-Fi Calling cost extra? Often not, but check your plan. Why do calls drop on trains and highways? Fast movement between towers is hard on the network. Should I keep 5G on? If calls drop, test LTE for a few days. For phone settings on Android, read [[how-to:how-to-enable-volte-vowifi-fix-call-drops-android-apn|VoLTE and call drop fixes]].
+## Step by Step: A Ten Minute Call Repair Routine
+Minute one: airplane mode on and off. Minute two: restart. Minutes three and four: check call forwarding, blocked numbers and Focus. Minutes five and six: update carrier settings and iOS. Minutes seven and eight: turn on Wi-Fi Calling and test. Minute nine: reseat the SIM. Minute ten: test another SIM or phone and decide whether to reset the network settings. Note the result of each step so you can tell the carrier exactly what you tried, which saves time on a support call.
+## Understanding Handover and Why Calls Drop
+When you move, your phone connects to the next tower. A smooth handover keeps the call alive. A poor handover happens when towers are overloaded, when a tower lacks a neighbour list, or when the phone is locked to a band with weak coverage. Carriers fix these on their side, so reporting the exact place and time helps. If drops happen in the same spot every day, give the carrier the street, time and your phone model. Keep the report short and factual.
+## Emergency Calls and Safety
+Do not rely on a phone with call problems for emergencies. Keep a second way to call, such as a landline, a second SIM or a nearby neighbour's number, until the fix is confirmed. Check that emergency calling works without a SIM by trying the emergency screen only in a real emergency, never as a test. Teach family members about backup contacts.
+## Glossary
+SIM is the subscriber identity card. eSIM is a built in digital SIM. VoLTE is voice over LTE. Carrier settings are network configuration files. Handover is moving a call between towers. Airplane mode switches off radios. Network reset restores network defaults. Call forwarding sends calls to another number.
+## Final Checklist
+Test the location, toggle airplane mode, restart, check forwarding and blocked numbers, update carrier settings and iOS, enable Wi-Fi Calling, reseat the SIM, test another SIM, reset network settings and contact the carrier through official channels.
+=== how-to/fix-xbox-app-game-pass-error-0x80073d26
+exc+: Readers also get short tests, tips and a final checklist to install games.
+lead+: Quick tests and tips are included too to install games.
+lead+: Follow them in order.
+## Questions People Ask
+Does the error mean my account is banned? No, it is an install or service problem. Can I install Game Pass games on an external drive? Often with limits, and NTFS drives work best. Do I lose saves after a repair? Cloud saves stay safe, but back up local saves. Is a Windows reset needed? Rarely. For other Windows problems read [[how-to:how-to-fix-windows-11-kernel-security-check-failure-0x139-memory-drive|kernel security check failures]].
+## Step by Step: A Fifteen Minute Repair Routine
+Minute one: check Windows Update and restart. Minutes two and three: update the Store, Xbox app and Gaming Services. Minutes four and five: run wsreset. Minutes six to eight: repair or reset the Store and the Xbox app from Settings. Minutes nine to twelve: reinstall Gaming Services. Minutes thirteen to fifteen: remove leftover game folders and install the game on the main NTFS drive. If the error remains, run the system file repair commands and test again. Note each step and its result.
+## About Drives and Permissions
+Windows Store games use a protected folder and need the drive to support security features. Use an internal NTFS drive when possible. If you must use an external drive, format it as NTFS, plug it into a good port and avoid unplugging it during a download. If you change drive letters, games may fail to start. Check that your user account has full control of the folder where games install, and avoid installing into folders you protected with encryption or compression. Do not use drive cleaners that remove hidden folders.
+## Gaming Performance Tips After the Fix
+Once the game installs, update the graphics driver from the maker's site, close background apps, set a high performance power mode while plugged in, and check that the game files verify properly. Keep at least fifteen percent of the drive free for updates. Back up your save files if the game stores them locally.
+## Glossary
+Gaming Services is the Windows component that supports Store games. Game Pass is a game subscription. wsreset clears the Store cache. NTFS is the Windows file system. Appx package is a Store app format. PowerShell is a command shell. DISM repairs Windows images. SFC checks system files.
+## Final Checklist
+Update Windows and apps, check the drive, run wsreset, repair or reset the Store, reinstall Gaming Services, remove leftover folders, sign in again, check security software and run system repairs only if needed.
+=== how-to/fix-laptop-overheating-loud-fan-windows-11
+exc+: Readers also get short tests, tips and a final checklist for a cooler laptop.
+lead+: Quick tests and tips are included too for a cooler laptop.
+lead+: Try them in order.
+## Questions People Ask
+Is it bad to use a laptop while charging? Normally fine, but heat can rise, so keep airflow clear. Should I undervolt? It can lower heat, but needs care and may be locked on your laptop. How often should I clean the vents? Every six to twelve months, more in dusty homes. Will a new thermal paste fix everything? Only if the old paste was the cause. For battery checks read [[how-to:how-to-check-used-laptop-battery-ssd-health-before-buying-windows-mac|laptop battery and SSD checks]].
+## Step by Step: A Twenty Minute Cooling Routine
+Minute one: note the idle temperature and CPU use. Minutes two to five: close heavy apps, disable startup items and scan for malware. Minutes six to eight: set Balanced power mode and cap the processor state if needed. Minutes nine to twelve: update BIOS and drivers. Minutes thirteen to sixteen: power off and clean the vents with short bursts of air. Minutes seventeen to twenty: place the laptop on a hard surface or stand, measure again and compare. Write the result so you can see improvement and decide whether a service is needed.
+## Gaming and Heavy Work
+For games, lower the resolution or the effects, cap the frame rate to your screen refresh rate, and use a performance profile only when plugged in. For video editing, use proxy files and export at a cooler time of day. For video calls, close other apps and use a lightweight background. If the laptop is still hot, a cooling pad and an external stand with a keyboard help. Limit sessions to allow cooling periods.
+## Glossary
+Thermal throttling reduces speed to cut heat. Thermal paste moves heat from chip to cooler. Heat sink is a metal block that spreads heat. Fan curve defines fan speed at each temperature. BIOS is firmware that controls hardware. Turbo boost is a temporary speed increase. Idle means no heavy work. Airflow is air moving through the case.
+## Final Checklist
+Measure idle temperature, find heavy processes, trim startup apps, choose a balanced power mode, update BIOS and drivers, clean vents safely, use a hard surface, check the battery and see a technician for paste or fan work.
+=== how-to/fix-itr-refund-not-received-india
+exc+: Readers also get short tests, tips and a final checklist. Confirm every step officially.
+lead+: Quick tests and tips are included too.
+lead+: Confirm each step on the portal.
+## Questions People Ask
+Do I get interest on a delayed refund? Rules provide for interest in some cases, so check the intimation. Can I change my bank account after filing? Yes on the portal, then request a reissue if needed. Why does my refund differ from my calculation? Adjustments, mismatched credits or different deductions may apply. Can I track a refund without logging in? Some official status options exist, but log in for full details. For planning future filings, use [[apps:best-free-mutual-fund-sip-tracker-apps-india|investment tracker apps]] to keep records tidy.
+## Step by Step: A Refund Tracking Routine
+Day one after filing: confirm e-verification. After a week: check the status. After processing: read the intimation. If a refund is shown: check your bank statement and the SMS or email. If no credit arrives after the date shown: validate the bank account and check for failure messages. If it failed: update and request a reissue. Keep a log with dates, reference numbers and screenshots. Do not call numbers from search results.
+## Documents to Keep
+Keep the filed return, the acknowledgement, the e-verification confirmation, the intimation, bank statements showing the credit, Form 16, AIS and any notices. Keep digital copies in two places. Keep them for several years, since you may need them for loans, visas or future notices.
+## Glossary
+Intimation is the processing notice. Refund reissue is a new request after a failed refund. Pre-validated account is a bank account confirmed on the portal. Adjustment is setting a refund against a demand. AIS is the annual information statement. E-verification confirms the filing. Assessment year is the year of assessment. Demand is tax due.
+## Final Checklist
+Check status, confirm e-verification, read the intimation, validate the bank account, check PAN and name matches, respond to demands, request a reissue if needed, avoid scams and confirm all steps on the official portal.
+=== how-to/fix-iphone-call-failed-dropped-calls
+## Closing Note
+Call problems feel urgent, but a calm routine fixes most of them. Test the location, refresh the network connection, update settings and use Wi-Fi Calling where signal is weak. Keep your carrier details handy, avoid fake helplines and stay patient.
+=== how-to/fix-xbox-app-game-pass-error-0x80073d26
+exc+: Plus tips and checks.
+## One More Safeguard
+Keep Windows updated and leave enough free space on your game drive. Avoid unplugging external drives during downloads. Keep a note of your Microsoft account details, including recovery options. Do not install game tools from unknown sources, since they can damage the packages. Check the official Xbox support pages for known issues if the error keeps coming back after a Windows update, and wait for a fix if the problem is on the service side.
+## Closing Note
+The error looks scary, but the fixes are safe and ordered. Update, repair the services, reset the Store, check the drive and reinstall. Most players are back in their games within an hour, and a cleaner setup avoids repeat problems.
+=== how-to/fix-laptop-overheating-loud-fan-windows-11
+exc+: Plus tips and checks.
+## One More Safeguard
+Clean your laptop vents on a schedule and keep food and drinks away. Carry it in a padded bag, since knocks can damage fans. Do not block the vents with cables or paper. If you use the laptop for long work days, take short breaks and keep it on a stand. Buy a charger that matches the specification, because cheap chargers create heat. Use the maker's support tool for health checks.
+## Closing Note
+A cool laptop lasts longer and works faster. Measure, reduce load, clean, update and only then consider repairs. Small habits such as a hard surface and a tidy startup list keep temperatures down for years.
+=== how-to/fix-itr-refund-not-received-india
+exc+: Plus tips.
+## One More Safeguard
+Update your mobile number, email and bank details on the portal each year before filing, and check them again after any bank merger or account change. File early rather than at the deadline, because early filers often see faster processing. Respond to every notice on time, and keep your login details safe. Use the official portal and trusted professionals only.
+## Closing Note
+A missing refund is usually a fixable data problem, not a loss. Check the status, verify, validate your bank account and respond to notices. Rules, timelines and screens change, so confirm each step on the official portal or with a qualified tax professional before you act.
+=== how-to/fix-itr-refund-not-received-india
+## Tips for Salaried Taxpayers
+Compare Form 16 with your AIS before filing, since mismatched credits cause adjustments and delays. Make sure your employer has deposited the tax deducted. If your employer is late, you may see a lower credit than expected, and the refund can be affected. Keep payslips and proofs for deductions you claim. Review the pre filled return carefully before submitting, and do not accept values you do not recognise without checking.
+=== how-to/fix-iphone-call-failed-dropped-calls
+## Travel and Roaming Tips
+When you travel, turn on data roaming only if your plan allows it, and check the carrier settings after arriving. If you use a local SIM or eSIM, make sure the plan is active and the right line is selected for calls. Wi-Fi Calling can help in hotels with weak mobile signal. Keep a list of the official helpline numbers of your carrier saved before you travel.
+=== how-to/fix-xbox-app-game-pass-error-0x80073d26
+## Tips for Handheld and Small Drives
+If you play on a small laptop drive, uninstall games you do not play and move saves to the cloud. Keep the Store and Xbox app updated. Avoid filling the drive to the brim, since installs need working space. If your laptop is a handheld style device, plug it into power during large installs and avoid sleep mode while downloading.
+=== how-to/fix-laptop-overheating-loud-fan-windows-11
+## Check Your Charger and Ports
+A cheap or damaged charger can make the laptop run hotter and charge slowly. Use the original or a certified charger with the right wattage, and check the cable for kinks. Warm chargers are normal, but a very hot one is a sign to replace it. Keep ports clean and avoid leaving the laptop in a hot car.
+=== how-to/fix-itr-refund-not-received-india
+## Timeline Notes
+Refund timing depends on when you filed, when you verified, the workload of the department and the accuracy of your data. A clean return with a validated account is usually processed faster than one with mismatches. Treat any quoted number of days as an estimate, and use the portal as the final source. If a long time has passed with no status change, raise a service request on the portal.
+## Do Not Pay for a Refund
+Genuine tax refunds are issued by the department directly into your account, and nobody can speed up your refund for a fee. Be wary of strangers on social media or calls that claim inside contacts. Save evidence and report such offers on the official cybercrime portal.

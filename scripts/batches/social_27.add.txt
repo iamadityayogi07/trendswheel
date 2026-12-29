@@ -1,0 +1,202 @@
+=== social/facebook-reels-not-uploading-fix
+exc+: It includes an export settings table, numbered steps with menu paths for phone and computer, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your next Reel uploads smoothly without wasted time.
+lead+: Numbered steps, a table and a checklist follow below for quick fixes.
+## What Happens When You Upload a Reel
+When you press Share, the app does several things in sequence. It reads your video file, may compress or convert it on the phone, uploads it to Meta servers, then runs automatic checks for format, rights and policy before publishing. Failure can happen at any stage. A file the app cannot read fails instantly. A weak connection makes the upload crawl or stop at a percentage. A rights match on music or footage can hold or block the Reel after it uploads. A restriction on the account can hide the Reel tools altogether. Knowing the stage helps you pick the right fix instead of trying everything at random.
+## Step 1: Check the Video File
+Facebook Reels work best as vertical video with a 9:16 aspect ratio, for example 1080 by 1920 pixels, in MP4 or MOV format with the H.264 codec and AAC audio. Very long files, extremely high resolutions such as 4K at high frame rates, and unusual codecs from some screen recorders or editing apps can fail or process slowly. Reels have a length limit that has changed over time, so check the current limit in the app, and keep short Reels for the best chance of success. If your file is huge, export again at 1080p, thirty frames per second and a moderate bitrate of around eight to twelve megabits per second. Remove the extra audio tracks and avoid files with variable frame rate if your editor allows. A clean export fixes a surprising share of failures.
+## Step 2: Check Rights and Music
+Music you do not own is a common reason for blocks. Use the Facebook audio library or original audio, and avoid commercial songs from outside sources, unless the platform has granted the right. Clips of films, sports or TV can cause an automatic match that removes or mutes the Reel. If you used a trending sound from a personal account, it may not be available to Pages or business accounts, which have a more limited library. Look at your notifications and the Page Support Inbox for rights messages. If a claim is wrong, for example because you created the music, use the dispute option and give clear evidence.
+## Step 3: Fix the Network and the App
+Switch to stable Wi-Fi, because mobile data with a weak signal often stalls an upload. Pause other downloads, and keep the app open on the screen until the upload finishes. Update Facebook from the app store. On Android go to Settings, Apps, Facebook, Storage, Clear cache. On iPhone, offload and reinstall the app if problems continue, after checking that you remember your login details. Restart the phone, and make sure you have at least a few gigabytes of free space, because the app creates temporary files.
+## Step 4: Try Another Way to Upload
+If the phone app keeps failing, try Meta Business Suite on a computer. Go to the Business Suite, choose Create reel, upload the file, add a caption and publish or schedule. Desktop uploads use a different path and can avoid mobile bugs. You can also try the Facebook website in a browser, a different browser or a private window with extensions turned off. If you are using a Page, check that you are acting as the Page, not your personal profile, and that your role allows posting.
+## Step 5: Check Account and Page Restrictions
+If the Reel option is missing or you see a message about restrictions, open Settings and privacy, Support inbox or the Account Quality page for the Page. Violations can limit features or reduce distribution. Fix the issue, remove content that breaks rules and request a review when the option appears. Be patient, because reviews can take days.
+## Worked Example: Reel Stuck at Ninety Percent
+Priya, who runs a handmade jewellery Page, finds her Reel stuck at ninety percent on mobile data. She moves to home Wi-Fi, but it fails again. She looks at the file and sees that her editing app exported 4K at sixty frames per second with a bitrate of fifty megabits per second, which makes a file of nearly a gigabyte for one minute. She exports again at 1080 by 1920, thirty frames and ten megabits per second, which gives a file under one hundred megabytes. She uploads through Meta Business Suite on her laptop and the Reel publishes in a minute. She keeps those export settings as a preset for the future.
+## Quality After Upload
+If the Reel looks blurry, check that the file was not compressed twice. Upload the original export, not a screen recording or a copy sent through a messaging app. Avoid heavy filters and tiny text near the edges, where interface buttons can cover it. Leave safe margins at the top and bottom, and keep important text in the middle.
+## Improve Reach After You Fix It
+A Reel that uploads is only the start. Open with a strong first second, keep a clear topic and add captions or on screen text, because many people watch with sound off. Add a short descriptive caption with relevant keywords and a few hashtags, not a long list. Post consistently, reply to comments quickly and check Insights to see which Reels hold viewers longest.
+## Common Mistakes
+Uploading screen recordings with odd frame rates, using unlicensed music, retrying the same failed file again and again, keeping failed drafts that clutter the account, using mobile data with a weak signal, ignoring app updates and posting from the wrong profile.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Fails instantly | Unsupported file | Re-export as MP4 |
+| Stuck at a percentage | Weak network | Use stable Wi-Fi |
+| Processing for hours | Server delay or rights check | Wait, then retry |
+| Removed after upload | Copyright | Use licensed audio, dispute |
+| Option missing | Restriction or old app | Check status, update |
+=== social/facebook-login-approval-loop-fix
+exc+: It includes a methods table, numbered steps for phone and computer, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can regain access quickly and protect the account from the next lockout.
+lead+: Numbered steps, a table and a checklist follow below for quick recovery.
+## What the Approval Loop Means
+Facebook watches for sign ins that look unusual: a new device, a new city, a different browser, a changed network, many failed attempts or a pattern linked to hacking. When it is not sure, it asks you to prove that you are the owner. It may ask you to check notifications on another device where you are already logged in, to enter a code sent by text or generated by an app, or to confirm your identity with a photo or video. The loop begins when the proof it asks for cannot reach you, for example because the trusted device is lost, the phone number is old, notifications are blocked or the code arrives late and expires. Each failed attempt can add further checks, and the page seems to repeat forever.
+## Step 1: Use a Trusted Device
+If you still have a phone or computer where Facebook is logged in, open it. Look for a notification that says someone tried to log in. Tap it and approve, or go to Settings and privacy, Settings, Accounts Center, Password and security, Where you are logged in, to find the request. Approve only if it was you. Doing this from a device you already use is the quickest way out. Keep the same internet connection as before if possible, because sudden changes can raise suspicion.
+## Step 2: Try Another Way
+On the approval screen, tap Try another way or I don't have access to this. Choose from the available methods: a code by text message to your registered number, a code from an authentication app, an email to an address on the account or a backup code. If the code does not arrive, wait a few minutes before requesting another, because repeated requests can make the delay worse. Check that your phone has signal, that messages from short codes are not blocked and that the number is the one you still use. If you saved backup codes when you set up two factor protection, enter one now. Each can be used once.
+## Step 3: Clear the App and Try the Browser
+Open the phone settings, find Facebook, and clear its cache. Update the app. Log out of other Facebook sessions if you can. Try logging in through a browser on your usual home or mobile network, not through a virtual private network, and use a private window to avoid old cookies. Turn off browser extensions that block scripts. Sometimes a login through the browser succeeds when the app loops.
+## Step 4: Request Recovery From a Known Device
+If nothing works, go to the Facebook recovery page by searching for the official find your account page, enter the email, phone number or name on the account and follow the prompts. Use a device and a location you have used before, since this helps the identity review. You may be asked to upload a selfie video or government identity, depending on the rules in your country. Be careful: only use the official site and app, and never trust people who offer to recover the account for money, because they are scammers. Keep your answers accurate and wait for the response without submitting many requests.
+## Step 5: Secure the Account After Recovery
+When you get in, change the password to a unique, long one, and check Where you are logged in, logging out of unknown sessions. Update the phone number and email in Settings, Accounts Center, Personal details, and add a second email. Set up an authentication app for two factor protection, save the backup codes somewhere safe and offline, and consider adding a trusted device. Review connected apps and remove any you do not recognise. Look at recent activity for posts or messages you did not make.
+## Worked Example: A Lost Phone and a New SIM
+Rahul replaces a lost phone, gets a new SIM and installs Facebook. The login says to check notifications on another device, but the only trusted device was the lost phone, and the old number is no longer his. He taps Try another way and finds that an email on the account is still valid. A code arrives, and he logs in. Then he updates his number, removes the lost phone from the logged in devices, turns on an authentication app and stores backup codes in his password manager. The next sign in on a new tablet works smoothly using the app, without needing a text message.
+## Prevent Future Lockouts
+Keep your recovery details current, because most lockouts happen after a number change. Use more than one method, for example an authentication app and a backup code. Avoid logging in from many devices in a short time. Do not use unknown networks for sensitive actions. Keep the app updated.
+## Common Mistakes
+Requesting codes repeatedly, using a virtual private network while recovering, creating a new account, paying a stranger to recover an account, ignoring emails from the official security address and not saving backup codes.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No notification | Trusted device not logged in | Try another way |
+| No SMS code | Old number or network issue | Use app, email or backup code |
+| Loop after correct code | Cache or cookies | Clear cache, try browser |
+| Locked after many attempts | Rate limit | Wait, then try once |
+| Identity upload requested | Security review | Follow the official steps |
+=== social/facebook-page-insights-metrics-explained
+exc+: It includes a metrics table, numbered steps with menu paths, a worked example, common mistakes, questions people ask, a troubleshooting table and a checklist so that your weekly review leads to better posts instead of confusing charts and wasted effort.
+lead+: Numbered steps, a table and a checklist follow below for clear reading.
+## Why Insights Often Confuse People
+Facebook changed its Page analytics several times, moving from a Page Insights tab to a combined Insights area in Meta Business Suite and, for professional profiles, to a dashboard in the app. Names also shifted: impressions became views, and reach stayed as a count of people. Because the numbers differ in what they count, it is easy to compare the wrong things. A Page can have high views because a few people replayed a video many times, while reach is small. Another Page can have modest views, but a high number of shares and link clicks that bring customers. Learning what each number means is the first step to making decisions from them.
+## Where to Find Insights
+Open Meta Business Suite on a computer or the app, select your Page and tap Insights. You will see an overview with results for a period, usually the last seven or twenty eight days, with a comparison to the earlier period. Tabs break down Results, Audience, Content and Benchmarks, with names that vary by version. For professional profiles on the Facebook app, open your profile, tap Professional dashboard and then Insights. You can change the date range and export data to a spreadsheet.
+## Reach
+Reach is the number of unique accounts that saw any of your content at least once during the period, including from ads if you ran any, and it is often split between organic and paid. Reach tells you how big your audience is for that period. Growing reach beyond your followers means the content was shown to people who did not follow you, often through recommendations. It is a sign of discovery.
+## Views
+Views count how many times your content was played or shown, including repeat views from the same person. Video and Reels have their own measures such as three second plays, one minute plays and watch time. A high view count with a low reach means people watched repeatedly, which may signal strong interest or a looping format. Watch time and the average percentage watched show whether people stay, and retention curves reveal the exact second where viewers drop off.
+## Interactions and Actions
+Interactions include reactions, comments, shares and saves. Shares and saves usually carry more weight than reactions, because they show people found it valuable enough to send or keep. Link clicks, profile visits, messages started and calls show real world interest. For a business, the number of conversations and clicks to your site or shop is more useful than likes. Track the cost or time you spend against such results.
+## Follows and Audience
+Follows show how many people chose to follow your Page, and unfollows show who left. Look at which posts led to spikes in follows, because they attract the right audience. The Audience section shows age, gender, city and country, and often the times when your followers are online. Use this to choose posting hours and languages. If your audience does not match your customers, adjust your content or targeting.
+## How to Compare Posts Fairly
+Compare similar posts, such as one Reel with another Reel, from the same week, because format and timing affect results. Look at the average of your last ten posts for a baseline, and judge a new post by whether it beats that. Do not judge a post in the first hour, since reach continues for days, especially for video. Note the topic, the first line, the thumbnail and the posting time, so you can see patterns.
+## Worked Example: A Bakery Learns From Its Insights
+A local bakery Page has two thousand followers and posts daily. The owner checks Insights for twenty eight days. Reach is eight thousand, but link clicks are low. Reels about behind the scenes baking reach twice as many people as photo posts and bring most new followers, while posts with the weekly menu get fewer views but the most messages for orders. The owner decides to post three Reels a week, keep the menu post every Friday with a clear order button and move posting time to evening when followers are most active. A month later, reach grows by a third and orders through messages rise. The owner ignores the total like count, which barely changed.
+## Benchmarks and Patience
+Compare with your own history before comparing with others. Small Pages with a few hundred followers can have a high reach relative to size if content is good. Algorithms change, so judge trends over several weeks, not a single bad day.
+## Export and Report
+Use the export option to download data, and keep a simple monthly sheet with reach, views, interactions, link clicks, follows and your best post. This helps you show results to clients or partners.
+## Common Mistakes
+Chasing likes, comparing reach with views, judging too early, ignoring negative signals such as hides and unfollows, posting at random times and not exporting data before a big change in tools.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Reach suddenly drops | Content or timing change | Compare formats, test again |
+| Views high, reach low | Repeat plays | Check retention |
+| No data shown | Date range or permissions | Check access |
+| Audience mismatch | Wrong content | Adjust topics |
+| Numbers differ between tools | Different definitions | Use one source |
+=== social/youtube-cant-go-live-fix
+exc+: It includes a requirements table, numbered steps with exact YouTube Studio paths for phone and computer, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist for a smooth first live stream.
+lead+: Numbered steps, a table and a checklist follow below for a smooth start.
+## Why YouTube Makes You Wait
+Live streaming is powerful and easy to abuse, so YouTube asks creators to prove who they are before they can broadcast. The platform requires that the channel be verified, usually with a phone number that receives a code, and then it activates the live feature with a delay of up to twenty four hours. During that time, the Go live button may show a message that live streaming is not enabled, or that you can start in twenty four hours. This is normal, and it stops spam and fraud accounts from going live at once. Beyond the wait, other rules apply: the channel must be in good standing, without a live streaming restriction, and, for streaming from the mobile app, you must meet a subscriber minimum that YouTube sets and may change. Always check the YouTube help centre for the current numbers.
+## Step 1: Verify Your Channel
+Open YouTube on a computer, go to YouTube Studio, choose Settings, then Channel, then Feature eligibility. Under Intermediate features, verify your phone number if requested, by choosing to receive a code by text or a voice call, and entering it. Use a number that you control, and note that a number can be used to verify only a limited number of channels each year. Once done, the intermediate features, which include longer videos and custom thumbnails, become available.
+## Step 2: Enable Live Streaming and Wait
+In YouTube Studio, click Create at the top right, then Go live. If the feature is not yet active, choose Enable or Get started. YouTube then says it can take up to twenty four hours before you can stream. During the wait, do not keep clicking. You can prepare thumbnails, titles, a stream key setup and a rehearsal plan. After a day, try again. If it still does not work, check that you are using the correct channel, since brand accounts may have a different verification state, and log out and in again.
+## Step 3: Look for Restrictions
+Go to Studio, Settings, Channel, Feature eligibility, and look for messages about live streaming. Also open the Content area and the notifications for strikes. A community guidelines strike can block live streaming for a period of about ninety days, and a channel with repeated problems can lose the feature. If you believe a decision is wrong, use the appeal link. Copyright strikes also limit live features. Wait until the penalty ends, and avoid repeating the behaviour that caused it.
+## Step 4: Mobile Requirements and App Fixes
+For streaming from the YouTube mobile app, your channel needs to meet the subscriber requirement, and have live enabled. If you do not, use a computer, which has no subscriber requirement. On the phone, update the app, allow camera, microphone and storage permissions in the phone settings, restart the app and test your internet connection. A stable upload speed of at least a few megabits per second is needed for standard definition, and more for high definition. Use Wi-Fi if possible and close other apps.
+## Step 5: Stream From a Computer
+On a computer, choose Webcam in Studio for a simple stream using your browser camera, or Stream with encoder software such as OBS Studio for control over scenes, screen sharing and graphics. Copy the stream key from Studio, paste it into the software settings, set the resolution and bitrate according to your upload speed, and start streaming. Never share your stream key publicly, because anyone with it can broadcast on your channel. If you suspect a leak, reset the key in Studio.
+## Worked Example: A New Teacher Wants to Stream a Class
+Anita, a tutor with sixty subscribers, wants to teach live. The mobile app shows that live is not available, because she is under the mobile requirement. She uses her laptop instead, opens Studio and finds that her phone number is not verified. She verifies it, enables live streaming and waits one day. The next day she sets up OBS, adds her slides and webcam, copies the stream key, and tests an unlisted stream with a friend. She notices an echo, so she uses headphones and lowers the microphone gain. Her first public class runs smoothly, and she saves the recording for students who miss it.
+## Prepare a Good First Stream
+Pick a clear title with a keyword, write a short description, add a thumbnail and set the audience correctly, noting if the content is made for kids, because that choice changes chat and features. Test with an unlisted stream first. Use a wired connection if you can, keep the camera at eye level with soft light, and check the audio before you start. Have a moderator or enable chat filters, and keep a plan for rude comments.
+## Common Mistakes
+Waiting only a few minutes and giving up, verifying on the wrong channel, forgetting permissions on the phone, sharing the stream key, using too high a bitrate for the connection, ignoring strikes and streaming copyrighted music or videos, which can mute or end a stream.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Live not enabled | Not verified or waiting | Verify, wait 24 hours |
+| Go live missing on phone | Subscriber requirement | Stream from a computer |
+| Stream key rejected | Wrong or reset key | Copy the current key |
+| Stream drops | Weak upload | Lower bitrate, use cable |
+| Live restricted | Strike or policy issue | Wait or appeal |
+=== social/facebook-reels-not-uploading-fix
+exc+: Short checks, tests and fixes too.
+## Step by Step: A Clean Export Routine
+Open your editing app and choose the export settings manually instead of using a share shortcut. Pick a resolution of 1080 by 1920, a frame rate of thirty, the H.264 codec and a bitrate near ten megabits per second, with AAC audio at 128 kilobits or more. Save to the phone gallery, not to a messaging app, and name the file clearly. Check the length, and trim silence at the start. Play the file once before uploading to confirm that the sound and picture match, because a broken file can fail without a clear message. Keep this as a template, so every Reel uses the same trusted settings. If you edit directly in the Facebook app, keep the clips short and avoid stacking many effects, since heavy editing can make the app slow or crash. After the upload, wait for the confirmation and then open the Reel from your profile to check quality.
+## Questions People Ask
+Can I schedule a Reel? Yes, Meta Business Suite lets you schedule. Does a watermark from another app hurt reach? Reels with visible watermarks from other platforms may be shown less, so upload a clean copy. Will deleting and reposting help? Only if the first upload was faulty, and repeated reposting of the same video may look like spam. Why does my Reel have low quality? Compression after upload reduces quality, so start with a sharp file. Can I add music from the phone library? Only if you have the rights, and Facebook may block it. For wider tips on short video, see our guide to [[social:instagram-reels-music-not-available-copyright|music rights on Reels]].
+## Final Checklist
+Export vertical MP4 at 1080p, use licensed audio, update the app, clear the cache, test your network, try Meta Business Suite, check your Page status, appeal wrong flags and keep your export preset for next time.
+=== social/facebook-login-approval-loop-fix
+exc+: Short checks, tests and fixes too.
+## Step by Step: Preparing Backup Access Before You Need It
+Open Settings and privacy, Settings, Accounts Center, Password and security, Two factor authentication, and look at your methods. Add an authentication app such as one from a trusted vendor, scan the QR code and save the setup key in a safe place. Generate recovery codes and save them in a password manager or print them and store them at home. Add a second email address that you can always reach. Check that your phone number is current. Under Where you are logged in, mark your main phone and laptop as trusted, and remove old devices you no longer own. Test by logging in from a browser and choosing the app method, so you know how it feels. Write down the steps for your family member, in case they need to help you when you travel. These ten minutes can save days of stress.
+## Questions People Ask
+Can Facebook support call me? Individual phone support is not usually offered, so use the official help pages and recovery forms. How long does recovery take? It can be minutes with a code or days with an identity review. Will a virtual private network cause the loop? It can, because your location looks odd, so turn it off when logging in. Is the notification a scam? Real approvals appear in your own logged in app, while links in unexpected emails or messages can be phishing. For related issues see [[social:facebook-this-content-isnt-available-right-now|blocked or unavailable content]].
+## Final Checklist
+Approve from a trusted device, try another method, use backup codes, clear cache, try the browser without a virtual private network, request recovery from a known device and secure the account afterwards with an authenticator and current contact details.
+=== social/facebook-page-insights-metrics-explained
+exc+: Short checks, tests and fixes too.
+## Step by Step: A Fifteen Minute Weekly Review
+Open Meta Business Suite and set the date range to the last seven days. Note reach, views, interactions, link clicks and net follows, and compare each with the previous week. Open the Content tab and sort posts by reach, then by interactions. Pick the best and the worst post, and write one sentence on why each did so. Check the audience tab for active times and make sure your next three posts fit those windows. For video, open the retention graph of your best Reel and see where viewers leave, then shorten your next Reel to remove that weak part. Write down one experiment for the week, such as a new hook or a different posting time, and record the result next week. Save the sheet, so that after three months you can see a clear trend.
+## Questions People Ask
+Is a bigger reach always better? Only if it reaches the right people, so check whether those people follow, click or buy. How often do numbers update? Most metrics update within a day, and some take longer. Can I see who viewed my Page? Facebook does not show individual visitors, only totals. Do paid and organic numbers mix? Totals can include both, so use filters. To protect your audience, also read our guide to [[social:facebook-profile-lock-audience-selector|profile and audience settings]].
+## Final Checklist
+Know the difference between reach and views, track interactions that matter, compare like with like, review weekly, export monthly and make one change at a time so you learn what works.
+=== social/youtube-cant-go-live-fix
+exc+: Short checks, tests and fixes too.
+## Step by Step: A Test Stream Before Your Real One
+Create a stream in Studio, set it to unlisted and give it a clear test title. Open your software, paste the stream key and choose a resolution that suits your upload speed, such as 720p at thirty frames for a modest connection. Start streaming and open the stream preview in another browser window or on your phone. Speak, move and share a slide, then check for delay, echo, low volume and dropped frames. Watch the health indicator in Studio, which warns about bitrate or connection problems. End the stream and watch the recording to see what viewers see. Fix the issues, such as lowering the bitrate, adjusting the microphone gain or moving the camera. Only then create the public stream, schedule it, and share the link in advance. Always keep a backup device ready with the app logged in, in case your main setup fails.
+## Questions People Ask
+Does going live help growth? It builds a closer bond with viewers, and recordings can be edited into videos and Shorts. Can I stream games? Yes, with encoder software and respect for the game publisher rules. Why was my stream muted? Music claims can mute sections, so use licensed audio. Can I go live with fewer than the required subscribers on a phone? Not from the app, but you can from a computer. For channel growth basics, see our guide on [[social:youtube-shorts-monetization-eligibility-views|Shorts monetization rules]].
+## Final Checklist
+Verify the phone number, enable live and wait a day, check for restrictions, grant permissions, test with an unlisted stream, protect the stream key, watch the health indicator and review the recording after the stream.
+=== social/facebook-reels-not-uploading-fix
+## Glossary
+Aspect ratio is the width to height shape of the video. Bitrate is how much data per second the video uses. Codec is the method used to compress video. Processing is the stage after upload when Facebook checks and prepares the Reel. Draft is a saved unfinished Reel. Business Suite is the free Meta tool for planning and posting from a computer. Content match is an automatic rights check against known music and video.
+## Closing Note
+Reels reward consistent effort, and nothing is more frustrating than a good video that will not upload. Keep a small checklist, a trusted export preset and a computer upload path ready, and most failures will cost you minutes, not days.
+## Good Habits for Creators
+Back up your original footage before editing, so that a failed export never costs you the clip. Keep your phone storage clear, label drafts and delete failed uploads, so you know what is live. Check your Page notifications daily for rights or policy messages and act fast. Test new sounds on a draft before the day you need to publish. Plan a week of Reels in advance and schedule them from a computer, which reduces the stress of last minute failures and gives you time to fix any problem.
+=== social/facebook-login-approval-loop-fix
+## Glossary
+Trusted device is a phone or computer Facebook already recognises. Two factor authentication is a second proof on top of your password. Authenticator app generates short codes on your phone. Backup code is a one time code saved for emergencies. Checkpoint is a security screen that blocks access until you verify. Accounts Center is the shared settings area for Meta apps. Session is a logged in device.
+## Closing Note
+Security checks are annoying, but they exist because accounts are valuable targets. The best defence is preparation: current contact details, an authenticator app, saved backup codes and a short list of trusted devices that you review every few months.
+## Warning Signs of a Real Attack
+Treat an unexpected approval request as a possible attack if you did not try to log in. Do not approve it, change your password at once, log out of all sessions and check your email for security messages. Be wary of messages that claim your account will be deleted unless you click a link, because Facebook does not work that way. If you receive login codes you did not request, someone may know your email or number and be trying to break in, so strengthen your password and turn on the authenticator app.
+=== social/facebook-page-insights-metrics-explained
+## Glossary
+Reach is the count of unique people who saw content. Views are the total number of times content was shown or played. Interactions are reactions, comments, shares and saves. Engagement rate is interactions divided by reach or followers. Retention is how much of a video people watch. Organic means unpaid. Paid means promoted with ads. Benchmark is a comparison point, ideally your own history.
+## Closing Note
+Insights are a feedback loop, not a scoreboard. Use them to learn what your audience values, test one change at a time and keep what works. A small Page that reads its numbers weekly will usually outgrow a larger Page that never looks.
+## Turning Numbers Into a Plan
+Choose one goal for the month, such as more messages, more website clicks or more followers. Pick the one or two metrics that match the goal, and ignore the rest for now. Write three post ideas aimed at that goal, post them in your best time windows and check the numbers after a week. If a format works, repeat it with a new topic. If it fails, change the hook or the length, not everything at once. Share the monthly summary with your team so that everyone understands what to repeat.
+=== social/youtube-cant-go-live-fix
+## Glossary
+Stream key is the secret code that connects your software to your channel. Encoder is software that sends video to YouTube. Bitrate is the data rate of the stream. Latency is the delay between you and viewers. Feature eligibility is the Studio page that lists unlocked features. Strike is a penalty for breaking rules. Unlisted means viewers need the link.
+## Closing Note
+The wait to go live is short, but preparation makes the first stream better. Verify early, test quietly and plan your content, so that when the button turns on you are ready to give viewers something worth watching.
+## Safety and Etiquette on Live
+Turn on chat moderation tools, such as blocked words and slow mode, before you start. Appoint a trusted moderator who can remove abusive comments. Avoid showing private information on screen, such as addresses, emails, tabs with personal accounts or notification pop ups, and close apps that might show messages. Credit the music and clips you use, and respect the rules for kids content. Keep your stream key private, and reset it if you share your screen by mistake. A calm, prepared stream builds trust and keeps your channel in good standing.
+=== social/facebook-login-approval-loop-fix
+## What to Do If You Do Not Get Back In
+If every method fails, stay calm and keep records. Write down the email, phone number and username on the account, the last time you logged in and the devices you used. Gather any identity document that matches the account name. Use the official recovery pages only, wait the stated time between requests and avoid repeated attempts that may lock the form. If the account was hacked and you cannot reach it, report it through the official hacked account page. While you wait, warn friends through other channels that messages from your account may be scams. For business Pages, ask another admin to remove the access of the affected profile.
+=== social/facebook-page-insights-metrics-explained
+## Mistakes That Waste Months
+Many Page owners watch only follower count, boost posts without a goal, copy a competitor's schedule without checking their own audience or change many things at once and never learn what caused a change. A better habit is a simple notebook or spreadsheet. Record the date, the format, the topic, the first line, the posting time and the main results. After a month, sort by results and look for patterns. You will often find that two or three topics produce most of your reach and sales. Make more of those, and drop low value posts that take time but bring nothing.
+=== social/youtube-cant-go-live-fix
+exc+: Quick tests too.
+## When the Stream Works but Viewers Complain
+If viewers report buffering, lower your resolution or bitrate and check that no one at home is using the connection heavily. If they cannot hear you, test the microphone levels and the audio source in your software. If the picture is dark, add a light in front of you. Ask a friend to watch on a phone and a computer. Keep notes after each stream about what went wrong and fix one thing at a time. Over several streams, your quality will rise.
+=== social/facebook-reels-not-uploading-fix
+exc+: Quick tests too.
+## When Nothing Works
+If the Reel still will not upload after all the steps, record a short test video directly inside the Facebook app and try to post that. If it works, the problem is your original file. If it fails, the problem is the app, the account or the network. Try another phone or another account that you manage, to see whether the issue follows the account. Contact support through the Help centre and attach the error message, the time and the device model. Keep your original video safe, and post it later when the issue is resolved.
+=== social/facebook-page-insights-metrics-explained
+## One More Check
+Compare your Page with two similar Pages in the Benchmarks tab, if it is available, but treat the comparison as a hint, not a rule.
+=== social/youtube-cant-go-live-fix
+exc+: Short checks, tests and fixes and tips included.
+## One More Check
+Open Studio, Content, Live, and confirm that your scheduled stream has a title, thumbnail and audience setting before the start time, so viewers who follow you can find it easily.
+=== social/youtube-cant-go-live-fix
+## Last Tip
+Keep your internet cable close to the router and your phone charged during the stream.

@@ -1,0 +1,195 @@
+=== how-to/fix-app-not-installed-error-android
+title: How to Fix App Not Installed Error on Android: Package Conflicts, Parse Errors, Storage, Signature Mismatch and Play Protect Blocks
+mt: Fix App Not Installed Error on Android: Package and Parse Fixes
+md: Fix the App Not Installed error on Android: package conflicts, parse errors, low storage, signature mismatch, wrong build and Play Protect blocks.
+kw: app not installed android, package conflicts with existing package, there was a problem parsing the package, apk install failed, signature mismatch android, play protect blocked install, fix apk not installing
+tags: Android; App Not Installed; APK; Parse Error; Play Protect; Fixes
+alt: Four-stage Android install fix covering the exact message, storage, old versions and a safe source check
+badge: INSTALL FIX
+t1: Fix App Not Installed
+t2: Error on Android
+s1: Read the message, free space, remove the old version and use a safe, correct
+s2: APK.
+card: Message|Package conflict|Parse error|Not compatible|Blocked by Play Protect
+card: Cause|Low storage|Old signed version|Wrong build|Corrupt download
+card: Fix|Free space|Uninstall old app|Download again|Check source
+dt: Fix the Install Step by Step
+dsub: Identify the message, free space, remove conflicting versions and download a correct APK from a trusted source
+step: 1. Read|Note the exact error|message and Android version|Clue
+step: 2. Clear|Free storage and remove|the old version|Space
+step: 3. Replace|Download a correct APK|for your device|Match
+step: 4. Check|Review Play Protect and|file source|Safe
+take: App Not Installed usually means a conflict, a bad file or a lack of space, and the exact message tells you which one.
+desc: The App Not Installed message appears when Android refuses an install, and the real reason hides behind a short sentence. This guide explains the common causes: low storage, a conflicting older version signed with a different key, a damaged or partial APK download, a package built for another processor or Android version, split app bundles installed as a single file, parental or work restrictions, and Play Protect blocks. It gives numbered steps with menu paths, how to check the APK source and signature safely, how to install bundles, when to avoid unofficial files, and a troubleshooting table.
+exc: Why does Android say App Not Installed? This article explains package conflicts, parse errors, storage, signature mismatch, wrong builds, bundle files, restrictions and Play Protect, with numbered fixes, safe source checks and a table that links each message to a cause.
+---
+**When Android says App Not Installed,** read the **exact message**, then **free storage**, **uninstall the existing version** if the app is a **different signed copy**, **download the APK again** from the **official source**, confirm it matches your **Android version and processor** and check **Play Protect and install permissions**. **Parse errors** often mean a **corrupt or incompatible file**, and **bundle files** need a **bundle installer**. **Never install unknown APKs from chats**.
+## Messages and Causes
+| Message | Likely cause |
+| Package conflicts with existing | Different signature |
+| Problem parsing the package | Corrupt or incompatible file |
+| App not compatible | Wrong Android or CPU version |
+| Blocked by Play Protect | Unknown or risky app |
+## Free Space and Clean Up
+Low storage blocks installs. See [[how-to:how-to-fix-android-insufficient-storage-available-error-play-store-install-failed|storage errors]].
+!fig Read, clear, replace and check.
+## Play Store Problems
+See [[how-to:fix-google-play-store-download-pending-error|download pending fixes]].
+## Safe Sources
+See [[social:whatsapp-suspicious-link-check-safely|checking links and APKs]].
+## Quick Checklist
+Read the message, free space, remove the old copy and use an official file.
+???
+What does Package conflicts with an existing package mean? :: An installed app has the same name but a different signature.
+How do I fix a parse error? :: Download the file again and confirm it fits your Android version.
+Why does my APK not install? :: It may be corrupt, incompatible or blocked by settings.
+Can I install split bundles directly? :: No, use a bundle installer.
+Is it safe to turn off Play Protect? :: Avoid it, and install only trusted files.
+Will uninstalling delete my data? :: Yes, so back up the app first.
+
+=== how-to/fix-google-play-store-error-codes
+title: How to Fix Google Play Store Error Codes: Authentication Required, RH-01, DF-DFERH-01, Error 495 and Purchase Failed on Android
+mt: Fix Google Play Store Error Codes: Common Causes and Fixes
+md: Fix common Google Play Store error codes: authentication required, RH-01, DF-DFERH-01, error 495 and purchase failed, with cache, account and date fixes.
+kw: google play store error codes, play store authentication is required, rh-01 error, df-dferh-01, play store error 495, play store purchase failed, play store not working
+tags: Google Play Store; Error Codes; Android; Account; Cache; Fixes
+alt: Four-stage Play Store error fix covering cache, account, date and time, and update of services
+badge: PLAY STORE ERRORS
+t1: Fix Play Store
+t2: Error Codes
+s1: Clear cache, check the account and date, update Play services and sign in
+s2: again.
+card: Cache|Clear Play Store|Clear Play services|Restart phone|Check storage
+card: Account|Sign out and in|Remove cards|Check payment|Add account again
+card: System|Date and time|Update Play services|Free space|Check network
+dt: Clear Play Store Errors
+dsub: Reset cache, repair account sign in, check date and update Play services
+step: 1. Cache|Clear Play Store and|Play services cache|Reset
+step: 2. Account|Sign out and sign in|to Google|Refresh
+step: 3. Time|Set date and time to|automatic|Sync
+step: 4. Update|Update Play Store and|services|Latest
+take: Most Play Store errors clear when you reset cache, repair the Google account sign in and make sure date, time and updates are correct.
+desc: Play Store error codes look random, but most come from a small set of causes: damaged cache, account sign in problems, wrong date and time, outdated Play services or a payment profile issue. This guide explains how to read common messages such as Authentication is required, RH-01, DF-DFERH-01, error 495 and purchase failed, and gives numbered steps for clearing cache, removing and adding the Google account, resetting date and time, updating Play services, checking storage, fixing payment methods, and testing with a safe app. It includes a table of codes and what to try first.
+exc: What do Google Play Store error codes mean? This article explains common messages such as authentication required, RH-01, DF-DFERH-01, error 495 and purchase failed, with cache, account, date and time, Play services and payment fixes and a table that links each code to a first step.
+---
+**To fix Google Play Store error codes,** **clear the cache and data of Google Play Store and Google Play services**, **restart the phone**, set **date and time to automatic**, **sign out of the Google account and sign in again**, **update Play Store and Play services**, check **storage and network** and, for **purchase errors**, review the **payment method**. If the message names a **code**, match it in the **table below** and try the **first fix** before changing other settings.
+## Common Codes
+| Code | First thing to try |
+| Authentication required | Re sign in, check payment profile |
+| RH-01 or DF-DFERH-01 | Clear cache and account |
+| Error 495 | Clear cache, check network |
+| Purchase failed | Check payment method |
+## Clear Cache and Data
+Clear Play Store and Play services. See [[how-to:fix-google-play-store-download-pending-error|download pending fixes]].
+!fig Cache, account, time and update.
+## Account and Payment
+See [[how-to:how-to-fix-android-insufficient-storage-available-error-play-store-install-failed|storage related errors]].
+## Phone Health
+See [[how-to:how-to-fix-slow-android-phone-lag-after-update-storage-animations|slow phone fixes]].
+## Quick Checklist
+Cache, account, date, updates and payment.
+???
+Why does Play Store say authentication is required? :: Your sign in or payment profile needs verification.
+What is error RH-01? :: A server or account retrieval problem, often fixed by clearing cache and re adding the account.
+Will clearing data delete my apps? :: No, it resets the store, not your apps.
+Why does the date matter? :: Wrong time breaks secure connections.
+Can storage cause errors? :: Yes, full storage stops downloads.
+When should I contact support? :: If errors continue after all steps.
+
+=== how-to/fix-nfc-tap-to-pay-not-working-android
+title: How to Fix NFC and Tap to Pay Not Working on Android: Google Wallet, Default Payment App, Phone Case, Antenna Position and Security Checks
+mt: Fix NFC and Tap to Pay Not Working on Android Phones
+md: Fix NFC and tap to pay not working on Android: turn on NFC, set the default payment app, check Google Wallet cards, phone case and antenna alignment.
+kw: nfc not working android, tap to pay not working, google wallet nfc fix, default payment app android, nfc antenna location, contactless payment failed, nfc case interference
+tags: NFC; Tap to Pay; Android; Google Wallet; Contactless; Fixes
+alt: Four-stage NFC fix covering NFC switch, payment app, card setup and antenna position
+badge: NFC FIX
+t1: Fix NFC and Tap
+t2: to Pay on Android
+s1: Turn on NFC, set the payment app, check the card and align the antenna with
+s2: reader.
+card: Switch|NFC on|Screen unlocked|Airplane mode off|Restart phone
+card: App|Default payment app|Wallet card active|Token status|Update apps
+card: Position|Antenna location|Remove thick case|Hold steady|Try another terminal
+dt: Get Tap to Pay Working
+dsub: Enable NFC, set the default payment app, check the card and align the phone antenna
+step: 1. Enable|Turn on NFC and keep|the screen unlocked|Switch
+step: 2. App|Set Google Wallet as|default payment app|Default
+step: 3. Card|Check the card status|in the wallet|Active
+step: 4. Align|Hold the phone antenna|near the reader|Position
+take: Tap to pay fails most often because NFC is off, the wrong payment app is default, the card needs re verification or the antenna is not near the reader.
+desc: Tap to pay can fail at the worst moment, at a shop counter or a metro gate. This guide explains why NFC and contactless payments stop working on Android, including NFC turned off, airplane mode, the wrong default payment app, a card that needs re verification, a thick or metal phone case, wrong antenna position, screen lock rules, software updates, rooted or modified phones, and terminal limits. You get numbered steps with menu paths, how to find the antenna, how to test with a transit card, safe payment tips, and a troubleshooting table.
+exc: Why does tap to pay not work on your Android phone? This article explains NFC settings, default payment app, wallet card status, case and antenna position, lock screen rules, updates, rooted phones and terminal limits, with numbered fixes and a table of symptoms and causes.
+---
+**If NFC or tap to pay is not working on Android,** open **Settings, Connected devices, Connection preferences, NFC** and turn it **on**, set **Google Wallet as the default payment app**, **unlock the screen**, check that the **card is active** in the wallet, remove a **thick or metal case** and hold the **antenna area** near the **reader for a few seconds**. Update the phone and wallet, **restart**, and try another **terminal** or **card** to find the cause.
+## Quick Causes
+| Cause | Sign |
+| NFC off | Nothing happens at reader |
+| Wrong default app | Reader reads another app |
+| Card needs verification | Wallet shows a warning |
+| Case or metal | Weak signal |
+## Switch and Default App
+Check the path on your phone. See [[how-to:how-to-fix-android-phone-restarting-randomly-reboot-loop-battery-overheating-safe-mode|phone stability fixes]].
+!fig Enable, app, card and align.
+## Antenna Position
+Most phones have it near the back centre or top. See [[how-to:fix-android-phone-overheating-while-charging-gaming|heat and charging issues]].
+## Payment Safety
+See [[social:fake-customer-care-number-scam-india|fake helpline scams]].
+## Quick Checklist
+NFC on, default app set, card active, case off and phone updated.
+???
+Where is the NFC switch? :: Usually in Settings under Connected devices, Connection preferences or Wireless settings.
+Why does the reader not detect my phone? :: The antenna may be misaligned or blocked by a case.
+Do I need to unlock the phone? :: Many payments need the screen on and unlocked.
+Can rooted phones use tap to pay? :: Often not, because of security checks.
+Why does my card show a warning? :: It may need verification by the bank.
+Is tap to pay safe? :: It uses tokens, but keep your phone locked and updated.
+
+=== how-to/fix-safari-not-loading-pages-iphone-wifi-works
+title: How to Fix Safari Not Loading Pages on iPhone While Wi-Fi Works: DNS, Private Relay, Content Blockers, Cache and Screen Time Checks
+mt: Fix Safari Not Loading Pages on iPhone When Wi-Fi Works
+md: Fix Safari not loading pages on iPhone while Wi-Fi works: check DNS, Private Relay, content blockers, website data, VPN, Screen Time and network reset.
+kw: safari not loading pages iphone, safari cannot open page, iphone wifi works safari not, icloud private relay safari, safari content blocker, clear safari website data, iphone dns fix
+tags: iPhone; Safari; Wi-Fi; DNS; Private Relay; Fixes
+alt: Four-stage Safari fix covering test another app, Private Relay and VPN, content blockers and network reset
+badge: SAFARI FIX
+t1: Fix Safari Not Loading
+t2: Pages on iPhone
+s1: Test another browser, switch off Private Relay and blockers, clear data, reset
+s2: the network.
+card: Test|Another browser|Mobile data|Another site|Other devices
+card: Switch off|Private Relay|VPN|Content blockers|Screen Time limits
+card: Reset|Website data|Wi-Fi DNS|Network settings|Router restart
+dt: Find Why Safari Fails
+dsub: Test other apps and networks, switch off Private Relay and blockers, clear data and reset DNS
+step: 1. Test|Try another browser and|mobile data|Narrow it down
+step: 2. Disable|Turn off Private Relay,|VPN and blockers|Rule out
+step: 3. Clear|Clear Safari website data|and history|Cache
+step: 4. Reset|Set DNS or reset network|settings|Network
+take: When Wi-Fi works but Safari does not, the fault is usually DNS, a privacy feature, a content blocker or corrupt website data, and quick tests show which.
+desc: An iPhone that shows Wi-Fi bars but Safari says it cannot open the page is confusing, because other apps may work. This guide explains the likely causes: DNS problems on the router, iCloud Private Relay, VPN profiles, content blockers, damaged website data, Screen Time web limits, date and time errors, IPv6 or captive portal issues and router glitches. It offers numbered steps with menu paths for testing another browser and mobile data, switching off privacy features, clearing Safari data, changing DNS, resetting network settings and restarting the router, plus a troubleshooting table.
+exc: Why does Safari not load pages when Wi-Fi works? This article explains DNS, Private Relay, VPN, content blockers, website data, Screen Time limits, captive portals and router issues, with numbered tests, menu paths, DNS and reset steps and a troubleshooting table.
+---
+**If Safari will not load pages but Wi-Fi works,** test **another browser and mobile data** to narrow it down, then switch off **iCloud Private Relay, VPN and content blockers**, **clear Safari website data**, check **Screen Time web limits**, set a **different DNS** such as a public resolver and **restart the router**. If all else fails, **reset network settings**. A problem on **one network only** usually points to the **router or DNS**.
+## Quick Tests
+| Test | What it tells you |
+| Mobile data works | Wi-Fi or router issue |
+| Other browser works | Safari settings issue |
+| Other devices fail | Router or internet issue |
+| One site fails | Site or content blocker |
+## Switch Off Privacy Features
+Turn off Private Relay and VPN to test. See [[how-to:how-to-fix-iphone-wifi-keeps-disconnecting-drops-randomly-ios-private-address|iPhone Wi-Fi drops]].
+!fig Test, disable, clear and reset.
+## DNS and Router
+See [[how-to:how-to-set-up-pi-hole-network-wide-ad-blocker-home-router-dns|DNS and router filtering]].
+## Screen Time and Blockers
+See [[how-to:how-to-fix-forgot-screen-time-passcode-iphone-ipad-reset-apple-id-parental-controls|Screen Time restrictions]].
+## Quick Checklist
+Test, switch off features, clear data and reset DNS.
+???
+Why does Safari fail while other apps work? :: Safari may be blocked by Private Relay, a blocker, a limit or cache.
+Will clearing website data log me out? :: Yes, from many sites.
+Should I use a custom DNS? :: It can help if the router DNS fails.
+What does Reset Network Settings do? :: It removes saved Wi-Fi networks and VPN settings.
+Why does it fail only at home? :: The router or its DNS may be the cause.
+Can a captive portal block Safari? :: Yes, hotel and cafe Wi-Fi may need a login page.

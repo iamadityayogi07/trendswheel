@@ -1,0 +1,202 @@
+=== tech/rust-ownership-borrow-checker-lifetimes-explained
+title: Rust Ownership, Borrowing and Lifetimes Explained: Move Semantics, the Borrow Checker and Memory Safety Without Garbage Collection
+mt: Rust Ownership and Borrowing Explained: Lifetimes and Borrow Checker
+md: Rust ownership explained: move semantics, borrowing rules, lifetimes, the borrow checker, Box, Rc and Arc, and memory safety without a garbage collector.
+kw: rust ownership explained, rust borrow checker, rust lifetimes, rust move semantics, rust memory safety, rust vs c++ memory, rust references mutable immutable
+tags: Rust; Ownership; Borrow Checker; Memory Safety; Lifetimes; Systems Programming
+alt: Four-stage diagram of Rust ownership showing a value, a move, borrowing rules and the compiler check that frees memory at scope end
+badge: RUST OWNERSHIP
+t1: Rust Ownership and
+t2: Borrowing Explained
+s1: One owner, shared or exclusive borrows, and memory freed at
+s2: scope end.
+card: Owner|One per value|Moves transfer|Drop at scope end|No double free
+card: Borrow|Shared or mutable|Many readers or|One writer|Never both together
+card: Lifetime|Reference validity|Checked by compiler|No dangling refs|Annotations when needed
+dt: How Rust Checks Memory Safety
+dsub: Every value has one owner, borrows follow strict rules and the compiler proves references stay valid
+step: 1. Own|A value has exactly|one owner variable|One owner
+step: 2. Move|Assignment moves the|value, old name is dead|Move not copy
+step: 3. Borrow|Many shared borrows or|one exclusive borrow|Aliasing XOR mutation
+step: 4. Drop|Memory is freed when|the owner leaves scope|Automatic cleanup
+take: Rust turns memory rules into compile time checks, so most memory bugs never reach runtime and no garbage collector is needed.
+desc: Rust promises memory safety without a garbage collector, and the idea behind that promise is ownership. This guide explains how every value has one owner, how moves transfer ownership, why copies differ from moves, how shared and mutable borrows follow aliasing rules, what lifetimes really describe, how the borrow checker rejects dangling references, when to use Box, Rc, Arc and RefCell, how it compares with C++ and garbage collected languages, and common compiler errors with fixes that beginners hit.
+exc: Why does Rust refuse code that C++ happily compiles? This article explains ownership, moves, copies, shared and mutable borrows, lifetimes and the borrow checker, then covers smart pointers such as Box, Rc and Arc, compares Rust with C++ and garbage collected languages, and shows how to read the most common compiler errors.
+---
+**Rust ownership** is the rule set that gives the language **memory safety without a garbage collector**: every value has **one owner**, assignments **move** ownership, references **borrow** values under strict **shared or exclusive** rules, **lifetimes** prove that references never outlive their data, and the **borrow checker** enforces all of it at **compile time**. When the owner goes out of scope, Rust frees the memory automatically, so **use after free, double free and data races** are rejected before the program ever runs.
+## The Three Ownership Rules
+| Rule | Meaning |
+| One owner | Each value has exactly one variable that owns it |
+| Moves | Assigning or passing a value transfers ownership |
+| Drop | When the owner leaves scope the value is freed |
+## Moves Versus Copies
+Small plain types such as integers copy. Heap types such as String and Vec move. See [[tech:memory-allocators-malloc|how allocators hand out heap memory]].
+!fig One owner, move, borrow and automatic drop.
+## Borrowing: Shared or Exclusive
+You may hold many shared references or one mutable reference, never both at the same moment. This rule also prevents data races, which relates to [[tech:race-conditions-deadlocks-explained|race conditions and deadlocks]].
+## Lifetimes
+A lifetime is the span in which a reference is valid. The compiler infers most of them, and you annotate only when it cannot. See [[tech:memory-safe-languages-rust-vs-cpp|memory safe languages compared]].
+## Smart Pointers
+Box owns heap data, Rc shares ownership in one thread, Arc shares across threads and RefCell moves checks to runtime. For the hardware side see [[tech:virtual-memory-paging-tlb-page-faults-explained|virtual memory and paging]].
+## Common Compiler Errors
+Borrow of moved value, cannot borrow as mutable more than once and missing lifetime specifier.
+## Quick Checklist
+Prefer borrowing, clone only when needed, keep borrows short and let the compiler guide you.
+???
+What is ownership in Rust? :: A set of rules where each value has one owner and is freed when that owner goes out of scope.
+Why does Rust not need a garbage collector? :: The compiler knows when each value is dropped, so memory is freed at fixed points without a runtime collector.
+What does the borrow checker do? :: It verifies that references are valid and that mutable access is exclusive at compile time.
+What is a lifetime? :: The span of code in which a reference remains valid, usually inferred by the compiler.
+When should I use Rc or Arc? :: When several owners must share one value, Rc for one thread and Arc across threads.
+Is Rust always faster than C++? :: Not always, but it matches C++ speed in many cases while removing a large class of memory bugs.
+
+=== tech/mesi-cache-coherence-protocol-explained
+title: MESI Cache Coherence Protocol Explained: How Multicore CPUs Keep Caches Consistent With Snooping, Directories, Invalidation and Atomics
+mt: MESI Cache Coherence Explained: Snooping, Directories and Atomics
+md: MESI cache coherence explained: the four line states, snooping versus directory protocols, invalidation traffic, atomics and why shared counters scale badly.
+kw: mesi protocol explained, cache coherence multicore, snooping vs directory coherence, cache line invalidation, atomic operations cache, false sharing coherence, moesi mesif
+tags: Cache Coherence; MESI; CPU Architecture; Multicore; Atomics; Performance
+alt: Four-stage diagram of MESI cache coherence showing a read, a write that invalidates other copies and a shared line state
+badge: CACHE COHERENCE
+t1: MESI Cache Coherence
+t2: in Multicore CPUs
+s1: Cores tag each cache line Modified, Exclusive, Shared or Invalid so reads stay
+s2: consistent.
+card: States|M E S I|Four line states|Tracked per line|Small state machine
+card: Snoop|Bus watching|Broadcast messages|Good for few cores|Simple design
+card: Directory|Owner tracking|Point to point|Scales to many cores|Extra storage
+dt: How Cores Agree on Memory
+dsub: Every cache line has a state, and writes invalidate other copies so all cores see one value
+step: 1. Read|Core loads a line and|gets Exclusive or Shared|Line in cache
+step: 2. Share|More cores read and the|line becomes Shared|Many readers
+step: 3. Write|Writer sends invalidate|and becomes Modified|Others Invalid
+step: 4. Flush|Dirty line is written|back or forwarded|Latest value wins
+take: Coherence hardware hides the caches from programs, but every write to shared data costs invalidation traffic that limits scaling.
+desc: Modern CPUs give each core private caches, yet programs expect one consistent view of memory. The cache coherence protocol makes that possible. This guide explains MESI states, how reads and writes change them, how snooping and directory designs differ, what MOESI and MESIF add, why atomic operations and locks create invalidation traffic, how false sharing slows threads, how to measure coherence misses with performance counters, and design patterns that make shared counters and queues scale on many cores.
+exc: Why does a shared counter slow down as you add threads? This article explains MESI states, how reads and writes move a cache line between them, snooping and directory protocols, MOESI and MESIF, atomics and false sharing, how to spot coherence misses with counters and patterns that scale.
+---
+**MESI cache coherence** keeps the private caches of a **multicore CPU** consistent by giving every **cache line** one of four states: **Modified, Exclusive, Shared or Invalid**. When a core writes, the protocol **invalidates other copies** through **snooping or a directory**, so every core sees the latest value. This costs **invalidation traffic**, which is why **atomic counters, locks and false sharing** slow down as more **threads** touch the same line.
+## The Four States
+| State | Meaning |
+| Modified | Only this cache has the line and it is dirty |
+| Exclusive | Only this cache has the line and it is clean |
+| Shared | Several caches hold a clean copy |
+| Invalid | The copy is not usable |
+## Reads and Writes
+A read can leave a line Exclusive or Shared. A write needs ownership first. See [[tech:cpu-cache-l1-l2-l3-cache-lines-locality|cache lines and locality]].
+!fig Read, share, write and flush.
+## Snooping Versus Directory
+Snooping broadcasts messages, and a directory tracks owners. Large chips use directories. See [[tech:numa-explained-multi-socket-memory-latency|NUMA memory latency]].
+## Atomics and Locks
+Atomic operations pull a line to the writing core. See [[tech:lock-free-programming-compare-and-swap-atomics|lock free programming]].
+## False Sharing
+Unrelated variables on one line fight over ownership. Pad hot fields to separate lines. See [[tech:amd-3d-v-cache-l3-latency|large L3 caches]].
+## Quick Checklist
+Shard counters, pad hot data, prefer read mostly sharing and measure with counters.
+???
+What does MESI stand for? :: Modified, Exclusive, Shared and Invalid, the four states of a cache line.
+Why do cores need cache coherence? :: Each core has private caches, so hardware must keep copies of the same memory consistent.
+What is the difference between snooping and directory protocols? :: Snooping broadcasts to all caches, while a directory tracks which caches hold a line and sends targeted messages.
+What is false sharing? :: Different variables on the same cache line causing needless invalidations between cores.
+Do atomics bypass caches? :: No, they use the coherence protocol and pull the line into the executing core.
+What do MOESI and MESIF add? :: Owned and Forward states that reduce memory writes and speed up sharing between caches.
+
+=== tech/syn-flood-syn-cookies-explained
+title: SYN Flood and SYN Cookies Explained: TCP Backlog, Half-Open Connections, DDoS Mitigation and Linux Kernel Tuning for Busy Servers
+mt: SYN Flood and SYN Cookies Explained: TCP Backlog and DDoS Defense
+md: SYN flood and SYN cookies explained: half-open connections, the TCP backlog, how cookies avoid state, Linux sysctl tuning, rate limits and DDoS protection.
+kw: syn flood explained, syn cookies linux, tcp backlog somaxconn, half open connections, ddos mitigation tcp, tcp_syncookies sysctl, syn flood protection
+tags: SYN Flood; SYN Cookies; TCP; DDoS; Linux; Networking
+alt: Four-stage diagram of a SYN flood showing spoofed SYN packets, a full backlog, SYN cookie replies and a normal client completing the handshake
+badge: SYN FLOOD DEFENSE
+t1: SYN Flood and SYN
+t2: Cookies Explained
+s1: Spoofed SYNs fill the backlog, and cookies keep the server stateless until
+s2: the ACK.
+card: Attack|Spoofed SYNs|No final ACK|Backlog fills|Real users blocked
+card: Cookie|Stateless reply|Encoded in seq number|No memory used|Validated on ACK
+card: Tuning|Linux sysctl|Backlog size|Retries lowered|Rate limits on edge
+dt: Surviving a SYN Flood
+dsub: A flood fills the half open queue, and SYN cookies keep servers answering real clients
+step: 1. Flood|Attacker sends many SYN|packets, never completes|Half open fills
+step: 2. Full|Backlog is full and new|clients are dropped|Service denied
+step: 3. Cookie|Server replies with encoded|cookie and keeps no state|Stateless
+step: 4. Verify|Real ACK proves the cookie|and the connection opens|Client accepted
+take: SYN cookies move the handshake state into the packet itself, so a flood cannot exhaust server memory.
+desc: A SYN flood is one of the oldest denial of service attacks, and it still works against poorly tuned servers. This guide explains the TCP three way handshake, why half open connections consume the backlog, how attackers spoof addresses, how SYN cookies encode state in the sequence number, how to check and tune Linux settings such as tcp_syncookies, somaxconn and tcp_max_syn_backlog, how firewall rate limits and cloud scrubbing help, how to detect an attack with netstat and ss, and a response checklist.
+exc: How can a few thousand fake packets take down a web server? This article explains the handshake, half open queues, spoofed sources, SYN cookies, Linux tuning options, firewall rate limiting, cloud scrubbing, detection with ss and netstat, and a practical response checklist for small servers and VPS owners.
+---
+A **SYN flood** is a **denial of service attack** that sends many **TCP SYN packets** with **spoofed addresses**, leaving **half open connections** that fill the server's **backlog** so real users cannot connect. **SYN cookies** defeat it by encoding connection state in the **initial sequence number**, so the server stores nothing until a valid **ACK** returns. On **Linux**, you enable **tcp_syncookies**, tune **somaxconn and tcp_max_syn_backlog**, add **firewall rate limits** and rely on **DDoS scrubbing** at the edge.
+## Attack Signs
+| Sign | Meaning |
+| Many SYN_RECV sockets | Half open queue is filling |
+| Site slow, CPU low | Backlog exhausted |
+| Many unique sources | Spoofed or botnet traffic |
+## The Handshake Under Attack
+See [[tech:tcp-three-way-handshake-time-wait-connection-state|the TCP handshake and connection states]].
+!fig Flood, full queue, cookie and verify.
+## SYN Cookies
+The server encodes a timestamp and mask in the sequence number. See [[tech:tcp-nagle-algorithm-delayed-ack-latency|TCP latency behaviour]].
+## Linux Tuning
+Check tcp_syncookies, somaxconn and tcp_max_syn_backlog. See [[tech:ebpf-linux-kernel-observability-cilium-xdp|XDP packet filtering]].
+## Edge Protection
+Cloud networks absorb floods. See [[tech:dns-anycast-bgp-routing-cloudflare-edge-ddos|anycast and DDoS mitigation]].
+## Quick Checklist
+Cookies on, backlog sized, rate limits set and edge protection ready.
+???
+What is a SYN flood? :: An attack that sends many SYN packets without finishing the handshake to exhaust server resources.
+How do SYN cookies work? :: The server encodes connection data in the sequence number and stores nothing until a valid ACK arrives.
+Do SYN cookies have downsides? :: They can drop some TCP options and add small CPU cost, so they are used when the queue overflows.
+How do I check if I am under attack? :: Count SYN_RECV sockets with ss and watch for many unique sources.
+Should I rely on the kernel alone? :: No, use rate limits and a DDoS protection service for larger floods.
+Is a SYN flood the same as other DDoS attacks? :: No, it targets the TCP handshake, while others flood bandwidth or the application.
+
+=== tech/linux-oom-killer-memory-overcommit-explained
+title: Linux Memory Overcommit and the OOM Killer Explained: Why Processes Get Killed, oom_score, Swap, Cgroup Limits and How to Protect Services
+mt: Linux OOM Killer and Memory Overcommit Explained: oom_score and Swap
+md: Linux OOM killer and memory overcommit explained: how the kernel promises memory, how oom_score picks victims, swap, cgroup limits and protecting services.
+kw: linux oom killer, memory overcommit linux, oom_score_adj, process killed out of memory, cgroup memory limit, vm.overcommit_memory, swap and oom
+tags: Linux; OOM Killer; Memory; Overcommit; Cgroups; Swap
+alt: Four-stage diagram of Linux memory overcommit showing promised memory, rising use, the OOM killer choosing a victim and a freed system
+badge: LINUX OOM KILLER
+t1: Linux OOM Killer and
+t2: Memory Overcommit
+s1: The kernel promises more memory than exists, then kills a process when
+s2: break.
+card: Promise|Overcommit|Allocation is lazy|Pages used on touch|Heuristic limit
+card: Score|oom_score|Memory share|Adjust with oom_score_adj|Protect key services
+card: Limit|Cgroups|Per service cap|Kill inside the group|Keep host alive
+dt: Why Linux Kills Processes
+dsub: The kernel allocates lazily, and when real memory runs out it kills the highest scoring process
+step: 1. Promise|malloc succeeds without|using real pages yet|Lazy allocation
+step: 2. Use|Pages fill as the program|touches memory|RAM runs low
+step: 3. Reclaim|Cache drops and swap|are tried first|Last resort next
+step: 4. Kill|OOM killer ends the top|scoring process|Memory freed
+take: Linux allows overcommit for efficiency, so set limits and scores deliberately instead of waiting for the OOM killer to choose.
+desc: When a Linux server suddenly kills a database or a web worker with no crash message, the OOM killer is usually responsible. This guide explains virtual memory promises and overcommit modes, how lazy allocation works, how the kernel scores processes with oom_score and oom_score_adj, what swap and page cache change, how cgroup limits contain a runaway service, how to read kernel logs with dmesg and journalctl, how to size swap, and practical settings that protect critical services on VPS and containers.
+exc: Why did Linux kill my process even though free showed memory? This article explains overcommit and lazy allocation, the OOM killer and its scoring, swap and cache, cgroup limits for containers and services, reading dmesg logs, vm.overcommit settings and ways to protect critical services on small servers.
+---
+The **Linux OOM killer** ends a process when the system **runs out of memory** after the kernel has **overcommitted**, meaning it promised more **virtual memory** than physical RAM can back. Each process gets an **oom_score** based on its memory use and an adjustment in **oom_score_adj**. You reduce surprise kills with **cgroup memory limits, sensible swap, vm.overcommit settings** and **monitoring**, and you diagnose kills with **dmesg or journalctl** logs.
+## Overcommit Modes
+| Mode | Behaviour |
+| 0 heuristic | Refuses obviously huge requests |
+| 1 always | Never refuses allocations |
+| 2 strict | Limits total commit to swap plus ratio of RAM |
+## Lazy Allocation
+Pages are used only when touched. See [[tech:virtual-memory-paging-tlb-page-faults-explained|virtual memory and page faults]].
+!fig Promise, use, reclaim and kill.
+## How the Victim Is Chosen
+Memory share and oom_score_adj decide. See [[tech:linux-page-cache-readahead-writeback-dirty-pages|the page cache]].
+## Cgroups and Containers
+Limits keep one service from taking the host. See [[tech:linux-cgroups-v2-namespaces-overlayfs-container|cgroups and namespaces]].
+## Compression and Swap
+See [[tech:ram-compression-zram-swapfile-android-lmkd|zram and swap on Android]].
+## Quick Checklist
+Set limits, add swap, protect key services and read the logs.
+???
+What is the OOM killer? :: A kernel mechanism that kills a process to free memory when the system is out of memory.
+What is memory overcommit? :: Allowing programs to allocate more virtual memory than physical RAM, relying on lazy use.
+How do I see why a process was killed? :: Search dmesg or journalctl for out of memory messages and the killed process name.
+What does oom_score_adj do? :: It raises or lowers a process score so the kernel kills it more or less readily.
+Does swap prevent OOM kills? :: It delays them, but heavy swapping slows the system badly.
+How do cgroup limits help? :: They cap memory per group so a runaway service is killed inside its group instead of harming the host.

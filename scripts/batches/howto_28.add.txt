@@ -1,0 +1,222 @@
+=== how-to/fix-chromecast-not-casting-google-tv
+exc+: It includes a causes table, numbered steps with menu paths, router settings, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so casting works again without buying new hardware.
+lead+: Numbered steps, a table and a checklist follow below.
+## How Casting Finds Your Device
+When you tap the cast icon in a phone app, the phone looks for compatible devices on your local network. It uses a discovery method that sends small broadcast style messages, and devices such as a Chromecast or a Google TV answer. The phone then tells the device which stream to play, and the device pulls the video from the internet itself. For this to work, the phone and the device must be on the same local network, the router must allow devices to see each other, and neither side should be hidden by a VPN or a firewall. If discovery fails, the cast icon does not appear, or the device list is empty, even if the TV itself has an internet connection. Understanding this saves hours of random resets.
+## Step 1: Confirm the Same Network
+On your phone, open Settings, Wi-Fi, and note the network name. On the Chromecast or Google TV, open the Google Home app, tap the device, and check the Wi-Fi network shown in its settings. They must be the same network. Many routers offer two bands with similar names, and a phone on 5 GHz may not see a device on 2.4 GHz if the router separates them. If your home has several routers or mesh nodes in different modes, check that all use the same network. Avoid guest networks, since they usually isolate devices. Turn off mobile data on the phone while testing, so the phone does not jump networks.
+## Step 2: Turn Off VPN, Private DNS and Data Savers
+A VPN on the phone sends traffic through a tunnel, and local discovery may not work. Turn off the VPN and test. Some phones have a private DNS or an ad blocking profile that can interfere, so switch them off for a test. On iPhone, check Settings, Privacy and Security, Local Network, and make sure the streaming app and the Google Home app are allowed to find devices on the local network. This permission is a common reason for a missing cast icon after an iOS update. On Android, grant the Nearby devices permission to the app if asked.
+## Step 3: Restart in the Right Order
+Unplug the Chromecast or restart the Google TV from its settings. Restart the phone. Restart the router by turning it off for thirty seconds. Wait until the router is fully back, then turn on the Chromecast, and then open the app on the phone. The order matters because the router rebuilds its device list. Many cases end here.
+## Step 4: Check Router Settings
+Sign in to your router's page by typing its address into a browser. Look for settings named AP isolation, client isolation, wireless isolation or guest mode. If it is on for your main network, turn it off. Look for multicast or IGMP snooping options and make sure multicast is allowed. Some routers have a setting named Enhanced multicast or Multicast to unicast conversion, which may need to be adjusted if discovery is flaky. Update the router firmware. If you use a mesh system, update the nodes. If you use an extender, connect the phone and the Chromecast to the same unit. Keep a note of changes you make, and change one thing at a time.
+## Step 5: Update the Apps and the Device
+Update the Google Home app and the streaming app from the store. Update the Chromecast or the Google TV software. Open Google Home, tap the device, settings, and check for an update, or on a Google TV open Settings, System, About, System update. Clear the cache of the Google Home app and the streaming app, and try again. If you use a Chrome browser to cast a tab, update Chrome and check that the cast option is available in the menu.
+## Step 6: Check the Account and Location Permissions
+Make sure you use the same Google account in the Google Home app, and that the device is in the same home. On Android, location services may need to be on for discovery, because the system links nearby devices with location permission. Turn on location and Nearby devices permissions for the Google Home app. If you share the device with others, make sure they are on the same network.
+## Step 7: Try Another Method
+Use the cast option inside the app, not screen mirroring, to see whether a mirror path works. Try another phone or a laptop with Chrome. If another device can cast, the first phone is the problem. If no device can cast, the router or the Chromecast is the problem. As a quick workaround, use an HDMI cable or a wired adapter, which our guide on screen mirroring explains. You can also use the TV's own app for the video service and control it from your phone.
+## Step 8: Factory Reset the Device
+If everything else fails, reset the Chromecast. For many models, press and hold the button on the device for about twenty five seconds until the light flashes and the screen shows a reset message. You can also reset from the Google Home app. For a Google TV, open Settings, System, About, Factory reset. A reset deletes settings and apps, so write down what you need. After the reset, set it up again using the Google Home app, choose the right Wi-Fi and test.
+## Step 9: Check Network Health
+If the video buffers after casting, test your internet speed and move the router closer. Use the 5 GHz band for the Chromecast if supported. Reserve an IP address for the device in the router to avoid address changes. Keep a note of the device name. If you use a custom DNS or an ad blocker, check that it does not block the streaming service. Our guide on custom DNS on Android TV explains safe ways to do it.
+## Worked Example: The Cast Icon Disappeared After a Router Change
+Nikhil installs a new router and finds the cast icon gone. His phone shows the new network name, and the Chromecast is still on the old one. He signs in to the Google Home app, changes the Chromecast's Wi-Fi to the new network and restarts it. The icon returns. He also turns off AP isolation on the router, since his phone was connecting to a guest style network by default, and allows local network access to the app on his iPhone. He notes the router settings in a safe place.
+## Common Mistakes
+Using a guest network, leaving a VPN on, forgetting local network permission on iPhone, resetting before testing the router and changing many settings at once.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No cast icon | Different network or VPN | Join same network, turn off VPN |
+| Device found but fails | Router or app issue | Restart, update |
+| Works on one phone | Permissions on other | Allow local network access |
+| Buffering | Weak Wi-Fi | Use 5 GHz, move closer |
+| Not found after router change | Old network saved | Set up Wi-Fi again |
+=== how-to/fix-wireless-earbuds-one-side-not-working
+exc+: It includes a causes table, numbered steps, safe cleaning advice, reset sequences, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can rescue a quiet earbud before paying for a new pair.
+lead+: Numbered steps, a table and a checklist follow below.
+## How True Wireless Earbuds Work
+True wireless earbuds are two small devices, each with a battery, a speaker and a radio. One bud, often called the primary, connects to your phone, and passes audio to the other bud, or both connect in a way that depends on the model. Because each bud has its own battery and its own link, one can fail while the other works. The case charges both buds through small metal contacts. When something goes wrong, the symptoms are simple: one bud is silent, one bud is not charging, one bud disconnects, or one bud is quieter. The causes are usually dirt, a failed sync between the buds, a software setting on the phone or damage to the bud. The steps below begin with safe, free checks.
+## Step 1: Check the Obvious Things
+Make sure the silent bud is switched on and in your ear properly, since some buds use a proximity sensor. Check the volume. Try a different audio app. Check that you have not enabled mono audio or a balance setting by accident. On Android, open Settings, Accessibility, Audio adjustment, and check the left and right balance slider and the mono option. On iPhone, open Settings, Accessibility, Audio and Visual, and check the balance slider and the mono option. A slider pushed to one side is a common reason for one sided sound.
+## Step 2: Clean the Buds Gently
+Earwax and dust block the speaker mesh, so a bud may sound quiet or silent. Use a dry soft brush or a clean dry cotton swab to clean the mesh gently. Do not push pins or sharp tools through the mesh, since they can damage the driver. For the charging contacts on the bud and in the case, use a swab with a tiny amount of isopropyl alcohol, let it dry fully and then place the buds back. Check the case for lint or debris in the bud wells. Clean ear tips with soapy water if they are silicone, dry them completely and fit them again. Never soak the buds.
+## Step 3: Charge Both Buds
+A bud with a flat battery may be silent. Put both buds in the case, close the lid, and charge the case for at least an hour. Check the charging lights. If one bud shows no light, the contacts may be dirty or the bud may have a battery fault. Try charging the case with a different cable and adapter. Some buds will not wake after deep discharge, and a long charge or a reset can help. Make sure the buds sit flat in the case.
+## Step 4: Forget and Re-pair the Buds
+Open your phone's Bluetooth settings, find the earbuds, and choose Forget or Unpair. Also remove them from any other devices that used them, since a second device can steal the link. Put both buds in the case and close the lid for ten seconds. Open the lid, and hold the pairing button, or follow the maker's instruction until the light flashes. Pair again with the phone. Check that both buds play.
+## Step 5: Reset the Buds
+Many models have a reset sequence, such as placing both buds in the case, holding the case button for fifteen seconds until the light flashes red or white, or tapping the buds in a set pattern. The method differs by brand, so use the maker's manual or support page. Some buds require you to take them out, hold the touch sensors for several seconds, and put them back. A reset clears the link between the buds and the pairing records. After the reset, the buds usually pair with each other automatically. Then pair them with the phone again. Do not try random combinations, because some sequences restore the factory firmware or erase settings.
+## Step 6: Test on Another Device
+Pair the buds with another phone or a laptop. If both buds work there, the first phone's settings or Bluetooth stack is the cause. Restart the phone, clear Bluetooth cache from Settings, Apps, Show system apps, Bluetooth, Storage, Clear cache, and test again. If one bud is silent on every device, the bud may be faulty. If it makes sound in one app but not another, check the app's audio settings.
+## Step 7: Update the Firmware
+Many brands have an app to update firmware. Install the maker's app, connect the buds, and check for updates. Keep the buds in the case and near the phone during the update. Do not interrupt the process. Firmware updates fix sync bugs, battery bugs and connection problems. If the app offers a factory reset, you can try it. Make sure the app is the official one from the maker.
+## Step 8: Think About Water and Damage
+Sweat, rain and drops can damage a bud. If the bud was wet, let it dry in a cool dry place for a day, without heat or rice. A bud with corrosion on the contacts needs service. If the bud makes crackling noise, has a rattling sound or is physically cracked, the driver may be damaged. A damaged battery may swell, so stop using a bud that is hot or deformed.
+## Step 9: Use the Warranty
+Check the purchase date, and read the warranty. Many makers replace a single bud for a fee or for free within the period. Keep the invoice, the serial number and photos of the problem. Contact the seller or the maker through their official support page. For single bud replacement, the new bud may need to be paired with the old one using a specific process, which support will explain. If the warranty is over, buying a single replacement bud from the maker can cost less than a new pair.
+## Worked Example: The Right Bud Went Silent
+Arjun's right earbud suddenly goes silent. He checks the balance slider and finds it centred. He cleans the mesh and the contacts with a dry brush and a little alcohol on a swab, and charges the case. The bud still stays silent. He forgets the device, resets both buds with the maker's sequence and pairs again. Both buds play. He updates the firmware using the official app. A month later, the problem does not return, and he cleans the buds weekly.
+## Common Mistakes
+Using sharp tools on the mesh, soaking the buds, using random reset combinations, forgetting balance settings, ignoring a hot or swollen bud and losing the invoice.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| One bud silent | Sync or dirt | Clean, reset, re-pair |
+| One bud not charging | Dirty contacts | Clean contacts, check case |
+| One side quieter | Balance or wax | Check slider, clean mesh |
+| Crackle | Water or damage | Dry, service or replace |
+| Works on another phone | Phone Bluetooth | Clear cache, restart |
+=== how-to/fix-excel-na-ref-value-errors
+exc+: It includes an error code table, numbered steps with menu paths, formula examples, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can fix the cause instead of hiding the error.
+lead+: Numbered steps, a table and a checklist follow below.
+## Why Excel Shows Errors
+Excel shows an error value when a formula cannot produce a valid result. The error is a message to you, not a sign that Excel is broken. Each code points to a different kind of problem, so reading the code is the first step. The most common are #N/A, which means a value is not available, usually because a lookup did not find a match, #REF!, which means a formula refers to a cell that no longer exists, #VALUE!, which means the formula has the wrong type of argument or value, #NAME?, which means Excel does not recognise a function or a name, #DIV/0!, which means division by zero, #NUM!, which means an invalid number, and #SPILL!, which means a dynamic array result cannot fit. Many people wrap formulas in IFERROR at once, which hides the problem. A better approach is to find the cause first.
+## Step 1: Read the Code and Click the Cell
+Click the cell with the error, and look at the formula bar. A small warning symbol may appear beside the cell. Click it to see Excel's explanation and options such as Show Calculation Steps. Note the exact error. Check whether many cells have the same error, which suggests a common cause such as a deleted column or a missing source file.
+## Step 2: Use the Auditing Tools
+Open the Formulas tab. Use Error Checking to move through errors one at a time. Use Trace Precedents to draw arrows from the cells that feed the formula, and Trace Dependents to see what depends on it. Use Evaluate Formula to step through the calculation, so you see the result at each stage. Use Show Formulas to display all formulas in the sheet at once and compare patterns. These tools take the guesswork out of long formulas.
+## Step 3: Fix #N/A in Lookups
+For VLOOKUP, XLOOKUP, INDEX and MATCH, #N/A usually means the lookup value is not in the lookup range. Check for hidden spaces by comparing the lengths of the two values with LEN. Use TRIM to remove extra spaces, and CLEAN to remove non printing characters. Check that numbers stored as text match numbers. Convert text to numbers with VALUE or Paste Special Multiply by one. Check that the lookup column is the first column in VLOOKUP, and that the range covers all rows. Check the match type, which should be exact for most uses, written as FALSE or zero. In XLOOKUP, use the if not found argument to show a clear message. If your data is in another workbook that is closed, open it. Our guide on XLOOKUP explains a modern approach.
+## Step 4: Fix #REF!
+This error appears when you delete a row, column or sheet that a formula used, or when you paste cells over a referenced cell. The formula may now contain the text #REF! in place of a reference. Use Undo immediately if you just caused it. If not, edit the formula and replace #REF! with the correct range. To prevent it, use tables and named ranges, which adjust better when you add or remove data, and avoid deleting columns that others use. In a lookup, check that the column index number is not larger than the number of columns in the range, which also causes #REF!.
+## Step 5: Fix #VALUE!
+This error appears when you add text to a number, use a date that Excel does not recognise as a date or pass a range where a single value is expected. Check that all inputs are numbers or dates and not text. Look for cells with spaces or apostrophes. Check that a function that expects a single cell is not given a range. If a formula spills in a new version of Excel but is used in an older one, it may fail. Use the Evaluate Formula tool to find which part returns the error. For dates, use DATEVALUE to convert text.
+## Step 6: Fix #NAME?
+Check for typos in the function name, such as SUMM instead of SUM. Check that the name is defined in Formulas, Name Manager. Check for missing quotes around text, since text needs double quotes. Check for a function that your version of Excel does not support, such as a newer function in an older version. If you use an add in function, make sure the add in is loaded. If you typed a range with a missing colon, fix it.
+## Step 7: Fix #DIV/0!, #NUM! and #SPILL!
+For #DIV/0!, check that the divisor is not zero or blank. Use IF to test the divisor before dividing. For #NUM!, check that the numbers are within allowed ranges, for example a square root of a negative number or an iterative function that does not converge. For #SPILL!, clear the cells that block the spill range, remove merged cells and make sure the spill range is not in a table. Select the formula, and click the warning to see what blocks it.
+## Step 8: Use IFERROR and IFNA With Care
+IFERROR returns a value that you choose if the formula returns any error. IFNA does the same only for #N/A, which is safer because it does not hide other problems. Use them to make reports readable after you understand the cause. For example, use IFNA with a lookup to show Not found, but let #REF! and #VALUE! appear so you can fix them. Do not wrap everything in IFERROR, since a hidden error can produce wrong totals without a warning. Add a check cell that counts errors in the sheet.
+## Step 9: Prevent Errors
+Use tables, named ranges and data validation. Keep raw data separate from reports. Document formulas with comments. Avoid hard coded values inside formulas. Test with sample data. Save versions before large edits. If a file is damaged, see our guide on recovering unsaved files, and our guide on formulas that show as text.
+## Worked Example: A Lookup That Fails for Matching Names
+Sanjay uses VLOOKUP to match product codes in two sheets. Many rows return #N/A, even when the codes look the same. He compares LEN of the two cells and sees that one has an extra space at the end. He adds TRIM to both columns, or uses a helper column, and the lookups work. He then wraps the lookup in IFNA, with the message Check code, and adds a count of how many cells show it. He saves the sheet as a new version.
+## Common Mistakes
+Hiding errors with IFERROR, deleting columns without checking, mixing text numbers, forgetting exact match and ignoring the evaluation tools.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| #N/A in lookup | No match or spaces | Trim, check type and range |
+| #REF! | Deleted reference | Fix range, use tables |
+| #VALUE! | Wrong data type | Convert to numbers or dates |
+| #NAME? | Typo or missing name | Correct spelling or name |
+| #SPILL! | Blocked spill range | Clear blocking cells |
+=== how-to/fix-ubuntu-wifi-adapter-not-found
+exc+: It includes a chipset table, numbered steps with commands, Secure Boot notes, offline install methods, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your Wi-Fi works again.
+lead+: Numbered steps, a table and a checklist follow below.
+## Why Wi-Fi Disappears in Linux
+In Linux, the operating system uses drivers to talk to hardware, and many Wi-Fi chips need firmware files and drivers that are included in the kernel. Intel chips are usually well supported. Realtek and Broadcom chips are common in laptops and USB adapters, and some need drivers that are not included by default because of licensing or because they are new. When the driver is missing, Ubuntu may show no Wi-Fi option at all, only Ethernet, or it may say No Wi-Fi Adapter Found. In other cases, the hardware is present but blocked by a switch, a function key or a BIOS setting. Sometimes Secure Boot blocks third party drivers. The steps below find which case you have. You will need a way to get online for downloading, such as Ethernet or USB tethering from a phone.
+## Step 1: Check the Simple Switches
+Check the laptop's Wi-Fi switch or function key, usually a key with an antenna symbol. Check airplane mode in the system menu. In BIOS or UEFI settings, check that the wireless device is enabled. On some laptops, the hardware switch is a small slider on the side. Restart after changes.
+## Step 2: Identify the Wi-Fi Hardware
+Open a terminal with Ctrl, Alt, T. Run lspci -nnk | grep -iA3 net and look for a line that mentions Network controller or Wireless. Note the maker and the model, such as Intel, Realtek or Broadcom, and the device ID in square brackets. The Kernel driver in use line shows which driver is loaded. If it says Kernel modules available but no driver in use, the module exists but is not loaded. For a USB adapter, run lsusb and look for the wireless name. Also run sudo dmesg | grep -iE "firmware|wlan|wifi" to see errors such as a missing firmware file.
+## Step 3: Check rfkill Blocks
+Run rfkill list all. If a device shows Soft blocked: yes, run sudo rfkill unblock all. If it shows Hard blocked: yes, a hardware switch or BIOS setting is blocking it. Toggle the key, switch or setting. Some laptops need a reboot after toggling. Then check the network menu again.
+## Step 4: Use Additional Drivers
+Open Software and Updates, then the Additional Drivers tab. Ubuntu scans for proprietary drivers and shows options, such as a Broadcom STA wireless driver. Select the recommended one, and apply changes. This needs internet access, so use Ethernet or USB tethering. If you are offline, the installer media may include the driver packages. Restart after the installation.
+## Step 5: Install Broadcom Drivers
+For many Broadcom chips, install the package named bcmwl-kernel-source or broadcom-sta-dkms, depending on the release and chip. Run sudo apt update, then sudo apt install bcmwl-kernel-source. If the chip is supported by the open source brcmfmac driver, you may need firmware files instead, not the proprietary package. Check the Ubuntu community pages for your device ID. Remove conflicting modules if needed using modprobe -r, and then load the correct one. Restart.
+## Step 6: Install Realtek Drivers
+Some Realtek USB and PCIe adapters work after a kernel update, and others need a driver built from a trusted open source repository using DKMS. Check the chip name from lsusb or lspci, and search for its driver package on the Ubuntu packages site or the maintainer's page. Install the build tools with sudo apt install build-essential dkms git, then follow the maintainer's instructions. Use only well known sources, and read the instructions. Secure Boot can block these modules, so see the next step.
+## Step 7: Handle Secure Boot
+With Secure Boot on, Ubuntu allows only signed kernel modules. When you install a DKMS driver, the installer may ask you to create a Machine Owner Key password, and on the next reboot a blue screen asks you to enrol the key. Choose Enrol MOK, enter the password and continue. If you skip it, the driver will not load. Alternatively, you can turn off Secure Boot in the BIOS, but that lowers security, and it can affect dual boot with BitLocker, as our dual boot guide explains. Prefer enrolling the key.
+## Step 8: Update the Kernel and Firmware
+A newer kernel supports newer chips. Run sudo apt update and sudo apt upgrade, and install the linux-firmware package. On some releases, a hardware enablement kernel is available. Restart and check the Kernel driver in use line again. If a new kernel breaks Wi-Fi, choose the older kernel from the Advanced options in the boot menu. Keep both until you are sure.
+## Step 9: Install Offline
+If you have no wired network, tether your phone through a USB cable, and enable USB tethering in the phone settings. Ubuntu usually shows it as a wired connection. Download the packages, then switch to Wi-Fi. If you cannot tether, download the driver package from another computer using the same Ubuntu release and architecture, copy it by USB and install with sudo dpkg -i, then fix dependencies with sudo apt -f install. Also, our guide on apt errors can help if package manager problems appear.
+## Step 10: Test and Tune
+Run nmcli device status to see the Wi-Fi device state. Connect with the network menu or nmcli device wifi connect. If it connects but drops, disable power saving in the NetworkManager configuration, which is a common fix for some chips. See our guide on Wi-Fi drops for similar tuning.
+## Worked Example: A Broadcom Laptop With No Wi-Fi
+Meera installs Ubuntu on an older laptop and finds no Wi-Fi option. lspci shows a Broadcom network controller with no driver in use. She connects an Ethernet cable, opens Additional Drivers, and installs the Broadcom wireless driver. After a restart, Wi-Fi appears. A later kernel update briefly breaks it, and she boots the earlier kernel, then reinstalls the driver package, and it works. She keeps notes of the commands.
+## Common Mistakes
+Downloading drivers from unknown sites, ignoring Secure Boot prompts, mixing Broadcom packages, forgetting rfkill and upgrading the kernel without a fallback.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No Wi-Fi option | Driver missing | Identify chip, install driver |
+| Hard blocked | BIOS or switch | Toggle switch, check BIOS |
+| Driver installed, not loading | Secure Boot | Enrol key |
+| Works then fails after update | Kernel change | Use old kernel, rebuild driver |
+| Connects, drops | Power saving | Disable power save |
+=== how-to/fix-chromecast-not-casting-google-tv
+exc+: Readers also get short tests, tips and a final checklist for easy casting.
+exc+: Plus quick router checks.
+## Questions People Ask
+Does Chromecast work without internet? Not for most streaming, though the local network is needed for discovery. Can I cast from an iPhone? Yes with supported apps, if local network access is allowed. Why does casting stop after a while? Wi-Fi sleep, router limits or power saving may be the cause. Can I cast to two devices? Many apps allow one at a time. For a wired option, read [[how-to:how-to-connect-android-to-tv-screen-mirroring-no-delay-wired-chromecast|wired screen mirroring]].
+## Step by Step: A Ten Minute Casting Rescue
+Minute one: check the phone's network name. Minute two: check the Chromecast network in Google Home. Minutes three and four: turn off the VPN and allow local network access. Minutes five and six: restart the phone and the Chromecast. Minutes seven and eight: restart the router. Minutes nine and ten: update the apps, and test another app. If it fails, check router isolation, and reset the device last.
+## Glossary
+Cast is sending a stream to a device. Discovery is finding devices on the network. Guest network is a separate isolated Wi-Fi. AP isolation stops devices talking to each other. Multicast is one to many network traffic. VPN is a private tunnel. Google Home is the setup app. Factory reset restores defaults.
+## Final Checklist
+Same Wi-Fi, no guest network, no VPN, local network permission, restart in order, router isolation off, apps and software updated, reset only as a last step.
+=== how-to/fix-wireless-earbuds-one-side-not-working
+exc+: Readers also get short tests, tips and a final checklist for clear sound.
+exc+: Plus quick cleaning checks.
+## Questions People Ask
+Can I use one earbud alone? Many models allow it, but check which bud is primary. Why does one bud die faster? It may do more work as the primary. Can I buy a single replacement? Often through the maker. Should I charge overnight? Occasionally is fine, but use proper chargers. For battery care ideas, read [[apps:best-free-android-battery-health-monitor-apps|battery health apps]].
+## Step by Step: A Fifteen Minute Earbud Repair Routine
+Minute one: check balance and mono settings. Minutes two to five: clean mesh and contacts, and dry. Minutes six to eight: charge both buds. Minutes nine to eleven: forget the device and reset. Minutes twelve and thirteen: pair again. Minutes fourteen and fifteen: test on another phone and check for firmware updates. Note what worked so that you can repeat it. If the bud is still silent, contact support.
+## Care Tips to Prevent Repeat Problems
+Wipe the buds after workouts. Keep the case lid clean. Store the buds in the case, not loose in a bag. Avoid extreme heat, such as a hot car. Update firmware every few months. Replace ear tips when worn. Do not sleep with them in, since pressure can damage the bud.
+## Glossary
+TWS means true wireless stereo. Driver is the small speaker. Mesh is the grille over the speaker. Contacts are metal charging points. Pairing record is saved Bluetooth link data. Firmware is internal software. Mono audio mixes both channels into one. Balance sets left and right volume.
+## Final Checklist
+Check balance, clean gently, charge both buds, forget and reset, pair again, test another device, update firmware, avoid water damage and use the warranty.
+=== how-to/fix-excel-na-ref-value-errors
+exc+: Readers also get short tests, tips and a final checklist for clean sheets.
+exc+: Plus quick formula checks.
+## Questions People Ask
+Should I always use IFERROR? No, use it for presentation after fixing the cause. Why do errors appear after copying a formula? References may shift, so use absolute references with dollar signs. Can I find all errors at once? Use Go To Special, Formulas, Errors. What about circular references? Excel shows a warning and you must fix the loop. For lookups, read [[how-to:how-to-use-xlookup-remove-duplicates-excel-replace-vlookup-fast-lookup-guide|the XLOOKUP guide]].
+## Step by Step: A Ten Minute Debugging Routine
+Minute one: click the error cell and read the code. Minutes two and three: open Evaluate Formula and step through. Minutes four and five: check the inputs for spaces and text numbers. Minutes six and seven: check ranges and references. Minutes eight and nine: fix, then fill the formula down. Minute ten: use IFNA or IFERROR only if needed, and add an error count check. Save a copy first.
+## Useful Formulas for Cleaning Data
+TRIM removes extra spaces. CLEAN removes hidden characters. VALUE converts text to numbers. TEXT formats numbers as text. IFNA handles lookup misses. ISNUMBER tests if a cell is a number. LEN counts characters. SUBSTITUTE replaces text, including the non breaking space character.
+## Glossary
+Reference is a cell address. Precedent is a cell that feeds a formula. Dependent is a cell that uses a formula. Spill is a dynamic array result. Named range is a label for cells. Table is a structured range. Absolute reference locks a cell. Exact match requires equal values.
+## Final Checklist
+Read the code, trace the formula, clean spaces and text numbers, fix ranges, avoid deleting referenced cells, use IFNA first, keep a check cell and save versions before large edits.
+=== how-to/fix-ubuntu-wifi-adapter-not-found
+exc+: Readers also get short tests, tips and a final checklist for working Wi-Fi.
+exc+: Plus quick command checks.
+## Questions People Ask
+Can I use a USB Wi-Fi adapter instead? Yes, choose one with good Linux support. Will a newer Ubuntu release help? Often, since it has a newer kernel. Is Broadcom the worst? It can be difficult, but many are fine. Do I need the terminal? Mostly yes. For package manager problems, read [[how-to:how-to-fix-ubuntu-linux-apt-held-back-broken-packages-dpkg-lock|apt fixes]].
+## Step by Step: A Fifteen Minute Wi-Fi Repair Routine
+Minute one: check the Wi-Fi key and BIOS. Minutes two and three: run lspci and lsusb. Minutes four and five: run rfkill and unblock. Minutes six to nine: open Additional Drivers and apply. Minutes ten to twelve: update packages and firmware over Ethernet or tethering. Minutes thirteen to fifteen: restart and test with nmcli. Write down the chip name and commands for future installs.
+## Safe Practices for Drivers
+Use packages from the Ubuntu archive when possible. Check that a repository is trusted before adding it. Read scripts before running them. Keep a rescue option such as an older kernel. Take a backup before major changes, and avoid mixing several driver sources.
+## Glossary
+Kernel is the core of the system. Module is a loadable driver. Firmware is code that runs on the chip. DKMS rebuilds modules after kernel updates. rfkill controls radio blocks. Secure Boot checks signed code. MOK is a machine owner key. NetworkManager manages connections.
+## Final Checklist
+Check switches, identify the chip, clear rfkill, use Additional Drivers, install the matching package, handle Secure Boot, update the kernel and firmware, test with nmcli and keep notes.
+=== how-to/fix-chromecast-not-casting-google-tv
+exc+: Safe steps too.
+## Closing Note
+Casting issues feel mysterious, but the network explains almost all of them. Check the shared network, the permissions and the router, then update and reset only if needed. Once it works, note the settings and avoid changing the router names without updating the device.
+## Tips for Households With Many Devices
+Give the Chromecast a fixed address in the router, keep it on the main network and name it clearly, such as Living Room TV. Keep the router firmware current. Use a wired connection for the TV if possible, since it frees Wi-Fi for phones. Tell family members how to join the right network, and keep guests on the guest network with a simple instruction to ask you before casting.
+=== how-to/fix-wireless-earbuds-one-side-not-working
+lead+: Follow them in order.
+exc+: Safe steps too.
+## Closing Note
+A silent bud is annoying, but most cases are fixed with cleaning, a reset and a fresh pairing. Keep your buds dry and clean, update firmware sometimes and use the warranty when the hardware fails. A small routine saves money and keeps your music on both sides.
+## Quick Test Tracks and Habits
+Test with a stereo track that alternates sounds between left and right, so you can tell which side fails. Use a quiet room. Keep volume low while testing, since a sudden loud sound can hurt. Test both buds alone, then together. Record the results so you can tell support exactly what happens. Replace worn ear tips for a better seal and louder bass.
+=== how-to/fix-excel-na-ref-value-errors
+lead+: Follow them in order.
+## Closing Note
+Errors are information. Read them, trace them and fix the cause, and your spreadsheets will become more reliable. Use IFNA and IFERROR to make reports tidy only after you understand why the error appears, and keep a small check area that warns you when new errors appear.
+## Worked Example: A Budget Sheet With #REF!
+Pooja deletes a column of old data in a budget sheet, and totals show #REF!. She presses Undo and sees the errors vanish, then moves the old column to another sheet instead of deleting it. She changes the totals to use a table, so that new rows and columns update the ranges. She adds a check cell that counts errors in the sheet and shows OK when none appear.
+=== how-to/fix-ubuntu-wifi-adapter-not-found
+lead+: Follow them in order.
+lead+: Start with the simple checks.
+exc+: Safe steps too.
+exc+: Plus a final checklist.
+## Closing Note
+Linux Wi-Fi problems are almost always about drivers, firmware or blocks, and they are solvable with patience. Identify the chip, keep a wired fallback, install packages from trusted sources and keep notes. Once it works, keep the system updated and avoid random driver downloads.
+## Choosing a Good USB Wi-Fi Adapter for Linux
+Check the chipset, not only the brand, and look for a model with in kernel support, since it works without extra drivers. Prefer adapters that support dual band and a modern standard. Read user reports for your Ubuntu release. Avoid adapters that need a vendor script from an unknown site. Keep the receipt in case of a return. Place the adapter on a short cable for a better signal.
+## Fixing Slow or Dropping Wi-Fi After the Driver Works
+Once the adapter appears, check the signal with nmcli device wifi list. Move closer to the router. Disable power saving for the card if it drops. Choose the 5 GHz network if supported. Update the router firmware. Set a fixed DNS if names fail to resolve. Check logs with journalctl for repeated errors, and search for the exact message. If the problem returns after updates, keep the working kernel entry in the boot menu.
+## Searching the Right Way
+Copy the exact error message and your chip ID into a search, and prefer results from official Ubuntu documentation and community pages that match your release. Be careful with outdated posts. Test one change at a time, and undo changes that did not help.
+=== how-to/fix-chromecast-not-casting-google-tv
+exc+: Plus a checklist.

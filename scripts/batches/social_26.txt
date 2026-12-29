@@ -1,0 +1,197 @@
+=== social/whatsapp-icloud-backup-failed-fix
+title: WhatsApp iCloud Backup Failed or Stuck on iPhone: Fix Storage, Apple ID, Wi-Fi and Backup Never Finishing Errors Step by Step
+mt: WhatsApp iCloud Backup Failed or Stuck on iPhone: Fix Guide
+md: WhatsApp iCloud backup failed or stuck on iPhone? Fix iCloud storage, Apple ID sign in, Wi-Fi, iOS updates, large videos and stuck progress with clear steps.
+kw: whatsapp icloud backup failed, whatsapp backup stuck iphone, whatsapp backup not completing, icloud storage full whatsapp, whatsapp backup preparing, whatsapp chat backup ios
+tags: WhatsApp; iCloud; iPhone; Backup; Fixes; Troubleshooting
+alt: Four-stage WhatsApp iCloud backup fix covering iCloud space, Apple ID, network and a fresh manual backup
+badge: WHATSAPP BACKUP FIX
+t1: WhatsApp iCloud Backup
+t2: Failed or Stuck Fix
+s1: Check iCloud space, Apple ID, Wi-Fi and phone storage, then run a fresh manual
+s2: backup.
+card: Space|iCloud storage|Need about 2x size|Phone storage too|Remove big videos
+card: Account|Apple ID|iCloud Drive on|WhatsApp allowed|Same ID as before
+card: Network|Stable Wi-Fi|Power connected|Latest iOS|Retry manually
+dt: Get the Backup to Finish
+dsub: Free space, confirm the Apple ID and iCloud Drive, use stable Wi-Fi and run a manual backup
+step: 1. Space|Check iCloud and phone|storage first|Free room
+step: 2. Account|Confirm Apple ID and|iCloud Drive access|Signed in
+step: 3. Network|Use steady Wi-Fi with|power connected|No drops
+step: 4. Retry|Run Back Up Now and|wait to finish|Manual run
+take: Most failed WhatsApp iCloud backups come down to low iCloud or phone space, a signed out Apple ID or an unstable connection.
+desc: When the WhatsApp iCloud backup fails, stays on preparing or never finishes, you risk losing chats if the phone is lost or replaced. This guide explains the real causes of failed iPhone backups, including full iCloud storage, little free phone space, iCloud Drive turned off, Apple ID problems, old iOS versions, weak Wi-Fi and very large video libraries. You get numbered steps with exact menu paths, a way to shrink the backup, safe retry steps, how to confirm that a backup exists, and what to do before moving to a new iPhone.
+exc: Is your WhatsApp backup stuck on iPhone? This article explains why iCloud backups fail, how to check iCloud and phone space, how to confirm Apple ID and iCloud Drive access, how to shrink a huge backup, how to retry safely, how to verify the result and how to prepare for a new phone without losing chats.
+---
+**WhatsApp iCloud backup failed** on an iPhone usually means **not enough iCloud storage**, **too little free phone space**, **iCloud Drive turned off**, a **signed out Apple ID** or an **unstable Wi-Fi connection**. Free some space, confirm you are signed in with the **same Apple ID**, connect to **steady Wi-Fi with power**, update **iOS**, then open **WhatsApp, Settings, Chats, Chat Backup, Back Up Now** and wait until it finishes. If it stays stuck, **exclude videos** and try again.
+## Why the Backup Fails
+| Cause | What you see |
+| iCloud storage full | Backup never starts or stops at once |
+| Low phone storage | Preparing forever |
+| iCloud Drive off | Back up now does nothing |
+| Weak Wi-Fi | Progress freezes |
+## Check Space First
+Backups need room on both sides. See [[social:whatsapp-storage-full-clean-media|cleaning WhatsApp storage]].
+!fig Space, account, network and retry.
+## Confirm the Apple ID
+The backup uses your iCloud Drive. See [[social:whatsapp-passkeys-encrypted-cloud|encrypted cloud backups]].
+## Shrink and Retry
+Videos make backups huge. See [[social:whatsapp-media-not-downloading|media download problems]].
+## Before a New iPhone
+See [[social:whatsapp-verification-code-not-received|verification code fixes]].
+## Quick Checklist
+Free space, same Apple ID, stable Wi-Fi, updated iOS and a manual backup.
+???
+Why is my WhatsApp backup stuck on preparing? :: Usually low phone storage or a weak connection, so free space and retry on stable Wi-Fi.
+How much iCloud space do I need? :: Roughly twice the size of your WhatsApp data, because the system needs working room.
+Does WhatsApp backup use iCloud Drive? :: Yes, iCloud Drive must be on for WhatsApp.
+Can I back up without videos? :: Yes, turn off Include Videos in Chat Backup settings.
+How do I know my backup exists? :: The Chat Backup screen shows the last backup time and size.
+Will a failed backup delete my chats? :: No, but you would lose recent messages if the phone is lost.
+
+=== social/whatsapp-suspicious-link-check-safely
+title: How to Check a Suspicious WhatsApp Link Before Opening It: Safe Preview, URL Red Flags, Link Scanners and What to Do If You Already Clicked
+mt: Check a Suspicious WhatsApp Link Before Opening It Safely
+md: Learn how to check a suspicious WhatsApp link before you tap it: spot fake URLs, preview safely, use link scanners and know what to do after a risky click.
+kw: check suspicious whatsapp link, whatsapp scam link, is this link safe, whatsapp phishing, fake apk link, whatsapp link scanner, clicked scam link whatsapp
+tags: WhatsApp; Scam Links; Phishing; Safety; Security; Fraud
+alt: Four-stage guide to checking a WhatsApp link covering sender, URL, safe scan and what to do after a click
+badge: LINK SAFETY
+t1: Check a WhatsApp Link
+t2: Before You Tap
+s1: Check the sender and real domain, scan it safely and never install apps from
+s2: chats.
+card: Sender|Who sent it|Unknown number|Urgent tone|Prize or fine
+card: URL|Real domain|Lookalike names|Short links|APK files
+card: Scan|Link scanner|Long press only|Do not log in|Report and block
+dt: A Safe Way to Judge a Link
+dsub: Check who sent it, read the true domain, scan it without opening and report anything doubtful
+step: 1. Sender|Ask who sent it and|why now|Context
+step: 2. Domain|Read the real domain|after the last dot|Lookalikes
+step: 3. Scan|Use a reputable scanner|without visiting|Safe check
+step: 4. Act|Report, block and delete|if it is doubtful|Stay safe
+take: A link is safe only when you trust the sender and the real domain, so check both before you tap and never install an app from a chat.
+desc: Scam links reach WhatsApp every day, pretending to be banks, delivery firms, government offices, prize draws and friends in trouble. This guide shows how to check a suspicious WhatsApp link before opening it. You will learn how to judge the sender, read the real domain, spot lookalike names and shortened links, recognise APK file traps, preview safely, use link scanners without visiting the site, and what to do immediately if you already tapped, entered a password or installed an app, including steps for bank and account security.
+exc: Not sure whether a WhatsApp link is safe? This article explains how to judge the sender, read the real domain, spot lookalikes and short links, avoid APK installs, scan a link without opening it, report and block scammers and take quick action if you already clicked or entered details.
+---
+**To check a suspicious WhatsApp link,** first ask **who sent it and why**, then read the **real domain** just before the first single slash, watch for **lookalike names and shortened links**, and **never install an APK** sent in a chat. Use a reputable **link scanner** without visiting the page, **report and block** the sender and delete the message. If you already tapped, **do not enter details**, close the page, and if you did, **change passwords and call your bank** at once.
+## Red Flags
+| Sign | Why it matters |
+| Unknown sender | Scammers message in bulk |
+| Urgency or prize | Pressure stops thinking |
+| Short or odd domain | Hides the real site |
+| APK download | Can take over the phone |
+## Read the Real Domain
+Only the part before the first single slash counts. See [[social:whatsapp-job-task-part-time|task and job scam patterns]].
+!fig Sender, domain, scan and act.
+## Scan Without Visiting
+See [[social:whatsapp-privacy-settings-you-must|privacy settings to turn on]].
+## If You Already Clicked
+See [[social:whatsapp-account-ban-appeal|account recovery steps]].
+## Quick Checklist
+Know the sender, read the domain, never install from chats and report doubtful links.
+???
+How can I check a WhatsApp link without opening it? :: Press and hold the link to copy it, then paste it into a reputable link scanner instead of tapping it.
+Is a link with a padlock safe? :: No, scam sites also use secure connections, so the padlock proves little.
+What if a friend sent the link? :: Their account may be hacked, so confirm by calling them.
+What if I installed an APK? :: Uninstall it, run a security scan, change passwords and contact your bank.
+Can WhatsApp detect bad links? :: It warns about some, but many pass through, so check yourself.
+How do I report a link? :: Open the chat, tap the sender name, choose Report and then block.
+
+=== social/whatsapp-broadcast-list-not-delivering
+title: WhatsApp Broadcast List Not Delivering Messages: Why Contacts Do Not Receive Broadcasts and How to Fix Limits, Saved Numbers and Settings
+mt: WhatsApp Broadcast List Not Delivering: Why and How to Fix It
+md: WhatsApp broadcast list not delivering? Learn why contacts miss messages, the saved number rule, the 256 limit, blocks and fixes for Android and iPhone.
+kw: whatsapp broadcast not delivering, whatsapp broadcast list not working, broadcast saved number rule, whatsapp broadcast limit 256, whatsapp broadcast vs group, whatsapp broadcast not received
+tags: WhatsApp; Broadcast List; Messaging; Fixes; Business; Troubleshooting
+alt: Four-stage WhatsApp broadcast fix checking saved numbers, list size, blocks and delivery marks
+badge: BROADCAST FIX
+t1: WhatsApp Broadcast List
+t2: Not Delivering Fix
+s1: Recipients must have your number saved, and the list must stay within its
+s2: limit.
+card: Rule|Number saved|Recipient needs you|In contacts|Else no delivery
+card: Limit|256 contacts|Per list|Create more|Split by topic
+card: Check|Info screen|Delivered ticks|Blocked users|Network
+dt: Why Broadcasts Go Missing
+dsub: Messages reach only contacts who saved your number, within list limits and without blocks
+step: 1. Saved|Ask contacts to save|your number|Required
+step: 2. Size|Keep each list at|or under 256 people|Limit
+step: 3. Check|Open message info for|delivered ticks|Status
+step: 4. Switch|Use channels or groups|for open audiences|Better tool
+take: A WhatsApp broadcast reaches only people who saved your number, so missing deliveries are usually a contact list problem, not a bug.
+desc: Many small sellers, teachers and community organisers use WhatsApp broadcast lists, then discover that some people never receive the message. This guide explains how broadcast lists work, why messages stay on one tick or never arrive, the rule that recipients must have your number saved, the limit of 256 contacts per list, how blocks, privacy settings and old app versions interfere, how to read message info, how to fix delivery step by step on Android and iPhone, and when to switch to WhatsApp channels, groups or the business app for larger audiences.
+exc: Why do some contacts not get your WhatsApp broadcast? This article explains the saved number rule, the 256 limit, blocks and privacy settings, how to read message info, steps to fix delivery on Android and iPhone and when channels, groups or business tools work better for bigger audiences.
+---
+A **WhatsApp broadcast list** sends one message to many people as separate chats, but it is **delivered only to contacts who have saved your number**, and each list holds **up to 256 contacts**. If messages stay on **one tick** or never arrive, ask recipients to **save your number**, check the **message info screen**, remove **blocked or unreachable numbers**, update the app and consider a **channel, group or business tool** for large audiences.
+## How Broadcasts Work
+| Item | Rule |
+| Delivery | Only to contacts who saved you |
+| List size | Up to 256 people |
+| Replies | Come as private chats |
+| Visibility | Recipients do not see others |
+## The Saved Number Rule
+Recipients need your number in their contacts. See [[social:whatsapp-contacts-not-showing-names|contact problems]].
+!fig Saved, size, check and switch.
+## Reading Message Info
+Ticks show the story. See [[social:whatsapp-single-grey-tick|single grey tick causes]].
+## Better Tools for Big Audiences
+See [[social:whatsapp-business-app-catalog|the WhatsApp Business app]].
+## Quick Checklist
+Ask for saved numbers, keep lists small, check ticks and switch tools when needed.
+???
+Why did my broadcast not reach everyone? :: Likely some recipients have not saved your number or have blocked you.
+What is the broadcast limit? :: Each list can hold up to 256 contacts.
+Can recipients see each other? :: No, each person gets it as a private message.
+Is a broadcast the same as a group? :: No, a group is shared and a broadcast is separate private messages.
+Do broadcasts work for businesses? :: The business app has broadcast tools, with rules against spam.
+Can I send to people who do not know me? :: No, and mass messaging unknown people risks a ban.
+
+=== social/instagram-share-to-facebook-not-working
+title: Instagram Share to Facebook Not Working: Fix Accounts Center Linking, Auto Share Off, Page Permissions and Reels Not Crossposting
+mt: Instagram Share to Facebook Not Working: Accounts Center Fix
+md: Instagram share to Facebook not working? Fix Accounts Center links, sharing toggles, Page permissions, privacy settings and Reels crossposting step by step.
+kw: instagram share to facebook not working, accounts center link facebook, instagram auto share facebook, instagram reels crosspost facebook, instagram facebook page connect, share to facebook greyed out
+tags: Instagram; Facebook; Accounts Center; Crossposting; Fixes; Meta
+alt: Four-stage Instagram to Facebook sharing fix covering Accounts Center, toggles, permissions and a test post
+badge: CROSSPOST FIX
+t1: Instagram Share to
+t2: Facebook Not Working
+s1: Relink accounts in Accounts Center, turn on sharing and check Page permission
+s2: roles.
+card: Link|Accounts Center|Add Facebook|Same login|Check status
+card: Toggle|Share settings|Posts Stories Reels|Per type|Default on or off
+card: Access|Page role|Admin or editor|Profile or Page|Audience rules
+dt: Restore Crossposting
+dsub: Relink the accounts, switch on each sharing type, check roles and test with a single post
+step: 1. Link|Open Accounts Center|and add Facebook|Connected
+step: 2. Enable|Turn on sharing for|posts, stories, Reels|Toggles
+step: 3. Roles|Confirm Page admin or|editor access|Permission
+step: 4. Test|Share one new post and|check Facebook|Result
+take: Crossposting breaks when the accounts are unlinked, a toggle is off or the Facebook Page role is missing, and each is quick to check.
+desc: Instagram posts, stories and Reels that no longer appear on Facebook can cost reach and time for creators and small businesses. This guide explains why Instagram share to Facebook stops working, including unlinked accounts in Accounts Center, expired logins, sharing toggles turned off, missing Page admin roles, restricted privacy settings, account type differences and app bugs. Follow numbered steps with menu paths, test with one post, learn the differences between sharing to a profile and to a Page, and see what to do when options are greyed out.
+exc: Why does Instagram not share to Facebook any more? This article explains Accounts Center links, expired logins, per type sharing toggles, Page roles, profile versus Page sharing, privacy and age limits, greyed out options and how to test the fix with a single new post.
+---
+**When Instagram share to Facebook is not working,** the cause is usually an **unlinked or expired connection in Accounts Center**, a **sharing toggle that is off**, or a missing **Page admin or editor role**. Open **Instagram, Settings, Accounts Center, Share across profiles**, relink Facebook, switch on **posts, stories and Reels**, confirm your **Page role**, update the app and test with **one new post**. Remember that **older posts do not share retroactively**.
+## Common Causes
+| Cause | Result |
+| Accounts not linked | No share option |
+| Toggle off | Post stays on Instagram only |
+| No Page role | Cannot share to a Page |
+| Expired login | Share fails silently |
+## Relink in Accounts Center
+Open settings and add the account again. See [[social:instagram-professional-account-creator-vs-business|account types]].
+!fig Link, enable, roles and test.
+## Check Sharing Toggles
+See [[social:instagram-reels-upload-stuck|Reels upload problems]].
+## Page Roles
+See [[social:facebook-page-admin-access-lost|Page admin recovery]].
+## Quick Checklist
+Relink, toggle on, check roles and test one post.
+???
+Why is Share to Facebook missing? :: The accounts may not be linked in Accounts Center, so add Facebook there.
+Can I share to a Facebook Page? :: Yes, if you hold a suitable role on the Page and link it.
+Do old posts get shared later? :: No, only new posts follow the setting.
+Does it work for Reels? :: Yes, with Reels sharing turned on.
+Why is the option greyed out? :: Account type, region or a bug can disable it, so update and relink.
+Is my data shared between apps? :: Linking shares some account information, so review Accounts Center settings.

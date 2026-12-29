@@ -1,0 +1,195 @@
+=== apps/best-free-notification-history-apps-android
+exc+: It includes a comparison table, numbered steps with menu paths, a privacy checklist, worked examples, common mistakes, questions people ask, a troubleshooting table and tips so you can recover alerts without giving your messages to the wrong app.
+lead+: A table, numbered steps and a checklist follow below.
+## Why Notification History Exists
+Notifications are short lived by design. They pop up, you swipe them away and they are gone. That is fine until you dismiss a one time password, a delivery message with a gate number, a calendar alert or a chat preview that you meant to read. For years, Android users relied on third party apps to catch and store notifications. Newer versions of Android added a built in notification history that keeps a list of recent alerts, including those that you dismissed, so a mistake is easy to fix. Third party apps still offer longer storage, search, filtering and export, but they need a special permission that deserves careful thought.
+## The Built In Notification History
+On many phones running Android 11 or newer, you can turn on the log. Open Settings, then Notifications, then Notification history, and switch it on. Some makers place it under Apps and notifications, Notifications, or in the notification settings of their custom interface. Once on, Android records notifications from that time. The history screen shows Recently dismissed at the top and, below it, the notifications from the past twenty four hours grouped by app. Tap an entry to open the app and the related content when it is still available. The log is stored on your device, and it will not show anything from before you switched it on. Check that your phone has the setting and turn it on today, because it only helps in the future.
+## Third Party Notification History Apps
+If you need more than a day, a dedicated app can store notifications in a local database, let you search by text, filter by app, show timestamps and sometimes export to a file. Some include rules to ignore noisy apps, to keep important ones longer and to protect the log with a lock. They work by using the notification listener service, which Android grants through a special setting named Notification access. Because this permission lets an app read the title and text of every notification, including messages and codes, you should only give it to apps from trusted developers, ideally open source or well reviewed ones, and check what the privacy policy says about storage and network use. An app that stores logs only on your phone and has no network permission is a better choice.
+## Step 1: Turn On the Built In Log
+Follow the path above. If you cannot find it, use the search box in Settings and type notification history. Confirm that the switch is on. Test it by sending yourself a message, dismissing the notification and opening the history to see it. If the option does not exist on your phone, your Android version may be older, or your maker may have removed it, so a third party app becomes the main route.
+## Step 2: Choose and Install a Trusted App
+Look for apps with a clear purpose, few permissions beyond notification access, regular updates and honest reviews. Open source apps from known repositories are good choices because anyone can inspect the code. Avoid apps that ask for contacts, SMS, location or accessibility, or that show aggressive ads. Install from a trusted store, and read the description for words such as local only, no internet and no tracking.
+## Step 3: Grant Notification Access Carefully
+After installation, the app will ask for access. Go to Settings, Apps, Special app access, Notification access, and switch it on for the chosen app only. Read the warning that the app can read all notifications. If you later uninstall the app, turn the permission off first. Review the list of apps with notification access now and then, and remove any you do not recognise, because spy apps can use this permission to read messages. Our guide on finding hidden spy apps explains the steps.
+## Step 4: Set Filters and Retention
+Inside the app, exclude apps with sensitive content such as banking, authenticators, health and private chat apps, or at least keep their logs short. Include apps where you often lose information, such as delivery, calendars and email. Set automatic deletion after seven or thirty days. Use a lock or biometric protection if the app supports it, because a log of notifications can reveal personal details to anyone who picks up your phone. Turn off cloud backup for the log if the option exists.
+## Step 5: Understand Deleted Message Previews
+Many chat apps show a preview in a notification when a message arrives. If the sender later deletes the message for everyone, the preview you already received may still be in a notification log. This is why some people use history apps to read deleted messages. The limits are important. It only works for messages that arrived as a notification on your phone, while the app was allowed to show previews. It will not work if previews are hidden, if you were reading the chat at the time or if the message was removed before it arrived. Reading someone's deleted message may feel invasive, so think about whether that is respectful, and remember that the same trick can work on your own deleted messages, so people who care about privacy should hide previews on the lock screen.
+## Step 6: Protect Your Own Privacy
+Set sensitive apps to show Hide sensitive content or Do not show notification content on the lock screen in Settings, Notifications, Lock screen. Turn off previews for banking and private chats. Keep your phone locked with a strong code. If you use a notification history app, protect it as you would a password manager. Clear the log before selling or repairing the phone, or do a full reset.
+## Step 7: Use the Log for Productivity
+Notification logs are also useful to find a message from a bot, check when a delivery arrived, see which app sends too many alerts and audit noisy apps. Look at the list for a week and turn off notifications from apps that you never use. Fewer alerts mean less distraction and a cleaner log.
+## Worked Example: A Lost Gate Code
+Arjun receives a message with a building gate code, swipes it away by mistake and cannot find the message because it was sent through a delivery app that does not keep a chat history. He opens Settings, Notifications, Notification history, and sees the entry under Recently dismissed. Because he had switched the log on a month earlier, the code is there. He then installs an open source history app for longer storage, grants access only to it, excludes his banking and authenticator apps, and sets deletion after fourteen days.
+## Common Mistakes
+Granting notification access to unknown apps, logging banking alerts for months, forgetting to turn on the built in log, expecting the log to show old notifications, leaving previews visible on the lock screen and ignoring access permissions after uninstalling.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No history option | Older Android or maker change | Use a trusted app |
+| Log is empty | Not switched on earlier | Turn on and wait |
+| App stops logging | Battery limits | Allow background use |
+| Missing some apps | Notifications blocked | Allow notifications for them |
+| Privacy worry | Sensitive content in log | Exclude apps and clear logs |
+=== apps/best-free-old-photo-scanner-apps
+exc+: It includes a methods table, numbered steps, a resolution guide, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can finish a box of prints and keep family memories safe for decades.
+lead+: A table, numbered steps and a checklist follow below.
+## Why Scan Old Photos Now
+Prints fade, curl, stick together and get damaged by damp, insects and light. Colour prints from some decades fade faster than black and white ones. House moves, floods and family changes can lead to loss. A digital copy does not stop the original from ageing, but it gives you a second life for the picture: easy sharing with relatives, simple restoration, safe storage and a way to attach the names and stories of the people in them while older family members are still around to tell you. Scanning is a project that rewards patience, and a small, steady routine finishes even a big box.
+## Phone Scanner Apps and Flatbed Scanners
+A flatbed scanner gives the most even light and the highest quality, with a glass plate, a lid and settings for resolution and colour. It is also the slowest way to scan many prints. Phone scanner apps use the camera, detect the edges of the photo, correct perspective, remove some glare and save a clean file. They are fast and handy for albums and for visiting relatives, and quality can be very good when the light is right. Some apps offer free scanning with ads, some offer limited free use and some are open source. Many cloud services also offer a free photo scanning app that saves to their library. For large collections of fragile prints, slides or negatives, a photo lab or a dedicated scanner may be worth paying for. Check the privacy policy of any app before uploading family photos.
+## Step 1: Prepare the Prints and the Space
+Wash your hands and work on a clean table. Use a soft brush or a microfibre cloth to remove dust from the print. Do not use water or cleaning liquids on photographs. If prints are stuck to album pages, do not pull them, since you can tear the surface. Scan the whole page, or ask a conservator for advice. Remove staples and tape carefully. Keep food and drinks away. Sort the prints into groups by event or year before you start, so the work is organised.
+## Step 2: Control the Light
+Glare is the biggest problem with phone scans, especially on glossy prints. Use soft, indirect daylight near a window, or two lamps on each side at a 45 degree angle, so that reflections do not fall on the print. Turn off the flash. Place the print on a flat, dark and matte surface, such as a black cloth or card, so the edges are easy to detect. Keep the phone parallel to the print. Some apps ask you to move the phone to different spots so that it can combine several shots to remove glare. Follow the instructions on the screen.
+## Step 3: Scan at a Good Resolution
+For a flatbed, scan small prints at 600 dots per inch and larger ones at 300, and save as TIFF for archives or high quality JPG for sharing. For a phone, use the highest quality setting and fill the frame with the photo. Higher resolution lets you crop, enlarge and restore later. Avoid heavy filters at the scanning stage, so you keep the original look, and make a second edited copy if you want to improve it. Scan the back of prints too if they have notes or dates, which are part of the memory.
+## Step 4: Crop, Straighten and Fix Colour
+Use the app's auto crop and perspective tools, then check the edges. Straighten tilted pictures. For faded colour, try the auto colour or auto contrast options, then adjust brightness, contrast and saturation slightly. Gentle fixes look natural, and heavy fixes make skin tones strange. Dust and scratches can be removed with healing tools in free editors. For serious damage, search for restoration features, but remember that automatic filters can invent details, so keep the original scan unchanged.
+## Step 5: Name, Date and Tag
+Create a clear naming system. A pattern such as 1984-06 Wedding Ravi and Mina keeps files sorted by time. Add the names of people, the place and the occasion in the file name or in the photo organiser's notes. Ask older relatives to help identify people while you can. Record the story behind a picture in a short note or voice message. If the date is unknown, estimate and mark it as approximate. Good metadata is what makes an archive useful.
+## Step 6: Organise and Back Up
+Store scans in folders by year and event. Keep two or three backups: one on your computer, one on an external drive and one in a private cloud or a second location. Check them once a year. Use an organiser app or a self hosted photo library for search and albums. Our guides on archiving family photos and on photo organisers explain long term storage and checksums. Keep the physical prints in acid free sleeves in a cool, dry place, because the scan does not replace them.
+## Step 7: Share Safely
+Share albums with relatives through links or shared albums that you control. Remove location data and private notes from photos you send publicly. Be careful with pictures of children and of people who may not want to be online. Ask permission before posting images of others. Keep private family images out of public groups.
+## Worked Example: A Shoebox of Wedding Photos
+Sunita inherits a shoebox of two hundred prints from the 1980s. She sorts them by event, brushes off dust and sets up a table by a window with a black cloth. Using a phone scanner app, she scans ten prints at a time, checks for glare and retakes poor shots. She scans the backs, which have dates in pen. At the end of each session, she renames files, adds a short note and saves everything to her computer, an external drive and a private cloud album. She invites her aunts to a shared album and asks them to add names in the comments. The whole box takes four weekends, and she gives the originals to her mother in acid free sleeves.
+## Common Mistakes
+Scanning with flash, using low resolution, applying heavy filters to the only copy, forgetting to back up, not recording names and dates, trying to peel stuck prints and uploading private pictures to unknown services.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Glare spots | Light angle or gloss | Use indirect light and no flash |
+| Blurry scans | Shaky phone | Use a stand or steady hands |
+| Colours look wrong | Auto filter too strong | Reduce adjustments |
+| Edges cut off | Poor edge detection | Use a dark background |
+| Files hard to find | No naming system | Rename by date and event |
+=== apps/best-free-train-pnr-live-status-apps-india
+exc+: It includes a status table, numbered steps for checking PNR and live status, worked examples, common mistakes, questions people ask, a troubleshooting table and a safety checklist. Details change, so confirm key facts on official Indian Railways sources before you travel.
+lead+: A table, numbered steps and a checklist follow below.
+## Why Travellers Use Status Apps
+Indian Railways carries a very large number of passengers every day, and plans can change quickly. A ticket may be waitlisted until the last hours, a train may run late because of fog, track work or a late arrival of its rake and platforms may change. Apps and websites bring information together so that you can see where your ticket stands and where your train is, without queuing at a counter or calling a number. Free apps often show advertising, and some offer booking links, so it helps to know which features are reliable, what is estimated and what to confirm with the official sources.
+## Understanding PNR Status
+A passenger name record, usually called a PNR, is a ten digit number printed on your ticket and sent to you after booking. Enter it on the official booking site or app, or in a trusted status app, to see the passengers, the train, the journey date, the class and the current status of each berth. Confirmed means a seat or berth is allotted. RAC means reservation against cancellation, where you can travel but may need to share a berth until a cancellation occurs. Waitlist means you do not have a seat yet, and the number shows your place in the queue, which moves when confirmed passengers cancel. Chart prepared means that the final allocation is made, and any ticket still on waitlist at that point is usually cancelled automatically for an e ticket, with a refund as per the rules. Rules on timing and quotas can change, so check the official site.
+## Reading Waitlist and Confirmation Chances
+Some apps show a prediction of confirmation chance based on past data for similar trains and dates. Treat it as a guide, not a promise. A low waitlist number on a busy route at a normal time has a better chance than a high number during festivals. Alternatives include booking another train, different class, a nearby station or a special quota if you are eligible. Avoid agents who promise confirmed seats for a fee, and avoid unofficial ways of booking.
+## Live Running Status
+Live status shows the last station that the train crossed and an estimate of delay and arrival at upcoming stations. The data comes from official systems and from signals such as reports at stations, and it may update with a delay. During fog or disruptions, delays may grow suddenly. Use live status to decide when to leave for the station, but plan a buffer, because trains sometimes make up time. Apps often offer alerts for arrival at a station, which is helpful on overnight trips. In low network areas, apps that cache the last update or let you download the timetable are useful.
+## Platform and Coach Position
+Platform numbers are often confirmed shortly before arrival. Station display boards and announcements are the final source. Some apps show the usual platform, but it can change. Coach position, which tells you where each coach stops on the platform, is helpful at big stations with long trains. Verify on the boards or ask station staff, since formation can change when coaches are added or removed.
+## Step 1: Check the PNR Early and Often
+After booking, save the PNR in your phone notes. Check status the day before and on the day. For waitlisted tickets, check after the chart is prepared. Do not rely on a screenshot; refresh the status.
+## Step 2: Follow the Train
+On the day of travel, search for the train by number or name in the live status feature, choose the starting date of the train's journey, and check the delay. Set an alert for your boarding station if available. Leave early enough for traffic, and keep a margin for unexpected platform changes.
+## Step 3: Confirm Platform and Coach at the Station
+Look at the display boards and listen to announcements. Check the coach position boards on the platform or use an app as a guide only. Keep your ticket, a valid identity proof and the passenger details ready. If you cannot find your coach, ask railway staff.
+## Step 4: Use Official Helplines When Needed
+For serious issues, such as cancelled trains, refund queries or safety concerns, use official channels. The railway helpline and the official site list contact numbers and complaint options. Confirm the current numbers on the official portal, and avoid numbers from search results or messages. Fake helplines are a real risk.
+## Step 5: Avoid Scams and Fake Apps
+Fraudsters create fake booking apps and websites that look like the official ones, collect payments and vanish. They also send messages that claim your ticket will be cancelled unless you click a link, or that offer discounted tatkal tickets. Book only on the official website or app and well known authorised partners. Never share OTPs, card PINs or screen sharing codes. Check the web address before entering details. Do not install apps from links in messages. Our guides on suspicious links and fake helplines show the signs.
+## Step 6: Protect Your Privacy
+Status apps ask for permissions that they may not need. Deny contacts and location unless you want nearby station features. Avoid giving your phone number or login to unknown apps. Do not share your PNR publicly, because it can reveal your travel plans. Delete saved passenger details from apps you stop using.
+## Worked Example: A Foggy Winter Night
+Imran has a ticket from Delhi to Lucknow in December. He checks the PNR in the afternoon, and sees his ticket is confirmed. Live status shows that the train is running three hours late because of fog, and the delay keeps changing. He sets an alert for arrival at his station, leaves home after the alert says the train is two hours away, and checks the board for the platform. The platform changes at the last minute, and an announcement tells him to go to a different one. He moves quickly, finds the coach position, and boards. He also saves the helpline number from the official site in his phone.
+## Common Mistakes
+Trusting an old screenshot, leaving late because of a delay estimate, ignoring platform changes, booking on unofficial apps, sharing OTPs and using helplines from random search results.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| PNR not found | Wrong number or old ticket | Re enter, check source |
+| Live status stuck | Network or data delay | Refresh, use station board |
+| Waitlist not moving | No cancellations | Plan an alternative |
+| Platform differs | Last minute change | Follow announcements |
+| App asks for OTP | Possible scam | Stop and use official site |
+=== apps/best-free-ev-charging-finder-apps-india
+exc+: It includes a connector table, numbered steps for city and highway trips, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so your charging stops are planned. Details change, so confirm current networks and prices before you travel.
+lead+: A table, numbered steps and a checklist follow below.
+## Why Charging Apps Matter
+Charging an electric vehicle is not like filling a tank. The time is longer, the connector must match, the charger must be working and sometimes you need an app to start the session and pay. In India, public charging has grown quickly, but the experience varies by city and highway. A charger on a map may be out of order, blocked by another car, locked inside a building or limited to a certain connector. Apps help you see what is near, how fast it is, whether it is free right now and what other drivers say about it. The best habit is to use more than one source and plan a backup.
+## Know Your Connector and Speed
+Many newer cars sold in India use the CCS2 connector for DC fast charging and for AC charging as well. Some cars and many scooters and three wheelers use other connectors and lower voltage systems. Older cars may use CHAdeMO. AC chargers with a Type 2 connector are slower, around three to twenty two kilowatts, and suit overnight or long stops. DC fast chargers range from about thirty to a hundred and twenty kilowatts or more, but your car limits the speed it can accept. Check your manual to know the maximum charging rate. A fifty kilowatt charger will not charge a car that accepts only twenty kilowatts faster than that. Adapters exist for some cases, but use only those approved by the maker.
+## Types of Apps
+Network apps belong to charging companies and let you find their chargers, start sessions, pay and see invoices. Aggregator apps and maps show chargers from many networks, with filters for connector type and speed, and reviews and photos from users. Car maker apps and in car navigation can plan routes with chargers. General map apps now show charger locations and sometimes availability. Open or community maps provide additional data. Most are free to download, but charging itself costs money and may need a wallet balance. Some chargers are free, some need a membership, some charge per unit of energy and some charge by time.
+## Step 1: Set Up Your Vehicle Profile
+In the app, choose your car model and connector type so it filters out chargers that do not fit. Set your preferred minimum speed. Save favourite chargers near home and work. Create accounts on the two or three main networks in your area before you need them, add a small amount to the wallet and keep the apps updated.
+## Step 2: Check Live Status and Reviews
+Look at the status of each charger: available, in use, offline or unknown. Read recent reviews from the past few days, since they show real conditions: broken screens, slow speeds, queues, parking fees and safe or unsafe locations. Check opening hours for chargers inside malls, hotels and offices, which may close at night. Look at photos to see how the charger looks. Call the number on the app if you are unsure.
+## Step 3: Plan the Route With Buffer
+For city use, plan to charge when the battery reaches thirty percent, not at one or two percent. For highway trips, use a route planner, and plan stops at chargers with more than one station, so that you have a backup. Arrive with at least fifteen to twenty percent charge, because a failed charger will leave you with less. Check the elevation, weather and speed, which change the range. Charge to eighty percent at fast chargers on a trip, since the last twenty percent charges slowly, and moving on saves time.
+## Step 4: Have a Backup Plan
+Note a second charger near the first, and a third within range. Carry the portable charger cable that came with your car, if it fits, and know where regular sockets are available. Join local EV groups for updates on broken chargers. Keep your phone charged, and know the helpline numbers of main networks.
+## Step 5: Pay and Keep Records
+Use the app, the card or the payment method accepted. Check the price per unit and any idle or parking fees before you start. Avoid paying through links sent by strangers or numbers on stickers that look tampered. Download the invoice. If you are charged wrongly, contact support through the app and keep screenshots. Do not call numbers from search results. Our guide on fake customer care numbers explains the danger.
+## Step 6: Charging Etiquette
+Do not park in a charging bay without charging. Move your car when you reach the level you need, and leave a note if you must step away. Do not unplug another person's car unless it is complete and the label allows it. Report broken chargers in the app so that others know. Keep the area clean and be polite to staff.
+## Step 7: Safety Tips
+Charge in well lit places. Do not use damaged cables or connectors. Do not touch connectors with wet hands. Follow the instructions on the charger. At home, use a proper wall box or a dedicated circuit with an earth connection, and have a licensed electrician check wiring, because EV charging draws high current for hours. Avoid extension cords and cheap adapters.
+## Worked Example: A Weekend Highway Trip
+Priya plans a trip of three hundred kilometres in her CCS2 car with a range of about three hundred and twenty kilometres. She finds three fast chargers along the route, with two from different networks near the midpoint. The day before, she checks recent reviews, and sees that one charger had a payment issue yesterday. She sets the first stop at the more reliable one, plans to arrive with twenty five percent, charges to eighty percent, and uses the other as a backup. She keeps both network apps funded with a small wallet balance, and downloads the invoice. At the stop, the screen asks for an app login, which works, and she completes the stop in thirty five minutes.
+## Common Mistakes
+Trusting the map without live status, arriving with very low charge, ignoring connector compatibility, relying on a single network, paying through unknown links, blocking bays and ignoring home wiring safety.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Charger will not start | App or network issue | Retry, call helpline |
+| Slow charging | Car limit or shared power | Check car and charger specs |
+| Payment fails | Wallet or card issue | Use another method |
+| Charger offline | Maintenance | Use backup charger |
+| Wrong connector | Profile not set | Filter by your connector |
+=== apps/best-free-notification-history-apps-android
+exc+: Readers also get short tests, tips and a final checklist for safe use every day.
+lead+: Quick tests and tips are included too for safe daily use.
+## Questions People Ask
+Does the history show notifications from before I turned it on? No, it only records from that point. Can I recover notifications after a restart? The built in log usually keeps the recent list, though a full reset clears it. Do work profile notifications appear? They may be separate, so check each profile. Can a history app read my two factor codes? Yes, if notification access is allowed and the app logs them, so exclude authenticator apps. For other alert issues read [[how-to:how-to-fix-android-notifications-delayed-until-unlocking-doze-fcm-fix|delayed notification fixes]].
+## Step by Step: A Weekly Notification Clean Up
+Open the history after a week and scan the list by app. Note which apps send the most alerts. For each noisy app, open its notification settings and turn off categories you do not need, such as promotions, likes and suggestions, while keeping important ones such as messages and security alerts. Set quiet hours for evenings. Switch off lock screen previews for private apps. Delete old logs in your history app. Check the list of apps with notification access and remove unknown ones. After a month, you will have far fewer alerts and a log that contains only what matters.
+## Glossary
+Notification history is a stored list of recent alerts. Notification access lets an app read all alerts. Listener service is the Android feature that delivers alerts to apps. Dismissed means swiped away. Channel is a category of notifications from one app. Lock screen preview shows content before unlocking. Retention is how long logs are kept. Export saves logs to a file.
+## Final Checklist
+Turn on the built in log, test it, choose a trusted app only if you need more, grant notification access to one app, exclude sensitive apps, set short retention, hide lock screen content and review access every few months.
+=== apps/best-free-old-photo-scanner-apps
+exc+: Readers also get short tests, tips and a final checklist for a tidy archive.
+lead+: Quick tests and tips are included too for a tidy archive.
+## Questions People Ask
+Should I throw away prints after scanning? Keep the originals if you can, since they hold details a scan can miss. How do I scan large photos? Scan in sections and stitch, or photograph with even light. What about negatives and slides? They need a slide scanner or a light box and a macro lens. Can AI colourise photos? Some tools do, but treat results as artistic guesses. For better organisation, see our guide to [[apps:best-open-source-photo-organizer-dam-apps-digikam-immich-ente|photo organiser apps]].
+## Step by Step: A Four Weekend Plan
+Weekend one: sort prints into boxes by decade and event, and buy sleeves, a soft brush and labels. Weekend two: set up a scanning station and scan the first fifty prints, testing light and resolution. Weekend three: scan the rest, and write names and dates in a spreadsheet as you go. Weekend four: crop and fix colour, rename files, back up in two places and share an album with relatives for corrections. Celebrate by printing a few favourites in a small photo book. Keep going slowly rather than rushing, because memories deserve care.
+## Glossary
+DPI is dots per inch, a measure of scan detail. TIFF is a high quality archive format. JPG is a smaller sharing format. Glare is shiny reflection. Perspective correction straightens a tilted shot. Metadata is information stored with a file. Acid free means safe paper for long storage. Checksum proves a file has not changed.
+## Final Checklist
+Clean gently, use even indirect light, scan at a good resolution, keep originals, crop and fix colour lightly, name and date every file, back up twice, share carefully and protect private images.
+=== apps/best-free-train-pnr-live-status-apps-india
+exc+: Readers also get short tests, tips and a final checklist to travel calmly.
+lead+: Quick tests and tips are included too to travel calmly.
+## Questions People Ask
+Can I check a PNR without logging in? Yes, the official site and many apps allow this. Why is my train marked as late but on time at the station? Estimates lag behind reality. What does a cancelled train notice mean for my ticket? Follow the official refund rules. Can I share my PNR with family? Share it only with people you trust. For connection help while travelling, read our guide on [[how-to:fix-wifi-keeps-disconnecting-windows-11|fixing Wi-Fi drops]], and confirm all rules on the official portal.
+## Step by Step: A Travel Day Checklist
+The night before, check PNR, train timing and live status, charge your phone and power bank and keep ID ready. In the morning, check the delay again, leave with a buffer and keep the helpline numbers saved. At the station, read the boards, confirm the platform and find your coach. In the train, check your berth and keep valuables safe. Keep the app on and the phone charged, and download the timetable for areas with poor signal. After the journey, delete saved personal details if you will not use the app again.
+## Glossary
+PNR is a ten digit booking record number. RAC means reservation against cancellation. Waitlist means no berth yet. Chart is the final reservation list. Tatkal is a last minute booking quota with its own rules. Coach position is where a coach stops on the platform. Rake is a set of coaches. Delay is the difference from scheduled time. Official portal is the Indian Railways booking site and app.
+## Final Checklist
+Save your PNR, check it before travel and after the chart, follow live status with a buffer, confirm platform and coach at the station, book only on official channels, protect OTPs and keep official helplines saved.
+=== apps/best-free-ev-charging-finder-apps-india
+exc+: Readers also get short tests, tips and a final checklist to charge with confidence.
+lead+: Quick tests and tips are included too to charge with confidence.
+## Questions People Ask
+Do all chargers work with all cars? No, connectors and speeds differ. Is fast charging bad for the battery? Occasional use is fine, but frequent fast charging may age batteries faster, so follow the maker advice. Can I charge in the rain? Chargers are designed for weather, but follow the safety instructions. Should I charge to 100 percent? Often only on trips, and daily use is gentler at lower limits. For battery basics, read [[tech:does-fast-charging-damage-smartphone-battery-health|how fast charging affects batteries]], and note that phone and car batteries differ.
+## Step by Step: A First Public Charge
+Park straight in the bay so the cable reaches. Open the app and scan the code or select the charger. Plug the connector in firmly, and wait for the car to lock it. Start the session in the app and check that the charger shows power. Watch the kilowatts for the first minute to confirm that it works. Lock the car if needed, and set an alert for eighty percent. When finished, stop in the app, unplug, hang the cable properly and download the receipt. Move the car promptly, and leave the bay tidy.
+## Glossary
+EV is an electric vehicle. CCS2 is a combined charging connector. AC charging uses the car's onboard charger. DC fast charging goes straight to the battery. kW is power. kWh is energy. State of charge is battery percentage. Idle fee is a charge for staying plugged in after completion. Network is a company that runs chargers.
+## Final Checklist
+Know your connector, set up apps before the trip, check live status and reviews, keep a buffer and a backup, pay only in trusted apps, keep receipts, respect others and confirm current details before travelling.
+=== apps/best-free-old-photo-scanner-apps
+## Closing Note
+The best time to scan old photos is now, while people who know the stories are still here to tell them. Start with a small pile, build a simple routine and enjoy the faces and places that come back. A modest, careful scan is far better than a perfect plan that never begins.
+## Fixing Common Print Problems
+Curled prints can be flattened under a heavy book for a day. Yellowed borders can be cropped. Silvering on old black and white prints shows as a mirror like shine, so tilt the light to reduce it. Scratches on the surface are best handled digitally. Sticky album pages can be scanned as they are. Torn prints can be scanned in pieces and joined in an editor. Keep notes of what you did.
+=== apps/best-free-train-pnr-live-status-apps-india
+## Closing Note
+Good tools reduce stress, but trains remain unpredictable. Combine a status app with the station boards and the official channels, keep a buffer in your plans and stay alert to scams. A calm, prepared traveller usually has an easy journey, even when the train is late.
+## Tips for Senior and Family Travel
+Help older relatives by saving their PNR and train details on your phone, sharing live status with them and arranging assistance at the station if needed. Check lower berth rules and accessibility facilities on the official site. Keep medicines, water and a charged phone in a small bag. Arrive early, and agree on a meeting spot. Teach family members to avoid helping strangers with their tickets and to ignore messages that ask for payments.
+=== apps/best-free-ev-charging-finder-apps-india
+## Closing Note
+Charging is easy once you build a routine: match the connector, check the status, keep a buffer and carry a plan B. Support the networks that keep chargers working by reporting problems politely, and share your tips with new owners. Confirm network details and prices before every long trip, since the charging map keeps changing.
+## Costs and Tariffs
+Prices per unit differ by network, time of day, location and speed. Some add parking, idle or session fees. Compare the total cost, not just the unit price, and check whether a subscription pays off for you. Home charging usually costs less, but fast chargers on highways save time. Keep a simple sheet of costs per trip, so you can compare with fuel, and review it every few months because tariffs change.

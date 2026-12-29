@@ -1,0 +1,202 @@
+=== tech/ecmp-flow-hashing-leaf-spine-explained
+title: ECMP Explained: Equal Cost Multipath, Flow Hashing, Leaf-Spine Data Centers, Elephant Flows, Polarization and Why Traffic Uses One Path
+mt: ECMP Explained: Flow Hashing, Leaf-Spine and Elephant Flows
+md: ECMP explained: equal cost multipath routing, five tuple flow hashing, leaf-spine fabrics, elephant flows, hash polarization and resilient hashing.
+kw: ecmp explained, equal cost multipath, flow hashing five tuple, leaf spine ecmp, elephant flows load balancing, hash polarization, resilient hashing
+tags: ECMP; Load Balancing; Data Center; Routing; Leaf-Spine; Networking
+alt: Four-stage diagram of ECMP showing equal cost routes, a five tuple hash, flows pinned to paths and an uneven elephant flow
+badge: ECMP LOAD BALANCING
+t1: ECMP Explained:
+t2: Flow Hashing Paths
+s1: Routers hash each flow onto one equal cost path, keeping packets in
+s2: order.
+card: Routes|Equal cost|Several next hops|Same metric|Learned by BGP or OSPF
+card: Hash|Five tuple|Source and dest IP|Ports and protocol|One path per flow
+card: Limits|Elephant flows|Hash collisions|Polarization|Link failures
+dt: How ECMP Spreads Traffic
+dsub: Each flow hashes onto one equal cost path, so packets stay in order but big flows can overload a link
+step: 1. Learn|Routing finds several|next hops of equal cost|Multiple paths
+step: 2. Hash|Switch hashes the five|tuple of each packet|Same flow, same hash
+step: 3. Pin|Hash picks one path so|packets stay in order|No reordering
+step: 4. Balance|Many flows even out but|elephants cause skew|Uneven load
+take: ECMP balances flows, not packets, so it works well for many small flows and poorly for a few very large ones.
+desc: Modern data centers and large networks connect switches in many parallel paths, and ECMP is how traffic uses them. This guide explains equal cost multipath routing, how switches hash the five tuple to pick a path, why packets of one flow stay together, how leaf spine fabrics rely on it, why elephant flows and hash collisions create hot links, what polarization is, how resilient hashing limits disruption on failures, how flowlets and packet spraying improve balance, and how to test and troubleshoot uneven load.
+exc: Why does one link in a fabric run hot while others sit idle? This article explains ECMP, five tuple hashing, leaf spine designs, elephant flows, collisions, polarization, resilient hashing, flowlet switching and packet spraying, plus commands and tests to check balance and fix common problems in real networks.
+---
+**ECMP, equal cost multipath routing,** lets a router or switch use **several next hops of equal cost** for the same destination. It picks a path by **hashing the five tuple** of each packet, **source and destination address, ports and protocol**, so every packet of a **flow** takes the **same path** and stays in order. **Leaf spine data centers** depend on it. Its weakness is that it balances **flows, not bytes**, so a few **elephant flows**, **hash collisions** or **polarization** across tiers can overload one link while others stay idle.
+## Where ECMP Appears
+| Place | Use |
+| Data center fabrics | Spread traffic across spines |
+| Wide area networks | Use parallel links and paths |
+| Home or cloud | Bonded links, anycast, load balancers |
+## The Hash Decision
+The switch applies a hash function to header fields. See [[tech:anycast-bgp-vs-geo-dns-load-balancing-maglev-con|anycast and consistent hashing]].
+!fig Learn, hash, pin and balance.
+## Why Flows Stay Together
+Reordering hurts TCP. See [[tech:tcp-bbr-vs-cubic-congestion-control-bufferbloat|TCP congestion control]].
+## Elephant Flows and Collisions
+Big transfers can land on one link. See [[tech:roce-v2-rdma-vs-tcp-congestion-control-bbr-ecn|RoCE and congestion control]].
+## Polarization
+Identical hash seeds on every tier send the same flows the same way. See [[tech:layer-4-vs-layer-7-load-balancing-explained|layer 4 balancing]].
+## Quick Checklist
+Vary hash seeds, enable resilient hashing and watch per link utilization.
+???
+What does ECMP mean? :: Equal cost multipath, a way to spread traffic over several routes with the same cost.
+How does ECMP choose a path? :: It hashes packet header fields such as addresses and ports so each flow uses one path.
+Why does ECMP keep packets of a flow together? :: To avoid reordering, which slows TCP.
+What is an elephant flow? :: A very large long lived flow that can overload the single link it hashes to.
+What is hash polarization? :: When every tier uses the same hash, so traffic keeps choosing the same paths and balance suffers.
+What is resilient hashing? :: A scheme that limits how many flows move when a path is added or removed.
+
+=== tech/redis-internals-rdb-aof-eviction-explained
+title: Redis Internals Explained: Single Thread Event Loop, Data Structures, Skip Lists, RDB and AOF Persistence, Eviction Policies and Replication
+mt: Redis Internals Explained: Event Loop, RDB, AOF and Eviction
+md: Redis internals explained: the single threaded event loop, strings, hashes, skip lists, RDB snapshots, AOF logging, eviction policies and replication.
+kw: redis internals, redis single thread, redis rdb vs aof, redis eviction policy, redis skip list sorted set, redis replication, redis persistence
+tags: Redis; In-Memory Database; Persistence; Data Structures; Caching; Distributed Systems
+alt: Four-stage diagram of Redis showing a client command, the single threaded event loop, in memory data structures and persistence to RDB and AOF
+badge: REDIS INTERNALS
+t1: Redis Internals:
+t2: Event Loop and Persistence
+s1: A single thread runs commands on in memory structures while RDB and AOF save
+s2: data.
+card: Engine|Event loop|One command thread|Fast in memory ops|IO threads optional
+card: Structures|Strings, hashes|Lists and sets|Skip list sorted sets|Compact encodings
+card: Durability|RDB snapshot|AOF log|Fsync policy|Replicas
+dt: How Redis Serves and Saves Data
+dsub: One thread executes commands in memory while snapshots and logs copy data to disk in the background
+step: 1. Receive|Event loop reads client|commands from sockets|Many clients
+step: 2. Execute|One thread runs each|command on memory|Atomic commands
+step: 3. Persist|RDB snapshot or AOF log|records changes|Durability choice
+step: 4. Replicate|Replicas copy the stream|and can take over|Availability
+take: Redis is fast because it keeps data in memory and runs commands on one thread, and durability is a tunable trade off, not a default guarantee.
+desc: Redis is used as a cache, queue, session store and database, yet many teams use it without knowing how it works. This guide explains the single threaded event loop and why commands are atomic, how strings, hashes, lists, sets and sorted sets are stored, how skip lists and compact encodings save memory, how RDB snapshots and the append only file differ, what fsync settings mean for data loss, how eviction policies and maxmemory behave, how replication and Sentinel or Cluster provide availability, and common mistakes such as slow commands.
+exc: Is Redis safe to use as a database? This article explains the event loop and atomic commands, core data structures and skip lists, RDB snapshots and AOF, fsync trade offs, maxmemory and eviction policies, replication, Sentinel and Cluster, slow command pitfalls and tuning steps for caches, queues and session stores.
+---
+**Redis** is an **in memory data store** that runs commands on a **single thread** inside an **event loop**, which makes each command **atomic** and fast. It stores **strings, hashes, lists, sets and sorted sets** in compact structures such as **skip lists**. For durability it offers **RDB snapshots** and an **append only file (AOF)** with a configurable **fsync** policy, and it limits memory with **maxmemory and eviction policies**. **Replication, Sentinel and Cluster** add availability. Slow commands and big keys are the usual causes of trouble.
+## Core Data Types
+| Type | Typical use |
+| String | Cache values, counters |
+| Hash | Objects with fields |
+| List | Queues |
+| Set | Unique members |
+| Sorted set | Leaderboards, time ordered data |
+## The Event Loop
+One thread handles commands. See [[tech:event-loop-async-await-explained|event loops and async code]].
+!fig Receive, execute, persist and replicate.
+## Persistence Choices
+RDB is a snapshot and AOF is a log. See [[tech:write-ahead-logging-wal-crash-recovery-fsync-check|write ahead logging and fsync]].
+## Eviction and Memory
+Maxmemory triggers eviction. See [[tech:cache-stampede-thundering-herd-request-coalescin|cache stampedes]].
+## Replication and Cluster
+See [[tech:database-sharding-vs-replication-vs-partitioning|sharding versus replication]].
+## Quick Checklist
+Set maxmemory, choose persistence on purpose and avoid slow commands.
+???
+Why is Redis fast? :: It keeps data in memory and runs commands on one thread with efficient data structures.
+What is the difference between RDB and AOF? :: RDB saves periodic snapshots, while AOF logs every write and can be replayed.
+Can Redis lose data? :: Yes, between snapshots or fsync intervals, depending on your settings.
+What happens at maxmemory? :: Redis evicts keys according to the eviction policy or rejects writes.
+What is a skip list? :: A layered linked list that gives fast ordered lookups, used for sorted sets.
+Does Redis use multiple threads? :: Commands run on one thread, though background and IO threads help with other work.
+
+=== tech/cpu-c-states-p-states-power-management-explained
+title: CPU Power Management Explained: C-states, P-states, DVFS, Turbo Boost, Frequency Governors and Why Idle Wakeups Add Latency
+mt: CPU C-states and P-states Explained: DVFS, Turbo and Governors
+md: CPU power management explained: C-states for idle, P-states and DVFS for speed, turbo boost, Linux governors, wake latency and tuning tips for laptops.
+kw: cpu c-states p-states, dvfs explained, turbo boost how it works, linux cpu governor, cpu idle latency, energy performance preference, cpufreq schedutil
+tags: CPU; C-states; P-states; DVFS; Power Management; Performance
+alt: Four-stage diagram of CPU power management showing load, frequency and voltage scaling, idle sleep states and wake latency
+badge: CPU POWER STATES
+t1: CPU C-states and
+t2: P-states Explained
+s1: Idle cores sleep in deep C-states while busy cores scale speed and voltage
+s2: with P-states.
+card: C-states|Idle depth|C0 running|Deeper saves power|Slower wakeup
+card: P-states|Speed levels|Frequency and voltage|DVFS scaling|Turbo above base
+card: Control|Governor|Linux or Windows|Energy preference|Latency versus power
+dt: How CPUs Save Power
+dsub: Busy cores raise frequency and voltage, while idle cores drop into deeper sleep with slower wakeups
+step: 1. Load|The OS measures how|busy each core is|Utilization
+step: 2. Scale|P-state sets frequency|and voltage together|DVFS
+step: 3. Idle|Unused cores enter a|deeper C-state|Power saved
+step: 4. Wake|Interrupt wakes the core|after exit latency|Latency cost
+take: Power saving states trade speed and wake latency for energy, so latency sensitive systems tune them instead of leaving defaults.
+desc: A processor spends most of its life waiting, and power management decides how fast it runs and how deeply it sleeps. This guide explains C-states and P-states, how dynamic voltage and frequency scaling works, why power grows faster than frequency, how turbo boost uses thermal and power headroom, what Linux governors such as schedutil, performance and powersave do, how energy performance preference and hardware managed states work, why deep sleep adds wake latency, and how to measure and tune power for laptops, servers and real time workloads.
+exc: Why is a fast CPU sometimes slow to respond after idle? This article explains C-states, P-states, DVFS, turbo boost, power and thermal limits, Linux and Windows governors, hardware managed performance states, wake latency, how to measure with turbostat and powertop and how to tune laptops, servers and audio or gaming systems.
+---
+**CPU power management** uses **C-states** to save power when cores are **idle** and **P-states** to set **frequency and voltage** when cores are **busy**, a technique called **DVFS**. **Turbo boost** raises speed above the base level while **power and temperature headroom** exists. The operating system **governor**, plus hardware features such as **energy performance preference**, decide the balance. Deeper C-states save more power but add **wake latency**, so **servers, audio and gaming systems** may limit them, while **laptops** benefit from the defaults.
+## C-states and P-states
+| Term | Meaning |
+| C0 | Core is executing instructions |
+| C1 to C10 | Increasingly deep idle states |
+| P-states | Frequency and voltage operating points |
+## Why Voltage and Frequency Move Together
+Dynamic power rises with voltage squared times frequency. See [[tech:smartphone-cooling-graphene-aerogel-phase-change|cooling and heat limits]].
+!fig Load, scale, idle and wake.
+## Turbo Boost
+Turbo uses spare power and thermal budget. See [[tech:intel-thread-director-hybrid-p-core-e-core-sched|hybrid core scheduling]].
+## Governors and Preferences
+See [[tech:linux-eevdf-vs-cfs-scheduler-latency-nice-virtua|the Linux scheduler]].
+## Wake Latency
+Deep sleep needs time to wake. See [[tech:linux-load-average-explained-cpu-run-queue-io-wa|load and run queues]].
+## Quick Checklist
+Measure with turbostat, set governors on purpose and limit C-states only for latency needs.
+???
+What is a C-state? :: An idle power state of a core, where deeper states save more power but take longer to wake.
+What is a P-state? :: An operating point that sets the core frequency and voltage while it is running.
+What is DVFS? :: Dynamic voltage and frequency scaling, changing speed and voltage to match load.
+How does turbo boost work? :: The CPU raises frequency above base while power, current and temperature limits allow.
+Which Linux governor should I use? :: Schedutil or the default for most uses, performance for latency sensitive work and powersave for battery life.
+Do deep C-states hurt gaming or audio? :: They can add wake latency, so some users limit them, at the cost of power.
+
+=== tech/android-art-runtime-baseline-profiles-explained
+title: Android ART Runtime Explained: AOT, JIT, Profile Guided Compilation, Baseline Profiles, dex2oat and Why Apps Start Faster After Install
+mt: Android ART Runtime Explained: AOT, JIT and Baseline Profiles
+md: Android ART explained: how DEX bytecode becomes native code, AOT versus JIT, profile guided compilation, dex2oat, baseline profiles and startup speed tips.
+kw: android art runtime, aot vs jit android, baseline profiles android, dex2oat, profile guided compilation, android app startup speed, odex vdex oat
+tags: Android; ART; AOT; JIT; Baseline Profiles; App Performance
+alt: Four-stage diagram of Android ART showing DEX bytecode, JIT interpretation, profile collection and background AOT compilation to native code
+badge: ANDROID ART
+t1: Android ART Runtime:
+t2: AOT, JIT and Profiles
+s1: ART interprets and JITs first, records a profile, then compiles hot code
+s2: time.
+card: DEX|Bytecode|Built from Java and Kotlin|Run by ART|Packed in APK
+card: Compile|JIT and AOT|Interpret first|Profile hot methods|dex2oat compiles
+card: Speed|Baseline profiles|Ship profiles with app|Faster first launch|Less jank
+dt: How Android Runs Your App
+dsub: ART interprets code at first, learns what is hot and compiles it to native code in the background
+step: 1. Install|APK holds DEX bytecode|and maybe a profile|Baseline hints
+step: 2. Run|ART interprets and JITs|hot methods|Profile recorded
+step: 3. Compile|Idle charging triggers|dex2oat AOT compile|Native code stored
+step: 4. Launch|Next start uses compiled|code, faster and smoother|Less jank
+take: ART blends interpretation, JIT and background AOT compilation, and baseline profiles let developers ship good performance from the first launch.
+desc: Android apps are written in Java or Kotlin, compiled to DEX bytecode and executed by the Android Runtime, ART. This guide explains how ART evolved from Dalvik, how interpretation, JIT and ahead of time compilation work together, what dex2oat and the oat, vdex and art files do, how profile guided compilation picks hot methods, how cloud profiles and baseline profiles speed up first launch, why installs and updates can feel slow, how to check compilation state with adb, and practical tips for developers and users.
+exc: Why does an app feel slow right after install and faster later? This article explains DEX bytecode, ART, interpretation, JIT and AOT compilation, dex2oat and its output files, profile guided optimization, cloud and baseline profiles, how to check status with adb and tips for developers and curious users.
+---
+The **Android Runtime (ART)** runs apps by turning **DEX bytecode** into **native code** using a mix of **interpretation, JIT and ahead of time (AOT) compilation**. New installs start mostly interpreted, ART records a **profile of hot methods**, and when the device is **idle and charging** the **dex2oat** tool compiles those methods to native code. **Cloud profiles and baseline profiles** ship this knowledge with the app, so **first launch is faster and smoother**. Developers add baseline profiles, and users can inspect states with **adb**.
+## Compilation Modes
+| Mode | Behaviour |
+| Interpreter | Runs bytecode directly, slow |
+| JIT | Compiles hot code while running |
+| AOT | Compiles ahead of time to native code |
+| Profile guided | AOT only for hot methods |
+## From Dalvik to ART
+Earlier versions used JIT only. See [[tech:android-project-treble-gki-verified-boot-avb-par|Android system architecture]].
+!fig Install, run, compile and launch.
+## What dex2oat Produces
+Files store compiled code. See [[tech:llvm-jit-tiers-v8-maglev-turbofan-cranelift-comp|JIT tiers in other runtimes]].
+## Baseline Profiles
+Developers ship profiles in the app. See [[tech:ram-compression-zram-swapfile-android-lmkd-memory|memory management on Android]].
+## Checking Status
+See [[tech:android-16kb-memory-page-size-architecture-perfo|memory page size changes]].
+## Quick Checklist
+Add baseline profiles, test cold start and keep devices updated.
+???
+What is ART? :: The Android Runtime that executes app code compiled from DEX bytecode.
+What is the difference between JIT and AOT? :: JIT compiles while the app runs, and AOT compiles before running, usually in the background.
+What is dex2oat? :: The tool that compiles DEX bytecode into native code stored on the device.
+What is a baseline profile? :: A list of important methods shipped with an app so ART can compile them at install time.
+Why are apps slower after an update? :: Compiled code is discarded and rebuilt in the background, so launches can be slower for a while.
+Can I check an app compilation state? :: Yes, with adb and the package dump command, which shows the compiler filter.

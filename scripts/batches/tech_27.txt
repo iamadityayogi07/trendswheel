@@ -1,0 +1,203 @@
+=== tech/service-mesh-envoy-istio-explained
+title: Service Mesh Explained: Envoy Sidecars, mTLS, Istio, Linkerd, Ambient Mesh and eBPF for Retries, Traffic Splitting and Observability
+mt: Service Mesh Explained: Envoy Sidecars, mTLS, Istio and Linkerd
+md: Service mesh explained: Envoy sidecar proxies, mutual TLS, control and data planes, Istio, Linkerd, ambient mesh, retries, traffic splitting and costs.
+kw: service mesh explained, envoy sidecar proxy, istio vs linkerd, mutual tls microservices, ambient mesh istio, service mesh vs api gateway, kubernetes service mesh
+tags: Service Mesh; Envoy; Istio; mTLS; Kubernetes; Microservices
+alt: Four-stage diagram of a service mesh showing a service, an Envoy sidecar, mutual TLS between proxies and a control plane pushing policy
+badge: SERVICE MESH
+t1: Service Mesh Explained:
+t2: Envoy, mTLS and Istio
+s1: Sidecar proxies handle TLS, retries and routing while a control plane sets
+s2: policy.
+card: Data plane|Envoy proxies|Sit beside services|Handle every request|Report metrics
+card: Control plane|Istio or Linkerd|Pushes config|Issues certificates|Defines policy
+card: Features|mTLS|Retries and timeouts|Traffic splitting|Tracing and metrics
+dt: What a Service Mesh Does
+dsub: Proxies beside each service encrypt traffic, retry calls and split traffic under central control
+step: 1. Call|Service sends a request|to its local proxy|Local hop
+step: 2. Secure|Proxies set up mutual|TLS with identity|Encrypted
+step: 3. Route|Rules pick version,|retries and timeouts|Policy applied
+step: 4. Observe|Metrics and traces are|emitted automatically|Visible
+take: A service mesh moves networking policy out of application code into proxies, at the cost of more moving parts and resources.
+desc: As teams split applications into many services, every service ends up re implementing encryption, retries, timeouts and metrics. A service mesh moves that work into proxies managed centrally. This guide explains the data plane and control plane, how Envoy sidecars intercept traffic, how mutual TLS gives each workload an identity, how retries, circuit breaking and traffic splitting work, what Istio, Linkerd, ambient mesh and eBPF based options change, how a mesh differs from an API gateway, what it costs in latency and memory, and when a small team should skip it.
+exc: Do you really need a service mesh for your microservices? This article explains the data and control planes, Envoy sidecars, mutual TLS identities, retries and traffic splitting, Istio, Linkerd, ambient mesh and eBPF designs, how a mesh differs from a gateway, its costs and a simple checklist for deciding.
+---
+A **service mesh** is a layer of **proxies**, usually **Envoy sidecars**, that handle service to service traffic so applications do not have to. A **control plane** such as **Istio or Linkerd** configures the proxies, issues **mutual TLS certificates** that give each workload an identity, and defines **retries, timeouts, circuit breaking and traffic splitting**. The proxies also emit **metrics and traces** for every call. A mesh brings **consistent security and observability** across many services, but adds **latency, memory use and operational complexity**.
+## Data Plane and Control Plane
+| Part | Role |
+| Data plane | Proxies that carry every request |
+| Control plane | Distributes config and certificates |
+| Sidecar | Proxy running beside each pod |
+## How a Request Travels
+The application talks to localhost, and the proxy does the rest. See [[tech:layer-4-vs-layer-7-load-balancing-explained|layer 4 and layer 7 balancing]].
+!fig Call, secure, route and observe.
+## Mutual TLS and Identity
+Each workload gets a short lived certificate. See [[tech:tls-handshake-certificate-chain-session-resumpti|the TLS handshake]].
+## Retries and Circuit Breaking
+Policies belong in the proxy. See [[tech:circuit-breakers-retries-timeouts-backpressure|circuit breakers and backpressure]].
+## Observability
+The mesh emits golden signals automatically. See [[tech:observability-logs-metrics-traces-opentelemetry|logs, metrics and traces]].
+## Ambient and eBPF Meshes
+Newer designs remove per pod sidecars. See [[tech:ebpf-linux-kernel-observability-cilium-xdp|eBPF and Cilium]].
+## Quick Checklist
+Start small, enable mTLS first and measure overhead before wider rollout.
+???
+What is a service mesh? :: A layer of proxies and a control plane that manage service to service traffic, security and observability.
+What is a sidecar proxy? :: A proxy container, often Envoy, that runs beside each application container and handles its network traffic.
+How is a mesh different from an API gateway? :: A gateway handles traffic entering the system, while a mesh manages traffic between internal services.
+Does a mesh add latency? :: Yes, a small amount per hop and extra memory per proxy, which you should measure.
+Do I need a mesh for three services? :: Usually not, since libraries and a load balancer are simpler.
+What is ambient mesh? :: A design that moves proxy functions to shared node level components instead of per pod sidecars.
+
+=== tech/iommu-dma-remapping-vt-d-explained
+title: IOMMU and DMA Remapping Explained: Intel VT-d, AMD-Vi, Device Isolation, Thunderbolt DMA Attacks and PCIe Passthrough for Virtual Machines
+mt: IOMMU and DMA Remapping Explained: VT-d, AMD-Vi and Passthrough
+md: IOMMU explained: how DMA works, Intel VT-d and AMD-Vi remapping, kernel DMA protection, Thunderbolt attacks, IOMMU groups and GPU passthrough tips.
+kw: iommu explained, dma remapping, intel vt-d, amd-vi, thunderbolt dma attack, iommu groups passthrough, kernel dma protection
+tags: IOMMU; DMA; VT-d; PCIe Passthrough; Hardware Security; Virtualization
+alt: Four-stage diagram of an IOMMU showing a device issuing DMA, address translation, permission check and access to allowed memory only
+badge: IOMMU AND DMA
+t1: IOMMU and DMA
+t2: Remapping Explained
+s1: The IOMMU checks device memory access so a rogue device cannot read
+s2: everything.
+card: DMA|Devices read RAM|Bypass the CPU|Fast transfers|Trusted by default
+card: IOMMU|Remaps addresses|Per device tables|Blocks bad access|VT-d and AMD-Vi
+card: Uses|Isolation|VM passthrough|Thunderbolt safety|Kernel protection
+dt: Keeping Devices in Their Lane
+dsub: The IOMMU gives each device its own view of memory and blocks accesses outside it
+step: 1. DMA|A device starts a direct|memory transfer|Bypasses CPU
+step: 2. Translate|IOMMU maps device address|to a physical address|Per device table
+step: 3. Check|Permissions are verified|for each page|Read or write
+step: 4. Allow|Valid access proceeds and|bad access faults|Isolation
+take: Without an IOMMU any DMA capable device can touch all memory, so enabling it is key for security and device passthrough.
+desc: Devices such as network cards, GPUs and SSDs move data using direct memory access, and without protection a faulty or malicious device can read or overwrite system memory. The IOMMU fixes that by translating and checking device addresses. This guide explains DMA, how Intel VT-d and AMD-Vi remap addresses, how IOMMU groups work, why Thunderbolt and external ports were attacked, what kernel DMA protection does on Windows and Linux, how PCIe and GPU passthrough rely on it, how bounce buffers and performance interact, and how to check and enable it.
+exc: Can a USB or Thunderbolt device read your memory? This article explains DMA, how an IOMMU translates and checks device addresses, Intel VT-d and AMD-Vi, IOMMU groups, Thunderbolt attacks, kernel DMA protection, GPU passthrough for virtual machines, performance effects and how to check that it is enabled.
+---
+An **IOMMU** is a hardware unit that sits between **devices and memory**, translating the addresses used for **DMA, direct memory access**, and checking that each device may touch only the **pages assigned to it**. **Intel VT-d** and **AMD-Vi** are the common implementations. It protects against **malicious Thunderbolt or PCIe devices**, powers **PCIe and GPU passthrough** to virtual machines, and relies on **IOMMU groups** to define what can be isolated. You enable it in **firmware and kernel settings**, and verify it with system logs.
+## What DMA Does
+| Item | Meaning |
+| DMA | Device moves data to memory without the CPU |
+| IOVA | Address a device uses |
+| IOMMU | Translates and checks IOVA to physical |
+## Why DMA Is Risky
+A device with DMA can read secrets. See [[tech:secure-boot-uefi-keys-shim-dbx-revocation-explained|secure boot and trusted startup]].
+!fig DMA, translate, check and allow.
+## VT-d and AMD-Vi
+Page tables per device. See [[tech:virtual-memory-paging-tlb-page-faults-explained|virtual memory and page tables]].
+## Thunderbolt and External Ports
+See [[tech:displayport-alt-mode-usb4-thunderbolt-5-bandwidth|USB4 and Thunderbolt]].
+## Passthrough for Virtual Machines
+See [[tech:hypervisors-virtualization-vt-x-type1-type2-explained|hypervisors explained]].
+## Quick Checklist
+Enable VT-d or AMD-Vi, turn on kernel DMA protection and check IOMMU groups before buying hardware for passthrough.
+???
+What is an IOMMU? :: A hardware unit that translates and restricts memory accesses made by devices using DMA.
+Can a Thunderbolt device read my memory? :: Without IOMMU protection it can, which is why kernel DMA protection exists.
+What are IOMMU groups? :: Sets of devices that the hardware cannot isolate from each other, which must be passed through together.
+Does the IOMMU slow my system? :: It adds small overhead, usually negligible for normal workloads.
+Do I need an IOMMU for GPU passthrough? :: Yes, it is required to give a virtual machine direct access to a physical device.
+How do I check it is on? :: Look for DMAR or AMD-Vi messages in the Linux kernel log or Kernel DMA Protection in Windows System Information.
+
+=== tech/container-runtimes-runc-containerd-explained
+title: Container Runtimes Explained: OCI Spec, runc, containerd, CRI-O, Docker Engine and How Kubernetes Starts a Container Step by Step
+mt: Container Runtimes Explained: OCI, runc, containerd and CRI-O
+md: Container runtimes explained: OCI image and runtime specs, runc, containerd, CRI-O, Docker Engine, the Kubernetes CRI, shims and how a container starts.
+kw: container runtime explained, runc containerd, oci runtime spec, cri-o vs containerd, kubernetes cri, docker engine architecture, container shim
+tags: Containers; OCI; containerd; runc; Kubernetes; Linux
+alt: Four-stage diagram of a container runtime stack from Kubernetes kubelet to CRI, containerd, a shim and runc creating the process
+badge: CONTAINER RUNTIMES
+t1: Container Runtimes
+t2: Explained: OCI to runc
+s1: Kubelet calls CRI, containerd manages images and runc creates the isolated
+s2: process.
+card: Spec|OCI image and runtime|Standard formats|Portable images|Vendor neutral
+card: High level|containerd, CRI-O|Pull images|Manage lifecycle|Speak CRI
+card: Low level|runc|Sets up namespaces|Applies cgroups|Starts the process
+dt: How a Container Really Starts
+dsub: Kubernetes asks a runtime through CRI, the runtime unpacks the image and runc creates the process
+step: 1. Request|Kubelet calls the runtime|through the CRI API|Pod sandbox
+step: 2. Pull|Runtime fetches and|unpacks image layers|Snapshot ready
+step: 3. Prepare|Config sets namespaces|cgroups and mounts|OCI bundle
+step: 4. Run|runc starts the process|and exits|Container running
+take: A container is just a Linux process with namespaces and cgroups, and the runtime stack is layers of tools that prepare and start it.
+desc: Containers feel like small virtual machines, but they are ordinary Linux processes started by a stack of tools. This guide explains the OCI image and runtime specifications, what runc does with namespaces, cgroups and mounts, how containerd and CRI-O manage images, snapshots and lifecycles, what the Kubernetes CRI is, why shims exist, how Docker Engine fits in today, how sandboxed runtimes such as gVisor and Kata change isolation, and how to inspect and debug runtimes with crictl and ctr.
+exc: What actually happens when Kubernetes starts a container? This article explains the OCI specs, runc, containerd and CRI-O, the CRI interface, shims, Docker Engine's role, sandboxed runtimes such as gVisor and Kata, and commands for inspecting runtimes and debugging stuck pods with crictl and ctr.
+---
+A **container runtime** is the software that turns an **image** into a running **isolated process**. The **OCI specifications** define the image format and the runtime bundle. **runc** is the low level runtime that sets up **namespaces, cgroups and mounts**, while **containerd** and **CRI-O** are high level runtimes that **pull images, manage snapshots and lifecycles** and speak the **Kubernetes CRI**. **Docker Engine** sits above containerd. When Kubernetes starts a pod, the **kubelet calls the CRI**, the runtime prepares an **OCI bundle** and **runc starts the process**.
+## The Layers
+| Layer | Example |
+| Orchestrator | Kubernetes kubelet |
+| High level runtime | containerd, CRI-O |
+| Low level runtime | runc, crun |
+| Sandboxed option | gVisor, Kata |
+## OCI Image and Runtime Specs
+Images are layers plus a config. See [[tech:docker-image-layers-multi-stage-builds-explained|image layers]].
+!fig Request, pull, prepare and run.
+## What runc Does
+It applies isolation primitives. See [[tech:linux-cgroups-v2-namespaces-overlayfs-container|cgroups and namespaces]].
+## Kubernetes and the CRI
+See [[tech:kubernetes-control-plane-api-server-etcd-schedul|the Kubernetes control plane]].
+## Sandboxed Runtimes
+Extra isolation uses a user space kernel or a micro VM. See [[tech:hypervisors-virtualization-vt-x-type1-type2-explained|hypervisors]].
+## Quick Checklist
+Know your runtime, use crictl for debugging and keep runtimes patched.
+???
+What is runc? :: The low level OCI runtime that creates the isolated process with namespaces, cgroups and mounts.
+What is the difference between containerd and CRI-O? :: Both are high level runtimes for Kubernetes, with containerd also serving Docker and general use, and CRI-O built specifically for Kubernetes.
+What is the CRI? :: The Container Runtime Interface, the API the kubelet uses to talk to a runtime.
+Does Kubernetes still use Docker? :: It uses runtimes such as containerd directly, while Docker Engine itself uses containerd underneath.
+What is a shim? :: A small process that keeps a container running independently of the runtime daemon.
+Are containers secure like VMs? :: They share the host kernel, so sandboxed runtimes add stronger isolation when needed.
+
+=== tech/nand-flash-ldpc-ecc-data-retention-explained
+title: NAND Flash Error Correction Explained: LDPC, ECC, Read Disturb, Data Retention and Why Unpowered SSDs and USB Drives Can Lose Data
+mt: NAND Flash LDPC and ECC Explained: Read Disturb and Data Retention
+md: NAND flash error correction explained: LDPC and BCH ECC, read disturb, charge leakage, data retention, wear, unpowered SSD data loss and drive care.
+kw: nand flash ldpc ecc, ssd data retention unpowered, read disturb nand, bch vs ldpc, flash charge leakage, ssd bit errors, usb drive data loss
+tags: NAND Flash; LDPC; ECC; SSD; Data Retention; Storage
+alt: Four-stage diagram of NAND error correction showing charge leakage, bit errors, LDPC decoding and a retention refresh
+badge: NAND LDPC AND ECC
+t1: NAND Error Correction:
+t2: LDPC and Retention
+s1: Flash cells leak charge and disturb neighbours, so controllers fix errors with
+s2: LDPC.
+card: Errors|Charge leakage|Read disturb|Wear from erase|Heat speeds loss
+card: ECC|BCH or LDPC|Parity per page|Soft decoding|Corrects many bits
+card: Care|Power it on|Refresh data|Keep backups|Mind temperature
+dt: Why Flash Needs Error Correction
+dsub: Cells drift and wear, so controllers store parity and decode with LDPC to recover the right bits
+step: 1. Store|Cells hold charge levels|that encode bits|Voltage window
+step: 2. Drift|Leakage, wear and reads|shift the levels|Errors grow
+step: 3. Decode|LDPC uses soft data to|correct bit errors|Data recovered
+step: 4. Refresh|Controller rewrites weak|pages over time|Retention kept
+take: Flash is never perfectly reliable, so error correction and refresh keep data intact, but unpowered drives still need backups.
+desc: Every SSD and USB drive stores bits as tiny amounts of charge, and that charge drifts, leaks and gets disturbed by reads and writes. Controllers hide this with error correction. This guide explains how NAND cells store bits, why QLC is harder than SLC, what read disturb, program disturb and charge leakage are, how BCH and LDPC codes work with soft decoding, how read retry and voltage tuning recover data, how wear and temperature shorten retention, why unpowered drives can lose files, and how to store and refresh flash safely.
+exc: Can an SSD in a drawer lose your files? This article explains how NAND stores bits, drift, wear, read disturb and charge leakage, how BCH and LDPC error correction and read retry recover data, how heat and QLC affect retention, and practical habits for backups, refresh and storing drives.
+---
+**NAND flash error correction** protects data on **SSDs, USB drives and SD cards** from errors caused by **charge leakage, read disturb, program disturb and wear**. Controllers store extra **parity bits** with every page and decode them using **BCH or LDPC codes**, often with **soft decision decoding and read retry** at shifted voltages. **Data retention** falls with **wear, heat and more bits per cell**, so **unpowered drives can lose data over months to years**. Keep **backups**, power drives periodically and avoid heat.
+## Error Sources
+| Source | Effect |
+| Charge leakage | Levels drift over time |
+| Read disturb | Reads weaken neighbours |
+| Program disturb | Writes shift nearby cells |
+| Wear | Oxide damage from erase cycles |
+## Cells and Levels
+More bits per cell means narrower windows. See [[tech:nvme-qlc-vs-tlc-nand-flash-slc-cache-tbw-endurance|QLC versus TLC]].
+!fig Store, drift, decode and refresh.
+## BCH Versus LDPC
+LDPC handles more errors with soft data. See [[tech:qr-code-structure-error-correction-reed-solomon|Reed Solomon in QR codes]].
+## Wear Management
+See [[tech:ssd-garbage-collection-trim-wear-leveling-write-|garbage collection and wear leveling]].
+## Powered Off Retention
+See [[tech:erasure-coding-reed-solomon-vs-raid5-raid6-zfs-r|erasure coding and redundancy]].
+## Quick Checklist
+Back up, power drives now and then, keep them cool and replace old media.
+???
+What is LDPC? :: A low density parity check code that corrects many bit errors in flash pages using soft information.
+Can an unpowered SSD lose data? :: Yes, charge leaks over time, faster when the drive is worn or hot, so keep backups.
+What is read disturb? :: Repeated reads weaken nearby cells and can flip bits in neighbouring pages.
+Why is QLC less durable? :: It stores more levels per cell, so the voltage windows are narrower and errors appear sooner.
+What is read retry? :: Re reading a page with adjusted voltages to recover bits the first read got wrong.
+How often should I power an archive drive? :: Power it and read its data at least a few times a year, and keep another backup copy.

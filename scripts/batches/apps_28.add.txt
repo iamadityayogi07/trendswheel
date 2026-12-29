@@ -1,0 +1,207 @@
+=== apps/best-free-parental-control-apps-family-link-alternatives
+exc+: It includes a tools table, numbered setup steps for Android and iPhone, age based rule examples, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you protect children without damaging trust.
+lead+: A table, setup steps and a checklist follow below.
+## What Parental Controls Can and Cannot Do
+Parental controls are settings and apps that let a parent manage how a child uses a phone, tablet or computer. They can limit total screen time, schedule downtime at night, block or approve apps, filter websites, restrict purchases, set content ratings for apps and videos and share location. They cannot teach judgement, stop a child from seeing something on a friend's device or replace conversation. A tool that is too strict can push a child to find workarounds, while having no rules at all leaves young children exposed to content and contacts they are not ready for. The best approach combines a few well chosen settings with regular talks, and relaxes as the child shows responsibility.
+## The Free Tools
+Google Family Link is free and works with Android phones and Chromebooks, and also lets you supervise some actions on iPhones through limited features. A parent creates a supervised Google account for a child, and then manages app approvals, daily limits, bedtime, location and Google Play content ratings from the parent app. Apple Screen Time is built into iPhones and iPads, and with Family Sharing you manage a child's device from your own: downtime, app limits, content and privacy restrictions, communication limits and Ask to Buy. Microsoft Family Safety offers similar controls for Windows, Xbox and Android with the free tier covering screen time and web filtering. Network level options include DNS filters and router settings that block categories of sites for every device on the home Wi-Fi. Third party apps add features such as detailed reports or social media alerts, but many charge for the best parts and request deep access, so read their privacy policies carefully.
+## Step 1: Talk Before You Install
+Choose a calm moment and explain why you want rules, such as sleep, school work and safety, not as punishment. Ask what the child likes to do online and what worries them. Agree on basics: no phones at the dinner table or in bed, ask before installing new apps, tell a parent if something upsets you. Explain what you can see, such as screen time and app lists, so there are no secrets. Children who feel respected cooperate more and are more likely to come to you when something goes wrong.
+## Step 2: Set Up Child Accounts
+On Android, install Family Link on your phone, create a child account for a child under the age of consent in your country, or supervise an existing teen account with their agreement, and sign the child in on their device. On iPhone, open Settings, Family, add a family member, create a child account and follow the steps. Use your own strong password and two step verification on the parent account, because whoever controls it controls the rules. Save recovery codes safely.
+## Step 3: Choose Age Appropriate Limits
+Young children, roughly under eight, usually need short sessions, a small set of approved apps and no open web access. Children from about eight to twelve can have more apps and a daily limit, such as one to two hours on school days, with downtime from evening until morning. Teens need more freedom, with a bedtime lock, content ratings and open conversation about social media, privacy and online contacts. These are examples, not rules. Follow guidance from health and school authorities, and adapt to your family and any special needs.
+## Step 4: Approve Apps and Purchases
+Turn on approval for new app installs and for purchases, so that nothing is added without you. In the app store settings, set age ratings for apps, films and music. Check what each requested app does, how it makes money, whether it has chat with strangers and what data it collects. Read our guide on kids and social media age limits for details about common platforms. Remove apps that are unsuitable. Turn off in app purchases or require a password to stop surprise bills.
+## Step 5: Filter Browsing and Search
+Use the web filtering in the family tools to block adult sites and enable safe search. For all devices at home, set a family friendly DNS service or the filtering option in your router. Remember that filters are not perfect. Teach children what to do if they see something upsetting: close it, do not share it and tell a parent without fear of punishment. For YouTube, use supervised experiences or dedicated kids apps for younger children, and review watch history together.
+## Step 6: Consider Location and Messaging Carefully
+Location sharing helps with safety for walks to school, but can feel intrusive to a teenager. Agree on when it is used. For messaging, know which apps your child uses, who they talk to and how to block and report. Our guide on privacy for messaging apps shows key settings. Avoid reading private messages secretly, since it breaks trust. Explain exceptions, such as signs of danger.
+## Step 7: Review Reports and Adjust
+Check the weekly report together and talk about it. If the child often exceeds limits at certain times, ask why, perhaps homework needs a device. Offer extra time for learning or creativity. As the child shows maturity, relax limits. Update rules every six months and when a new device or app is introduced. Keep a family tech agreement written down that includes parents too, such as phones away at meals.
+## Protect the Parent Account and the PIN
+Use a unique passphrase and two step verification, and do not share your passcode with the child. Use a screen time passcode that is different from the phone unlock code. If a child knows your phone passcode, they can change settings. Store recovery information safely. If you forget the passcode, our guide on resetting Screen Time passcodes explains the safe way.
+## Worked Example: A Ten Year Old With a First Tablet
+Meera sets up a tablet for her ten year old son. She talks to him about rules and agrees on one hour of play on school days and two on weekends, with downtime from eight in the evening. She creates a supervised account, approves four learning apps and two games, sets purchase approval and turns on safe search. She sets a family DNS filter on the router. Each Sunday they look at the report together and he asks for more time for a drawing app, which she approves. After three months, she adds an extra half hour on weekends and removes the evening lock on Fridays.
+## When Children Try to Get Around Controls
+Common tricks include changing the time zone, using another device, creating a second account, using a friend's hotspot and learning the passcode. Respond calmly. Ask why, check what they wanted to access and adjust the rule if it is unreasonable. Use settings that block date and time changes and account changes. Keep the conversation open rather than turning it into a contest.
+## Common Mistakes
+Installing apps secretly, setting rules that never change, using the same passcode as the phone, forgetting about other devices, relying only on filters, blaming the child for exposure and ignoring your own screen habits.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Child cannot install an approved app | Approval request not accepted | Approve in parent app |
+| Limits not enforced | Device not supervised | Re link the device |
+| Filter blocks school sites | Strict category | Allow the site |
+| Child changed settings | Passcode known | Change passcode |
+| Location shows old position | Battery or permission | Check location settings |
+=== apps/best-free-sleep-tracker-smart-alarm-apps
+exc+: It includes a methods table, numbered setup steps, a seven day trial plan, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can use sleep apps for gentle mornings and honest habit tracking.
+lead+: A table, a trial plan and a checklist follow below.
+## What Sleep Apps Measure
+Sleep is measured properly in a lab with sensors on the brain, eyes and muscles. A phone app cannot do that. It uses cheaper signals: the accelerometer feels movement of the mattress when you turn, the microphone listens for breathing, snoring and noise and some apps use a wearable such as a band or watch for heart rate and wrist motion. From these signals, algorithms guess when you fell asleep, when you were restless and when you woke. Light sleep and deep sleep labels are estimates built on patterns of movement and heart rate, and they should not be treated as medical data. Even so, the long term pattern of when you go to bed, how long you lie awake and how often you wake can reveal habits worth changing.
+## Smart Alarms and Wake Windows
+A smart alarm lets you set a window, such as thirty minutes before your final wake time. The app looks for signs of lighter sleep during that window and rings then, so waking feels easier. The method is not exact. If the app sees no clear sign, it rings at the end of the window. Gentle alarms start quietly and rise slowly. Many people sleep through quiet alarms, so always set a normal backup alarm at your latest acceptable time. Avoid the habit of long snooze chains, because they break sleep into poor pieces.
+## Types of Free Apps
+Some apps focus on alarms with puzzles or missions, which help heavy sleepers. Some focus on tracking and show graphs and sleep scores. Some record snoring and sleep talking in short clips. Some combine with wearables. Phone makers also include bedtime features and sleep modes that dim the screen, silence notifications and schedule alarms. Free versions often limit history, hide advanced reports or show ads. Compare the free tier carefully and consider whether you need tracking at all, because for many people a simple alarm and a consistent schedule is enough.
+## Step 1: Prepare the Phone
+Charge the phone overnight, since sensors and screen use drain the battery. Place it on the mattress near your chest or on the bedside table, depending on the app instructions, with the screen facing down. Turn on do not disturb with an allowance for your alarm and for emergency contacts. Turn off Wi-Fi if you like, though some apps need it to sync. Close other apps. If you share a bed with a partner or pet, movement signals will mix, so a bedside microphone mode or a wearable may be better.
+## Step 2: Set Alarms Safely
+Set the smart alarm window and the backup alarm. Choose a pleasant sound at a safe volume. Test the alarm in the day by setting it for two minutes later with the screen off. Confirm that it rings with the phone locked and in silent mode if you expect it to. If your phone has aggressive battery management, allow the app to run unrestricted. Our guide on alarms that fail on iPhone and the notification fixes for Android cover the common causes.
+## Step 3: Use a Seven Day Trial
+For one week, track your sleep with one app, and keep a simple diary: bed time, wake time, caffeine, exercise, screen use and mood. At the end of the week, look at the pattern. Did you lie awake for long? Did late meals or screens make a difference? Compare the app with how you felt. If the data and your feelings do not match, trust your feelings and use the numbers only for rough habits.
+## Step 4: Use Snore and Sound Recording Carefully
+Recording at night can show snoring, coughing and talking in sleep. Audio is private, and some apps upload it to servers. Choose apps that store clips on the device, record short clips only when noise is detected and let you delete them. Tell people sharing your room. If you want to share a clip with a doctor, export one, and delete the rest. If you hear gasping or long pauses in breathing, speak to a doctor, because it can be a sign of sleep apnoea.
+## Step 5: Improve Sleep With Habits
+Sleep apps help only if you act on what you learn. Keep a regular schedule, even on weekends, within an hour. Get daylight in the morning and move during the day. Avoid caffeine in the afternoon, heavy meals and alcohol close to bedtime. Dim lights and screens in the hour before bed. Keep the bedroom cool, dark and quiet. If you cannot sleep after about twenty minutes, get up and do something calm. If problems last, talk to a doctor instead of relying on an app.
+## Privacy and Data
+Sleep data can reveal routines, health and your home schedule. Read the app's privacy policy. Prefer apps that work without an account, store data locally and let you export or delete it. Be careful with permissions such as microphone, location and contacts, and turn off sharing with other services if you do not need it. If you use a health service, check which apps can read your sleep data.
+## Worked Example: Waking Up Tired Every Day
+Aarav wakes tired despite eight hours in bed. He tries a free sleep app for a week with the phone charging beside his pillow. The data shows that he takes forty minutes to fall asleep on most nights, and his diary shows that he scrolls on his phone and drinks tea late. He sets a wind down alarm at ten, puts the phone across the room except for the alarm, stops caffeine after three and moves to a smart alarm window of twenty minutes with a backup. After two weeks, he falls asleep in about fifteen minutes, and mornings feel easier. He deletes the sleep clips and keeps only weekly summaries.
+## Common Mistakes
+Trusting sleep stage scores as medical facts, having no backup alarm, using the phone in bed until late, forgetting to charge, leaving audio recordings online, comparing nights instead of trends and ignoring warning signs.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Alarm did not ring | Battery limits or silent mode | Allow app, set backup |
+| Phone drained overnight | Not charging | Charge, lower brightness |
+| Tracking shows odd awakenings | Partner or pet movement | Change placement or use wearable |
+| App crashes at night | Memory or update | Update, restart phone |
+| Too many ads | Free tier | Try simpler apps |
+=== apps/best-free-canva-alternatives-design-apps
+exc+: It includes a tools table, numbered steps for common design jobs, size and format tables, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can design posts, posters and logos without a subscription.
+lead+: Tables, numbered steps and a checklist follow below.
+## What Canva Does Well and What You Really Need
+Canva became popular because it combines templates, stock photos, fonts, drag and drop editing and easy export in one place. Many people want alternatives because they do not want a subscription, prefer open source tools or worry about where their files live. The honest answer is that no single free tool copies all of Canva, but a few tools together cover nearly every task. The first step is to be clear about the job. A social post needs the right size, readable text and a consistent look. A poster needs a larger canvas and print settings. A logo needs vector shapes that scale without blur. A photo edit needs layers, masks and colour tools. Choose the tool that suits the job, rather than looking for one tool for everything.
+## The Main Free Tools
+Penpot is an open source design and prototyping tool that runs in the browser or on your own server. It uses vector layouts, components, grids and shared libraries, and it works well for posters, social graphics, interface mockups and team projects. Photopea is a free browser based editor that looks and behaves like a classic layered photo editor, opens PSD and other formats, and supports masks, filters and text. It is supported by ads. Inkscape is a free desktop vector editor for logos, icons, illustrations and print layouts, and it saves clean SVG files. GIMP is a free raster editor for photo retouching and compositing. Krita is aimed at digital painting. Scribus is a desktop publishing tool for multi page documents with print features. Some free online design websites also offer limited templates, but check their terms and what is paid.
+## Step 1: Define the Job and the Size
+Write down what you are making and where it will appear. For a social post, common sizes are 1080 by 1080 pixels for squares and 1080 by 1350 for portraits, and 1080 by 1920 for stories. For a YouTube thumbnail, 1280 by 720. For an A4 poster, use 210 by 297 millimetres at 300 dots per inch for print. For a logo, start with a vector canvas and no fixed pixel size. Create a new project with the right canvas, so you do not have to resize later.
+## Step 2: Choose and Learn One Tool Per Job
+Use Penpot for layout work with text and shapes. Use Photopea for photos with layers and effects. Use Inkscape for logos and icons. Learn the basics of one tool well: moving and aligning objects, working with text, using layers, applying colours and exporting. A few hours of practice with tutorials will give you confidence. Avoid switching tools in the middle of a project, because fonts and effects may change.
+## Step 3: Build a Simple Brand Kit
+Choose two or three colours, one or two fonts and a logo. Save the colour codes. In Penpot, save colours and text styles in a library. Keep a folder of source files. Use the same layout grid and margins for all posts. Consistency makes your designs look professional even with simple tools. Keep text short and large, with strong contrast between text and background.
+## Step 4: Check Fonts, Images and Licences
+Not everything that is free is free for commercial use. Open font collections have licences that allow business use, but some fonts are free only for personal use. Read the licence file. Stock photo sites with open licences usually allow commercial use, but check details such as attribution and restrictions on sensitive uses. Do not copy images from search results. Icons and illustrations also have licences. Keep a note of sources. If you use AI generated images, check the terms of the tool and be careful with logos and faces.
+## Step 5: Use Templates Wisely
+Without a template library, start with simple layouts: a large headline, one image and a short line of text. Many free templates exist for Penpot and for open design communities, and you can make your own by saving finished designs as components. A template should be a starting point, so change text, colours and images to avoid looking generic. Keep margins consistent.
+## Step 6: Export in the Right Format
+Use PNG for graphics with sharp text and transparency, JPG for photos and small files, SVG for logos and icons that must scale, and PDF for print documents. Export at the right size, and for sharp screens consider exporting at twice the size. Check the file size, because social platforms compress images. Name files clearly, and keep an editable source file, such as a Penpot project or an SVG, so that you can change it later.
+## Step 7: Collaborate and Back Up
+Penpot lets teams share files and comment. Photopea can save to your computer or cloud drive. Back up your source files in more than one place. If you work with a client, agree on file formats and who owns the final files.
+## Worked Example: A Home Bakery Needs Posts and a Logo
+Farah runs a home bakery and wants posts and a logo. She draws a simple cupcake in Inkscape, exports the logo as SVG and PNG, and picks two brand colours and one open licence font. In Penpot she makes a post layout of 1080 by 1350 with a photo, a title and her logo, saves it as a component, and reuses it for weekly offers. She edits product photos in Photopea, adjusting brightness and removing a messy background. She exports posts as JPG and the logo as PNG with a transparent background, and keeps source files in a backed up folder. The tools cost nothing, and her posts look consistent.
+## Common Mistakes
+Using the wrong canvas size, using fonts without checking the licence, adding too much text, ignoring contrast, exporting at low resolution, using many different fonts and losing the editable source file.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Blurry export | Low resolution | Export larger or use vectors |
+| Text looks different | Missing font | Embed or outline fonts |
+| File too large | High quality PNG | Use JPG or compress |
+| Colours look dull in print | RGB to CMYK change | Check a proof |
+| Cannot open a file | Format issue | Try another tool or export SVG |
+=== apps/best-free-universal-tv-remote-ir-blaster-apps
+exc+: It includes a types table, numbered setup steps for IR and Wi-Fi remotes, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can control TV, air conditioner and set top box with your phone.
+lead+: A table, numbered steps and a checklist follow below.
+## Two Ways a Phone Can Be a Remote
+Most traditional remotes use infrared light, which is invisible to the eye. The remote sends a pattern of flashes that encode a command such as power or volume, and a receiver on the TV decodes it. Some phones, mostly from certain brands, include a small infrared emitter, often called an IR blaster, usually at the top edge. With the right app and code set, such a phone behaves like a universal remote for TVs, air conditioners, fans, projectors and set top boxes. Newer smart TVs, streaming sticks and boxes also listen on the home network. Their maker apps and some third party apps send commands over Wi-Fi, so no infrared is needed, but the phone and the device must be on the same network and paired. Which method you use depends on your phone and your device.
+## Step 1: Check Whether Your Phone Has an IR Blaster
+Look at the top edge of the phone for a small dark window, and check the specifications on the maker's website. Many popular phones do not have one. You can also install an IR test app that detects the hardware. If your phone lacks it, you still have options: the TV maker's app over Wi-Fi, a streaming stick app, a Bluetooth remote or a cheap plug in IR dongle that connects through the charging port or headphone jack on some phones. Smart home hubs with IR blasters can also make your phone a remote over Wi-Fi.
+## Step 2: Choose an App
+For IR phones, pick a universal remote app with a large database of brands and codes, a clean interface and no excessive permissions. Some phone makers include their own remote app, which often works best with that hardware. For smart TVs, start with the official app from the TV or streaming device maker, which supports pairing and keyboard input. Third party apps can add features, but they may show ads. Avoid apps that ask for contacts, SMS or location, because remote control does not need them.
+## Step 3: Add and Pair Your Device
+For IR, open the app, choose Add device, select the type such as TV or air conditioner and then the brand. The app will test power or volume keys. Point the phone at the device, within a few metres, and press the test button. If the device responds, confirm and save. If not, try the next code set. For Wi-Fi, connect the phone to the same network as the TV, open the app, select the TV from the list and enter the code shown on the screen. For Bluetooth, put the device in pairing mode and select it.
+## Step 4: Test Every Important Key
+Check power, volume, mute, channel, input, menu, navigation and play controls. Some code sets work partially, for example volume works but input does not. In that case, try another set. For air conditioners, the remote sends the full state, such as temperature and mode, with each press, so the app must match your model's protocol. Compare the display on the AC with the app to confirm.
+## Step 5: Make Daily Use Easy
+Add the remote widget to your home screen, so you can open it quickly. Name devices clearly, such as Living room TV and Bedroom AC. Add scenes if the app supports them, for example Movie night that turns on the TV, sets the input and lowers volume. Keep a physical remote as a backup, because phones run out of battery, and children or guests may need a simple remote.
+## Step 6: Fix Common Problems
+If keys do nothing, check that the phone IR window faces the device and nothing blocks it. Some TVs have receivers that need a direct line of sight. Move closer and try again. Check the batteries or power of the device. If an IR app worked and stopped, update the app, restart the phone and test with the camera of another phone, which can show IR light as a faint purple glow. For Wi-Fi remotes, make sure that both are on the same network, not on a guest network, and that the TV network control feature is enabled in settings. Restart the router if devices cannot find each other. If your TV does not turn on from standby with the Wi-Fi app, enable network standby in the TV settings, or use IR for power on.
+## Step 7: Mind Privacy and Security
+A remote app does not need many permissions. Deny location, contacts and microphone unless you use voice input. Wi-Fi remote control means that devices on your network can send commands to your TV, so use a strong home Wi-Fi password and keep guests on a separate network. Do not scan unknown QR codes or enter codes from strangers. Keep the TV and apps updated.
+## Worked Example: A Dead Remote and an Old TV
+Rohit's TV remote stops working, and the TV has no buttons that are easy to reach. His phone has an IR blaster. He installs a remote app, adds his TV brand and tests power. The first code set turns it on but the volume does not work, so he tries the second set, which controls all keys. He adds a home screen widget and names the device. He also sets up the set top box in the same app, and uses a Wi-Fi app for his streaming stick. He keeps the old remote in a drawer for guests, and buys new batteries to test it again later.
+## Common Mistakes
+Assuming every phone has IR, using apps with many permissions, pointing away from the device, ignoring the same network rule, trusting the first code set without testing all keys and throwing away the physical remote.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| App cannot find the TV | Different network | Join the same Wi-Fi |
+| Some keys fail | Wrong code set | Try another set |
+| No response at all | No IR hardware or blocked window | Check phone hardware |
+| TV does not wake | Network standby off | Use IR or enable the option |
+| App shows many ads | Free version | Choose a lighter app |
+=== apps/best-free-parental-control-apps-family-link-alternatives
+desc+: Examples and tips included.
+exc+: Readers also get short tests and tips.
+lead+: Quick tips and a checklist are included too for busy families.
+## Questions People Ask
+Can I use Family Link on an iPhone child device? Features are limited, so Screen Time suits iPhones better. Do I need the child's consent for a teen? Teens can leave supervision after a notice in some setups, so involve them. Are filters enough for young children? No, supervision and short sessions matter more. Does a child need a phone at all? That is a family decision, and a basic phone or shared tablet may be enough. For more on safer messaging, read [[social:whatsapp-privacy-settings-you-must-turn-on-now|WhatsApp privacy settings to turn on]].
+## Step by Step: A Family Tech Agreement
+Sit together and write ten short rules on one page. Examples: phones charge outside bedrooms at night, ask before installing apps, no sharing personal details with strangers, tell a parent if something feels wrong, screen free meals, homework before games, respect other people online, no secret accounts, parents also follow device free times and the rules will be reviewed every six months. Everyone signs and keeps a copy near the family charging spot. Review it after one month, praise what works and change what does not. A written agreement turns settings into shared values.
+## Glossary
+Supervised account is a child account managed by a parent. Downtime is a period when most apps are locked. Ask to Buy sends purchase requests to a parent. Content rating is the age label for apps and media. Safe search filters explicit results. DNS filter blocks sites by name. Screen Time passcode protects parental settings. Family Sharing links family accounts on Apple devices.
+## Final Checklist
+Talk first, create supervised accounts, set age based limits, approve apps and purchases, filter browsing, secure the parent account, review reports weekly and adjust rules every six months.
+=== apps/best-free-sleep-tracker-smart-alarm-apps
+exc+: Readers also get short tests and tips.
+lead+: Quick tips and a checklist are included too for better mornings.
+## Questions People Ask
+Do sleep apps need the phone in the bed? Some do, and others use sound from the bedside, so follow the app instructions. Does the app affect battery health? Overnight charging is fine for most modern phones. Can children use sleep apps? Keep it simple and avoid recording audio. Should I use white noise? Some people find it helps, and a timer is wise. For calming sound ideas, see [[apps:best-free-meditation-sleep-sound-apps-offline-no-subscription|offline sleep sound apps]].
+## Step by Step: A Calm Evening Routine
+Choose a fixed time to start winding down, such as ten. Dim the lights, put the phone on charge across the room or face down, and set your alarms. Do a few minutes of stretching or reading from a paper book. Write tomorrow's top three tasks to clear your head. Keep the room cool and quiet. If worries come, jot them in a notebook. Avoid checking messages in bed. After a week, look at your sleep data and diary and see whether falling asleep took less time. Keep what helped, and drop what did not.
+## Glossary
+Sleep latency is the time to fall asleep. Sleep efficiency is the share of time in bed spent asleep. Wake window is the period in which a smart alarm may ring. Light sleep is easier to wake from. Deep sleep is harder to wake from. Snoring is noisy breathing. Sleep apnoea is repeated breathing pauses and needs medical advice. Circadian rhythm is the body's daily clock.
+## Final Checklist
+Charge the phone, set a smart window and a backup alarm, test the alarm in the day, keep a diary for a week, protect recordings, build habits and see a doctor for persistent problems.
+=== apps/best-free-canva-alternatives-design-apps
+exc+: Readers also get short tests and tips.
+lead+: Quick tips and a checklist are included too for fast, clean designs.
+## Questions People Ask
+Can I design for print with free tools? Yes, set the right size and use PDF export with a good resolution. Do I need to pay for stock photos? Open licence sites offer free images, but read the terms. Can I make animations? Some tools export simple animation, and video editors cover the rest. Is Photopea legal to use? It is a legitimate editor that supports many formats. For image clean up, read our guide to [[apps:best-open-source-image-upscaler-background-remover-apps-upscayl|upscalers and background removers]].
+## Step by Step: Designing a Social Post in Penpot
+Create a new file and add a board of 1080 by 1350 pixels. Set a background colour from your brand palette. Place a photo and crop it to fill the upper part. Add a headline with your brand font at a large size with high contrast. Add one supporting line and your logo in a corner with generous margins. Align everything using the grid and smart guides. Save the layout as a component. Duplicate it for the next post and change only the text and the photo. Export as PNG or JPG at the original size, and check that the text is readable on a phone screen.
+## Glossary
+Vector graphics use shapes and scale without blur. Raster graphics use pixels. Layer is a stacked level in a design. Mask hides parts of a layer. Component is a reusable design element. Bleed is extra print margin. DPI is print resolution. SVG is a vector file format. PSD is a layered Photoshop file. Brand kit is your colours, fonts and logo.
+## Final Checklist
+Define the job and size, use one tool per job, build a brand kit, check licences, keep layouts simple, export the right format and back up your source files.
+=== apps/best-free-universal-tv-remote-ir-blaster-apps
+exc+: Readers also get short tests and tips.
+lead+: Quick tips and a checklist are included too for any living room.
+## Questions People Ask
+Can a phone remote control a soundbar? Yes, if it uses IR and the app has the code set. Does a phone remote work in the dark? Yes, and the screen helps. Can I control an AC from another room? Only with a Wi-Fi smart AC or a hub. Is an IR dongle safe? Buy from a reputable seller and check app support. For other home control ideas, read about [[apps:best-remote-desktop-apps-android-rustdesk-moonlight|remote desktop apps]].
+## Step by Step: Setting Up a Wi-Fi Remote for a Smart TV
+Connect the TV and your phone to the same Wi-Fi network. Install the official remote app for your TV maker or streaming device. Open the app and allow local network access when asked. Select your TV from the list. A code appears on the TV screen, so enter it in the app to pair. Test navigation, volume and the keyboard. In the TV settings, enable options such as network standby or wake on network if available, which lets the app turn the TV on. If the app cannot find the TV, check that you are not on a guest network and restart the router.
+## Glossary
+IR is infrared light used by remotes. IR blaster is the emitter in a phone. Code set is a list of commands for a brand. Pairing links the phone to a device. Same network means both are on one router. Standby is a low power state. Line of sight means no obstacles between sender and device. Hub is a box that sends commands to many devices.
+## Final Checklist
+Check for IR hardware, choose a light app, test every key, name devices clearly, keep a spare remote, secure your Wi-Fi and deny unnecessary permissions.
+=== apps/best-free-sleep-tracker-smart-alarm-apps
+exc+: Short checks too.
+## Closing Note
+Sleep is built from many small choices, and an app can only point at them. Use it to notice patterns, set kinder alarms and keep your own notes. If you feel unwell, tired for weeks or worried about breathing at night, speak to a doctor, because no app can replace proper care.
+## Travel and Shift Work
+When you travel across time zones or work night shifts, keep light exposure as regular as you can, use a smart alarm with a backup, and avoid heavy meals before sleep. Use blackout curtains, earplugs or a sleep mask. Track a few nights to see how your body adapts, and avoid driving when very sleepy. Plan short naps of twenty minutes rather than long ones.
+=== apps/best-free-canva-alternatives-design-apps
+exc+: Short checks, tests and tips too.
+exc+: Examples too.
+## Closing Note
+You do not need to pay to make clean, useful designs. Pick tools that suit your jobs, respect licences, keep your layouts simple and save your sources. With a little practice, free tools can produce posts, posters and logos that look polished and feel like your own.
+## Workflow for a Small Business
+Keep one folder per month with subfolders for photos, source files and exports. Use a content calendar with a post idea, the image and the caption for each day. Batch your design work once a week using saved components. Ask a friend to review for spelling and clarity. Store your brand kit in a shared document so that anyone helping you uses the same colours and fonts. Back up everything weekly to a second drive.
+=== apps/best-free-universal-tv-remote-ir-blaster-apps
+exc+: Short checks too.
+## Closing Note
+A phone can be a handy backup remote, but it works best when you know which technology your devices use. Check for IR, learn the Wi-Fi option, keep the code set notes and a spare remote, and you will rarely be stuck searching under the sofa again.
+## Tips for Shared Homes
+Agree who controls the main TV, and keep the remote app on your own phone only. Set a lock or a guest network if children could change settings. Label devices so that visitors can find the right remote entry. If a roommate also uses an app, make sure only one at a time is connected, since two controllers can confuse the TV. Keep batteries and a simple physical remote for older relatives.
+=== apps/best-free-sleep-tracker-smart-alarm-apps
+## One More Tip
+Keep a notepad by the bed to write down thoughts, so your mind can rest.
+=== apps/best-free-canva-alternatives-design-apps
+exc+: Short checks too.
+## One More Tip
+Ask someone to look at your design on a phone for five seconds and tell you what they remember. If they miss your main message, make the headline larger and remove extra text. Test colours in bright light, since screens look different outdoors.
+=== apps/best-free-universal-tv-remote-ir-blaster-apps
+## One More Tip
+Photograph the back of each device with its model number, so you can match code sets faster if you ever need to set up the remote again. Keep these photos in a folder on your phone along with warranty details, so you can find them when something stops working.
+=== apps/best-free-sleep-tracker-smart-alarm-apps
+## One Last Tip
+Open a window slightly if the room feels stuffy, because fresh air often helps people sleep more deeply.

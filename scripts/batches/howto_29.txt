@@ -1,0 +1,195 @@
+=== how-to/fix-raspberry-pi-wont-boot-sd-card
+title: How to Fix Raspberry Pi Not Booting From SD Card: Power Supply, LED Codes, Re-Imaging, Boot Order and Corrupt Card Checks
+mt: Fix Raspberry Pi Not Booting: LED Codes, SD Card and Power
+md: Fix a Raspberry Pi that will not boot from an SD card: check the power supply, read LED codes, reimage the card, update boot order and test cables and HDMI.
+kw: raspberry pi not booting, raspberry pi led codes, raspberry pi sd card corrupt, raspberry pi green led blinking, raspberry pi imager, raspberry pi power supply, raspberry pi no display
+tags: Raspberry Pi; SD Card; Boot; LED Codes; Power Supply; Linux
+alt: Four-stage Raspberry Pi boot fix covering power, LED codes, reimaging the card and checking boot order
+badge: RASPBERRY PI FIX
+t1: Fix Raspberry Pi Not
+t2: Booting From SD Card
+s1: Check power, read the LED pattern, reimage the card and test boot order and
+s2: display.
+card: Power|Official supply|Short cable|Under-voltage|Port check
+card: LEDs|Red steady|Green blinking|No green|Pattern count
+card: Card|Reimage|Another card|Card reader|Boot order
+dt: Find Why the Pi Will Not Start
+dsub: Check power and cables, read the LED code, rewrite the SD card and confirm the boot order
+step: 1. Power|Use a proper supply and|a short cable|Stable power
+step: 2. LEDs|Read the red and green|lights for clues|Clues
+step: 3. Card|Reimage the SD card with|the official imager|Fresh image
+step: 4. Test|Try another card, HDMI and|boot order|Confirm
+take: Most boot failures come from weak power or a damaged SD card, and the LED pattern tells you which one to check first.
+desc: A Raspberry Pi that shows a black screen or a blinking green light can be fixed once you know where to look. This guide explains how to check the power supply and cable, how to read the red and green LED patterns, how to inspect and reimage the SD card with the official imager, how to test another card and a card reader, how to update the boot order and bootloader on supported models, how to check HDMI and display settings, how to use headless setup, and how to protect the card from corruption in the future, with commands, numbered steps and a troubleshooting table.
+exc: Why will your Raspberry Pi not boot? This article explains power supplies, LED patterns, SD card corruption, reimaging with the official imager, boot order, HDMI and display checks, headless setup and corruption prevention, with steps and a troubleshooting table.
+---
+**If a Raspberry Pi will not boot from its SD card,** check the **power supply and cable first**, read the **red and green LEDs**, **reimage the card with Raspberry Pi Imager**, try **another card and card reader**, check **HDMI and the display**, confirm the **boot order** on supported models and use **headless setup** to see if the Pi is **alive on the network**. A **steady red light with no green activity** often means **the card is not read**, and a **blinking green pattern** gives an **error code**.
+## LED Clues
+| Pattern | Likely meaning |
+| No lights | No power |
+| Red only | Power but no boot |
+| Green blinks | Reading card or error |
+| Repeating blinks | Boot error code |
+## Power
+Use a proper supply. See [[how-to:how-to-set-up-pi-hole-network-wide-ad-blocker-home-router-dns|Pi projects and DNS filtering]].
+!fig Power, LEDs, card and test.
+## Card Health
+See [[how-to:how-to-archive-family-old-hdd-cd-dvd-photos-bitrot-checksums-par2|checksums and storage health]].
+## Network Projects
+See [[how-to:how-to-set-up-adguard-home-local-dns-filtering-mini-pc-raspberry-pi|AdGuard Home on a Pi]].
+## Quick Checklist
+Power, LEDs, reimage, test and protect the card.
+???
+Why is only the red LED on? :: The Pi has power but is not booting from the card.
+Why does the green LED blink? :: It shows card activity or an error code pattern.
+Can a weak charger cause failure? :: Yes, under-voltage is common.
+How do I reimage the card? :: Use Raspberry Pi Imager from the official site.
+Should I use a high quality card? :: Yes, and avoid fake cards.
+Can I run it without a screen? :: Yes with headless setup.
+
+=== how-to/check-call-forwarding-ussd-codes-android-iphone
+title: How to Check and Turn Off Call Forwarding on Android and iPhone: USSD Codes, Hidden Forwarding, Voicemail Settings and Fraud Warnings
+mt: Check and Turn Off Call Forwarding: USSD Codes and Settings
+md: Check and turn off call forwarding on Android and iPhone: use phone settings, USSD codes, check voicemail and carrier options and spot forwarding fraud.
+kw: check call forwarding, turn off call forwarding, ussd codes call forwarding, call forwarding fraud, conditional call forwarding, voicemail forwarding, calls going to voicemail
+tags: Call Forwarding; USSD Codes; Android; iPhone; Voicemail; Security
+alt: Four-stage call forwarding check covering settings, USSD status check, cancel forwarding and security review
+badge: CALL FORWARDING
+t1: Check and Turn Off
+t2: Call Forwarding
+s1: Look in phone settings, check status with codes, cancel forwarding and review
+s2: security.
+card: Settings|Phone app|Call forwarding|Conditional options|Voicemail
+card: Codes|Status check|Cancel all|Carrier specific|Test call
+card: Secure|Unknown forwarding|SIM safety|Carrier check|Report fraud
+dt: Find and Clear Forwarding
+dsub: Open phone settings, use official codes to check and cancel and review security if it was not you
+step: 1. Settings|Open the phone app call|forwarding menu|Menu
+step: 2. Check|Check status with the|carrier codes|Status
+step: 3. Cancel|Turn off all forwarding|and test calls|Cleared
+step: 4. Secure|Check for fraud and|contact the carrier|Safe
+take: Calls that vanish often have forwarding on, and an unknown forwarding number can mean fraud.
+desc: If calls go straight to voicemail or a stranger receives your calls, call forwarding may be on. This guide explains how to check forwarding in the Phone app on Android and iPhone, how conditional forwarding for busy, unanswered and unreachable calls works, how to use standard USSD codes to check and cancel forwarding, why codes differ by carrier and country, how voicemail setup interacts with forwarding, how fraudsters abuse forwarding to take one time passwords, what to do if you find an unknown number, how to protect your SIM, and when to contact the carrier, with a troubleshooting table.
+exc: How do you check and turn off call forwarding? This article explains phone settings, conditional forwarding, USSD codes, voicemail, carrier differences, fraud warnings, SIM protection and when to contact the carrier, with steps and a troubleshooting table.
+---
+**To check call forwarding,** open the **Phone app settings**, find **Call forwarding** or **Supplementary services**, and look at **always, busy, unanswered and unreachable** options. You can also dial the **standard codes** such as **##002#** to cancel all forwarding and **\*#21#** to check status, though **codes vary by carrier**, so confirm with yours. **Unknown forwarding numbers** can mean **fraud**, so **cancel them**, **change passwords** and **contact your carrier** on the **official number**.
+## Forwarding Types
+| Type | Meaning |
+| Always | Every call forwarded |
+| Busy | When on another call |
+| Unanswered | After ringing |
+| Unreachable | No signal or off |
+## Check in Settings
+See [[how-to:how-to-fix-iphone-alarm-not-going-off-or-silent|phone sound and mode settings]].
+!fig Settings, check, cancel and secure.
+## Fraud Warnings
+See [[social:fake-customer-care-number-scam-india|fake helpline scams]].
+## Call Problems
+See [[how-to:fix-iphone-call-failed-dropped-calls|call failed fixes]].
+## Quick Checklist
+Check settings, use codes, cancel, test and review security.
+???
+Why do my calls go to voicemail? :: Forwarding, Focus modes or no signal may be the cause.
+What does ##002# do? :: It usually cancels all call forwarding, but confirm with your carrier.
+Can someone forward my calls without me knowing? :: Yes if they trick you or access your account.
+Do codes work on every carrier? :: No, some differ.
+Is forwarding free? :: Often not when forwarding to another number, so check your plan.
+Should I tell my carrier? :: Yes if an unknown number appears.
+
+=== how-to/turn-off-ads-recommendations-xiaomi-hyperos-miui
+title: How to Turn Off Ads and Recommendations on Xiaomi HyperOS and MIUI: System Apps, Security App, Themes, Browser and Notification Settings
+mt: Turn Off Ads and Recommendations on Xiaomi HyperOS and MIUI
+md: Turn off ads and recommendations on Xiaomi HyperOS and MIUI: personalised ads, system app promotions, Security app tips, themes, browser feeds and alerts.
+kw: xiaomi ads off, hyperos ads, miui ads disable, msa ads, xiaomi recommendations off, redmi ads notifications, personalised ads xiaomi
+tags: Xiaomi; HyperOS; MIUI; Ads; Privacy; Android Settings
+alt: Four-stage Xiaomi ad control covering personalised ads, system app recommendations, notifications and browser feeds
+badge: XIAOMI ADS OFF
+t1: Turn Off Ads on
+t2: Xiaomi HyperOS
+s1: Switch off personalised ads, system app tips, noisy notifications and
+s2: feeds.
+card: Ads|Personalised ads|Ad services|Privacy menu|Reset ad ID
+card: Apps|Security app|Themes|Cleaner|Downloads
+card: Feeds|Browser feed|Notification channels|Folder suggestions|File manager
+dt: Reduce Ads Step by Step
+dsub: Turn off personalised ads, system app recommendations, notification channels and browser feeds
+step: 1. Ads|Turn off personalised ad|services and reset the ID|Privacy
+step: 2. Apps|Switch off recommendations|in system apps|Recommendations
+step: 3. Alerts|Block promotional|notification channels|Notifications
+step: 4. Feeds|Disable feeds in browser|and folders|Clean up
+take: Xiaomi ads sit in many system apps, so switch off personalised ads and each app's tips.
+desc: Xiaomi phones sell at a low price, and many show ads and recommendations in system apps. This guide explains where they appear on HyperOS and MIUI, including the Security app, Themes, Cleaner, File Manager, Downloads, Browser, folders and notifications, and how to switch off personalised ads, ad services and recommendation toggles, how to block promotional notification channels, how to remove suggested apps from folders, how to reset the advertising ID, what settings differ by region and version, and how to avoid risky debloating methods. Menu names change between versions, so use search in Settings.
+exc: How do you turn off ads on Xiaomi HyperOS and MIUI? This article explains personalised ads, system app recommendations, notification channels, browser feeds, folder suggestions, advertising ID resets, regional differences and safe cleanup, with menu paths and a table.
+---
+**To turn off ads on Xiaomi HyperOS and MIUI,** open **Settings, Passwords and security, Privacy, Ad services** and switch off **personalised ad recommendations**, then open each **system app** such as **Security, Themes, Cleaner, File Manager, Downloads and Browser** and turn off **recommendations or content suggestions** in its **settings**, block **promotional notification channels** and disable **folder suggestions**. **Menu names vary by version and region**, so use **Settings search**.
+## Where Ads Appear
+| Place | Control |
+| Settings ad services | Personalised ads |
+| Security and Cleaner | Recommendations toggle |
+| Themes | Suggestions and push |
+| Browser and folders | Feeds and suggestions |
+## Privacy Menu
+Open Privacy settings. See [[how-to:how-to-disable-glance-lock-screen-ads-samsung-realme-xiaomi|lock screen ads]].
+!fig Ads, apps, alerts and feeds.
+## Notifications
+See [[how-to:how-to-manage-android-notification-channels-priority-dnd-bypass|notification channels]].
+## App Locks
+See [[how-to:how-to-lock-individual-apps-fingerprint-samsung-secure-folder-xiaomi|app locking on Xiaomi]].
+## Quick Checklist
+Ad services, app toggles, notifications and feeds.
+???
+Why does Xiaomi show ads? :: Ads and recommendations help keep device prices low.
+Can I remove all ads? :: You can reduce most, though some depend on region and version.
+Is it safe to debloat? :: Use official toggles first, avoid risky tools.
+Will turning off personalised ads remove ads? :: It reduces targeting, not always the ads.
+What is the advertising ID? :: A resettable identifier for ad targeting.
+Do menus differ? :: Yes by version and region.
+
+=== how-to/fix-webcam-dark-grainy-blurry-windows-11
+title: How to Fix a Dark, Grainy or Blurry Webcam on Windows 11: Exposure, Low Light, Camera App Settings, Driver Updates and Lighting Setup
+mt: Fix a Dark, Grainy or Blurry Webcam on Windows 11: Light and Fixes
+md: Fix a dark, grainy or blurry webcam on Windows 11: improve lighting, adjust exposure, clean the lens, update drivers and check Teams and Zoom settings.
+kw: webcam dark windows 11, webcam grainy, webcam blurry fix, low light webcam, camera settings windows 11, webcam exposure, teams zoom video quality
+tags: Webcam; Windows 11; Video Calls; Lighting; Camera Settings; Drivers
+alt: Four-stage webcam quality fix covering lighting, lens, camera settings and app video settings
+badge: WEBCAM QUALITY
+t1: Fix a Dark or Grainy
+t2: Webcam on Windows 11
+s1: Improve the light, clean the lens, adjust settings and tune the call app
+s2: video options.
+card: Light|Face the window|Soft lamp|No backlight|Warm and cool
+card: Camera|Clean lens|Exposure|Autofocus|Resolution
+card: Apps|Teams and Zoom|Low light mode|HD setting|Driver update
+dt: Improve Webcam Picture Quality
+dsub: Add light, clean the lens, adjust camera settings and set up the call app for better video
+step: 1. Light|Light your face from the|front with a soft source|Lighting
+step: 2. Lens|Clean the lens and set a|steady camera|Clean
+step: 3. Settings|Adjust brightness and|exposure in settings|Settings
+step: 4. Apps|Enable HD and low light in|the call app|Apps
+take: Webcam quality depends mostly on light, so fix lighting first, then the lens and settings.
+desc: A dark or grainy webcam makes you look unprofessional on calls, and most problems come from light, not the camera. This guide explains how to place light in front of your face, avoid backlighting, clean the lens, adjust brightness, exposure and autofocus in Windows 11 camera settings, use the manufacturer's camera app or driver controls, enable HD and low light options in Teams, Zoom and Google Meet, update camera drivers, close apps that use the camera, check USB ports and cables for external webcams, understand why low light creates noise, and decide when to buy a better camera, with steps and a table.
+exc: Why is your webcam dark, grainy or blurry? This article explains lighting, backlight, lens cleaning, Windows 11 camera settings, exposure and autofocus, driver updates, call app options, USB checks and when to upgrade, with numbered steps and a troubleshooting table.
+---
+**To fix a dark, grainy or blurry webcam on Windows 11,** **add soft light in front of your face**, avoid **a bright window behind you**, **clean the lens**, open **Settings, Bluetooth and devices, Cameras** to adjust **brightness, contrast and exposure**, enable **HD and low light** in **Teams, Zoom or Meet**, **update the camera driver**, plug an **external webcam into a good USB port** and close **apps that use the camera**. **Better light** improves the picture more than **new software**.
+## Quick Causes
+| Cause | Sign |
+| Low light | Dark and grainy |
+| Backlight | Dark face |
+| Dirty lens | Soft focus |
+| Low resolution | Blurry in app |
+## Lighting
+Face a window or a soft lamp. See [[how-to:how-to-fix-windows-11-camera-not-working-error-0xa00f4244-privacy-switch|camera not working fixes]].
+!fig Light, lens, settings and apps.
+## Phone as Webcam
+See [[apps:best-free-phone-as-webcam-apps-android-iphone-usb-wifi|phone as webcam apps]].
+## Virtual Backgrounds
+See [[apps:best-free-virtual-camera-background-apps-obs|virtual camera apps]].
+## Quick Checklist
+Light, lens, settings, apps and drivers.
+???
+Why is my webcam dark? :: Low light or backlight is the usual cause.
+Why is it grainy? :: The camera raises sensitivity in low light, which adds noise.
+Can I use my phone as a webcam? :: Yes, with an app or a built in feature.
+Does a new driver help? :: Sometimes, for exposure bugs.
+Is HD setting important? :: Yes in call apps.
+Do I need a ring light? :: A soft lamp often works well.

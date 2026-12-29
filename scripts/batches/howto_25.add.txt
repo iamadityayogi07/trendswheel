@@ -1,0 +1,223 @@
+=== how-to/fix-app-not-installed-error-android
+exc+: It includes a message table, numbered steps with menu paths, a safe source checklist, worked examples, common mistakes, questions people ask, a troubleshooting table and tips to keep installs safe.
+lead+: A table, numbered steps and a checklist follow below.
+## What the Error Really Means
+Android shows App Not Installed when the package installer stops an installation or an update, but the short text hides the exact reason. The installer checks many things: whether there is enough free space for the package and its extracted files, whether the file is complete and readable, whether an app with the same package name already exists, whether the new file is signed with the same key as the installed one, whether the app supports your Android version and processor type, and whether a policy such as a parental control, a work profile or Play Protect has blocked it. Each check has a different fix, so the first job is to find which one failed. Some phones show a longer message such as Package conflicts with an existing package, There was a problem parsing the package or App not compatible with your phone, and these are real clues.
+## Step 1: Note the Message and Your Device
+Write down the exact wording, your Android version from Settings, About phone, and the processor type if you know it. Note where the file came from: the Play Store, a website, a chat or a file manager. Note whether you are installing a new app or updating one. This information decides what to try. If the message appears when you install from the Play Store, go to the Play Store fix instead of the APK steps.
+## Step 2: Free Storage Space
+Installing needs free space, often two or three times the size of the download, because Android unpacks and optimises the app. Open Settings, Storage, and check free space. Delete unused apps, clear cached data, move photos and videos to the cloud or a computer and empty the downloads folder. Aim for at least a gigabyte free before large installs. Restart the phone, and try again. Also check that an SD card is not the install target and is healthy, since a faulty card can fail an install.
+## Step 3: Remove a Conflicting Older Version
+If the message says package conflicts, an app with the same name but a different signature is already installed. This happens when you try to install a modified, beta or differently signed copy over the store version, or the other way round. Open Settings, Apps, find the app, and uninstall it, then install the new file. Uninstalling deletes app data, so back up first through the app's own backup option, because some apps keep chats or settings that cannot be recovered. Check whether the app has a work or secondary user copy under Settings, Users, since another user profile can hold a version of the app too. Also look for disabled system apps with the same name. If the app is a preinstalled one, you may need to update it through its official store instead.
+## Step 4: Fix a Parse Error or Corrupt File
+There was a problem parsing the package usually means the file is damaged, incomplete or built for a newer Android version than yours. Delete the file and download it again over a stable connection. Compare the file size with the one shown by the source. Do not open the file from a compressed archive: extract it first. If the file ends with a bundle extension or comes as several parts, it is a split package, and you need a bundle installer app that can install split packages, not the normal installer. Confirm the app supports your Android version, which the download page often lists as a minimum version.
+## Step 5: Match the Processor and Version
+Apps can be built for 64 bit ARM, older 32 bit ARM or other processors. If you download a build for the wrong type, the install fails or the app crashes. Many download pages list variants. Choose the one that matches your phone, or choose a universal build. A downgrade, which is installing an older version over a newer one, is also blocked by Android unless you uninstall first.
+## Step 6: Check Install Permissions and Play Protect
+For APK files from outside the store, Android asks you to allow the source app, such as your browser or file manager, to install unknown apps. Open Settings, Apps, Special app access, Install unknown apps, and allow only the app you are using, then turn it off afterwards. Play Protect may block an app it considers risky and show a warning. Read it. If the app is unknown, do not override the block. Do not turn Play Protect off to force an install. If a work profile or parental control prevents installs, ask the administrator, and see our guides on spy apps and Screen Time if you did not set the restriction yourself.
+## Step 7: Verify the Source and the File
+Many fake APKs carry malware, ads or spyware. Download only from the developer's official website or a trusted open source repository, and prefer the Play Store. Check the web address carefully. Compare the checksum or signature if the developer publishes one. Never install files received in chats that promise free subscriptions, wedding invitations, traffic fines or bank updates. Our guide on the wedding invitation scam explains how such files steal your messages and money. Scan unknown files with a trusted security tool before installing, and read the permissions the app asks for. A flashlight app that wants SMS access is suspicious.
+## Step 8: Try the Last Resorts
+Restart in safe mode and try the install again, which rules out another app interfering. Clear the cache and data of the package installer under Settings, Apps, Show system apps. Check the date and time, and update the phone. If nothing works, a factory reset is a last step after a full backup, because it fixes deeper system damage, though it is rarely needed.
+## Worked Example: A Banking Update That Will Not Install
+Karan tries to update a regional bank app from a file sent by a friend, and sees App Not Installed. He notes the phone has only three hundred megabytes free, and that the app came from a chat. He deletes the file, clears space, and finds that the original app is the store version. He installs the update through the official store, and it works at once. He then deletes the chat file, since a file shared by a friend could contain a modified app that steals bank details. He turns off install permission for his chat app and runs a scan with Play Protect.
+## Common Mistakes
+Installing files from chats, ignoring the exact message, trying again and again without freeing space, skipping a backup before uninstalling, choosing the wrong processor build, turning off Play Protect and leaving unknown source permission on.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Package conflicts | Different signature | Uninstall old copy after backup |
+| Parse error | Corrupt or newer app | Download again, check version |
+| Install blocked | Play Protect or policy | Review warning and source |
+| Fails after download | Low space | Free at least one gigabyte |
+| Bundle file fails | Split package | Use a bundle installer |
+=== how-to/fix-google-play-store-error-codes
+exc+: It includes a code table, numbered steps with menu paths, account and payment checks, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so you can clear errors without losing your apps.
+lead+: A table, numbered steps and a checklist follow below.
+## Why Play Store Shows Error Codes
+The Play Store talks to Google servers, checks your account, verifies payment details, reads the device certification and then downloads and installs packages. A fault at any of those points produces a message, and sometimes a code. Codes such as RH-01, DF-DFERH-01 and error 495 have appeared over the years, and Google changes messages, so a code is a clue to the area of the problem, not a guarantee. Most issues come from damaged local data, an account that needs a refresh, a wrong clock, a poor connection or an outdated service, and the steps are safe to try in order from the least to the most disruptive.
+## Step 1: Check the Basics
+Make sure you have a working internet connection by opening a web page, switch between Wi-Fi and mobile data, and turn airplane mode on and off. Check free storage in Settings, Storage, since the store will not download without space. Restart the phone, which clears many temporary glitches. Check Google service status if many users report problems, because sometimes the fault is on their side and the fix is to wait.
+## Step 2: Set Date, Time and Region
+Open Settings, System, Date and time, and turn on automatic date and time and automatic time zone. A clock that is wrong by even a few minutes can break secure connections, and the store may show errors. Check that the country in your Play account matches where you live, since payments and some apps depend on it.
+## Step 3: Clear Play Store Cache and Data
+Open Settings, Apps, See all apps, Google Play Store, Storage and cache, and tap Clear cache. If the error remains, tap Clear storage or Clear data. This resets the store app, not your installed apps. Repeat for Google Play services, Clear cache only at first, and for the Google Services Framework only if you are comfortable, since it can trigger a short re sync. Restart the phone and open the store again.
+## Step 4: Refresh Your Google Account
+Open Settings, Passwords and accounts, choose your Google account, and remove it, then add it again. Make sure you know the password and have access to your recovery methods first, so you do not lose access. Removing the account from the phone does not delete the account itself, though some app data tied to the sign in may re sync. If you use two step verification, have your second step ready. If you have several accounts, try signing in with only one. Our guide on the account recovery form can help if you are locked out.
+## Step 5: Update Play Store and Play Services
+Open the store, tap your profile picture, Settings, About, and tap Update Play Store if it is available. Then check Google Play services in Settings, Apps. If the store will not open to update, download updates through the system update path or wait for the automatic update. Keep Android updated, since old versions lose support.
+## Step 6: Fix Payment and Purchase Problems
+Messages such as authentication is required or purchase failed point to the payment profile. Open the store, profile, Payments and subscriptions, Payment methods, and check that your card, UPI or carrier billing is valid and not expired. Remove and add the payment method again. Confirm with your bank that online payments and international or recurring payments are allowed. If your account shows a pending charge, wait for it to clear. Never share OTPs or card details with a person who contacts you claiming to be Google support. Our guide on fake helpline scams explains how fake numbers target people with payment errors.
+## Step 7: Fix Download and Update Stuck Cases
+If a download stays pending, stop other downloads, check that Wi-Fi only download settings are as you want, and cancel and restart the download. Our guide on the download pending error explains this case in detail. If the update fails with a storage message, clear space and try again. Disable a VPN temporarily to test, because some VPNs break store connections. Turn off any DNS filtering apps for a test.
+## Step 8: Check Device and Account Restrictions
+A school or work profile may block some apps. A parental control profile may block purchases. Ask the manager of the profile. A phone with a modified system or root may fail device certification, and some apps will not be available. Make sure you use the official store and not a copy.
+## Step 9: Last Resorts
+Uninstall Play Store updates from Settings, Apps, Google Play Store, three dots, Uninstall updates, then update again. Try safe mode to rule out a conflict. Back up your data and consider a factory reset only if nothing else works, which is rare.
+## Worked Example: A Persistent Error on an Older Phone
+Meera sees the same code every time she tries to update apps. She checks storage, finds ample space, and the date is correct. She clears the store cache and data, restarts, and the error stays. She then removes her Google account and adds it again, after confirming her password. The store opens normally and updates continue. She also checks payment methods, removes an expired card and adds a new one. She keeps her recovery details noted in a safe place.
+## Common Mistakes
+Clearing everything at once, forgetting the account password, ignoring the clock, sharing OTPs with fake support, using unofficial stores, skipping storage checks and giving up before trying the account refresh.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Authentication required | Payment or sign in | Re sign in, check payment |
+| RH-01 | Server or account data | Clear cache, re add account |
+| DF-DFERH-01 | Account sync | Clear data, update services |
+| Error 495 | Download or cache | Clear cache, check network |
+| Purchase failed | Card or bank | Update method, check bank |
+=== how-to/fix-nfc-tap-to-pay-not-working-android
+exc+: It includes a causes table, numbered steps with menu paths, antenna tips, security notes, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so payments work at the counter.
+lead+: A table, numbered steps and a checklist follow below.
+## How Tap to Pay Works
+Near field communication, or NFC, lets two devices talk over a few centimetres. For payments, your phone acts like a contactless card. The wallet app stores a token, not your real card number. When you hold the phone near a reader, the phone sends a one time code, the bank approves it and the shop gets paid. For this to work, NFC must be on, the wallet must be the default payment app, the card token must be active, the screen usually has to be on and unlocked and the antenna must be close to the reader. A fault in any of these ends in a failed payment, a beep from the terminal or a message that the card is not supported. The steps below follow that chain.
+## Step 1: Turn On NFC
+Open Settings, Connected devices, Connection preferences, NFC, or search for NFC in Settings. Turn on NFC and, where you see it, Contactless payments. Turn off airplane mode. Some phones also have an NFC option in the quick settings. Restart the phone after switching it on. If the NFC option is missing, your phone may not have NFC, or a system update may have changed its place.
+## Step 2: Set the Default Payment App
+In NFC settings, tap Contactless payments or Default payment app, and choose Google Wallet or your bank's approved wallet. If two payment apps compete, the reader may read the wrong one. Disable payment features in apps you do not use. Make sure the app is updated from the store, and open it once to confirm that your card shows as ready.
+## Step 3: Check the Card Status
+Open the wallet and look at your card. If it shows a warning, the bank may need you to verify it. Follow the steps for verification, which may involve an OTP from your bank. If the card is expired or replaced, remove it and add the new one. Make sure the card supports contactless payment. If you recently changed your SIM, phone or Google account, you may need to set up the card again. Check that your device is certified and not rooted, because modified phones can fail security checks. Do not install apps from unknown sources that might interfere.
+## Step 4: Unlock the Screen and Hold Correctly
+Most payments need the screen on and unlocked, though small transit payments may work without. Hold the back of the phone, near the middle top, a few centimetres from the reader's symbol and keep it still for two or three seconds. Do not move away at the first beep. If the reader does not respond, move the phone slowly around the area, since antennas differ. Try the other side of the terminal, as some terminals have the reader in a corner.
+## Step 5: Remove Interference
+Thick cases, metal plates for magnetic car mounts, wallets with cards on the phone back, popsockets with metal and some battery cases block the signal. Remove the case and try. If it works, change to a thinner case or move the metal plate. Move an RFID blocking card away from the phone. Keep the phone away from other NFC cards, because the reader may read several items.
+## Step 6: Update and Restart
+Update Android, Google Play services and the wallet app. Restart the phone. Clear the cache of the wallet app under Settings, Apps. As a last step, remove the card from the wallet and add it again.
+## Step 7: Test With Another Terminal and Card
+If payments fail only at one shop, the terminal may have a problem or a limit. Try another terminal. Try a transit card or a small purchase. If another card works, your bank may be blocking the first one, so call the official number printed on your card, not a number from a search. Be careful of fake helpline numbers, and see our guide on that scam.
+## Step 8: Know the Limits
+Many places allow small contactless payments without a PIN, but larger payments need a PIN or an unlock. Rules and limits vary by bank and country, and terminals may reject transactions over their limit. If payment fails after a set number of attempts, the bank may pause the token for safety. Wait or contact the bank.
+## Step 9: Keep Payments Safe
+Keep your phone updated and locked with a PIN or biometric. Do not share OTPs. Turn on device finding tools so you can lock a lost phone. Review transactions often. If your phone is lost, remove cards from the wallet remotely and contact your bank.
+## Worked Example: A Failed Payment at the Metro Gate
+Sana taps her phone at a gate and gets a beep but no entry. She turns on NFC, finds the default payment app is set to an old bank wallet, and switches it to Google Wallet. She removes her thick case with a magnetic metal plate, tries again slowly near the reader, and it works. At home, she updates the wallet and replaces an expired card. She also keeps a small amount of cash for emergencies.
+## Common Mistakes
+Moving away too fast, using thick cases, leaving the screen locked, having two payment apps, ignoring card warnings, calling fake helpline numbers and forgetting to update the wallet.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| No reaction | NFC off | Turn on NFC |
+| Wrong card used | Default app wrong | Set default payment app |
+| Beep but declined | Bank or limit | Try another card or contact bank |
+| Works with case off | Interference | Use thinner case |
+| Not supported message | Terminal or card type | Try another terminal |
+=== how-to/fix-safari-not-loading-pages-iphone-wifi-works
+exc+: It includes a test table, numbered steps with menu paths, DNS settings, worked examples, common mistakes, questions people ask, a troubleshooting table and a checklist so Safari opens pages again without a full reset.
+lead+: A table, numbered steps and a checklist follow below.
+## Why Safari Fails When Wi-Fi Works
+The Wi-Fi symbol only shows that the phone is connected to the router. It does not prove that the internet is working, that names are resolving or that Safari is allowed to load pages. Between a tap and a page there are many steps: finding the address through DNS, creating a secure connection, passing any Private Relay or VPN, passing content blockers and Screen Time limits and finally downloading and showing the page. If one fails, Safari shows a message such as Safari cannot open the page because the server cannot be found, or just a blank page or a spinner. The way to solve it is to narrow down which step is broken with simple tests.
+## Step 1: Run Quick Tests
+Open another browser or an app that uses the internet. If other apps load, the network works and the issue is Safari or DNS. Switch off Wi-Fi and use mobile data. If Safari works on mobile data, the Wi-Fi network, router or DNS is the cause. Try another device on the same Wi-Fi. If all devices fail, restart the router and check your internet provider. Try several websites, since one site may be down.
+## Step 2: Turn Off Privacy and Network Features
+Open Settings, your name, iCloud, Private Relay, and turn it off for a test. Turn off any VPN in Settings, General, VPN and Device Management, and in the VPN app. Turn off Limit IP Address Tracking under the Wi-Fi network details if sites fail. Private Relay or a VPN can fail on some networks, such as school, office and hotel networks. If the problem is solved, keep the feature off on that network or contact the network owner.
+## Step 3: Check Content Blockers and Extensions
+Open Settings, Apps, Safari, Extensions, and turn off content blockers and extensions one by one. A broken blocker list can stop pages loading. Check Settings, Safari, Advanced, and see that JavaScript is on. Remove ad blocker apps temporarily to test.
+## Step 4: Check Screen Time Limits
+Open Settings, Screen Time, Content and Privacy Restrictions, Content Restrictions, Web Content, and check whether a limit is set to block adult websites or allow only certain sites. A forgotten setting, or one set by a parent, can block pages. Our guide on forgotten Screen Time passcodes explains the reset steps.
+## Step 5: Clear Website Data
+Open Settings, Apps, Safari, Clear History and Website Data. This logs you out of many sites, so make sure you know your passwords. Try Settings, Safari, Advanced, Website Data, Remove All Website Data for a deeper clean. Restart Safari by swiping it away from the app switcher, and try again.
+## Step 6: Change DNS
+Open Settings, Wi-Fi, tap the information symbol beside your network, Configure DNS, Manual, remove old servers and add a well known public DNS such as one from a major provider, then Save. This helps when the router DNS is slow or broken. Return it to Automatic if it does not help. Our guide on router level DNS filtering explains how advanced setups work.
+## Step 7: Renew the Connection
+Open Settings, Wi-Fi, tap the information symbol, Forget This Network, and join again. Turn off Private Wi-Fi Address for the network for a test, since some networks fail with it. Restart the router and wait two minutes. If you use a mesh system, restart the nodes. Check that the router firmware is updated. Our guide on iPhone Wi-Fi drops covers more settings.
+## Step 8: Handle Captive Portals
+Hotel, cafe and airport networks often require a login page. If it does not appear, open a plain address with no secure connection, or turn Wi-Fi off and on to trigger the page. Wait for the sign in page, accept the terms and try again.
+## Step 9: Update and Reset Network Settings
+Update iOS under Settings, General, Software Update. If problems stay, back up and open Settings, General, Transfer or Reset iPhone, Reset, Reset Network Settings. This removes saved Wi-Fi passwords, VPNs and cellular settings, so keep your passwords ready. Test again.
+## Worked Example: Safari Fails Only at Home
+Dev finds Safari blank on home Wi-Fi, but pages load on mobile data. Other phones also fail on Wi-Fi, so the router is suspect. He restarts the router, which fixes nothing, then sets a manual DNS on his iPhone, and pages load at once. Later, he logs in to the router and changes the router DNS, and removes the manual setting from the iPhone. He saves the router login in a safe note, and checks for firmware updates.
+## Common Mistakes
+Resetting everything first, forgetting about Private Relay, ignoring Screen Time, leaving a manual DNS forever, not testing mobile data and losing passwords by clearing data without notes.
+## Troubleshooting Table
+| Symptom | Likely cause | Fix |
+| Works on mobile data only | Router or DNS | Restart router, change DNS |
+| One site fails | Blocker or site problem | Disable blockers, test later |
+| Blank page | Cache or extension | Clear website data |
+| Fails on public Wi-Fi | Captive portal | Complete the sign in page |
+| Fails after VPN | VPN profile | Turn off or remove VPN |
+=== how-to/fix-app-not-installed-error-android
+exc+: Readers also get short tests, tips and a final checklist for safe installs.
+lead+: Quick tests and tips are included too for safe installs.
+## Questions People Ask
+Is it safe to install APK files? Only from the developer or a trusted open source source. Will an update delete my data? Normally no, but a conflict fix that needs uninstalling will. Why does it work on a friend's phone? Their phone may have a different version, processor or storage. Can I install apps on an SD card? Some phones allow it, but internal storage is safer. If a store download is the problem, read [[how-to:fix-google-play-store-download-pending-error|download pending fixes]].
+## Step by Step: A Safe APK Install Routine
+Download the file only from the official source and check its size. Open Settings, Apps, Special app access, Install unknown apps, and allow your file manager once. Open the file and read the permission list. Install, then open the app and test. Turn off the install permission again. Delete the file after use, and keep a note of the version. If anything looks odd, uninstall and scan the phone. Keep the Play Protect scan on, and update the app through its proper channel later.
+## Understanding Package Names and Signatures
+Every app has a package name, such as a reverse domain style identifier, and a signing key from the developer. Android lets an update replace an app only when both match. This is a security feature, because it stops a stranger from replacing your banking app with a fake that has the same name. When you see a conflict, treat it as a warning as much as an error. Ask why the file does not match the app you have, and whether you trust the source.
+## Glossary
+APK is an Android package file. Bundle is a set of split packages. Signature is the developer's proof of identity. Package name is the app's unique identifier. Parse error means the file cannot be read as a valid package. ABI is the processor type. Play Protect is Google's app scanning service. Sideloading is installing outside the store.
+## Final Checklist
+Read the message, free one gigabyte, remove conflicting copies after backup, download from official sources, match your processor and Android version, review Play Protect warnings and switch off unknown source permission after use.
+=== how-to/fix-google-play-store-error-codes
+exc+: Readers also get short tests, tips and a final checklist for a healthy store.
+lead+: Quick tests and tips are included too for a healthy store.
+## Questions People Ask
+Will clearing data remove my apps? No, apps stay installed. Do I lose purchases? No, they belong to your account. Why does the error return after a week? A cause such as low storage or a wrong clock may still be present. Should I use another app store? Use official sources first. For storage related failures read [[how-to:how-to-fix-android-insufficient-storage-available-error-play-store-install-failed-clear-cache|the storage error guide]].
+## Step by Step: A Ten Minute Repair Routine
+Minute one: check internet and storage. Minute two: set automatic date and time. Minutes three and four: clear Play Store cache, then data. Minute five: restart the phone. Minutes six and seven: remove and add the Google account. Minute eight: update Play Store and services. Minutes nine and ten: test a small free app download, and check payment settings if you were buying something. Note which step fixed it, so you know next time.
+## Glossary
+Cache is temporary stored data. Play services is the background Google component that supports apps. Authentication is proof of identity. Payment profile is your saved billing information. Region is the country setting of the account. Sync is data matching between phone and account. Safe mode loads only core software. Factory reset erases the phone.
+## Final Checklist
+Check the connection, set the clock, clear store cache and data, refresh your account, update store and services, fix payment methods, test a small download and avoid fake support numbers.
+=== how-to/fix-nfc-tap-to-pay-not-working-android
+exc+: Readers also get short tests, tips and a final checklist for smooth payments.
+lead+: Quick tests and tips are included too for smooth payments.
+## Questions People Ask
+Does NFC drain the battery? Only a little. Can I pay with the screen off? Some transit payments allow it, but shops usually need an unlocked screen. Is tap to pay safer than a card? It uses a token and your unlock, so it is often safer. What if my phone has no NFC? Use a physical card or a QR payment. For related hardware faults, see [[how-to:how-to-fix-android-screen-auto-rotate-gyroscope-proximity-sensor-broken|sensor problems on Android]].
+## Step by Step: A Two Minute Counter Test
+Before you queue, unlock the phone and open the wallet to see that your card is ready. Check NFC is on. At the counter, wake the screen, hold the phone back near the reader and keep it steady. If the first try fails, remove the case if it is thick, and try again. Keep a second card ready. If it keeps failing, pay another way, and fix the issue at home with calm steps rather than holding a queue.
+## Glossary
+NFC is near field communication. Token is a stand in number for your card. Reader is the shop terminal. Antenna is the coil that sends the signal. Default payment app is the wallet used for taps. Transit card is a travel card stored on the phone. Contactless limit is the maximum amount without a PIN. Certification is a check that a device is secure.
+## Final Checklist
+Turn on NFC, set the default payment app, check the card, unlock the screen, remove heavy cases, update the phone and wallet, test another terminal and keep a backup way to pay.
+=== how-to/fix-safari-not-loading-pages-iphone-wifi-works
+exc+: Readers also get short tests, tips and a final checklist for working pages.
+lead+: Quick tests and tips are included too for working pages.
+## Questions People Ask
+Why do pages load in an app but not in Safari? Apps can use different paths, and Safari may have blockers or cache problems. Does clearing history delete passwords? Not saved passwords, but you may be logged out. Should I keep Private Relay on? Yes if it works on your networks, because it adds privacy. What if only one website fails? Check whether the site is down, then try another browser. For other network help, read [[how-to:fix-wifi-keeps-disconnecting-windows-11|Wi-Fi drop fixes]] for laptops.
+## Step by Step: A Five Minute Safari Rescue
+Open another browser and test a site. Switch to mobile data and test again. Turn off Private Relay and any VPN. Clear website data. Set DNS manually for the Wi-Fi network. Restart the phone and the router. Test three different websites to confirm it works. If it still fails, update iOS and reset network settings after saving your Wi-Fi passwords. Write down which step fixed it, and leave other settings as they were.
+## Glossary
+DNS translates names to addresses. Private Relay hides your address in Safari. VPN routes traffic through a private tunnel. Content blocker hides ads and trackers. Website data is stored by sites on your phone. Captive portal is a login page for public Wi-Fi. Router is the home network device. Network reset restores network defaults.
+## Final Checklist
+Test other apps and mobile data, turn off Private Relay and VPN, disable blockers, check Screen Time, clear website data, set DNS, forget and rejoin Wi-Fi, update iOS and reset network settings last.
+=== how-to/fix-app-not-installed-error-android
+exc+: Short checks too, plus tips.
+=== how-to/fix-google-play-store-error-codes
+## Reading Error Patterns
+Notice when the error happens. If it appears only on one app, the problem is that app listing or its size. If it appears for every app, look at the account, storage, clock and network. If it began after an update, wait for a patch or uninstall store updates. If it appears only on mobile data, check data saver and carrier restrictions. If it happens only on Wi-Fi, check the router, DNS and any filter. Keeping a short note of what changed before the first error often reveals the cause faster than any reset. Also check whether a security app, VPN or ad blocker was installed recently.
+## Closing Note
+Play Store errors feel random, but they respond to patient steps. Start with the light fixes, keep your account details safe and avoid unofficial helplines. Once the store works, review storage and updates monthly to keep it healthy.
+=== how-to/fix-nfc-tap-to-pay-not-working-android
+## Metro, Bus and Transit Notes
+Transit payments often use special readers that expect a quick tap with a wake screen. Some systems need an express transit setting in the wallet, which allows payment without unlocking. Turn it on only if you accept the risk of a lost phone being used for small fares. Make sure the right card is chosen as the transit card, and keep enough balance if the system uses stored value. If gates reject your phone, try holding it flat against the reader and wait a moment. Keep a physical backup ticket for important trips.
+## Closing Note
+Tap to pay is easy when each link in the chain is ready. Check the switch, the default app, the card and the position, and most failures disappear. Keep your phone updated, protect it with a lock and treat strange messages about your payments with care.
+=== how-to/fix-safari-not-loading-pages-iphone-wifi-works
+## Router Checks You Can Do Safely
+Look at the router lights, and see that the internet light is on. Restart it by switching it off for thirty seconds. Check that other devices work. If you can log in to the router, update its firmware and check the DNS entries. Avoid changing settings you do not understand, and note original values before editing. If your internet provider has an outage, wait. If you use a guest network, test the main one. If you use a mesh system, place nodes where signal is strong. For persistent problems, contact the provider using the number on your bill.
+## Why Some Sites Fail and Others Do Not
+A site may use a security certificate that your phone does not trust because the date is wrong, so check date and time. A site may be blocked by your network or by a content blocker. A site may only use a new internet address format that your network handles badly. A site may be slow because of traffic, in which case waiting helps. Try the same site on another device to see whether it is the site or your phone.
+## Closing Note
+When Safari fails, do not panic or reset everything. Narrow the problem with simple tests, change one setting at a time and undo changes that do not help. Most cases are fixed by turning off a privacy feature, clearing data or changing DNS.
+=== how-to/fix-app-not-installed-error-android
+exc+: Plus a checklist.
+=== how-to/fix-google-play-store-error-codes
+## One More Safeguard
+Turn on automatic updates for apps over Wi-Fi so that the store keeps itself healthy, but keep an eye on storage. Review your payment methods twice a year and remove old cards. Keep your recovery phone number and email current so you can always sign in. Avoid installing cleaner or booster apps that claim to fix store errors, because they often cause new problems and show ads. Write down the steps that worked for you so you can repeat them. If you share the phone with children, set a purchase password to avoid accidental purchases and failed payment prompts.
+=== how-to/fix-nfc-tap-to-pay-not-working-android
+## One More Safeguard
+Check your bank app after the first few payments to see that the amounts and shop names are correct. Turn on payment notifications so you notice unusual activity quickly. Keep a note of your bank's official helpline, saved in your contacts under a clear name. If you change phones, remove the cards from the old one before selling or giving it away. Update the wallet app when new versions come out, because security fixes are often included. Teach family members to ask you before sharing OTPs, and avoid public charging cables with unknown devices.
+=== how-to/fix-safari-not-loading-pages-iphone-wifi-works
+exc+: Plus quick checks.
+## One More Safeguard
+After fixing the issue, write down your final settings so you can restore them if needed. Keep iOS up to date, and avoid installing several ad blockers at once. If you use a work or school profile, ask the administrator about web filters. Check that date, time and region are set automatically. If you travel often, prefer networks with a clear sign in page and avoid unknown open networks for banking. Keep a second browser installed as a backup for emergencies.
+=== how-to/fix-app-not-installed-error-android
+## One More Safeguard
+Keep a habit of checking the app name and developer in the store before you install, because fake clones use similar names and icons. Read recent reviews. Keep your phone updated, and remove apps you no longer use, which also frees space and reduces risk. Enable Play Protect scanning, and review installed apps every few months. If you rely on a regional app that is not in your store, ask the developer for the official download link and a checksum. Never install an app because a stranger or a message told you to, and always back up important data before large changes.
+=== how-to/fix-google-play-store-error-codes
+## Final Reminder
+Patience pays off with store errors. Move through the steps in order, test after each change and stop when the store works. Do not keep clearing data once the problem is solved, and do not give your OTP or card details to anyone who calls. A calm approach usually fixes the issue in minutes and keeps your account safe.
+=== how-to/fix-nfc-tap-to-pay-not-working-android
+## Final Reminder
+Payments are time sensitive, so prepare before you reach the counter. Check NFC, the wallet and the card at home, carry a backup way to pay and keep your phone charged. If something fails, stay calm, try once more with a steady hold and then use another method. Fix the cause later using the steps above.
+=== how-to/fix-safari-not-loading-pages-iphone-wifi-works
+## Final Reminder
+Fixing Safari is a matter of elimination. Test, change one thing, test again and record the result. Keep a note of the DNS and privacy settings you changed, so you can undo them. If the router is the cause, tell other family members, since they may have the same issue. Avoid random fix apps, and keep iOS updated for the best compatibility.
